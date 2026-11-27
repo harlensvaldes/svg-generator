@@ -1,6 +1,20 @@
 # SVG Generator
 
-Motor Python para convertir dibujos PNG/JPEG en SVG de líneas centrales con grosor y recorridos ordenados, orientados a VideoScribe. Ofrece una biblioteca y una CLI; la web y la API se añadirán sobre este motor.
+Motor Python para convertir dibujos PNG/JPEG en **trazos preparados para animación de dibujo**. Su salida principal es un SVG de líneas centrales, con grosor y recorridos ordenados, orientado a VideoScribe y a otras herramientas que animen trazos SVG.
+
+La característica central del proyecto es la reconstrucción de recorridos: el motor aproxima el centro de cada línea y exporta caminos con trazo explícito y `fill="none"`. Esto proporciona recorridos que una mano animada puede seguir y evita depender de siluetas rellenas para representar el dibujo. El resultado se genera automáticamente; la limpieza, el orden y la fidelidad dependen de la imagen y deben revisarse en la herramienta de destino.
+
+La misma imagen también puede producir una **capa de color independiente**, preferentemente en PNG transparente, para colocarla sobre el dibujo o mostrarla después de la animación. El proyecto ofrece una biblioteca y una CLI; la web y la API se añadirán sobre este motor.
+
+## Flujo de animación
+
+1. Prepara una ilustración PNG o JPEG con líneas definidas; los dibujos de colores planos y fondos uniformes facilitan la separación.
+2. Genera el **SVG de trazos** con `--layer strokes`. Sus caminos no llevan relleno y están ordenados mediante una aproximación geométrica para reducir desplazamientos.
+3. Genera opcionalmente el **PNG de color** con `--layer colors`. El motor intenta aislar las figuras principales y conserva el tamaño del lienzo para alinear ambas capas. También puede exportar esta capa como SVG relleno.
+4. Genera opcionalmente una **capa de sombras** con `--shadows-only`. La extensión `.png` produce un mapa transparente; `.svg` conserva los recorridos animables del rayado.
+5. Importa las capas con el mismo tamaño y posición en VideoScribe u otra herramienta, anima primero los trazos y ajusta después la aparición o transición del color y las sombras.
+
+La compatibilidad concreta, el recorrido de la mano y la transición entre capas deben comprobarse en la aplicación y versión utilizadas. Una vista correcta del SVG o PNG no demuestra por sí sola su animación.
 
 ## Desarrollo local
 
@@ -16,7 +30,8 @@ El entorno queda excluido de Git. También puede instalarse el mismo archivo con
 ## Interfaz de línea de comandos
 
 Ejecuta los comandos desde la raíz del proyecto. La CLI recibe una imagen PNG o
-JPEG y requiere una ruta para el SVG:
+JPEG y requiere una ruta de salida. El trazado se exporta como SVG; la capa de
+color y la capa independiente de sombras pueden exportarse como PNG o SVG:
 
 ```powershell
 .\.venv\Scripts\python.exe -m svg_generator ENTRADA --output SALIDA.svg [opciones]
@@ -46,7 +61,7 @@ Ejemplo reproducible con la imagen de referencia:
 | Argumento u opción | Valores y efecto | Valor predeterminado |
 | --- | --- | --- |
 | `ENTRADA` | Ruta posicional de la imagen PNG o JPEG. Obligatoria. | Ninguno. |
-| `--output RUTA`, `-o RUTA` | Ruta del SVG de salida. Obligatoria. | Ninguno. |
+| `--output RUTA`, `-o RUTA` | Ruta del archivo de salida; usa `.png` para color o sombras independientes en PNG. Obligatoria. | Ninguno. |
 | `--report RUTA` | Escribe un informe JSON con opciones, recuentos, métricas y advertencias de la conversión. | No se escribe informe. |
 | `-h`, `--help` | Muestra la ayuda y termina sin convertir. | — |
 | `--threshold ENTERO` | Umbral de separación de tinta, entre 0 y 255 inclusive. | Estimación automática. |
@@ -55,8 +70,13 @@ Ejemplo reproducible con la imagen de referencia:
 | `--simplify-tolerance NÚMERO` | Tolerancia de simplificación y ajuste de curvas, en píxeles; número finito mayor o igual que 0. | `0.65`. |
 | `--max-pixels ENTERO` | Número máximo de píxeles de la imagen decodificada; entero positivo. | `16000000`. |
 | `--pupils {trace,circles}` | `trace` usa el trazado normal; `circles` reconstruye las pupilas detectadas como discos circulares con brillo blanco. | `trace`. |
+| `--layer {strokes,colors}` | `strokes` exporta los recorridos centrales; `colors` exporta la capa de color. | `strokes`. |
+| `--color-format {svg,png}` | Formato de la capa de color; debe coincidir con la extensión de salida. | Se deduce de `.svg` o `.png`. |
+| `--color-count ENTERO` | Máximo de colores de la paleta cuantizada en SVG; entero de 2 a 256. No se aplica al PNG. | `32`. |
+| `--color-background {auto,keep}` | En `auto`, identifica un fondo uniforme conectado al borde y conserva las figuras principales. Con `keep`, conserva también el fondo y los objetos visibles. | `auto`. |
 | `--shadows` | Añade sombreado geométrico experimental al dibujo. | Desactivado. |
 | `--shadows-only` | Exporta solo el rayado; activa el sombreado e incluye únicamente sombras, sin contornos ni fondo. | Desactivado. |
+| `--shadow-format {svg,png}` | Formato de la capa independiente de sombras; requiere `--shadows-only` y debe coincidir con la extensión de salida. | Se deduce de `.svg` o `.png`. |
 | `--shadow-color COLOR` | Color del rayado, en hexadecimal de seis dígitos. | `'#333333'`. |
 | `--shadow-spacing NÚMERO` | Separación entre líneas de sombreado, en píxeles de la imagen original; número finito mayor que 0. | `6.0`. |
 | `--shadow-strength NÚMERO` | Intensidad del sombreado, entre 0 y 1 inclusive; con 0 no se generan sombras. | `0.65`. |
@@ -69,26 +89,61 @@ opciones de sombras solo afectan al resultado cuando se activa `--shadows` o
 `--shadows-only`; esta última prevalece si se indican ambas. La opción
 `--pupils circles` no se ejecuta en el modo `--shadows-only`.
 
+### Exportar la capa de color
+
+Para una ilustración de colores planos, genera primero la capa de recorridos y
+después la capa de color con el mismo archivo de entrada. Ambas conservan las
+mismas dimensiones para que se puedan alinear:
+
+```powershell
+.\.venv\Scripts\python.exe -m svg_generator examples/referencias/fidel/fidel.png -o examples/referencias/fidel/fidel-trazos.svg --layer strokes --threshold 55 --stroke-color '#000000'
+.\.venv\Scripts\python.exe -m svg_generator examples/referencias/fidel/fidel.png -o examples/referencias/fidel/fidel-colores-personaje.png --layer colors --report examples/referencias/fidel/fidel-colores-personaje-png.json
+```
+
+El PNG conserva los colores originales seleccionados y tiene fondo transparente.
+Sus dimensiones coinciden con el lienzo del SVG: coloca ambos con la misma escala
+y posición. La capa omite los contornos oscuros y deja transparencia donde estaban;
+los detalles negros rellenos también pueden desaparecer. Su comportamiento en
+VideoScribe, incluida la transición y la alineación, necesita una prueba real.
+
+También se puede generar `--layer colors -o colores.svg`: esta variante usa
+cuantización de paleta y caminos con `fill` y `stroke="none"`. Por defecto, en ambos
+formatos se estima el fondo a partir del borde y
+se conservan los componentes principales, junto con los blancos interiores. Se
+omiten píxeles oscuros de color neutro, interpretados como contorno. La selección
+es geométrica: puede omitir personajes pequeños o partes separadas, o incluir objetos
+grandes. No identifica personajes semánticamente. Si el borde no es uniforme, se
+conserva la imagen visible y se emite una advertencia. Con `--color-background keep`
+se conservan el fondo y los objetos. Esta separación está pensada para dibujos
+cartoon con colores planos. Puede simplificar tonos, dejar huecos en bordes
+antialiasados y omitir detalles oscuros rellenos junto con los contornos;
+el informe registra el método y la detección del fondo. En SVG, registra también
+los colores y permite ajustar `--color-count` antes de animar.
+
+En la biblioteca, `convert_image(datos, TraceOptions(layer="colors", color_format="png"))`
+devuelve los bytes PNG en `result.png`; para SVG se usa `result.svg`. El informe
+del PNG incluye `png_sha256`, dimensiones y datos de selección del fondo.
+
 Ejemplo con parámetros de trazado explícitos:
 
 ```powershell
 .\.venv\Scripts\python.exe -m svg_generator "mi dibujo.png" -o "salida/dibujo.svg" --report "salida/dibujo.json" --threshold 150 --stroke-color '#183449' --stroke-width 4 --simplify-tolerance 0.65 --max-pixels 16000000
 ```
 
-Se crean los directorios de salida necesarios. La entrada, el SVG y el informe
+Se crean los directorios de salida necesarios. La entrada, el archivo de salida y el informe
 deben ser archivos distintos. Si ya existe un archivo de salida, se reemplaza;
 los archivos temporales y las copias de recuperación protegen frente a fallos
-durante la escritura. Al finalizar se muestra la ruta, el número de trazos y el
-tiempo; las advertencias se escriben en la salida de error. El código de salida
+durante la escritura. Al finalizar se muestra la ruta, el número de caminos del
+SVG o el tamaño del PNG, y el tiempo; las advertencias se escriben en la salida de error. El código de salida
 es `0` si la conversión termina correctamente y `2` ante errores de argumentos o
-conversión. El JSON permite revisar, entre otros campos, `options`, `warnings`,
-`path_count`, `pupils` y `shadows`.
+conversión. El JSON permite revisar las opciones y advertencias; según el modo,
+incluye también recuentos de caminos, pupilas, sombras o datos de la capa de color.
 
 ## Imágenes de referencia y resultados
 
 Los archivos aportados y sus resultados se agrupan por imagen en
 `examples/referencias/`: `arabe/`, `borracho/`, `designer/`, `dino/`,
-`indiana/` y `perrito/`. La referencia visual de rayado está en `sombreado/`.
+`fidel/`, `indiana/`, `julio-cesar/` y `perrito/`. La referencia visual de rayado está en `sombreado/`.
 En `designer/`, `resultado.svg` corresponde a `Designer.png`; en `indiana/`,
 `resultado.json` describe `indiana.svg`. Los ejemplos de revisión y sus informes
 siguen en `examples/diagnostics/` y `examples/shadows/`.
@@ -154,6 +209,20 @@ Para obtener solo el rayado, usar `TraceOptions(shadows_only=True)` o:
 .\.venv\Scripts\python.exe -m svg_generator imagen.png -o sombras.svg --shadows-only
 ```
 
+Para una capa raster con fondo transparente, usa una salida `.png`:
+
+```powershell
+.\.venv\Scripts\python.exe -m svg_generator examples/referencias/julio-cesar/julio-cesar.png -o examples/referencias/julio-cesar/julio-cesar-sombras.png --shadows-only --threshold 55 --report examples/referencias/julio-cesar/julio-cesar-sombras-png.json
+```
+
+El PNG conserva el tamaño del lienzo y rasteriza los mismos recorridos de sombra
+con bordes suavizados; no contiene los trazos del dibujo. Es una imagen fija: la
+animación de cada recorrido requiere el SVG. La biblioteca ofrece esta salida con
+`TraceOptions(shadows_only=True, shadow_format="png")` en `result.png`. El
+informe incluye `png_sha256` y el factor de sobremuestreo utilizado, que disminuye
+en imágenes grandes para limitar la memoria. La importación y alineación en
+VideoScribe requieren una prueba real.
+
 Con `--shadows`, `result.strokes` contiene el dibujo seguido de las sombras.
 Con `--shadows-only`, contiene exclusivamente las sombras y no se ejecuta el
 trazado de contornos. Si se indican ambos flags, prevalece `--shadows-only`.
@@ -185,7 +254,7 @@ El rayado aumenta los movimientos y puede alargar la animación.
 La comparación visual y los SVG con y sin sombras están en `examples/shadows/`.
 Su importación y animación en VideoScribe requieren una prueba real.
 
-La CLI valida que entrada, SVG e informe sean archivos distintos. Las entradas inválidas terminan con código distinto de cero. Se preparan archivos temporales antes de reemplazar los destinos.
+La CLI valida que entrada, salida e informe sean archivos distintos. Las entradas inválidas terminan con código distinto de cero. Se preparan archivos temporales antes de reemplazar los destinos.
 Si falla un reemplazo posterior, se restauran los archivos anteriores; si la restauración también falla por una causa del sistema, el error identifica las copias de recuperación conservadas.
 
 ## Biblioteca
@@ -202,15 +271,15 @@ Path("resultado.svg").write_text(result.svg, encoding="utf-8")
 print(result.report)
 ```
 
-La función no lee rutas, no escribe archivos ni ejecuta llamadas de red. Devuelve el SVG, trazos ordenados, dimensiones, advertencias y estadísticas. El SVG es determinista para la misma imagen y opciones; el informe incluye una duración medida que puede variar.
+La función no lee rutas, no escribe archivos ni ejecuta llamadas de red. Devuelve la salida solicitada (`result.svg` o `result.png`), trazos ordenados cuando corresponda, dimensiones, advertencias y estadísticas. El SVG es determinista para la misma imagen y opciones; el informe incluye una duración medida que puede variar.
 
 ## Funcionamiento y alcance
 
 La conversión separa tinta y fondo, extrae un esqueleto, reconstruye un grafo, agrupa continuaciones, estima anchuras, ajusta curvas y reduce desplazamientos entre trazos. Todo ello utiliza reglas generales: el motor no contiene regiones ni curvas específicas del unicornio.
 
-Está orientado a dibujos de líneas oscuras, de un color, sobre blanco o transparencia. Reconoce PNG y JPEG y aplica su orientación EXIF. Las imágenes multicolor se reducen a un color con una advertencia cuando se detectan tintas distintas. Los píxeles RGB ocultos bajo transparencia no se convierten en trazos.
+La capa `strokes` está orientada a dibujos de líneas oscuras sobre blanco o transparencia. Reconoce PNG y JPEG y aplica su orientación EXIF. Las imágenes multicolor se reducen a un color con una advertencia cuando se detectan tintas distintas. La capa opcional `colors` procesa ilustraciones de paleta plana; los píxeles RGB ocultos bajo transparencia no se convierten en trazos ni rellenos.
 
-El SVG contiene caminos con `fill="none"`, color explícito, grosor positivo y fondo transparente. El grosor es uniforme por camino; los cambios de anchura pueden aumentar la cantidad de caminos. Los puntos pequeños y los huecos se conservan mediante reglas de conectividad y límites geométricos.
+El SVG de trazos contiene caminos con `fill="none"`, color explícito, grosor positivo y fondo transparente. El grosor es uniforme por camino; los cambios de anchura pueden aumentar la cantidad de caminos. Los puntos pequeños y los huecos se conservan mediante reglas de conectividad y límites geométricos. La variante opcional de color en SVG utiliza rellenos y tiene un propósito distinto.
 
 El orden del dibujo es una aproximación geométrica por proximidad, no una identificación semántica de sus partes. Los cruces ambiguos y las zonas sólidas pueden requerir mejoras. Fotografías, recuperación de sombras existentes, texturas y conservación multicolor quedan fuera del trazado base. La generación opcional de nuevas sombras se describe arriba.
 
@@ -220,11 +289,13 @@ El orden del dibujo es una aproximación geométrica por proximidad, no una iden
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-Las 63 pruebas actuales cubren entradas inválidas, transparencia, color, JPEG, curvas, cruces, bucles, grosores, huecos, puntos, orden, determinismo, CLI y la imagen de referencia. Incluyen 17 pruebas de sombreado y 12 de pupilas circulares, contexto de ojos, brillos y límites de análisis. La regresión usa una representación geométrica de los trazos; la comprobación del SVG real se realiza además mediante Chromium y se conserva junto a las muestras.
+Las pruebas cubren entradas inválidas, transparencia, separación y exportación del color en PNG y SVG, JPEG, curvas, cruces, bucles, grosores, huecos, puntos, orden, determinismo, CLI, sombreado y pupilas. Algunas regresiones usan una representación geométrica de los trazos; las comprobaciones de SVG en Chromium se conservan junto a las muestras revisadas.
 
 - `examples/unicorn/unicorn.svg`: muestra previa generada con intervención del agente; el usuario confirmó que funciona en VideoScribe. Se conserva intacta.
 - `examples/unicorn/engine/`: resultado de la CLI automática, informe y revisión del renderizado.
 - `examples/engine-cases/`: segundo dibujo independiente y su conversión por la misma CLI.
+- `examples/referencias/fidel/`: imagen de referencia, trazos SVG y capa de color PNG para revisar juntos.
+- `examples/referencias/julio-cesar/`: ilustración cartoon generada, trazos SVG, color PNG, sombras independientes PNG y SVG e informes para la prueba en VideoScribe.
 
 La confirmación en VideoScribe de la muestra anterior no se traslada al nuevo archivo del motor. Su importación y animación permanecen pendientes de esa prueba real. Las comparaciones raster describen proximidad visual y no certifican por sí solas el comportamiento de la mano.
 

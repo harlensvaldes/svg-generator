@@ -20,6 +20,9 @@ class PreparedImage:
     color: str
     ink_luminance: float
     warnings: tuple[str, ...]
+    rgb: np.ndarray
+    alpha: np.ndarray
+    rgba: np.ndarray
 
 
 def prepare_image(image_bytes: bytes, options: TraceOptions) -> PreparedImage:
@@ -73,4 +76,5 @@ def prepare_image(image_bytes: bytes, options: TraceOptions) -> PreparedImage:
         notices = ("Multiple ink colors were reduced to one stroke color.",)
     height, width = mask.shape
     luminance = float(dominant @ np.array([0.299, 0.587, 0.114]))
-    return PreparedImage(width, height, mask, gray, color.lower(), luminance, notices)
+    return PreparedImage(width, height, mask, gray, color.lower(), luminance, notices,
+                         np.clip(np.rint(composite), 0, 255).astype(np.uint8), alpha, rgba)

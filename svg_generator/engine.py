@@ -6,10 +6,11 @@ from math import dist, isfinite
 from time import perf_counter
 
 from .image import prepare_image
+from .color_regions import color_layer, color_png
 from .models import ConversionError, Stroke, TraceOptions, TraceResult
 from .ordering import order_strokes
 from .pupils import reconstruct_pupils
-from .shadows import generate_shadows
+from .shadows import generate_shadows, render_shadow_png
 from .svg import serialize
 from .tracing import extract_strokes
 
@@ -44,6 +45,36 @@ def convert_image(image_bytes: bytes, options: TraceOptions | None = None) -> Tr
     if not isinstance(options, TraceOptions):
         raise ValueError("options must be a TraceOptions instance")
     prepared = prepare_image(image_bytes, options)
+    if options.layer == "colors":
+        if options.color_format == "png":
+            png, color_report = color_png(prepared, options.color_background)
+            svg = ""
+            color_warnings = ["Dark neutral outlines are omitted from the PNG."]
+        else:
+            svg, color_report = color_layer(prepared, options.color_count, options.color_background)
+            png = None
+            color_warnings = ["Color regions are quantized; dark neutral outlines are omitted."]
+        if color_report["background"]["status"] == "undetected":
+            color_warnings.append("Background could not be identified reliably; all visible regions were retained.")
+        report = {
+            "engine_version": "0.3.0",
+            "output_mode": "colors_only",
+            "source_sha256": hashlib.sha256(image_bytes).hexdigest(),
+            "width": prepared.width, "height": prepared.height,
+            "path_count": color_report.get("region_path_count", 0),
+            "drawing_path_count": color_report.get("region_path_count", 0),
+            "shadow_path_count": 0,
+            "colors": color_report,
+            "elapsed_ms": round((perf_counter() - started) * 1000, 3),
+            "options": asdict(options),
+            "warnings": color_warnings,
+            "videoscribe": "Import and animation in VideoScribe pending for this generated file.",
+        }
+        if png is not None:
+            report["png_sha256"] = hashlib.sha256(png).hexdigest()
+        else:
+            report["svg_sha256"] = hashlib.sha256(svg.encode("utf-8")).hexdigest()
+        return TraceResult(svg, (), prepared.width, prepared.height, report, tuple(report["warnings"]), png=png)
     pupil_result = None
     tracing_image = prepared
     if options.pupils == "circles" and not options.shadows_only:
@@ -81,12 +112,17 @@ def convert_image(image_bytes: bytes, options: TraceOptions | None = None) -> Tr
     # Paint the disc/highlight pairs last so independent shadow hatching cannot
     # cover their white highlights. Shadow geometry itself stays unchanged.
     strokes += pupil_strokes
-    svg = serialize(strokes, prepared.width, prepared.height, options.simplify_tolerance)
+    if options.shadows_only and options.shadow_format == "png":
+        png, scale = render_shadow_png(shadow_strokes, prepared.width, prepared.height, options.shadow_color)
+        svg = ""
+        shadow_report["png_supersampling"] = scale
+    else:
+        png = None
+        svg = serialize(strokes, prepared.width, prepared.height, options.simplify_tolerance)
     report = {
-        "engine_version": "0.2.0",
+        "engine_version": "0.3.0",
         "output_mode": "shadows_only" if options.shadows_only else "drawing_and_shadows" if options.shadows else "drawing",
         "source_sha256": hashlib.sha256(image_bytes).hexdigest(),
-        "svg_sha256": hashlib.sha256(svg.encode("utf-8")).hexdigest(),
         "width": prepared.width, "height": prepared.height,
         "ink_pixels": int(prepared.mask.sum()), "path_count": len(strokes),
         "drawing_path_count": drawing_path_count, "shadow_path_count": len(shadow_strokes),
@@ -103,4 +139,8 @@ def convert_image(image_bytes: bytes, options: TraceOptions | None = None) -> Tr
         "options": asdict(options), "warnings": notices,
         "videoscribe": "Import and animation in VideoScribe pending for this generated file.",
     }
-    return TraceResult(svg, strokes, prepared.width, prepared.height, report, tuple(notices), shadow_strokes)
+    if png is None:
+        report["svg_sha256"] = hashlib.sha256(svg.encode("utf-8")).hexdigest()
+    else:
+        report["png_sha256"] = hashlib.sha256(png).hexdigest()
+    return TraceResult(svg, strokes, prepared.width, prepared.height, report, tuple(notices), shadow_strokes, png)

@@ -35,6 +35,47 @@ def circle(size=200):
 
 
 class ShadowTests(unittest.TestCase):
+    def test_shadow_png_is_transparent_and_preserves_hatch_geometry(self):
+        data = image_bytes(circle())
+        vector = convert_image(data, TraceOptions(shadows_only=True, shadow_color="#456789"))
+        raster = convert_image(data, TraceOptions(shadows_only=True, shadow_color="#456789", shadow_format="png"))
+        self.assertEqual(raster.strokes, vector.strokes)
+        self.assertEqual(raster.svg, "")
+        self.assertEqual(raster.report["png_sha256"], hashlib.sha256(raster.png).hexdigest())
+        self.assertNotIn("svg_sha256", raster.report)
+        with Image.open(io.BytesIO(raster.png)) as image:
+            self.assertEqual(image.size, (200, 200))
+            self.assertEqual(image.mode, "RGBA")
+            self.assertEqual(image.getpixel((0, 0))[3], 0)
+            rgba = np.asarray(image)
+            self.assertGreater(np.count_nonzero(rgba[..., 3]), 0)
+            self.assertTrue(np.all(rgba[rgba[..., 3] > 0, :3] == [69, 103, 137]))
+
+    def test_empty_shadow_png_is_transparent(self):
+        result = convert_image(image_bytes(circle()), TraceOptions(shadows_only=True, shadow_strength=0, shadow_format="png"))
+        with Image.open(io.BytesIO(result.png)) as image:
+            self.assertIsNone(image.getchannel("A").getbbox())
+        self.assertEqual(result.report["shadow_path_count"], 0)
+
+    def test_cli_infers_shadow_png_and_rejects_drawing_png(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source, destination, report = root/"input.png", root/"output.png", root/"report.json"
+            source.write_bytes(image_bytes(circle()))
+            command = [sys.executable, "-m", "svg_generator", str(source), "-o", str(destination),
+                       "--report", str(report), "--shadows-only"]
+            completed = subprocess.run(command, capture_output=True, text=True)
+            self.assertEqual(completed.returncode, 0, completed.stderr)
+            with Image.open(destination) as image:
+                self.assertEqual(image.size, (200, 200))
+                self.assertIsNotNone(image.getchannel("A").getbbox())
+            stats = json.loads(report.read_text(encoding="utf-8"))
+            self.assertEqual(stats["options"]["shadow_format"], "png")
+            self.assertEqual(stats["png_sha256"], hashlib.sha256(destination.read_bytes()).hexdigest())
+            failed = subprocess.run([sys.executable, "-m", "svg_generator", str(source), "-o", str(destination)],
+                                    capture_output=True, text=True)
+            self.assertNotEqual(failed.returncode, 0)
+
     def test_shadows_only_exports_exact_shadow_layer_without_drawing(self):
         data = image_bytes(circle())
         combined = convert_image(data, TraceOptions(shadows=True))

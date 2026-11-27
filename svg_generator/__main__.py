@@ -19,14 +19,14 @@ def _write_outputs(outputs):
     pending, committed, backups = [], [], {}
     preserve_backups = False
     try:
-        for destination, text in outputs:
+        for destination, content in outputs:
             if destination.exists() and not destination.is_file():
                 raise ConversionError(f"Output destination is not a file: {destination}")
             destination.parent.mkdir(parents=True, exist_ok=True)
-            with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", newline="\n", dir=destination.parent,
+            with tempfile.NamedTemporaryFile(mode="wb", dir=destination.parent,
                                              prefix=f".{destination.name}.", suffix=".tmp", delete=False) as stream:
                 pending.append((Path(stream.name), destination))
-                stream.write(text)
+                stream.write(content.encode("utf-8") if isinstance(content, str) else content)
         for _, destination in pending:
             if destination.exists():
                 with tempfile.NamedTemporaryFile(dir=destination.parent, prefix=f".{destination.name}.", suffix=".bak", delete=False) as stream:
@@ -63,7 +63,7 @@ def _write_outputs(outputs):
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Convert a line drawing to centerline SVG for VideoScribe.")
     parser.add_argument("input", type=Path, help="PNG or JPEG line drawing")
-    parser.add_argument("--output", "-o", type=Path, required=True, help="SVG destination")
+    parser.add_argument("--output", "-o", type=Path, required=True, help="SVG destination, or PNG for colors or shadows-only")
     parser.add_argument("--report", type=Path, help="Optional JSON conversion report")
     parser.add_argument("--threshold", type=int, help="Ink threshold, 0-255 (automatic by default)")
     parser.add_argument("--stroke-color", help="Override output color, e.g. #183449")
@@ -72,9 +72,19 @@ def main(argv=None):
     parser.add_argument("--max-pixels", type=int, default=16_000_000, help="Maximum decoded image pixels")
     parser.add_argument("--pupils", choices=("trace", "circles"), default="trace",
                         help="Trace pupils normally or reconstruct detected pupils as circles with white highlights")
+    parser.add_argument("--layer", choices=("strokes", "colors"), default="strokes",
+                        help="Export animated centerline strokes or fill-only color regions")
+    parser.add_argument("--color-count", type=int, default=32,
+                        help="Maximum palette colors for --layer colors (2-256)")
+    parser.add_argument("--color-background", choices=("auto", "keep"), default="auto",
+                        help="Remove a uniform border background and keep main objects, or retain all visible pixels")
+    parser.add_argument("--color-format", choices=("svg", "png"),
+                        help="Color output format (inferred from output extension if omitted)")
     parser.add_argument("--shadows", action="store_true", help="Append experimental geometric shadow hatching")
     parser.add_argument("--shadows-only", action="store_true",
                         help="Export only shadow hatching, without drawing contours (implies shadows)")
+    parser.add_argument("--shadow-format", choices=("svg", "png"),
+                        help="Format for --shadows-only (inferred from output extension if omitted)")
     parser.add_argument("--shadow-color", default="#333333", help="Shadow stroke color (six-digit hex)")
     parser.add_argument("--shadow-spacing", type=float, default=6.0, help="Hatch spacing in source pixels")
     parser.add_argument("--shadow-strength", type=float, default=0.65, help="Shadow strength, 0-1")
@@ -84,6 +94,17 @@ def main(argv=None):
                         help="Light elevation above drawing plane, greater than 0 and at most 90")
     args = parser.parse_args(argv)
     try:
+        color_format = args.color_format or ("png" if args.layer == "colors" and args.output.suffix.lower() == ".png" else "svg")
+        shadow_format = args.shadow_format or ("png" if args.shadows_only and args.output.suffix.lower() == ".png" else "svg")
+        if args.shadow_format and not args.shadows_only:
+            raise ConversionError("--shadow-format requires --shadows-only")
+        if args.layer == "strokes" and (args.color_format == "png" or (args.output.suffix.lower() == ".png" and not args.shadows_only)):
+            raise ConversionError("PNG output requires --layer colors or --shadows-only")
+        expected_suffix = "." + color_format
+        if args.layer == "colors" and args.output.suffix.lower() != expected_suffix:
+            raise ConversionError(f"Color output must use the {expected_suffix} extension")
+        if args.shadows_only and args.output.suffix.lower() != "." + shadow_format:
+            raise ConversionError(f"Shadow output must use the .{shadow_format} extension")
         paths = [args.input, args.output] + ([args.report] if args.report else [])
         for index, path in enumerate(paths):
             for other in paths[index + 1:]:
@@ -94,16 +115,21 @@ def main(argv=None):
                 raise ConversionError(f"Output destination is not a file: {destination}")
         options = TraceOptions(threshold=args.threshold, stroke_color=args.stroke_color,
                                stroke_width=args.stroke_width, simplify_tolerance=args.simplify_tolerance,
-                               max_pixels=args.max_pixels, pupils=args.pupils, shadows=args.shadows, shadows_only=args.shadows_only,
+                               max_pixels=args.max_pixels, pupils=args.pupils, layer=args.layer, color_count=args.color_count,
+                               color_background=args.color_background,
+                               color_format=color_format,
+                               shadow_format=shadow_format,
+                               shadows=args.shadows, shadows_only=args.shadows_only,
                                shadow_color=args.shadow_color, shadow_spacing=args.shadow_spacing,
                                shadow_strength=args.shadow_strength, shadow_light_angle=args.shadow_light_angle,
                                shadow_light_elevation=args.shadow_light_elevation)
         result = convert_image(args.input.read_bytes(), options)
-        outputs = [(args.output, result.svg)]
+        outputs = [(args.output, result.png if result.png is not None else result.svg)]
         if args.report:
             outputs.append((args.report, json.dumps(result.report, indent=2, ensure_ascii=False) + "\n"))
         _write_outputs(outputs)
-        print(f"Generated {args.output}: {len(result.strokes)} paths in {result.report['elapsed_ms']:.1f} ms")
+        detail = f"{len(result.png)} bytes" if result.png is not None else f"{result.report['path_count']} paths"
+        print(f"Generated {args.output}: {detail} in {result.report['elapsed_ms']:.1f} ms")
         for notice in result.warnings:
             print(f"Warning: {notice}", file=sys.stderr)
         return 0

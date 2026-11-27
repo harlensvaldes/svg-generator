@@ -1,0 +1,80 @@
+{
+  "engine_version": "0.3.0",
+  "output_mode": "colors_only",
+  "source_sha256": "89cb21ad41564260ab48df55ffc69ccf3f87c2deace01685ec9b171f76744734",
+  "svg_sha256": "76181ad6a905fe7a904ffb5d5cc0942c943a158e627de178d2714224a5c827d3",
+  "width": 1219,
+  "height": 1290,
+  "path_count": 26,
+  "drawing_path_count": 26,
+  "shadow_path_count": 0,
+  "colors": {
+    "method": "median-cut-regions-v1",
+    "palette_limit": 32,
+    "region_path_count": 26,
+    "colors": [
+      "#ffffff",
+      "#fcc789",
+      "#5c6c30",
+      "#fdf8f4",
+      "#59692d",
+      "#776b6a",
+      "#5a6a2e",
+      "#5b6a2e",
+      "#796c6b",
+      "#5c6b2f",
+      "#5b6b2f",
+      "#5d6c2f",
+      "#fdca8b",
+      "#303225",
+      "#786c6a",
+      "#5b6b2e",
+      "#fcc584",
+      "#5c6b2e",
+      "#635631",
+      "#af9974",
+      "#6f6a58",
+      "#606c37",
+      "#5f713a",
+      "#f7d9a8",
+      "#61673e",
+      "#fcd6aa"
+    ],
+    "omitted_dark_pixels": 148665,
+    "background": {
+      "status": "detected",
+      "background_rgb": [
+        148.0,
+        219.0,
+        252.0
+      ],
+      "components_kept": 1,
+      "background_pixels": 792092,
+      "foreground_pixels": 729107
+    },
+    "line_art": "dark neutral pixels omitted; dark gray and black fills may also be omitted"
+  },
+  "elapsed_ms": 24401.195,
+  "options": {
+    "threshold": null,
+    "stroke_color": null,
+    "stroke_width": null,
+    "simplify_tolerance": 0.65,
+    "max_pixels": 16000000,
+    "shadows": false,
+    "shadow_color": "#333333",
+    "shadow_spacing": 6.0,
+    "shadow_strength": 0.65,
+    "shadow_light_angle": 225.0,
+    "shadow_light_elevation": 45.0,
+    "shadows_only": false,
+    "pupils": "trace",
+    "layer": "colors",
+    "color_count": 32,
+    "color_background": "auto"
+  },
+  "warnings": [
+    "Color regions are quantized; dark neutral outlines are omitted."
+  ],
+  "videoscribe": "Import and animation in VideoScribe pending for this generated file."
+}

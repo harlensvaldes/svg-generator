@@ -25,10 +25,31 @@ class TraceOptions:
     shadow_light_elevation: float = 45.0
     shadows_only: bool = False
     pupils: str = "trace"
+    layer: str = "strokes"
+    color_count: int = 32
+    color_background: str = "auto"
+    color_format: str = "svg"
+    shadow_format: str = "svg"
 
     def __post_init__(self):
         if self.pupils not in ("trace", "circles"):
             raise ValueError("pupils must be 'trace' or 'circles'")
+        if self.layer not in ("strokes", "colors"):
+            raise ValueError("layer must be 'strokes' or 'colors'")
+        if type(self.color_count) is not int or not 2 <= self.color_count <= 256:
+            raise ValueError("color_count must be an integer between 2 and 256")
+        if self.color_background not in ("auto", "keep"):
+            raise ValueError("color_background must be 'auto' or 'keep'")
+        if self.color_format not in ("svg", "png"):
+            raise ValueError("color_format must be 'svg' or 'png'")
+        if self.layer != "colors" and self.color_format != "svg":
+            raise ValueError("PNG output requires the colors layer")
+        if self.shadow_format not in ("svg", "png"):
+            raise ValueError("shadow_format must be 'svg' or 'png'")
+        if self.shadow_format == "png" and (self.layer != "strokes" or not self.shadows_only):
+            raise ValueError("shadow PNG requires shadows_only=True")
+        if self.layer == "colors" and (self.shadows or self.shadows_only or self.pupils != "trace"):
+            raise ValueError("the colors layer cannot be combined with shadows or circular pupils")
         if self.threshold is not None and (
             type(self.threshold) is not int or not 0 <= self.threshold <= 255
         ):
@@ -103,3 +124,4 @@ class TraceResult:
     report: dict
     warnings: tuple[str, ...]
     shadow_strokes: tuple[Stroke, ...] = ()
+    png: bytes | None = None

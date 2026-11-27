@@ -5,9 +5,11 @@ assumption, not semantic reconstruction or a physical depth estimate.
 """
 
 from dataclasses import dataclass, replace
+import io
 import math
 
 import numpy as np
+from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
 
 from .models import Stroke
@@ -23,6 +25,29 @@ class ShadowResult:
     strokes: tuple[Stroke, ...]
     report: dict
     warnings: tuple[str, ...]
+
+
+def render_shadow_png(strokes, width, height, color):
+    """Rasterize independent hatch strokes with antialiased transparent edges."""
+    # Limit the supersampled mask to 64 million pixels for large source images.
+    scale = max(1, min(4, int(math.sqrt(64_000_000 / (width * height)))))
+    mask = Image.new("L", (width * scale, height * scale), 0)
+    draw = ImageDraw.Draw(mask)
+    for stroke in strokes:
+        points = [(round(x * scale), round(y * scale)) for x, y in stroke.points]
+        line_width = max(1, round(stroke.width * scale))
+        draw.line(points, fill=255, width=line_width, joint="curve")
+        radius = line_width / 2
+        for x, y in (points[0], points[-1]):
+            draw.ellipse((round(x-radius), round(y-radius), round(x+radius), round(y+radius)), fill=255)
+    if scale > 1:
+        mask = mask.resize((width, height), Image.Resampling.LANCZOS)
+    rgb = tuple(int(color[i:i+2], 16) for i in (1, 3, 5))
+    image = Image.new("RGBA", (width, height), (*rgb, 0))
+    image.putalpha(mask)
+    output = io.BytesIO()
+    image.save(output, format="PNG", optimize=True)
+    return output.getvalue(), scale
 
 
 def _relief_shade(region, options):
