@@ -13,9 +13,23 @@ py -3.12 -m venv .venv
 
 El entorno queda excluido de Git. También puede instalarse el mismo archivo con `uv pip install --python .venv/Scripts/python.exe -r requirements.txt`.
 
-## Convertir una imagen
+## Interfaz de línea de comandos
 
-Desde la raíz del proyecto:
+Ejecuta los comandos desde la raíz del proyecto. La CLI recibe una imagen PNG o
+JPEG y requiere una ruta para el SVG:
+
+```powershell
+.\.venv\Scripts\python.exe -m svg_generator ENTRADA --output SALIDA.svg [opciones]
+```
+
+Si el entorno está activado con `.\.venv\Scripts\Activate.ps1`, puedes sustituir
+`.\.venv\Scripts\python.exe` por `python`. Para consultar la ayuda integrada:
+
+```powershell
+.\.venv\Scripts\python.exe -m svg_generator --help
+```
+
+Conversión básica con informe opcional:
 
 ```powershell
 .\.venv\Scripts\python.exe -m svg_generator imagen.png --output resultado.svg --report resultado.json
@@ -27,23 +41,64 @@ Ejemplo reproducible con la imagen de referencia:
 .\.venv\Scripts\python.exe -m svg_generator tests/fixtures/unicorn.png --output examples/unicorn/engine/unicorn-python.svg --report examples/unicorn/engine/conversion.json
 ```
 
-Opciones disponibles con `--help`:
+### Referencia completa
 
-| Opción | Efecto |
-| --- | --- |
-| `--threshold 150` | Umbral explícito entre 0 y 255; por defecto se estima. |
-| `--stroke-color '#000000'` | Cambia el color; por defecto se conserva un color representativo de la tinta. |
-| `--stroke-width 4` | Usa un grosor fijo; por defecto se estima localmente. |
-| `--simplify-tolerance 0.65` | Tolerancia de simplificación y ajuste de curvas, en píxeles. |
-| `--max-pixels 16000000` | Límite de píxeles de la imagen decodificada. |
-| `--pupils circles` | Reconstruye pupilas detectadas como discos circulares con su brillo blanco. El valor predeterminado es `trace`. |
+| Argumento u opción | Valores y efecto | Valor predeterminado |
+| --- | --- | --- |
+| `ENTRADA` | Ruta posicional de la imagen PNG o JPEG. Obligatoria. | Ninguno. |
+| `--output RUTA`, `-o RUTA` | Ruta del SVG de salida. Obligatoria. | Ninguno. |
+| `--report RUTA` | Escribe un informe JSON con opciones, recuentos, métricas y advertencias de la conversión. | No se escribe informe. |
+| `-h`, `--help` | Muestra la ayuda y termina sin convertir. | — |
+| `--threshold ENTERO` | Umbral de separación de tinta, entre 0 y 255 inclusive. | Estimación automática. |
+| `--stroke-color COLOR` | Color de los trazos, en hexadecimal de seis dígitos, por ejemplo `'#183449'`. | Color representativo de la tinta. |
+| `--stroke-width NÚMERO` | Grosor fijo de los trazos, finito y mayor que 0. | Estimación local. |
+| `--simplify-tolerance NÚMERO` | Tolerancia de simplificación y ajuste de curvas, en píxeles; número finito mayor o igual que 0. | `0.65`. |
+| `--max-pixels ENTERO` | Número máximo de píxeles de la imagen decodificada; entero positivo. | `16000000`. |
+| `--pupils {trace,circles}` | `trace` usa el trazado normal; `circles` reconstruye las pupilas detectadas como discos circulares con brillo blanco. | `trace`. |
+| `--shadows` | Añade sombreado geométrico experimental al dibujo. | Desactivado. |
+| `--shadows-only` | Exporta solo el rayado; activa el sombreado e incluye únicamente sombras, sin contornos ni fondo. | Desactivado. |
+| `--shadow-color COLOR` | Color del rayado, en hexadecimal de seis dígitos. | `'#333333'`. |
+| `--shadow-spacing NÚMERO` | Separación entre líneas de sombreado, en píxeles de la imagen original; número finito mayor que 0. | `6.0`. |
+| `--shadow-strength NÚMERO` | Intensidad del sombreado, entre 0 y 1 inclusive; con 0 no se generan sombras. | `0.65`. |
+| `--shadow-light-angle NÚMERO` | Dirección de la luz en grados; número finito. `0` apunta a la derecha, `90` abajo, `180` a la izquierda y `270` arriba. | `225.0`. |
+| `--shadow-light-elevation NÚMERO` | Elevación de la luz sobre el plano, en grados; número finito mayor que 0 y hasta 90 inclusive. | `45.0`. |
+
+En PowerShell, escribe los colores entre comillas para que `#` no comience un
+comentario. Pon también entre comillas las rutas que contengan espacios. Las
+opciones de sombras solo afectan al resultado cuando se activa `--shadows` o
+`--shadows-only`; esta última prevalece si se indican ambas. La opción
+`--pupils circles` no se ejecuta en el modo `--shadows-only`.
+
+Ejemplo con parámetros de trazado explícitos:
+
+```powershell
+.\.venv\Scripts\python.exe -m svg_generator "mi dibujo.png" -o "salida/dibujo.svg" --report "salida/dibujo.json" --threshold 150 --stroke-color '#183449' --stroke-width 4 --simplify-tolerance 0.65 --max-pixels 16000000
+```
+
+Se crean los directorios de salida necesarios. La entrada, el SVG y el informe
+deben ser archivos distintos. Si ya existe un archivo de salida, se reemplaza;
+los archivos temporales y las copias de recuperación protegen frente a fallos
+durante la escritura. Al finalizar se muestra la ruta, el número de trazos y el
+tiempo; las advertencias se escriben en la salida de error. El código de salida
+es `0` si la conversión termina correctamente y `2` ante errores de argumentos o
+conversión. El JSON permite revisar, entre otros campos, `options`, `warnings`,
+`path_count`, `pupils` y `shadows`.
+
+## Imágenes de referencia y resultados
+
+Los archivos aportados y sus resultados se agrupan por imagen en
+`examples/referencias/`: `arabe/`, `borracho/`, `designer/`, `dino/`,
+`indiana/` y `perrito/`. La referencia visual de rayado está en `sombreado/`.
+En `designer/`, `resultado.svg` corresponde a `Designer.png`; en `indiana/`,
+`resultado.json` describe `indiana.svg`. Los ejemplos de revisión y sus informes
+siguen en `examples/diagnostics/` y `examples/shadows/`.
 
 ## Pupilas circulares
 
 Para regularizar las pupilas pequeñas y conservar sus brillos:
 
 ```powershell
-.\.venv\Scripts\python.exe -m svg_generator indiana.jpg -o indiana-circulos.svg --pupils circles
+.\.venv\Scripts\python.exe -m svg_generator examples/referencias/indiana/indiana.jpg -o examples/referencias/indiana/indiana-circulos.svg --pupils circles
 ```
 
 También puede combinarse con `--shadows`. En Python se activa mediante
@@ -73,13 +128,13 @@ animación en VideoScribe permanecen pendientes para esos archivos exactos.
 
 ## Sombras opcionales
 
-`--shadows` añade rayado fino y oscuro inspirado en `sombreado.png`. El cálculo
+`--shadows` añade rayado fino y oscuro inspirado en `examples/referencias/sombreado/sombreado.png`. El cálculo
 de sombras es una etapa independiente: conserva los caminos `stroke-*` del dibujo,
 incluidos su orden, color y grosor, y añade después caminos `shadow-*`.
 Sin esta opción, el SVG conserva exactamente el comportamiento anterior.
 
 ```powershell
-.\.venv\Scripts\python.exe -m svg_generator Designer.png -o examples/shadows/designer-shadows.svg --shadows --report examples/shadows/designer-shadows.json
+.\.venv\Scripts\python.exe -m svg_generator examples/referencias/designer/Designer.png -o examples/shadows/designer-shadows.svg --shadows --report examples/shadows/designer-shadows.json
 ```
 
 | Opción | Efecto |

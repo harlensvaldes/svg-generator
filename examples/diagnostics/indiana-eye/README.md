@@ -1,9 +1,9 @@
 # Pupila pequena: causa y reconstruccion circular
 
-Entrada del usuario: `indiana.jpg`, 1376 x 768, SHA-256
+Entrada del usuario: `examples/referencias/indiana/indiana.jpg`, 1376 x 768, SHA-256
 `77bf3e5d29c20f53cad9351b8487aeec2cf50e3ffb6bc91c75120cf1126de28e`.
 
-La conversion predeterminada reproduce exactamente `indi-ns.svg`. El ojo pequeno
+La conversion predeterminada reproduce exactamente `indiana-default.svg` en esta carpeta. El ojo pequeno
 contiene una pupila de 11 x 13 pixeles. El limite escalar para proteger blancos
 reduce dos recorridos a unos 2 px y los deja como aro.
 
@@ -15,7 +15,7 @@ de causa, no una configuracion de produccion ni una correccion global.
 La opcion nueva se reproduce con:
 
 ```powershell
-.\.venv\Scripts\python.exe -m svg_generator indiana.jpg -o examples/diagnostics/indiana-eye/indiana-circular-pupils.svg --pupils circles --report examples/diagnostics/indiana-eye/circular-pupils.json
+.\.venv\Scripts\python.exe -m svg_generator examples/referencias/indiana/indiana.jpg -o examples/diagnostics/indiana-eye/indiana-circular-pupils.svg --pupils circles --report examples/diagnostics/indiana-eye/circular-pupils.json
 ```
 
 - `indiana-circular-pupils.svg`: dibujo completo, dos pupilas circulares y dos brillos.

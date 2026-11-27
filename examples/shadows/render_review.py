@@ -51,7 +51,7 @@ def main():
     combined = ET.fromstring(source.read_text(encoding="utf-8"))
     observations["drawing_paths_unchanged"] = (
         [p.attrib for p in drawing] == [p.attrib for p in list(combined)[:len(drawing)]])
-    original = Image.open("Designer.png").convert("L")
+    original = Image.open("examples/referencias/designer/Designer.png").convert("L")
     shadows = Image.open(root / "designer-shadows-only.png").convert("L")
     overlap = sum(a < 128 and b < 245 for a, b in zip(original.tobytes(), shadows.tobytes()))
     observations["shadow_pixels_over_source_dark_ink"] = overlap
@@ -60,7 +60,7 @@ def main():
     canvas = Image.new("RGB", (1536, 820), "#f2f4f6")
     draw = ImageDraw.Draw(canvas)
     for i, (label, filename) in enumerate((
-        ("Original", Path("Designer.png")),
+        ("Original", Path("examples/referencias/designer/Designer.png")),
         ("Motor: dibujo", root / "designer-drawing.png"),
         ("Motor: dibujo + sombras", root / "designer-shadows.png"),
     )):

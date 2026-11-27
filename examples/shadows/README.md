@@ -1,13 +1,13 @@
 # Prueba de sombreado opcional
 
-Entrada: `Designer.png`, 1024 x 1536, SHA-256
+Entrada: `examples/referencias/designer/Designer.png`, 1024 x 1536, SHA-256
 `2ed3a957db78fdb3b2f66d40940ea93f41dccef55cb54f59c2bf59138c7a021a`.
-Estilo: rayado fino oscuro de `sombreado.png`; se usa como referencia visual,
+Estilo: rayado fino oscuro de `examples/referencias/sombreado/sombreado.png`; se usa como referencia visual,
 no como entrada para añadir mas sombras al dinosaurio ya sombreado.
 
 ```powershell
-.\.venv\Scripts\python.exe -m svg_generator Designer.png -o examples/shadows/designer-drawing.svg --report examples/shadows/designer-drawing.json
-.\.venv\Scripts\python.exe -m svg_generator Designer.png -o examples/shadows/designer-shadows.svg --report examples/shadows/designer-shadows.json --shadows
+.\.venv\Scripts\python.exe -m svg_generator examples/referencias/designer/Designer.png -o examples/shadows/designer-drawing.svg --report examples/shadows/designer-drawing.json
+.\.venv\Scripts\python.exe -m svg_generator examples/referencias/designer/Designer.png -o examples/shadows/designer-shadows.svg --report examples/shadows/designer-shadows.json --shadows
 ```
 
 - `designer-drawing.svg`: 1016 trazos del motor sin sombras.
