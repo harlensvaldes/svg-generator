@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Trazo Studio — tu dibujo, en movimiento</title>
+  <link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/extras.css">
+</head>
+<body>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-4 4 4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+ <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12m-4-4 4 4 4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></symbol>
+ <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></symbol>
+ <symbol id="i-magic" viewBox="0 0 24 24"><path d="m4 20 12-12 3 3L7 23 4 20ZM17 2v3m-2-1.5h4M4 4v4M2 6h4m15 8v4m-2-2h4"/></symbol>
+ <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m4 18 5-5 3 3 3-4 5 6"/></symbol>
+ <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+ <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16M8 4v6m8 4v6"/></symbol>
+ <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+ <symbol id="i-minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+ <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z"/></symbol>
+</svg>
+<header class="topbar">
+ <div class="brand"><div class="brand-mark"><svg><use href="#i-spark"/></svg></div><div><strong>trazo<span>studio</span></strong><small>EL ESTUDIO DE TU DIBUJO</small></div></div>
+ <div class="top-divider"></div><div class="project"><span>ESPACIO DE TRABAJO</span><strong id="project-name">Sin título</strong></div>
+ <div class="top-actions"><span class="local-label"><span></span> Estudio local</span><button class="button ghost" id="open-top"><svg><use href="#i-upload"/></svg>Abrir imagen</button><button class="button export" id="download-all" disabled><svg><use href="#i-download"/></svg>Exportar capas</button></div>
+</header>
+<main class="workspace">
+ <aside class="rail" aria-label="Herramientas"><button class="rail-button active" title="Estudio" aria-label="Estudio"><svg><use href="#i-layers"/></svg></button><button class="rail-button" id="open-rail" title="Abrir imagen" aria-label="Abrir imagen"><svg><use href="#i-image"/></svg></button><div class="rail-bottom"><span class="rail-dot">?</span></div></aside>
+ <section class="left-panel">
+  <div class="panel-heading"><div><span class="eyebrow">TU PROYECTO</span><h2>Imagen original</h2></div><svg class="muted-icon"><use href="#i-image"/></svg></div>
+  <button class="source-card" id="source-card" aria-label="Cambiar imagen"><div class="source-thumb"><img id="source-thumb" alt="Vista de la imagen original"></div><div class="source-info"><strong id="source-name">Julio César</strong><span id="source-meta">Imagen de ejemplo</span></div><svg><use href="#i-chevron"/></svg></button>
+  <button class="change-source" id="open-side"><svg><use href="#i-upload"/></svg> Cambiar imagen</button>
+  <div class="panel-rule"></div>
+  <div class="panel-heading layer-heading"><div><span class="eyebrow">COMPOSICIÓN</span><h2>Capas</h2></div><span class="counter" id="layer-count">01</span></div>
+  <div class="layer-list" id="layer-list">
+   <div class="layer selected" data-layer="original"><div class="layer-icon original-icon"><svg><use href="#i-image"/></svg></div><div><strong>Original</strong><span>Imagen de referencia</span></div><button class="eye on" data-toggle="original" aria-label="Ocultar original" aria-pressed="true"><svg><use href="#i-eye"/></svg></button></div>
+   <div class="layer unavailable" data-layer="strokes"><div class="layer-icon stroke-icon"><span>〰</span></div><div><strong>Trazos</strong><span>SVG animable</span></div><button class="eye" data-toggle="strokes" aria-label="Mostrar trazos" aria-pressed="false" disabled><svg><use href="#i-eye"/></svg></button></div>
+   <div class="layer unavailable" data-layer="color"><div class="layer-icon color-icon"><span>◒</span></div><div><strong>Color</strong><span>PNG transparente</span></div><button class="eye" data-toggle="color" aria-label="Mostrar color" aria-pressed="false" disabled><svg><use href="#i-eye"/></svg></button></div>
+   <div class="layer unavailable" data-layer="shadows"><div class="layer-icon shadow-icon"><span>▨</span></div><div><strong>Sombras</strong><span>PNG transparente</span></div><button class="eye" data-toggle="shadows" aria-label="Mostrar sombras" aria-pressed="false" disabled><svg><use href="#i-eye"/></svg></button></div>
+  </div>
+  <div class="left-note"><span class="note-icon">✦</span><div><strong>De imagen a movimiento</strong><p>Genera trazos listos para animar y crea tu composición por capas.</p></div></div>
+ </section>
+ <section class="canvas-section">
+  <div class="canvas-header"><div><div class="breadcrumb">ESTUDIO <span>/</span> <b>LIENZO</b></div><h1>Tu dibujo, <em>en movimiento.</em></h1><p>Un espacio para crear, ajustar y dar vida a tus imágenes.</p></div><div class="canvas-status"><span></span><span id="status-label">Listo para crear</span></div></div>
+  <div class="canvas-toolbar"><div class="tabs"><button class="tab active" data-view="original">Original</button><button class="tab" data-view="result" disabled>Resultado</button></div><div class="toolbar-right"><span id="canvas-dimensions">—</span><span class="toolbar-separator"></span><span>Fondo</span><button id="background-toggle" class="checker-button" title="Cambiar fondo" aria-label="Cambiar fondo"></button></div></div>
+  <div class="canvas-area" id="drop-zone"><div class="artboard" id="artboard"><img id="view-original" class="canvas-layer" alt="Imagen original"><img id="view-color" class="canvas-layer hidden" alt="Capa de color"><img id="view-shadows" class="canvas-layer hidden" alt="Capa de sombras"><img id="view-strokes" class="canvas-layer hidden" alt="Capa de trazos"></div><div class="drop-hint" id="drop-hint">Suelta una imagen para comenzar</div></div>
+  <div class="canvas-footer"><span><span class="footer-dot"></span> <span id="footer-text">Imagen de ejemplo · lista para generar</span></span><div class="zoom-controls"><button id="zoom-out" aria-label="Reducir zoom"><svg><use href="#i-minus"/></svg></button><span id="zoom-label">100%</span><button id="zoom-in" aria-label="Aumentar zoom"><svg><use href="#i-plus"/></svg></button><span class="toolbar-separator"></span><button id="zoom-fit" class="fit-button">Ajustar</button></div></div>
+ </section>
+ <aside class="settings-panel">
+  <div class="panel-heading settings-title"><div><span class="eyebrow">HAZLO TUYO</span><h2>Configuración</h2><p>Ajusta tu resultado antes de exportar.</p></div><svg class="muted-icon"><use href="#i-sliders"/></svg></div>
+  <div class="setting-section"><div class="section-title"><div class="setting-icon">✎</div><div><strong>Trazos</strong><span>Define el dibujo animable</span></div><span class="chev">⌄</span></div>
+   <label for="threshold">Umbral de tinta <span id="threshold-value">Automático</span></label><input type="range" id="threshold" min="0" max="255" value="55"><div class="range-labels"><span>Más limpio</span><span>Más detalle</span></div><label class="check-row"><input type="checkbox" id="auto-threshold" checked><span>Detección automática</span></label>
+   <label for="stroke-width">Grosor del trazo <span>Automático</span></label><select id="stroke-width"><option value="">Estimación automática</option><option value="1">Fino · 1 px</option><option value="2">Medio · 2 px</option><option value="4">Grueso · 4 px</option></select>
+   <label for="pupils">Tratamiento de pupilas</label><select id="pupils"><option value="trace">Trazado original</option><option value="circles">Pupilas circulares</option></select>
+  </div>
+  <div class="setting-section color-section"><div class="section-title"><div class="setting-icon color-setting">◒</div><div><strong>Color</strong><span>Capa independiente en PNG</span></div><span class="enabled-tag">INCLUIDO</span></div><p>Se intentará aislar el personaje y eliminar el fondo.</p></div>
+  <div class="setting-section shadow-section"><div class="section-title"><div class="setting-icon shadow-setting">▨</div><div><strong>Sombras</strong><span>Añade profundidad</span></div><label class="switch"><input type="checkbox" id="shadows" checked><span></span><b class="sr-only">Generar sombras</b></label></div><div id="shadow-options"><label for="strength">Intensidad <span id="strength-value">65%</span></label><input type="range" id="strength" min="0" max="100" value="65"><div class="range-labels"><span>Suave</span><span>Intensa</span></div><label for="spacing">Separación <span id="spacing-value">6 px</span></label><input type="range" id="spacing" min="2" max="20" value="6"><div class="range-labels"><span>Más densa</span><span>Más ligera</span></div></div></div>
+  <div class="settings-bottom"><div id="warnings" class="warnings hidden" role="status"></div><button class="button primary" id="generate"><svg><use href="#i-magic"/></svg><span>Generar capas</span></button><p>El procesamiento se realiza localmente.</p></div>
+ </aside>
+</main>
+<input type="file" id="file-input" accept="image/png,image/jpeg" hidden>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="/static/app.js" defer></script>
+</body></html>

@@ -27,6 +27,27 @@ py -3.12 -m venv .venv
 
 El entorno queda excluido de Git. También puede instalarse el mismo archivo con `uv pip install --python .venv/Scripts/python.exe -r requirements.txt`.
 
+## Trazo Studio local
+
+La primera versión del Studio incluye una interfaz oscura de trabajo con vista
+del original y de las capas, zoom, previsualización compuesta, ajustes de tinta,
+grosor, pupilas y sombras, además de descargas individuales o en ZIP. Procesa
+las imágenes en el equipo local. Para iniciarlo desde la raíz del repositorio:
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn studio.app:app --host 127.0.0.1 --port 8765
+```
+
+Abre `http://127.0.0.1:8765` en el navegador y usa **Abrir imagen** o arrastra
+un PNG/JPEG al lienzo. Se carga el ejemplo de Julio César al iniciar. El límite
+de subida es de 12 MB y el motor mantiene su límite de píxeles. Los resultados
+permanecen en la sesión del navegador hasta que cambies de imagen o recargues;
+descárgalos para conservarlos. Detén el servidor con `Ctrl+C` en la terminal.
+
+La previsualización compone las capas, pero no simula una mano ni garantiza la
+animación o alineación en VideoScribe. Los ajustes modificados requieren pulsar
+**Generar capas** de nuevo.
+
 ## Interfaz de línea de comandos
 
 Ejecuta los comandos desde la raíz del proyecto. La CLI recibe una imagen PNG o
@@ -110,7 +131,9 @@ También se puede generar `--layer colors -o colores.svg`: esta variante usa
 cuantización de paleta y caminos con `fill` y `stroke="none"`. Por defecto, en ambos
 formatos se estima el fondo a partir del borde y
 se conservan los componentes principales, junto con los blancos interiores. Se
-omiten píxeles oscuros de color neutro, interpretados como contorno. La selección
+omiten píxeles oscuros de color neutro y sus bordes grises suavizados próximos,
+interpretados como contorno, para reducir halos en la capa de color. Esta limpieza
+puede quitar una franja fina de colores grises contigua a un trazo. La selección
 es geométrica: puede omitir personajes pequeños o partes separadas, o incluir objetos
 grandes. No identifica personajes semánticamente. Si el borde no es uniforme, se
 conserva la imagen visible y se emite una advertencia. Con `--color-background keep`

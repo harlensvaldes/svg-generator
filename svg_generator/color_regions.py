@@ -77,7 +77,13 @@ def _color_selection(prepared, background_mode):
         foreground = prepared.alpha > 0
         background_report = {"status": "kept"}
     pixel_luminance = prepared.rgb @ np.array([0.299, 0.587, 0.114])
-    line_art = (pixel_luminance < 100) & (np.ptp(prepared.rgb, axis=2) < 35)
+    neutral = np.ptp(prepared.rgb, axis=2) < 35
+    core = (pixel_luminance < 100) & neutral
+    # Antialiasing blends dark ink with its surroundings. Removing only the
+    # dark core leaves a visible gray fringe. Restrict cleanup to a narrow
+    # neighborhood of ink so separate gray regions and bright whites remain.
+    fringe = ndimage.binary_dilation(core, iterations=2) & neutral & (pixel_luminance < 245)
+    line_art = core | fringe
     return foreground, line_art, background_report
 
 

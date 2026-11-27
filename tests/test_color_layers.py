@@ -29,6 +29,26 @@ def sample():
 
 
 class ColorLayerTests(unittest.TestCase):
+    def test_antialiased_gray_fringe_is_removed_without_erasing_interior_colors(self):
+        image = Image.new("RGB", (100, 80), "white")
+        draw = ImageDraw.Draw(image)
+        draw.rectangle((15, 10, 85, 70), fill="#a0a0a0", outline="black", width=3)
+        # Gray levels at distances one and two from the black outline mimic
+        # antialiased edge pixels; a separate gray interior must survive.
+        image.putpixel((18, 30), (150, 150, 150))
+        image.putpixel((19, 30), (210, 210, 210))
+        image.putpixel((18, 35), (210, 145, 110))
+        image.putpixel((18, 40), (250, 250, 250))
+        stream = io.BytesIO()
+        image.save(stream, format="PNG")
+        result = convert_image(stream.getvalue(), TraceOptions(layer="colors", color_format="png"))
+        with Image.open(io.BytesIO(result.png)) as output:
+            self.assertEqual(output.getpixel((18, 30))[3], 0)
+            self.assertEqual(output.getpixel((19, 30))[3], 0)
+            self.assertEqual(output.getpixel((25, 30)), (160, 160, 160, 255))
+            self.assertEqual(output.getpixel((18, 35)), (210, 145, 110, 255))
+            self.assertEqual(output.getpixel((18, 40)), (250, 250, 250, 255))
+
     def test_saturated_dark_colors_survive_without_black_outlines(self):
         result = convert_image(sample(), TraceOptions(layer="colors", color_count=16))
         root = ET.fromstring(result.svg)
