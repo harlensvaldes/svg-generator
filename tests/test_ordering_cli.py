@@ -40,6 +40,33 @@ class OrderingAndCliTests(unittest.TestCase):
         self.assertIn("baseline_pen_up_distance", a.report)
         self.assertLessEqual(a.report["pen_up_distance"], a.report["baseline_pen_up_distance"] + 0.001)
 
+    def test_multiple_starting_edges_reduce_longest_jump_with_nearest_choices(self):
+        from math import dist
+        from svg_generator.ordering import _nearest_order, _raster_key, order_strokes
+
+        pairs = [((52, 66), (69, 89)), ((14, 22), (48, 28)),
+                 ((37, 3), (28, 14)), ((72, 1), (12, 20)),
+                 ((99, 65), (88, 38)), ((88, 81), (48, 75)),
+                 ((51, 98), (88, 85))]
+        strokes = [Stroke(pair, 1, "#000000", identifier=str(i)) for i, pair in enumerate(pairs)]
+        baseline = sorted(strokes, key=_raster_key)
+        origin = min((p for s in strokes for p in (s.start, s.end)), key=lambda p: (p[1], p[0]))
+        old = _nearest_order(baseline, origin)
+        ordered, _ = order_strokes(strokes)
+        longest = lambda seq: max(dist(a.end, b.start) for a, b in zip(seq, seq[1:]))
+        self.assertLess(longest(ordered), longest(old))
+        self.assertEqual({s.identifier for s in ordered}, {s.identifier for s in strokes})
+        remaining = {s.identifier: s for s in strokes}
+        previous = None
+        for stroke in ordered:
+            original = remaining.pop(stroke.identifier)
+            self.assertIn(stroke.points, (original.points, tuple(reversed(original.points))))
+            if previous is not None:
+                choices = [dist(previous.end, p) for s in (original, *remaining.values())
+                           for p in (s.start, s.end)]
+                self.assertAlmostEqual(dist(previous.end, stroke.start), min(choices))
+            previous = stroke
+
     def make_input(self, folder):
         path = Path(folder) / "input.png"
         image = Image.new("RGB", (40, 40), "white")

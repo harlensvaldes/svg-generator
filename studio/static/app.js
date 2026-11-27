@@ -4,8 +4,10 @@ const state = {file:null, sourceUrl:null, urls:{}, enabled:{original:true,stroke
 const names = {original:'original',strokes:'trazos',color:'color',shadows:'sombras'};
 const input = $('#file-input');
 let toastTimer;
+let animationFrame=0, animationStarted=0, animationPaths=[], animationDuration=12000;
 function toast(message) { const e=$('#toast'); e.textContent=message; e.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>e.classList.remove('show'),6000); }
 function revokeResults() {
+  stopAnimation(); $('#view-animation').replaceChildren(); $('[data-view="animation"]').disabled=true;
   Object.values(state.urls).forEach(URL.revokeObjectURL); state.urls={};
   $('#warnings').classList.add('hidden'); $('#warnings').textContent='';
   $('#download-all').disabled=true; $('#individual-downloads')?.remove(); $('[data-view="result"]').disabled=true;
@@ -20,9 +22,12 @@ function syncLayers() {
   $('#layer-count').textContent=String(1+['strokes','color','shadows'].filter(k=>state.urls[k]).length).padStart(2,'0');
 }
 function setView(view) {
-  const result=view==='result'; state.enabled.original=!result;
+  stopAnimation(); const result=view==='result', animated=view==='animation'; state.enabled.original=view==='original';
   for(const k of ['strokes','color','shadows']) state.enabled[k]=result&&Boolean(state.urls[k]);
+  $('#artboard').classList.toggle('checker',result); $('#view-animation').classList.toggle('hidden',!animated);
+  $('#play-animation').classList.toggle('hidden',!animated);
   $$('.tab').forEach(t=>t.classList.toggle('active',t.dataset.view===view)); syncLayers();
+  if(animated) playAnimation();
 }
 function loadFile(file,demo=false) {
   if(!file||!['image/png','image/jpeg'].includes(file.type)) return toast('Selecciona una imagen PNG o JPEG.');
@@ -49,7 +54,7 @@ async function generate() {
   const sequence=++state.sequence, form=new FormData(); form.append('file',state.file);
   if(!$('#auto-threshold').checked) form.append('threshold',$('#threshold').value);
   if($('#stroke-width').value) form.append('width',$('#stroke-width').value);
-  form.append('pupils',$('#pupils').value); form.append('shadows',$('#shadows').checked);
+  form.append('simplify',$('#simplify').value); form.append('pupils',$('#pupils').value); form.append('shadows',$('#shadows').checked);
   form.append('strength',Number($('#strength').value)/100); form.append('spacing',$('#spacing').value);
   $('#generate').disabled=true; $('#generate span').textContent='Generando capas…'; $('#status-label').textContent='Procesando imagen'; $('#footer-text').textContent='Esto puede tardar unos segundos';
   try {
@@ -59,6 +64,7 @@ async function generate() {
     revokeResults(); const mapping={'trazos.svg':'strokes','color.png':'color','sombras.png':'shadows'};
     for(const [name,file] of Object.entries(data.files)) {const key=mapping[name]; state.urls[key]=blobUrl(file.data,file.mime); $(`#view-${key}`).src=state.urls[key]; $(`[data-toggle="${key}"]`).disabled=false; $(`[data-layer="${key}"]`).classList.remove('unavailable');}
     state.urls.zip=blobUrl(data.zip,'application/zip'); $('#download-all').disabled=false; $('[data-view="result"]').disabled=false;
+    prepareAnimation(atob(data.files['trazos.svg'].data)); $('[data-view="animation"]').disabled=false;
     const downloads=document.createElement('div'); downloads.id='individual-downloads'; downloads.className='individual-downloads';
     for(const [key,label,name] of [['strokes','SVG','trazos.svg'],['color','Color','color.png'],['shadows','Sombras','sombras.png']]) {
       if(!state.urls[key]) continue; const button=document.createElement('button'); button.textContent=`↓ ${label}`; button.addEventListener('click',()=>download(state.urls[key],name)); downloads.append(button);
@@ -71,14 +77,56 @@ async function generate() {
 ['#open-top','#open-rail','#open-side','#source-card'].forEach(s=>$(s).addEventListener('click',()=>input.click()));
 input.addEventListener('change',()=>{loadFile(input.files[0]);input.value='';}); $('#generate').addEventListener('click',generate);
 $('#download-all').addEventListener('click',()=>state.urls.zip&&download(state.urls.zip,'trazo-studio-capas.zip'));
-$$('[data-toggle]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.toggle;state.enabled[k]=!state.enabled[k];syncLayers();}));
+$$('[data-toggle]').forEach(b=>b.addEventListener('click',()=>{if($('.tab.active').dataset.view==='animation') setView('result'); const k=b.dataset.toggle;state.enabled[k]=!state.enabled[k];syncLayers();}));
 $$('.tab').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
 $('#auto-threshold').addEventListener('change',()=>{$('#threshold').disabled=$('#auto-threshold').checked;$('#threshold-value').textContent=$('#auto-threshold').checked?'Automático':$('#threshold').value;});
 $('#threshold').addEventListener('input',()=>{$('#threshold-value').textContent=$('#threshold').value;});
 $('#strength').addEventListener('input',()=>{$('#strength-value').textContent=`${$('#strength').value}%`;});
 $('#spacing').addEventListener('input',()=>{$('#spacing-value').textContent=`${$('#spacing').value} px`;});
 $('#shadows').addEventListener('change',()=>{$('#shadow-options').classList.toggle('hidden',!$('#shadows').checked);});
+$('#simplify').addEventListener('input',()=>{$('#simplify-value').textContent=`${Number($('#simplify').value).toFixed(2).replace('.',',')} px`;});
 $('#background-toggle').addEventListener('click',()=>$('#artboard').classList.toggle('checker'));
+function stopAnimation() {
+  cancelAnimationFrame(animationFrame); animationFrame=0;
+  $('#play-animation').textContent='Reproducir dibujo';
+}
+function prepareAnimation(source) {
+  const parsed=new DOMParser().parseFromString(source,'image/svg+xml'), target=$('#view-animation');
+  target.replaceChildren(); target.setAttribute('viewBox',parsed.documentElement.getAttribute('viewBox'));
+  // Copy only generated paths; exported SVG remains untouched.
+  for(const path of parsed.querySelectorAll('path')) target.append(document.importNode(path,true));
+  animationPaths=[];
+}
+function playAnimation() {
+  stopAnimation();
+  const target=$('#view-animation');
+  animationPaths=[...target.querySelectorAll('path')].map(path=>{
+    path.style.visibility='hidden';
+    const length=path.getTotalLength();
+    return {path,length,span:Math.max(length,0.001)};
+  });
+  const total=animationPaths.reduce((sum,item)=>sum+item.span,0);
+  if(!total) {toast('No hay trazos para animar.');return;}
+  for(const {path,length} of animationPaths) {
+    path.style.strokeDasharray=length ? `${length} ${length}` : 'none';
+    path.style.strokeDashoffset=length;
+  }
+  $('#play-animation').textContent='Reiniciar dibujo'; animationStarted=performance.now();
+  function frame(now) {
+    const complete=now-animationStarted>=animationDuration;
+    let remaining=Math.min(1,(now-animationStarted)/animationDuration)*total;
+    for(const {path,length,span} of animationPaths) {
+      const drawn=complete?span:Math.min(span,Math.max(0,remaining));
+      path.style.visibility=drawn>0?'visible':'hidden';
+      path.style.strokeDashoffset=length*(1-drawn/span);
+      remaining-=span;
+    }
+    if(now-animationStarted<animationDuration) animationFrame=requestAnimationFrame(frame);
+    else {animationFrame=0;$('#play-animation').textContent='Reproducir dibujo';}
+  }
+  animationFrame=requestAnimationFrame(frame);
+}
+$('#play-animation').addEventListener('click',playAnimation);
 function setZoom(v) {state.zoom=Math.max(.5,Math.min(2,v));$('#artboard').style.transform=`scale(${state.zoom})`;$('#zoom-label').textContent=`${Math.round(state.zoom*100)}%`;}
 function fitCanvas() {const zone=$('#drop-zone'), scale=Math.min(zone.clientWidth*.85/state.width,zone.clientHeight*.78/state.height); if(scale>0){$('#artboard').style.width=`${state.width*scale}px`;$('#artboard').style.height=`${state.height*scale}px`;}}
 function translateWarning(w) {
@@ -91,7 +139,7 @@ function translateWarning(w) {
   }; return known[w]||w;
 }
 window.addEventListener('resize',fitCanvas);
-for(const s of ['#threshold','#auto-threshold','#stroke-width','#pupils','#shadows','#strength','#spacing']) $(s).addEventListener('change',()=>{if(state.urls.zip) $('#footer-text').textContent='Ajustes modificados · vuelve a generar para aplicarlos';});
+for(const s of ['#threshold','#auto-threshold','#stroke-width','#simplify','#pupils','#shadows','#strength','#spacing']) $(s).addEventListener('change',()=>{if(state.urls.zip) $('#footer-text').textContent='Ajustes modificados · vuelve a generar para aplicarlos';});
 $('#zoom-in').addEventListener('click',()=>setZoom(state.zoom+.1)); $('#zoom-out').addEventListener('click',()=>setZoom(state.zoom-.1)); $('#zoom-fit').addEventListener('click',()=>setZoom(1));
 const zone=$('#drop-zone');
 for(const n of ['dragenter','dragover']) zone.addEventListener(n,e=>{e.preventDefault();zone.classList.add('dragging');});

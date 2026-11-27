@@ -4,7 +4,7 @@ Motor Python para convertir dibujos PNG/JPEG en **trazos preparados para animaci
 
 La característica central del proyecto es la reconstrucción de recorridos: el motor aproxima el centro de cada línea y exporta caminos con trazo explícito y `fill="none"`. Esto proporciona recorridos que una mano animada puede seguir y evita depender de siluetas rellenas para representar el dibujo. El resultado se genera automáticamente; la limpieza, el orden y la fidelidad dependen de la imagen y deben revisarse en la herramienta de destino.
 
-La misma imagen también puede producir una **capa de color independiente**, preferentemente en PNG transparente, para colocarla sobre el dibujo o mostrarla después de la animación. El proyecto ofrece una biblioteca y una CLI; la web y la API se añadirán sobre este motor.
+La misma imagen también puede producir una **capa de color independiente**, preferentemente en PNG transparente, para colocarla sobre el dibujo o mostrarla después de la animación. El proyecto ofrece una biblioteca, una CLI y un Studio local con interfaz web y API.
 
 ## Flujo de animación
 
@@ -13,6 +13,14 @@ La misma imagen también puede producir una **capa de color independiente**, pre
 3. Genera opcionalmente el **PNG de color** con `--layer colors`. El motor intenta aislar las figuras principales y conserva el tamaño del lienzo para alinear ambas capas. También puede exportar esta capa como SVG relleno.
 4. Genera opcionalmente una **capa de sombras** con `--shadows-only`. La extensión `.png` produce un mapa transparente; `.svg` conserva los recorridos animables del rayado.
 5. Importa las capas con el mismo tamaño y posición en VideoScribe u otra herramienta, anima primero los trazos y ajusta después la aparición o transición del color y las sombras.
+
+Para los trazos centrales, el motor prueba varios puntos iniciales en los bordes
+del dibujo y, desde cada uno, elige sucesivamente el extremo disponible más
+cercano. Conserva el recorrido con el menor salto máximo y usa la distancia total
+para desempatar. Esto reduce algunos desplazamientos largos, sin garantizarlos
+siempre mínimos ni reconstruir un orden artístico. Sombras y pupilas circulares
+pueden añadirse en etapas posteriores y producir saltos adicionales. La tolerancia
+de simplificación modifica los nodos de cada camino, no la cantidad de trazos.
 
 La compatibilidad concreta, el recorrido de la mano y la transición entre capas deben comprobarse en la aplicación y versión utilizadas. Una vista correcta del SVG o PNG no demuestra por sí sola su animación.
 
@@ -29,10 +37,8 @@ El entorno queda excluido de Git. También puede instalarse el mismo archivo con
 
 ## Trazo Studio local
 
-La primera versión del Studio incluye una interfaz oscura de trabajo con vista
-del original y de las capas, zoom, previsualización compuesta, ajustes de tinta,
-grosor, pupilas y sombras, además de descargas individuales o en ZIP. Procesa
-las imágenes en el equipo local. Para iniciarlo desde la raíz del repositorio:
+Studio ofrece una interfaz local para generar y revisar las capas. Para iniciarlo
+desde la raíz del repositorio:
 
 ```powershell
 .\.venv\Scripts\python.exe -m uvicorn studio.app:app --host 127.0.0.1 --port 8765
@@ -44,9 +50,23 @@ de subida es de 12 MB y el motor mantiene su límite de píxeles. Los resultados
 permanecen en la sesión del navegador hasta que cambies de imagen o recargues;
 descárgalos para conservarlos. Detén el servidor con `Ctrl+C` en la terminal.
 
-La previsualización compone las capas, pero no simula una mano ni garantiza la
-animación o alineación en VideoScribe. Los ajustes modificados requieren pulsar
-**Generar capas** de nuevo.
+**Resultado** combina las capas sobre un damero que representa la transparencia.
+Los iconos de ojo muestran u ocultan cada capa y el botón **Fondo** alterna entre
+blanco y damero en la vista actual, sin modificar los archivos exportados.
+
+**Animación** reproduce los caminos del SVG en el orden generado durante unos
+12 segundos; el botón permite repetirla. Es una simulación de trazos, sin mano,
+y no reproduce necesariamente los tiempos de VideoScribe. Los caminos permanecen
+ocultos hasta su turno para evitar puntos prematuros en sus extremos.
+
+El ajuste **Simplificación**, en píxeles, controla la reducción de nodos: valores
+mayores suelen reducir el tamaño del SVG, aunque pueden perder detalle. El valor
+predeterminado es 0,65. Tras cambiar cualquier ajuste pulsa **Generar capas**.
+
+**Exportar capas** descarga un ZIP con `trazos.svg`, `color.png` y, si está
+activada, `sombras.png`. También pueden descargarse por separado. Todos comparten
+las dimensiones del lienzo y deben importarse con la misma escala y posición.
+Comprueba la animación y la alineación en el programa de destino.
 
 ## Interfaz de línea de comandos
 

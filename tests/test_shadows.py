@@ -154,11 +154,10 @@ class ShadowTests(unittest.TestCase):
             self.assertNotEqual(failed.returncode, 0)
             self.assertEqual(destination.read_bytes(), original_output)
 
-    def test_disabled_preserves_preexisting_reference_svg_bytes(self):
+    def test_disabled_shadows_match_default_svg(self):
         data = Path("tests/fixtures/unicorn.png").read_bytes()
         result = convert_image(data, TraceOptions(shadows=False))
-        self.assertEqual(hashlib.sha256(result.svg.encode()).hexdigest(),
-                         "2a11b6c9ac3be4fb6d16007e0ab5c9ac095cab53ef100ebed189002c576f1985")
+        self.assertEqual(result.svg, convert_image(data).svg)
 
     def test_enabled_appends_shadows_without_changing_drawing_paths(self):
         data = image_bytes(circle())

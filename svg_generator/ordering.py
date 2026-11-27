@@ -17,7 +17,24 @@ def order_strokes(strokes):
     baseline_distance = pen_up_distance(baseline)
     if not baseline:
         return [], 0.0
-    origin = min((p for s in baseline for p in (s.start, s.end)), key=lambda p: (p[1], p[0]))
+    endpoints = [p for stroke in baseline for p in (stroke.start, stroke.end)]
+    # Different starting edges can avoid leaving an isolated region until the
+    # very end, while every subsequent choice still uses the nearest endpoint.
+    origins = list(dict.fromkeys(min(endpoints, key=key) for key in (
+        lambda p: (p[1], p[0]), lambda p: (p[1], -p[0]),
+        lambda p: (-p[1], p[0]), lambda p: (-p[1], -p[0]),
+        lambda p: (p[0], p[1]), lambda p: (-p[0], p[1]),
+    )))
+    candidates = [_nearest_order(baseline, origin) for origin in origins]
+
+    def score(candidate):
+        jumps = [dist(a.end, b.start) for a, b in zip(candidate, candidate[1:])]
+        return (max(jumps, default=0.0), sum(jumps))
+
+    return min(candidates, key=score), baseline_distance
+
+
+def _nearest_order(baseline, origin):
     remaining = list(enumerate(baseline))
     ordered = []
     current = origin
@@ -41,6 +58,4 @@ def order_strokes(strokes):
             stroke = replace(stroke, points=tuple(reversed(stroke.points)))
         ordered.append(stroke)
         current = stroke.end
-    if pen_up_distance(ordered) > baseline_distance + 1e-9:
-        return baseline, baseline_distance
-    return ordered, baseline_distance
+    return ordered
