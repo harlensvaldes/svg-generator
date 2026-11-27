@@ -67,6 +67,65 @@ class OrderingAndCliTests(unittest.TestCase):
                 self.assertAlmostEqual(dist(previous.end, stroke.start), min(choices))
             previous = stroke
 
+    def test_spatial_order_matches_brute_force_with_loops_and_ties(self):
+        import random
+        from dataclasses import replace
+        from math import dist
+        from svg_generator.ordering import _nearest_order, _raster_key
+
+        rng = random.Random(123)
+        for _ in range(80):
+            strokes = []
+            for i in range(rng.randint(2, 20)):
+                points = tuple((rng.randrange(6), rng.randrange(6)) for _ in range(rng.randrange(2, 6)))
+                closed = rng.randrange(3) == 0
+                if closed:
+                    points += (points[0],)
+                strokes.append(Stroke(points, 1, "#000000", closed=closed, identifier=str(i)))
+            baseline = sorted(strokes, key=_raster_key)
+            origin = (rng.randrange(6), rng.randrange(6))
+            current, remaining, expected = origin, list(enumerate(baseline)), []
+            while remaining:
+                choices = []
+                for slot, (original_index, stroke) in enumerate(remaining):
+                    if stroke.closed:
+                        ring = stroke.points[:-1]
+                        index = min(range(len(ring)), key=lambda i: (dist(current, ring[i]), ring[i], i))
+                        choices.append((dist(current, ring[index]), original_index, index, slot, False))
+                    else:
+                        choices.extend((dist(current, p), original_index, 0, slot, reverse)
+                                       for p, reverse in ((stroke.start, False), (stroke.end, True)))
+                _, _, index, slot, reverse = min(choices)
+                _, stroke = remaining.pop(slot)
+                if stroke.closed and index:
+                    ring = stroke.points[:-1]
+                    rotated = ring[index:] + ring[:index]
+                    stroke = replace(stroke, points=rotated + (rotated[0],))
+                elif reverse:
+                    stroke = replace(stroke, points=tuple(reversed(stroke.points)))
+                expected.append(stroke)
+                current = stroke.end
+            self.assertEqual(_nearest_order(baseline, origin), expected)
+
+    def test_interior_start_can_reduce_the_largest_jump(self):
+        from math import dist
+        from svg_generator.ordering import _nearest_order, _raster_key, order_strokes
+
+        pairs = [((65, 33), (34, 9)), ((6, 37), (77, 93)), ((91, 83), (57, 15)),
+                 ((59, 42), (28, 90)), ((65, 39), (97, 64)), ((77, 72), (17, 71)),
+                 ((26, 49), (63, 6))]
+        strokes = [Stroke(pair, 1, "#000000", identifier=str(i)) for i, pair in enumerate(pairs)]
+        baseline = sorted(strokes, key=_raster_key)
+        endpoints = [p for s in baseline for p in (s.start, s.end)]
+        keys = (lambda p: (p[1], p[0]), lambda p: (p[1], -p[0]),
+                lambda p: (-p[1], p[0]), lambda p: (-p[1], -p[0]),
+                lambda p: (p[0], p[1]), lambda p: (-p[0], p[1]))
+        largest = lambda seq: max(dist(a.end, b.start) for a, b in zip(seq, seq[1:]))
+        old_best = min(largest(_nearest_order(baseline, min(endpoints, key=key))) for key in keys)
+        result, _ = order_strokes(strokes)
+        self.assertLess(largest(result), old_best)
+        self.assertEqual({s.identifier for s in result}, {s.identifier for s in strokes})
+
     def make_input(self, folder):
         path = Path(folder) / "input.png"
         image = Image.new("RGB", (40, 40), "white")

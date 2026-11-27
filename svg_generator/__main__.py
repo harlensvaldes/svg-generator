@@ -66,8 +66,11 @@ def main(argv=None):
     parser.add_argument("--output", "-o", type=Path, required=True, help="SVG destination, or PNG for colors or shadows-only")
     parser.add_argument("--report", type=Path, help="Optional JSON conversion report")
     parser.add_argument("--threshold", type=int, help="Ink threshold, 0-255 (automatic by default)")
+    parser.add_argument("--ink-mode", choices=("all", "neutral"), default="all",
+                        help="Use all dark colors, or only near-neutral black and gray ink")
     parser.add_argument("--stroke-color", help="Override output color, e.g. #183449")
     parser.add_argument("--stroke-width", type=float, help="Fixed width instead of local estimates")
+    parser.add_argument("--outer-stroke-width", type=float, help="Experimental width for estimated exterior strokes")
     parser.add_argument("--simplify-tolerance", type=float, default=0.65, help="Curve simplification tolerance in pixels")
     parser.add_argument("--max-pixels", type=int, default=16_000_000, help="Maximum decoded image pixels")
     parser.add_argument("--pupils", choices=("trace", "circles"), default="trace",
@@ -113,8 +116,8 @@ def main(argv=None):
         for destination in paths[1:]:
             if destination.exists() and not destination.is_file():
                 raise ConversionError(f"Output destination is not a file: {destination}")
-        options = TraceOptions(threshold=args.threshold, stroke_color=args.stroke_color,
-                               stroke_width=args.stroke_width, simplify_tolerance=args.simplify_tolerance,
+        options = TraceOptions(threshold=args.threshold, ink_mode=args.ink_mode, stroke_color=args.stroke_color,
+                               stroke_width=args.stroke_width, outer_stroke_width=args.outer_stroke_width, simplify_tolerance=args.simplify_tolerance,
                                max_pixels=args.max_pixels, pupils=args.pupils, layer=args.layer, color_count=args.color_count,
                                color_background=args.color_background,
                                color_format=color_format,

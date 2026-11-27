@@ -2,8 +2,15 @@
 
 import base64
 import io
+import math
 from pathlib import Path
+import re
 import zipfile
+from xml.etree import ElementTree
+from concurrent.futures import CancelledError, ThreadPoolExecutor
+from threading import Event, Lock
+from time import monotonic
+from uuid import uuid4
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse
@@ -11,13 +18,91 @@ from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
 
 from svg_generator import ConversionError, TraceOptions, convert_image
+from svg_generator.image import prepare_image
 
 ROOT = Path(__file__).resolve().parent.parent
 STATIC = Path(__file__).parent / "static"
 MAX_UPLOAD_BYTES = 12 * 1024 * 1024
+MAX_ARCHIVE_BYTES = 64 * 1024 * 1024
+JOBS = {}
+JOB_LOCK = Lock()
+WORKERS = ThreadPoolExecutor(max_workers=2)
+JOB_TTL = 600
 
 app = FastAPI(title="Trazo Studio", docs_url=None, redoc_url=None)
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
+
+
+def _outer_width_limit(root):
+    """Conservative width bound from SVG line/curve control point hulls."""
+    view = [float(n) for n in root.get("viewBox", "").split()]
+    if len(view) != 4 or not all(math.isfinite(n) for n in view) or view[2] <= 0 or view[3] <= 0:
+        raise ValueError("El lienzo SVG no es válido.")
+    left, top, canvas_width, canvas_height = view
+    limit = 12.0
+    found = False
+    for path in root.findall("{http://www.w3.org/2000/svg}path"):
+        if path.get("data-outline") != "outer":
+            continue
+        found = True
+        data = path.get("d", "")
+        if any(command not in "MLC" for command in re.findall(r"[a-df-zA-DF-Z]", data)):
+            raise ValueError("El trazado exterior contiene comandos no compatibles.")
+        values = [float(n) for n in re.findall(r"[-+]?(?:\d*\.\d+|\d+\.?\d*)(?:[eE][-+]?\d+)?", data)]
+        if not values or len(values) % 2 or not all(math.isfinite(v) for v in values):
+            raise ValueError("El trazado exterior no es válido.")
+        for x, y in zip(values[::2], values[1::2]):
+            limit = min(limit, 2 * (x-left), 2 * (left+canvas_width-x),
+                        2 * (y-top), 2 * (top+canvas_height-y))
+    return max(0.0, math.floor(limit * 2 + 1e-7) / 2) if found else None
+
+
+def _resize_outer(archive_bytes, width):
+    if not math.isfinite(width) or not 1 <= width <= 12:
+        raise ValueError("El grosor exterior debe estar entre 1 y 12 px.")
+    try:
+        with zipfile.ZipFile(io.BytesIO(archive_bytes)) as source:
+            infos = source.infolist()
+            names = [entry.filename for entry in infos]
+            if (len(names) != len(set(names)) or "trazos.svg" not in names
+                    or not set(names) <= {"trazos.svg", "color.png", "sombras.png"}
+                    or sum(entry.file_size for entry in infos) > MAX_ARCHIVE_BYTES):
+                raise ValueError("El archivo de capas no es válido.")
+            files = {entry.filename: source.read(entry) for entry in infos}
+        root = ElementTree.fromstring(files["trazos.svg"])
+        if root.tag != "{http://www.w3.org/2000/svg}svg":
+            raise ValueError("El SVG no es válido.")
+        paths = [path for path in root if path.tag == "{http://www.w3.org/2000/svg}path"
+                 and path.get("data-outline") == "outer"]
+        if not paths:
+            raise ValueError("No hay bordes exteriores detectados en este SVG.")
+        limit = _outer_width_limit(root)
+        if limit is None or width > limit:
+            raise ValueError("El grosor excede el margen disponible del lienzo; genera de nuevo con ese grosor.")
+        for path in paths:
+            path.set("stroke-width", f"{width:g}")
+        ElementTree.register_namespace("", "http://www.w3.org/2000/svg")
+        files["trazos.svg"] = ElementTree.tostring(root, encoding="utf-8", xml_declaration=False)
+        output = io.BytesIO()
+        with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as target:
+            for name, payload in files.items():
+                target.writestr(name, payload)
+        return {"svg": base64.b64encode(files["trazos.svg"]).decode("ascii"),
+                "zip": base64.b64encode(output.getvalue()).decode("ascii")}
+    except (zipfile.BadZipFile, ElementTree.ParseError, KeyError, RuntimeError, OSError) as error:
+        raise ValueError("No se ha podido actualizar el archivo de capas.") from error
+
+
+@app.post("/api/outer-width")
+async def update_outer_width(file: UploadFile = File(...), width: float = Form(...)):
+    data = await file.read(MAX_ARCHIVE_BYTES + 1)
+    await file.close()
+    if len(data) > MAX_ARCHIVE_BYTES:
+        raise HTTPException(413, "El archivo de capas es demasiado grande.")
+    try:
+        return await run_in_threadpool(_resize_outer, data, width)
+    except ValueError as error:
+        raise HTTPException(422, str(error)) from error
 
 
 @app.get("/")
@@ -30,25 +115,33 @@ def demo():
     return FileResponse(ROOT / "examples/referencias/julio-cesar/julio-cesar.png", media_type="image/png")
 
 
-def _convert(data, threshold, width, pupils, shadows, strength, spacing, simplify=0.65):
+def _convert(data, threshold, width, pupils, shadows, strength, spacing, simplify=0.65, progress=None, ink_mode="all", outer_width=None):
     common = {"threshold": threshold}
-    strokes = convert_image(data, TraceOptions(**common, stroke_color="#000000", stroke_width=width, pupils=pupils,
-                                                simplify_tolerance=simplify))
-    color = convert_image(data, TraceOptions(layer="colors", color_format="png"))
+    trace_options = TraceOptions(**common, stroke_color="#000000", stroke_width=width, pupils=pupils,
+                                 simplify_tolerance=simplify, ink_mode=ink_mode, outer_stroke_width=outer_width)
+    if progress:
+        progress("preparing", None)
+    prepared = prepare_image(data, trace_options)
+    strokes = convert_image(data, trace_options, _prepared=prepared, _progress=progress)
+    color = convert_image(data, TraceOptions(layer="colors", color_format="png"), _prepared=prepared, _progress=progress)
     files = {"trazos.svg": (strokes.svg.encode("utf-8"), "image/svg+xml"),
              "color.png": (color.png, "image/png")}
     reports = [strokes.report, color.report]
     if shadows:
         shade = convert_image(data, TraceOptions(**common, shadows_only=True, shadow_format="png",
-                                                 shadow_strength=strength, shadow_spacing=spacing))
+                                                 shadow_strength=strength, shadow_spacing=spacing, ink_mode=ink_mode),
+                              _prepared=prepared, _progress=progress)
         files["sombras.png"] = (shade.png, "image/png")
         reports.append(shade.report)
+    if progress:
+        progress("packaging", None)
     archive = io.BytesIO()
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as z:
         for name, (payload, _) in files.items():
             z.writestr(name, payload)
     return {
         "width": strokes.width, "height": strokes.height,
+        "outer_width_max": _outer_width_limit(ElementTree.fromstring(strokes.svg)),
         "paths": len(strokes.strokes),
         "warnings": list(dict.fromkeys(w for report in reports for w in report["warnings"])),
         "files": {name: {"mime": mime, "data": base64.b64encode(payload).decode("ascii")}
@@ -57,16 +150,86 @@ def _convert(data, threshold, width, pupils, shadows, strength, spacing, simplif
     }
 
 
+def _run_job(job_id, data, options):
+    def progress(stage, count):
+        with JOB_LOCK:
+            job = JOBS[job_id]
+            if job["cancel"].is_set():
+                raise CancelledError()
+            job.update(stage=stage, count=count, updated=monotonic())
+
+    try:
+        result = _convert(data, **options, progress=progress)
+        with JOB_LOCK:
+            job = JOBS[job_id]
+            if job["cancel"].is_set():
+                raise CancelledError()
+            job.update(status="completed", result=result, updated=monotonic())
+    except CancelledError:
+        with JOB_LOCK:
+            JOBS[job_id].update(status="cancelled", updated=monotonic())
+    except Exception as error:
+        with JOB_LOCK:
+            JOBS[job_id].update(status="failed", error=str(error), updated=monotonic())
+
+
+@app.post("/api/jobs")
+async def create_job(file: UploadFile = File(...), threshold: int | None = Form(None),
+                     width: float | None = Form(None), pupils: str = Form("trace"),
+                     shadows: bool = Form(True), strength: float = Form(0.65),
+                     spacing: float = Form(6), simplify: float = Form(0.65), ink_mode: str = Form("all"),
+                     outer_width: float | None = Form(None)):
+    data = await file.read(MAX_UPLOAD_BYTES + 1)
+    await file.close()
+    if len(data) > MAX_UPLOAD_BYTES:
+        raise HTTPException(413, "La imagen supera el límite de 12 MB.")
+    options = dict(threshold=threshold, width=width, pupils=pupils, shadows=shadows,
+                   strength=strength, spacing=spacing, simplify=simplify, ink_mode=ink_mode, outer_width=outer_width)
+    job_id = uuid4().hex
+    with JOB_LOCK:
+        now = monotonic()
+        for key in [key for key, value in JOBS.items() if value["status"] != "running" and now - value["updated"] > JOB_TTL]:
+            del JOBS[key]
+        if sum(job["status"] == "running" for job in JOBS.values()) >= 2:
+            raise HTTPException(429, "Hay dos conversiones en curso. Espera o cancela una.")
+        JOBS[job_id] = dict(status="running", stage="preparing", count=None, cancel=Event(), updated=now)
+    WORKERS.submit(_run_job, job_id, data, options)
+    return {"id": job_id}
+
+
+@app.get("/api/jobs/{job_id}")
+def job_status(job_id: str):
+    with JOB_LOCK:
+        job = JOBS.get(job_id)
+        if job is None:
+            raise HTTPException(404, "Conversión no encontrada.")
+        return {key: job[key] for key in ("status", "stage", "count", "result", "error") if key in job}
+
+
+@app.delete("/api/jobs/{job_id}")
+def cancel_job(job_id: str):
+    with JOB_LOCK:
+        job = JOBS.get(job_id)
+        if job is None:
+            raise HTTPException(404, "Conversión no encontrada.")
+        if job["status"] == "running":
+            job["cancel"].set()
+        else:
+            del JOBS[job_id]
+    return {"ok": True}
+
+
 @app.post("/api/convert")
 async def convert(file: UploadFile = File(...), threshold: int | None = Form(None),
                   width: float | None = Form(None), pupils: str = Form("trace"),
                   shadows: bool = Form(True), strength: float = Form(0.65),
-                  spacing: float = Form(6), simplify: float = Form(0.65)):
+                  spacing: float = Form(6), simplify: float = Form(0.65), ink_mode: str = Form("all"),
+                  outer_width: float | None = Form(None)):
     data = await file.read(MAX_UPLOAD_BYTES + 1)
     await file.close()
     if len(data) > MAX_UPLOAD_BYTES:
         raise HTTPException(413, "La imagen supera el límite de 12 MB.")
     try:
-        return await run_in_threadpool(_convert, data, threshold, width, pupils, shadows, strength, spacing, simplify)
+        return await run_in_threadpool(_convert, data, threshold, width, pupils, shadows, strength, spacing, simplify, None, ink_mode, outer_width)
     except (ConversionError, ValueError) as error:
         raise HTTPException(422, str(error)) from error

@@ -1,15 +1,21 @@
 """Integration checks for the local Studio's engine adapter."""
 
 import base64
+import asyncio
 import io
+from time import monotonic, sleep
+from threading import Event
 import unittest
+from unittest.mock import patch
 import zipfile
 from xml.etree import ElementTree
 
 from PIL import Image, ImageDraw
 
-from studio.app import _convert
-from svg_generator import ConversionError
+from fastapi import UploadFile
+from studio.app import JOBS, _convert, _resize_outer, _run_job, create_job, job_status, cancel_job
+from svg_generator import ConversionError, TraceOptions, convert_image
+from svg_generator.image import prepare_image
 
 
 def image_bytes():
@@ -45,11 +51,105 @@ class StudioTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             _convert(image_bytes(), 55, None, "trace", False, .65, 6, -1)
 
+    def test_outer_width_is_applied_to_studio_svg(self):
+        result = _convert(image_bytes(), 55, 2, "trace", False, .65, 6, outer_width=8)
+        svg = ElementTree.fromstring(base64.b64decode(result["files"]["trazos.svg"]["data"]))
+        self.assertTrue(any(path.get("stroke-width") == "8" for path in svg))
+
+    def test_live_width_updates_only_outer_paths_and_export_zip(self):
+        result = _convert(image_bytes(), 55, 2, "trace", True, .65, 6, outer_width=8)
+        archive = base64.b64decode(result["zip"])
+        updated = _resize_outer(archive, 5)
+        before = ElementTree.fromstring(base64.b64decode(result["files"]["trazos.svg"]["data"]))
+        after_bytes = base64.b64decode(updated["svg"])
+        after = ElementTree.fromstring(after_bytes)
+        self.assertEqual(len(before), len(after))
+        self.assertTrue(any(p.get("data-outline") == "outer" for p in before))
+        for original, changed in zip(before, after):
+            attrs = dict(original.attrib)
+            if attrs.get("data-outline") == "outer":
+                attrs["stroke-width"] = "5"
+            self.assertEqual(changed.attrib, attrs)
+        with zipfile.ZipFile(io.BytesIO(base64.b64decode(updated["zip"]))) as zipped:
+            self.assertEqual(zipped.read("trazos.svg"), after_bytes)
+            for name in ("color.png", "sombras.png"):
+                self.assertEqual(zipped.read(name), base64.b64decode(result["files"][name]["data"]))
+        for invalid in (0, 13, float("nan")):
+            with self.assertRaises(ValueError):
+                _resize_outer(archive, invalid)
+
+    def test_live_width_rejects_growth_past_canvas_margin(self):
+        import zipfile
+        data = io.BytesIO()
+        svg = (b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'
+               b'<path data-outline="outer" d="M 3 10 L 20 10" stroke-width="4"/></svg>')
+        with zipfile.ZipFile(data, "w") as archive:
+            archive.writestr("trazos.svg", svg)
+        _resize_outer(data.getvalue(), 6)
+        with self.assertRaises(ValueError):
+            _resize_outer(data.getvalue(), 6.5)
+
     def test_optional_shadows_and_invalid_input(self):
         result = _convert(image_bytes(), None, None, "trace", False, .65, 6)
         self.assertEqual(set(result["files"]), {"trazos.svg", "color.png"})
         with self.assertRaises(ConversionError):
             _convert(b"not an image", None, None, "trace", False, .65, 6)
+
+    def test_neutral_ink_excludes_colored_areas_and_keeps_dark_lines(self):
+        image = Image.new("RGB", (32, 20), "white")
+        draw = ImageDraw.Draw(image)
+        draw.rectangle((2, 2, 9, 17), fill="black")
+        draw.rectangle((20, 2, 29, 17), fill="#8c2211")
+        stream = io.BytesIO()
+        image.save(stream, format="PNG")
+        data = stream.getvalue()
+        normal = prepare_image(data, TraceOptions(threshold=120))
+        neutral = prepare_image(data, TraceOptions(threshold=120, ink_mode="neutral"))
+        self.assertTrue(normal.mask[10, 25])
+        self.assertFalse(neutral.mask[10, 25])
+        self.assertTrue(neutral.mask[10, 5])
+
+    def test_shared_preparation_preserves_independent_color_and_shadow_outputs(self):
+        data = image_bytes()
+        result = _convert(data, 55, None, "trace", True, .65, 6)
+        color = convert_image(data, TraceOptions(layer="colors", color_format="png"))
+        shade = convert_image(data, TraceOptions(threshold=55, shadows_only=True, shadow_format="png"))
+        self.assertEqual(base64.b64decode(result["files"]["color.png"]["data"]), color.png)
+        self.assertEqual(base64.b64decode(result["files"]["sombras.png"]["data"]), shade.png)
+
+    def test_background_job_returns_and_releases_result(self):
+        upload = UploadFile(filename="sample.png", file=io.BytesIO(image_bytes()))
+        created = asyncio.run(create_job(upload, 55, None, "trace", False, .65, 6, .65, "all", 8))
+        deadline = monotonic() + 10
+        while monotonic() < deadline:
+            job = job_status(created["id"])
+            if job["status"] != "running":
+                break
+            sleep(.02)
+        self.assertEqual(job["status"], "completed", job)
+        self.assertEqual(set(job["result"]["files"]), {"trazos.svg", "color.png"})
+        svg = ElementTree.fromstring(base64.b64decode(job["result"]["files"]["trazos.svg"]["data"]))
+        self.assertTrue(any(path.get("stroke-width") == "8" for path in svg))
+        self.assertEqual(cancel_job(created["id"]), {"ok": True})
+
+    def test_cancellation_prevents_publishing_result(self):
+        job_id = "cancel-test"
+        cancelled = Event()
+        cancelled.set()
+        JOBS[job_id] = dict(status="running", stage="tracing", count=None,
+                            cancel=cancelled, updated=monotonic())
+
+        def simulated_conversion(data, progress):
+            progress("ordering", 1500)
+            return {"unexpected": "result"}
+
+        try:
+            with patch("studio.app._convert", simulated_conversion):
+                _run_job(job_id, b"image", {})
+            self.assertEqual(job_status(job_id)["status"], "cancelled")
+            self.assertNotIn("result", job_status(job_id))
+        finally:
+            JOBS.pop(job_id, None)
 
 
 if __name__ == "__main__":

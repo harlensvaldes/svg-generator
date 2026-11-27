@@ -9,6 +9,7 @@ from .image import prepare_image
 from .color_regions import color_layer, color_png
 from .models import ConversionError, Stroke, TraceOptions, TraceResult
 from .ordering import order_strokes
+from .outline import style_outer_strokes
 from .pupils import reconstruct_pupils
 from .shadows import generate_shadows, render_shadow_png
 from .svg import serialize
@@ -38,14 +39,20 @@ def _fit_canvas(stroke, width, height, explicit_width):
     return fitted, changed
 
 
-def convert_image(image_bytes: bytes, options: TraceOptions | None = None) -> TraceResult:
+def convert_image(image_bytes: bytes, options: TraceOptions | None = None, *, _prepared=None, _progress=None) -> TraceResult:
     started = perf_counter()
     if options is None:
         options = TraceOptions()
     if not isinstance(options, TraceOptions):
         raise ValueError("options must be a TraceOptions instance")
-    prepared = prepare_image(image_bytes, options)
+    def progress(stage, count=None):
+        if _progress is not None:
+            _progress(stage, count)
+
+    progress("preparing")
+    prepared = _prepared if _prepared is not None else prepare_image(image_bytes, options)
     if options.layer == "colors":
+        progress("color")
         if options.color_format == "png":
             png, color_report = color_png(prepared, options.color_background)
             svg = ""
@@ -83,21 +90,31 @@ def convert_image(image_bytes: bytes, options: TraceOptions | None = None) -> Tr
     strokes = []
     boundary_adjusted = False
     baseline_distance = 0.0
+    outline_report = None
     if not options.shadows_only:
-        for stroke in extract_strokes(tracing_image, options):
-            fitted, changed = _fit_canvas(stroke, prepared.width, prepared.height, options.stroke_width is not None)
+        progress("tracing")
+        traced_strokes = extract_strokes(tracing_image, options)
+        if options.outer_stroke_width is not None:
+            progress("outlining")
+            traced_strokes, outline_report = style_outer_strokes(traced_strokes, tracing_image.mask, options.outer_stroke_width)
+        for stroke in traced_strokes:
+            fitted, changed = _fit_canvas(stroke, prepared.width, prepared.height,
+                                          options.stroke_width is not None or options.outer_stroke_width is not None)
             if not isfinite(fitted.width) or not all(isfinite(v) for p in fitted.points for v in p):
                 raise ConversionError("Non-finite stroke geometry")
             strokes.append(fitted)
             boundary_adjusted |= changed
         if not strokes and not (pupil_result and pupil_result.strokes):
             raise ConversionError("No central paths could be reconstructed")
-        strokes, baseline_distance = order_strokes(strokes)
+        progress("ordering", len(strokes))
+        strokes, baseline_distance = order_strokes(strokes, lambda: progress("ordering", len(strokes)))
     strokes = tuple(replace(s, identifier=f"stroke-{i:04d}") for i, s in enumerate(strokes, 1))
     ordered_trace_strokes = strokes
     notices = list(prepared.warnings)
     if boundary_adjusted:
         notices.append("Boundary stroke geometry was adjusted to keep its full width inside the canvas.")
+    if outline_report is not None and (outline_report["status"] == "undetected" or not outline_report["outer_segments"]):
+        notices.append("Exterior silhouette could not be identified reliably; stroke widths were retained.")
     if pupil_result is not None:
         notices.extend(pupil_result.warnings)
     pupil_strokes = pupil_result.strokes if pupil_result is not None else ()
@@ -105,6 +122,7 @@ def convert_image(image_bytes: bytes, options: TraceOptions | None = None) -> Tr
     shadow_strokes = ()
     shadow_report = None
     if options.shadows or options.shadows_only:
+        progress("shadows")
         shadows = generate_shadows(prepared, options)
         shadow_strokes, shadow_report = shadows.strokes, shadows.report
         strokes += shadow_strokes
@@ -118,7 +136,9 @@ def convert_image(image_bytes: bytes, options: TraceOptions | None = None) -> Tr
         shadow_report["png_supersampling"] = scale
     else:
         png = None
+        progress("exporting")
         svg = serialize(strokes, prepared.width, prepared.height, options.simplify_tolerance)
+    progress("completed")
     report = {
         "engine_version": "0.3.0",
         "output_mode": "shadows_only" if options.shadows_only else "drawing_and_shadows" if options.shadows else "drawing",
@@ -127,6 +147,7 @@ def convert_image(image_bytes: bytes, options: TraceOptions | None = None) -> Tr
         "ink_pixels": int(prepared.mask.sum()), "path_count": len(strokes),
         "drawing_path_count": drawing_path_count, "shadow_path_count": len(shadow_strokes),
         "pupils": pupil_result.report if pupil_result is not None else None,
+        "outer_strokes": outline_report,
         "shadows": shadow_report,
         "drawn_length_estimate": round(sum(s.length for s in strokes), 3),
         "ordering_metrics_scope": "traced_contours_only" if pupil_result is not None else "drawing_only",

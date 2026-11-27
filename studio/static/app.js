@@ -4,9 +4,16 @@ const state = {file:null, sourceUrl:null, urls:{}, enabled:{original:true,stroke
 const names = {original:'original',strokes:'trazos',color:'color',shadows:'sombras'};
 const input = $('#file-input');
 let toastTimer;
+let currentJob=null;
+let outerSource=null, outerZip=null, outerPreviewUrl=null, outerTimer=null, outerRevision=0, exportedOuterWidth=null;
 let animationFrame=0, animationStarted=0, animationPaths=[], animationDuration=12000;
 function toast(message) { const e=$('#toast'); e.textContent=message; e.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>e.classList.remove('show'),6000); }
 function revokeResults() {
+  clearTimeout(outerTimer); outerRevision++; outerSource=null; outerZip=null; exportedOuterWidth=null;
+  if(outerPreviewUrl) {URL.revokeObjectURL(outerPreviewUrl);outerPreviewUrl=null;}
+  $('#highlight-outer').disabled=true; $('#highlight-outer').checked=false;
+  $('#live-outer-width').disabled=true; $('#live-outer-value').textContent='—';
+  $('#outer-hint').textContent='Activa la detección y genera las capas para ajustar y resaltar los bordes.';
   stopAnimation(); $('#view-animation').replaceChildren(); $('[data-view="animation"]').disabled=true;
   Object.values(state.urls).forEach(URL.revokeObjectURL); state.urls={};
   $('#warnings').classList.add('hidden'); $('#warnings').textContent='';
@@ -32,7 +39,7 @@ function setView(view) {
 function loadFile(file,demo=false) {
   if(!file||!['image/png','image/jpeg'].includes(file.type)) return toast('Selecciona una imagen PNG o JPEG.');
   if(file.size>12*1024*1024) return toast('La imagen debe pesar como máximo 12 MB.');
-  const request=++state.sequence, url=URL.createObjectURL(file), probe=new Image();
+  cancelJob(); $('#cancel-generation').classList.add('hidden'); const request=++state.sequence, url=URL.createObjectURL(file), probe=new Image();
   probe.onload=()=>{
     if(request!==state.sequence){URL.revokeObjectURL(url);return;}
     if(state.sourceUrl) URL.revokeObjectURL(state.sourceUrl); state.sourceUrl=url; state.file=file; revokeResults();
@@ -43,36 +50,126 @@ function loadFile(file,demo=false) {
     $('#canvas-dimensions').textContent=`${probe.naturalWidth} × ${probe.naturalHeight} px`;
     state.width=probe.naturalWidth; state.height=probe.naturalHeight; fitCanvas();
     $('#footer-text').textContent=`${demo?'Imagen de ejemplo':'Imagen cargada'} · lista para generar`;
-    $('#status-label').textContent='Listo para crear'; $('#generate').disabled=false; $('#generate span').textContent='Generar capas'; setView('original');
+    $('#status-label').textContent='Listo para crear'; $('#generate').disabled=false; $('#generate span').textContent='Generar capas'; $('#cancel-generation').classList.add('hidden'); setView('original');
   };
   probe.onerror=()=>{URL.revokeObjectURL(url);if(request===state.sequence){$('#generate').disabled=!state.file;$('#generate span').textContent='Generar capas';$('#status-label').textContent=state.file?'Listo para crear':'Abre una imagen';}toast('No se ha podido abrir la imagen.');}; probe.src=url;
 }
 function blobUrl(data,mime) {return URL.createObjectURL(new Blob([Uint8Array.from(atob(data),c=>c.charCodeAt(0))],{type:mime}));}
 function download(url,name) {const a=document.createElement('a'); a.href=url; a.download=name; document.body.append(a); a.click(); a.remove();}
+function setOuterExportReady(ready) {
+  $('#download-all').disabled=!ready;
+  const button=$('#download-strokes'); if(button) button.disabled=!ready;
+}
+function renderOuterPreview() {
+  if(!outerSource) return;
+  const doc=outerSource.cloneNode(true), width=$('#live-outer-width').value;
+  for(const path of doc.querySelectorAll('path[data-outline="outer"]')) {
+    path.setAttribute('stroke-width',width);
+    if($('#highlight-outer').checked) path.setAttribute('stroke','#ed3e61');
+  }
+  const svg=new XMLSerializer().serializeToString(doc);
+  if(outerPreviewUrl) URL.revokeObjectURL(outerPreviewUrl);
+  outerPreviewUrl=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
+  $('#view-strokes').src=outerPreviewUrl;
+  prepareAnimation(svg);
+  if($('.tab.active').dataset.view==='animation') playAnimation();
+}
+function activateResultStrokes() {
+  if($('.tab.active').dataset.view!=='result') setView('result');
+  state.enabled.strokes=true; syncLayers();
+}
+$('#highlight-outer').addEventListener('change',()=>{activateResultStrokes();renderOuterPreview();});
+$('#live-outer-width').addEventListener('input',()=>{
+  if(!outerSource||!outerZip) return;
+  const width=$('#live-outer-width').value, revision=++outerRevision, sequence=state.sequence;
+  $('#live-outer-value').textContent=`${Number(width).toFixed(1).replace('.',',')} px`;
+  activateResultStrokes(); renderOuterPreview(); setOuterExportReady(false);
+  $('#outer-hint').textContent='Actualizando los archivos de descarga…';
+  clearTimeout(outerTimer);
+  outerTimer=setTimeout(async()=>{
+    try {
+      const form=new FormData();form.append('file',outerZip,'capas.zip');form.append('width',width);
+      const response=await fetch('/api/outer-width',{method:'POST',body:form}), data=await response.json();
+      if(!response.ok) throw new Error(data.detail||'No se pudo actualizar la descarga.');
+      if(revision!==outerRevision||sequence!==state.sequence) return;
+      URL.revokeObjectURL(state.urls.strokes); URL.revokeObjectURL(state.urls.zip);
+      state.urls.strokes=blobUrl(data.svg,'image/svg+xml'); state.urls.zip=blobUrl(data.zip,'application/zip');
+      exportedOuterWidth=width; setOuterExportReady(true);
+      $('#outer-hint').textContent=outerHint();
+    } catch(error) {
+      if(revision===outerRevision&&sequence===state.sequence) {
+        $('#outer-hint').textContent='No se actualizaron las descargas; mueve el control para reintentar.'; toast(error.message);
+      }
+    }
+  },250);
+});
+function outerHint() {
+  const max=Number($('#live-outer-width').max);
+  return max<12?`Color solo en vista · máximo ${max} px por el margen del lienzo; genera con más grosor para ampliarlo.`:'Color solo en vista · el grosor se aplica a las descargas.';
+}
+function cancelJob() {
+  if(currentJob) {fetch(`/api/jobs/${currentJob}`,{method:'DELETE'}).catch(()=>{});currentJob=null;}
+}
+$('#cancel-generation').addEventListener('click',()=>{
+  ++state.sequence; cancelJob(); $('#generate').disabled=!state.file; $('#generate span').textContent='Generar capas';
+  $('#cancel-generation').classList.add('hidden'); $('#status-label').textContent='Cancelando';
+  $('#footer-text').textContent='La operación se detendrá al terminar la etapa actual';
+});
 async function generate() {
   if(!state.file) return toast('Abre una imagen para comenzar.');
   const sequence=++state.sequence, form=new FormData(); form.append('file',state.file);
+  clearTimeout(outerTimer); outerRevision++;
+  if(outerSource && exportedOuterWidth!==null) {$('#live-outer-width').value=exportedOuterWidth;$('#live-outer-value').textContent=`${Number(exportedOuterWidth).toFixed(1).replace('.',',')} px`;renderOuterPreview();setOuterExportReady(true);}
   if(!$('#auto-threshold').checked) form.append('threshold',$('#threshold').value);
   if($('#stroke-width').value) form.append('width',$('#stroke-width').value);
+  if($('#outer-width').value) form.append('outer_width',$('#outer-width').value);
   form.append('simplify',$('#simplify').value); form.append('pupils',$('#pupils').value); form.append('shadows',$('#shadows').checked);
+  form.append('ink_mode',$('#ink-mode').value);
   form.append('strength',Number($('#strength').value)/100); form.append('spacing',$('#spacing').value);
   $('#generate').disabled=true; $('#generate span').textContent='Generando capas…'; $('#status-label').textContent='Procesando imagen'; $('#footer-text').textContent='Esto puede tardar unos segundos';
+  $('#cancel-generation').classList.remove('hidden');
   try {
-    const response=await fetch('/api/convert',{method:'POST',body:form}), data=await response.json();
-    if(!response.ok) throw new Error(typeof data.detail==='string'?data.detail:'Revisa los parámetros de conversión.');
+    const response=await fetch('/api/jobs',{method:'POST',body:form}), created=await response.json();
+    if(!response.ok) throw new Error(typeof created.detail==='string'?created.detail:'Revisa los parámetros de conversión.');
+    if(sequence!==state.sequence) {fetch(`/api/jobs/${created.id}`,{method:'DELETE'}).catch(()=>{});return;}
+    currentJob=created.id;
+    const labels={preparing:'Preparando imagen',tracing:'Detectando trazos',outlining:'Identificando bordes exteriores',ordering:'Ordenando trazos',exporting:'Creando SVG',color:'Generando color',shadows:'Generando sombras',packaging:'Preparando descarga',completed:'Finalizando'};
+    let data;
+    while(sequence===state.sequence) {
+      const statusResponse=await fetch(`/api/jobs/${created.id}`), job=await statusResponse.json();
+      if(!statusResponse.ok) throw new Error(job.detail||'No se pudo consultar la conversión.');
+      if(sequence!==state.sequence) return;
+      if(job.status==='completed') {data=job.result;break;}
+      if(job.status==='failed') throw new Error(job.error||'No se pudo generar.');
+      if(job.status==='cancelled') throw new Error('Conversión cancelada.');
+      $('#status-label').textContent=labels[job.stage]||'Procesando imagen';
+      $('#footer-text').textContent=job.stage==='ordering'&&job.count>=1000?`${job.count} trazos detectados · muchos fragmentos pueden ralentizar el proceso`:(labels[job.stage]||'Procesando imagen');
+      await new Promise(resolve=>setTimeout(resolve,500));
+    }
     if(sequence!==state.sequence) return;
+    cancelJob();
     revokeResults(); const mapping={'trazos.svg':'strokes','color.png':'color','sombras.png':'shadows'};
     for(const [name,file] of Object.entries(data.files)) {const key=mapping[name]; state.urls[key]=blobUrl(file.data,file.mime); $(`#view-${key}`).src=state.urls[key]; $(`[data-toggle="${key}"]`).disabled=false; $(`[data-layer="${key}"]`).classList.remove('unavailable');}
     state.urls.zip=blobUrl(data.zip,'application/zip'); $('#download-all').disabled=false; $('[data-view="result"]').disabled=false;
     prepareAnimation(atob(data.files['trazos.svg'].data)); $('[data-view="animation"]').disabled=false;
+    const parsed=new DOMParser().parseFromString(atob(data.files['trazos.svg'].data),'image/svg+xml');
+    const outerPaths=parsed.querySelectorAll('path[data-outline="outer"]');
+    if(outerPaths.length) {
+      outerSource=parsed; outerZip=new Blob([Uint8Array.from(atob(data.zip),c=>c.charCodeAt(0))],{type:'application/zip'});
+      exportedOuterWidth=outerPaths[0].getAttribute('stroke-width');
+      $('#live-outer-width').max=Math.max(1,data.outer_width_max||1);
+      $('#live-outer-width').value=exportedOuterWidth; $('#live-outer-value').textContent=`${Number(exportedOuterWidth).toFixed(1).replace('.',',')} px`;
+      $('#live-outer-width').disabled=data.outer_width_max<1; $('#highlight-outer').disabled=false;
+      $('#outer-hint').textContent=data.outer_width_max<1?'No hay margen para ajustar el grosor sin recortar el dibujo.':outerHint();
+    } else if($('#outer-width').value) $('#outer-hint').textContent='No se han detectado bordes exteriores para ajustar.';
     const downloads=document.createElement('div'); downloads.id='individual-downloads'; downloads.className='individual-downloads';
     for(const [key,label,name] of [['strokes','SVG','trazos.svg'],['color','Color','color.png'],['shadows','Sombras','sombras.png']]) {
-      if(!state.urls[key]) continue; const button=document.createElement('button'); button.textContent=`↓ ${label}`; button.addEventListener('click',()=>download(state.urls[key],name)); downloads.append(button);
+      if(!state.urls[key]) continue; const button=document.createElement('button'); button.id=`download-${key}`; button.textContent=`↓ ${label}`; button.addEventListener('click',()=>download(state.urls[key],name)); downloads.append(button);
     }
     $('.settings-bottom').prepend(downloads); $('#status-label').textContent='Capas generadas'; $('#footer-text').textContent=`${data.paths} trazos · ${data.width} × ${data.height} px`; setView('result');
     if(data.warnings?.length) {const box=$('#warnings'); box.textContent='Avisos del motor: '+data.warnings.map(translateWarning).join(' '); box.classList.remove('hidden');}
   } catch(error) {if(sequence===state.sequence) {$('#status-label').textContent='No se pudo generar'; $('#footer-text').textContent='Revisa la imagen y vuelve a intentarlo'; toast(error.message||'No se ha podido conectar con el motor.');}}
-  finally {if(sequence===state.sequence) {$('#generate').disabled=false; $('#generate span').textContent='Generar capas';}}
+  finally {if(sequence===state.sequence) {cancelJob(); $('#cancel-generation').classList.add('hidden'); $('#generate').disabled=false; $('#generate span').textContent='Generar capas';}}
 }
 ['#open-top','#open-rail','#open-side','#source-card'].forEach(s=>$(s).addEventListener('click',()=>input.click()));
 input.addEventListener('change',()=>{loadFile(input.files[0]);input.value='';}); $('#generate').addEventListener('click',generate);
@@ -136,10 +233,11 @@ function translateWarning(w) {
     'Dark neutral outlines are omitted from the PNG.':'Los contornos oscuros se omiten de la capa de color.',
     'Experimental shadows assume convex closed regions; depth, holes and cast shadows are not inferred.':'Las sombras son una aproximación geométrica experimental.',
     'Background could not be identified reliably; all visible regions were retained.':'No se ha podido identificar el fondo; se han conservado las regiones visibles.'
+    ,'Exterior silhouette could not be identified reliably; stroke widths were retained.':'No se ha podido identificar la silueta exterior; se han conservado los grosores.'
   }; return known[w]||w;
 }
 window.addEventListener('resize',fitCanvas);
-for(const s of ['#threshold','#auto-threshold','#stroke-width','#simplify','#pupils','#shadows','#strength','#spacing']) $(s).addEventListener('change',()=>{if(state.urls.zip) $('#footer-text').textContent='Ajustes modificados · vuelve a generar para aplicarlos';});
+for(const s of ['#threshold','#auto-threshold','#ink-mode','#stroke-width','#outer-width','#simplify','#pupils','#shadows','#strength','#spacing']) $(s).addEventListener('change',()=>{if(state.urls.zip) $('#footer-text').textContent='Ajustes modificados · vuelve a generar para aplicarlos';});
 $('#zoom-in').addEventListener('click',()=>setZoom(state.zoom+.1)); $('#zoom-out').addEventListener('click',()=>setZoom(state.zoom-.1)); $('#zoom-fit').addEventListener('click',()=>setZoom(1));
 const zone=$('#drop-zone');
 for(const n of ['dragenter','dragover']) zone.addEventListener(n,e=>{e.preventDefault();zone.classList.add('dragging');});

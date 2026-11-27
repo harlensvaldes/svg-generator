@@ -30,8 +30,12 @@ class TraceOptions:
     color_background: str = "auto"
     color_format: str = "svg"
     shadow_format: str = "svg"
+    ink_mode: str = "all"
+    outer_stroke_width: float | None = None
 
     def __post_init__(self):
+        if self.ink_mode not in ("all", "neutral"):
+            raise ValueError("ink_mode must be 'all' or 'neutral'")
         if self.pupils not in ("trace", "circles"):
             raise ValueError("pupils must be 'trace' or 'circles'")
         if self.layer not in ("strokes", "colors"):
@@ -50,6 +54,8 @@ class TraceOptions:
             raise ValueError("shadow PNG requires shadows_only=True")
         if self.layer == "colors" and (self.shadows or self.shadows_only or self.pupils != "trace"):
             raise ValueError("the colors layer cannot be combined with shadows or circular pupils")
+        if self.outer_stroke_width is not None and (self.layer != "strokes" or self.shadows_only):
+            raise ValueError("outer_stroke_width requires a drawing layer")
         if self.threshold is not None and (
             type(self.threshold) is not int or not 0 <= self.threshold <= 255
         ):
@@ -60,10 +66,10 @@ class TraceOptions:
         ):
             raise ValueError("stroke_color must be a six-digit hex color, e.g. #183449")
         for name, minimum, inclusive in (
-            ("stroke_width", 0, False), ("simplify_tolerance", 0, True)
+            ("stroke_width", 0, False), ("outer_stroke_width", 0, False), ("simplify_tolerance", 0, True)
         ):
             value = getattr(self, name)
-            if value is None and name == "stroke_width":
+            if value is None and name in ("stroke_width", "outer_stroke_width"):
                 continue
             if (isinstance(value, bool) or not isinstance(value, Real)
                     or not math.isfinite(value)
@@ -99,6 +105,7 @@ class Stroke:
     closed: bool = False
     identifier: str = ""
     circle: tuple[float, float, float] | None = None
+    outer: bool = False
 
     @property
     def start(self) -> Point:

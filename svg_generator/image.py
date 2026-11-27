@@ -54,6 +54,8 @@ def prepare_image(image_bytes: bytes, options: TraceOptions) -> PreparedImage:
     if threshold is None:
         threshold = min(245, int(threshold_otsu(gray8)))
     mask = (gray8 <= threshold) & (gray8 < 255) & (alpha > 0)
+    if options.ink_mode == "neutral":
+        mask &= np.ptp(composite, axis=2) < 35
     if not np.any(mask):
         raise ConversionError("No visible dark ink found; use a line drawing on white or transparency")
 

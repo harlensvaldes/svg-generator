@@ -15,8 +15,9 @@ La misma imagen también puede producir una **capa de color independiente**, pre
 5. Importa las capas con el mismo tamaño y posición en VideoScribe u otra herramienta, anima primero los trazos y ajusta después la aparición o transición del color y las sombras.
 
 Para los trazos centrales, el motor prueba varios puntos iniciales en los bordes
-del dibujo y, desde cada uno, elige sucesivamente el extremo disponible más
-cercano. Conserva el recorrido con el menor salto máximo y usa la distancia total
+del dibujo y, hasta 1.000 trazos, también algunos puntos interiores. Desde cada
+uno elige sucesivamente el extremo disponible más cercano. Conserva el recorrido
+con el menor salto máximo y usa la distancia total
 para desempatar. Esto reduce algunos desplazamientos largos, sin garantizarlos
 siempre mínimos ni reconstruir un orden artístico. Sombras y pupilas circulares
 pueden añadirse en etapas posteriores y producir saltos adicionales. La tolerancia
@@ -63,6 +64,41 @@ El ajuste **Simplificación**, en píxeles, controla la reducción de nodos: val
 mayores suelen reducir el tamaño del SVG, aunque pueden perder detalle. El valor
 predeterminado es 0,65. Tras cambiar cualquier ajuste pulsa **Generar capas**.
 
+El ajuste opcional **Grosor exterior** aplica un grosor fijo, en píxeles, a los
+tramos que el motor estima próximos a la silueta. El grosor del resto de trazos
+sigue el ajuste general o su estimación automática. Es experimental y está
+desactivado por defecto: líneas abiertas, objetos separados, intersecciones y
+detalles cercanos al borde pueden clasificarse incorrectamente. La detección no
+crea nuevos contornos, pero puede dividir un recorrido donde cambia su clase;
+revisa por tanto la apariencia y el orden de animación antes de exportar.
+Para reducir separaciones visuales, los cambios de clasificación muy breves
+dentro de un mismo recorrido se unifican sin eliminar sus puntos. Esta limpieza
+no une trazos ya separados ni elimina líneas paralelas de la imagen original;
+algunos falsos positivos próximos a la silueta pueden permanecer.
+
+Para inspeccionarlo, activa **Detección exterior** con un grosor inicial y genera
+las capas. **Resaltar bordes exteriores** los muestra en rosa en la previsualización;
+el color de exportación no cambia. **Grosor en vivo** ajusta la vista sin repetir
+el trazado y actualiza el SVG individual y el ZIP; la descarga de trazos queda
+brevemente deshabilitada mientras se preparan los archivos. El control se activa
+solo si se han detectado bordes. Su máximo se limita al margen seguro del lienzo;
+si necesitas un valor mayor, selecciona un grosor inicial mayor y vuelve a
+generar. Otros ajustes, como el umbral, siguen requiriendo regenerar las capas.
+
+**Selección de tinta** permite usar todos los tonos oscuros o priorizar negro y
+gris. Esta segunda opción excluye píxeles coloreados aunque sean oscuros y puede
+omitir trazos coloreados o sus bordes suavizados; revisa el resultado. Para los
+cartoons de referencia, 55 es un punto de partida útil, no un valor universal.
+El automático puede incluir prendas oscuras. El umbral y el filtro también afectan
+al análisis geométrico de sombras, no a los colores del PNG.
+
+Durante la conversión Studio muestra la etapa activa y avisa si detecta 1.000 o
+más trazos. **Cancelar generación** solicita detener el proceso: la cancelación
+se comprueba entre etapas y durante la ordenación, pero una etapa de análisis ya
+en marcha puede tardar en terminar. No se descartan fragmentos automáticamente.
+El servidor local admite hasta dos conversiones simultáneas y mantiene los
+resultados temporales de los trabajos en memoria; detenerlo los elimina.
+
 **Exportar capas** descarga un ZIP con `trazos.svg`, `color.png` y, si está
 activada, `sombras.png`. También pueden descargarse por separado. Todos comparten
 las dimensiones del lienzo y deben importarse con la misma escala y posición.
@@ -97,6 +133,17 @@ Ejemplo reproducible con la imagen de referencia:
 .\.venv\Scripts\python.exe -m svg_generator tests/fixtures/unicorn.png --output examples/unicorn/engine/unicorn-python.svg --report examples/unicorn/engine/conversion.json
 ```
 
+Ejemplo experimental de grosor exterior con la referencia del águila:
+
+```powershell
+.\.venv\Scripts\python.exe -m svg_generator examples/referencias/aguila/aguila.png -o examples/referencias/aguila/aguila-bordes.svg --threshold 55 --stroke-color '#000000' --outer-stroke-width 8 --report examples/referencias/aguila/aguila-bordes.json
+```
+
+El informe incluye `outer_strokes`, con el estado de detección y el número de
+tramos clasificados. Si no se estima una silueta fiable, se conservan los
+grosores y se añade un aviso. La opción se aplica a la capa de dibujo y no es
+compatible con `--layer colors` ni con `--shadows-only`.
+
 ### Referencia completa
 
 | Argumento u opción | Valores y efecto | Valor predeterminado |
@@ -106,8 +153,10 @@ Ejemplo reproducible con la imagen de referencia:
 | `--report RUTA` | Escribe un informe JSON con opciones, recuentos, métricas y advertencias de la conversión. | No se escribe informe. |
 | `-h`, `--help` | Muestra la ayuda y termina sin convertir. | — |
 | `--threshold ENTERO` | Umbral de separación de tinta, entre 0 y 255 inclusive. | Estimación automática. |
+| `--ink-mode {all,neutral}` | `all` incluye todos los tonos oscuros; `neutral` filtra los colores saturados para priorizar negro y gris. Puede omitir trazos coloreados. | `all`. |
 | `--stroke-color COLOR` | Color de los trazos, en hexadecimal de seis dígitos, por ejemplo `'#183449'`. | Color representativo de la tinta. |
 | `--stroke-width NÚMERO` | Grosor fijo de los trazos, finito y mayor que 0. | Estimación local. |
+| `--outer-stroke-width NÚMERO` | Grosor fijo experimental para tramos cercanos a la silueta estimada, en píxeles. Puede combinarse con `--stroke-width` para el resto de trazos. | Desactivado. |
 | `--simplify-tolerance NÚMERO` | Tolerancia de simplificación y ajuste de curvas, en píxeles; número finito mayor o igual que 0. | `0.65`. |
 | `--max-pixels ENTERO` | Número máximo de píxeles de la imagen decodificada; entero positivo. | `16000000`. |
 | `--pupils {trace,circles}` | `trace` usa el trazado normal; `circles` reconstruye las pupilas detectadas como discos circulares con brillo blanco. | `trace`. |

@@ -16,6 +16,7 @@ def serialize(strokes, width, height, tolerance):
         else:
             data = path_data(stroke.points, tolerance, (radius, radius, width - radius, height - radius))
         serialized_width = f"{stroke.width:.9g}" if stroke.circle is not None else number(stroke.width)
-        lines.append(f'  <path id="{stroke.identifier}" d="{data}" fill="none" stroke="{stroke.color}" stroke-width="{serialized_width}" stroke-linecap="round" stroke-linejoin="round"/>')
+        role = ' data-outline="outer"' if stroke.outer else ''
+        lines.append(f'  <path id="{stroke.identifier}"{role} d="{data}" fill="none" stroke="{stroke.color}" stroke-width="{serialized_width}" stroke-linecap="round" stroke-linejoin="round"/>')
     lines.append("</svg>")
     return "\n".join(lines) + "\n"
