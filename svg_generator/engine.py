@@ -8,6 +8,8 @@ from time import perf_counter
 from .image import prepare_image
 from .models import ConversionError, Stroke, TraceOptions, TraceResult
 from .ordering import order_strokes
+from .pupils import reconstruct_pupils
+from .shadows import generate_shadows
 from .svg import serialize
 from .tracing import extract_strokes
 
@@ -42,34 +44,63 @@ def convert_image(image_bytes: bytes, options: TraceOptions | None = None) -> Tr
     if not isinstance(options, TraceOptions):
         raise ValueError("options must be a TraceOptions instance")
     prepared = prepare_image(image_bytes, options)
+    pupil_result = None
+    tracing_image = prepared
+    if options.pupils == "circles" and not options.shadows_only:
+        pupil_result = reconstruct_pupils(prepared)
+        tracing_image = replace(prepared,mask=pupil_result.mask)
     strokes = []
     boundary_adjusted = False
-    for stroke in extract_strokes(prepared, options):
-        fitted, changed = _fit_canvas(stroke, prepared.width, prepared.height, options.stroke_width is not None)
-        if not isfinite(fitted.width) or not all(isfinite(v) for p in fitted.points for v in p):
-            raise ConversionError("Non-finite stroke geometry")
-        strokes.append(fitted)
-        boundary_adjusted |= changed
-    if not strokes:
-        raise ConversionError("No central paths could be reconstructed")
-    strokes, baseline_distance = order_strokes(strokes)
+    baseline_distance = 0.0
+    if not options.shadows_only:
+        for stroke in extract_strokes(tracing_image, options):
+            fitted, changed = _fit_canvas(stroke, prepared.width, prepared.height, options.stroke_width is not None)
+            if not isfinite(fitted.width) or not all(isfinite(v) for p in fitted.points for v in p):
+                raise ConversionError("Non-finite stroke geometry")
+            strokes.append(fitted)
+            boundary_adjusted |= changed
+        if not strokes and not (pupil_result and pupil_result.strokes):
+            raise ConversionError("No central paths could be reconstructed")
+        strokes, baseline_distance = order_strokes(strokes)
     strokes = tuple(replace(s, identifier=f"stroke-{i:04d}") for i, s in enumerate(strokes, 1))
+    ordered_trace_strokes = strokes
     notices = list(prepared.warnings)
     if boundary_adjusted:
         notices.append("Boundary stroke geometry was adjusted to keep its full width inside the canvas.")
+    if pupil_result is not None:
+        notices.extend(pupil_result.warnings)
+    pupil_strokes = pupil_result.strokes if pupil_result is not None else ()
+    drawing_path_count = len(strokes) + len(pupil_strokes)
+    shadow_strokes = ()
+    shadow_report = None
+    if options.shadows or options.shadows_only:
+        shadows = generate_shadows(prepared, options)
+        shadow_strokes, shadow_report = shadows.strokes, shadows.report
+        strokes += shadow_strokes
+        notices.extend(shadows.warnings)
+    # Paint the disc/highlight pairs last so independent shadow hatching cannot
+    # cover their white highlights. Shadow geometry itself stays unchanged.
+    strokes += pupil_strokes
     svg = serialize(strokes, prepared.width, prepared.height, options.simplify_tolerance)
     report = {
-        "engine_version": "0.1.0",
+        "engine_version": "0.2.0",
+        "output_mode": "shadows_only" if options.shadows_only else "drawing_and_shadows" if options.shadows else "drawing",
         "source_sha256": hashlib.sha256(image_bytes).hexdigest(),
         "svg_sha256": hashlib.sha256(svg.encode("utf-8")).hexdigest(),
         "width": prepared.width, "height": prepared.height,
         "ink_pixels": int(prepared.mask.sum()), "path_count": len(strokes),
+        "drawing_path_count": drawing_path_count, "shadow_path_count": len(shadow_strokes),
+        "pupils": pupil_result.report if pupil_result is not None else None,
+        "shadows": shadow_report,
         "drawn_length_estimate": round(sum(s.length for s in strokes), 3),
-        "pen_up_distance": round(sum(dist(a.end, b.start) for a, b in zip(strokes, strokes[1:])), 3),
+        "ordering_metrics_scope": "traced_contours_only" if pupil_result is not None else "drawing_only",
+        "pen_up_distance": round(sum(dist(a.end, b.start) for a, b in zip(ordered_trace_strokes, ordered_trace_strokes[1:])), 3),
         "baseline_pen_up_distance": round(baseline_distance, 3),
-        "max_pen_up_jump": round(max((dist(a.end, b.start) for a, b in zip(strokes, strokes[1:])), default=0), 3),
+        "max_pen_up_jump": round(max((dist(a.end, b.start) for a, b in zip(ordered_trace_strokes, ordered_trace_strokes[1:])), default=0), 3),
+        "total_pen_up_distance": round(sum(dist(a.end, b.start) for a, b in zip(strokes, strokes[1:])), 3),
+        "total_max_pen_up_jump": round(max((dist(a.end, b.start) for a, b in zip(strokes, strokes[1:])), default=0), 3),
         "elapsed_ms": round((perf_counter() - started) * 1000, 3),
         "options": asdict(options), "warnings": notices,
         "videoscribe": "Import and animation in VideoScribe pending for this generated file.",
     }
-    return TraceResult(svg, strokes, prepared.width, prepared.height, report, tuple(notices))
+    return TraceResult(svg, strokes, prepared.width, prepared.height, report, tuple(notices), shadow_strokes)

@@ -4,6 +4,7 @@
 *.md text eol=lf
 *.yaml text eol=lf
 *.yml text eol=lf
+*.svg -text
 examples/** -text
 tests/fixtures/** -text
 .superpowers/** -text

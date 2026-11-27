@@ -70,6 +70,18 @@ def main(argv=None):
     parser.add_argument("--stroke-width", type=float, help="Fixed width instead of local estimates")
     parser.add_argument("--simplify-tolerance", type=float, default=0.65, help="Curve simplification tolerance in pixels")
     parser.add_argument("--max-pixels", type=int, default=16_000_000, help="Maximum decoded image pixels")
+    parser.add_argument("--pupils", choices=("trace", "circles"), default="trace",
+                        help="Trace pupils normally or reconstruct detected pupils as circles with white highlights")
+    parser.add_argument("--shadows", action="store_true", help="Append experimental geometric shadow hatching")
+    parser.add_argument("--shadows-only", action="store_true",
+                        help="Export only shadow hatching, without drawing contours (implies shadows)")
+    parser.add_argument("--shadow-color", default="#333333", help="Shadow stroke color (six-digit hex)")
+    parser.add_argument("--shadow-spacing", type=float, default=6.0, help="Hatch spacing in source pixels")
+    parser.add_argument("--shadow-strength", type=float, default=0.65, help="Shadow strength, 0-1")
+    parser.add_argument("--shadow-light-angle", type=float, default=225.0,
+                        help="Light direction: 0=right, 90=down, 225=upper left")
+    parser.add_argument("--shadow-light-elevation", type=float, default=45.0,
+                        help="Light elevation above drawing plane, greater than 0 and at most 90")
     args = parser.parse_args(argv)
     try:
         paths = [args.input, args.output] + ([args.report] if args.report else [])
@@ -82,7 +94,10 @@ def main(argv=None):
                 raise ConversionError(f"Output destination is not a file: {destination}")
         options = TraceOptions(threshold=args.threshold, stroke_color=args.stroke_color,
                                stroke_width=args.stroke_width, simplify_tolerance=args.simplify_tolerance,
-                               max_pixels=args.max_pixels)
+                               max_pixels=args.max_pixels, pupils=args.pupils, shadows=args.shadows, shadows_only=args.shadows_only,
+                               shadow_color=args.shadow_color, shadow_spacing=args.shadow_spacing,
+                               shadow_strength=args.shadow_strength, shadow_light_angle=args.shadow_light_angle,
+                               shadow_light_elevation=args.shadow_light_elevation)
         result = convert_image(args.input.read_bytes(), options)
         outputs = [(args.output, result.svg)]
         if args.report:
