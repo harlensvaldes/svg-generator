@@ -1,0 +1,56 @@
+{
+  "svg_sha256": "080eff774f2d27f36da635db1838f7a8eaa1db2083ed13625e592bed417aeb5e",
+  "source_sha256": "6b8fb90fc64010579864d611239bf3d26369a2b7aaf1a8ebe217c2c8e23e186f",
+  "method": "Agent used alpha skeleton extraction, image-specific grouping and manual Bezier reconstruction of eyes; this is a sample, not a general automatic engine",
+  "structure": {
+    "path_count": 68,
+    "all_fill_none": true,
+    "embedded_images": 0,
+    "unique_ids": true,
+    "positive_stroke_widths": true
+  },
+  "browser_checks": {
+    "renderer": "Chromium SVG DOM",
+    "canvas": {
+      "width": "588px",
+      "height": "664px",
+      "viewBox": "0 0 588 664"
+    },
+    "pathCount": 68,
+    "totalLength": 6748.683539867401,
+    "allFinite": true,
+    "allNonempty": true,
+    "allFillNone": true,
+    "allPositiveWidth": true,
+    "allOneSubpath": true,
+    "allWithinCanvas": true,
+    "travel": {
+      "maxJumpPixels": 213.7755832643195,
+      "medianJumpPixels": 30.413812651491096
+    }
+  },
+  "raster_comparison": {
+    "method": "Comparison on white at native resolution; ink = grayscale < 150; tolerance uses square pixel dilation; this measures raster proximity, not VideoScribe compatibility",
+    "source_ink_pixels": 30028,
+    "svg_ink_pixels": 29049,
+    "tolerances": {
+      "0_pixels": {
+        "source_coverage": 0.898961,
+        "svg_supported_by_source": 0.929257
+      },
+      "1_pixels": {
+        "source_coverage": 0.98891,
+        "svg_supported_by_source": 0.997108
+      },
+      "2_pixels": {
+        "source_coverage": 0.996537,
+        "svg_supported_by_source": 0.999966
+      },
+      "3_pixels": {
+        "source_coverage": 0.998102,
+        "svg_supported_by_source": 1.0
+      }
+    }
+  },
+  "videoscribe": "Importacion y animacion en VideoScribe pendientes; version no indicada"
+}

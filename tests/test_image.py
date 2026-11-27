@@ -1,0 +1,116 @@
+import importlib
+import io
+import unittest
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+
+def encoded(image, format="PNG", **kwargs):
+    stream = io.BytesIO()
+    image.save(stream, format=format, **kwargs)
+    return stream.getvalue()
+
+
+class ImagePreparationTests(unittest.TestCase):
+    def load_api(self):
+        try:
+            models = importlib.import_module("svg_generator.models")
+            image = importlib.import_module("svg_generator.image")
+        except ModuleNotFoundError:
+            self.fail("Image conversion is not implemented yet")
+        return models.TraceOptions, models.ConversionError, image.prepare_image
+
+    def test_white_and_transparent_background_have_the_same_ink(self):
+        Options, _, prepare = self.load_api()
+        opaque = Image.new("RGB", (32, 24), "white")
+        transparent = Image.new("RGBA", (32, 24), (0, 0, 0, 0))
+        ImageDraw.Draw(opaque).line((5, 10, 25, 10), fill="black", width=5)
+        ImageDraw.Draw(transparent).line((5, 10, 25, 10), fill="black", width=5)
+        left = prepare(encoded(opaque), Options())
+        right = prepare(encoded(transparent), Options())
+        self.assertEqual((left.width, left.height), (32, 24))
+        np.testing.assert_array_equal(left.mask, right.mask)
+        self.assertEqual(int(left.mask.sum()), 105)
+        self.assertFalse(left.mask[0, 0])
+
+    def test_transparent_hidden_rgb_is_not_ink_and_color_is_preserved(self):
+        Options, _, prepare = self.load_api()
+        image = Image.new("RGBA", (32, 24), (255, 0, 0, 0))
+        ImageDraw.Draw(image).line((5, 10, 25, 10), fill="#183449", width=5)
+        result = prepare(encoded(image), Options())
+        self.assertEqual(int(result.mask.sum()), 105)
+        self.assertEqual(result.color, "#183449")
+        self.assertFalse(result.mask[0, 0])
+
+    def test_jpeg_is_decoded_without_treating_white_as_ink(self):
+        Options, _, prepare = self.load_api()
+        image = Image.new("RGB", (32, 24), "white")
+        ImageDraw.Draw(image).line((5, 10, 25, 10), fill="black", width=5)
+        result = prepare(encoded(image, "JPEG", quality=95), Options())
+        self.assertTrue(result.mask[10, 15])
+        self.assertFalse(result.mask[0, 0])
+        self.assertLess(int(result.mask.sum()), 150)
+
+    def test_corrupt_blank_and_transparent_images_are_errors(self):
+        Options, Error, prepare = self.load_api()
+        for data in (b"", b"not an image", encoded(Image.new("RGB", (20, 20), "white")),
+                     encoded(Image.new("RGBA", (20, 20), (0, 0, 0, 0)))):
+            with self.subTest(data_length=len(data)), self.assertRaises(Error):
+                prepare(data, Options())
+
+    def test_pixel_limit_is_enforced(self):
+        Options, Error, prepare = self.load_api()
+        image = Image.new("RGB", (32, 24), "black")
+        with self.assertRaises(Error):
+            prepare(encoded(image), Options(max_pixels=100))
+
+    def test_invalid_options_fail_before_processing(self):
+        Options, _, _ = self.load_api()
+        for kwargs in ({"threshold": -1}, {"threshold": 256}, {"threshold": True},
+                       {"stroke_width": 0}, {"stroke_width": float("nan")},
+                       {"simplify_tolerance": -1}, {"simplify_tolerance": float("inf")},
+                       {"stroke_color": "not-a-color"}, {"max_pixels": 0}):
+            with self.subTest(options=kwargs), self.assertRaises(ValueError):
+                Options(**kwargs)
+
+    def test_exif_orientation_is_applied(self):
+        Options, _, prepare = self.load_api()
+        image = Image.new("RGB", (10, 20), "white")
+        ImageDraw.Draw(image).line((5, 4, 5, 15), fill="black", width=3)
+        exif = Image.Exif()
+        exif[274] = 6
+        result = prepare(encoded(image, "JPEG", exif=exif), Options())
+        self.assertEqual((result.width, result.height), (20, 10))
+
+    def test_multiple_ink_colors_are_reported(self):
+        Options, _, prepare = self.load_api()
+        image = Image.new("RGB", (40, 24), "white")
+        draw = ImageDraw.Draw(image)
+        draw.line((5, 8, 35, 8), fill="red", width=3)
+        draw.line((5, 16, 35, 16), fill="blue", width=3)
+        result = prepare(encoded(image), Options())
+        self.assertTrue(result.mask[8, 20])
+        self.assertTrue(result.mask[16, 20])
+        self.assertTrue(result.warnings)
+
+    def test_16_bit_grayscale_png_retains_dark_ink(self):
+        Options, _, prepare = self.load_api()
+        pixels = np.full((24, 32), 65535, dtype=np.uint16)
+        pixels[9:14, 5:26] = 8192
+        result = prepare(encoded(Image.fromarray(pixels)), Options())
+        self.assertTrue(result.mask[11, 15])
+        self.assertFalse(result.mask[0, 0])
+        self.assertEqual(result.color, "#202020")
+
+    def test_antialiasing_of_one_color_is_not_reported_as_multicolor(self):
+        Options, _, prepare = self.load_api()
+        image = Image.new("RGBA", (400, 400), (0, 0, 0, 0))
+        ImageDraw.Draw(image).line((40, 200, 360, 200), fill="#183449", width=20)
+        image = image.resize((100, 100), Image.Resampling.LANCZOS)
+        result = prepare(encoded(image), Options())
+        self.assertFalse(result.warnings)
+
+
+if __name__ == "__main__":
+    unittest.main()

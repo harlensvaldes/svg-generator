@@ -1,0 +1,9 @@
+# Normalize source files while preserving generated evidence byte for byte.
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+examples/** -text
+tests/fixtures/** -text
+.superpowers/** -text
