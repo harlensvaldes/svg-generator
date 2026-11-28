@@ -13,7 +13,7 @@ from xml.etree import ElementTree
 from PIL import Image, ImageDraw
 
 from fastapi import UploadFile
-from studio.app import JOBS, _convert, _resize_outer, _run_job, create_job, job_status, cancel_job
+from studio.app import JOBS, _convert, _package_name, _resize_outer, _run_job, create_job, job_status, cancel_job
 from svg_generator import ConversionError, TraceOptions, convert_image
 from svg_generator.image import prepare_image
 
@@ -28,7 +28,7 @@ def image_bytes():
 
 class StudioTests(unittest.TestCase):
     def test_layers_and_zip_are_aligned_and_consistent(self):
-        result = _convert(image_bytes(), 55, None, "trace", True, .65, 6)
+        result = _convert(image_bytes(), 55, None, "trace", True, .65, 6, filename="Águila.png")
         self.assertEqual((result["width"], result["height"]), (100, 120))
         self.assertEqual(set(result["files"]), {"trazos.svg", "color.png", "sombras.png"})
         root = ElementTree.fromstring(base64.b64decode(result["files"]["trazos.svg"]["data"]))
@@ -38,9 +38,36 @@ class StudioTests(unittest.TestCase):
                 self.assertEqual(image.size, (100, 120))
                 self.assertEqual(image.getpixel((0, 0))[3], 0)
         with zipfile.ZipFile(io.BytesIO(base64.b64decode(result["zip"]))) as archive:
-            self.assertEqual(set(archive.namelist()), set(result["files"]))
-            for name in archive.namelist():
-                self.assertEqual(archive.read(name), base64.b64decode(result["files"][name]["data"]))
+            self.assertEqual(set(archive.namelist()), {f"aguila/aguila-{name}" for name in result["files"]})
+            for name in result["files"]:
+                self.assertEqual(archive.read(f"aguila/aguila-{name}"), base64.b64decode(result["files"][name]["data"]))
+                self.assertEqual(archive.getinfo(f"aguila/aguila-{name}").compress_type, zipfile.ZIP_DEFLATED)
+
+    def test_package_names_are_safe_and_portable(self):
+        for filename, expected in [("../../Julio César.png", "julio-cesar"),
+                                   (r"C:\Users\test\Águila.PNG", "aguila"),
+                                   ("....png", "imagen"), ("圖.png", "imagen")]:
+            self.assertEqual(_package_name(filename), expected)
+
+    def test_optional_svg_color_formats_are_exported_and_aligned(self):
+        for fmt, color_files in (("png", {"color.png"}), ("svg", {"color.svg"}),
+                                 ("both", {"color.png", "color.svg"})):
+            with self.subTest(fmt=fmt):
+                result = _convert(image_bytes(), 55, 2, "trace", False, .65, 6,
+                                  outer_width=8, filename="muestra.png", color_format=fmt)
+                self.assertEqual(set(result["files"]), {"trazos.svg"} | color_files)
+                if "color.svg" in color_files:
+                    svg = ElementTree.fromstring(base64.b64decode(result["files"]["color.svg"]["data"]))
+                    self.assertEqual(svg.get("viewBox"), "0 0 100 120")
+                    self.assertTrue(all(path.get("stroke") == "none" for path in svg))
+                updated = _resize_outer(base64.b64decode(result["zip"]), 5)
+                with zipfile.ZipFile(io.BytesIO(base64.b64decode(updated["zip"]))) as archive:
+                    self.assertEqual(set(archive.namelist()), {f"muestra/muestra-{name}" for name in result["files"]})
+                    for name in color_files:
+                        self.assertEqual(archive.read(f"muestra/muestra-{name}"),
+                                         base64.b64decode(result["files"][name]["data"]))
+        with self.assertRaises(ValueError):
+            _convert(image_bytes(), 55, None, "trace", False, .65, 6, color_format="invalid")
 
     def test_simplification_is_applied_and_rejects_invalid_values(self):
         detailed = _convert(image_bytes(), 55, None, "trace", False, .65, 6, 0)
@@ -71,9 +98,9 @@ class StudioTests(unittest.TestCase):
                 attrs["stroke-width"] = "5"
             self.assertEqual(changed.attrib, attrs)
         with zipfile.ZipFile(io.BytesIO(base64.b64decode(updated["zip"]))) as zipped:
-            self.assertEqual(zipped.read("trazos.svg"), after_bytes)
+            self.assertEqual(zipped.read("imagen/imagen-trazos.svg"), after_bytes)
             for name in ("color.png", "sombras.png"):
-                self.assertEqual(zipped.read(name), base64.b64decode(result["files"][name]["data"]))
+                self.assertEqual(zipped.read(f"imagen/imagen-{name}"), base64.b64decode(result["files"][name]["data"]))
         for invalid in (0, 13, float("nan")):
             with self.assertRaises(ValueError):
                 _resize_outer(archive, invalid)
@@ -92,6 +119,8 @@ class StudioTests(unittest.TestCase):
     def test_optional_shadows_and_invalid_input(self):
         result = _convert(image_bytes(), None, None, "trace", False, .65, 6)
         self.assertEqual(set(result["files"]), {"trazos.svg", "color.png"})
+        with zipfile.ZipFile(io.BytesIO(base64.b64decode(result["zip"]))) as archive:
+            self.assertEqual(set(archive.namelist()), {"imagen/imagen-trazos.svg", "imagen/imagen-color.png"})
         with self.assertRaises(ConversionError):
             _convert(b"not an image", None, None, "trace", False, .65, 6)
 
@@ -119,7 +148,7 @@ class StudioTests(unittest.TestCase):
 
     def test_background_job_returns_and_releases_result(self):
         upload = UploadFile(filename="sample.png", file=io.BytesIO(image_bytes()))
-        created = asyncio.run(create_job(upload, 55, None, "trace", False, .65, 6, .65, "all", 8))
+        created = asyncio.run(create_job(upload, 55, None, "trace", False, .65, 6, .65, "all", 8, "both"))
         deadline = monotonic() + 10
         while monotonic() < deadline:
             job = job_status(created["id"])
@@ -127,7 +156,8 @@ class StudioTests(unittest.TestCase):
                 break
             sleep(.02)
         self.assertEqual(job["status"], "completed", job)
-        self.assertEqual(set(job["result"]["files"]), {"trazos.svg", "color.png"})
+        self.assertEqual(set(job["result"]["files"]), {"trazos.svg", "color.png", "color.svg"})
+        self.assertEqual(job["result"]["package_name"], "sample")
         svg = ElementTree.fromstring(base64.b64decode(job["result"]["files"]["trazos.svg"]["data"]))
         self.assertTrue(any(path.get("stroke-width") == "8" for path in svg))
         self.assertEqual(cancel_job(created["id"]), {"ok": True})

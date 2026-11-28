@@ -5,6 +5,7 @@ import io
 import math
 from pathlib import Path
 import re
+import unicodedata
 import zipfile
 from xml.etree import ElementTree
 from concurrent.futures import CancelledError, ThreadPoolExecutor
@@ -31,6 +32,15 @@ JOB_TTL = 600
 
 app = FastAPI(title="Trazo Studio", docs_url=None, redoc_url=None)
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
+
+
+def _package_name(filename):
+    """Produce a portable, safe name for the archive and its contents."""
+    leaf = (filename or "imagen").replace("\\", "/").rsplit("/", 1)[-1]
+    stem = leaf.rsplit(".", 1)[0] if "." in leaf else leaf
+    ascii_name = unicodedata.normalize("NFKD", stem).encode("ascii", "ignore").decode("ascii")
+    name = re.sub(r"[^a-z0-9]+", "-", ascii_name.lower()).strip("-")[:80].rstrip("-")
+    return name or "imagen"
 
 
 def _outer_width_limit(root):
@@ -64,12 +74,24 @@ def _resize_outer(archive_bytes, width):
         with zipfile.ZipFile(io.BytesIO(archive_bytes)) as source:
             infos = source.infolist()
             names = [entry.filename for entry in infos]
-            if (len(names) != len(set(names)) or "trazos.svg" not in names
-                    or not set(names) <= {"trazos.svg", "color.png", "sombras.png"}
+            legacy = {"trazos.svg", "color.png", "color.svg", "sombras.png"}
+            if "trazos.svg" in names and set(names) <= legacy:
+                stroke_name = "trazos.svg"
+            else:
+                match = re.fullmatch(r"([a-z0-9]+(?:-[a-z0-9]+)*)/\1-trazos\.svg", next(
+                    (name for name in names if name.endswith("-trazos.svg")), ""))
+                if not match:
+                    raise ValueError("El archivo de capas no es válido.")
+                base = match.group(1)
+                stroke_name = f"{base}/{base}-trazos.svg"
+                allowed = {stroke_name, f"{base}/{base}-color.png", f"{base}/{base}-color.svg", f"{base}/{base}-sombras.png"}
+                if not set(names) <= allowed:
+                    raise ValueError("El archivo de capas no es válido.")
+            if (len(names) != len(set(names))
                     or sum(entry.file_size for entry in infos) > MAX_ARCHIVE_BYTES):
                 raise ValueError("El archivo de capas no es válido.")
             files = {entry.filename: source.read(entry) for entry in infos}
-        root = ElementTree.fromstring(files["trazos.svg"])
+        root = ElementTree.fromstring(files[stroke_name])
         if root.tag != "{http://www.w3.org/2000/svg}svg":
             raise ValueError("El SVG no es válido.")
         paths = [path for path in root if path.tag == "{http://www.w3.org/2000/svg}path"
@@ -82,12 +104,12 @@ def _resize_outer(archive_bytes, width):
         for path in paths:
             path.set("stroke-width", f"{width:g}")
         ElementTree.register_namespace("", "http://www.w3.org/2000/svg")
-        files["trazos.svg"] = ElementTree.tostring(root, encoding="utf-8", xml_declaration=False)
+        files[stroke_name] = ElementTree.tostring(root, encoding="utf-8", xml_declaration=False)
         output = io.BytesIO()
         with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as target:
             for name, payload in files.items():
                 target.writestr(name, payload)
-        return {"svg": base64.b64encode(files["trazos.svg"]).decode("ascii"),
+        return {"svg": base64.b64encode(files[stroke_name]).decode("ascii"),
                 "zip": base64.b64encode(output.getvalue()).decode("ascii")}
     except (zipfile.BadZipFile, ElementTree.ParseError, KeyError, RuntimeError, OSError) as error:
         raise ValueError("No se ha podido actualizar el archivo de capas.") from error
@@ -115,7 +137,9 @@ def demo():
     return FileResponse(ROOT / "examples/referencias/julio-cesar/julio-cesar.png", media_type="image/png")
 
 
-def _convert(data, threshold, width, pupils, shadows, strength, spacing, simplify=0.65, progress=None, ink_mode="all", outer_width=None):
+def _convert(data, threshold, width, pupils, shadows, strength, spacing, simplify=0.65, progress=None, ink_mode="all", outer_width=None, filename=None, color_format="png"):
+    if color_format not in {"png", "svg", "both"}:
+        raise ValueError("El formato de color debe ser PNG, SVG o ambos.")
     common = {"threshold": threshold}
     trace_options = TraceOptions(**common, stroke_color="#000000", stroke_width=width, pupils=pupils,
                                  simplify_tolerance=simplify, ink_mode=ink_mode, outer_stroke_width=outer_width)
@@ -123,10 +147,15 @@ def _convert(data, threshold, width, pupils, shadows, strength, spacing, simplif
         progress("preparing", None)
     prepared = prepare_image(data, trace_options)
     strokes = convert_image(data, trace_options, _prepared=prepared, _progress=progress)
-    color = convert_image(data, TraceOptions(layer="colors", color_format="png"), _prepared=prepared, _progress=progress)
-    files = {"trazos.svg": (strokes.svg.encode("utf-8"), "image/svg+xml"),
-             "color.png": (color.png, "image/png")}
-    reports = [strokes.report, color.report]
+    files = {"trazos.svg": (strokes.svg.encode("utf-8"), "image/svg+xml")}
+    reports = [strokes.report]
+    for fmt in ("png", "svg"):
+        if color_format not in (fmt, "both"):
+            continue
+        color = convert_image(data, TraceOptions(layer="colors", color_format=fmt), _prepared=prepared, _progress=progress)
+        files[f"color.{fmt}"] = ((color.png if fmt == "png" else color.svg.encode("utf-8")),
+                                 "image/png" if fmt == "png" else "image/svg+xml")
+        reports.append(color.report)
     if shadows:
         shade = convert_image(data, TraceOptions(**common, shadows_only=True, shadow_format="png",
                                                  shadow_strength=strength, shadow_spacing=spacing, ink_mode=ink_mode),
@@ -136,11 +165,12 @@ def _convert(data, threshold, width, pupils, shadows, strength, spacing, simplif
     if progress:
         progress("packaging", None)
     archive = io.BytesIO()
+    package_name = _package_name(filename)
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as z:
         for name, (payload, _) in files.items():
-            z.writestr(name, payload)
+            z.writestr(f"{package_name}/{package_name}-{name}", payload)
     return {
-        "width": strokes.width, "height": strokes.height,
+        "width": strokes.width, "height": strokes.height, "package_name": package_name,
         "outer_width_max": _outer_width_limit(ElementTree.fromstring(strokes.svg)),
         "paths": len(strokes.strokes),
         "warnings": list(dict.fromkeys(w for report in reports for w in report["warnings"])),
@@ -178,13 +208,16 @@ async def create_job(file: UploadFile = File(...), threshold: int | None = Form(
                      width: float | None = Form(None), pupils: str = Form("trace"),
                      shadows: bool = Form(True), strength: float = Form(0.65),
                      spacing: float = Form(6), simplify: float = Form(0.65), ink_mode: str = Form("all"),
-                     outer_width: float | None = Form(None)):
+                     outer_width: float | None = Form(None), color_format: str = Form("png")):
     data = await file.read(MAX_UPLOAD_BYTES + 1)
     await file.close()
     if len(data) > MAX_UPLOAD_BYTES:
         raise HTTPException(413, "La imagen supera el límite de 12 MB.")
+    if color_format not in {"png", "svg", "both"}:
+        raise HTTPException(422, "El formato de color debe ser PNG, SVG o ambos.")
     options = dict(threshold=threshold, width=width, pupils=pupils, shadows=shadows,
-                   strength=strength, spacing=spacing, simplify=simplify, ink_mode=ink_mode, outer_width=outer_width)
+                   strength=strength, spacing=spacing, simplify=simplify, ink_mode=ink_mode, outer_width=outer_width,
+                   filename=file.filename, color_format=color_format)
     job_id = uuid4().hex
     with JOB_LOCK:
         now = monotonic()
@@ -224,12 +257,12 @@ async def convert(file: UploadFile = File(...), threshold: int | None = Form(Non
                   width: float | None = Form(None), pupils: str = Form("trace"),
                   shadows: bool = Form(True), strength: float = Form(0.65),
                   spacing: float = Form(6), simplify: float = Form(0.65), ink_mode: str = Form("all"),
-                  outer_width: float | None = Form(None)):
+                  outer_width: float | None = Form(None), color_format: str = Form("png")):
     data = await file.read(MAX_UPLOAD_BYTES + 1)
     await file.close()
     if len(data) > MAX_UPLOAD_BYTES:
         raise HTTPException(413, "La imagen supera el límite de 12 MB.")
     try:
-        return await run_in_threadpool(_convert, data, threshold, width, pupils, shadows, strength, spacing, simplify, None, ink_mode, outer_width)
+        return await run_in_threadpool(_convert, data, threshold, width, pupils, shadows, strength, spacing, simplify, None, ink_mode, outer_width, file.filename, color_format)
     except (ConversionError, ValueError) as error:
         raise HTTPException(422, str(error)) from error

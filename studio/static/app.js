@@ -1,6 +1,6 @@
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
-const state = {file:null, sourceUrl:null, urls:{}, enabled:{original:true,strokes:false,color:false,shadows:false}, zoom:1, sequence:0, width:1, height:1};
+const state = {file:null, sourceUrl:null, urls:{}, enabled:{original:true,strokes:false,color:false,shadows:false}, zoom:1, sequence:0, width:1, height:1, packageName:'imagen'};
 const names = {original:'original',strokes:'trazos',color:'color',shadows:'sombras'};
 const input = $('#file-input');
 let toastTimer;
@@ -32,7 +32,11 @@ function setView(view) {
   stopAnimation(); const result=view==='result', animated=view==='animation'; state.enabled.original=view==='original';
   for(const k of ['strokes','color','shadows']) state.enabled[k]=result&&Boolean(state.urls[k]);
   $('#artboard').classList.toggle('checker',result); $('#view-animation').classList.toggle('hidden',!animated);
+  $('#drop-zone').classList.toggle('animation-stage',animated);
+  $('#background-toggle').disabled=animated;
+  $('#background-toggle').title=animated?'La animación utiliza fondo blanco':'Cambiar fondo';
   $('#play-animation').classList.toggle('hidden',!animated);
+  $('#hand-option').classList.toggle('hidden',!animated);
   $$('.tab').forEach(t=>t.classList.toggle('active',t.dataset.view===view)); syncLayers();
   if(animated) playAnimation();
 }
@@ -125,6 +129,7 @@ async function generate() {
   if($('#outer-width').value) form.append('outer_width',$('#outer-width').value);
   form.append('simplify',$('#simplify').value); form.append('pupils',$('#pupils').value); form.append('shadows',$('#shadows').checked);
   form.append('ink_mode',$('#ink-mode').value);
+  form.append('color_format',$('#color-format').value);
   form.append('strength',Number($('#strength').value)/100); form.append('spacing',$('#spacing').value);
   $('#generate').disabled=true; $('#generate span').textContent='Generando capas…'; $('#status-label').textContent='Procesando imagen'; $('#footer-text').textContent='Esto puede tardar unos segundos';
   $('#cancel-generation').classList.remove('hidden');
@@ -148,9 +153,12 @@ async function generate() {
     }
     if(sequence!==state.sequence) return;
     cancelJob();
-    revokeResults(); const mapping={'trazos.svg':'strokes','color.png':'color','sombras.png':'shadows'};
-    for(const [name,file] of Object.entries(data.files)) {const key=mapping[name]; state.urls[key]=blobUrl(file.data,file.mime); $(`#view-${key}`).src=state.urls[key]; $(`[data-toggle="${key}"]`).disabled=false; $(`[data-layer="${key}"]`).classList.remove('unavailable');}
-    state.urls.zip=blobUrl(data.zip,'application/zip'); $('#download-all').disabled=false; $('[data-view="result"]').disabled=false;
+    revokeResults(); const mapping={'trazos.svg':'strokes','color.png':'colorPng','color.svg':'colorSvg','sombras.png':'shadows'};
+    for(const [name,file] of Object.entries(data.files)) state.urls[mapping[name]]=blobUrl(file.data,file.mime);
+    state.urls.color=state.urls.colorPng||state.urls.colorSvg;
+    for(const key of ['strokes','color','shadows']) if(state.urls[key]) {$(`#view-${key}`).src=state.urls[key]; $(`[data-toggle="${key}"]`).disabled=false; $(`[data-layer="${key}"]`).classList.remove('unavailable');}
+    $('#color-layer-format').textContent=state.urls.colorPng?'PNG transparente':'SVG vectorial';
+    state.packageName=data.package_name; state.urls.zip=blobUrl(data.zip,'application/zip'); $('#download-all').disabled=false; $('[data-view="result"]').disabled=false;
     prepareAnimation(atob(data.files['trazos.svg'].data)); $('[data-view="animation"]').disabled=false;
     const parsed=new DOMParser().parseFromString(atob(data.files['trazos.svg'].data),'image/svg+xml');
     const outerPaths=parsed.querySelectorAll('path[data-outline="outer"]');
@@ -163,8 +171,8 @@ async function generate() {
       $('#outer-hint').textContent=data.outer_width_max<1?'No hay margen para ajustar el grosor sin recortar el dibujo.':outerHint();
     } else if($('#outer-width').value) $('#outer-hint').textContent='No se han detectado bordes exteriores para ajustar.';
     const downloads=document.createElement('div'); downloads.id='individual-downloads'; downloads.className='individual-downloads';
-    for(const [key,label,name] of [['strokes','SVG','trazos.svg'],['color','Color','color.png'],['shadows','Sombras','sombras.png']]) {
-      if(!state.urls[key]) continue; const button=document.createElement('button'); button.id=`download-${key}`; button.textContent=`↓ ${label}`; button.addEventListener('click',()=>download(state.urls[key],name)); downloads.append(button);
+    for(const [key,label,name] of [['strokes','Trazos SVG','trazos.svg'],['colorPng','Color PNG','color.png'],['colorSvg','Color SVG','color.svg'],['shadows','Sombras','sombras.png']]) {
+      if(!state.urls[key]) continue; const button=document.createElement('button'); button.id=`download-${key}`; button.textContent=`↓ ${label}`; button.addEventListener('click',()=>download(state.urls[key],`${state.packageName}-${name}`)); downloads.append(button);
     }
     $('.settings-bottom').prepend(downloads); $('#status-label').textContent='Capas generadas'; $('#footer-text').textContent=`${data.paths} trazos · ${data.width} × ${data.height} px`; setView('result');
     if(data.warnings?.length) {const box=$('#warnings'); box.textContent='Avisos del motor: '+data.warnings.map(translateWarning).join(' '); box.classList.remove('hidden');}
@@ -173,7 +181,7 @@ async function generate() {
 }
 ['#open-top','#open-rail','#open-side','#source-card'].forEach(s=>$(s).addEventListener('click',()=>input.click()));
 input.addEventListener('change',()=>{loadFile(input.files[0]);input.value='';}); $('#generate').addEventListener('click',generate);
-$('#download-all').addEventListener('click',()=>state.urls.zip&&download(state.urls.zip,'trazo-studio-capas.zip'));
+$('#download-all').addEventListener('click',()=>state.urls.zip&&download(state.urls.zip,`${state.packageName}-capas.zip`));
 $$('[data-toggle]').forEach(b=>b.addEventListener('click',()=>{if($('.tab.active').dataset.view==='animation') setView('result'); const k=b.dataset.toggle;state.enabled[k]=!state.enabled[k];syncLayers();}));
 $$('.tab').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
 $('#auto-threshold').addEventListener('change',()=>{$('#threshold').disabled=$('#auto-threshold').checked;$('#threshold-value').textContent=$('#auto-threshold').checked?'Automático':$('#threshold').value;});
@@ -185,6 +193,7 @@ $('#simplify').addEventListener('input',()=>{$('#simplify-value').textContent=`$
 $('#background-toggle').addEventListener('click',()=>$('#artboard').classList.toggle('checker'));
 function stopAnimation() {
   cancelAnimationFrame(animationFrame); animationFrame=0;
+  $('#drawing-hand').classList.add('hidden');
   $('#play-animation').textContent='Reproducir dibujo';
 }
 function prepareAnimation(source) {
@@ -204,6 +213,7 @@ function playAnimation() {
   });
   const total=animationPaths.reduce((sum,item)=>sum+item.span,0);
   if(!total) {toast('No hay trazos para animar.');return;}
+  const viewBox=target.viewBox.baseVal, hand=$('#drawing-hand');
   for(const {path,length} of animationPaths) {
     path.style.strokeDasharray=length ? `${length} ${length}` : 'none';
     path.style.strokeDashoffset=length;
@@ -212,17 +222,31 @@ function playAnimation() {
   function frame(now) {
     const complete=now-animationStarted>=animationDuration;
     let remaining=Math.min(1,(now-animationStarted)/animationDuration)*total;
+    let active=null;
     for(const {path,length,span} of animationPaths) {
       const drawn=complete?span:Math.min(span,Math.max(0,remaining));
       path.style.visibility=drawn>0?'visible':'hidden';
       path.style.strokeDashoffset=length*(1-drawn/span);
+      if(!complete && !active && remaining>=0 && remaining<span) active={path,length,drawn,span};
       remaining-=span;
     }
+    if(active && $('#show-hand').checked && viewBox.width>0 && viewBox.height>0) {
+      const point=active.path.getPointAtLength(active.length * active.drawn / active.span);
+      hand.style.left=`${(point.x-viewBox.x)/viewBox.width*100}%`;
+      hand.style.top=`${(point.y-viewBox.y)/viewBox.height*100}%`;
+      hand.classList.remove('hidden');
+    } else hand.classList.add('hidden');
     if(now-animationStarted<animationDuration) animationFrame=requestAnimationFrame(frame);
     else {animationFrame=0;$('#play-animation').textContent='Reproducir dibujo';}
   }
   animationFrame=requestAnimationFrame(frame);
 }
+$('#show-hand').addEventListener('change',()=>{if(!$('#show-hand').checked) $('#drawing-hand').classList.add('hidden');});
+$('#hand-size').addEventListener('input',()=>{
+  const size=Number($('#hand-size').value);
+  $('#drawing-hand').style.height=`${size*1.1}%`;
+  $('#hand-size-value').textContent=`${size}%`;
+});
 $('#play-animation').addEventListener('click',playAnimation);
 function setZoom(v) {state.zoom=Math.max(.5,Math.min(2,v));$('#artboard').style.transform=`scale(${state.zoom})`;$('#zoom-label').textContent=`${Math.round(state.zoom*100)}%`;}
 function fitCanvas() {const zone=$('#drop-zone'), scale=Math.min(zone.clientWidth*.85/state.width,zone.clientHeight*.78/state.height); if(scale>0){$('#artboard').style.width=`${state.width*scale}px`;$('#artboard').style.height=`${state.height*scale}px`;}}
@@ -237,7 +261,7 @@ function translateWarning(w) {
   }; return known[w]||w;
 }
 window.addEventListener('resize',fitCanvas);
-for(const s of ['#threshold','#auto-threshold','#ink-mode','#stroke-width','#outer-width','#simplify','#pupils','#shadows','#strength','#spacing']) $(s).addEventListener('change',()=>{if(state.urls.zip) $('#footer-text').textContent='Ajustes modificados · vuelve a generar para aplicarlos';});
+for(const s of ['#threshold','#auto-threshold','#ink-mode','#stroke-width','#outer-width','#simplify','#pupils','#color-format','#shadows','#strength','#spacing']) $(s).addEventListener('change',()=>{if(state.urls.zip) $('#footer-text').textContent='Ajustes modificados · vuelve a generar para aplicarlos';});
 $('#zoom-in').addEventListener('click',()=>setZoom(state.zoom+.1)); $('#zoom-out').addEventListener('click',()=>setZoom(state.zoom-.1)); $('#zoom-fit').addEventListener('click',()=>setZoom(1));
 const zone=$('#drop-zone');
 for(const n of ['dragenter','dragover']) zone.addEventListener(n,e=>{e.preventDefault();zone.classList.add('dragging');});

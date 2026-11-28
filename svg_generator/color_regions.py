@@ -78,11 +78,24 @@ def _color_selection(prepared, background_mode):
         background_report = {"status": "kept"}
     pixel_luminance = prepared.rgb @ np.array([0.299, 0.587, 0.114])
     neutral = np.ptp(prepared.rgb, axis=2) < 35
-    core = (pixel_luminance < 100) & neutral
+    dark_neutral = (pixel_luminance < 100) & neutral & foreground
+    # Broad dark gray regions often represent clothing or hair rather than ink.
+    # An opening finds substantial interiors without following thin strokes.
+    # Protect nearby fine gray details as well, while keeping near-black ink
+    # and distant gray lines classified as strokes.
+    radius = max(3, min(8, round(min(prepared.alpha.shape) * 0.005)))
+    yy, xx = np.ogrid[-radius:radius + 1, -radius:radius + 1]
+    disk = xx * xx + yy * yy <= radius * radius
+    color_candidate = dark_neutral & (pixel_luminance >= 10)
+    dark_fill = ndimage.binary_opening(color_candidate, structure=disk)
+    if dark_fill.any():
+        nearby = ndimage.binary_dilation(dark_fill, iterations=radius * 3)
+        dark_fill |= color_candidate & nearby
+    core = dark_neutral & ~dark_fill
     # Antialiasing blends dark ink with its surroundings. Removing only the
     # dark core leaves a visible gray fringe. Restrict cleanup to a narrow
     # neighborhood of ink so separate gray regions and bright whites remain.
-    fringe = ndimage.binary_dilation(core, iterations=2) & neutral & (pixel_luminance < 245)
+    fringe = ndimage.binary_dilation(core, iterations=2) & neutral & (pixel_luminance < 245) & ~dark_fill
     line_art = core | fringe
     return foreground, line_art, background_report
 
@@ -100,14 +113,14 @@ def color_png(prepared, background_mode="auto"):
         "method": "original-pixels-rgba-v1",
         "background": background_report,
         "omitted_dark_pixels": int(np.count_nonzero(line_art & foreground & (prepared.alpha > 0))),
-        "line_art": "dark neutral pixels omitted; dark gray and black fills may also be omitted",
+        "line_art": "dark neutral lines omitted; broad dark fills and nearby gray details retained when detected; near-black fills may be omitted",
     }
 
 
 def color_layer(prepared, max_colors=32, background_mode="auto"):
     """Return fill-only SVG and summary for an illustration with flat colors.
 
-    Dark neutral pixels are treated as line art.
+    Dark neutral lines are treated as line art; substantial gray fills are retained.
     Palette quantization joins antialiased color edges and keeps SVG size bounded.
     """
     height, width = prepared.rgb.shape[:2]
@@ -148,6 +161,6 @@ def color_layer(prepared, max_colors=32, background_mode="auto"):
         "colors": colors,
         "omitted_dark_pixels": omitted_dark_pixels,
         "background": background_report,
-        "line_art": "dark neutral pixels omitted; dark gray and black fills may also be omitted",
+        "line_art": "dark neutral lines omitted; broad dark fills and nearby gray details retained when detected; near-black fills may be omitted",
     }
     return "\n".join(lines) + "\n", summary

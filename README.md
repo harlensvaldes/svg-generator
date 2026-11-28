@@ -56,9 +56,17 @@ Los iconos de ojo muestran u ocultan cada capa y el botón **Fondo** alterna ent
 blanco y damero en la vista actual, sin modificar los archivos exportados.
 
 **Animación** reproduce los caminos del SVG en el orden generado durante unos
-12 segundos; el botón permite repetirla. Es una simulación de trazos, sin mano,
-y no reproduce necesariamente los tiempos de VideoScribe. Los caminos permanecen
-ocultos hasta su turno para evitar puntos prematuros en sus extremos.
+12 segundos sobre un fondo blanco completo; el botón permite repetirla. El selector
+de fondo se desactiva durante esta vista. Una mano con rotulador acompaña la punta
+del recorrido activo y puede ocultarse con **Mostrar mano**. El control **Tamaño**
+permite escalarla entre el 60 % y el 140 % en tiempo real, manteniendo la punta
+en el trazo. La mano desaparece al terminar y salta entre trazos separados. Con
+tamaños pequeños puede quedar visible el extremo del antebrazo dentro del lienzo.
+Es una simulación de Studio: no
+reproduce necesariamente la mano, los desplazamientos ni los tiempos de
+VideoScribe. Los caminos permanecen ocultos hasta su turno para evitar puntos
+prematuros en sus extremos. La mano solo aparece en la vista previa y no se añade
+al SVG ni a las capas descargadas.
 
 El ajuste **Simplificación**, en píxeles, controla la reducción de nodos: valores
 mayores suelen reducir el tamaño del SVG, aunque pueden perder detalle. El valor
@@ -99,10 +107,21 @@ en marcha puede tardar en terminar. No se descartan fragmentos automáticamente.
 El servidor local admite hasta dos conversiones simultáneas y mantiene los
 resultados temporales de los trabajos en memoria; detenerlo los elimina.
 
-**Exportar capas** descarga un ZIP con `trazos.svg`, `color.png` y, si está
-activada, `sombras.png`. También pueden descargarse por separado. Todos comparten
-las dimensiones del lienzo y deben importarse con la misma escala y posición.
-Comprueba la animación y la alineación en el programa de destino.
+En **Formato de color** puedes elegir PNG, SVG o ambos antes de pulsar
+**Generar capas**. El PNG conserva los píxeles seleccionados; el SVG usa una
+paleta cuantizada y regiones de relleno, por lo que puede diferir visualmente.
+Si eliges ambos, la vista de color muestra el PNG y ofrece ambas descargas.
+
+**Exportar capas** descarga un ZIP convencional con una carpeta y nombres
+derivados de la imagen. Por ejemplo, para `Águila.png` contiene
+`aguila/aguila-trazos.svg`, `aguila/aguila-color.png` y/o
+`aguila/aguila-color.svg`, según el formato elegido, y, si están activadas,
+`aguila/aguila-sombras.png`. Los nombres se normalizan para facilitar su uso en
+distintos sistemas. También pueden descargarse por separado. Todos comparten las
+dimensiones del lienzo; descomprime el ZIP e importa las imágenes en VideoScribe,
+ajustando la misma escala y posición. Comprueba la animación y la alineación en
+el programa de destino: no se garantiza la importación directa del ZIP ni la
+superposición automática de sus capas.
 
 ## Interfaz de línea de comandos
 
@@ -200,8 +219,12 @@ También se puede generar `--layer colors -o colores.svg`: esta variante usa
 cuantización de paleta y caminos con `fill` y `stroke="none"`. Por defecto, en ambos
 formatos se estima el fondo a partir del borde y
 se conservan los componentes principales, junto con los blancos interiores. Se
-omiten píxeles oscuros de color neutro y sus bordes grises suavizados próximos,
-interpretados como contorno, para reducir halos en la capa de color. Esta limpieza
+omiten líneas oscuras de color neutro y sus bordes grises suavizados próximos,
+interpretados como contorno, para reducir halos en la capa de color. Las zonas
+amplias de gris oscuro y los detalles oscuros próximos a ellas se intentan conservar
+mediante una clasificación geométrica; las zonas casi negras y los detalles
+estrechos aislados aún pueden desaparecer. Algunos trazos grises cercanos a una
+zona oscura pueden confundirse con color. Esta limpieza
 puede quitar una franja fina de colores grises contigua a un trazo. La selección
 es geométrica: puede omitir personajes pequeños o partes separadas, o incluir objetos
 grandes. No identifica personajes semánticamente. Si el borde no es uniforme, se

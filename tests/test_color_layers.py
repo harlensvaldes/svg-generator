@@ -29,6 +29,48 @@ def sample():
 
 
 class ColorLayerTests(unittest.TestCase):
+    def test_thin_dark_details_near_fills_survive_without_preserving_black_ink(self):
+        image = Image.new("RGB", (160, 120), "white")
+        draw = ImageDraw.Draw(image)
+        draw.rectangle((25, 20, 135, 100), fill="#e6bba0", outline="black", width=2)
+        draw.rectangle((40, 32, 85, 75), fill="#0c0e10", outline="black", width=2)
+        # Thin, disconnected strands near the larger dark area and a distant line.
+        draw.rectangle((88, 40, 89, 50), fill="#262729")
+        draw.rectangle((92, 55, 93, 65), fill="#262729")
+        draw.line((120, 35, 120, 80), fill="#262729", width=2)
+        draw.line((60, 40, 60, 70), fill="black", width=2)
+        stream = io.BytesIO()
+        image.save(stream, format="PNG")
+        result = convert_image(stream.getvalue(), TraceOptions(layer="colors", color_format="png"))
+        with Image.open(io.BytesIO(result.png)) as output:
+            self.assertEqual(output.getpixel((50, 50)), (12, 14, 16, 255))
+            self.assertEqual(output.getpixel((88, 45)), (38, 39, 41, 255))
+            self.assertEqual(output.getpixel((92, 60)), (38, 39, 41, 255))
+            self.assertEqual(output.getpixel((60, 50))[3], 0)
+            self.assertEqual(output.getpixel((120, 50))[3], 0)
+            self.assertEqual(output.getpixel((0, 0))[3], 0)
+
+    def test_dark_gray_fills_survive_while_black_lines_and_background_are_removed(self):
+        image = Image.new("RGB", (180, 140), "white")
+        draw = ImageDraw.Draw(image)
+        draw.rectangle((20, 15, 160, 125), fill="#292d36", outline="black", width=3)
+        draw.rectangle((45, 35, 100, 80), fill="#34302c", outline="black", width=3)
+        draw.line((115, 35, 115, 100), fill="black", width=3)
+        stream = io.BytesIO()
+        image.save(stream, format="PNG")
+        data = stream.getvalue()
+        png = convert_image(data, TraceOptions(layer="colors", color_format="png"))
+        with Image.open(io.BytesIO(png.png)) as output:
+            self.assertEqual(output.getpixel((0, 0))[3], 0)
+            self.assertEqual(output.getpixel((30, 50)), (41, 45, 54, 255))
+            self.assertEqual(output.getpixel((70, 50)), (52, 48, 44, 255))
+            self.assertEqual(output.getpixel((20, 50))[3], 0)
+            self.assertEqual(output.getpixel((115, 55))[3], 0)
+        svg = convert_image(data, TraceOptions(layer="colors", color_count=16))
+        fills = {path.attrib["fill"] for path in ET.fromstring(svg.svg)}
+        self.assertTrue({"#292d36", "#34302c"}.issubset(fills), fills)
+        self.assertNotIn("#000000", fills)
+
     def test_antialiased_gray_fringe_is_removed_without_erasing_interior_colors(self):
         image = Image.new("RGB", (100, 80), "white")
         draw = ImageDraw.Draw(image)
