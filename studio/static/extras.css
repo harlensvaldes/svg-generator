@@ -2,5 +2,28 @@
 
 .animation-button{border:1px solid #62516f;border-radius:5px;padding:5px 9px;margin-right:8px;color:#e5d3fc;background:#393042;font-size:11px}.animation-button:hover{background:#4a3b56}#view-animation{fill:none;stroke:none}
 .canvas-area.animation-stage{background:#fff;overflow:hidden}.canvas-area.animation-stage .artboard{box-shadow:none}
+
+/* Configuration tabs stay visible while the selected section scrolls. */
+.settings-title{flex:none}
+.settings-tabs{display:flex;flex:none;gap:4px;margin-top:22px;border-bottom:1px solid #3a3a3d}
+.settings-tab{position:relative;flex:1;min-width:0;border:0;background:transparent;color:#a4a1a9;padding:10px 2px 11px;font-size:12px;font-weight:600;white-space:nowrap}
+.settings-tab:hover{color:#f0eaf9}
+.settings-tab[aria-selected="true"]{color:#e5d3ff}
+.settings-tab[aria-selected="true"]::after{content:"";position:absolute;right:8px;bottom:-1px;left:8px;height:2px;border-radius:2px;background:#c4a3f7}
+.settings-content{flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#55505c transparent}
+.settings-content .setting-section{margin-top:0;border-top:0;padding-top:20px}
+.settings-content input[type="range"]{margin-right:0;margin-left:0}
+.settings-content [role="tabpanel"][hidden]{display:none}
+.settings-bottom{flex:none}
+.project-actions{display:flex;gap:6px;margin-top:14px}
+.project-actions button{flex:1;min-width:0;border:1px solid #48444e;border-radius:5px;background:#2a292e;color:#e2d8ee;font-size:11px;padding:8px 3px}
+.project-actions button:hover:not(:disabled){background:#393240;border-color:#77668a}
+@media(max-width:800px){.settings-content{overflow:visible}.settings-tabs{margin-top:16px}}
+
+.canvas-section{padding:10px 12px 0;min-height:0}
+.canvas-toolbar{flex:none}
+.canvas-footer .canvas-status{display:inline-flex;align-items:center;padding:0;margin-right:4px}
+@media(max-width:800px){.canvas-section{padding:10px 10px 0}}
+@media(max-width:470px){.canvas-footer .canvas-status{display:none}}
 .drawing-hand{position:absolute;z-index:3;height:110%;width:auto;max-width:none;transform:translate(-9.06%,-4.66%);pointer-events:none;user-select:none}.hand-controls,.hand-option,.hand-size{display:inline-flex;align-items:center;gap:4px;color:#d2c8dc;white-space:nowrap}.hand-controls{gap:8px;margin-right:8px}.hand-option input,.hand-size input{accent-color:#c8a8fa}.hand-size input{width:65px}.hand-size output{min-width:31px}.canvas-footer{gap:8px;min-height:48px;height:auto;flex-wrap:wrap;padding:6px 0}
 .cancel-button{width:100%;margin-top:8px}.ink-hint{font-size:11px;color:#999a9e;margin:6px 0 0;line-height:1.4}

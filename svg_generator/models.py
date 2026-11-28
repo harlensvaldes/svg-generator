@@ -33,8 +33,19 @@ class TraceOptions:
     ink_mode: str = "all"
     outer_stroke_width: float | None = None
     suppress_dark_texture: bool = False
+    preprocessing: str = "none"
+    min_path_length: float = 0.0
 
     def __post_init__(self):
+        if (isinstance(self.min_path_length, bool) or not isinstance(self.min_path_length, Real)
+                or not math.isfinite(self.min_path_length) or not 0 <= self.min_path_length <= 50):
+            raise ValueError("min_path_length must be finite and between 0 and 50")
+        if self.min_path_length and (self.layer != "strokes" or self.shadows_only):
+            raise ValueError("min_path_length requires a drawing layer")
+        if self.preprocessing not in ("none", "hysteresis", "components", "sauvola", "median", "closing", "ridge"):
+            raise ValueError("invalid preprocessing method")
+        if self.preprocessing != "none" and (self.layer != "strokes" or self.shadows_only):
+            raise ValueError("preprocessing requires a drawing layer")
         if self.ink_mode not in ("all", "neutral"):
             raise ValueError("ink_mode must be 'all' or 'neutral'")
         if self.pupils not in ("trace", "circles"):

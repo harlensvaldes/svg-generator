@@ -1,0 +1,327 @@
+{
+  "width": 512,
+  "options": {
+    "threshold": 90,
+    "ink_mode": "neutral",
+    "simplify_tolerance": 1.5
+  },
+  "caveat": "Single run, resized references, no ground truth or VideoScribe validation.",
+  "cases": {
+    "raton": {
+      "source": "examples/referencias/raton-filosofo/raton-original.png",
+      "size": [
+        512,
+        512
+      ],
+      "methods": {
+        "none": {
+          "method": "none",
+          "added_pixels": 0,
+          "removed_pixels": 0,
+          "ink_pixels": 34953,
+          "components": 14,
+          "paths": 155,
+          "mask_ms": 0.0,
+          "conversion_ms": 605.7
+        },
+        "hysteresis": {
+          "method": "hysteresis",
+          "added_pixels": 0,
+          "removed_pixels": 0,
+          "ink_pixels": 34953,
+          "components": 14,
+          "paths": 155,
+          "mask_ms": 24.8,
+          "conversion_ms": 636.3
+        },
+        "components": {
+          "method": "components",
+          "added_pixels": 0,
+          "removed_pixels": 0,
+          "ink_pixels": 34953,
+          "components": 14,
+          "paths": 155,
+          "mask_ms": 20.5,
+          "conversion_ms": 650.7
+        },
+        "sauvola": {
+          "method": "sauvola",
+          "added_pixels": 0,
+          "removed_pixels": 1,
+          "ink_pixels": 34952,
+          "components": 14,
+          "paths": 155,
+          "mask_ms": 48.3,
+          "conversion_ms": 638.5
+        },
+        "median": {
+          "method": "median",
+          "added_pixels": 134,
+          "removed_pixels": 84,
+          "ink_pixels": 35003,
+          "components": 12,
+          "paths": 151,
+          "mask_ms": 42.4,
+          "conversion_ms": 675.4
+        },
+        "closing": {
+          "method": "closing",
+          "added_pixels": 193,
+          "removed_pixels": 0,
+          "ink_pixels": 35146,
+          "components": 11,
+          "paths": 156,
+          "mask_ms": 25.5,
+          "conversion_ms": 664.3
+        },
+        "ridge": {
+          "method": "ridge",
+          "added_pixels": 0,
+          "removed_pixels": 560,
+          "ink_pixels": 34393,
+          "components": 14,
+          "paths": 157,
+          "mask_ms": 435.7,
+          "conversion_ms": 1145.9
+        }
+      }
+    },
+    "robot": {
+      "source": "examples/referencias/robot-explorador/robot-original.png",
+      "size": [
+        512,
+        560
+      ],
+      "methods": {
+        "none": {
+          "method": "none",
+          "added_pixels": 0,
+          "removed_pixels": 0,
+          "ink_pixels": 40738,
+          "components": 92,
+          "paths": 724,
+          "mask_ms": 0.0,
+          "conversion_ms": 1839.3
+        },
+        "hysteresis": {
+          "method": "hysteresis",
+          "added_pixels": 0,
+          "removed_pixels": 461,
+          "ink_pixels": 40277,
+          "components": 8,
+          "paths": 564,
+          "mask_ms": 28.4,
+          "conversion_ms": 1516.5
+        },
+        "components": {
+          "method": "components",
+          "added_pixels": 0,
+          "removed_pixels": 101,
+          "ink_pixels": 40637,
+          "components": 22,
+          "paths": 654,
+          "mask_ms": 22.9,
+          "conversion_ms": 2166.2
+        },
+        "sauvola": {
+          "method": "sauvola",
+          "added_pixels": 0,
+          "removed_pixels": 3843,
+          "ink_pixels": 36895,
+          "components": 31,
+          "paths": 439,
+          "mask_ms": 65.5,
+          "conversion_ms": 1616.4
+        },
+        "median": {
+          "method": "median",
+          "added_pixels": 830,
+          "removed_pixels": 527,
+          "ink_pixels": 41041,
+          "components": 17,
+          "paths": 424,
+          "mask_ms": 52.6,
+          "conversion_ms": 1485.3
+        },
+        "closing": {
+          "method": "closing",
+          "added_pixels": 1237,
+          "removed_pixels": 0,
+          "ink_pixels": 41975,
+          "components": 35,
+          "paths": 467,
+          "mask_ms": 22.8,
+          "conversion_ms": 1792.3
+        },
+        "ridge": {
+          "method": "ridge",
+          "added_pixels": 0,
+          "removed_pixels": 10886,
+          "ink_pixels": 29852,
+          "components": 11,
+          "paths": 201,
+          "mask_ms": 477.0,
+          "conversion_ms": 1265.4
+        }
+      }
+    },
+    "perro": {
+      "source": "examples/referencias/steampunk-dog/steampunk-dog-original.png",
+      "size": [
+        512,
+        560
+      ],
+      "methods": {
+        "none": {
+          "method": "none",
+          "added_pixels": 0,
+          "removed_pixels": 0,
+          "ink_pixels": 30051,
+          "components": 332,
+          "paths": 1166,
+          "mask_ms": 0.0,
+          "conversion_ms": 2365.5
+        },
+        "hysteresis": {
+          "method": "hysteresis",
+          "added_pixels": 0,
+          "removed_pixels": 27,
+          "ink_pixels": 30024,
+          "components": 323,
+          "paths": 1155,
+          "mask_ms": 26.9,
+          "conversion_ms": 2371.9
+        },
+        "components": {
+          "method": "components",
+          "added_pixels": 0,
+          "removed_pixels": 307,
+          "ink_pixels": 29744,
+          "components": 151,
+          "paths": 985,
+          "mask_ms": 22.7,
+          "conversion_ms": 2720.9
+        },
+        "sauvola": {
+          "method": "sauvola",
+          "added_pixels": 0,
+          "removed_pixels": 208,
+          "ink_pixels": 29843,
+          "components": 334,
+          "paths": 1167,
+          "mask_ms": 52.9,
+          "conversion_ms": 3201.6
+        },
+        "median": {
+          "method": "median",
+          "added_pixels": 239,
+          "removed_pixels": 720,
+          "ink_pixels": 29570,
+          "components": 288,
+          "paths": 1077,
+          "mask_ms": 51.7,
+          "conversion_ms": 2359.7
+        },
+        "closing": {
+          "method": "closing",
+          "added_pixels": 376,
+          "removed_pixels": 0,
+          "ink_pixels": 30427,
+          "components": 322,
+          "paths": 1152,
+          "mask_ms": 23.2,
+          "conversion_ms": 2579.1
+        },
+        "ridge": {
+          "method": "ridge",
+          "added_pixels": 0,
+          "removed_pixels": 2284,
+          "ink_pixels": 27767,
+          "components": 349,
+          "paths": 1067,
+          "mask_ms": 473.7,
+          "conversion_ms": 2500.0
+        }
+      }
+    },
+    "marti": {
+      "source": "examples/referencias/Marti/Marti.jpg",
+      "size": [
+        512,
+        686
+      ],
+      "methods": {
+        "none": {
+          "method": "none",
+          "added_pixels": 0,
+          "removed_pixels": 0,
+          "ink_pixels": 102471,
+          "components": 21,
+          "paths": 1610,
+          "mask_ms": 0.1,
+          "conversion_ms": 3075.8
+        },
+        "hysteresis": {
+          "method": "hysteresis",
+          "added_pixels": 0,
+          "removed_pixels": 36,
+          "ink_pixels": 102435,
+          "components": 17,
+          "paths": 1563,
+          "mask_ms": 40.9,
+          "conversion_ms": 2979.2
+        },
+        "components": {
+          "method": "components",
+          "added_pixels": 0,
+          "removed_pixels": 11,
+          "ink_pixels": 102460,
+          "components": 13,
+          "paths": 1602,
+          "mask_ms": 37.0,
+          "conversion_ms": 3535.2
+        },
+        "sauvola": {
+          "method": "sauvola",
+          "added_pixels": 0,
+          "removed_pixels": 57914,
+          "ink_pixels": 44557,
+          "components": 59,
+          "paths": 1433,
+          "mask_ms": 77.5,
+          "conversion_ms": 3014.4
+        },
+        "median": {
+          "method": "median",
+          "added_pixels": 1671,
+          "removed_pixels": 235,
+          "ink_pixels": 103907,
+          "components": 22,
+          "paths": 838,
+          "mask_ms": 67.5,
+          "conversion_ms": 2344.7
+        },
+        "closing": {
+          "method": "closing",
+          "added_pixels": 2635,
+          "removed_pixels": 0,
+          "ink_pixels": 105106,
+          "components": 17,
+          "paths": 730,
+          "mask_ms": 32.0,
+          "conversion_ms": 2180.0
+        },
+        "ridge": {
+          "method": "ridge",
+          "added_pixels": 0,
+          "removed_pixels": 73822,
+          "ink_pixels": 28649,
+          "components": 85,
+          "paths": 658,
+          "mask_ms": 580.4,
+          "conversion_ms": 2676.5
+        }
+      }
+    }
+  }
+}

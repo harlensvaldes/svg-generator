@@ -29,6 +29,34 @@ def sample():
 
 
 class ColorLayerTests(unittest.TestCase):
+    def test_mouse_bold_outlines_are_not_mistaken_for_color(self):
+        reference = Path(__file__).resolve().parent.parent / 'examples/referencias/raton-filosofo/raton-original.png'
+        result = convert_image(reference.read_bytes(), TraceOptions(layer='colors', color_format='png'))
+        with Image.open(io.BytesIO(result.png)) as output:
+            rgba = np.asarray(output.convert('RGBA'))
+            luminance = rgba[..., :3] @ np.array([.299, .587, .114])
+            self.assertLess(np.count_nonzero((rgba[..., 3] > 0) & (luminance < 50)), 20000)
+            self.assertEqual(tuple(rgba[50, 50]), (0, 0, 0, 0))
+            self.assertEqual(tuple(rgba[250, 550]), (255, 255, 255, 255))
+            self.assertEqual(tuple(rgba[220, 250]), (253, 158, 117, 255))
+            self.assertEqual(tuple(rgba[800, 600]), (145, 203, 238, 255))
+            self.assertEqual(rgba[285, 622, 3], 0)
+
+    def test_near_black_dense_fill_survives_without_fabricating_gray_outlines(self):
+        image = Image.new('RGB', (160, 100), 'white')
+        draw = ImageDraw.Draw(image)
+        draw.rectangle((10, 10, 150, 90), fill='#e6bba0')
+        draw.rectangle((40, 25, 120, 75), fill='#0c0e10')
+        for x in range(40, 121, 8):
+            draw.rectangle((x, 25, min(x + 4, 120), 75), fill='black')
+        stream = io.BytesIO()
+        image.save(stream, format='PNG')
+        result = convert_image(stream.getvalue(), TraceOptions(layer='colors', color_format='png'))
+        with Image.open(io.BytesIO(result.png)) as output:
+            rgba = np.asarray(output.convert('RGBA'))
+            self.assertGreater(np.mean(rgba[30:70, 45:115, 3] > 0), 0.90)
+            self.assertEqual(rgba[0, 0, 3], 0)
+
     def test_single_pixel_color_contours_are_skipped_without_losing_larger_regions(self):
         from skimage.measure import approximate_polygon, find_contours
         # Exhaust all local 3x3 binary configurations: a five-point contour
@@ -230,7 +258,7 @@ class ColorLayerTests(unittest.TestCase):
             self.assertEqual(output.getpixel((20, 20))[3], 0)
             self.assertEqual(output.getpixel((30, 20)), (80, 104, 48, 255))
             self.assertEqual(output.getpixel((50, 40)), (255, 255, 255, 255))
-        self.assertEqual(result.report["colors"]["method"], "reconstructed-neutral-regions-rgba-v4")
+        self.assertEqual(result.report["colors"]["method"], "reconstructed-neutral-regions-rgba-v5")
 
     def test_cli_infers_png_and_preserves_alpha_in_report(self):
         with tempfile.TemporaryDirectory() as directory:

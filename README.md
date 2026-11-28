@@ -12,7 +12,7 @@ La misma imagen también puede producir una **capa de color independiente**, pre
 2. Genera el **SVG de trazos** con `--layer strokes`. Sus caminos no llevan relleno y están ordenados mediante una aproximación geométrica para reducir desplazamientos.
 3. Genera opcionalmente el **PNG de color** con `--layer colors`. El motor intenta aislar las figuras principales y conserva el tamaño del lienzo para alinear ambas capas. También puede exportar esta capa como SVG relleno.
 4. Genera opcionalmente una **capa de sombras** con `--shadows-only`. La extensión `.png` produce un mapa transparente; `.svg` conserva los recorridos animables del rayado.
-5. Importa las capas con el mismo tamaño y posición en VideoScribe u otra herramienta, anima primero los trazos y ajusta después la aparición o transición del color y las sombras.
+5. Importa las capas en VideoScribe u otra herramienta, anima primero los trazos y ajusta después la aparición o transición del color y las sombras. El PNG de color exportado desde Studio se recorta al contenido y puede necesitar ajustes de escala y posición.
 
 Para los trazos centrales, el motor prueba varios puntos iniciales en los bordes
 del dibujo y, hasta 1.000 trazos, también algunos puntos interiores. Desde cada
@@ -51,6 +51,25 @@ de subida es de 12 MB y el motor mantiene su límite de píxeles. Los resultados
 permanecen en la sesión del navegador hasta que cambies de imagen o recargues;
 descárgalos para conservarlos. Detén el servidor con `Ctrl+C` en la terminal.
 
+El panel de configuración se organiza en las pestañas **Trazos**, **Color** y
+**Sombras**; cambiar de pestaña conserva los ajustes. La sección activa puede
+desplazarse de forma independiente y las acciones de generación permanecen
+accesibles. Con el foco en una pestaña, las flechas izquierda y derecha cambian
+de sección; Inicio y Fin seleccionan la primera y la última.
+
+El visor central aprovecha el espacio disponible; sus pestañas permiten alternar
+entre el original, el resultado y la animación. El estado de la conversión y los
+controles de zoom se muestran en la barra inferior del visor.
+
+**Guardar proyecto** descarga un archivo local `.trazo` con la imagen original,
+los ajustes actuales, la vista y, si ya se han generado, las capas y el ZIP. Usa
+**Abrir proyecto** para recuperarlo sin volver a generar las capas. También se
+puede guardar antes de generar. El guardado es manual y no sustituye la
+exportación de capas: el archivo `.trazo` es para Studio. Los ajustes cambiados
+después de la última generación se conservan junto con las últimas capas
+generadas; pulsa **Generar capas** para aplicarlos. El formato es JSON versión 1,
+con un límite de 128 MB. La imagen original está incluida en el archivo.
+
 **Resultado** combina las capas sobre un damero que representa la transparencia.
 Los iconos de ojo muestran u ocultan cada capa y el botón **Fondo** alterna entre
 blanco y damero en la vista actual, sin modificar los archivos exportados.
@@ -71,6 +90,18 @@ al SVG ni a las capas descargadas.
 El ajuste **Simplificación**, en píxeles, controla la reducción de nodos: valores
 mayores suelen reducir el tamaño del SVG, aunque pueden perder detalle. El valor
 predeterminado es 0,65. Tras cambiar cualquier ajuste pulsa **Generar capas**.
+
+**Eliminar trazos cortos** es un primer filtro experimental de posprocesamiento:
+descarta recorridos detectados cuya longitud sea inferior al valor indicado, en
+píxeles de la imagen original. Actúa antes de clasificar bordes y ordenar los
+trazos, y no cambia el color ni las sombras. Está desactivado en 0; al subirlo
+puede borrar detalles deliberados, incluidas pupilas dibujadas con trazado
+original. Las pupilas reconstruidas como círculos se añaden después y no pasan
+por este filtro. Compara el resultado y vuelve a generar antes de exportar.
+Como referencia, en `steampunk-dog` reducido a 468 × 512 px, con umbral 90 y
+tinta neutra, se obtuvieron 1.029 trazos sin filtro, 681 con 4 px y 366 con
+8 px. Son medidas de una imagen, no una recomendación universal: eliminar más
+trazos no garantiza conservar los detalles deseados.
 
 El ajuste opcional **Grosor exterior** aplica un grosor fijo, en píxeles, a los
 tramos que el motor estima próximos a la silueta. El grosor del resto de trazos
@@ -106,6 +137,15 @@ Actúa solo sobre el dibujo: puede eliminar marcas interiores intencionadas y de
 ruido cerca de los bordes, por lo que conviene comparar el resultado. Las capas de
 color y sombras no se modifican por esta opción.
 
+**Preparación de trazos** ofrece seis métodos experimentales, seleccionables uno
+a la vez y desactivados por defecto: histéresis, partículas pequeñas, umbral
+local Sauvola, mediana, cierre y detección de líneas Meijering. Cambian solo la
+máscara utilizada para extraer trazos; la imagen original, el color y las sombras
+no se modifican. Pueden borrar detalles, unir líneas o crear dobles contornos;
+compara cada resultado antes de exportarlo. Meijering está limitado a imágenes
+de hasta 4 millones de píxeles y puede ser lento. Si una preparación elimina toda
+la tinta, el motor informa del error. Véase la [comparación reproducible](examples/referencias/preprocesamiento/README.md).
+
 Durante la conversión Studio muestra la etapa activa y avisa si detecta 1.000 o
 más trazos. **Cancelar generación** solicita detener el proceso: la cancelación
 se comprueba entre etapas y durante la ordenación, pero una etapa de análisis ya
@@ -121,17 +161,25 @@ La exportación SVG omite antes de simplificar los contornos de un píxel que
 igualmente se descartarían; esto reduce trabajo en imágenes texturizadas, aunque
 el procesamiento de color SVG puede seguir siendo más lento que el PNG.
 Si eliges ambos, la vista de color muestra el PNG y ofrece ambas descargas.
+En Studio, el PNG descargado se recorta a los límites de sus píxeles visibles,
+sin márgenes transparentes; la vista previa conserva el lienzo original para
+superponerse con los trazos. Si el PNG es completamente transparente, conserva
+su tamaño original. El SVG de color, las sombras y los trazos conservan el lienzo
+original. La CLI conserva el lienzo original también en el PNG de color.
+Si una pestaña abierta antes de una actualización muestra las capas desalineadas,
+reinicia el servidor de Studio y recarga la página antes de generar de nuevo.
 
 **Exportar capas** descarga un ZIP convencional con una carpeta y nombres
 derivados de la imagen. Por ejemplo, para `Águila.png` contiene
 `aguila/aguila-trazos.svg`, `aguila/aguila-color.png` y/o
 `aguila/aguila-color.svg`, según el formato elegido, y, si están activadas,
 `aguila/aguila-sombras.png`. Los nombres se normalizan para facilitar su uso en
-distintos sistemas. También pueden descargarse por separado. Todos comparten las
-dimensiones del lienzo; descomprime el ZIP e importa las imágenes en VideoScribe,
-ajustando la misma escala y posición. Comprueba la animación y la alineación en
-el programa de destino: no se garantiza la importación directa del ZIP ni la
-superposición automática de sus capas.
+distintos sistemas. También pueden descargarse por separado. El PNG de color
+recortado ya no comparte dimensiones ni origen con las demás capas: al importarlo
+puede ser necesario ajustar su escala y posición. Los límites visibles del color
+no tienen por qué coincidir exactamente con los límites de los trazos. Descomprime
+el ZIP e importa las imágenes en VideoScribe y comprueba la animación y alineación:
+no se garantiza la importación directa del ZIP ni la superposición automática.
 
 ## Interfaz de línea de comandos
 
@@ -184,10 +232,12 @@ compatible con `--layer colors` ni con `--shadows-only`.
 | `--threshold ENTERO` | Umbral de separación de tinta, entre 0 y 255 inclusive. | Estimación automática. |
 | `--ink-mode {all,neutral}` | `all` incluye todos los tonos oscuros; `neutral` filtra los colores saturados para priorizar negro y gris. Puede omitir trazos coloreados. | `all`. |
 | `--suppress-dark-texture` | Suprime experimentalmente tinta en el interior de rellenos grises oscuros amplios; puede perder detalles. Solo para la capa de dibujo. | Desactivado. |
+| `--preprocessing {none,hysteresis,components,sauvola,median,closing,ridge}` | Aplica un método experimental a la máscara de trazos. Solo capa de dibujo; puede combinarse con reducción de textura. `ridge` admite hasta 4 millones de píxeles. | `none`. |
 | `--stroke-color COLOR` | Color de los trazos, en hexadecimal de seis dígitos, por ejemplo `'#183449'`. | Color representativo de la tinta. |
 | `--stroke-width NÚMERO` | Grosor fijo de los trazos, finito y mayor que 0. | Estimación local. |
 | `--outer-stroke-width NÚMERO` | Grosor fijo experimental para tramos cercanos a la silueta estimada, en píxeles. Puede combinarse con `--stroke-width` para el resto de trazos. | Desactivado. |
 | `--simplify-tolerance NÚMERO` | Tolerancia de simplificación y ajuste de curvas, en píxeles; número finito mayor o igual que 0. | `0.65`. |
+| `--min-path-length NÚMERO` | Elimina recorridos detectados más cortos que el valor en píxeles (0–50); experimental, puede eliminar detalles intencionados. Solo capa de dibujo. | `0`, desactivado. |
 | `--max-pixels ENTERO` | Número máximo de píxeles de la imagen decodificada; entero positivo. | `16000000`. |
 | `--pupils {trace,circles}` | `trace` usa el trazado normal; `circles` reconstruye las pupilas detectadas como discos circulares con brillo blanco. | `trace`. |
 | `--layer {strokes,colors}` | `strokes` exporta los recorridos centrales; `colors` exporta la capa de color. | `strokes`. |
@@ -209,9 +259,24 @@ opciones de sombras solo afectan al resultado cuando se activa `--shadows` o
 `--shadows-only`; esta última prevalece si se indican ambas. La opción
 `--pupils circles` no se ejecuta en el modo `--shadows-only`.
 El informe de trazos incluye `dark_texture` con los píxeles de tinta retirados y
+`preprocessing` con el método y los píxeles añadidos o eliminados por él, y
+`short_paths_removed` con el número de recorridos descartados por longitud y
 `duplicate_paths_removed` con recorridos visualmente idénticos eliminados tras
 simplificar. La distancia de referencia anterior a la ordenación se calcula antes
 de eliminar esos duplicados.
+
+Ejemplo de comparación con histéresis:
+
+```powershell
+.\.venv\Scripts\python.exe -m svg_generator examples/referencias/raton-filosofo/raton-original.png -o raton-histeresis.svg --threshold 90 --ink-mode neutral --preprocessing hysteresis --report raton-histeresis.json
+```
+
+Histéresis conserva candidatos conectados a tinta al menos 30 niveles más
+oscura; `components` elimina componentes de menos de 4 píxeles; `sauvola` usa
+una ventana de 31 píxeles, `k=0.2` y limita el umbral local al umbral de tinta;
+`median` usa una ventana de 3 × 3; `closing` intenta cerrar huecos pequeños sin
+eliminar tinta existente; `ridge` combina Meijering en escalas 1 y 2 con la
+máscara original. Estos valores son experimentales y dependen de la resolución.
 
 ### Exportar la capa de color
 
@@ -241,8 +306,9 @@ amplias de gris oscuro y los detalles oscuros próximos a ellas se intentan cons
 mediante una clasificación geométrica; las zonas casi negras y los detalles
 estrechos aislados aún pueden desaparecer. Algunos trazos grises cercanos a una
 zona oscura pueden confundirse con color. Las zonas de tinta densa, como el cabello
-rayado y los bigotes, se rellenan de forma aproximada usando tonos oscuros cercanos
-o un gris oscuro de reserva. Las tramas de tinta repetida sobre gris también se
+rayado y los bigotes, se rellenan de forma aproximada si hay suficiente evidencia
+de tonos oscuros cercanos; los contornos gruesos sin dicha evidencia no se
+reconstruyen automáticamente. Las tramas de tinta repetida sobre gris también se
 intentan reconstruir con tonos grises próximos, sin aplicar esa regla a contornos
 aislados. En modo automático de fondo, se evita reconstruir tinta densa en una
 franja próxima a la silueta para reducir manchas exteriores; esa franja puede
@@ -294,6 +360,8 @@ y dos configuraciones de trazos. Documenta las dificultades que introduce la
 textura en la extracción de color y en el número de recorridos.
 La prueba [robot-explorador](examples/referencias/robot-explorador/README.md)
 compara la nueva reducción experimental de textura y la detección de bordes.
+La prueba [raton-filosofo](examples/referencias/raton-filosofo/README.md)
+evalúa contornos negros gruesos, pelaje blanco y rellenos casi negros.
 La [matriz de mejoras del motor](docs/matriz-mejoras-motor.md) registra problemas,
 soluciones, pruebas, resultados y limitaciones para continuar las iteraciones.
 

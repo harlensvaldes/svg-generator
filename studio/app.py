@@ -11,11 +11,13 @@ from xml.etree import ElementTree
 from concurrent.futures import CancelledError, ThreadPoolExecutor
 from threading import Event, Lock
 from time import monotonic
+from typing import Annotated
 from uuid import uuid4
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+from PIL import Image
 from starlette.concurrency import run_in_threadpool
 
 from svg_generator import ConversionError, TraceOptions, convert_image
@@ -129,7 +131,7 @@ async def update_outer_width(file: UploadFile = File(...), width: float = Form(.
 
 @app.get("/")
 def index():
-    return FileResponse(STATIC / "index.html")
+    return FileResponse(STATIC / "index.html", headers={"Cache-Control": "no-cache"})
 
 
 @app.get("/api/demo")
@@ -137,24 +139,45 @@ def demo():
     return FileResponse(ROOT / "examples/referencias/julio-cesar/julio-cesar.png", media_type="image/png")
 
 
-def _convert(data, threshold, width, pupils, shadows, strength, spacing, simplify=0.65, progress=None, ink_mode="all", outer_width=None, filename=None, color_format="png", suppress_dark_texture=False):
+def _crop_color_png(data):
+    """Trim transparent margins for export; return original-canvas coordinates."""
+    with Image.open(io.BytesIO(data)) as image:
+        rgba = image.convert("RGBA")
+        bounds = rgba.getchannel("A").getbbox()
+        if bounds is None:
+            return data, None
+        if bounds == (0, 0, rgba.width, rgba.height):
+            return data, bounds
+        output = io.BytesIO()
+        rgba.crop(bounds).save(output, format="PNG", optimize=True)
+        return output.getvalue(), bounds
+
+
+def _convert(data, threshold, width, pupils, shadows, strength, spacing, simplify=0.65, progress=None, ink_mode="all", outer_width=None, filename=None, color_format="png", suppress_dark_texture=False, preprocessing="none", min_path_length=0.0):
     if color_format not in {"png", "svg", "both"}:
         raise ValueError("El formato de color debe ser PNG, SVG o ambos.")
     common = {"threshold": threshold}
     trace_options = TraceOptions(**common, stroke_color="#000000", stroke_width=width, pupils=pupils,
                                  simplify_tolerance=simplify, ink_mode=ink_mode, outer_stroke_width=outer_width,
-                                 suppress_dark_texture=suppress_dark_texture)
+                                 suppress_dark_texture=suppress_dark_texture, preprocessing=preprocessing, min_path_length=min_path_length)
     if progress:
         progress("preparing", None)
     prepared = prepare_image(data, trace_options)
     strokes = convert_image(data, trace_options, _prepared=prepared, _progress=progress)
     files = {"trazos.svg": (strokes.svg.encode("utf-8"), "image/svg+xml")}
     reports = [strokes.report]
+    preview_color_png = None
+    export_color_png = None
+    color_bounds = None
     for fmt in ("png", "svg"):
         if color_format not in (fmt, "both"):
             continue
         color = convert_image(data, TraceOptions(layer="colors", color_format=fmt), _prepared=prepared, _progress=progress)
-        files[f"color.{fmt}"] = ((color.png if fmt == "png" else color.svg.encode("utf-8")),
+        payload = color.png if fmt == "png" else color.svg.encode("utf-8")
+        if fmt == "png":
+            preview_color_png = payload
+            export_color_png, color_bounds = _crop_color_png(payload)
+        files[f"color.{fmt}"] = (payload,
                                  "image/png" if fmt == "png" else "image/svg+xml")
         reports.append(color.report)
     if shadows:
@@ -169,6 +192,8 @@ def _convert(data, threshold, width, pupils, shadows, strength, spacing, simplif
     package_name = _package_name(filename)
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as z:
         for name, (payload, _) in files.items():
+            if name == "color.png":
+                payload = export_color_png
             z.writestr(f"{package_name}/{package_name}-{name}", payload)
     return {
         "width": strokes.width, "height": strokes.height, "package_name": package_name,
@@ -177,6 +202,9 @@ def _convert(data, threshold, width, pupils, shadows, strength, spacing, simplif
         "warnings": list(dict.fromkeys(w for report in reports for w in report["warnings"])),
         "files": {name: {"mime": mime, "data": base64.b64encode(payload).decode("ascii")}
                   for name, (payload, mime) in files.items()},
+        "color_preview_png": base64.b64encode(preview_color_png).decode("ascii") if preview_color_png else None,
+        "color_export_png": base64.b64encode(export_color_png).decode("ascii") if export_color_png else None,
+        "color_png_bounds": color_bounds,
         "zip": base64.b64encode(archive.getvalue()).decode("ascii"),
     }
 
@@ -210,7 +238,8 @@ async def create_job(file: UploadFile = File(...), threshold: int | None = Form(
                      shadows: bool = Form(True), strength: float = Form(0.65),
                      spacing: float = Form(6), simplify: float = Form(0.65), ink_mode: str = Form("all"),
                      outer_width: float | None = Form(None), color_format: str = Form("png"),
-                     suppress_dark_texture: bool = Form(False)):
+                     suppress_dark_texture: bool = Form(False), preprocessing: str = Form("none"),
+                     min_path_length: Annotated[float, Form()] = 0.0):
     data = await file.read(MAX_UPLOAD_BYTES + 1)
     await file.close()
     if len(data) > MAX_UPLOAD_BYTES:
@@ -219,7 +248,8 @@ async def create_job(file: UploadFile = File(...), threshold: int | None = Form(
         raise HTTPException(422, "El formato de color debe ser PNG, SVG o ambos.")
     options = dict(threshold=threshold, width=width, pupils=pupils, shadows=shadows,
                    strength=strength, spacing=spacing, simplify=simplify, ink_mode=ink_mode, outer_width=outer_width,
-                   filename=file.filename, color_format=color_format, suppress_dark_texture=suppress_dark_texture)
+                   filename=file.filename, color_format=color_format, suppress_dark_texture=suppress_dark_texture,
+                   preprocessing=preprocessing, min_path_length=min_path_length)
     job_id = uuid4().hex
     with JOB_LOCK:
         now = monotonic()
@@ -260,12 +290,13 @@ async def convert(file: UploadFile = File(...), threshold: int | None = Form(Non
                   shadows: bool = Form(True), strength: float = Form(0.65),
                   spacing: float = Form(6), simplify: float = Form(0.65), ink_mode: str = Form("all"),
                   outer_width: float | None = Form(None), color_format: str = Form("png"),
-                  suppress_dark_texture: bool = Form(False)):
+                  suppress_dark_texture: bool = Form(False), preprocessing: str = Form("none"),
+                  min_path_length: Annotated[float, Form()] = 0.0):
     data = await file.read(MAX_UPLOAD_BYTES + 1)
     await file.close()
     if len(data) > MAX_UPLOAD_BYTES:
         raise HTTPException(413, "La imagen supera el límite de 12 MB.")
     try:
-        return await run_in_threadpool(_convert, data, threshold, width, pupils, shadows, strength, spacing, simplify, None, ink_mode, outer_width, file.filename, color_format, suppress_dark_texture)
+        return await run_in_threadpool(_convert, data, threshold, width, pupils, shadows, strength, spacing, simplify, None, ink_mode, outer_width, file.filename, color_format, suppress_dark_texture, preprocessing, min_path_length)
     except (ConversionError, ValueError) as error:
         raise HTTPException(422, str(error)) from error

@@ -147,17 +147,36 @@ def _color_selection(prepared, background_mode):
             gray_recovered &= gray_distance <= window * 0.4
         else:
             gray_recovered[:] = False
+        # A broad black outline can also make the local ink density high.
+        # Require nearby dark-gray color samples before rebuilding dense ink;
+        # sparse gray antialiasing around a black outline is insufficient.
+        dark_samples = foreground & neutral & (pixel_luminance >= 25) & (pixel_luminance < 100)
+        near_black_samples = foreground & neutral & (pixel_luminance >= 10) & (pixel_luminance < 25)
+        dark_support = ndimage.uniform_filter(dark_samples.astype(np.float32), size=window, mode="constant")
+        near_black_support = ndimage.uniform_filter(near_black_samples.astype(np.float32), size=window, mode="constant")
+        gray_dark_recovered = dark_recovered & (dark_support >= 0.05)
+        near_black_recovered = dark_recovered & ~gray_dark_recovered & (near_black_support >= 0.30)
+        dark_indices = near_black_indices = None
+        if gray_dark_recovered.any() and dark_samples.any():
+            dark_distance, dark_indices = ndimage.distance_transform_edt(~dark_samples, return_indices=True)
+            gray_dark_recovered &= dark_distance <= window * 1.5
+        else:
+            gray_dark_recovered[:] = False
+        if near_black_recovered.any() and near_black_samples.any():
+            near_black_distance, near_black_indices = ndimage.distance_transform_edt(~near_black_samples, return_indices=True)
+            near_black_recovered &= near_black_distance <= window * 1.5
+        else:
+            near_black_recovered[:] = False
+        dark_recovered = gray_dark_recovered | near_black_recovered
         recovered = dark_recovered | gray_recovered
         if recovered.any():
             recovered_rgb = prepared.rgb.copy()
-            seeds = dark_fill & (pixel_luminance >= 18) & (pixel_luminance < 100)
-            recovered_rgb[recovered] = (32, 32, 32)
-            if seeds.any():
-                indices = ndimage.distance_transform_edt(~seeds, return_distances=False, return_indices=True)
-                y, x = np.nonzero(recovered)
-                sy, sx = indices[0, y, x], indices[1, y, x]
-                nearby = np.hypot(y - sy, x - sx) <= window * 1.5
-                recovered_rgb[y[nearby], x[nearby]] = prepared.rgb[sy[nearby], sx[nearby]]
+            if gray_dark_recovered.any():
+                y, x = np.nonzero(gray_dark_recovered)
+                recovered_rgb[y, x] = prepared.rgb[dark_indices[0, y, x], dark_indices[1, y, x]]
+            if near_black_recovered.any():
+                y, x = np.nonzero(near_black_recovered)
+                recovered_rgb[y, x] = prepared.rgb[near_black_indices[0, y, x], near_black_indices[1, y, x]]
             if gray_recovered.any():
                 y, x = np.nonzero(gray_recovered)
                 recovered_rgb[y, x] = prepared.rgb[gray_indices[0, y, x], gray_indices[1, y, x]]
@@ -177,7 +196,7 @@ def color_png(prepared, background_mode="auto"):
     stream = io.BytesIO()
     Image.fromarray(rgba).save(stream, format="PNG", optimize=True)
     return stream.getvalue(), {
-        "method": "reconstructed-neutral-regions-rgba-v4",
+        "method": "reconstructed-neutral-regions-rgba-v5",
         "background": background_report,
         "omitted_dark_pixels": int(np.count_nonzero(line_art & foreground & (prepared.alpha > 0))),
         "reconstructed_dark_pixels": int(recovered.sum()),
@@ -223,7 +242,7 @@ def color_layer(prepared, max_colors=32, background_mode="auto"):
     lines.extend(paths)
     lines.append("</svg>")
     summary = {
-        "method": "median-cut-reconstructed-neutral-regions-v4",
+        "method": "median-cut-reconstructed-neutral-regions-v5",
         "palette_limit": max_colors,
         "region_path_count": len(paths),
         "colors": colors,

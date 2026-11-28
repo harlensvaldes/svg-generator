@@ -15,6 +15,7 @@ from .pupils import reconstruct_pupils
 from .shadows import generate_shadows, render_shadow_png
 from .svg import serialize
 from .tracing import extract_strokes, suppress_dark_fill_texture
+from .preprocessing import preprocess_stroke_mask
 
 
 def _fit_canvas(stroke, width, height, explicit_width):
@@ -148,9 +149,14 @@ def convert_image(image_bytes: bytes, options: TraceOptions | None = None, *, _p
         return TraceResult(svg, (), prepared.width, prepared.height, report, tuple(report["warnings"]), png=png)
     pupil_result = None
     tracing_image = prepared
+    processed_mask, preprocessing_report = preprocess_stroke_mask(prepared, options)
+    if options.preprocessing != "none":
+        if not processed_mask.any():
+            raise ConversionError("Preprocessing removed all visible ink; try another method")
+        tracing_image = replace(prepared, mask=processed_mask)
     if options.pupils == "circles" and not options.shadows_only:
-        pupil_result = reconstruct_pupils(prepared)
-        tracing_image = replace(prepared,mask=pupil_result.mask)
+        pupil_result = reconstruct_pupils(tracing_image)
+        tracing_image = replace(tracing_image, mask=pupil_result.mask)
     texture_pixels_removed = 0
     if options.suppress_dark_texture:
         filtered_mask, texture_pixels_removed = suppress_dark_fill_texture(tracing_image)
@@ -160,9 +166,14 @@ def convert_image(image_bytes: bytes, options: TraceOptions | None = None, *, _p
     baseline_distance = 0.0
     outline_report = None
     duplicates_removed = 0
+    short_paths_removed = 0
     if not options.shadows_only:
         progress("tracing")
         traced_strokes = extract_strokes(tracing_image, options)
+        if options.min_path_length:
+            before = len(traced_strokes)
+            traced_strokes = [s for s in traced_strokes if s.length >= options.min_path_length]
+            short_paths_removed = before - len(traced_strokes)
         if options.outer_stroke_width is not None:
             progress("outlining")
             traced_strokes, outline_report = style_outer_strokes(traced_strokes, tracing_image.mask, options.outer_stroke_width)
@@ -183,6 +194,10 @@ def convert_image(image_bytes: bytes, options: TraceOptions | None = None, *, _p
     strokes = tuple(replace(s, identifier=f"stroke-{i:04d}") for i, s in enumerate(strokes, 1))
     ordered_trace_strokes = strokes
     notices = list(prepared.warnings)
+    if options.min_path_length:
+        notices.append("Short stroke filtering may remove intentional details; inspect the result.")
+    if options.preprocessing != "none":
+        notices.append("Experimental stroke preprocessing may add or remove details; inspect the result.")
     if texture_pixels_removed:
         notices.append("Dark fill texture was suppressed; interior details may be lost.")
     if boundary_adjusted:
@@ -219,7 +234,9 @@ def convert_image(image_bytes: bytes, options: TraceOptions | None = None, *, _p
         "source_sha256": hashlib.sha256(image_bytes).hexdigest(),
         "width": prepared.width, "height": prepared.height,
         "ink_pixels": int(prepared.mask.sum()), "path_count": len(strokes),
+        "preprocessing": preprocessing_report,
         "duplicate_paths_removed": duplicates_removed,
+        "short_paths_removed": short_paths_removed,
         "dark_texture": {"enabled": options.suppress_dark_texture, "removed_ink_pixels": texture_pixels_removed},
         "drawing_path_count": drawing_path_count, "shadow_path_count": len(shadow_strokes),
         "pupils": pupil_result.report if pupil_result is not None else None,
