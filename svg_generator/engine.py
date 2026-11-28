@@ -5,6 +5,9 @@ import hashlib
 from math import dist, isfinite
 from time import perf_counter
 
+import numpy as np
+from skimage.filters import threshold_otsu
+
 from .image import prepare_image
 from .color_regions import color_layer, color_png
 from .geometry import number, path_data
@@ -156,6 +159,18 @@ def convert_image(image_bytes: bytes, options: TraceOptions | None = None, *, _p
         tracing_image = replace(prepared, mask=processed_mask)
     if options.pupils == "circles" and not options.shadows_only:
         pupil_result = reconstruct_pupils(tracing_image)
+        if not pupil_result.strokes and options.threshold is None and options.preprocessing == "none":
+            # Eye context can disappear at a conservative auto threshold. Use
+            # the global mask only to find pupils; do not reintroduce its fill.
+            gray8 = np.clip(np.rint(prepared.gray), 0, 255).astype(np.uint8)
+            global_threshold = min(245, int(threshold_otsu(gray8)))
+            context = (gray8 <= global_threshold) & (gray8 < 255) & (prepared.alpha > 0)
+            if options.ink_mode == "neutral":
+                context &= np.ptp(prepared.rgb, axis=2) < 35
+            fallback = reconstruct_pupils(replace(tracing_image, mask=context))
+            if fallback.strokes:
+                removed = context & ~fallback.mask
+                pupil_result = replace(fallback, mask=tracing_image.mask & ~removed)
         tracing_image = replace(tracing_image, mask=pupil_result.mask)
     texture_pixels_removed = 0
     if options.suppress_dark_texture:
@@ -233,7 +248,7 @@ def convert_image(image_bytes: bytes, options: TraceOptions | None = None, *, _p
         "output_mode": "shadows_only" if options.shadows_only else "drawing_and_shadows" if options.shadows else "drawing",
         "source_sha256": hashlib.sha256(image_bytes).hexdigest(),
         "width": prepared.width, "height": prepared.height,
-        "ink_pixels": int(prepared.mask.sum()), "path_count": len(strokes),
+        "ink_pixels": int(prepared.mask.sum()), "threshold_used": prepared.threshold, "path_count": len(strokes),
         "preprocessing": preprocessing_report,
         "duplicate_paths_removed": duplicates_removed,
         "short_paths_removed": short_paths_removed,

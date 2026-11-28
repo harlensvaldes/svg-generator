@@ -16,8 +16,7 @@ function revokeResults() {
   $('#outer-hint').textContent='Activa la detección y genera las capas para ajustar y resaltar los bordes.';
   stopAnimation(); $('#view-animation').replaceChildren(); $('[data-view="animation"]').disabled=true;
   Object.values(state.urls).forEach(URL.revokeObjectURL); state.urls={};
-  state.result=null;
-  $('#warnings').classList.add('hidden'); $('#warnings').textContent='';
+  state.result=null; updateThresholdLabel();
   $('#download-all').disabled=true; $('#individual-downloads')?.remove(); $('[data-view="result"]').disabled=true;
   for(const k of ['strokes','color','shadows']) {state.enabled[k]=false; $(`[data-toggle="${k}"]`).disabled=true; $(`[data-layer="${k}"]`).classList.add('unavailable'); $(`#view-${k}`).removeAttribute('src');}
 }
@@ -165,7 +164,7 @@ async function generate() {
   finally {if(sequence===state.sequence) {cancelJob(); $('#cancel-generation').classList.add('hidden'); $('#generate').disabled=false; $('#save-project').disabled=!state.file; $('#generate span').textContent='Generar capas';}}
 }
 function showResults(data) {
-    revokeResults(); state.result=data;
+    revokeResults(); state.result=data; updateThresholdLabel();
     const mapping={'trazos.svg':'strokes','color.png':'colorPng','color.svg':'colorSvg','sombras.png':'shadows'};
     for(const [name,file] of Object.entries(data.files)) state.urls[mapping[name]]=blobUrl(name==='color.png'&&data.color_export_png?data.color_export_png:file.data,file.mime);
     state.urls.color=data.color_preview_png?blobUrl(data.color_preview_png,'image/png'):(data.files['color.png']?blobUrl(data.files['color.png'].data,'image/png'):state.urls.colorSvg);
@@ -188,7 +187,6 @@ function showResults(data) {
       if(!state.urls[key]) continue; const button=document.createElement('button'); button.id=`download-${key}`; button.textContent=`↓ ${label}`; button.addEventListener('click',()=>download(state.urls[key],`${state.packageName}-${name}`)); downloads.append(button);
     }
     $('.settings-bottom').prepend(downloads); $('#status-label').textContent='Capas generadas'; $('#footer-text').textContent=`${data.paths} trazos · ${data.width} × ${data.height} px`; setView('result');
-    if(data.warnings?.length) {const box=$('#warnings'); box.textContent='Avisos del motor: '+data.warnings.map(translateWarning).join(' '); box.classList.remove('hidden');}
 }
 ['#open-top','#open-rail','#open-side','#source-card'].forEach(s=>$(s).addEventListener('click',()=>input.click()));
 input.addEventListener('change',()=>{loadFile(input.files[0]);input.value='';}); $('#generate').addEventListener('click',generate);
@@ -217,7 +215,12 @@ settingsTabs.forEach((tab,index)=>{
     event.preventDefault(); selectSettingsTab(settingsTabs[next],true);
   });
 });
-$('#auto-threshold').addEventListener('change',()=>{$('#threshold').disabled=$('#auto-threshold').checked;$('#threshold-value').textContent=$('#auto-threshold').checked?'Automático':$('#threshold').value;});
+function updateThresholdLabel() {
+  const automatic=$('#auto-threshold').checked, last=state.result;
+  $('#threshold').disabled=automatic;
+  $('#threshold-value').textContent=automatic?(last?.threshold_automatic&&Number.isInteger(last.threshold_used)?`Auto · último: ${last.threshold_used}`:'Automático'):$('#threshold').value;
+}
+$('#auto-threshold').addEventListener('change',updateThresholdLabel);
 $('#threshold').addEventListener('input',()=>{$('#threshold-value').textContent=$('#threshold').value;});
 $('#strength').addEventListener('input',()=>{$('#strength-value').textContent=`${$('#strength').value}%`;});
 $('#spacing').addEventListener('input',()=>{$('#spacing-value').textContent=`${$('#spacing').value} px`;});
@@ -289,20 +292,6 @@ $('#hand-size').addEventListener('input',()=>{
 $('#play-animation').addEventListener('click',playAnimation);
 function setZoom(v) {state.zoom=Math.max(.5,Math.min(2,v));$('#artboard').style.transform=`scale(${state.zoom})`;$('#zoom-label').textContent=`${Math.round(state.zoom*100)}%`;}
 function fitCanvas() {const zone=$('#drop-zone'), scale=Math.min(zone.clientWidth*.92/state.width,zone.clientHeight*.90/state.height); if(scale>0){$('#artboard').style.width=`${state.width*scale}px`;$('#artboard').style.height=`${state.height*scale}px`;}}
-function translateWarning(w) {
-  const known={
-    'Multiple ink colors were reduced to one stroke color.':'Los trazos se han reducido a un solo color.',
-    'Boundary stroke geometry was adjusted to keep its full width inside the canvas.':'Se han ajustado trazos próximos al borde.',
-    'Dark neutral outlines are omitted from the PNG.':'Los contornos oscuros se omiten de la capa de color.',
-    'Dense dark areas were reconstructed approximately; inspect the color layer.':'Las zonas oscuras densas se han reconstruido de forma aproximada; revisa la capa de color.',
-    'Dark fill texture was suppressed; interior details may be lost.':'Se ha reducido la textura en zonas oscuras; pueden perderse detalles interiores.',
-    'Experimental stroke preprocessing may add or remove details; inspect the result.':'La preparación experimental puede añadir o eliminar detalles; revisa el resultado.',
-    'Short stroke filtering may remove intentional details; inspect the result.':'El filtro de trazos cortos puede eliminar detalles importantes; revisa el resultado.',
-    'Experimental shadows assume convex closed regions; depth, holes and cast shadows are not inferred.':'Las sombras son una aproximación geométrica experimental.',
-    'Background could not be identified reliably; all visible regions were retained.':'No se ha podido identificar el fondo; se han conservado las regiones visibles.'
-    ,'Exterior silhouette could not be identified reliably; stroke widths were retained.':'No se ha podido identificar la silueta exterior; se han conservado los grosores.'
-  }; return known[w]||w;
-}
 window.addEventListener('resize',fitCanvas);
 for(const s of ['#threshold','#auto-threshold','#ink-mode','#preprocessing','#suppress-dark-texture','#stroke-width','#outer-width','#simplify','#min-path-length','#pupils','#color-format','#shadows','#strength','#spacing']) $(s).addEventListener('change',()=>{if(state.urls.zip) $('#footer-text').textContent='Ajustes modificados · vuelve a generar para aplicarlos';});
 

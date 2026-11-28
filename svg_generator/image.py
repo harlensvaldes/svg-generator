@@ -23,6 +23,31 @@ class PreparedImage:
     rgb: np.ndarray
     alpha: np.ndarray
     rgba: np.ndarray
+    threshold: int
+
+
+def _automatic_threshold(gray8: np.ndarray, composite: np.ndarray) -> int:
+    """Favor very dark ink when a global split includes a substantial tonal range."""
+    counts = np.bincount(gray8.ravel(), minlength=256)
+    if np.count_nonzero(counts) == 1:
+        return min(245, int(np.flatnonzero(counts)[0]))
+    global_threshold = min(245, int(threshold_otsu(hist=(counts, np.arange(256)))))
+    # Only refine when there is enough genuinely dark ink. With a light pencil
+    # drawing or colored lines, the global split is the safer fallback.
+    if global_threshold < 75 or counts[:36].sum() < max(32, gray8.size * 0.001):
+        return global_threshold
+    dark_core = composite[gray8 <= 35]
+    if np.count_nonzero(np.ptp(dark_core, axis=1) < 35) < max(32, gray8.size * 0.001):
+        return global_threshold
+    dark_counts = counts[:global_threshold + 1]
+    if np.count_nonzero(dark_counts) < 2:
+        return global_threshold
+    dark_threshold = int(threshold_otsu(hist=(dark_counts, np.arange(len(dark_counts)))))
+    refined = max(55, dark_threshold)
+    # Small tonal differences usually come from antialiasing or fine gray
+    # lines; tightening them can fragment the drawing instead of removing fill.
+    ambiguous_area = counts[refined + 1:global_threshold + 1].sum()
+    return refined if refined <= global_threshold - 20 and ambiguous_area >= gray8.size * 0.05 else global_threshold
 
 
 def prepare_image(image_bytes: bytes, options: TraceOptions) -> PreparedImage:
@@ -52,7 +77,7 @@ def prepare_image(image_bytes: bytes, options: TraceOptions) -> PreparedImage:
     gray8 = np.clip(np.rint(gray), 0, 255).astype(np.uint8)
     threshold = options.threshold
     if threshold is None:
-        threshold = min(245, int(threshold_otsu(gray8)))
+        threshold = _automatic_threshold(gray8, composite)
     mask = (gray8 <= threshold) & (gray8 < 255) & (alpha > 0)
     if options.ink_mode == "neutral":
         mask &= np.ptp(composite, axis=2) < 35
@@ -79,4 +104,4 @@ def prepare_image(image_bytes: bytes, options: TraceOptions) -> PreparedImage:
     height, width = mask.shape
     luminance = float(dominant @ np.array([0.299, 0.587, 0.114]))
     return PreparedImage(width, height, mask, gray, color.lower(), luminance, notices,
-                         np.clip(np.rint(composite), 0, 255).astype(np.uint8), alpha, rgba)
+                         np.clip(np.rint(composite), 0, 255).astype(np.uint8), alpha, rgba, threshold)

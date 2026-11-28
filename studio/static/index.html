@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Trazo Studio — tu dibujo, en movimiento</title>
-  <link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/extras.css?v=20261128-project1">
+  <link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/extras.css?v=20261128-panel1">
 </head>
 <body>
 <svg class="icons" xmlns="http://www.w3.org/2000/svg">
@@ -70,11 +70,11 @@
   <div class="setting-section color-section" id="settings-color" role="tabpanel" aria-labelledby="settings-tab-color" hidden><div class="section-title"><div class="setting-icon color-setting">◒</div><div><strong>Color</strong><span>Capa independiente</span></div><span class="enabled-tag">INCLUIDO</span></div><label for="color-format">Formato de color</label><select id="color-format"><option value="png">PNG transparente</option><option value="svg">SVG vectorial</option><option value="both">PNG y SVG</option></select><p>Se intentará aislar el personaje y eliminar el fondo. El PNG descargado se ajusta al contenido visible; puede requerir ajustes de escala y posición al superponerlo con los trazos. El SVG utiliza una paleta reducida.</p></div>
   <div class="setting-section shadow-section" id="settings-shadows" role="tabpanel" aria-labelledby="settings-tab-shadows" hidden><div class="section-title"><div class="setting-icon shadow-setting">▨</div><div><strong>Sombras</strong><span>Añade profundidad</span></div><label class="switch"><input type="checkbox" id="shadows" checked><span></span><b class="sr-only">Generar sombras</b></label></div><div id="shadow-options"><label for="strength">Intensidad <span id="strength-value">65%</span></label><input type="range" id="strength" min="0" max="100" value="65"><div class="range-labels"><span>Suave</span><span>Intensa</span></div><label for="spacing">Separación <span id="spacing-value">6 px</span></label><input type="range" id="spacing" min="2" max="20" value="6"><div class="range-labels"><span>Más densa</span><span>Más ligera</span></div></div></div>
   </div>
-  <div class="settings-bottom"><div id="warnings" class="warnings hidden" role="status"></div><button class="button primary" id="generate"><svg><use href="#i-magic"/></svg><span>Generar capas</span></button><button class="button cancel-button hidden" id="cancel-generation" type="button">Cancelar generación</button><p>El procesamiento se realiza localmente.</p></div>
+  <div class="settings-bottom"><button class="button primary" id="generate"><svg><use href="#i-magic"/></svg><span>Generar capas</span></button><button class="button cancel-button hidden" id="cancel-generation" type="button">Cancelar generación</button><p>El procesamiento se realiza localmente.</p></div>
  </aside>
 </main>
 <input type="file" id="file-input" accept="image/png,image/jpeg" hidden>
 <input type="file" id="project-input" accept=".trazo,application/json" hidden>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="/static/app.js?v=20261128-project1" defer></script>
+<script src="/static/app.js?v=20261128-panel1" defer></script>
 </body></html>

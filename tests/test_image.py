@@ -13,6 +13,37 @@ def encoded(image, format="PNG", **kwargs):
 
 
 class ImagePreparationTests(unittest.TestCase):
+    def test_automatic_threshold_distinguishes_black_ink_from_dark_fill(self):
+        Options, _, prepare = self.load_api()
+        image = Image.new("RGB", (160, 120), "white")
+        draw = ImageDraw.Draw(image)
+        draw.rectangle((20, 20, 140, 100), fill=(95, 95, 95), outline="black", width=4)
+        result = prepare(encoded(image), Options())
+        self.assertTrue(result.mask[20, 80])
+        self.assertFalse(result.mask[60, 80])
+        self.assertEqual(result.threshold, 55)
+        manual = prepare(encoded(image), Options(threshold=110))
+        self.assertTrue(manual.mask[60, 80])
+        self.assertEqual(manual.threshold, 110)
+
+    def test_automatic_threshold_keeps_light_gray_ink_without_black(self):
+        Options, _, prepare = self.load_api()
+        image = Image.new("RGB", (160, 120), "white")
+        ImageDraw.Draw(image).line((20, 60, 140, 60), fill=(150, 150, 150), width=3)
+        result = prepare(encoded(image), Options())
+        self.assertTrue(result.mask[60, 80])
+        self.assertGreaterEqual(result.threshold, 150)
+
+    def test_automatic_threshold_preserves_sparse_gray_details_with_black_lines(self):
+        Options, _, prepare = self.load_api()
+        image = Image.new("RGB", (200, 160), "white")
+        draw = ImageDraw.Draw(image)
+        draw.line((10, 40, 190, 40), fill="black", width=3)
+        draw.line((10, 100, 190, 100), fill=(130, 130, 130), width=2)
+        result = prepare(encoded(image), Options())
+        self.assertTrue(result.mask[40, 100])
+        self.assertTrue(result.mask[100, 100])
+
     def test_dark_fill_cleanup_keeps_border_and_separate_ink(self):
         from svg_generator.tracing import suppress_dark_fill_texture
         Options, _, prepare = self.load_api()

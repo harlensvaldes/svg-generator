@@ -2,7 +2,7 @@
 
 import numpy as np
 from scipy import ndimage
-from skimage.filters import apply_hysteresis_threshold, meijering, threshold_otsu, threshold_sauvola
+from skimage.filters import apply_hysteresis_threshold, meijering, threshold_sauvola
 from .models import ConversionError
 
 
@@ -17,9 +17,7 @@ def preprocess_stroke_mask(prepared, options):
         return before, {"method": method, "added_pixels": 0, "removed_pixels": 0}
 
     gray = np.clip(np.rint(prepared.gray), 0, 255).astype(np.uint8)
-    threshold = options.threshold
-    if threshold is None:
-        threshold = min(245, int(threshold_otsu(gray)))
+    threshold = prepared.threshold
     visible = prepared.alpha > 0
     if options.ink_mode == "neutral":
         visible &= np.ptp(prepared.rgb, axis=2) < 35

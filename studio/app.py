@@ -197,6 +197,7 @@ def _convert(data, threshold, width, pupils, shadows, strength, spacing, simplif
             z.writestr(f"{package_name}/{package_name}-{name}", payload)
     return {
         "width": strokes.width, "height": strokes.height, "package_name": package_name,
+        "threshold_used": strokes.report["threshold_used"], "threshold_automatic": threshold is None,
         "outer_width_max": _outer_width_limit(ElementTree.fromstring(strokes.svg)),
         "paths": len(strokes.strokes),
         "warnings": list(dict.fromkeys(w for report in reports for w in report["warnings"])),

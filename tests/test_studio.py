@@ -27,6 +27,15 @@ def image_bytes():
 
 
 class StudioTests(unittest.TestCase):
+    def test_conversion_exposes_effective_threshold_for_automatic_and_manual_modes(self):
+        data = image_bytes()
+        automatic = _convert(data, None, None, "trace", False, .65, 6)
+        manual = _convert(data, 90, None, "trace", False, .65, 6)
+        self.assertTrue(automatic["threshold_automatic"])
+        self.assertEqual(automatic["threshold_used"], prepare_image(data, TraceOptions()).threshold)
+        self.assertFalse(manual["threshold_automatic"])
+        self.assertEqual(manual["threshold_used"], 90)
+
     def test_color_png_export_is_cropped_and_preview_remains_aligned(self):
         result = _convert(image_bytes(), 55, None, "trace", True, .65, 6, filename="Águila.png")
         self.assertEqual((result["width"], result["height"]), (100, 120))

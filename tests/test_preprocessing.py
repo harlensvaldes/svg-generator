@@ -47,6 +47,17 @@ class PreprocessingTests(unittest.TestCase):
         self.assertTrue(mask[42, 50])
         self.assertGreaterEqual(report["removed_pixels"], 1)
 
+    def test_automatic_preprocessing_respects_selected_threshold(self):
+        image = Image.new("RGB", (160, 120), "white")
+        ImageDraw.Draw(image).rectangle((20, 20, 140, 100), fill="#5f5f5f", outline="black", width=4)
+        stream = io.BytesIO()
+        image.save(stream, format="PNG")
+        options = TraceOptions(preprocessing="median")
+        prepared = prepare_image(stream.getvalue(), options)
+        mask, _ = preprocess_stroke_mask(prepared, options)
+        self.assertEqual(prepared.threshold, 55)
+        self.assertFalse(mask[60, 80])
+
     def test_hysteresis_keeps_weak_connected_ink_but_not_isolated_weak_ink(self):
         image = Image.new("RGB", (20, 12), "white")
         draw = ImageDraw.Draw(image)

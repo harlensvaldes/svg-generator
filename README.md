@@ -60,6 +60,8 @@ de sección; Inicio y Fin seleccionan la primera y la última.
 El visor central aprovecha el espacio disponible; sus pestañas permiten alternar
 entre el original, el resultado y la animación. El estado de la conversión y los
 controles de zoom se muestran en la barra inferior del visor.
+Los avisos informativos del motor no se muestran en el panel; los errores de
+procesamiento siguen apareciendo en Studio y la API conserva los avisos.
 
 **Guardar proyecto** descarga un archivo local `.trazo` con la imagen original,
 los ajustes actuales, la vista y, si ya se han generado, las capas y el ZIP. Usa
@@ -128,7 +130,14 @@ generar. Otros ajustes, como el umbral, siguen requiriendo regenerar las capas.
 gris. Esta segunda opción excluye píxeles coloreados aunque sean oscuros y puede
 omitir trazos coloreados o sus bordes suavizados; revisa el resultado. Para los
 cartoons de referencia, 55 es un punto de partida útil, no un valor universal.
-El automático puede incluir prendas oscuras. El umbral y el filtro también afectan
+El automático usa una separación global y, cuando encuentra tinta muy oscura y
+una región intermedia extensa, intenta limitarla para reducir la inclusión de
+rellenos oscuros. En dibujos sin negro suficiente o con pocos tonos intermedios
+conserva la separación global para proteger detalles finos. Tras generar, Studio
+muestra el **último valor automático usado**; desmarca la detección automática
+para probar otro. Es una heurística: puede perder trazos grises o coloreados, o
+incluir zonas oscuras que se parezcan a tinta. Compara el resultado antes de
+exportar. El umbral y el filtro también afectan
 al análisis geométrico de sombras, no a los colores del PNG.
 
 **Reducir textura en zonas oscuras** es una opción experimental, desactivada por
@@ -258,7 +267,8 @@ comentario. Pon también entre comillas las rutas que contengan espacios. Las
 opciones de sombras solo afectan al resultado cuando se activa `--shadows` o
 `--shadows-only`; esta última prevalece si se indican ambas. La opción
 `--pupils circles` no se ejecuta en el modo `--shadows-only`.
-El informe de trazos incluye `dark_texture` con los píxeles de tinta retirados y
+El informe de trazos incluye `threshold_used` con el umbral aplicado,
+`dark_texture` con los píxeles de tinta retirados y
 `preprocessing` con el método y los píxeles añadidos o eliminados por él, y
 `short_paths_removed` con el número de recorridos descartados por longitud y
 `duplicate_paths_removed` con recorridos visualmente idénticos eliminados tras
