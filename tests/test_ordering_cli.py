@@ -15,6 +15,18 @@ from svg_generator import Stroke, convert_image
 
 
 class OrderingAndCliTests(unittest.TestCase):
+    def test_standing_order_keeps_geometry_and_prioritizes_vertical_zones(self):
+        from svg_generator.ordering import order_standing_strokes
+        strokes = [Stroke(((0, 88), (10, 90)), 2, "#000000", identifier="feet"),
+                   Stroke(((0, 8), (10, 10)), 2, "#000000", identifier="head"),
+                   Stroke(((0, 47), (10, 50)), 2, "#000000", identifier="torso")]
+        ordered, _ = order_standing_strokes(strokes)
+        self.assertEqual([s.identifier for s in ordered], ["head", "torso", "feet"])
+        for stroke in ordered:
+            original = next(s for s in strokes if s.identifier == stroke.identifier)
+            self.assertIn(stroke.points, (original.points, tuple(reversed(original.points))))
+        self.assertEqual(order_standing_strokes([]), ([], 0.0))
+
     def test_nearest_endpoint_is_chosen_without_changing_geometry(self):
         try:
             order_strokes = importlib.import_module("svg_generator.ordering").order_strokes

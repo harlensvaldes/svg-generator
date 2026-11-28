@@ -18,6 +18,7 @@
 .project-actions{display:flex;gap:6px;margin-top:14px}
 .project-actions button{flex:1;min-width:0;border:1px solid #48444e;border-radius:5px;background:#2a292e;color:#e2d8ee;font-size:11px;padding:8px 3px}
 .project-actions button:hover:not(:disabled){background:#393240;border-color:#77668a}
+.project-dirty{margin:7px 0 0;color:#d9b67d;font-size:11px}
 @media(max-width:800px){.settings-content{overflow:visible}.settings-tabs{margin-top:16px}}
 
 .canvas-section{padding:10px 12px 0;min-height:0}
@@ -27,3 +28,14 @@
 @media(max-width:470px){.canvas-footer .canvas-status{display:none}}
 .drawing-hand{position:absolute;z-index:3;height:110%;width:auto;max-width:none;transform:translate(-9.06%,-4.66%);pointer-events:none;user-select:none}.hand-controls,.hand-option,.hand-size{display:inline-flex;align-items:center;gap:4px;color:#d2c8dc;white-space:nowrap}.hand-controls{gap:8px;margin-right:8px}.hand-option input,.hand-size input{accent-color:#c8a8fa}.hand-size input{width:65px}.hand-size output{min-width:31px}.canvas-footer{gap:8px;min-height:48px;height:auto;flex-wrap:wrap;padding:6px 0}
 .cancel-button{width:100%;margin-top:8px}.ink-hint{font-size:11px;color:#999a9e;margin:6px 0 0;line-height:1.4}
+
+.processing-dialog{width:min(380px,calc(100vw - 40px));padding:34px 30px 28px;border:1px solid #4c4554;border-radius:12px;background:#252428;color:#f0edf4;text-align:center;box-shadow:0 24px 70px #0008;animation:processing-enter 220ms cubic-bezier(.2,0,0,1) both}
+.processing-dialog::backdrop{background:rgba(11,10,14,.72)}
+.processing-dialog h2{margin:20px 0 8px;font-size:18px;letter-spacing:-.2px}
+.processing-dialog p{margin:0;color:#a9a5af;font-size:13px;line-height:1.5}
+.processing-dialog .processing-stage{margin:18px 0 22px;color:#d4b8fb;font-size:12px;font-weight:600;min-height:18px}
+.processing-dialog .button{min-width:170px}
+.processing-spinner{width:42px;height:42px;margin:auto;border:3px solid #51475d;border-top-color:#caa9fa;border-radius:50%;animation:processing-spin 900ms linear infinite}
+@keyframes processing-spin{to{transform:rotate(360deg)}}
+@keyframes processing-enter{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.processing-dialog,.processing-spinner{animation:none}}

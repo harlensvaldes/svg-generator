@@ -1,0 +1,113 @@
+[
+  {
+    "case": "exploradora",
+    "source_sha256": "29c8c0b08f45ef48b23fd1407008ec3f1487f02f628cb2230d6e094df8961da7",
+    "working_size": [
+      468,
+      512
+    ],
+    "threshold": 90,
+    "ink_mode": "neutral",
+    "simplify": 1.5,
+    "variants": {
+      "proximity": {
+        "path_count": 205,
+        "pen_up_distance": 2387.987,
+        "max_pen_up_jump": 204.399,
+        "elapsed_ms": 765.823,
+        "drawn_length_estimate": 6499.24
+      },
+      "standing": {
+        "path_count": 205,
+        "pen_up_distance": 2572.376,
+        "max_pen_up_jump": 194.397,
+        "elapsed_ms": 720.903,
+        "drawn_length_estimate": 6499.24
+      }
+    },
+    "studio_timings_ms": {
+      "preparing": 102.096,
+      "tracing": 447.214,
+      "ordering": 209.548,
+      "exporting": 134.061,
+      "completed": 5.178,
+      "color": 249.107,
+      "packaging": 7.622,
+      "total": 1157.411
+    }
+  },
+  {
+    "case": "buho",
+    "source_sha256": "e40d09c25d906b0dd00c497dd8324aec293d8b3a2401e379205aac1d17744d45",
+    "working_size": [
+      485,
+      512
+    ],
+    "threshold": 90,
+    "ink_mode": "neutral",
+    "simplify": 1.5,
+    "variants": {
+      "proximity": {
+        "path_count": 1563,
+        "pen_up_distance": 6953.235,
+        "max_pen_up_jump": 134.937,
+        "elapsed_ms": 3509.921,
+        "drawn_length_estimate": 15174.269
+      },
+      "standing": {
+        "path_count": 1563,
+        "pen_up_distance": 8113.707,
+        "max_pen_up_jump": 308.345,
+        "elapsed_ms": 3210.832,
+        "drawn_length_estimate": 15174.269
+      }
+    },
+    "studio_timings_ms": {
+      "preparing": 151.659,
+      "tracing": 2229.958,
+      "ordering": 1045.647,
+      "exporting": 420.601,
+      "completed": 14.234,
+      "color": 422.877,
+      "packaging": 22.17,
+      "total": 4320.043
+    }
+  },
+  {
+    "case": "bicicleta",
+    "source_sha256": "132212b344917c19b93d0e30975b07bd9aa4d1db62f8c9b35df13769c3bd7049",
+    "working_size": [
+      512,
+      341
+    ],
+    "threshold": 90,
+    "ink_mode": "neutral",
+    "simplify": 1.5,
+    "variants": {
+      "proximity": {
+        "path_count": 814,
+        "pen_up_distance": 4894.336,
+        "max_pen_up_jump": 204.044,
+        "elapsed_ms": 2616.053,
+        "drawn_length_estimate": 9919.346
+      },
+      "standing": {
+        "path_count": 814,
+        "pen_up_distance": 5301.933,
+        "max_pen_up_jump": 158.381,
+        "elapsed_ms": 2467.639,
+        "drawn_length_estimate": 9919.346
+      }
+    },
+    "studio_timings_ms": {
+      "preparing": 96.47,
+      "tracing": 1037.304,
+      "ordering": 952.243,
+      "exporting": 275.623,
+      "completed": 9.127,
+      "color": 270.825,
+      "packaging": 13.177,
+      "total": 2663.984
+    }
+  }
+]

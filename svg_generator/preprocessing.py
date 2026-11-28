@@ -3,10 +3,45 @@
 import numpy as np
 from scipy import ndimage
 from skimage.filters import apply_hysteresis_threshold, meijering, threshold_sauvola
+from skimage.morphology import skeletonize
+from skimage.draw import line
 from .models import ConversionError
 
 
-METHODS = ("none", "hysteresis", "components", "sauvola", "median", "closing", "ridge")
+METHODS = ("none", "hysteresis", "components", "sauvola", "median", "closing", "aligned_gaps", "ridge")
+
+
+def _bridge_aligned_gaps(mask, visible):
+    skeleton = skeletonize(mask)
+    neighbors = ndimage.convolve(skeleton.astype(np.uint8), np.ones((3, 3), np.uint8), mode="constant")
+    endpoints = [tuple(p) for p in np.argwhere(skeleton & (neighbors == 2))]
+    lookup = set(endpoints)
+    candidates = {}
+    for y, x in endpoints:
+        adjacent = [(dy, dx) for dy in (-1, 0, 1) for dx in (-1, 0, 1)
+                    if (dy or dx) and 0 <= y + dy < mask.shape[0] and 0 <= x + dx < mask.shape[1] and skeleton[y + dy, x + dx]]
+        if len(adjacent) != 1:
+            continue
+        dy, dx = adjacent[0]
+        matches = []
+        for oy in range(-3, 4):
+            for ox in range(-3, 4):
+                distance2 = oy * oy + ox * ox
+                other = (y + oy, x + ox)
+                if not (4 <= distance2 <= 9) or other not in lookup:
+                    continue
+                if (dy * oy + dx * ox) / (np.hypot(dy, dx) * np.sqrt(distance2)) > -0.8:
+                    continue
+                matches.append(other)
+        if len(matches) == 1:
+            candidates[(y, x)] = matches[0]
+    result = mask.copy()
+    for point, other in candidates.items():
+        if point < other and candidates.get(other) == point:
+            yy, xx = line(*point, *other)
+            if visible[yy, xx].all():
+                result[yy, xx] = True
+    return result
 
 
 def preprocess_stroke_mask(prepared, options):
@@ -44,6 +79,8 @@ def preprocess_stroke_mask(prepared, options):
     elif method == "closing":
         closed = ndimage.binary_closing(before, structure=ndimage.generate_binary_structure(2, 1))
         mask = before | (closed & visible)
+    elif method == "aligned_gaps":
+        mask = _bridge_aligned_gaps(before, visible)
     elif method == "ridge":
         if gray.size > 4_000_000:
             raise ConversionError("Experimental ridge preprocessing is limited to 4,000,000 pixels; resize the image")

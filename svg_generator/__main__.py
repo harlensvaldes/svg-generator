@@ -70,7 +70,7 @@ def main(argv=None):
                         help="Use all dark colors, or only near-neutral black and gray ink")
     parser.add_argument("--suppress-dark-texture", action="store_true",
                         help="Experimental: suppress marks inside broad dark-gray fills; may remove details")
-    parser.add_argument("--preprocessing", choices=("none", "hysteresis", "components", "sauvola", "median", "closing", "ridge"), default="none",
+    parser.add_argument("--preprocessing", choices=("none", "hysteresis", "components", "sauvola", "median", "closing", "aligned_gaps", "ridge"), default="none",
                         help="Experimental stroke mask preprocessing method (default: none)")
     parser.add_argument("--stroke-color", help="Override output color, e.g. #183449")
     parser.add_argument("--stroke-width", type=float, help="Fixed width instead of local estimates")
@@ -78,6 +78,8 @@ def main(argv=None):
     parser.add_argument("--simplify-tolerance", type=float, default=0.65, help="Curve simplification tolerance in pixels")
     parser.add_argument("--min-path-length", type=float, default=0.0,
                         help="Experimental: remove traced paths shorter than this length in pixels (0-50; default 0)")
+    parser.add_argument("--stroke-order", choices=("proximity", "standing"), default="proximity",
+                        help="Stroke ordering: nearest paths, or experimental top-to-bottom zones for standing figures")
     parser.add_argument("--max-pixels", type=int, default=16_000_000, help="Maximum decoded image pixels")
     parser.add_argument("--pupils", choices=("trace", "circles"), default="trace",
                         help="Trace pupils normally or reconstruct detected pupils as circles with white highlights")
@@ -89,6 +91,8 @@ def main(argv=None):
                         help="Remove a uniform border background and keep main objects, or retain all visible pixels")
     parser.add_argument("--color-format", choices=("svg", "png"),
                         help="Color output format (inferred from output extension if omitted)")
+    parser.add_argument("--color-fill-under-ink", action="store_true", help="Experimentally extend nearby color under interior ink")
+    parser.add_argument("--color-smooth", action="store_true", help="Experimentally soften small color variations")
     parser.add_argument("--shadows", action="store_true", help="Append experimental geometric shadow hatching")
     parser.add_argument("--shadows-only", action="store_true",
                         help="Export only shadow hatching, without drawing contours (implies shadows)")
@@ -122,11 +126,11 @@ def main(argv=None):
         for destination in paths[1:]:
             if destination.exists() and not destination.is_file():
                 raise ConversionError(f"Output destination is not a file: {destination}")
-        options = TraceOptions(threshold=args.threshold, ink_mode=args.ink_mode, suppress_dark_texture=args.suppress_dark_texture, preprocessing=args.preprocessing, min_path_length=args.min_path_length, stroke_color=args.stroke_color,
+        options = TraceOptions(threshold=args.threshold, ink_mode=args.ink_mode, suppress_dark_texture=args.suppress_dark_texture, preprocessing=args.preprocessing, min_path_length=args.min_path_length, stroke_order=args.stroke_order, stroke_color=args.stroke_color,
                                stroke_width=args.stroke_width, outer_stroke_width=args.outer_stroke_width, simplify_tolerance=args.simplify_tolerance,
                                max_pixels=args.max_pixels, pupils=args.pupils, layer=args.layer, color_count=args.color_count,
                                color_background=args.color_background,
-                               color_format=color_format,
+                               color_format=color_format, color_fill_under_ink=args.color_fill_under_ink, color_smooth=args.color_smooth,
                                shadow_format=shadow_format,
                                shadows=args.shadows, shadows_only=args.shadows_only,
                                shadow_color=args.shadow_color, shadow_spacing=args.shadow_spacing,

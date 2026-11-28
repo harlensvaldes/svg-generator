@@ -29,20 +29,27 @@ class TraceOptions:
     color_count: int = 32
     color_background: str = "auto"
     color_format: str = "svg"
+    color_fill_under_ink: bool = False
+    color_smooth: bool = False
     shadow_format: str = "svg"
     ink_mode: str = "all"
     outer_stroke_width: float | None = None
     suppress_dark_texture: bool = False
     preprocessing: str = "none"
     min_path_length: float = 0.0
+    stroke_order: str = "proximity"
 
     def __post_init__(self):
+        if self.stroke_order not in ("proximity", "standing"):
+            raise ValueError("stroke_order must be 'proximity' or 'standing'")
+        if self.stroke_order != "proximity" and (self.layer != "strokes" or self.shadows_only):
+            raise ValueError("stroke_order requires a drawing layer")
         if (isinstance(self.min_path_length, bool) or not isinstance(self.min_path_length, Real)
                 or not math.isfinite(self.min_path_length) or not 0 <= self.min_path_length <= 50):
             raise ValueError("min_path_length must be finite and between 0 and 50")
         if self.min_path_length and (self.layer != "strokes" or self.shadows_only):
             raise ValueError("min_path_length requires a drawing layer")
-        if self.preprocessing not in ("none", "hysteresis", "components", "sauvola", "median", "closing", "ridge"):
+        if self.preprocessing not in ("none", "hysteresis", "components", "sauvola", "median", "closing", "aligned_gaps", "ridge"):
             raise ValueError("invalid preprocessing method")
         if self.preprocessing != "none" and (self.layer != "strokes" or self.shadows_only):
             raise ValueError("preprocessing requires a drawing layer")
@@ -89,9 +96,11 @@ class TraceOptions:
                 raise ValueError(f"{name} must be finite and {'nonnegative' if inclusive else 'positive'}")
         if type(self.max_pixels) is not int or self.max_pixels <= 0:
             raise ValueError("max_pixels must be a positive integer")
-        for name in ("shadows", "shadows_only", "suppress_dark_texture"):
+        for name in ("shadows", "shadows_only", "suppress_dark_texture", "color_fill_under_ink", "color_smooth"):
             if type(getattr(self, name)) is not bool:
                 raise ValueError(f"{name} must be a boolean")
+        if (self.color_fill_under_ink or self.color_smooth) and self.layer != "colors":
+            raise ValueError("color adjustments require a colors layer")
         if self.suppress_dark_texture and (self.layer != "strokes" or self.shadows_only):
             raise ValueError("suppress_dark_texture requires a drawing layer")
         if not isinstance(self.shadow_color, str) or not re.fullmatch(r"#[0-9a-fA-F]{6}", self.shadow_color):

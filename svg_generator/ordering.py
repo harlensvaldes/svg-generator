@@ -43,6 +43,33 @@ def order_strokes(strokes, progress=None):
     return min(candidates, key=score), baseline_distance
 
 
+def order_standing_strokes(strokes, progress=None):
+    """Order approximate vertical zones; this does not detect anatomy."""
+    baseline = sorted(strokes, key=_raster_key)
+    if not baseline:
+        return [], 0.0
+    low = min(p[1] for stroke in baseline for p in stroke.points)
+    high = max(p[1] for stroke in baseline for p in stroke.points)
+    height = max(high - low, 1e-9)
+    groups = [[], [], []]
+    for stroke in baseline:
+        # The average of a stroke's bounding box avoids weighting densely
+        # sampled portions more than the rest of the path.
+        center = (min(p[1] for p in stroke.points) + max(p[1] for p in stroke.points)) / 2
+        relative = (center - low) / height
+        groups[0 if relative < .30 else 1 if relative < .68 else 2].append(stroke)
+    ordered = []
+    for group in groups:
+        if not group:
+            continue
+        if not ordered:
+            segment, _ = order_strokes(group, progress)
+        else:
+            segment = _nearest_order(group, ordered[-1].end, progress)
+        ordered.extend(segment)
+    return ordered, pen_up_distance(baseline)
+
+
 def _nearest_order(baseline, origin, progress=None):
     # Index every possible start of a closed ring and both ends of open paths.
     # Retired entries are ignored and the index is rebuilt as they accumulate.

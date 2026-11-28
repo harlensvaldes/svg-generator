@@ -10,7 +10,7 @@ import zipfile
 from xml.etree import ElementTree
 from concurrent.futures import CancelledError, ThreadPoolExecutor
 from threading import Event, Lock
-from time import monotonic
+from time import monotonic, perf_counter
 from typing import Annotated
 from uuid import uuid4
 
@@ -22,6 +22,7 @@ from starlette.concurrency import run_in_threadpool
 
 from svg_generator import ConversionError, TraceOptions, convert_image
 from svg_generator.image import prepare_image
+from svg_generator.color_regions import _color_selection
 
 ROOT = Path(__file__).resolve().parent.parent
 STATIC = Path(__file__).parent / "static"
@@ -153,41 +154,67 @@ def _crop_color_png(data):
         return output.getvalue(), bounds
 
 
-def _convert(data, threshold, width, pupils, shadows, strength, spacing, simplify=0.65, progress=None, ink_mode="all", outer_width=None, filename=None, color_format="png", suppress_dark_texture=False, preprocessing="none", min_path_length=0.0):
+def _convert(data, threshold, width, pupils, shadows, strength, spacing, simplify=0.65, progress=None, ink_mode="all", outer_width=None, filename=None, color_format="png", suppress_dark_texture=False, preprocessing="none", min_path_length=0.0, color_canvas="crop", stroke_order="proximity", color_fill_under_ink=False, color_smooth=False):
     if color_format not in {"png", "svg", "both"}:
         raise ValueError("El formato de color debe ser PNG, SVG o ambos.")
+    if color_canvas not in {"crop", "full"}:
+        raise ValueError("El lienzo de color debe ser ajustado o completo.")
     common = {"threshold": threshold}
     trace_options = TraceOptions(**common, stroke_color="#000000", stroke_width=width, pupils=pupils,
                                  simplify_tolerance=simplify, ink_mode=ink_mode, outer_stroke_width=outer_width,
-                                 suppress_dark_texture=suppress_dark_texture, preprocessing=preprocessing, min_path_length=min_path_length)
-    if progress:
-        progress("preparing", None)
+                                 suppress_dark_texture=suppress_dark_texture, preprocessing=preprocessing, min_path_length=min_path_length, stroke_order=stroke_order)
+    timing_started = perf_counter()
+    timing_last = timing_started
+    timing_stage = None
+    timings = {}
+    def measured_progress(stage, count):
+        nonlocal timing_last, timing_stage
+        now = perf_counter()
+        if timing_stage != stage:
+            if timing_stage is not None:
+                timings[timing_stage] = timings.get(timing_stage, 0.0) + (now - timing_last) * 1000
+            timing_stage, timing_last = stage, now
+        if progress:
+            progress(stage, count)
+    measured_progress("preparing", None)
     prepared = prepare_image(data, trace_options)
-    strokes = convert_image(data, trace_options, _prepared=prepared, _progress=progress)
+    mask_preview = None
+    def record_mask(mask):
+        nonlocal mask_preview
+        output = io.BytesIO()
+        Image.fromarray(255 - mask.astype("uint8") * 255).save(output, format="PNG", optimize=True)
+        mask_preview = base64.b64encode(output.getvalue()).decode("ascii")
+    strokes = convert_image(data, trace_options, _prepared=prepared, _progress=measured_progress, _diagnostic=record_mask)
     files = {"trazos.svg": (strokes.svg.encode("utf-8"), "image/svg+xml")}
     reports = [strokes.report]
     preview_color_png = None
     export_color_png = None
     color_bounds = None
+    shared_color_selection = None
+    if color_format == "both":
+        measured_progress("color", None)
+        shared_color_selection = _color_selection(prepared, "auto")
     for fmt in ("png", "svg"):
         if color_format not in (fmt, "both"):
             continue
-        color = convert_image(data, TraceOptions(layer="colors", color_format=fmt), _prepared=prepared, _progress=progress)
+        color = convert_image(data, TraceOptions(layer="colors", color_format=fmt, color_fill_under_ink=color_fill_under_ink, color_smooth=color_smooth), _prepared=prepared, _progress=measured_progress,
+                              _color_selection=shared_color_selection)
         payload = color.png if fmt == "png" else color.svg.encode("utf-8")
         if fmt == "png":
             preview_color_png = payload
             export_color_png, color_bounds = _crop_color_png(payload)
+            if color_canvas == "full":
+                export_color_png = payload
         files[f"color.{fmt}"] = (payload,
                                  "image/png" if fmt == "png" else "image/svg+xml")
         reports.append(color.report)
     if shadows:
         shade = convert_image(data, TraceOptions(**common, shadows_only=True, shadow_format="png",
                                                  shadow_strength=strength, shadow_spacing=spacing, ink_mode=ink_mode),
-                              _prepared=prepared, _progress=progress)
+                              _prepared=prepared, _progress=measured_progress)
         files["sombras.png"] = (shade.png, "image/png")
         reports.append(shade.report)
-    if progress:
-        progress("packaging", None)
+    measured_progress("packaging", None)
     archive = io.BytesIO()
     package_name = _package_name(filename)
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as z:
@@ -195,17 +222,21 @@ def _convert(data, threshold, width, pupils, shadows, strength, spacing, simplif
             if name == "color.png":
                 payload = export_color_png
             z.writestr(f"{package_name}/{package_name}-{name}", payload)
+    measured_progress("completed", None)
     return {
         "width": strokes.width, "height": strokes.height, "package_name": package_name,
         "threshold_used": strokes.report["threshold_used"], "threshold_automatic": threshold is None,
         "outer_width_max": _outer_width_limit(ElementTree.fromstring(strokes.svg)),
         "paths": len(strokes.strokes),
+        "suggest_texture_reduction": len(strokes.strokes) >= 200 and sum(s.length < 8 for s in strokes.strokes) >= max(80, len(strokes.strokes) * 0.30),
         "warnings": list(dict.fromkeys(w for report in reports for w in report["warnings"])),
         "files": {name: {"mime": mime, "data": base64.b64encode(payload).decode("ascii")}
                   for name, (payload, mime) in files.items()},
         "color_preview_png": base64.b64encode(preview_color_png).decode("ascii") if preview_color_png else None,
+        "mask_preview_png": mask_preview,
         "color_export_png": base64.b64encode(export_color_png).decode("ascii") if export_color_png else None,
-        "color_png_bounds": color_bounds,
+        "color_png_bounds": color_bounds, "color_canvas": color_canvas,
+        "timings_ms": {**{name: round(value, 3) for name, value in timings.items()}, "total": round((perf_counter() - timing_started) * 1000, 3)},
         "zip": base64.b64encode(archive.getvalue()).decode("ascii"),
     }
 
@@ -240,17 +271,24 @@ async def create_job(file: UploadFile = File(...), threshold: int | None = Form(
                      spacing: float = Form(6), simplify: float = Form(0.65), ink_mode: str = Form("all"),
                      outer_width: float | None = Form(None), color_format: str = Form("png"),
                      suppress_dark_texture: bool = Form(False), preprocessing: str = Form("none"),
-                     min_path_length: Annotated[float, Form()] = 0.0):
+                     min_path_length: Annotated[float, Form()] = 0.0,
+                     color_canvas: Annotated[str, Form()] = "crop",
+                     stroke_order: Annotated[str, Form()] = "proximity",
+                     color_fill_under_ink: Annotated[bool, Form()] = False,
+                     color_smooth: Annotated[bool, Form()] = False):
     data = await file.read(MAX_UPLOAD_BYTES + 1)
     await file.close()
     if len(data) > MAX_UPLOAD_BYTES:
         raise HTTPException(413, "La imagen supera el límite de 12 MB.")
     if color_format not in {"png", "svg", "both"}:
         raise HTTPException(422, "El formato de color debe ser PNG, SVG o ambos.")
+    if color_canvas not in {"crop", "full"}:
+        raise HTTPException(422, "El lienzo de color debe ser ajustado o completo.")
     options = dict(threshold=threshold, width=width, pupils=pupils, shadows=shadows,
                    strength=strength, spacing=spacing, simplify=simplify, ink_mode=ink_mode, outer_width=outer_width,
                    filename=file.filename, color_format=color_format, suppress_dark_texture=suppress_dark_texture,
-                   preprocessing=preprocessing, min_path_length=min_path_length)
+                   preprocessing=preprocessing, min_path_length=min_path_length, color_canvas=color_canvas, stroke_order=stroke_order,
+                   color_fill_under_ink=color_fill_under_ink, color_smooth=color_smooth)
     job_id = uuid4().hex
     with JOB_LOCK:
         now = monotonic()
@@ -292,12 +330,16 @@ async def convert(file: UploadFile = File(...), threshold: int | None = Form(Non
                   spacing: float = Form(6), simplify: float = Form(0.65), ink_mode: str = Form("all"),
                   outer_width: float | None = Form(None), color_format: str = Form("png"),
                   suppress_dark_texture: bool = Form(False), preprocessing: str = Form("none"),
-                  min_path_length: Annotated[float, Form()] = 0.0):
+                  min_path_length: Annotated[float, Form()] = 0.0,
+                  color_canvas: Annotated[str, Form()] = "crop",
+                  stroke_order: Annotated[str, Form()] = "proximity",
+                  color_fill_under_ink: Annotated[bool, Form()] = False,
+                  color_smooth: Annotated[bool, Form()] = False):
     data = await file.read(MAX_UPLOAD_BYTES + 1)
     await file.close()
     if len(data) > MAX_UPLOAD_BYTES:
         raise HTTPException(413, "La imagen supera el límite de 12 MB.")
     try:
-        return await run_in_threadpool(_convert, data, threshold, width, pupils, shadows, strength, spacing, simplify, None, ink_mode, outer_width, file.filename, color_format, suppress_dark_texture, preprocessing, min_path_length)
+        return await run_in_threadpool(_convert, data, threshold, width, pupils, shadows, strength, spacing, simplify, None, ink_mode, outer_width, file.filename, color_format, suppress_dark_texture, preprocessing, min_path_length, color_canvas, stroke_order, color_fill_under_ink, color_smooth)
     except (ConversionError, ValueError) as error:
         raise HTTPException(422, str(error)) from error

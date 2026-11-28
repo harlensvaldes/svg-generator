@@ -1,0 +1,33 @@
+{
+  "original_sha256": "132212b344917c19b93d0e30975b07bd9aa4d1db62f8c9b35df13769c3bd7049",
+  "options": {
+    "threshold": 90,
+    "ink_mode": "neutral",
+    "simplify_tolerance": 1.5
+  },
+  "results": [
+    {
+      "max_dimension": 512,
+      "dimensions": [
+        512,
+        341
+      ],
+      "paths": 814,
+      "short_paths_under_8px": 618,
+      "ink_pixels": 13084,
+      "elapsed_seconds": 2.68
+    },
+    {
+      "max_dimension": 1024,
+      "dimensions": [
+        1024,
+        683
+      ],
+      "paths": 932,
+      "short_paths_under_8px": 447,
+      "ink_pixels": 59227,
+      "elapsed_seconds": 4.07
+    }
+  ],
+  "note": "Un mismo valor de simplificacion en pixeles no representa la misma tolerancia relativa. Sin mascara de referencia etiquetada."
+}

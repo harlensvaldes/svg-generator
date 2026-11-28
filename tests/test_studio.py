@@ -27,6 +27,80 @@ def image_bytes():
 
 
 class StudioTests(unittest.TestCase):
+    def test_optional_color_adjustments_propagate_to_both_exports(self):
+        data = image_bytes()
+        kwargs = dict(color_fill_under_ink=True, color_smooth=True)
+        png = _convert(data, 55, None, "trace", False, .65, 6, color_format="png", **kwargs)
+        svg = _convert(data, 55, None, "trace", False, .65, 6, color_format="svg", **kwargs)
+        both = _convert(data, 55, None, "trace", False, .65, 6, color_format="both", **kwargs)
+        self.assertEqual(both["files"]["color.png"], png["files"]["color.png"])
+        self.assertEqual(both["files"]["color.svg"], svg["files"]["color.svg"])
+        self.assertIsInstance(both["suggest_texture_reduction"], bool)
+
+    def test_combined_color_formats_share_selection_and_match_individual_exports(self):
+        from svg_generator.color_regions import _color_selection
+        data = image_bytes()
+        png = _convert(data, 55, None, "trace", False, .65, 6, color_format="png")
+        svg = _convert(data, 55, None, "trace", False, .65, 6, color_format="svg")
+        with patch("studio.app._color_selection", wraps=_color_selection) as selection:
+            both = _convert(data, 55, None, "trace", False, .65, 6, color_format="both")
+        self.assertEqual(selection.call_count, 1)
+        self.assertEqual(both["files"]["color.png"], png["files"]["color.png"])
+        self.assertEqual(both["files"]["color.svg"], svg["files"]["color.svg"])
+
+    def test_shared_color_selection_does_not_mutate_reconstructed_pixels(self):
+        from svg_generator.color_regions import _color_selection, color_layer, color_png
+        image = Image.new("RGB", (160, 100), "white")
+        draw = ImageDraw.Draw(image)
+        draw.rectangle((10, 10, 150, 90), fill="#e6bba0")
+        draw.rectangle((40, 25, 120, 75), fill="#454545")
+        for x in range(40, 121, 8):
+            draw.rectangle((x, 25, min(x + 4, 120), 75), fill="black")
+        data = io.BytesIO()
+        image.save(data, format="PNG")
+        prepared = prepare_image(data.getvalue(), TraceOptions())
+        shared = _color_selection(prepared, "auto")
+        self.assertIsNotNone(shared[-1])
+        expected_png, _ = color_png(prepared)
+        expected_svg, _ = color_layer(prepared)
+        actual_svg, _ = color_layer(prepared, _selection=shared)
+        actual_png, _ = color_png(prepared, _selection=shared)
+        self.assertEqual(actual_png, expected_png)
+        self.assertEqual(actual_svg, expected_svg)
+
+    def test_mask_preview_matches_the_actual_preprocessed_tracing_mask(self):
+        from svg_generator.preprocessing import preprocess_stroke_mask
+        data = image_bytes()
+        result = _convert(data, 90, None, "trace", False, .65, 6, preprocessing="median")
+        options = TraceOptions(threshold=90, preprocessing="median")
+        prepared = prepare_image(data, options)
+        mask, _ = preprocess_stroke_mask(prepared, options)
+        with Image.open(io.BytesIO(base64.b64decode(result["mask_preview_png"]))) as preview:
+            self.assertEqual(preview.size, (100, 120))
+            self.assertEqual(preview.convert("L").tobytes(), (255 - mask.astype("uint8") * 255).tobytes())
+        with zipfile.ZipFile(io.BytesIO(base64.b64decode(result["zip"]))) as archive:
+            self.assertFalse(any("mask" in name for name in archive.namelist()))
+
+    def test_color_canvas_mode_aligns_export_and_zip_without_changing_preview(self):
+        image = Image.new("RGB", (160, 100), "white")
+        ImageDraw.Draw(image).rectangle((97, 13, 128, 42), fill="#d88a41", outline="black", width=3)
+        data = io.BytesIO()
+        image.save(data, format="PNG")
+        crop = _convert(data.getvalue(), 55, None, "trace", True, .65, 6, filename="test.png")
+        full = _convert(data.getvalue(), 55, None, "trace", True, .65, 6, filename="test.png", color_canvas="full")
+        self.assertEqual(crop["color_preview_png"], full["color_preview_png"])
+        self.assertEqual(crop["files"]["trazos.svg"], full["files"]["trazos.svg"])
+        self.assertEqual(crop["files"]["sombras.png"], full["files"]["sombras.png"])
+        with Image.open(io.BytesIO(base64.b64decode(full["color_export_png"]))) as color:
+            self.assertEqual(color.size, (160, 100))
+            self.assertEqual(color.getchannel("A").getbbox(), tuple(full["color_png_bounds"]))
+        with Image.open(io.BytesIO(base64.b64decode(crop["color_export_png"]))) as color:
+            self.assertLess(color.width, 160)
+        with zipfile.ZipFile(io.BytesIO(base64.b64decode(full["zip"]))) as archive:
+            self.assertEqual(archive.read("test/test-color.png"), base64.b64decode(full["color_export_png"]))
+        with self.assertRaises(ValueError):
+            _convert(data.getvalue(), 55, None, "trace", False, .65, 6, color_canvas="invalid")
+
     def test_conversion_exposes_effective_threshold_for_automatic_and_manual_modes(self):
         data = image_bytes()
         automatic = _convert(data, None, None, "trace", False, .65, 6)

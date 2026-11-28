@@ -1,0 +1,806 @@
+{
+  "original_sha256": "a12ca31e3cec9e572ef864020c27b2d62a40197dbad37866d92aafbd8ee68d46",
+  "working_size": [
+    936,
+    1024
+  ],
+  "variants": {
+    "base": {
+      "settings": {},
+      "paths": 217,
+      "short_under_8px": 84,
+      "segments": 1371,
+      "bytes": 81237,
+      "pen_up": 2649.955,
+      "max_jump": 231.784,
+      "elapsed_ms": 1681.868,
+      "threshold_used": 90,
+      "preprocessing": {
+        "method": "none",
+        "added_pixels": 0,
+        "removed_pixels": 0
+      },
+      "duplicate_paths_removed": 0,
+      "pupils": null,
+      "outer_strokes": null,
+      "warnings": [],
+      "profile_ok": true
+    },
+    "auto": {
+      "settings": {
+        "threshold": null
+      },
+      "paths": 204,
+      "short_under_8px": 74,
+      "segments": 1340,
+      "bytes": 78018,
+      "pen_up": 2638.864,
+      "max_jump": 202.222,
+      "elapsed_ms": 1947.388,
+      "threshold_used": 61,
+      "preprocessing": {
+        "method": "none",
+        "added_pixels": 0,
+        "removed_pixels": 0
+      },
+      "duplicate_paths_removed": 0,
+      "pupils": null,
+      "outer_strokes": null,
+      "warnings": [],
+      "profile_ok": true
+    },
+    "umbral-55": {
+      "settings": {
+        "threshold": 55
+      },
+      "paths": 208,
+      "short_under_8px": 77,
+      "segments": 1346,
+      "bytes": 79195,
+      "pen_up": 2618.994,
+      "max_jump": 232.891,
+      "elapsed_ms": 1916.664,
+      "threshold_used": 55,
+      "preprocessing": {
+        "method": "none",
+        "added_pixels": 0,
+        "removed_pixels": 0
+      },
+      "duplicate_paths_removed": 0,
+      "pupils": null,
+      "outer_strokes": null,
+      "warnings": [],
+      "profile_ok": true
+    },
+    "umbral-130": {
+      "settings": {
+        "threshold": 130
+      },
+      "paths": 217,
+      "short_under_8px": 81,
+      "segments": 1407,
+      "bytes": 82820,
+      "pen_up": 2476.256,
+      "max_jump": 190.205,
+      "elapsed_ms": 2257.884,
+      "threshold_used": 130,
+      "preprocessing": {
+        "method": "none",
+        "added_pixels": 0,
+        "removed_pixels": 0
+      },
+      "duplicate_paths_removed": 0,
+      "pupils": null,
+      "outer_strokes": null,
+      "warnings": [],
+      "profile_ok": true
+    },
+    "umbral-166": {
+      "settings": {
+        "threshold": 166
+      },
+      "paths": 226,
+      "short_under_8px": 91,
+      "segments": 1419,
+      "bytes": 84094,
+      "pen_up": 2634.077,
+      "max_jump": 163.866,
+      "elapsed_ms": 2145.203,
+      "threshold_used": 166,
+      "preprocessing": {
+        "method": "none",
+        "added_pixels": 0,
+        "removed_pixels": 0
+      },
+      "duplicate_paths_removed": 0,
+      "pupils": null,
+      "outer_strokes": null,
+      "warnings": [],
+      "profile_ok": true
+    },
+    "tinta-todos": {
+      "settings": {
+        "ink_mode": "all"
+      },
+      "paths": 210,
+      "short_under_8px": 80,
+      "segments": 1393,
+      "bytes": 80391,
+      "pen_up": 2680.443,
+      "max_jump": 215.95,
+      "elapsed_ms": 1886.993,
+      "threshold_used": 90,
+      "preprocessing": {
+        "method": "none",
+        "added_pixels": 0,
+        "removed_pixels": 0
+      },
+      "duplicate_paths_removed": 0,
+      "pupils": null,
+      "outer_strokes": null,
+      "warnings": [],
+      "profile_ok": true
+    },
+    "simplificar-0": {
+      "settings": {
+        "simplify_tolerance": 0
+      },
+      "paths": 217,
+      "short_under_8px": 84,
+      "segments": 7854,
+      "bytes": 164474,
+      "pen_up": 2649.955,
+      "max_jump": 231.784,
+      "elapsed_ms": 2089.455,
+      "threshold_used": 90,
+      "preprocessing": {
+        "method": "none",
+        "added_pixels": 0,
+        "removed_pixels": 0
+      },
+      "duplicate_paths_removed": 0,
+      "pupils": null,
+      "outer_strokes": null,
+      "warnings": [],
+      "profile_ok": true
+    },
+    "simplificar-1_5": {
+      "settings": {
+        "simplify_tolerance": 1.5
+      },
+      "paths": 217,
+      "short_under_8px": 84,
+      "segments": 669,
+      "bytes": 60493,
+      "pen_up": 2649.955,
+      "max_jump": 231.784,
+      "elapsed_ms": 2341.712,
+      "threshold_used": 90,
+      "preprocessing": {
+        "method": "none",
+        "added_pixels": 0,
+        "removed_pixels": 0
+      },
+      "duplicate_paths_removed": 0,
+      "pupils": null,
+      "outer_strokes": null,
+      "warnings": [],
+      "profile_ok": true
+    },
+    "simplificar-3": {
+      "settings": {
+        "simplify_tolerance": 3
+      },
+      "paths": 217,
+      "short_under_8px": 84,
+      "segments": 456,
+      "bytes": 52392,
+      "pen_up": 2649.955,
+      "max_jump": 231.784,
+      "elapsed_ms": 1841.71,
+      "threshold_used": 90,
+      "preprocessing": {
+        "method": "none",
+        "added_pixels": 0,
+        "removed_pixels": 0
+      },
+      "duplicate_paths_removed": 0,
+      "pupils": null,
+      "outer_strokes": null,
+      "warnings": [],
+      "profile_ok": true
+    },
+    "pre-mediana": {
+      "settings": {
+        "preprocessing": "median"
+      },
+      "paths": 209,
+      "short_under_8px": 75,
+      "segments": 1371,
+      "bytes": 80015,
+      "pen_up": 2696.492,
+      "max_jump": 244.12,
+      "elapsed_ms": 2122.183,
+      "threshold_used": 90,
+      "preprocessing": {
+        "method": "median",
+        "added_pixels": 64,
+        "removed_pixels": 8
+      },
+      "duplicate_paths_removed": 0,
+      "pupils": null,
+      "outer_strokes": null,
+      "warnings": [
+        "Experimental stroke preprocessing may add or remove details; inspect the result."
+      ],
+      "profile_ok": true
+    },
+    "pre-cierre": {
+      "settings": {
+        "preprocessing": "closing"
+      },
+      "paths": 206,
+      "short_under_8px": 74,
+      "segments": 1369,
+      "bytes": 79695,
+      "pen_up": 2685.582,
+      "max_jump": 244.12,
+      "elapsed_ms": 2131.579,
+      "threshold_used": 90,
+      "preprocessing": {
+        "method": "closing",
+        "added_pixels": 121,
+        "removed_pixels": 0
+      },
+      "duplicate_paths_removed": 0,
+      "pupils": null,
+      "outer_strokes": null,
+      "warnings": [
+        "Experimental stroke preprocessing may add or remove details; inspect the result."
+      ],
+      "profile_ok": true
+    },
+    "pre-alineados": {
+      "settings": {
+        "preprocessing": "aligned_gaps"
+      },
+      "paths": 217,
+      "short_under_8px": 84,
+      "segments": 1371,
+      "bytes": 81237,
+      "pen_up": 2649.955,
+      "max_jump": 231.784,
+      "elapsed_ms": 1807.012,
+      "threshold_used": 90,
+      "preprocessing": {
+        "method": "aligned_gaps",
+        "added_pixels": 0,
+        "removed_pixels": 0
+      },
+      "duplicate_paths_removed": 0,
+      "pupils": null,
+      "outer_strokes": null,
+      "warnings": [
+        "Experimental stroke preprocessing may add or remove details; inspect the result."
+      ],
+      "profile_ok": true
+    },
+    "pre-componentes": {
+      "settings": {
+        "preprocessing": "components"
+      },
+      "paths": 217,
+      "short_under_8px": 84,
+      "segments": 1371,
+      "bytes": 81237,
+      "pen_up": 2649.955,
+      "max_jump": 231.784,
+      "elapsed_ms": 1736.439,
+      "threshold_used": 90,
+      "preprocessing": {
+        "method": "components",
+        "added_pixels": 0,
+        "removed_pixels": 0
+      },
+      "duplicate_paths_removed": 0,
+      "pupils": null,
+      "outer_strokes": null,
+      "warnings": [
+        "Experimental stroke preprocessing may add or remove details; inspect the result."
+      ],
+      "profile_ok": true
+    },
+    "pre-histeresis": {
+      "settings": {
+        "preprocessing": "hysteresis"
+      },
+      "paths": 217,
+      "short_under_8px": 84,
+      "segments": 1371,
+      "bytes": 81237,
+      "pen_up": 2649.955,
+      "max_jump": 231.784,
+      "elapsed_ms": 2670.225,
+      "threshold_used": 90,
+      "preprocessing": {
+        "method": "hysteresis",
+        "added_pixels": 0,
+        "removed_pixels": 0
+      },
+      "duplicate_paths_removed": 0,
+      "pupils": null,
+      "outer_strokes": null,
+      "warnings": [
+        "Experimental stroke preprocessing may add or remove details; inspect the result."
+      ],
+      "profile_ok": true
+    },
+    "pre-sauvola": {
+      "settings": {
+        "preprocessing": "sauvola"
+      },
+      "paths": 193,
+      "short_under_8px": 84,
+      "segments": 1369,
+      "bytes": 77947,
+      "pen_up": 2624.317,
+      "max_jump": 237.867,
+      "elapsed_ms": 2373.778,
+      "threshold_used": 90,
+      "preprocessing": {
+        "method": "sauvola",
+        "added_pixels": 0,
+        "removed_pixels": 7590
+      },
+      "duplicate_paths_removed": 0,
+      "pupils": null,
+      "outer_strokes": null,
+      "warnings": [
+        "Experimental stroke preprocessing may add or remove details; inspect the result."
+      ],
+      "profile_ok": true
+    },
+    "pre-ridge": {
+      "settings": {
+        "preprocessing": "ridge"
+      },
+      "paths": 461,
+      "short_under_8px": 293,
+      "segments": 3093,
+      "bytes": 168069,
+      "pen_up": 4309.902,
+      "max_jump": 288.014,
+      "elapsed_ms": 4991.16,
+      "threshold_used": 90,
+      "preprocessing": {
+        "method": "ridge",
+        "added_pixels": 0,
+        "removed_pixels": 55368
+      },
+      "duplicate_paths_removed": 0,
+      "pupils": null,
+      "outer_strokes": null,
+      "warnings": [
+        "Experimental stroke preprocessing may add or remove details; inspect the result."
+      ],
+      "profile_ok": true
+    },
+    "textura": {
+      "settings": {
+        "suppress_dark_texture": true
+      },
+      "paths": 214,
+      "short_under_8px": 89,
+      "segments": 1390,
+      "bytes": 81471,
+      "pen_up": 2961.878,
+      "max_jump": 277.27,
+      "elapsed_ms": 2295.143,
+      "threshold_used": 90,
+      "preprocessing": {
+        "method": "none",
+        "added_pixels": 0,
+        "removed_pixels": 0
+      },
+      "duplicate_paths_removed": 0,
+      "pupils": null,
+      "outer_strokes": null,
+      "warnings": [
+        "Dark fill texture was suppressed; interior details may be lost."
+      ],
+      "profile_ok": true
+    },
+    "borde-5": {
+      "settings": {
+        "outer_stroke_width": 5
+      },
+      "paths": 300,
+      "short_under_8px": 133,
+      "segments": 1416,
+      "bytes": 97107,
+      "pen_up": 2930.473,
+      "max_jump": 371.159,
+      "elapsed_ms": 2129.385,
+      "threshold_used": 90,
+      "preprocessing": {
+        "method": "none",
+        "added_pixels": 0,
+        "removed_pixels": 0
+      },
+      "duplicate_paths_removed": 0,
+      "pupils": null,
+      "outer_strokes": {
+        "status": "estimated",
+        "outer_segments": 62,
+        "analysis_scale": 2
+      },
+      "warnings": [],
+      "profile_ok": true
+    },
+    "pupilas": {
+      "settings": {
+        "pupils": "circles"
+      },
+      "paths": 211,
+      "short_under_8px": 80,
+      "segments": 1351,
+      "bytes": 79646,
+      "pen_up": 2647.097,
+      "max_jump": 231.784,
+      "elapsed_ms": 2028.621,
+      "threshold_used": 90,
+      "preprocessing": {
+        "method": "none",
+        "added_pixels": 0,
+        "removed_pixels": 0
+      },
+      "duplicate_paths_removed": 0,
+      "pupils": {
+        "method": "compact-eye-context-v1",
+        "count": 1,
+        "highlight_count": 1,
+        "candidate_count": 3,
+        "candidate_limit": 2048,
+        "component_count": 8,
+        "component_limit": 2048,
+        "analyzed_component_count": 8,
+        "white_component_count": 34,
+        "white_component_limit": 8192,
+        "max_component_side": 256,
+        "truncated": false,
+        "details": [
+          {
+            "center": [
+              549.288785046729,
+              420.1130841121495
+            ],
+            "radius": 18.455123359562137,
+            "highlight": [
+              551.0155897667709,
+              411.17795970184034,
+              5.382025607773058
+            ]
+          }
+        ]
+      },
+      "outer_strokes": null,
+      "warnings": [],
+      "profile_ok": true
+    },
+    "orden-de-pie": {
+      "settings": {
+        "stroke_order": "standing"
+      },
+      "paths": 217,
+      "short_under_8px": 84,
+      "segments": 1376,
+      "bytes": 81365,
+      "pen_up": 3865.894,
+      "max_jump": 569.566,
+      "elapsed_ms": 1485.102,
+      "threshold_used": 90,
+      "preprocessing": {
+        "method": "none",
+        "added_pixels": 0,
+        "removed_pixels": 0
+      },
+      "duplicate_paths_removed": 0,
+      "pupils": null,
+      "outer_strokes": null,
+      "warnings": [],
+      "profile_ok": true
+    },
+    "minimo-4": {
+      "settings": {
+        "min_path_length": 4
+      },
+      "paths": 209,
+      "short_under_8px": 76,
+      "segments": 1363,
+      "bytes": 79966,
+      "pen_up": 2777.492,
+      "max_jump": 238.244,
+      "elapsed_ms": 1687.342,
+      "threshold_used": 90,
+      "preprocessing": {
+        "method": "none",
+        "added_pixels": 0,
+        "removed_pixels": 0
+      },
+      "duplicate_paths_removed": 0,
+      "pupils": null,
+      "outer_strokes": null,
+      "warnings": [
+        "Short stroke filtering may remove intentional details; inspect the result."
+      ],
+      "profile_ok": true
+    }
+  },
+  "colors": {
+    "base-png": {
+      "bytes": 303033,
+      "elapsed_ms": 1344.836,
+      "method": "reconstructed-neutral-regions-rgba-v5",
+      "filled_under_ink_pixels": 0,
+      "smoothed_pixels": 0,
+      "background": {
+        "status": "detected",
+        "background_rgb": [
+          254.0,
+          254.0,
+          254.0
+        ],
+        "components_kept": 1,
+        "background_pixels": 545375,
+        "foreground_pixels": 413089
+      },
+      "omitted_dark_pixels": 142682,
+      "reconstructed_dark_pixels": 3199,
+      "line_art": "dark neutral lines omitted; interior dark and gray regions approximated; some marks or gaps may remain"
+    },
+    "base-svg": {
+      "bytes": 1454181,
+      "elapsed_ms": 13446.928,
+      "method": "median-cut-reconstructed-neutral-regions-v5",
+      "filled_under_ink_pixels": 0,
+      "smoothed_pixels": 0,
+      "palette_limit": 32,
+      "region_path_count": 24,
+      "colors": [
+        "#ffffff",
+        "#bdbdbd",
+        "#0ca39d",
+        "#fdfdfd",
+        "#fefefe",
+        "#fe9102",
+        "#252321",
+        "#fe9302",
+        "#fe9202",
+        "#0aa39d",
+        "#fdfdfc",
+        "#080c0b",
+        "#bdbab6",
+        "#fefdfd",
+        "#171616",
+        "#fdfefe",
+        "#fefefd",
+        "#fcfdfd",
+        "#d7d7d7",
+        "#b07b2c",
+        "#fffeff",
+        "#fefffe",
+        "#fefeff",
+        "#fffffe"
+      ],
+      "omitted_dark_pixels": 143809,
+      "reconstructed_dark_pixels": 3199,
+      "background": {
+        "status": "detected",
+        "background_rgb": [
+          254.0,
+          254.0,
+          254.0
+        ],
+        "components_kept": 1,
+        "background_pixels": 545375,
+        "foreground_pixels": 413089
+      },
+      "line_art": "dark neutral lines omitted; interior dark and gray regions approximated; some marks or gaps may remain"
+    },
+    "relleno-png": {
+      "bytes": 348762,
+      "elapsed_ms": 1773.597,
+      "method": "reconstructed-neutral-regions-rgba-v5",
+      "filled_under_ink_pixels": 110670,
+      "smoothed_pixels": 0,
+      "background": {
+        "status": "detected",
+        "background_rgb": [
+          254.0,
+          254.0,
+          254.0
+        ],
+        "components_kept": 1,
+        "background_pixels": 545375,
+        "foreground_pixels": 413089
+      },
+      "omitted_dark_pixels": 32012,
+      "reconstructed_dark_pixels": 3199,
+      "line_art": "dark neutral lines omitted; interior dark and gray regions approximated; some marks or gaps may remain"
+    },
+    "relleno-svg": {
+      "bytes": 1680929,
+      "elapsed_ms": 11873.102,
+      "method": "median-cut-reconstructed-neutral-regions-v5",
+      "filled_under_ink_pixels": 110670,
+      "smoothed_pixels": 0,
+      "palette_limit": 32,
+      "region_path_count": 31,
+      "colors": [
+        "#ffffff",
+        "#0ba59f",
+        "#fe9202",
+        "#050504",
+        "#fefefe",
+        "#fdfdfd",
+        "#bdbdbd",
+        "#fbfbfa",
+        "#1f1d1a",
+        "#fe9102",
+        "#bcbbbc",
+        "#054743",
+        "#3a2611",
+        "#b8b8b8",
+        "#fe9403",
+        "#6b4314",
+        "#fcfdfc",
+        "#fefdfd",
+        "#061e1c",
+        "#09918b",
+        "#fa9006",
+        "#fdfefe",
+        "#fefefd",
+        "#fdfdfe",
+        "#3f9179",
+        "#fdfdfc",
+        "#fefffe",
+        "#fffeff",
+        "#dbdbdb",
+        "#fefeff",
+        "#fffffe"
+      ],
+      "omitted_dark_pixels": 33139,
+      "reconstructed_dark_pixels": 3199,
+      "background": {
+        "status": "detected",
+        "background_rgb": [
+          254.0,
+          254.0,
+          254.0
+        ],
+        "components_kept": 1,
+        "background_pixels": 545375,
+        "foreground_pixels": 413089
+      },
+      "line_art": "dark neutral lines omitted; interior dark and gray regions approximated; some marks or gaps may remain"
+    },
+    "relleno-suavizado-png": {
+      "bytes": 289801,
+      "elapsed_ms": 1944.892,
+      "method": "reconstructed-neutral-regions-rgba-v5",
+      "filled_under_ink_pixels": 110670,
+      "smoothed_pixels": 144901,
+      "background": {
+        "status": "detected",
+        "background_rgb": [
+          254.0,
+          254.0,
+          254.0
+        ],
+        "components_kept": 1,
+        "background_pixels": 545375,
+        "foreground_pixels": 413089
+      },
+      "omitted_dark_pixels": 32012,
+      "reconstructed_dark_pixels": 3199,
+      "line_art": "dark neutral lines omitted; interior dark and gray regions approximated; some marks or gaps may remain"
+    },
+    "relleno-suavizado-svg": {
+      "bytes": 1301716,
+      "elapsed_ms": 8612.734,
+      "method": "median-cut-reconstructed-neutral-regions-v5",
+      "filled_under_ink_pixels": 110670,
+      "smoothed_pixels": 144901,
+      "palette_limit": 32,
+      "region_path_count": 31,
+      "colors": [
+        "#ffffff",
+        "#0ba49e",
+        "#fefefe",
+        "#fdfdfd",
+        "#050504",
+        "#fbfbfb",
+        "#bdbdbd",
+        "#201d1b",
+        "#fe9202",
+        "#fe9102",
+        "#fe9302",
+        "#b9b9b9",
+        "#bcbcbc",
+        "#054944",
+        "#3a2612",
+        "#6d4414",
+        "#fefdfd",
+        "#061f1d",
+        "#fcfdfc",
+        "#09938d",
+        "#f88e07",
+        "#fdfefe",
+        "#fefefd",
+        "#fdfdfe",
+        "#379380",
+        "#fdfdfc",
+        "#fefffe",
+        "#dddddd",
+        "#fffeff",
+        "#fefeff",
+        "#fffffe"
+      ],
+      "omitted_dark_pixels": 33139,
+      "reconstructed_dark_pixels": 3199,
+      "background": {
+        "status": "detected",
+        "background_rgb": [
+          254.0,
+          254.0,
+          254.0
+        ],
+        "components_kept": 1,
+        "background_pixels": 545375,
+        "foreground_pixels": 413089
+      },
+      "line_art": "dark neutral lines omitted; interior dark and gray regions approximated; some marks or gaps may remain"
+    }
+  },
+  "shadows": {
+    "png": {
+      "bytes": 99231,
+      "elapsed_ms": 1083.23,
+      "report": {
+        "algorithm": "convex-relief-hatch-v1",
+        "analysis_size": [
+          936,
+          1024
+        ],
+        "region_count": 28,
+        "path_count": 1447,
+        "path_limit": 12000,
+        "effective_spacing": 6.0,
+        "light_angle": 225.0,
+        "light_elevation": 45.0,
+        "strength": 0.65,
+        "truncated": false,
+        "png_supersampling": 4
+      }
+    },
+    "svg": {
+      "bytes": 229679,
+      "elapsed_ms": 799.72,
+      "report": {
+        "algorithm": "convex-relief-hatch-v1",
+        "analysis_size": [
+          936,
+          1024
+        ],
+        "region_count": 28,
+        "path_count": 1447,
+        "path_limit": 12000,
+        "effective_spacing": 6.0,
+        "light_angle": 225.0,
+        "light_elevation": 45.0,
+        "strength": 0.65,
+        "truncated": false
+      }
+    }
+  }
+}

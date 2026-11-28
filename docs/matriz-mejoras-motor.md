@@ -17,13 +17,15 @@ a una importación o animación verificada en VideoScribe.
 | [Tamaños de César](../examples/referencias/cesar-tamanos/) | El PNG y el SVG pueden mostrarse a distinta escala en VideoScribe pese a compartir lienzo. | PNG y SVG se generan con dimensiones y `viewBox` alineados. | La caja de selección/importación depende del programa; no se garantiza el encaje automático en VideoScribe. |
 | [Preparación de trazos](../examples/referencias/preprocesamiento/README.md) | Texturas, rellenos y partículas se convierten en tinta y generan recorridos adicionales. | Se implementan seis métodos independientes y optativos; comparación de máscaras y recuentos en cuatro referencias reducidas a 512 px. | Experimental y desactivado: puede borrar detalles, unir trazos o duplicar contornos. No hay máscara manual ni prueba en VideoScribe. |
 | Umbral automático: [perro](../examples/referencias/steampunk-dog/README.md), [César](../examples/referencias/julio-cesar/) y [águila](../examples/referencias/aguila/README.md) | Otsu global incluye áreas de ropa o pelo como si fueran trazos. | Refinamiento condicionado por tinta oscura y una región intermedia extensa. Reducidos a 512 px: perro 168 → 85 (88.034 → 38.825 píxeles de tinta); César 149 → 55 (46.439 → 19.506); águila 170 → 170. Pruebas sintéticas para relleno y líneas grises. | Heurística sin referencia segmentada: reducir tinta no demuestra fidelidad. Puede perder detalles grises o coloreados; revisar los trazos y ajustar manualmente. Sin prueba en VideoScribe. |
+| [Estudio nuevo](../examples/referencias/estudio-nuevo/README.md) | Necesidad de comparar secuencias y máscaras con referencias no usadas anteriormente. | Exploradora, búho y bicicleta generados para esta prueba; franjas opcionales, máscara de diagnóstico y tiempos por etapa. | En el búho el salto máximo pasa de 135 a 308 px; el chaleco sigue produciendo tinta. Las franjas son experimentales y no reconocen anatomía. |
+| [Detalles finos y color](../examples/referencias/estudio-nuevo/README.md#resolución-y-retoques-de-color) | Huecos bajo contornos, textura y pérdida de radios a baja resolución. | Relleno interior y mediana opcionales; unión de extremos alineados; comparación de bicicleta a 512 y 1024 px. | Las opciones son experimentales; pueden unir detalles o reconstruir colores incorrectos. La vista a 1024 conserva visualmente más radios, sin verdad de referencia anotada. |
+| [Parámetros del prompt maestro](../examples/referencias/estudio-parametros-mapache/README.md) | Elegir ajustes iniciales y detectar errores en dibujos sencillos. | Mapache generado, variantes de umbral, simplificación, preprocesado, color, sombras y orden; revisión en Chromium. El relleno usa muestras interiores para reducir halos oscuros. | Una muestra: pueden persistir bordes, pupilas solo detecta un ojo, borde fijo añade fragmentos, SVG de color presenta granulado; VideoScribe pendiente. |
 
-Studio recorta ahora los márgenes transparentes del PNG de color al exportarlo;
-conserva una copia de lienzo completo para la vista previa. Las pruebas de Studio
-comprueban los límites y píxeles del recorte y el contenido del ZIP. La CLI y el
-SVG de color mantienen el lienzo original. **Pendiente:** comprobar el resultado
-recortado en VideoScribe; los límites visibles del color pueden diferir de los
-trazos y requerir ajustes manuales de escala y posición.
+Studio permite exportar el PNG de color recortado o con lienzo completo;
+conserva la vista previa de lienzo completo. Las pruebas de Studio comprueban
+los límites, píxeles y contenido del ZIP en ambos modos. La CLI y el SVG de color
+mantienen el lienzo original. **Pendiente:** comprobar ambos modos en VideoScribe;
+los límites visibles del color pueden diferir de los trazos y requerir ajustes.
 La respuesta de Studio conserva el PNG completo en `files` para vistas previas
 antiguas y entrega por separado el PNG recortado de exportación. Una prueba con
 contenido descentrado verifica que la vista mantenga su posición original.

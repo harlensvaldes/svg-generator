@@ -12,7 +12,7 @@ from .image import prepare_image
 from .color_regions import color_layer, color_png
 from .geometry import number, path_data
 from .models import ConversionError, Stroke, TraceOptions, TraceResult
-from .ordering import order_strokes
+from .ordering import order_strokes, order_standing_strokes
 from .outline import style_outer_strokes
 from .pupils import reconstruct_pupils
 from .shadows import generate_shadows, render_shadow_png
@@ -105,7 +105,7 @@ def _remove_duplicate_paths(strokes, width, height, tolerance):
     return result, len(strokes) - len(result)
 
 
-def convert_image(image_bytes: bytes, options: TraceOptions | None = None, *, _prepared=None, _progress=None) -> TraceResult:
+def convert_image(image_bytes: bytes, options: TraceOptions | None = None, *, _prepared=None, _progress=None, _diagnostic=None, _color_selection=None) -> TraceResult:
     started = perf_counter()
     if options is None:
         options = TraceOptions()
@@ -120,11 +120,11 @@ def convert_image(image_bytes: bytes, options: TraceOptions | None = None, *, _p
     if options.layer == "colors":
         progress("color")
         if options.color_format == "png":
-            png, color_report = color_png(prepared, options.color_background)
+            png, color_report = color_png(prepared, options.color_background, _selection=_color_selection, fill_under_ink=options.color_fill_under_ink, smooth=options.color_smooth)
             svg = ""
             color_warnings = ["Dark neutral outlines are omitted from the PNG."]
         else:
-            svg, color_report = color_layer(prepared, options.color_count, options.color_background)
+            svg, color_report = color_layer(prepared, options.color_count, options.color_background, _selection=_color_selection, fill_under_ink=options.color_fill_under_ink, smooth=options.color_smooth)
             png = None
             color_warnings = ["Color regions are quantized; dark neutral outlines are omitted."]
         if color_report["reconstructed_dark_pixels"]:
@@ -176,6 +176,8 @@ def convert_image(image_bytes: bytes, options: TraceOptions | None = None, *, _p
     if options.suppress_dark_texture:
         filtered_mask, texture_pixels_removed = suppress_dark_fill_texture(tracing_image)
         tracing_image = replace(tracing_image, mask=filtered_mask)
+    if _diagnostic is not None and not options.shadows_only:
+        _diagnostic(tracing_image.mask)
     strokes = []
     boundary_adjusted = False
     baseline_distance = 0.0
@@ -202,7 +204,8 @@ def convert_image(image_bytes: bytes, options: TraceOptions | None = None, *, _p
         if not strokes and not (pupil_result and pupil_result.strokes):
             raise ConversionError("No central paths could be reconstructed")
         progress("ordering", len(strokes))
-        strokes, baseline_distance = order_strokes(strokes, lambda: progress("ordering", len(strokes)))
+        ordering = order_standing_strokes if options.stroke_order == "standing" else order_strokes
+        strokes, baseline_distance = ordering(strokes, lambda: progress("ordering", len(strokes)))
         strokes, duplicates_removed = _remove_duplicate_paths(
             strokes, prepared.width, prepared.height, options.simplify_tolerance
         )

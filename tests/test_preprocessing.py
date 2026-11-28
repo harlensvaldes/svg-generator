@@ -82,6 +82,20 @@ class PreprocessingTests(unittest.TestCase):
         self.assertTrue(mask[10, 7])
         self.assertGreater(stats["added_pixels"], 0)
 
+    def test_aligned_gaps_connects_only_unambiguous_facing_endpoints(self):
+        options = TraceOptions(threshold=100, preprocessing="aligned_gaps")
+        prepared = prepare_image(image_bytes(), options)
+        mask = np.zeros_like(prepared.mask)
+        mask[10, 3:8] = True
+        mask[10, 10:15] = True
+        # Parallel lines and facing endpoints in the wrong direction stay apart.
+        mask[25, 3:8] = True
+        mask[27, 8:13] = True
+        result, stats = preprocess_stroke_mask(replace(prepared, mask=mask), options)
+        self.assertTrue(result[10, 8] and result[10, 9])
+        self.assertFalse(result[26, 8])
+        self.assertEqual(stats["removed_pixels"], 0)
+
     def test_preprocessing_only_applies_to_drawing(self):
         for kwargs in ({"layer": "colors"}, {"shadows_only": True}):
             with self.assertRaises(ValueError):

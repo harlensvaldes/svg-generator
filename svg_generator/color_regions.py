@@ -184,9 +184,57 @@ def _color_selection(prepared, background_mode):
     return foreground, line_art, background_report, recovered, recovered_rgb
 
 
-def color_png(prepared, background_mode="auto"):
+def _adjust_selection(prepared, selection, fill_under_ink, smooth):
+    """Optionally reconstruct only nearby interior ink and soften small variations."""
+    foreground, ink, background, recovered, recovered_rgb = selection
+    if not fill_under_ink and not smooth:
+        return selection, {"filled_under_ink_pixels": 0, "smoothed_pixels": 0}
+    rgb = recovered_rgb.copy() if recovered_rgb is not None else prepared.rgb.copy()
+    ink = ink.copy()
+    changed = recovered.copy()
+    filled_count = smoothed_count = 0
+    visible = foreground & ~ink & (prepared.alpha > 0)
+    if fill_under_ink and visible.any() and ink.any():
+        # Samples directly beside removed ink can still contain dark,
+        # antialiased outline pixels. Use interior samples only, and admit dark
+        # samples only where an opening confirms a substantial dark region.
+        interior = ndimage.binary_erosion(visible, iterations=2, border_value=0)
+        luminance = rgb @ np.array([0.299, 0.587, 0.114])
+        substantial_dark = ndimage.binary_opening(visible & (luminance < 100), iterations=3)
+        seeds = interior & ((luminance >= 100) | substantial_dark)
+        if seeds.any():
+            distance, indices = ndimage.distance_transform_edt(~seeds, return_indices=True)
+        else:
+            distance = np.full(ink.shape, np.inf)
+            indices = None
+        boundary = ndimage.distance_transform_edt(np.pad(foreground, 1))[1:-1, 1:-1]
+        radius = max(2, min(24, round(min(foreground.shape) * 0.012)))
+        # The seed is deliberately at least two pixels from the ink; allow
+        # that offset in addition to the width of the gap to reconstruct.
+        fill = ink & foreground & (boundary > 2) & (distance <= radius + 2)
+        if fill.any():
+            y, x = np.nonzero(fill)
+            rgb[y, x] = rgb[indices[0, y, x], indices[1, y, x]]
+        ink[fill] = False
+        changed |= fill
+        filled_count = int(fill.sum())
+    if smooth:
+        valid = foreground & ~ink & (prepared.alpha > 0)
+        median = np.stack([ndimage.median_filter(rgb[..., c], size=3) for c in range(3)], axis=2)
+        difference = np.max(np.abs(rgb.astype(np.int16) - median.astype(np.int16)), axis=2)
+        # Keep the median from crossing a transparency boundary or a major color edge.
+        interior = ndimage.binary_erosion(valid, structure=np.ones((3, 3), bool), border_value=0)
+        soften = interior & (difference > 0) & (difference <= 35)
+        rgb[soften] = median[soften]
+        changed |= soften
+        smoothed_count = int(soften.sum())
+    return (foreground, ink, background, changed, rgb), {"filled_under_ink_pixels": filled_count, "smoothed_pixels": smoothed_count}
+
+
+def color_png(prepared, background_mode="auto", *, _selection=None, fill_under_ink=False, smooth=False):
     """Create a transparent color-only PNG at the source dimensions."""
-    foreground, line_art, background_report, recovered, recovered_rgb = _color_selection(prepared, background_mode)
+    selection = _selection if _selection is not None else _color_selection(prepared, background_mode)
+    (foreground, line_art, background_report, recovered, recovered_rgb), adjustments = _adjust_selection(prepared, selection, fill_under_ink, smooth)
     rgba = prepared.rgba.copy()
     if recovered_rgb is not None:
         rgba[recovered, :3] = recovered_rgb[recovered]
@@ -196,23 +244,24 @@ def color_png(prepared, background_mode="auto"):
     stream = io.BytesIO()
     Image.fromarray(rgba).save(stream, format="PNG", optimize=True)
     return stream.getvalue(), {
-        "method": "reconstructed-neutral-regions-rgba-v5",
+        "method": "reconstructed-neutral-regions-rgba-v5", **adjustments,
         "background": background_report,
         "omitted_dark_pixels": int(np.count_nonzero(line_art & foreground & (prepared.alpha > 0))),
-        "reconstructed_dark_pixels": int(recovered.sum()),
+        "reconstructed_dark_pixels": int(selection[3].sum()),
         "line_art": "dark neutral lines omitted; interior dark and gray regions approximated; some marks or gaps may remain",
     }
 
 
-def color_layer(prepared, max_colors=32, background_mode="auto"):
+def color_layer(prepared, max_colors=32, background_mode="auto", *, _selection=None, fill_under_ink=False, smooth=False):
     """Return fill-only SVG and summary for an illustration with flat colors.
 
     Dark neutral lines are treated as line art; substantial gray fills are retained.
     Palette quantization joins antialiased color edges and keeps SVG size bounded.
     """
     height, width = prepared.rgb.shape[:2]
-    foreground, line_art, background_report, recovered, recovered_rgb = _color_selection(prepared, background_mode)
-    palette_input = recovered_rgb if recovered_rgb is not None else prepared.rgb.copy()
+    selection = _selection if _selection is not None else _color_selection(prepared, background_mode)
+    (foreground, line_art, background_report, recovered, recovered_rgb), adjustments = _adjust_selection(prepared, selection, fill_under_ink, smooth)
+    palette_input = recovered_rgb.copy() if recovered_rgb is not None else prepared.rgb.copy()
     palette_input[~foreground] = 255
     indexed = Image.fromarray(palette_input, mode="RGB").quantize(
         colors=max_colors, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE
@@ -242,12 +291,12 @@ def color_layer(prepared, max_colors=32, background_mode="auto"):
     lines.extend(paths)
     lines.append("</svg>")
     summary = {
-        "method": "median-cut-reconstructed-neutral-regions-v5",
+        "method": "median-cut-reconstructed-neutral-regions-v5", **adjustments,
         "palette_limit": max_colors,
         "region_path_count": len(paths),
         "colors": colors,
         "omitted_dark_pixels": omitted_dark_pixels,
-        "reconstructed_dark_pixels": int(recovered.sum()),
+        "reconstructed_dark_pixels": int(selection[3].sum()),
         "background": background_report,
         "line_art": "dark neutral lines omitted; interior dark and gray regions approximated; some marks or gaps may remain",
     }
