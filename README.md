@@ -96,13 +96,20 @@ Path("trazos.svg").write_text(result.svg, encoding="utf-8")
 
 El motor funciona mejor con **dibujos cartoon de contorno grueso, colores planos y fondo blanco**. Para generar buenos originales con una IA de imágenes:
 
-- Contorno negro grueso y uniforme, formas cerradas.
+- Trazos negros puros (`#000000`), con contornos claros y formas cerradas cuando corresponda.
 - Colores planos: sin degradados, sombreado, rayado ni texturas.
 - Máximo 5 colores, pocos detalles, sin líneas finas (radios, rejillas, plumas).
 - Un personaje u objeto principal sobre fondo blanco puro.
 - Resolución de 1024 px o más.
 
-Plantilla de prompt: [examples/prompt-master.md](examples/prompt-master.md).
+La [plantilla de prompt](examples/prompt-master.md) ofrece dos variantes:
+
+- **Básica:** líneas gruesas y uniformes, pocos detalles y colores planos.
+- **Avanzada:** anatomía y detalles más definidos, contornos exteriores gruesos y líneas interiores más finas; admite blanco y negro, color plano o *cel shading* sencillo.
+
+Ambas solicitan tinta negra pura y rellenos que se distingan de ella. Los generadores de imágenes pueden añadir píxeles intermedios en los bordes o no seguir exactamente el prompt, por lo que conviene revisar la imagen y la máscara antes de exportar. Los detalles finos y las sombras de color pueden dificultar el trazado.
+
+Referencias generadas: [león básico](examples/referencias/leon-variantes/leon-basico.png), [león avanzado](examples/referencias/leon-variantes/leon-avanzado.png) y [T. rex](examples/referencias/trex/trex.png).
 
 ## Limitaciones conocidas
 
@@ -137,7 +144,6 @@ Plantilla de prompt: [examples/prompt-master.md](examples/prompt-master.md).
 
 ## Licencia
 
-<!-- Elige una: MIT, Apache-2.0, AGPL-3.0, o propietaria si venderás una versión de pago. -->
-Pendiente de definir.
+Este proyecto se distribuye bajo la [licencia MIT](LICENSE).
 
 *trazostudio es un proyecto independiente y no está afiliado a VideoScribe ni a Sparkol.*
