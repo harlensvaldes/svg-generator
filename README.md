@@ -34,7 +34,11 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m uvicorn studio.app:app --host 127.0.0.1 --port 8765
 ```
 
-Abre <http://127.0.0.1:8765>, arrastra una imagen PNG/JPEG y pulsa **Generar capas**. Usa la pestaña **Animación** para previsualizar el recorrido y **Exportar capas** para descargar un ZIP.
+Abre <http://127.0.0.1:8765>, arrastra una imagen PNG/JPEG y pulsa **Generar capas**. Usa la pestaña **Animación** para previsualizar el recorrido: al terminar, la capa de color aparece suavemente bajo los trazos. Pulsa **Exportar capas** para descargar un ZIP.
+
+En **Animación → Exportar animación** puedes descargar una vista previa en GIF o MP4, con duración de 6, 12 o 20 segundos, resolución máxima de 320, 480 o 640 px y la mano opcional. Se utiliza el orden de los trazos de Studio, sobre fondo blanco; esta primera versión no incluye color, sombras ni audio. El GIF se genera localmente a 10 fotogramas por segundo y puede tardar en prepararse. El MP4 se graba en tiempo real y está disponible solo si el navegador admite su codificación; mantén la pestaña activa durante la grabación. La animación es una vista de Studio y puede diferir de la reproducción en VideoScribe.
+
+Si acabas de actualizar Studio y la exportación GIF indica que el servidor no está actualizado, guarda tu proyecto y reinicia el servidor para cargar la nueva versión del backend.
 
 Durante la generación se muestra una ventana con la etapa actual y un botón para
 cancelar. La cancelación se solicita de inmediato; una etapa que ya está en
@@ -55,6 +59,33 @@ Son valores iniciales para dibujos de contorno grueso; reduce la simplificación
 o ajusta el umbral si se pierden detalles. Al abrir un proyecto `.trazo`, se recuperan sus ajustes
 guardados. Estos valores de Studio no cambian los valores de la CLI ni de la
 biblioteca. Véase el [estudio de parámetros](examples/referencias/estudio-parametros-mapache/README.md).
+
+En **Trazos**, los ajustes preestablecidos ofrecen puntos de partida: **Cartoon
+limpio**, **Con textura o rayado** y **Líneas finas**. Este último usa tinta de
+todos los tonos oscuros y una simplificación menor. Al modificar manualmente un
+control aparece **Personalizado**; los controles adicionales están en
+**Avanzado**. Elegir un ajuste no genera capas: pulsa **Generar capas** para
+aplicarlo. El proyecto guarda el ajuste seleccionado y el estado de Avanzado;
+los proyectos anteriores se abren como Personalizado. Los valores se pueden
+calibrar en `studio/static/stroke-presets.js`.
+
+Las dos barras laterales pueden contraerse por separado; sus iconos permiten
+volver a abrirlas y generar capas sigue disponible en la barra derecha. Usa
+**Modo enfoque** para ocultarlas mientras trabajas o reproduces la animación.
+Los atajos son `[` y `]` para las barras, `F` para el enfoque y `Esc` para salir
+del enfoque. El navegador recuerda el estado de las barras, pero no el modo
+enfoque; estas preferencias no se guardan en el proyecto. En pantallas estrechas
+la barra derecha empieza contraída en la primera visita y las barras se
+superponen al lienzo cuando falta espacio. El lienzo se ajusta al cambiar el
+espacio disponible salvo que hayas elegido un zoom manual; **Ajustar** vuelve a
+activar el encuadre automático.
+
+En **Resultado**, el botón **Fondo** alterna todo el área entre blanco y el
+patrón que representa la transparencia. Usa la rueda del ratón sobre el área
+para acercar o alejar el dibujo, y **Ajustar** para restablecer el encuadre.
+En **Animación**, la rueda también controla el zoom entre el 50 % y el encuadre
+completo; la mano se adapta al visor para que el antebrazo continúe fuera del
+borde inferior.
 
 Si un relleno gris oscuro aparece como una masa de trazos, activa **Reducir
 rellenos grises y textura oscura** en Trazos y vuelve a generar. El filtro

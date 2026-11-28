@@ -15,7 +15,7 @@ from typing import Annotated
 from uuid import uuid4
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from PIL import Image
 from starlette.concurrency import run_in_threadpool
@@ -23,6 +23,7 @@ from starlette.concurrency import run_in_threadpool
 from svg_generator import ConversionError, TraceOptions, convert_image
 from svg_generator.image import prepare_image
 from svg_generator.color_regions import _color_selection
+from studio.animation import encode_gif, MAX_FRAME_BYTES, MAX_FRAMES, MAX_TOTAL_BYTES
 
 ROOT = Path(__file__).resolve().parent.parent
 STATIC = Path(__file__).parent / "static"
@@ -35,6 +36,33 @@ JOB_TTL = 600
 
 app = FastAPI(title="Trazo Studio", docs_url=None, redoc_url=None)
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
+
+
+@app.get("/api/animation/gif")
+def animation_gif_status():
+    return {"available": True}
+
+
+@app.post("/api/animation/gif")
+async def animation_gif(frames: list[UploadFile] = File(...), fps: int = Form(10)):
+    if not 2 <= len(frames) <= MAX_FRAMES:
+        raise HTTPException(422, "Número de fotogramas no válido.")
+    payloads = []
+    total = 0
+    try:
+        for frame in frames:
+            data = await frame.read(MAX_FRAME_BYTES + 1)
+            total += len(data)
+            if len(data) > MAX_FRAME_BYTES or total > MAX_TOTAL_BYTES:
+                raise HTTPException(413, "La animación supera el tamaño permitido.")
+            payloads.append(data)
+        result = await run_in_threadpool(encode_gif, payloads, fps)
+        return Response(result, media_type="image/gif")
+    except ValueError as error:
+        raise HTTPException(422, str(error)) from error
+    finally:
+        for frame in frames:
+            await frame.close()
 
 
 def _package_name(filename):
