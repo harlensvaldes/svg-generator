@@ -59,6 +59,22 @@ class ImagePreparationTests(unittest.TestCase):
         self.assertTrue(filtered[70, 10])
         self.assertTrue(prepared.mask[70, 90])  # Shared input stays unchanged.
 
+    def test_dark_fill_cleanup_excludes_gray_up_to_black_lines(self):
+        from svg_generator.tracing import suppress_dark_fill_texture
+        Options, _, prepare = self.load_api()
+        image = Image.new('RGB', (200, 160), 'white')
+        draw = ImageDraw.Draw(image)
+        draw.rectangle((25, 20, 155, 140), fill=(49, 49, 49), outline='black', width=5)
+        draw.line((70, 25, 70, 135), fill='black', width=3)
+        draw.line((175, 25, 175, 135), fill=(49, 49, 49), width=2)
+        prepared = prepare(encoded(image), Options(threshold=90, ink_mode='neutral'))
+        filtered, _ = suppress_dark_fill_texture(prepared)
+        self.assertFalse(filtered[21 + 5, 80])  # Fill immediately inside the border.
+        self.assertFalse(filtered[80, 72])      # Fill immediately beside a fold.
+        self.assertTrue(filtered[80, 70])       # The black fold remains.
+        self.assertTrue(filtered[20, 80])       # The black outline remains.
+        self.assertTrue(filtered[80, 175])      # Isolated thin gray ink remains.
+
     def load_api(self):
         try:
             models = importlib.import_module("svg_generator.models")

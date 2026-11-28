@@ -56,11 +56,22 @@ o ajusta el umbral si se pierden detalles. Al abrir un proyecto `.trazo`, se rec
 guardados. Estos valores de Studio no cambian los valores de la CLI ni de la
 biblioteca. Véase el [estudio de parámetros](examples/referencias/estudio-parametros-mapache/README.md).
 
+Si un relleno gris oscuro aparece como una masa de trazos, activa **Reducir
+rellenos grises y textura oscura** en Trazos y vuelve a generar. El filtro
+experimental intenta retirar regiones grises amplias conservando la tinta más
+oscura; también puede eliminar líneas grises conectadas al relleno. Compara la
+vista **Máscara** y el resultado antes de exportar. Otra opción es bajar el
+umbral manual, aunque esto puede perder líneas más claras. El filtro no modifica
+la capa de color.
+
 ## Línea de comandos
 
 ```powershell
 # Trazos
 python -m svg_generator imagen.png -o trazos.svg --layer strokes --threshold 55
+
+# Trazos con reducción experimental de rellenos grises oscuros
+python -m svg_generator imagen.png -o trazos.svg --threshold 90 --ink-mode neutral --suppress-dark-texture
 
 # Capa de color
 python -m svg_generator imagen.png -o color.png --layer colors

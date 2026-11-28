@@ -4,14 +4,14 @@ from collections import defaultdict
 from math import dist
 
 import numpy as np
-from scipy.ndimage import binary_fill_holes, binary_opening, binary_erosion, distance_transform_edt, map_coordinates, median_filter
+from scipy.ndimage import binary_fill_holes, binary_opening, binary_propagation, distance_transform_edt, map_coordinates, median_filter
 from skimage.morphology import disk, skeletonize
 
 from .models import Stroke
 
 
 def suppress_dark_fill_texture(prepared):
-    """Suppress ink only deep inside broad neutral dark-gray fills.
+    """Suppress broad neutral dark-gray fills while retaining darker ink.
 
     This is optional: interior marks may be intentional, and the gray-fill
     estimate cannot distinguish them from texture with certainty.
@@ -19,10 +19,10 @@ def suppress_dark_fill_texture(prepared):
     radius = max(3, min(12, round(min(prepared.mask.shape) * 0.0075)))
     neutral = np.ptp(prepared.rgb, axis=2) < 35
     dark_gray = (prepared.gray >= 18) & (prepared.gray < 95) & neutral & (prepared.alpha > 0)
-    fill = binary_opening(dark_gray, structure=disk(radius))
-    interior = binary_erosion(fill, iterations=max(4, round(radius * 4 / 3)))
-    filtered = prepared.mask & ~interior
-    return filtered, int(np.count_nonzero(prepared.mask & interior))
+    seeds = binary_opening(dark_gray, structure=disk(radius))
+    fill = binary_propagation(seeds, mask=dark_gray)
+    filtered = prepared.mask & ~fill
+    return filtered, int(np.count_nonzero(prepared.mask & fill))
 
 
 def _graph(mask):
