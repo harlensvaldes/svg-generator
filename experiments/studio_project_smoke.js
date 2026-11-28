@@ -9,7 +9,6 @@ async page => {
   await page.locator('#outer-width').selectOption('5');
   await page.locator('#settings-tab-color').click();
   await page.locator('#color-format').selectOption('both');
-  await page.locator('#color-canvas').selectOption('full');
   await page.locator('#color-fill-under-ink').check();
   await page.locator('#color-smooth').check();
   const [draftDownload]=await Promise.all([page.waitForEvent('download'),page.locator('#save-project').click()]);
@@ -44,7 +43,7 @@ async page => {
   await page.waitForFunction(() => document.querySelector('#status-label').textContent === 'Proyecto abierto');
   if(await page.locator('#ink-mode').inputValue()!=='neutral') throw new Error('Pending setting was not restored');
   if(await page.locator('#stroke-order').inputValue()!=='standing') throw new Error('Stroke order was not restored');
-  if(await page.locator('#color-format').inputValue()!=='both' || await page.locator('#color-canvas').inputValue()!=='full') throw new Error('Color settings were not restored');
+  if(await page.locator('#color-format').inputValue()!=='both') throw new Error('Color settings were not restored');
   if(!await page.locator('#color-fill-under-ink').isChecked() || !await page.locator('#color-smooth').isChecked()) throw new Error('Color adjustments were not restored');
   if(await width.inputValue()!==expectedWidth) throw new Error('Live outline width was not restored');
   if(await digest()!==expectedZip) throw new Error('ZIP changed after reopening');

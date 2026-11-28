@@ -140,23 +140,11 @@ def demo():
     return FileResponse(ROOT / "examples/referencias/julio-cesar/julio-cesar.png", media_type="image/png")
 
 
-def _crop_color_png(data):
-    """Trim transparent margins for export; return original-canvas coordinates."""
-    with Image.open(io.BytesIO(data)) as image:
-        rgba = image.convert("RGBA")
-        bounds = rgba.getchannel("A").getbbox()
-        if bounds is None:
-            return data, None
-        if bounds == (0, 0, rgba.width, rgba.height):
-            return data, bounds
-        output = io.BytesIO()
-        rgba.crop(bounds).save(output, format="PNG", optimize=True)
-        return output.getvalue(), bounds
-
-
-def _convert(data, threshold, width, pupils, shadows, strength, spacing, simplify=0.65, progress=None, ink_mode="all", outer_width=None, filename=None, color_format="png", suppress_dark_texture=False, preprocessing="none", min_path_length=0.0, color_canvas="crop", stroke_order="proximity", color_fill_under_ink=False, color_smooth=False):
+def _convert(data, threshold, width, pupils, shadows, strength, spacing, simplify=0.65, progress=None, ink_mode="all", outer_width=None, filename=None, color_format="png", suppress_dark_texture=False, preprocessing="none", min_path_length=0.0, color_canvas="full", stroke_order="proximity", color_fill_under_ink=False, color_smooth=False):
     if color_format not in {"png", "svg", "both"}:
         raise ValueError("El formato de color debe ser PNG, SVG o ambos.")
+    # Accept the former "crop" value from older clients, but always export
+    # the full canvas so PNG and SVG share the same pixel coordinates.
     if color_canvas not in {"crop", "full"}:
         raise ValueError("El lienzo de color debe ser ajustado o completo.")
     common = {"threshold": threshold}
@@ -202,9 +190,9 @@ def _convert(data, threshold, width, pupils, shadows, strength, spacing, simplif
         payload = color.png if fmt == "png" else color.svg.encode("utf-8")
         if fmt == "png":
             preview_color_png = payload
-            export_color_png, color_bounds = _crop_color_png(payload)
-            if color_canvas == "full":
-                export_color_png = payload
+            export_color_png = payload
+            with Image.open(io.BytesIO(payload)) as image:
+                color_bounds = image.getchannel("A").getbbox()
         files[f"color.{fmt}"] = (payload,
                                  "image/png" if fmt == "png" else "image/svg+xml")
         reports.append(color.report)
@@ -235,7 +223,7 @@ def _convert(data, threshold, width, pupils, shadows, strength, spacing, simplif
         "color_preview_png": base64.b64encode(preview_color_png).decode("ascii") if preview_color_png else None,
         "mask_preview_png": mask_preview,
         "color_export_png": base64.b64encode(export_color_png).decode("ascii") if export_color_png else None,
-        "color_png_bounds": color_bounds, "color_canvas": color_canvas,
+        "color_png_bounds": color_bounds, "color_canvas": "full",
         "timings_ms": {**{name: round(value, 3) for name, value in timings.items()}, "total": round((perf_counter() - timing_started) * 1000, 3)},
         "zip": base64.b64encode(archive.getvalue()).decode("ascii"),
     }
@@ -272,7 +260,7 @@ async def create_job(file: UploadFile = File(...), threshold: int | None = Form(
                      outer_width: float | None = Form(None), color_format: str = Form("png"),
                      suppress_dark_texture: bool = Form(False), preprocessing: str = Form("none"),
                      min_path_length: Annotated[float, Form()] = 0.0,
-                     color_canvas: Annotated[str, Form()] = "crop",
+                     color_canvas: Annotated[str, Form()] = "full",
                      stroke_order: Annotated[str, Form()] = "proximity",
                      color_fill_under_ink: Annotated[bool, Form()] = False,
                      color_smooth: Annotated[bool, Form()] = False):
@@ -331,7 +319,7 @@ async def convert(file: UploadFile = File(...), threshold: int | None = Form(Non
                   outer_width: float | None = Form(None), color_format: str = Form("png"),
                   suppress_dark_texture: bool = Form(False), preprocessing: str = Form("none"),
                   min_path_length: Annotated[float, Form()] = 0.0,
-                  color_canvas: Annotated[str, Form()] = "crop",
+                  color_canvas: Annotated[str, Form()] = "full",
                   stroke_order: Annotated[str, Form()] = "proximity",
                   color_fill_under_ink: Annotated[bool, Form()] = False,
                   color_smooth: Annotated[bool, Form()] = False):

@@ -13,7 +13,7 @@ from xml.etree import ElementTree
 from PIL import Image, ImageDraw
 
 from fastapi import UploadFile
-from studio.app import JOBS, _convert, _crop_color_png, _package_name, _resize_outer, _run_job, create_job, job_status, cancel_job
+from studio.app import JOBS, _convert, _package_name, _resize_outer, _run_job, create_job, job_status, cancel_job
 from svg_generator import ConversionError, TraceOptions, convert_image
 from svg_generator.image import prepare_image
 
@@ -86,7 +86,7 @@ class StudioTests(unittest.TestCase):
         ImageDraw.Draw(image).rectangle((97, 13, 128, 42), fill="#d88a41", outline="black", width=3)
         data = io.BytesIO()
         image.save(data, format="PNG")
-        crop = _convert(data.getvalue(), 55, None, "trace", True, .65, 6, filename="test.png")
+        crop = _convert(data.getvalue(), 55, None, "trace", True, .65, 6, filename="test.png", color_canvas="crop")
         full = _convert(data.getvalue(), 55, None, "trace", True, .65, 6, filename="test.png", color_canvas="full")
         self.assertEqual(crop["color_preview_png"], full["color_preview_png"])
         self.assertEqual(crop["files"]["trazos.svg"], full["files"]["trazos.svg"])
@@ -95,7 +95,9 @@ class StudioTests(unittest.TestCase):
             self.assertEqual(color.size, (160, 100))
             self.assertEqual(color.getchannel("A").getbbox(), tuple(full["color_png_bounds"]))
         with Image.open(io.BytesIO(base64.b64decode(crop["color_export_png"]))) as color:
-            self.assertLess(color.width, 160)
+            self.assertEqual(color.size, (160, 100))
+            self.assertEqual(crop["color_export_png"], full["color_export_png"])
+            self.assertEqual(crop["color_canvas"], "full")
         with zipfile.ZipFile(io.BytesIO(base64.b64decode(full["zip"]))) as archive:
             self.assertEqual(archive.read("test/test-color.png"), base64.b64decode(full["color_export_png"]))
         with self.assertRaises(ValueError):
@@ -110,7 +112,7 @@ class StudioTests(unittest.TestCase):
         self.assertFalse(manual["threshold_automatic"])
         self.assertEqual(manual["threshold_used"], 90)
 
-    def test_color_png_export_is_cropped_and_preview_remains_aligned(self):
+    def test_color_png_export_and_preview_share_the_full_canvas(self):
         result = _convert(image_bytes(), 55, None, "trace", True, .65, 6, filename="Águila.png")
         self.assertEqual((result["width"], result["height"]), (100, 120))
         self.assertEqual(set(result["files"]), {"trazos.svg", "color.png", "sombras.png"})
@@ -125,11 +127,9 @@ class StudioTests(unittest.TestCase):
                 bounds = preview.getchannel("A").getbbox()
                 self.assertEqual(tuple(result["color_png_bounds"]), bounds)
                 self.assertEqual(preview.size, (100, 120))
-                self.assertLess(exported.width, preview.width)
-                self.assertLess(exported.height, preview.height)
-                self.assertEqual(exported.size, (bounds[2] - bounds[0], bounds[3] - bounds[1]))
-                self.assertEqual(exported.tobytes(), preview.crop(bounds).tobytes())
-                self.assertEqual(exported.getchannel("A").getbbox(), (0, 0, *exported.size))
+                self.assertEqual(exported.size, preview.size)
+                self.assertEqual(exported.tobytes(), preview.tobytes())
+                self.assertEqual(exported.getchannel("A").getbbox(), bounds)
         with zipfile.ZipFile(io.BytesIO(base64.b64decode(result["zip"]))) as archive:
             self.assertEqual(set(archive.namelist()), {f"aguila/aguila-{name}" for name in result["files"]})
             for name in result["files"]:
@@ -156,7 +156,8 @@ class StudioTests(unittest.TestCase):
                 self.assertEqual(preview.size, (160, 100))
                 self.assertGreater(bounds[0], 90)
                 self.assertEqual(tuple(result["color_png_bounds"]), bounds)
-                self.assertEqual(preview.crop(bounds).tobytes(), exported.tobytes())
+                self.assertEqual(preview.size, exported.size)
+                self.assertEqual(preview.tobytes(), exported.tobytes())
 
     def test_optional_svg_color_formats_are_exported_and_aligned(self):
         for fmt, color_files in (("png", {"color.png"}), ("svg", {"color.svg"}),
@@ -256,21 +257,6 @@ class StudioTests(unittest.TestCase):
         shade = convert_image(data, TraceOptions(threshold=55, shadows_only=True, shadow_format="png"))
         self.assertEqual(base64.b64decode(result["color_preview_png"]), color.png)
         self.assertEqual(base64.b64decode(result["files"]["sombras.png"]["data"]), shade.png)
-
-    def test_color_crop_handles_asymmetric_and_empty_transparency(self):
-        source = Image.new("RGBA", (40, 30), (0, 0, 0, 0))
-        source.putpixel((3, 5), (20, 80, 120, 1))
-        source.putpixel((20, 24), (60, 90, 130, 255))
-        data = io.BytesIO()
-        source.save(data, format="PNG")
-        cropped, bounds = _crop_color_png(data.getvalue())
-        self.assertEqual(bounds, (3, 5, 21, 25))
-        with Image.open(io.BytesIO(cropped)) as image:
-            self.assertEqual(image.size, (18, 20))
-            self.assertEqual(image.tobytes(), source.crop(bounds).tobytes())
-        data = io.BytesIO()
-        Image.new("RGBA", (4, 3)).save(data, format="PNG")
-        self.assertEqual(_crop_color_png(data.getvalue()), (data.getvalue(), None))
 
     def test_dark_texture_option_affects_strokes_but_not_color(self):
         image = Image.new('RGB', (180, 140), 'white')

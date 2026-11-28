@@ -22,7 +22,7 @@ Para una animación de dibujo a mano se necesitan **caminos con trazo explícito
 | **Color** | PNG transparente (o SVG relleno) | Aparece después de los trazos |
 | **Sombras** | PNG transparente o SVG de rayado | Capa opcional y experimental |
 
-El SVG de trazos, el SVG de color y las sombras conservan el lienzo original. En Studio, el PNG de color se exporta **ajustado al contenido** por defecto; para que comparta las dimensiones y el origen de las otras capas, selecciona **Lienzo completo compartido** en la pestaña Color. La alineación final depende de cómo la aplicación de destino importe cada archivo.
+El SVG de trazos, el color y las sombras conservan el tamaño y el origen del lienzo original. El PNG mantiene transparentes las zonas sin color, tanto en la descarga individual como dentro del ZIP. La alineación final depende de cómo la aplicación de destino importe cada archivo.
 
 ## Inicio rápido
 
@@ -44,7 +44,9 @@ La pestaña **Máscara** muestra la tinta seleccionada antes de convertirla en
 trazos. Puedes guardar el trabajo con **Guardar proyecto** y volver a abrir el
 archivo `.trazo`, incluidos la imagen, los ajustes y las capas ya generadas.
 La exportación descarga un ZIP convencional; descomprímelo para importar cada
-capa en la herramienta de destino.
+capa en la herramienta de destino. Los proyectos o ZIP guardados con versiones
+anteriores pueden contener un PNG recortado: vuelve a generar las capas desde la
+imagen original para obtener el lienzo completo.
 
 Studio inicia con umbral manual **90**, tinta **negra y gris**, grosor automático,
 simplificación de **3 px**, orden por proximidad y pupilas originales. Las

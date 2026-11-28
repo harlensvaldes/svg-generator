@@ -148,7 +148,6 @@ async function generate() {
   form.append('stroke_order',$('#stroke-order').value);
   form.append('suppress_dark_texture',$('#suppress-dark-texture').checked);
   form.append('color_format',$('#color-format').value);
-  form.append('color_canvas',$('#color-canvas').value);
   form.append('color_fill_under_ink',$('#color-fill-under-ink').checked);
   form.append('color_smooth',$('#color-smooth').checked);
   form.append('strength',Number($('#strength').value)/100); form.append('spacing',$('#spacing').value);
@@ -320,10 +319,10 @@ document.addEventListener('click',event=>{
 });
 function updateTextureSuggestion() {$('#texture-suggestion').hidden=!state.result?.suggest_texture_reduction||$('#suppress-dark-texture').checked;}
 $('#suppress-dark-texture').addEventListener('change',updateTextureSuggestion);
-for(const s of ['#threshold','#auto-threshold','#ink-mode','#preprocessing','#suppress-dark-texture','#stroke-width','#outer-width','#simplify','#min-path-length','#stroke-order','#pupils','#color-format','#color-canvas','#color-fill-under-ink','#color-smooth','#shadows','#strength','#spacing']) $(s).addEventListener('change',()=>{if(state.urls.zip) $('#footer-text').textContent='Ajustes modificados · vuelve a generar para aplicarlos';});
+for(const s of ['#threshold','#auto-threshold','#ink-mode','#preprocessing','#suppress-dark-texture','#stroke-width','#outer-width','#simplify','#min-path-length','#stroke-order','#pupils','#color-format','#color-fill-under-ink','#color-smooth','#shadows','#strength','#spacing']) $(s).addEventListener('change',()=>{if(state.urls.zip) $('#footer-text').textContent='Ajustes modificados · vuelve a generar para aplicarlos';});
 
 // A local, versioned JSON project preserves both pending settings and the last generated result.
-const projectFields=['threshold','auto-threshold','ink-mode','preprocessing','suppress-dark-texture','stroke-width','outer-width','simplify','min-path-length','stroke-order','pupils','color-format','color-canvas','color-fill-under-ink','color-smooth','shadows','strength','spacing','show-hand','hand-size'];
+const projectFields=['threshold','auto-threshold','ink-mode','preprocessing','suppress-dark-texture','stroke-width','outer-width','simplify','min-path-length','stroke-order','pupils','color-format','color-fill-under-ink','color-smooth','shadows','strength','spacing','show-hand','hand-size'];
 const projectLimit=128*1024*1024;
 function readBase64(file) {
   return new Promise((resolve,reject)=>{
@@ -354,7 +353,6 @@ function validateSvg(encoded,width,height,color=false) {
 function validateProject(project) {
   if(!project||project.format!=='trazo-studio'||project.version!==1||!project.source||!project.options||!project.ui) throw new Error('El formato de proyecto no es compatible.');
   if(project.options['min-path-length']===undefined) project.options['min-path-length']='0';
-  if(project.options['color-canvas']===undefined) project.options['color-canvas']='crop';
   if(project.options['stroke-order']===undefined) project.options['stroke-order']='proximity';
   if(project.options['color-fill-under-ink']===undefined) project.options['color-fill-under-ink']=false;
   if(project.options['color-smooth']===undefined) project.options['color-smooth']=false;
