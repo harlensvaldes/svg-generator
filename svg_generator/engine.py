@@ -7,13 +7,14 @@ from time import perf_counter
 
 from .image import prepare_image
 from .color_regions import color_layer, color_png
+from .geometry import number, path_data
 from .models import ConversionError, Stroke, TraceOptions, TraceResult
 from .ordering import order_strokes
 from .outline import style_outer_strokes
 from .pupils import reconstruct_pupils
 from .shadows import generate_shadows, render_shadow_png
 from .svg import serialize
-from .tracing import extract_strokes
+from .tracing import extract_strokes, suppress_dark_fill_texture
 
 
 def _fit_canvas(stroke, width, height, explicit_width):
@@ -37,6 +38,67 @@ def _fit_canvas(stroke, width, height, explicit_width):
                      closed=stroke.closed and points[0] == points[-1])
     changed = fitted_width != stroke.width or fitted.points != stroke.points
     return fitted, changed
+
+
+def _remove_duplicate_paths(strokes, width, height, tolerance):
+    """Remove only identical, equally styled open SVG paths after ordering."""
+    def endpoint(point):
+        return tuple(number(value) for value in point)
+
+    def candidate(stroke):
+        ends = tuple(sorted((endpoint(stroke.start), endpoint(stroke.end))))
+        return (ends, number(stroke.width),
+                stroke.color, stroke.outer)
+
+    def geometry(data):
+        # path_data emits only M, L and C with space-separated coordinates.
+        # Compare the actual serialized geometry in both directions; reversing
+        # cubic controls keeps exact visual equivalence rather than guessing
+        # from the original polyline or its endpoints alone.
+        tokens = data.split()
+        current = tuple(tokens[1:3])
+        index, segments = 3, []
+        while index < len(tokens):
+            command = tokens[index]
+            if command == 'L':
+                end = tuple(tokens[index + 1:index + 3])
+                segments.append(('L', current, end))
+                index += 3
+            elif command == 'C':
+                control1 = tuple(tokens[index + 1:index + 3])
+                control2 = tuple(tokens[index + 3:index + 5])
+                end = tuple(tokens[index + 5:index + 7])
+                segments.append(('C', current, control1, control2, end))
+                index += 7
+            else:
+                raise ConversionError('Unexpected command in generated stroke')
+            current = end
+        reverse = []
+        for segment in reversed(segments):
+            if segment[0] == 'L':
+                reverse.append(('L', segment[2], segment[1]))
+            else:
+                reverse.append(('C', segment[4], segment[3], segment[2], segment[1]))
+        return min(tuple(segments), tuple(reverse))
+
+    counts = {}
+    for stroke in strokes:
+        if not stroke.closed and stroke.circle is None:
+            key = candidate(stroke)
+            counts[key] = counts.get(key, 0) + 1
+    seen = set()
+    result = []
+    for stroke in strokes:
+        if stroke.closed or stroke.circle is not None or counts[candidate(stroke)] < 2:
+            result.append(stroke)
+            continue
+        radius = stroke.width / 2
+        data = path_data(stroke.points, tolerance, (radius, radius, width - radius, height - radius))
+        key = (candidate(stroke), geometry(data))
+        if key not in seen:
+            seen.add(key)
+            result.append(stroke)
+    return result, len(strokes) - len(result)
 
 
 def convert_image(image_bytes: bytes, options: TraceOptions | None = None, *, _prepared=None, _progress=None) -> TraceResult:
@@ -89,10 +151,15 @@ def convert_image(image_bytes: bytes, options: TraceOptions | None = None, *, _p
     if options.pupils == "circles" and not options.shadows_only:
         pupil_result = reconstruct_pupils(prepared)
         tracing_image = replace(prepared,mask=pupil_result.mask)
+    texture_pixels_removed = 0
+    if options.suppress_dark_texture:
+        filtered_mask, texture_pixels_removed = suppress_dark_fill_texture(tracing_image)
+        tracing_image = replace(tracing_image, mask=filtered_mask)
     strokes = []
     boundary_adjusted = False
     baseline_distance = 0.0
     outline_report = None
+    duplicates_removed = 0
     if not options.shadows_only:
         progress("tracing")
         traced_strokes = extract_strokes(tracing_image, options)
@@ -110,9 +177,14 @@ def convert_image(image_bytes: bytes, options: TraceOptions | None = None, *, _p
             raise ConversionError("No central paths could be reconstructed")
         progress("ordering", len(strokes))
         strokes, baseline_distance = order_strokes(strokes, lambda: progress("ordering", len(strokes)))
+        strokes, duplicates_removed = _remove_duplicate_paths(
+            strokes, prepared.width, prepared.height, options.simplify_tolerance
+        )
     strokes = tuple(replace(s, identifier=f"stroke-{i:04d}") for i, s in enumerate(strokes, 1))
     ordered_trace_strokes = strokes
     notices = list(prepared.warnings)
+    if texture_pixels_removed:
+        notices.append("Dark fill texture was suppressed; interior details may be lost.")
     if boundary_adjusted:
         notices.append("Boundary stroke geometry was adjusted to keep its full width inside the canvas.")
     if outline_report is not None and (outline_report["status"] == "undetected" or not outline_report["outer_segments"]):
@@ -147,6 +219,8 @@ def convert_image(image_bytes: bytes, options: TraceOptions | None = None, *, _p
         "source_sha256": hashlib.sha256(image_bytes).hexdigest(),
         "width": prepared.width, "height": prepared.height,
         "ink_pixels": int(prepared.mask.sum()), "path_count": len(strokes),
+        "duplicate_paths_removed": duplicates_removed,
+        "dark_texture": {"enabled": options.suppress_dark_texture, "removed_ink_pixels": texture_pixels_removed},
         "drawing_path_count": drawing_path_count, "shadow_path_count": len(shadow_strokes),
         "pupils": pupil_result.report if pupil_result is not None else None,
         "outer_strokes": outline_report,

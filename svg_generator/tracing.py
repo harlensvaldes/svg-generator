@@ -4,10 +4,25 @@ from collections import defaultdict
 from math import dist
 
 import numpy as np
-from scipy.ndimage import binary_fill_holes, distance_transform_edt, map_coordinates, median_filter
-from skimage.morphology import skeletonize
+from scipy.ndimage import binary_fill_holes, binary_opening, binary_erosion, distance_transform_edt, map_coordinates, median_filter
+from skimage.morphology import disk, skeletonize
 
 from .models import Stroke
+
+
+def suppress_dark_fill_texture(prepared):
+    """Suppress ink only deep inside broad neutral dark-gray fills.
+
+    This is optional: interior marks may be intentional, and the gray-fill
+    estimate cannot distinguish them from texture with certainty.
+    """
+    radius = max(3, min(12, round(min(prepared.mask.shape) * 0.0075)))
+    neutral = np.ptp(prepared.rgb, axis=2) < 35
+    dark_gray = (prepared.gray >= 18) & (prepared.gray < 95) & neutral & (prepared.alpha > 0)
+    fill = binary_opening(dark_gray, structure=disk(radius))
+    interior = binary_erosion(fill, iterations=max(4, round(radius * 4 / 3)))
+    filtered = prepared.mask & ~interior
+    return filtered, int(np.count_nonzero(prepared.mask & interior))
 
 
 def _graph(mask):

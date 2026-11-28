@@ -10,6 +10,8 @@ color. El original se conserva sin modificaciones.
 - `steampunk-dog-original.png`: referencia, 1199 × 1312 píxeles.
 - `steampunk-dog-color.png` y `steampunk-dog-color.svg`: capas de color, con
   informes `steampunk-dog-color.json` y `steampunk-dog-color-svg.json`.
+- `steampunk-dog-color-v2.png`: comparación con la reconstrucción restringida
+  junto a la silueta, con informe JSON y vista sobre blanco.
 - `steampunk-dog-color-vista.jpg`: visualización del PNG sobre blanco; el PNG
   conserva transparencia.
 - `steampunk-dog-trazos.svg`: SVG de trazos con umbral automático y tolerancia de 3 px.
@@ -31,6 +33,13 @@ si todos esos recorridos coincidentes tienen la misma apariencia. Ambas usan
 trazos explícitos, `fill="none"`, una orden de inicio por camino y el mismo
 `viewBox` que el PNG. El renderizado, la secuencia de animación y la importación
 en VideoScribe están pendientes; versión de VideoScribe no indicada.
+
+Una conversión posterior con el motor actualizado se guardó como
+`steampunk-dog-trazos-optimizados.svg` y su JSON correspondiente. Reconoce trazos
+idénticos también en sentido inverso y elimina 36 recorridos redundantes: 5925
+frente a los 5961 de la versión automática original. Conserva los caminos con
+grosor, color o clasificación exterior diferentes. La versión anterior permanece
+para comparar; la reproducción de ambas en VideoScribe sigue pendiente.
 
 En esta máquina, el PNG de color tardó aproximadamente 2,3 s y el SVG de color
 42 s. El SVG de color ocupa 4,5 MB; la textura aumenta su complejidad.

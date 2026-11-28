@@ -32,6 +32,7 @@ class TraceOptions:
     shadow_format: str = "svg"
     ink_mode: str = "all"
     outer_stroke_width: float | None = None
+    suppress_dark_texture: bool = False
 
     def __post_init__(self):
         if self.ink_mode not in ("all", "neutral"):
@@ -77,9 +78,11 @@ class TraceOptions:
                 raise ValueError(f"{name} must be finite and {'nonnegative' if inclusive else 'positive'}")
         if type(self.max_pixels) is not int or self.max_pixels <= 0:
             raise ValueError("max_pixels must be a positive integer")
-        for name in ("shadows", "shadows_only"):
+        for name in ("shadows", "shadows_only", "suppress_dark_texture"):
             if type(getattr(self, name)) is not bool:
                 raise ValueError(f"{name} must be a boolean")
+        if self.suppress_dark_texture and (self.layer != "strokes" or self.shadows_only):
+            raise ValueError("suppress_dark_texture requires a drawing layer")
         if not isinstance(self.shadow_color, str) or not re.fullmatch(r"#[0-9a-fA-F]{6}", self.shadow_color):
             raise ValueError("shadow_color must be a six-digit hex color")
         for name in ("shadow_spacing", "shadow_strength", "shadow_light_angle", "shadow_light_elevation"):

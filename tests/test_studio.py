@@ -146,9 +146,21 @@ class StudioTests(unittest.TestCase):
         self.assertEqual(base64.b64decode(result["files"]["color.png"]["data"]), color.png)
         self.assertEqual(base64.b64decode(result["files"]["sombras.png"]["data"]), shade.png)
 
+    def test_dark_texture_option_affects_strokes_but_not_color(self):
+        image = Image.new('RGB', (180, 140), 'white')
+        ImageDraw.Draw(image).rectangle((30, 25, 150, 115), fill='#2d2d2d', outline='black', width=4)
+        stream = io.BytesIO()
+        image.save(stream, format='PNG')
+        data = stream.getvalue()
+        normal = _convert(data, 55, None, 'trace', False, .65, 6)
+        filtered = _convert(data, 55, None, 'trace', False, .65, 6, suppress_dark_texture=True)
+        self.assertEqual(normal['files']['color.png']['data'], filtered['files']['color.png']['data'])
+        self.assertNotEqual(normal['files']['trazos.svg']['data'], filtered['files']['trazos.svg']['data'])
+        self.assertIn('Dark fill texture was suppressed; interior details may be lost.', filtered['warnings'])
+
     def test_background_job_returns_and_releases_result(self):
         upload = UploadFile(filename="sample.png", file=io.BytesIO(image_bytes()))
-        created = asyncio.run(create_job(upload, 55, None, "trace", False, .65, 6, .65, "all", 8, "both"))
+        created = asyncio.run(create_job(upload, 55, None, "trace", False, .65, 6, .65, "all", 8, "both", True))
         deadline = monotonic() + 10
         while monotonic() < deadline:
             job = job_status(created["id"])

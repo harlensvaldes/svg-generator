@@ -146,6 +146,21 @@ class OrderingAndCliTests(unittest.TestCase):
             self.assertIn('fill="none"', output.read_text(encoding="utf-8"))
             self.assertEqual(json.loads(report.read_text(encoding="utf-8"))["path_count"], 1)
 
+    def test_cli_dark_texture_option_and_layer_validation(self):
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / 'gray.png'
+            image = Image.new('RGB', (180, 140), 'white')
+            ImageDraw.Draw(image).rectangle((30, 25, 150, 115), fill='#2d2d2d', outline='black', width=4)
+            image.save(source)
+            output, report = Path(folder) / 'out.svg', Path(folder) / 'report.json'
+            run = self.run_cli(source, '-o', output, '--threshold', '55', '--suppress-dark-texture', '--report', report)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            data = json.loads(report.read_text(encoding='utf8'))
+            self.assertTrue(data['dark_texture']['enabled'])
+            self.assertGreater(data['dark_texture']['removed_ink_pixels'], 0)
+            invalid = self.run_cli(source, '-o', Path(folder) / 'color.png', '--layer', 'colors', '--suppress-dark-texture')
+            self.assertNotEqual(invalid.returncode, 0)
+
     def test_cli_rejects_bad_input_without_creating_output(self):
         with tempfile.TemporaryDirectory() as folder:
             source = Path(folder) / "bad.png"

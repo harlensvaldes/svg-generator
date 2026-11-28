@@ -1,0 +1,44 @@
+# Matriz de pruebas y soluciones del motor
+
+Registro de casos reales y pruebas de regresión. Cada mejora debe indicar su
+referencia, parámetros, evidencia, riesgos y estado. Una prueba local no equivale
+a una importación o animación verificada en VideoScribe.
+
+| Caso | Problema observado | Solución y evidencia | Estado y límites |
+| --- | --- | --- | --- |
+| [Martí](../examples/referencias/Marti/Marti.jpg) | Cabello y bigote oscuros desaparecían de la capa de color. | Se aproximan zonas de tinta densa usando tonos oscuros próximos. `tests/test_color_layers.py` comprueba cobertura de cabello y bigote, piel y fondo. | Implementado; la aproximación aún puede conservar trazos o crear manchas. |
+| [Filósofo gris](../examples/referencias/pruebas-grises/README.md) | El rayado negro de cabello gris se reconstruía demasiado oscuro. | Se usa gris cercano cuando hay una trama repetida y suficientes muestras grises. Prueba sintética de grises en `tests/test_color_layers.py` y comparación visual en la referencia. | Implementado; quedan huecos y fragmentos. |
+| [Perro steampunk](../examples/referencias/steampunk-dog/README.md) y [robot](../examples/referencias/robot-explorador/README.md) | Aparecían manchas oscuras reconstruidas en el exterior de la figura. | En modo de fondo automático se evita reconstruir tinta en una franja próxima a la silueta. PNG y SVG comparten selección; prueba sintética de borde en `tests/test_color_layers.py`. Comparación medida abajo. | Implementado; parte de esa franja pasa a transparencia y otros fragmentos oscuros permanecen. Revisar visualmente. |
+| [Robot](../examples/referencias/robot-explorador/README.md) | La textura de la pantalla oscura produjo 3780 recorridos. | La opción experimental `--suppress-dark-texture` produjo 1689 en la misma referencia y condiciones; también está en Studio. | Optativa y desactivada por defecto: puede eliminar detalles y aún deja ruido. Tiempos de una ejecución: 8,7 s y 6,0 s. |
+| [Perro steampunk](../examples/referencias/steampunk-dog/README.md) | Algunas rutas se repetían tras simplificar y ordenar. | Se eliminan rutas abiertas con geometría SVG y estilo idénticos, también en sentido inverso; 5961 → 5925 en la variante automática. `tests/test_engine.py` comprueba que no se eliminen grosores, formas o roles distintos. | Implementado para duplicados exactos; no elimina caminos parecidos ni todos los microtrazos. |
+| [Robot](../examples/referencias/robot-explorador/README.md) | La capa de color SVG demoraba decenas de segundos con textura. | Los contornos de un píxel que serían descartados por la simplificación se omiten antes. En una medición comparativa: 33,7 → 25,8 s; SVG idéntico byte por byte. `tests/test_color_layers.py` verifica las configuraciones locales de 3 × 3 píxeles. | Implementado; una sola medición en el mismo proceso, no una garantía de velocidad. Las imágenes muy texturizadas siguen siendo costosas. |
+| [Águila](../examples/referencias/aguila/README.md) y [robot](../examples/referencias/robot-explorador/robot-bordes-vista.png) | El grosor exterior puede seleccionar interiores o dejar cortes en transiciones. | Se clasifican segmentos de trazos existentes mediante una silueta estimada; `tests/test_outer_strokes.py` comprueba casos geométricos. | Experimental: la vista del robot conserva transiciones imperfectas; no se ha validado en VideoScribe. |
+| [Tamaños de César](../examples/referencias/cesar-tamanos/) | El PNG y el SVG pueden mostrarse a distinta escala en VideoScribe pese a compartir lienzo. | PNG y SVG se generan con dimensiones y `viewBox` alineados. | La caja de selección/importación depende del programa; no se garantiza el encaje automático en VideoScribe. |
+
+## Comparación de la franja exterior de color
+
+En los PNG de referencia, se contó el número de píxeles visibles con luminancia
+inferior a 50 dentro de los primeros 6 píxeles de la silueta estimada. Es un
+indicador de tinta oscura residual, **no una máscara de verdad ni una medida de
+calidad completa**: algunos píxeles oscuros podrían ser color legítimo.
+
+| Referencia | Antes | Después | Transparencia añadida en esa franja |
+| --- | ---: | ---: | ---: |
+| Robot | 14 500 | 11 289 | 3412 píxeles |
+| Perro | 7657 | 934 | 7156 píxeles |
+
+Los resultados anteriores están en `*-color.png`; los posteriores, en
+`*-color-v2.png`, con vistas sobre blanco e informes JSON en cada carpeta. La
+mejora evita parte de las manchas, pero no recupera el color bajo esos contornos.
+
+## Cómo continuar
+
+1. Conservar el original y las salidas anteriores; registrar parámetros, formato,
+   versión o commit, dimensiones y tiempos de forma reproducible.
+2. Medir un problema concreto y añadir una prueba que también proteja un caso
+   donde la corrección no debe aplicarse. Revisar PNG y SVG cuando compartan lógica.
+3. Registrar resultados y compensaciones en esta matriz; enlazar los archivos
+   concretos. Marcar pendiente cualquier renderizado, animación o prueba externa
+   que no se haya ejecutado.
+4. Si se prueba en VideoScribe, anotar versión, opciones, archivo exacto y
+   resultado observado antes de declarar la compatibilidad.

@@ -100,6 +100,12 @@ cartoons de referencia, 55 es un punto de partida útil, no un valor universal.
 El automático puede incluir prendas oscuras. El umbral y el filtro también afectan
 al análisis geométrico de sombras, no a los colores del PNG.
 
+**Reducir textura en zonas oscuras** es una opción experimental, desactivada por
+defecto, para evitar que áreas amplias de gris oscuro produzcan muchos microtrazos.
+Actúa solo sobre el dibujo: puede eliminar marcas interiores intencionadas y dejar
+ruido cerca de los bordes, por lo que conviene comparar el resultado. Las capas de
+color y sombras no se modifican por esta opción.
+
 Durante la conversión Studio muestra la etapa activa y avisa si detecta 1.000 o
 más trazos. **Cancelar generación** solicita detener el proceso: la cancelación
 se comprueba entre etapas y durante la ordenación, pero una etapa de análisis ya
@@ -111,6 +117,9 @@ En **Formato de color** puedes elegir PNG, SVG o ambos antes de pulsar
 **Generar capas**. El PNG conserva los píxeles seleccionados y puede reconstruir
 zonas oscuras; el SVG usa una
 paleta cuantizada y regiones de relleno, por lo que puede diferir visualmente.
+La exportación SVG omite antes de simplificar los contornos de un píxel que
+igualmente se descartarían; esto reduce trabajo en imágenes texturizadas, aunque
+el procesamiento de color SVG puede seguir siendo más lento que el PNG.
 Si eliges ambos, la vista de color muestra el PNG y ofrece ambas descargas.
 
 **Exportar capas** descarga un ZIP convencional con una carpeta y nombres
@@ -174,6 +183,7 @@ compatible con `--layer colors` ni con `--shadows-only`.
 | `-h`, `--help` | Muestra la ayuda y termina sin convertir. | — |
 | `--threshold ENTERO` | Umbral de separación de tinta, entre 0 y 255 inclusive. | Estimación automática. |
 | `--ink-mode {all,neutral}` | `all` incluye todos los tonos oscuros; `neutral` filtra los colores saturados para priorizar negro y gris. Puede omitir trazos coloreados. | `all`. |
+| `--suppress-dark-texture` | Suprime experimentalmente tinta en el interior de rellenos grises oscuros amplios; puede perder detalles. Solo para la capa de dibujo. | Desactivado. |
 | `--stroke-color COLOR` | Color de los trazos, en hexadecimal de seis dígitos, por ejemplo `'#183449'`. | Color representativo de la tinta. |
 | `--stroke-width NÚMERO` | Grosor fijo de los trazos, finito y mayor que 0. | Estimación local. |
 | `--outer-stroke-width NÚMERO` | Grosor fijo experimental para tramos cercanos a la silueta estimada, en píxeles. Puede combinarse con `--stroke-width` para el resto de trazos. | Desactivado. |
@@ -198,6 +208,10 @@ comentario. Pon también entre comillas las rutas que contengan espacios. Las
 opciones de sombras solo afectan al resultado cuando se activa `--shadows` o
 `--shadows-only`; esta última prevalece si se indican ambas. La opción
 `--pupils circles` no se ejecuta en el modo `--shadows-only`.
+El informe de trazos incluye `dark_texture` con los píxeles de tinta retirados y
+`duplicate_paths_removed` con recorridos visualmente idénticos eliminados tras
+simplificar. La distancia de referencia anterior a la ordenación se calcula antes
+de eliminar esos duplicados.
 
 ### Exportar la capa de color
 
@@ -230,7 +244,9 @@ zona oscura pueden confundirse con color. Las zonas de tinta densa, como el cabe
 rayado y los bigotes, se rellenan de forma aproximada usando tonos oscuros cercanos
 o un gris oscuro de reserva. Las tramas de tinta repetida sobre gris también se
 intentan reconstruir con tonos grises próximos, sin aplicar esa regla a contornos
-aislados. No es una recuperación exacta: pueden permanecer
+aislados. En modo automático de fondo, se evita reconstruir tinta densa en una
+franja próxima a la silueta para reducir manchas exteriores; esa franja puede
+quedar transparente. No es una recuperación exacta: pueden permanecer
 fragmentos de tinta, huecos o bordes irregulares, o colorearse trazos densos que
 no son rellenos. El informe registra `reconstructed_dark_pixels` y se muestra un
 aviso cuando se aplica esta reconstrucción. Esta limpieza
@@ -276,6 +292,10 @@ La prueba [steampunk-dog](examples/referencias/steampunk-dog/README.md) incluye
 una referencia generada con `examples/prompt-master.md`, capas de color PNG y SVG,
 y dos configuraciones de trazos. Documenta las dificultades que introduce la
 textura en la extracción de color y en el número de recorridos.
+La prueba [robot-explorador](examples/referencias/robot-explorador/README.md)
+compara la nueva reducción experimental de textura y la detección de bordes.
+La [matriz de mejoras del motor](docs/matriz-mejoras-motor.md) registra problemas,
+soluciones, pruebas, resultados y limitaciones para continuar las iteraciones.
 
 ## Pupilas circulares
 

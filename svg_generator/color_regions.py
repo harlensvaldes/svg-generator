@@ -12,7 +12,11 @@ def _path_for_mask(mask):
     pieces = []
     padded = np.pad(mask, 1, mode="constant")
     for contour in find_contours(padded.astype(np.uint8), 0.5, fully_connected="high"):
-        if len(contour) < 4:
+        # With a padded binary mask, a closed five-point contour encloses a
+        # single pixel. At tolerance 0.75 approximate_polygon always reduces
+        # that diamond to three points, which the exporter would discard.
+        # Skip it before the relatively expensive polygon approximation.
+        if len(contour) <= 5:
             continue
         points = approximate_polygon(contour, tolerance=0.75) - 1
         if len(points) < 4:
@@ -127,6 +131,14 @@ def _color_selection(prepared, background_mode):
         region = ndimage.binary_dilation(dense, iterations=radius * 2)
         dark_recovered = line_art & region & neutral & (pixel_luminance < 200) & foreground
         gray_recovered = line_art & gray_region & (pixel_luminance < 200) & foreground
+        if background_mode == "auto" and background_report.get("status") == "detected":
+            # Dense strokes at the outside of the subject are outlines, not
+            # evidence of an interior fill. Reconstructing them with a dark
+            # fallback paints visible blotches around the silhouette.
+            distance_to_exterior = ndimage.distance_transform_edt(np.pad(foreground, 1))[1:-1, 1:-1]
+            safe_interior = distance_to_exterior > radius
+            dark_recovered &= safe_interior
+            gray_recovered &= safe_interior
         # Only reconstruct gray strokes when a nearby, unmasked gray sample is
         # available. This avoids inventing a gray fill across the silhouette.
         gray_indices = None
@@ -165,11 +177,11 @@ def color_png(prepared, background_mode="auto"):
     stream = io.BytesIO()
     Image.fromarray(rgba).save(stream, format="PNG", optimize=True)
     return stream.getvalue(), {
-        "method": "reconstructed-neutral-regions-rgba-v3",
+        "method": "reconstructed-neutral-regions-rgba-v4",
         "background": background_report,
         "omitted_dark_pixels": int(np.count_nonzero(line_art & foreground & (prepared.alpha > 0))),
         "reconstructed_dark_pixels": int(recovered.sum()),
-        "line_art": "dark neutral lines omitted; textured dark and gray regions approximated; some marks or gaps may remain",
+        "line_art": "dark neutral lines omitted; interior dark and gray regions approximated; some marks or gaps may remain",
     }
 
 
@@ -211,13 +223,13 @@ def color_layer(prepared, max_colors=32, background_mode="auto"):
     lines.extend(paths)
     lines.append("</svg>")
     summary = {
-        "method": "median-cut-reconstructed-neutral-regions-v3",
+        "method": "median-cut-reconstructed-neutral-regions-v4",
         "palette_limit": max_colors,
         "region_path_count": len(paths),
         "colors": colors,
         "omitted_dark_pixels": omitted_dark_pixels,
         "reconstructed_dark_pixels": int(recovered.sum()),
         "background": background_report,
-        "line_art": "dark neutral lines omitted; textured dark and gray regions approximated; some marks or gaps may remain",
+        "line_art": "dark neutral lines omitted; interior dark and gray regions approximated; some marks or gaps may remain",
     }
     return "\n".join(lines) + "\n", summary

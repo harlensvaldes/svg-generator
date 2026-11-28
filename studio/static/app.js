@@ -129,6 +129,7 @@ async function generate() {
   if($('#outer-width').value) form.append('outer_width',$('#outer-width').value);
   form.append('simplify',$('#simplify').value); form.append('pupils',$('#pupils').value); form.append('shadows',$('#shadows').checked);
   form.append('ink_mode',$('#ink-mode').value);
+  form.append('suppress_dark_texture',$('#suppress-dark-texture').checked);
   form.append('color_format',$('#color-format').value);
   form.append('strength',Number($('#strength').value)/100); form.append('spacing',$('#spacing').value);
   $('#generate').disabled=true; $('#generate span').textContent='Generando capas…'; $('#status-label').textContent='Procesando imagen'; $('#footer-text').textContent='Esto puede tardar unos segundos';
@@ -256,13 +257,14 @@ function translateWarning(w) {
     'Boundary stroke geometry was adjusted to keep its full width inside the canvas.':'Se han ajustado trazos próximos al borde.',
     'Dark neutral outlines are omitted from the PNG.':'Los contornos oscuros se omiten de la capa de color.',
     'Dense dark areas were reconstructed approximately; inspect the color layer.':'Las zonas oscuras densas se han reconstruido de forma aproximada; revisa la capa de color.',
+    'Dark fill texture was suppressed; interior details may be lost.':'Se ha reducido la textura en zonas oscuras; pueden perderse detalles interiores.',
     'Experimental shadows assume convex closed regions; depth, holes and cast shadows are not inferred.':'Las sombras son una aproximación geométrica experimental.',
     'Background could not be identified reliably; all visible regions were retained.':'No se ha podido identificar el fondo; se han conservado las regiones visibles.'
     ,'Exterior silhouette could not be identified reliably; stroke widths were retained.':'No se ha podido identificar la silueta exterior; se han conservado los grosores.'
   }; return known[w]||w;
 }
 window.addEventListener('resize',fitCanvas);
-for(const s of ['#threshold','#auto-threshold','#ink-mode','#stroke-width','#outer-width','#simplify','#pupils','#color-format','#shadows','#strength','#spacing']) $(s).addEventListener('change',()=>{if(state.urls.zip) $('#footer-text').textContent='Ajustes modificados · vuelve a generar para aplicarlos';});
+for(const s of ['#threshold','#auto-threshold','#ink-mode','#suppress-dark-texture','#stroke-width','#outer-width','#simplify','#pupils','#color-format','#shadows','#strength','#spacing']) $(s).addEventListener('change',()=>{if(state.urls.zip) $('#footer-text').textContent='Ajustes modificados · vuelve a generar para aplicarlos';});
 $('#zoom-in').addEventListener('click',()=>setZoom(state.zoom+.1)); $('#zoom-out').addEventListener('click',()=>setZoom(state.zoom-.1)); $('#zoom-fit').addEventListener('click',()=>setZoom(1));
 const zone=$('#drop-zone');
 for(const n of ['dragenter','dragover']) zone.addEventListener(n,e=>{e.preventDefault();zone.classList.add('dragging');});

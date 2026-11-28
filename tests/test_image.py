@@ -13,6 +13,21 @@ def encoded(image, format="PNG", **kwargs):
 
 
 class ImagePreparationTests(unittest.TestCase):
+    def test_dark_fill_cleanup_keeps_border_and_separate_ink(self):
+        from svg_generator.tracing import suppress_dark_fill_texture
+        Options, _, prepare = self.load_api()
+        image = Image.new('RGB', (180, 140), 'white')
+        draw = ImageDraw.Draw(image)
+        draw.rectangle((35, 25, 145, 115), fill=(45, 45, 45), outline='black', width=4)
+        draw.line((10, 15, 10, 125), fill='black', width=3)
+        prepared = prepare(encoded(image), Options(threshold=55, ink_mode='neutral'))
+        filtered, removed = suppress_dark_fill_texture(prepared)
+        self.assertGreater(removed, 0)
+        self.assertFalse(filtered[70, 90])
+        self.assertTrue(filtered[25, 90])
+        self.assertTrue(filtered[70, 10])
+        self.assertTrue(prepared.mask[70, 90])  # Shared input stays unchanged.
+
     def load_api(self):
         try:
             models = importlib.import_module("svg_generator.models")
@@ -70,7 +85,10 @@ class ImagePreparationTests(unittest.TestCase):
         for kwargs in ({"threshold": -1}, {"threshold": 256}, {"threshold": True},
                        {"stroke_width": 0}, {"stroke_width": float("nan")},
                        {"simplify_tolerance": -1}, {"simplify_tolerance": float("inf")},
-                       {"stroke_color": "not-a-color"}, {"max_pixels": 0}):
+                       {"stroke_color": "not-a-color"}, {"max_pixels": 0},
+                       {"suppress_dark_texture": "yes"},
+                       {"layer": "colors", "suppress_dark_texture": True},
+                       {"shadows_only": True, "suppress_dark_texture": True}):
             with self.subTest(options=kwargs), self.assertRaises(ValueError):
                 Options(**kwargs)
 

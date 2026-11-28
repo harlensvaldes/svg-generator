@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw
 import numpy as np
 
 from svg_generator import TraceOptions, convert_image
-from svg_generator.color_regions import _foreground_mask
+from svg_generator.color_regions import _foreground_mask, _path_for_mask
 
 
 def sample():
@@ -29,6 +29,41 @@ def sample():
 
 
 class ColorLayerTests(unittest.TestCase):
+    def test_single_pixel_color_contours_are_skipped_without_losing_larger_regions(self):
+        from skimage.measure import approximate_polygon, find_contours
+        # Exhaust all local 3x3 binary configurations: a five-point contour
+        # must always be discarded by the existing 0.75-pixel simplification.
+        for bits in range(512):
+            mask = np.array([(bits >> i) & 1 for i in range(9)], dtype=np.uint8).reshape(3, 3)
+            for contour in find_contours(np.pad(mask, 1), 0.5, fully_connected='high'):
+                if len(contour) == 5:
+                    self.assertLess(len(approximate_polygon(contour, tolerance=0.75)), 4)
+        isolated = np.zeros((8, 8), dtype=bool)
+        isolated[2, 2] = True
+        self.assertEqual(_path_for_mask(isolated), '')
+        isolated[2, 3] = True
+        self.assertTrue(_path_for_mask(isolated))
+
+    def test_dense_dark_reconstruction_does_not_paint_over_outer_silhouette(self):
+        image = Image.new('RGB', (200, 130), 'white')
+        draw = ImageDraw.Draw(image)
+        draw.rectangle((20, 15, 180, 115), fill='#454545')
+        for x in range(20, 181, 8):
+            draw.rectangle((x, 15, min(x + 4, 180), 115), fill='black')
+        stream = io.BytesIO()
+        image.save(stream, format='PNG')
+        data = stream.getvalue()
+        auto = convert_image(data, TraceOptions(layer='colors', color_format='png'))
+        svg = convert_image(data, TraceOptions(layer='colors', color_format='svg'))
+        keep = convert_image(data, TraceOptions(layer='colors', color_format='png', color_background='keep'))
+        with Image.open(io.BytesIO(auto.png)) as output:
+            self.assertEqual(output.getpixel((20, 60))[3], 0)
+            self.assertEqual(output.getpixel((60, 15))[3], 0)
+            self.assertEqual(output.getpixel((60, 60))[3], 255)
+        with Image.open(io.BytesIO(keep.png)) as output:
+            self.assertEqual(output.getpixel((20, 60))[3], 255)
+        self.assertEqual(auto.report['colors']['reconstructed_dark_pixels'], svg.report['colors']['reconstructed_dark_pixels'])
+
     def test_gray_hatching_uses_local_gray_without_filling_isolated_outlines(self):
         image = Image.new("RGB", (240, 160), "white")
         draw = ImageDraw.Draw(image)
@@ -195,7 +230,7 @@ class ColorLayerTests(unittest.TestCase):
             self.assertEqual(output.getpixel((20, 20))[3], 0)
             self.assertEqual(output.getpixel((30, 20)), (80, 104, 48, 255))
             self.assertEqual(output.getpixel((50, 40)), (255, 255, 255, 255))
-        self.assertEqual(result.report["colors"]["method"], "reconstructed-neutral-regions-rgba-v3")
+        self.assertEqual(result.report["colors"]["method"], "reconstructed-neutral-regions-rgba-v4")
 
     def test_cli_infers_png_and_preserves_alpha_in_report(self):
         with tempfile.TemporaryDirectory() as directory:

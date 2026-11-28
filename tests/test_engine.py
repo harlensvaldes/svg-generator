@@ -4,6 +4,7 @@ import math
 import re
 import unittest
 import xml.etree.ElementTree as ET
+from unittest.mock import patch
 
 from PIL import Image, ImageDraw
 
@@ -39,6 +40,29 @@ class EngineTests(unittest.TestCase):
         if not hasattr(api, "convert_image"):
             self.fail("Automatic centerline conversion is not implemented yet")
         return api.convert_image(png(image), api.TraceOptions(**kwargs))
+
+    def test_duplicate_simplified_paths_are_removed_without_losing_distinct_strokes(self):
+        from svg_generator.engine import _remove_duplicate_paths
+        from svg_generator.models import Stroke
+        base = Stroke(((5, 5), (10, 5), (15, 5)), 2, '#000000')
+        same_path = Stroke(((5, 5), (8, 5), (12, 5), (15, 5)), 2, '#000000')
+        reversed_path = Stroke(tuple(reversed(same_path.points)), 2, '#000000')
+        other_width = Stroke(base.points, 3, '#000000')
+        other_role = Stroke(base.points, 2, '#000000', outer=True)
+        other_shape = Stroke(((5, 5), (10, 10), (15, 5)), 2, '#000000')
+        strokes, count = _remove_duplicate_paths(
+            [base, same_path, reversed_path, other_width, other_role, other_shape], 40, 40, 3
+        )
+        self.assertEqual(count, 2)
+        self.assertEqual(strokes, [base, other_width, other_role, other_shape])
+
+        image = blank()
+        ImageDraw.Draw(image).line((5, 5, 15, 5), fill='black', width=2)
+        with patch('svg_generator.engine.extract_strokes', return_value=[base, same_path]):
+            result = self.convert(image, simplify_tolerance=3)
+        self.assertEqual(result.report['duplicate_paths_removed'], 1)
+        self.assertEqual(result.report['path_count'], 1)
+        self.assertEqual(len(ET.fromstring(result.svg)), 1)
 
     def test_single_straight_line_is_one_central_movement(self):
         image = blank()

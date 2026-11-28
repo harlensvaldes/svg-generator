@@ -137,12 +137,13 @@ def demo():
     return FileResponse(ROOT / "examples/referencias/julio-cesar/julio-cesar.png", media_type="image/png")
 
 
-def _convert(data, threshold, width, pupils, shadows, strength, spacing, simplify=0.65, progress=None, ink_mode="all", outer_width=None, filename=None, color_format="png"):
+def _convert(data, threshold, width, pupils, shadows, strength, spacing, simplify=0.65, progress=None, ink_mode="all", outer_width=None, filename=None, color_format="png", suppress_dark_texture=False):
     if color_format not in {"png", "svg", "both"}:
         raise ValueError("El formato de color debe ser PNG, SVG o ambos.")
     common = {"threshold": threshold}
     trace_options = TraceOptions(**common, stroke_color="#000000", stroke_width=width, pupils=pupils,
-                                 simplify_tolerance=simplify, ink_mode=ink_mode, outer_stroke_width=outer_width)
+                                 simplify_tolerance=simplify, ink_mode=ink_mode, outer_stroke_width=outer_width,
+                                 suppress_dark_texture=suppress_dark_texture)
     if progress:
         progress("preparing", None)
     prepared = prepare_image(data, trace_options)
@@ -208,7 +209,8 @@ async def create_job(file: UploadFile = File(...), threshold: int | None = Form(
                      width: float | None = Form(None), pupils: str = Form("trace"),
                      shadows: bool = Form(True), strength: float = Form(0.65),
                      spacing: float = Form(6), simplify: float = Form(0.65), ink_mode: str = Form("all"),
-                     outer_width: float | None = Form(None), color_format: str = Form("png")):
+                     outer_width: float | None = Form(None), color_format: str = Form("png"),
+                     suppress_dark_texture: bool = Form(False)):
     data = await file.read(MAX_UPLOAD_BYTES + 1)
     await file.close()
     if len(data) > MAX_UPLOAD_BYTES:
@@ -217,7 +219,7 @@ async def create_job(file: UploadFile = File(...), threshold: int | None = Form(
         raise HTTPException(422, "El formato de color debe ser PNG, SVG o ambos.")
     options = dict(threshold=threshold, width=width, pupils=pupils, shadows=shadows,
                    strength=strength, spacing=spacing, simplify=simplify, ink_mode=ink_mode, outer_width=outer_width,
-                   filename=file.filename, color_format=color_format)
+                   filename=file.filename, color_format=color_format, suppress_dark_texture=suppress_dark_texture)
     job_id = uuid4().hex
     with JOB_LOCK:
         now = monotonic()
@@ -257,12 +259,13 @@ async def convert(file: UploadFile = File(...), threshold: int | None = Form(Non
                   width: float | None = Form(None), pupils: str = Form("trace"),
                   shadows: bool = Form(True), strength: float = Form(0.65),
                   spacing: float = Form(6), simplify: float = Form(0.65), ink_mode: str = Form("all"),
-                  outer_width: float | None = Form(None), color_format: str = Form("png")):
+                  outer_width: float | None = Form(None), color_format: str = Form("png"),
+                  suppress_dark_texture: bool = Form(False)):
     data = await file.read(MAX_UPLOAD_BYTES + 1)
     await file.close()
     if len(data) > MAX_UPLOAD_BYTES:
         raise HTTPException(413, "La imagen supera el límite de 12 MB.")
     try:
-        return await run_in_threadpool(_convert, data, threshold, width, pupils, shadows, strength, spacing, simplify, None, ink_mode, outer_width, file.filename, color_format)
+        return await run_in_threadpool(_convert, data, threshold, width, pupils, shadows, strength, spacing, simplify, None, ink_mode, outer_width, file.filename, color_format, suppress_dark_texture)
     except (ConversionError, ValueError) as error:
         raise HTTPException(422, str(error)) from error
