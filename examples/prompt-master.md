@@ -1,0 +1,1 @@
+A professional whiteboard animation style character [plane-style] of [character], clean vector-like black marker outline strokes, minimal shading with flat pastel tones and marker texture, clean lines, professional educational illustration style, isolated on a clean solid white background, high quality, vector feel.

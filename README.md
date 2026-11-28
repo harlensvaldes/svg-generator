@@ -108,7 +108,8 @@ El servidor local admite hasta dos conversiones simultáneas y mantiene los
 resultados temporales de los trabajos en memoria; detenerlo los elimina.
 
 En **Formato de color** puedes elegir PNG, SVG o ambos antes de pulsar
-**Generar capas**. El PNG conserva los píxeles seleccionados; el SVG usa una
+**Generar capas**. El PNG conserva los píxeles seleccionados y puede reconstruir
+zonas oscuras; el SVG usa una
 paleta cuantizada y regiones de relleno, por lo que puede diferir visualmente.
 Si eliges ambos, la vista de color muestra el PNG y ofrece ambas descargas.
 
@@ -209,7 +210,8 @@ mismas dimensiones para que se puedan alinear:
 .\.venv\Scripts\python.exe -m svg_generator examples/referencias/fidel/fidel.png -o examples/referencias/fidel/fidel-colores-personaje.png --layer colors --report examples/referencias/fidel/fidel-colores-personaje-png.json
 ```
 
-El PNG conserva los colores originales seleccionados y tiene fondo transparente.
+El PNG conserva los colores originales seleccionados, salvo en las zonas oscuras
+reconstruidas, y tiene fondo transparente.
 Sus dimensiones coinciden con el lienzo del SVG: coloca ambos con la misma escala
 y posición. La capa omite los contornos oscuros y deja transparencia donde estaban;
 los detalles negros rellenos también pueden desaparecer. Su comportamiento en
@@ -224,7 +226,14 @@ interpretados como contorno, para reducir halos en la capa de color. Las zonas
 amplias de gris oscuro y los detalles oscuros próximos a ellas se intentan conservar
 mediante una clasificación geométrica; las zonas casi negras y los detalles
 estrechos aislados aún pueden desaparecer. Algunos trazos grises cercanos a una
-zona oscura pueden confundirse con color. Esta limpieza
+zona oscura pueden confundirse con color. Las zonas de tinta densa, como el cabello
+rayado y los bigotes, se rellenan de forma aproximada usando tonos oscuros cercanos
+o un gris oscuro de reserva. Las tramas de tinta repetida sobre gris también se
+intentan reconstruir con tonos grises próximos, sin aplicar esa regla a contornos
+aislados. No es una recuperación exacta: pueden permanecer
+fragmentos de tinta, huecos o bordes irregulares, o colorearse trazos densos que
+no son rellenos. El informe registra `reconstructed_dark_pixels` y se muestra un
+aviso cuando se aplica esta reconstrucción. Esta limpieza
 puede quitar una franja fina de colores grises contigua a un trazo. La selección
 es geométrica: puede omitir personajes pequeños o partes separadas, o incluir objetos
 grandes. No identifica personajes semánticamente. Si el borde no es uniforme, se
@@ -262,6 +271,11 @@ Los archivos aportados y sus resultados se agrupan por imagen en
 En `designer/`, `resultado.svg` corresponde a `Designer.png`; en `indiana/`,
 `resultado.json` describe `indiana.svg`. Los ejemplos de revisión y sus informes
 siguen en `examples/diagnostics/` y `examples/shadows/`.
+
+La prueba [steampunk-dog](examples/referencias/steampunk-dog/README.md) incluye
+una referencia generada con `examples/prompt-master.md`, capas de color PNG y SVG,
+y dos configuraciones de trazos. Documenta las dificultades que introduce la
+textura en la extracción de color y en el número de recorridos.
 
 ## Pupilas circulares
 

@@ -29,6 +29,62 @@ def sample():
 
 
 class ColorLayerTests(unittest.TestCase):
+    def test_gray_hatching_uses_local_gray_without_filling_isolated_outlines(self):
+        image = Image.new("RGB", (240, 160), "white")
+        draw = ImageDraw.Draw(image)
+        draw.rectangle((20, 15, 220, 145), fill="#e6bba0")
+        draw.rectangle((50, 35, 190, 120), fill="#b4b4b4")
+        for x in range(55, 190, 9):
+            draw.line((x, 40, x, 115), fill="black", width=3)
+        draw.line((30, 30, 30, 130), fill="black", width=2)
+        stream = io.BytesIO()
+        image.save(stream, format="PNG")
+        png = convert_image(stream.getvalue(), TraceOptions(layer="colors", color_format="png"))
+        svg = convert_image(stream.getvalue(), TraceOptions(layer="colors", color_format="svg"))
+        with Image.open(io.BytesIO(png.png)) as result:
+            self.assertEqual(result.getpixel((64, 70)), (180, 180, 180, 255))
+            self.assertEqual(result.getpixel((30, 70))[3], 0)
+            self.assertEqual(result.getpixel((0, 0))[3], 0)
+            self.assertEqual(result.getpixel((40, 70)), (230, 187, 160, 255))
+        self.assertEqual(png.report["colors"]["reconstructed_dark_pixels"], svg.report["colors"]["reconstructed_dark_pixels"])
+        self.assertNotIn("#000000", {path.get("fill") for path in ET.fromstring(svg.svg)})
+
+    def test_dense_hatching_reconstructs_color_in_both_formats(self):
+        image = Image.new("RGB", (160, 100), "white")
+        draw = ImageDraw.Draw(image)
+        draw.rectangle((10, 10, 150, 90), fill="#e6bba0")
+        draw.rectangle((40, 25, 120, 75), fill="#454545")
+        for x in range(40, 121, 8):
+            draw.rectangle((x, 25, min(x + 4, 120), 75), fill="black")
+        draw.line((20, 20, 20, 80), fill="black", width=2)
+        stream = io.BytesIO()
+        image.save(stream, format="PNG")
+        data = stream.getvalue()
+        png = convert_image(data, TraceOptions(layer="colors", color_format="png"))
+        svg = convert_image(data, TraceOptions(layer="colors", color_format="svg"))
+        self.assertGreater(png.report["colors"]["reconstructed_dark_pixels"], 0)
+        self.assertEqual(png.report["colors"]["reconstructed_dark_pixels"], svg.report["colors"]["reconstructed_dark_pixels"])
+        with Image.open(io.BytesIO(png.png)) as result:
+            self.assertEqual(result.getpixel((20, 50))[3], 0)
+            self.assertEqual(result.getpixel((0, 0))[3], 0)
+            self.assertEqual(result.getpixel((60, 50))[3], 255)
+        self.assertTrue(all(path.get("stroke") == "none" for path in ET.fromstring(svg.svg)))
+
+    def test_marti_dark_hair_is_reconstructed_and_background_stays_transparent(self):
+        reference = Path(__file__).resolve().parent.parent / "examples/referencias/Marti/Marti.jpg"
+        result = convert_image(reference.read_bytes(), TraceOptions(layer="colors", color_format="png"))
+        with Image.open(io.BytesIO(result.png)) as output:
+            pixels = np.asarray(output.convert("RGBA"))
+            self.assertEqual(output.size, (896, 1200))
+            self.assertEqual(pixels[100, 100, 3], 0)
+            # These regions were largely transparent when dense hatching was
+            # mistaken for individual strokes; skin remains unchanged.
+            self.assertGreater(np.mean(pixels[105:320, 300:640, 3] > 0), 0.8)
+            self.assertGreater(np.mean(pixels[535:600, 405:650, 3] > 0), 0.85)
+            with Image.open(reference) as original:
+                self.assertEqual(tuple(pixels[250, 470, :3]), original.convert("RGB").getpixel((470, 250)))
+        self.assertGreater(result.report["colors"]["reconstructed_dark_pixels"], 0)
+
     def test_thin_dark_details_near_fills_survive_without_preserving_black_ink(self):
         image = Image.new("RGB", (160, 120), "white")
         draw = ImageDraw.Draw(image)
@@ -139,7 +195,7 @@ class ColorLayerTests(unittest.TestCase):
             self.assertEqual(output.getpixel((20, 20))[3], 0)
             self.assertEqual(output.getpixel((30, 20)), (80, 104, 48, 255))
             self.assertEqual(output.getpixel((50, 40)), (255, 255, 255, 255))
-        self.assertEqual(result.report["colors"]["method"], "original-pixels-rgba-v1")
+        self.assertEqual(result.report["colors"]["method"], "reconstructed-neutral-regions-rgba-v3")
 
     def test_cli_infers_png_and_preserves_alpha_in_report(self):
         with tempfile.TemporaryDirectory() as directory:

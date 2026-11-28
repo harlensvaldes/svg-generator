@@ -1,0 +1,56 @@
+{
+  "engine_version": "0.3.0",
+  "output_mode": "colors_only",
+  "source_sha256": "ddf96068976d2924cc8184896a8ceca3bef1b9eb6690d5e7e69a475786af096d",
+  "width": 896,
+  "height": 1200,
+  "path_count": 0,
+  "drawing_path_count": 0,
+  "shadow_path_count": 0,
+  "colors": {
+    "method": "reconstructed-dark-regions-rgba-v2",
+    "background": {
+      "status": "detected",
+      "background_rgb": [
+        245.0,
+        245.0,
+        245.0
+      ],
+      "components_kept": 1,
+      "background_pixels": 582181,
+      "foreground_pixels": 493017
+    },
+    "omitted_dark_pixels": 35271,
+    "reconstructed_dark_pixels": 62772,
+    "line_art": "dark neutral lines omitted; dense dark regions approximated; some marks or gaps may remain"
+  },
+  "elapsed_ms": 1502.037,
+  "options": {
+    "threshold": null,
+    "stroke_color": null,
+    "stroke_width": null,
+    "simplify_tolerance": 0.65,
+    "max_pixels": 16000000,
+    "shadows": false,
+    "shadow_color": "#333333",
+    "shadow_spacing": 6.0,
+    "shadow_strength": 0.65,
+    "shadow_light_angle": 225.0,
+    "shadow_light_elevation": 45.0,
+    "shadows_only": false,
+    "pupils": "trace",
+    "layer": "colors",
+    "color_count": 32,
+    "color_background": "auto",
+    "color_format": "png",
+    "shadow_format": "svg",
+    "ink_mode": "all",
+    "outer_stroke_width": null
+  },
+  "warnings": [
+    "Dark neutral outlines are omitted from the PNG.",
+    "Dense dark areas were reconstructed approximately; inspect the color layer."
+  ],
+  "videoscribe": "Import and animation in VideoScribe pending for this generated file.",
+  "png_sha256": "0b8289950a46ec289a993cbd11059ab5d717ffd96f827adc7a2d1bfedc53d1fb"
+}

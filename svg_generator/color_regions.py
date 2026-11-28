@@ -97,23 +97,79 @@ def _color_selection(prepared, background_mode):
     # neighborhood of ink so separate gray regions and bright whites remain.
     fringe = ndimage.binary_dilation(core, iterations=2) & neutral & (pixel_luminance < 245) & ~dark_fill
     line_art = core | fringe
-    return foreground, line_art, background_report
+
+    # Dense masses of dark marks (hair, facial hair) are unlike isolated ink
+    # strokes. Reconstruct their interiors with a nearby dark fill instead of
+    # retaining the original black hatching or making the whole mass transparent.
+    window = max(15, min(35, round(min(prepared.alpha.shape) * 0.025) | 1))
+    density = ndimage.uniform_filter(core.astype(np.float32), size=window, mode="constant")
+    dense = density >= 0.45
+    # Gray hair and beards have less ink coverage than dark hair. Restrict
+    # reconstruction to locally mixed ink/gray regions, leaving isolated
+    # outlines and their antialiased edges alone.
+    gray_samples = foreground & neutral & (pixel_luminance >= 100) & (pixel_luminance < 235)
+    gray_seeds = gray_samples & ~line_art
+    gray_density = ndimage.uniform_filter(gray_samples.astype(np.float32), size=window, mode="constant")
+    # Repeated ink/gray transitions distinguish hatching from one isolated
+    # outline next to a gray fill, which must remain transparent.
+    horizontal_edges = core ^ np.roll(core, 1, axis=1)
+    vertical_edges = core ^ np.roll(core, 1, axis=0)
+    horizontal_edges[:, 0] = False
+    vertical_edges[0, :] = False
+    transitions = np.maximum(
+        ndimage.uniform_filter(horizontal_edges.astype(np.float32), size=window, mode="constant"),
+        ndimage.uniform_filter(vertical_edges.astype(np.float32), size=window, mode="constant"),
+    ) * window
+    gray_region = (density >= 0.15) & (gray_density >= 0.30) & (transitions >= 2.5)
+    recovered = np.zeros_like(core)
+    recovered_rgb = None
+    if dense.any() or gray_region.any():
+        region = ndimage.binary_dilation(dense, iterations=radius * 2)
+        dark_recovered = line_art & region & neutral & (pixel_luminance < 200) & foreground
+        gray_recovered = line_art & gray_region & (pixel_luminance < 200) & foreground
+        # Only reconstruct gray strokes when a nearby, unmasked gray sample is
+        # available. This avoids inventing a gray fill across the silhouette.
+        gray_indices = None
+        if gray_recovered.any() and gray_seeds.any():
+            gray_distance, gray_indices = ndimage.distance_transform_edt(~gray_seeds, return_indices=True)
+            gray_recovered &= gray_distance <= window * 0.4
+        else:
+            gray_recovered[:] = False
+        recovered = dark_recovered | gray_recovered
+        if recovered.any():
+            recovered_rgb = prepared.rgb.copy()
+            seeds = dark_fill & (pixel_luminance >= 18) & (pixel_luminance < 100)
+            recovered_rgb[recovered] = (32, 32, 32)
+            if seeds.any():
+                indices = ndimage.distance_transform_edt(~seeds, return_distances=False, return_indices=True)
+                y, x = np.nonzero(recovered)
+                sy, sx = indices[0, y, x], indices[1, y, x]
+                nearby = np.hypot(y - sy, x - sx) <= window * 1.5
+                recovered_rgb[y[nearby], x[nearby]] = prepared.rgb[sy[nearby], sx[nearby]]
+            if gray_recovered.any():
+                y, x = np.nonzero(gray_recovered)
+                recovered_rgb[y, x] = prepared.rgb[gray_indices[0, y, x], gray_indices[1, y, x]]
+            line_art &= ~recovered
+    return foreground, line_art, background_report, recovered, recovered_rgb
 
 
 def color_png(prepared, background_mode="auto"):
     """Create a transparent color-only PNG at the source dimensions."""
-    foreground, line_art, background_report = _color_selection(prepared, background_mode)
+    foreground, line_art, background_report, recovered, recovered_rgb = _color_selection(prepared, background_mode)
     rgba = prepared.rgba.copy()
+    if recovered_rgb is not None:
+        rgba[recovered, :3] = recovered_rgb[recovered]
     rgba[..., 3] = np.where(foreground & ~line_art, rgba[..., 3], 0)
     # RGB under fully transparent pixels is invisible and otherwise wastes space.
     rgba[rgba[..., 3] == 0, :3] = 0
     stream = io.BytesIO()
     Image.fromarray(rgba).save(stream, format="PNG", optimize=True)
     return stream.getvalue(), {
-        "method": "original-pixels-rgba-v1",
+        "method": "reconstructed-neutral-regions-rgba-v3",
         "background": background_report,
         "omitted_dark_pixels": int(np.count_nonzero(line_art & foreground & (prepared.alpha > 0))),
-        "line_art": "dark neutral lines omitted; broad dark fills and nearby gray details retained when detected; near-black fills may be omitted",
+        "reconstructed_dark_pixels": int(recovered.sum()),
+        "line_art": "dark neutral lines omitted; textured dark and gray regions approximated; some marks or gaps may remain",
     }
 
 
@@ -124,8 +180,8 @@ def color_layer(prepared, max_colors=32, background_mode="auto"):
     Palette quantization joins antialiased color edges and keeps SVG size bounded.
     """
     height, width = prepared.rgb.shape[:2]
-    foreground, line_art, background_report = _color_selection(prepared, background_mode)
-    palette_input = prepared.rgb.copy()
+    foreground, line_art, background_report, recovered, recovered_rgb = _color_selection(prepared, background_mode)
+    palette_input = recovered_rgb if recovered_rgb is not None else prepared.rgb.copy()
     palette_input[~foreground] = 255
     indexed = Image.fromarray(palette_input, mode="RGB").quantize(
         colors=max_colors, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE
@@ -155,12 +211,13 @@ def color_layer(prepared, max_colors=32, background_mode="auto"):
     lines.extend(paths)
     lines.append("</svg>")
     summary = {
-        "method": "median-cut-regions-v1",
+        "method": "median-cut-reconstructed-neutral-regions-v3",
         "palette_limit": max_colors,
         "region_path_count": len(paths),
         "colors": colors,
         "omitted_dark_pixels": omitted_dark_pixels,
+        "reconstructed_dark_pixels": int(recovered.sum()),
         "background": background_report,
-        "line_art": "dark neutral lines omitted; broad dark fills and nearby gray details retained when detected; near-black fills may be omitted",
+        "line_art": "dark neutral lines omitted; textured dark and gray regions approximated; some marks or gaps may remain",
     }
     return "\n".join(lines) + "\n", summary

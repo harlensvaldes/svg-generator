@@ -255,6 +255,7 @@ function translateWarning(w) {
     'Multiple ink colors were reduced to one stroke color.':'Los trazos se han reducido a un solo color.',
     'Boundary stroke geometry was adjusted to keep its full width inside the canvas.':'Se han ajustado trazos próximos al borde.',
     'Dark neutral outlines are omitted from the PNG.':'Los contornos oscuros se omiten de la capa de color.',
+    'Dense dark areas were reconstructed approximately; inspect the color layer.':'Las zonas oscuras densas se han reconstruido de forma aproximada; revisa la capa de color.',
     'Experimental shadows assume convex closed regions; depth, holes and cast shadows are not inferred.':'Las sombras son una aproximación geométrica experimental.',
     'Background could not be identified reliably; all visible regions were retained.':'No se ha podido identificar el fondo; se han conservado las regiones visibles.'
     ,'Exterior silhouette could not be identified reliably; stroke widths were retained.':'No se ha podido identificar la silueta exterior; se han conservado los grosores.'

@@ -61,6 +61,8 @@ def convert_image(image_bytes: bytes, options: TraceOptions | None = None, *, _p
             svg, color_report = color_layer(prepared, options.color_count, options.color_background)
             png = None
             color_warnings = ["Color regions are quantized; dark neutral outlines are omitted."]
+        if color_report["reconstructed_dark_pixels"]:
+            color_warnings.append("Dense dark areas were reconstructed approximately; inspect the color layer.")
         if color_report["background"]["status"] == "undetected":
             color_warnings.append("Background could not be identified reliably; all visible regions were retained.")
         report = {
