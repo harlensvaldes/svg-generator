@@ -32,11 +32,12 @@ test('edita y restaura cada grupo sin modificar la geometría original',()=>{
   const original=[{fill:'#ff8800',d:'M 1 2 L 10 2 Z'},{fill:'#2277cc',d:'M 15 2 L 20 2 Z'}];
   const colorGroups={svg:encoded(original),inset:2,colors:{}};
   let dirty=0;
-  const context=vm.createContext({colorGroups,colorGroupsBusy:false,colorGroupsPreview:null,
+  let preview;
+  const context=vm.createContext({colorGroups,colorGroupsBusy:false,colorGroupsPreview:null,selectedColorGroup:null,
     $:s=>s==='.tab.active'?{dataset:{view:'color-groups'}}:elements[s],
     document:{createElement:()=>new FakeElement()},DOMParser:FakeParser,XMLSerializer:FakeSerializer,
-    atob:data=>Buffer.from(data,'base64').toString(),Blob,URL:{createObjectURL:()=>`blob:test`,revokeObjectURL(){}},
-    markDirty:()=>dirty++});
+    atob:data=>Buffer.from(data,'base64').toString(),Blob,URL:{createObjectURL:blob=>{preview=blob;return `blob:test`;},revokeObjectURL(){}},
+    syncColorPreview(){},markDirty:()=>dirty++});
   const code=source.slice(source.indexOf('function colorGroupsReady('),source.indexOf('async function analyzeColorGroups('));
   vm.runInContext(code,context);context.renderColorGroups();
   const rows=elements['#color-groups-list'].children;
@@ -54,6 +55,112 @@ test('edita y restaura cada grupo sin modificar la geometría original',()=>{
   assert.equal(colorGroups.colors['#ff8800'],undefined);
   assert.equal(JSON.parse(context.editedColorSvg())[0].fill,'#ff8800');
   assert.equal(dirty,2);
+});
+
+test('resalta el grupo seleccionado solo en la vista y permite deseleccionarlo',async()=>{
+  const elements={};
+  for(const name of ['#download-edited-svg','#download-edited-png','#color-groups-inset','#color-groups-list','#color-groups-stats','#color-groups-results','#view-color-groups']) elements[name]=new FakeElement();
+  elements['#color-groups-inset'].value='2';
+  const original=[{fill:'#ff8800',d:'M 1 2 L 10 2 Z'},{fill:'#2277cc',d:'M 15 2 L 20 2 Z'}];
+  let preview;
+  const context=vm.createContext({colorGroups:{svg:encoded(original),inset:2,colors:{'#ff8800':'#22aa55'}},colorGroupsBusy:false,colorGroupsPreview:null,selectedColorGroup:null,
+    $:s=>s==='.tab.active'?{dataset:{view:'color-groups'}}:elements[s],document:{createElement:()=>new FakeElement()},
+    DOMParser:FakeParser,XMLSerializer:FakeSerializer,atob:data=>Buffer.from(data,'base64').toString(),Blob,
+    URL:{createObjectURL:blob=>{preview=blob;return 'blob:test';},revokeObjectURL(){}},syncColorPreview(){},markDirty(){}});
+  vm.runInContext(source.slice(source.indexOf('function colorGroupsReady('),source.indexOf('async function analyzeColorGroups(')),context);
+  context.renderColorGroups();
+  const [first,second]=elements['#color-groups-list'].children;
+  first.handlers.click({target:first.children[1]});
+  let image=JSON.parse(await preview.text());
+  assert.equal(image[0].fill,'#22aa55');assert.equal(image[0].stroke,'#b149ed');assert.equal(image[1].opacity,'0.2');
+  assert.equal(first.children[1].attributes['aria-pressed'],'true');
+  assert.equal(JSON.parse(context.editedColorSvg())[0].stroke,undefined);
+  second.handlers.click({target:second.children[1]});
+  image=JSON.parse(await preview.text());assert.equal(image[0].opacity,'0.2');assert.equal(image[1].stroke,'#b149ed');
+  assert.equal(first.children[1].attributes['aria-pressed'],'false');
+  second.handlers.click({target:second.children[1]});
+  image=JSON.parse(await preview.text());assert.equal(image[0].opacity,undefined);assert.equal(image[1].stroke,undefined);
+});
+
+test('Resultado muestra el color simplificado respetando la visibilidad de la capa',()=>{
+  const hidden={};
+  const elements={
+    '#view-color-groups':{classList:{toggle:(_,v)=>{hidden.groups=v;}}},
+    '#view-color':{classList:{toggle:(_,v)=>{hidden.original=v;},add:()=>{hidden.original=true;}}}
+  };
+  const active={dataset:{view:'result'}};
+  const context=vm.createContext({state:{enabled:{color:true}},colorGroups:{},$:s=>s==='.tab.active'?active:elements[s]});
+  vm.runInContext(source.slice(source.indexOf('function syncColorPreview()'),source.indexOf('function syncResultBackground()')),context);
+  context.syncColorPreview();assert.equal(hidden.groups,false);assert.equal(hidden.original,true);
+  context.state.enabled.color=false;context.syncColorPreview();assert.equal(hidden.groups,true);assert.equal(hidden.original,true);
+  context.state.enabled.color=true;context.colorGroups=null;context.syncColorPreview();assert.equal(hidden.groups,true);assert.equal(hidden.original,false);
+  active.dataset.view='animation';context.syncColorPreview();assert.equal(hidden.groups,true);assert.equal(hidden.original,true);
+});
+
+test('la vista antigua de grupos abre Resultado con el editor visible',()=>{
+  const elements={};const element=name=>elements[name]??=(new FakeElement());
+  const tabs=['original','result','mask','animation'].map(view=>({dataset:{view},classList:{toggle(){}}}));
+  const context=vm.createContext({state:{enabled:{},urls:{color:'c',strokes:'s'},restoring:true},colorEditorOpen:false,colorGroups:{},colorGroupsBusy:false,
+    $:element,$$:()=>tabs,stopAnimation(){},syncResultBackground(){},syncLayers(){},updateAnimationHandSize(){},analyzeColorGroups(){}});
+  vm.runInContext(source.slice(source.indexOf('function setView('),source.indexOf('function loadFile(')),context);
+  context.setView('color-groups');
+  assert.equal(context.colorEditorOpen,true);assert.equal(element('#color-groups-panel').hidden,false);
+  assert.equal(element('#toggle-color-editor').attributes['aria-expanded'],'true');
+  assert.equal(context.state.enabled.color,true);
+});
+
+test('abrir y cerrar el editor conserva Resultado y elimina el resaltado temporal',()=>{
+  const elements={};const element=name=>elements[name]??=(new FakeElement());
+  let renders=0;
+  const context=vm.createContext({colorEditorOpen:false,selectedColorGroup:'#ff8800',colorGroups:{},colorGroupsBusy:false,
+    $:s=>s==='.tab.active'?{dataset:{view:'result'}}:element(s),renderColorGroups:()=>renders++,analyzeColorGroups(){}});
+  vm.runInContext(source.slice(source.indexOf('function setColorEditorOpen('),source.indexOf("$('#toggle-color-editor').addEventListener")),context);
+  context.setColorEditorOpen(true);assert.equal(element('#color-groups-panel').hidden,false);
+  assert.equal(element('#toggle-color-editor').attributes['aria-expanded'],'true');
+  context.setColorEditorOpen(false);assert.equal(element('#color-groups-panel').hidden,true);
+  assert.equal(context.selectedColorGroup,null);assert.equal(renders,1);
+  assert.equal(element('#toggle-color-editor').attributes['aria-expanded'],'false');
+});
+
+test('el análisis inicial solo comienza al pulsar Analizar colores',()=>{
+  const elements={};const element=name=>elements[name]??=(new FakeElement());
+  let analyses=0;
+  const context=vm.createContext({state:{file:{},result:{},restoring:false,enabled:{},urls:{}},
+    colorEditorOpen:false,selectedColorGroup:null,colorGroups:null,colorGroupsBusy:false,
+    $:s=>s==='.tab.active'?{dataset:{view:'result'}}:element(s),$$:()=>[],
+    analyzeColorGroups:()=>analyses++,renderColorGroups(){},markDirty(){},stopAnimation(){},
+    syncResultBackground(){},syncLayers(){},updateAnimationHandSize(){}});
+  vm.runInContext(source.slice(source.indexOf('function setView('),source.indexOf('function loadFile(')),context);
+  vm.runInContext(source.slice(source.indexOf('function setColorEditorOpen('),source.indexOf("$('#toggle-color-editor').addEventListener")),context);
+  vm.runInContext(source.slice(source.indexOf("$('#analyze-color-groups').addEventListener"),source.indexOf("$('#reset-color-groups').addEventListener")),context);
+  context.setView('result');context.setColorEditorOpen(true);
+  element('#color-groups-inset').handlers.change();
+  assert.equal(analyses,0);
+  element('#analyze-color-groups').handlers.click();assert.equal(analyses,1);
+});
+
+test('el indicador permanece visible hasta terminar el análisis más reciente y se oculta ante errores',async()=>{
+  const elements={};const element=name=>elements[name]??=(new FakeElement());
+  element('#color-groups-inset').value='2';
+  const pending=[];
+  class FakeFormData {append(){}}
+  const context=vm.createContext({state:{file:{},result:{color_group_options:{}},sequence:1,width:100,height:80},
+    colorGroups:null,colorGroupsRequest:0,colorGroupsBusy:false,colorGroupsAbort:null,colorGroupsTimer:null,
+    $:element,FormData:FakeFormData,AbortController,clearTimeout(){},colorGroupsReady(){},validateSvg(){},renderColorGroups(){},markDirty(){},
+    fetch:()=>new Promise((resolve,reject)=>pending.push({resolve,reject}))});
+  vm.runInContext(source.slice(source.indexOf('async function analyzeColorGroups()'),source.indexOf("$('#analyze-color-groups').addEventListener")),context);
+  const first=context.analyzeColorGroups();
+  assert.equal(element('#color-analysis-overlay').hidden,false);
+  const second=context.analyzeColorGroups();
+  pending[0].resolve({ok:true,json:async()=>({width:100,height:80,simplified:'first'})});await first;
+  assert.equal(element('#color-analysis-overlay').hidden,false);
+  pending[1].resolve({ok:true,json:async()=>({width:100,height:80,simplified:'second'})});await second;
+  assert.equal(element('#color-analysis-overlay').hidden,true);
+  assert.equal(context.colorGroups.svg,'second');
+  const failed=context.analyzeColorGroups();assert.equal(element('#color-analysis-overlay').hidden,false);
+  pending[2].reject(new Error('Error de prueba'));await failed;
+  assert.equal(element('#color-analysis-overlay').hidden,true);
+  assert.equal(element('#analyze-color-groups').hidden,false);
 });
 
 test('un margen pendiente impide descargar un resultado anterior',()=>{

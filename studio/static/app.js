@@ -7,18 +7,20 @@ let toastTimer;
 let currentJob=null;
 let outerSource=null, outerZip=null, outerPreviewUrl=null, outerTimer=null, outerRevision=0, exportedOuterWidth=null;
 let animationFrame=0, animationStarted=0, animationPaths=[], animationDuration=12000;
-let colorGroups=null, colorGroupsPreview=null, colorGroupsRequest=0, colorGroupsBusy=false, colorGroupsAbort=null, colorGroupsTimer=null;
+let colorGroups=null, colorGroupsPreview=null, colorGroupsRequest=0, colorGroupsBusy=false, colorGroupsAbort=null, colorGroupsTimer=null, selectedColorGroup=null;
+let colorEditorOpen=false;
 function toast(message) { const e=$('#toast'); e.textContent=message; e.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>e.classList.remove('show'),6000); }
 function setDirty(value) {state.dirty=value;$('#project-dirty').hidden=!value;}
 function markDirty() {if(state.file&&!state.restoring){state.revision++;setDirty(true);}}
 function confirmReplace() {return !state.dirty||window.confirm('Hay cambios sin guardar. ¿Quieres reemplazar el proyecto actual?');}
 window.addEventListener('beforeunload',event=>{if(state.dirty){event.preventDefault();event.returnValue='';}});
 function revokeResults() {
-  colorGroupsRequest++; colorGroups=null; colorGroupsBusy=false; clearTimeout(colorGroupsTimer);
+  colorGroupsRequest++; colorGroups=null; colorGroupsBusy=false; selectedColorGroup=null; clearTimeout(colorGroupsTimer);
+  $('#color-analysis-overlay').hidden=true;
   if(colorGroupsAbort) colorGroupsAbort.abort(); colorGroupsAbort=null;
   if(colorGroupsPreview) URL.revokeObjectURL(colorGroupsPreview); colorGroupsPreview=null;
-  $('#view-color-groups').removeAttribute('src'); $('[data-view="color-groups"]').disabled=true;
-  $('#color-groups-results').hidden=true; $('#color-groups-status').textContent=''; $('#analyze-color-groups').hidden=true;
+  $('#view-color-groups').removeAttribute('src'); colorEditorOpen=false;
+  $('#color-groups-results').hidden=true; $('#color-groups-status').textContent=''; $('#analyze-color-groups').hidden=false; $('#analyze-color-groups').textContent='Analizar colores';
   $('#color-download-status').textContent='Genera las capas para preparar las descargas.';
   $('#download-edited-svg').disabled=true; $('#download-edited-png').disabled=true; $('#download-original-png').disabled=true;
   clearTimeout(outerTimer); outerRevision++; outerSource=null; outerZip=null; exportedOuterWidth=null;
@@ -41,28 +43,36 @@ function syncLayers() {
     $(`[data-layer="${k}"]`).classList.toggle('selected',visible);
   }
   $('#layer-count').textContent=String(1+['strokes','color','shadows'].filter(k=>state.urls[k]).length).padStart(2,'0');
+  syncColorPreview();
+}
+function syncColorPreview() {
+  const active=$('.tab.active').dataset.view==='result', simplified=active&&state.enabled.color&&Boolean(colorGroups);
+  $('#view-color-groups').classList.toggle('hidden',!simplified);
+  if(simplified) $('#view-color').classList.add('hidden');
+  else $('#view-color').classList.toggle('hidden',!active||!state.enabled.color);
 }
 function syncResultBackground() {
   const zone=$('#drop-zone');
   zone.classList.toggle('result-checker',zone.classList.contains('result-stage') && $('#artboard').classList.contains('checker'));
 }
 function setView(view) {
-  stopAnimation(); const result=view==='result', animated=view==='animation', groups=view==='color-groups'; state.enabled.original=view==='original';
+  if(view==='color-groups') {view='result';colorEditorOpen=true;}
+  stopAnimation(); const result=view==='result', animated=view==='animation'; state.enabled.original=view==='original';
   for(const k of ['strokes','color','shadows']) state.enabled[k]=result&&Boolean(state.urls[k]);
-  if(groups) state.enabled.strokes=$('#color-groups-strokes').checked&&Boolean(state.urls.strokes);
-  $('#color-groups-panel').hidden=!groups; $('#view-color-groups').classList.toggle('hidden',!groups||!colorGroups);
-  $('#artboard').classList.toggle('group-color-above',groups&&$('#color-groups-above').checked);
-  $('#artboard').classList.toggle('checker',result||groups); $('#view-animation').classList.toggle('hidden',!animated);
+  $('#color-groups-strokes').checked=state.enabled.strokes;
+  $('#color-groups-panel').hidden=!result||!colorEditorOpen;
+  $('#toggle-color-editor').hidden=!result; $('#toggle-color-editor').setAttribute('aria-expanded',String(result&&colorEditorOpen));
+  $('#artboard').classList.toggle('group-color-above',result&&$('#color-groups-above').checked);
+  $('#artboard').classList.toggle('checker',result); $('#view-animation').classList.toggle('hidden',!animated);
   $('#view-mask').classList.toggle('hidden',view!=='mask');
   $('#drop-zone').classList.toggle('animation-stage',animated);
-  $('#drop-zone').classList.toggle('result-stage',result||groups); syncResultBackground();
+  $('#drop-zone').classList.toggle('result-stage',result); syncResultBackground();
   $('#background-toggle').disabled=animated;
   $('#background-toggle').title=animated?'La animación utiliza fondo blanco':'Cambiar fondo';
   $('#play-animation').classList.toggle('hidden',!animated);
   $('#open-animation-export').classList.toggle('hidden',!animated);
   $('#hand-option').classList.toggle('hidden',!animated);
   $$('.tab').forEach(t=>t.classList.toggle('active',t.dataset.view===view)); syncLayers();
-  if(groups&&!colorGroups&&!colorGroupsBusy&&!state.restoring) analyzeColorGroups();
   if(animated) {fitCanvas();setZoom(state.zoom,manualZoom);playAnimation();}
   else updateAnimationHandSize();
 }
@@ -104,28 +114,51 @@ function editedColorDocument() {
 function editedColorSvg() {return new XMLSerializer().serializeToString(editedColorDocument());}
 function updateColorGroupsPreview() {
   if(!colorGroups) return;
-  const svg=editedColorSvg();
+  const doc=editedColorDocument();
+  if(selectedColorGroup) {
+    const originals=new DOMParser().parseFromString(atob(colorGroups.svg),'image/svg+xml').documentElement.children;
+    for(let i=0;i<doc.documentElement.children.length;i++) {
+      const path=doc.documentElement.children[i];
+      if(originals[i].getAttribute('fill').toLowerCase()===selectedColorGroup) {
+        path.setAttribute('stroke','#b149ed'); path.setAttribute('stroke-width','3');
+        path.setAttribute('stroke-linejoin','round');
+      } else path.setAttribute('opacity','0.2');
+    }
+  }
+  const svg=new XMLSerializer().serializeToString(doc);
   if(colorGroupsPreview) URL.revokeObjectURL(colorGroupsPreview);
   colorGroupsPreview=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
   $('#view-color-groups').src=colorGroupsPreview;
-  $('#view-color-groups').classList.toggle('hidden',$('.tab.active').dataset.view!=='color-groups');
+  syncColorPreview();
 }
 function renderColorGroups() {
   if(!colorGroups) return;
   const doc=new DOMParser().parseFromString(atob(colorGroups.svg),'image/svg+xml');
   const list=$('#color-groups-list'); list.replaceChildren();
   const paths=[...doc.documentElement.children]; let contours=0;
+  if(selectedColorGroup&&!paths.some(path=>path.getAttribute('fill').toLowerCase()===selectedColorGroup)) selectedColorGroup=null;
   for(const path of paths) {
     const original=path.getAttribute('fill').toLowerCase(), count=(path.getAttribute('d').match(/M\s/g)||[]).length;
     contours+=count;
-    const row=document.createElement('div'), picker=document.createElement('input'), text=document.createElement('span'), reset=document.createElement('button');
+    const row=document.createElement('div'), picker=document.createElement('input'), text=document.createElement('button'), reset=document.createElement('button');
     row.className='color-groups-row'; picker.type='color'; picker.value=colorGroups.colors[original]||original;
     picker.setAttribute('aria-label',`Cambiar color ${original}`); text.className='color-groups-info';
+    text.type='button'; text.setAttribute('aria-label',`Resaltar zonas del color ${original}`);
+    text.setAttribute('aria-pressed',String(selectedColorGroup===original));
+    row.classList.toggle('selected',selectedColorGroup===original);
     text.textContent=`${original} · ${count.toLocaleString('es-ES')} contornos`;
     reset.type='button'; reset.textContent='Restaurar'; reset.setAttribute('aria-label',`Restaurar color ${original}`);
     const setColor=value=>{if(value===original) delete colorGroups.colors[original]; else colorGroups.colors[original]=value; picker.value=value; updateColorGroupsPreview();markDirty();};
     picker.addEventListener('input',()=>setColor(picker.value.toLowerCase()));
     reset.addEventListener('click',()=>setColor(original));
+    row.addEventListener('click',event=>{
+      selectedColorGroup=event.target===picker||event.target===reset?original:(selectedColorGroup===original?null:original);
+      for(const item of list.children) {
+        const active=item===row&&selectedColorGroup===original;
+        item.classList.toggle('selected',active); item.children[1].setAttribute('aria-pressed',String(active));
+      }
+      updateColorGroupsPreview();
+    });
     row.append(picker,text,reset);list.append(row);
   }
   $('#color-groups-stats').textContent=`${paths.length} grupos · ${contours.toLocaleString('es-ES')} contornos (incluyen huecos)`;
@@ -138,6 +171,7 @@ async function analyzeColorGroups() {
   const options=state.result.color_group_options||{smooth:$('#color-smooth').checked};
   form.append('file',file); form.append('smooth',options.smooth); form.append('inset',inset); form.append('simplified_only','true');
   const controller=new AbortController(); colorGroupsAbort=controller; colorGroupsBusy=true; colorGroupsReady(false);
+  $('#color-analysis-overlay').hidden=false;
   $('#analyze-color-groups').hidden=true; $('#color-groups-status').textContent='Actualizando colores…'; $('#color-download-status').textContent='Preparando color simplificado…';
   try {
     const response=await fetch('/api/color-groups',{method:'POST',body:form,signal:controller.signal}), data=await response.json();
@@ -152,21 +186,32 @@ async function analyzeColorGroups() {
     if(request===colorGroupsRequest&&sequence===state.sequence&&error.name!=='AbortError') {
       $('#color-groups-status').textContent=error.message||'No se pudieron analizar los colores.';
       $('#color-download-status').textContent='No se pudo preparar el color. Abre Grupos de color para reintentar.';
-      $('#analyze-color-groups').hidden=false;
+      $('#analyze-color-groups').textContent='Reintentar análisis'; $('#analyze-color-groups').hidden=false;
     }
-  } finally {if(request===colorGroupsRequest) {colorGroupsBusy=false;colorGroupsAbort=null;}}
+  } finally {if(request===colorGroupsRequest) {colorGroupsBusy=false;colorGroupsAbort=null;$('#color-analysis-overlay').hidden=true;}}
 }
 $('#analyze-color-groups').addEventListener('click',analyzeColorGroups);
 $('#color-groups-inset').addEventListener('change',()=>{
   if(!state.file||!state.result) return;
+  if(!colorGroups&&!colorGroupsBusy) {markDirty();return;}
   colorGroupsRequest++; if(colorGroupsAbort) colorGroupsAbort.abort(); colorGroupsAbort=null;
+  $('#color-analysis-overlay').hidden=false;
   markDirty(); colorGroupsBusy=true; colorGroupsReady(false); $('#color-groups-status').textContent='Actualizando margen…'; $('#color-download-status').textContent='Actualizando margen…';
   clearTimeout(colorGroupsTimer);colorGroupsTimer=setTimeout(analyzeColorGroups,300);
 });
 $('#reset-color-groups').addEventListener('click',()=>{if(colorGroups){colorGroups.colors={};renderColorGroups();markDirty();}});
+function setColorEditorOpen(open) {
+  colorEditorOpen=open;
+  const active=$('.tab.active').dataset.view==='result';
+  $('#color-groups-panel').hidden=!active||!open;
+  $('#toggle-color-editor').setAttribute('aria-expanded',String(active&&open));
+  if(!open&&selectedColorGroup) {selectedColorGroup=null;renderColorGroups();}
+}
+$('#toggle-color-editor').addEventListener('click',()=>setColorEditorOpen(!colorEditorOpen));
+$('#close-color-editor').addEventListener('click',()=>{setColorEditorOpen(false);$('#toggle-color-editor').focus();});
 $('#color-groups-panel').addEventListener('wheel',event=>event.stopPropagation());
-$('#color-groups-strokes').addEventListener('change',()=>{if($('.tab.active').dataset.view==='color-groups'){state.enabled.strokes=$('#color-groups-strokes').checked;syncLayers();}markDirty();});
-$('#color-groups-above').addEventListener('change',()=>{$('#artboard').classList.toggle('group-color-above',$('.tab.active').dataset.view==='color-groups'&&$('#color-groups-above').checked);markDirty();});
+$('#color-groups-strokes').addEventListener('change',()=>{if($('.tab.active').dataset.view==='result'){state.enabled.strokes=$('#color-groups-strokes').checked&&Boolean(state.urls.strokes);syncLayers();}markDirty();});
+$('#color-groups-above').addEventListener('change',()=>{$('#artboard').classList.toggle('group-color-above',$('.tab.active').dataset.view==='result'&&$('#color-groups-above').checked);markDirty();});
 $('#download-edited-svg').addEventListener('click',()=>{
   if(!colorGroups||colorGroupsBusy) return;const url=URL.createObjectURL(new Blob([editedColorSvg()],{type:'image/svg+xml'}));
   download(url,`${state.packageName}-color-simplificado.svg`);setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -303,9 +348,8 @@ function showResults(data) {
     for(const key of ['strokes','color','shadows']) if(state.urls[key]) {$(`#view-${key}`).src=state.urls[key]; $(`[data-toggle="${key}"]`).disabled=false; $(`[data-layer="${key}"]`).classList.remove('unavailable');}
     $('#color-layer-format').textContent=state.urls.colorPng?'PNG transparente':'SVG vectorial';
     state.packageName=data.package_name; state.urls.zip=blobUrl(data.zip,'application/zip'); $('#download-all').disabled=false; $('[data-view="result"]').disabled=false;
-    $('[data-view="color-groups"]').disabled=false;
     $('#download-original-png').disabled=!state.urls.colorPng;
-    $('#color-download-status').textContent='Abre Color o Grupos de color para preparar las descargas.';
+    $('#color-download-status').textContent='Abre Grupos de color y pulsa Analizar colores para preparar las descargas.';
     if(data.mask_preview_png) {state.urls.mask=blobUrl(data.mask_preview_png,'image/png');$('#view-mask').src=state.urls.mask;$('[data-view="mask"]').disabled=false;}
     prepareAnimation(atob(data.files['trazos.svg'].data)); $('[data-view="animation"]').disabled=false;
     const parsed=new DOMParser().parseFromString(atob(data.files['trazos.svg'].data),'image/svg+xml');
@@ -323,12 +367,11 @@ function showResults(data) {
       if(!state.urls[key]) continue; const button=document.createElement('button'); button.id=`download-${key}`; button.textContent=`↓ ${label}`; button.addEventListener('click',()=>download(state.urls[key],`${state.packageName}-${name}`)); downloads.append(button);
     }
     $('.settings-bottom').prepend(downloads); $('#status-label').textContent='Capas generadas'; $('#footer-text').textContent=`${data.paths} trazos · ${data.width} × ${data.height} px`; setView('result');
-    if($('.settings-tab[aria-selected="true"]').id==='settings-tab-color'&&!state.restoring) analyzeColorGroups();
 }
 ['#open-top','#open-rail','#open-side','#source-card'].forEach(s=>$(s).addEventListener('click',()=>input.click()));
 input.addEventListener('change',()=>{const file=input.files[0];input.value='';if(file&&confirmReplace()) loadFile(file);}); $('#generate').addEventListener('click',generate);
 $('#download-all').addEventListener('click',()=>state.urls.zip&&download(state.urls.zip,`${state.packageName}-capas.zip`));
-$$('[data-toggle]').forEach(b=>b.addEventListener('click',()=>{if(['animation','color-groups'].includes($('.tab.active').dataset.view)) setView('result'); const k=b.dataset.toggle;state.enabled[k]=!state.enabled[k];syncLayers();}));
+$$('[data-toggle]').forEach(b=>b.addEventListener('click',()=>{if($('.tab.active').dataset.view==='animation') setView('result'); const k=b.dataset.toggle;state.enabled[k]=!state.enabled[k];if(k==='strokes') $('#color-groups-strokes').checked=state.enabled.strokes;syncLayers();}));
 $$('.tab').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
 const settingsTabs=$$('.settings-tab');
 function selectSettingsTab(tab, focus=false) {
@@ -338,7 +381,6 @@ function selectSettingsTab(tab, focus=false) {
     document.getElementById(item.getAttribute('aria-controls')).hidden=!selected;
   }
   $('.settings-content').scrollTop=0;
-  if(tab.id==='settings-tab-color'&&state.result&&!colorGroups&&!colorGroupsBusy&&!state.restoring) analyzeColorGroups();
   if(focus) tab.focus();
 }
 settingsTabs.forEach((tab,index)=>{
@@ -608,12 +650,15 @@ async function openProject(file) {
         if(project.ui.highlight&&!$('#highlight-outer').disabled) {$('#highlight-outer').checked=true;renderOuterPreview();}
         if(project.colorEditor) {
           colorGroups={svg:project.colorEditor.svg,inset:project.colorEditor.inset,colors:{...project.colorEditor.colors}};
+          $('#analyze-color-groups').hidden=true;
           $('#color-groups-inset').value=String(colorGroups.inset);$('#color-groups-strokes').checked=project.colorEditor.showStrokes;$('#color-groups-above').checked=project.colorEditor.above;
           $('#color-groups-status').textContent='Colores restaurados. El ZIP conserva las capas originales.';$('#color-download-status').textContent='Color simplificado listo para descargar.';renderColorGroups();
         }
         setView(project.ui.view);
       }
       for(const key of Object.keys(state.enabled)) state.enabled[key]=project.ui.layers[key]&&Boolean(key==='original'||state.urls[key]);
+      if(project.ui.view==='color-groups') state.enabled.color=Boolean(state.urls.color);
+      $('#color-groups-strokes').checked=state.enabled.strokes;
       syncLayers();
       $('#artboard').classList.toggle('checker',project.ui.view!=='animation'&&project.ui.checker);
       syncResultBackground();

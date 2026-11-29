@@ -22,9 +22,14 @@ capa en la herramienta de destino. En VideoScribe puede hacer falta ajustar manu
 
 ## Grupos de color
 
-Después de generar las capas, abre **Grupos de color**. También puedes abrir
-**Color** en el panel derecho para preparar las descargas. Se analiza el SVG
-simplificado automáticamente: selecciona cada muestra para cambiar su color.
+Después de generar las capas, abre **Resultado** y pulsa **Grupos de color**
+para mostrar u ocultar el editor y pulsa **Analizar colores** para preparar el
+SVG simplificado. Después se muestra en Resultado cuando la capa de color está
+visible; selecciona cada muestra para cambiar su color. Las descargas están en
+**Color**, en el panel derecho.
+Pulsa la fila de un grupo para resaltar sus zonas en el dibujo; vuelve a
+pulsarla para quitar la selección. El resaltado solo aparece en la vista y no
+se incluye en los archivos exportados.
 Cada grupo se puede restaurar individualmente o puedes restaurar todos a la vez.
 La cifra de contornos incluye tanto formas separadas como huecos. El algoritmo
 agrupa tonos similares, reasigna pequeñas islas a tonos cercanos y descarta
