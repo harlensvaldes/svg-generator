@@ -7,17 +7,20 @@ let toastTimer;
 let currentJob=null;
 let outerSource=null, outerZip=null, outerPreviewUrl=null, outerTimer=null, outerRevision=0, exportedOuterWidth=null;
 let animationFrame=0, animationStarted=0, animationPaths=[], animationDuration=12000;
-let colorGroups=null, colorGroupsPreview=null, colorGroupsRequest=0;
+let colorGroups=null, colorGroupsPreview=null, colorGroupsRequest=0, colorGroupsBusy=false, colorGroupsAbort=null, colorGroupsTimer=null;
 function toast(message) { const e=$('#toast'); e.textContent=message; e.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>e.classList.remove('show'),6000); }
 function setDirty(value) {state.dirty=value;$('#project-dirty').hidden=!value;}
 function markDirty() {if(state.file&&!state.restoring){state.revision++;setDirty(true);}}
 function confirmReplace() {return !state.dirty||window.confirm('Hay cambios sin guardar. ¿Quieres reemplazar el proyecto actual?');}
 window.addEventListener('beforeunload',event=>{if(state.dirty){event.preventDefault();event.returnValue='';}});
 function revokeResults() {
-  colorGroupsRequest++; colorGroups=null;
+  colorGroupsRequest++; colorGroups=null; colorGroupsBusy=false; clearTimeout(colorGroupsTimer);
+  if(colorGroupsAbort) colorGroupsAbort.abort(); colorGroupsAbort=null;
   if(colorGroupsPreview) URL.revokeObjectURL(colorGroupsPreview); colorGroupsPreview=null;
   $('#view-color-groups').removeAttribute('src'); $('[data-view="color-groups"]').disabled=true;
-  $('#color-groups-results').hidden=true; $('#color-groups-status').textContent=''; $('#analyze-color-groups').disabled=false; $('#color-groups-inset').disabled=false;
+  $('#color-groups-results').hidden=true; $('#color-groups-status').textContent=''; $('#analyze-color-groups').hidden=true;
+  $('#color-download-status').textContent='Genera las capas para preparar las descargas.';
+  $('#download-edited-svg').disabled=true; $('#download-edited-png').disabled=true; $('#download-original-png').disabled=true;
   clearTimeout(outerTimer); outerRevision++; outerSource=null; outerZip=null; exportedOuterWidth=null;
   if(outerPreviewUrl) {URL.revokeObjectURL(outerPreviewUrl);outerPreviewUrl=null;}
   $('#highlight-outer').disabled=true; $('#highlight-outer').checked=false;
@@ -48,6 +51,7 @@ function setView(view) {
   for(const k of ['strokes','color','shadows']) state.enabled[k]=result&&Boolean(state.urls[k]);
   if(groups) state.enabled.strokes=$('#color-groups-strokes').checked&&Boolean(state.urls.strokes);
   $('#color-groups-panel').hidden=!groups; $('#view-color-groups').classList.toggle('hidden',!groups||!colorGroups);
+  $('#artboard').classList.toggle('group-color-above',groups&&$('#color-groups-above').checked);
   $('#artboard').classList.toggle('checker',result||groups); $('#view-animation').classList.toggle('hidden',!animated);
   $('#view-mask').classList.toggle('hidden',view!=='mask');
   $('#drop-zone').classList.toggle('animation-stage',animated);
@@ -58,6 +62,7 @@ function setView(view) {
   $('#open-animation-export').classList.toggle('hidden',!animated);
   $('#hand-option').classList.toggle('hidden',!animated);
   $$('.tab').forEach(t=>t.classList.toggle('active',t.dataset.view===view)); syncLayers();
+  if(groups&&!colorGroups&&!colorGroupsBusy&&!state.restoring) analyzeColorGroups();
   if(animated) {fitCanvas();setZoom(state.zoom,manualZoom);playAnimation();}
   else updateAnimationHandSize();
 }
@@ -83,54 +88,106 @@ function loadFile(file,demo=false,onLoaded=null) {
 }
 function blobUrl(data,mime) {return URL.createObjectURL(new Blob([Uint8Array.from(atob(data),c=>c.charCodeAt(0))],{type:mime}));}
 function download(url,name) {const a=document.createElement('a'); a.href=url; a.download=name; document.body.append(a); a.click(); a.remove();}
+function colorGroupsReady(ready) {
+  ready=ready&&Boolean(colorGroups)&&!colorGroupsBusy&&Number($('#color-groups-inset').value)===colorGroups.inset;
+  $('#download-edited-svg').disabled=!ready;
+  $('#download-edited-png').disabled=!ready;
+}
+function editedColorDocument() {
+  const doc=new DOMParser().parseFromString(atob(colorGroups.svg),'image/svg+xml');
+  for(const path of doc.documentElement.children) {
+    const original=path.getAttribute('fill').toLowerCase();
+    if(colorGroups.colors[original]) path.setAttribute('fill',colorGroups.colors[original]);
+  }
+  return doc;
+}
+function editedColorSvg() {return new XMLSerializer().serializeToString(editedColorDocument());}
+function updateColorGroupsPreview() {
+  if(!colorGroups) return;
+  const svg=editedColorSvg();
+  if(colorGroupsPreview) URL.revokeObjectURL(colorGroupsPreview);
+  colorGroupsPreview=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
+  $('#view-color-groups').src=colorGroupsPreview;
+  $('#view-color-groups').classList.toggle('hidden',$('.tab.active').dataset.view!=='color-groups');
+}
 function renderColorGroups() {
   if(!colorGroups) return;
-  const variant=$('#color-groups-variant').value, doc=new DOMParser().parseFromString(atob(colorGroups[variant]),'image/svg+xml');
+  const doc=new DOMParser().parseFromString(atob(colorGroups.svg),'image/svg+xml');
   const list=$('#color-groups-list'); list.replaceChildren();
   const paths=[...doc.documentElement.children]; let contours=0;
   for(const path of paths) {
-    const count=(path.getAttribute('d').match(/M\s/g)||[]).length; contours+=count;
-    const row=document.createElement('label'), check=document.createElement('input'), swatch=document.createElement('span'), text=document.createElement('span');
-    row.className='color-groups-row'; check.type='checkbox'; check.checked=true;
-    swatch.className='color-groups-swatch'; swatch.style.backgroundColor=path.getAttribute('fill');
-    text.textContent=`${path.getAttribute('fill')} · ${count.toLocaleString('es-ES')} contornos`;
-    row.append(check,swatch,text); list.append(row);
-    check.addEventListener('change',()=>{path.setAttribute('display',check.checked?'inline':'none'); updatePreview();});
+    const original=path.getAttribute('fill').toLowerCase(), count=(path.getAttribute('d').match(/M\s/g)||[]).length;
+    contours+=count;
+    const row=document.createElement('div'), picker=document.createElement('input'), text=document.createElement('span'), reset=document.createElement('button');
+    row.className='color-groups-row'; picker.type='color'; picker.value=colorGroups.colors[original]||original;
+    picker.setAttribute('aria-label',`Cambiar color ${original}`); text.className='color-groups-info';
+    text.textContent=`${original} · ${count.toLocaleString('es-ES')} contornos`;
+    reset.type='button'; reset.textContent='Restaurar'; reset.setAttribute('aria-label',`Restaurar color ${original}`);
+    const setColor=value=>{if(value===original) delete colorGroups.colors[original]; else colorGroups.colors[original]=value; picker.value=value; updateColorGroupsPreview();markDirty();};
+    picker.addEventListener('input',()=>setColor(picker.value.toLowerCase()));
+    reset.addEventListener('click',()=>setColor(original));
+    row.append(picker,text,reset);list.append(row);
   }
   $('#color-groups-stats').textContent=`${paths.length} grupos · ${contours.toLocaleString('es-ES')} contornos (incluyen huecos)`;
-  function updatePreview() {
-    if(colorGroupsPreview) URL.revokeObjectURL(colorGroupsPreview);
-    colorGroupsPreview=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(doc)],{type:'image/svg+xml'}));
-    $('#view-color-groups').src=colorGroupsPreview;
-  }
-  updatePreview(); $('#view-color-groups').classList.remove('hidden');
+  $('#color-groups-results').hidden=false; updateColorGroupsPreview(); colorGroupsReady(!colorGroupsBusy);
 }
-$('#analyze-color-groups').addEventListener('click',async()=>{
+async function analyzeColorGroups() {
   if(!state.file||!state.result) return;
-  const request=++colorGroupsRequest, sequence=state.sequence, file=state.file, form=new FormData();
-  const options=state.result.color_group_options||{fill_under_ink:$('#color-fill-under-ink').checked,smooth:$('#color-smooth').checked};
-  form.append('file',file); form.append('fill_under_ink',options.fill_under_ink); form.append('smooth',options.smooth); form.append('inset',$('#color-groups-inset').value);
-  $('#analyze-color-groups').disabled=true; $('#color-groups-inset').disabled=true; $('#color-groups-status').textContent='Analizando colores; esto puede tardar unos segundos…';
+  clearTimeout(colorGroupsTimer); if(colorGroupsAbort) colorGroupsAbort.abort();
+  const request=++colorGroupsRequest, sequence=state.sequence, file=state.file, form=new FormData(), inset=Number($('#color-groups-inset').value);
+  const options=state.result.color_group_options||{smooth:$('#color-smooth').checked};
+  form.append('file',file); form.append('smooth',options.smooth); form.append('inset',inset); form.append('simplified_only','true');
+  const controller=new AbortController(); colorGroupsAbort=controller; colorGroupsBusy=true; colorGroupsReady(false);
+  $('#analyze-color-groups').hidden=true; $('#color-groups-status').textContent='Actualizando colores…'; $('#color-download-status').textContent='Preparando color simplificado…';
   try {
-    const response=await fetch('/api/color-groups',{method:'POST',body:form}), data=await response.json();
+    const response=await fetch('/api/color-groups',{method:'POST',body:form,signal:controller.signal}), data=await response.json();
     if(!response.ok) throw new Error(typeof data.detail==='string'?data.detail:'No se pudieron analizar los colores.');
     if(request!==colorGroupsRequest||sequence!==state.sequence||file!==state.file) return;
     if(data.width!==state.width||data.height!==state.height) throw new Error('Las dimensiones del análisis no coinciden.');
-    colorGroups=data; $('#color-groups-results').hidden=false; $('#color-groups-variant').value='simplified'; $('#download-color-groups').disabled=false;
-    $('#color-groups-status').textContent=state.result.color_group_options?'Análisis listo.':'Proyecto anterior: se han utilizado los ajustes actuales de color.';
-    renderColorGroups();
-    if($('.tab.active').dataset.view!=='color-groups') $('#view-color-groups').classList.add('hidden');
-  } catch(error) {if(request===colorGroupsRequest&&sequence===state.sequence) $('#color-groups-status').textContent=error.message||'No se pudieron analizar los colores.';}
-  finally {if(request===colorGroupsRequest) {$('#analyze-color-groups').disabled=false; $('#color-groups-inset').disabled=false;}}
+    validateSvg(data.simplified,state.width,state.height,true);
+    const colors=colorGroups?.colors||{}; colorGroups={svg:data.simplified,inset,colors}; colorGroupsBusy=false;
+    $('#color-groups-status').textContent='Colores listos. El ZIP conserva las capas originales.'; $('#color-download-status').textContent='Color simplificado listo para descargar.';
+    renderColorGroups(); markDirty();
+  } catch(error) {
+    if(request===colorGroupsRequest&&sequence===state.sequence&&error.name!=='AbortError') {
+      $('#color-groups-status').textContent=error.message||'No se pudieron analizar los colores.';
+      $('#color-download-status').textContent='No se pudo preparar el color. Abre Grupos de color para reintentar.';
+      $('#analyze-color-groups').hidden=false;
+    }
+  } finally {if(request===colorGroupsRequest) {colorGroupsBusy=false;colorGroupsAbort=null;}}
+}
+$('#analyze-color-groups').addEventListener('click',analyzeColorGroups);
+$('#color-groups-inset').addEventListener('change',()=>{
+  if(!state.file||!state.result) return;
+  colorGroupsRequest++; if(colorGroupsAbort) colorGroupsAbort.abort(); colorGroupsAbort=null;
+  markDirty(); colorGroupsBusy=true; colorGroupsReady(false); $('#color-groups-status').textContent='Actualizando margen…'; $('#color-download-status').textContent='Actualizando margen…';
+  clearTimeout(colorGroupsTimer);colorGroupsTimer=setTimeout(analyzeColorGroups,300);
 });
-$('#color-groups-variant').addEventListener('change',renderColorGroups);
-$('#color-groups-inset').addEventListener('change',()=>{if(colorGroups) {$('#download-color-groups').disabled=true; $('#color-groups-status').textContent='Margen modificado: pulsa Analizar colores para aplicarlo.';}});
+$('#reset-color-groups').addEventListener('click',()=>{if(colorGroups){colorGroups.colors={};renderColorGroups();markDirty();}});
 $('#color-groups-panel').addEventListener('wheel',event=>event.stopPropagation());
-$('#color-groups-strokes').addEventListener('change',()=>{if($('.tab.active').dataset.view==='color-groups'){state.enabled.strokes=$('#color-groups-strokes').checked;syncLayers();}});
-$('#download-color-groups').addEventListener('click',()=>{
-  if(!colorGroups) return; const variant=$('#color-groups-variant').value, url=blobUrl(colorGroups[variant],'image/svg+xml');
-  download(url,`${state.packageName}-color-${variant==='actual'?'actual':'simplificado'}.svg`); setTimeout(()=>URL.revokeObjectURL(url),1000);
+$('#color-groups-strokes').addEventListener('change',()=>{if($('.tab.active').dataset.view==='color-groups'){state.enabled.strokes=$('#color-groups-strokes').checked;syncLayers();}markDirty();});
+$('#color-groups-above').addEventListener('change',()=>{$('#artboard').classList.toggle('group-color-above',$('.tab.active').dataset.view==='color-groups'&&$('#color-groups-above').checked);markDirty();});
+$('#download-edited-svg').addEventListener('click',()=>{
+  if(!colorGroups||colorGroupsBusy) return;const url=URL.createObjectURL(new Blob([editedColorSvg()],{type:'image/svg+xml'}));
+  download(url,`${state.packageName}-color-simplificado.svg`);setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
+$('#download-edited-png').addEventListener('click',async()=>{
+  if(!colorGroups||colorGroupsBusy) return;
+  const svg=editedColorSvg(), width=state.width, height=state.height, name=state.packageName, sequence=state.sequence, revision=state.revision;
+  const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'})), img=new Image();
+  try {
+    await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error('No se pudo preparar el PNG.'));img.src=url;});
+    if(sequence!==state.sequence||revision!==state.revision||colorGroupsBusy) throw new Error('El proyecto cambió mientras se preparaba el PNG.');
+    const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
+    const ctx=canvas.getContext('2d');if(!ctx) throw new Error('El navegador no pudo preparar el PNG.');
+    ctx.drawImage(img,0,0,width,height);
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+    if(!blob) throw new Error('El navegador no pudo generar el PNG.');
+    if(sequence!==state.sequence||revision!==state.revision||colorGroupsBusy) throw new Error('El proyecto cambió mientras se preparaba el PNG.');
+    const target=URL.createObjectURL(blob);download(target,`${name}-color-simplificado.png`);setTimeout(()=>URL.revokeObjectURL(target),1000);
+  } catch(error) {toast(error.message||'No se pudo generar el PNG.');} finally {URL.revokeObjectURL(url);}
+});
+$('#download-original-png').addEventListener('click',()=>{if(state.urls.colorPng) download(state.urls.colorPng,`${state.packageName}-color-original.png`);});
 function setOuterExportReady(ready) {
   $('#download-all').disabled=!ready;
   $('#save-project').disabled=!ready||!state.file;
@@ -198,6 +255,8 @@ $('#cancel-generation').addEventListener('click',()=>{
 $('#processing-dialog').addEventListener('cancel',event=>{event.preventDefault();$('#cancel-generation').click();});
 async function generate() {
   if(!state.file) return toast('Abre una imagen para comenzar.');
+  if(colorGroups&&(Object.keys(colorGroups.colors).length||colorGroups.inset!==2||Number($('#color-groups-inset').value)!==colorGroups.inset)&&
+     !window.confirm('Al generar las capas de nuevo se reemplazarán los colores editados y el margen de protección. ¿Quieres continuar?')) return;
   const sequence=++state.sequence, form=new FormData(); form.append('file',state.file);
   clearTimeout(outerTimer); outerRevision++;
   if(outerSource && exportedOuterWidth!==null) {$('#live-outer-width').value=exportedOuterWidth;$('#live-outer-value').textContent=`${Number(exportedOuterWidth).toFixed(1).replace('.',',')} px`;renderOuterPreview();setOuterExportReady(true);}
@@ -245,6 +304,8 @@ function showResults(data) {
     $('#color-layer-format').textContent=state.urls.colorPng?'PNG transparente':'SVG vectorial';
     state.packageName=data.package_name; state.urls.zip=blobUrl(data.zip,'application/zip'); $('#download-all').disabled=false; $('[data-view="result"]').disabled=false;
     $('[data-view="color-groups"]').disabled=false;
+    $('#download-original-png').disabled=!state.urls.colorPng;
+    $('#color-download-status').textContent='Abre Color o Grupos de color para preparar las descargas.';
     if(data.mask_preview_png) {state.urls.mask=blobUrl(data.mask_preview_png,'image/png');$('#view-mask').src=state.urls.mask;$('[data-view="mask"]').disabled=false;}
     prepareAnimation(atob(data.files['trazos.svg'].data)); $('[data-view="animation"]').disabled=false;
     const parsed=new DOMParser().parseFromString(atob(data.files['trazos.svg'].data),'image/svg+xml');
@@ -258,10 +319,11 @@ function showResults(data) {
       $('#outer-hint').textContent=data.outer_width_max<1?'No hay margen para ajustar el grosor sin recortar el dibujo.':outerHint();
     } else if($('#outer-width').value) $('#outer-hint').textContent='No se han detectado bordes exteriores para ajustar.';
     const downloads=document.createElement('div'); downloads.id='individual-downloads'; downloads.className='individual-downloads';
-    for(const [key,label,name] of [['strokes','Trazos SVG','trazos.svg'],['colorPng','Color PNG','color.png'],['colorSvg','Color SVG','color.svg'],['shadows','Sombras','sombras.png']]) {
+    for(const [key,label,name] of [['strokes','Trazos SVG','trazos.svg'],['shadows','Sombras','sombras.png']]) {
       if(!state.urls[key]) continue; const button=document.createElement('button'); button.id=`download-${key}`; button.textContent=`↓ ${label}`; button.addEventListener('click',()=>download(state.urls[key],`${state.packageName}-${name}`)); downloads.append(button);
     }
     $('.settings-bottom').prepend(downloads); $('#status-label').textContent='Capas generadas'; $('#footer-text').textContent=`${data.paths} trazos · ${data.width} × ${data.height} px`; setView('result');
+    if($('.settings-tab[aria-selected="true"]').id==='settings-tab-color'&&!state.restoring) analyzeColorGroups();
 }
 ['#open-top','#open-rail','#open-side','#source-card'].forEach(s=>$(s).addEventListener('click',()=>input.click()));
 input.addEventListener('change',()=>{const file=input.files[0];input.value='';if(file&&confirmReplace()) loadFile(file);}); $('#generate').addEventListener('click',generate);
@@ -276,6 +338,7 @@ function selectSettingsTab(tab, focus=false) {
     document.getElementById(item.getAttribute('aria-controls')).hidden=!selected;
   }
   $('.settings-content').scrollTop=0;
+  if(tab.id==='settings-tab-color'&&state.result&&!colorGroups&&!colorGroupsBusy&&!state.restoring) analyzeColorGroups();
   if(focus) tab.focus();
 }
 settingsTabs.forEach((tab,index)=>{
@@ -471,7 +534,7 @@ function validateProject(project) {
     else if(typeof value!=='string'||(el.tagName==='SELECT'&&![...el.options].some(o=>o.value===value))||
             (el.type==='range'&&(!Number.isFinite(Number(value))||value.trim()===''||Number(value)<Number(el.min)||Number(value)>Number(el.max)))) throw new Error('Los ajustes del proyecto no son válidos.');
   }
-  if(!['original','result','mask','animation'].includes(project.ui.view)||!['strokes','color','shadows'].includes(project.ui.settingsTab)||
+  if(!['original','result','mask','animation','color-groups'].includes(project.ui.view)||!['strokes','color','shadows'].includes(project.ui.settingsTab)||
      !Number.isFinite(project.ui.zoom)||project.ui.zoom<0.5||project.ui.zoom>2||typeof project.ui.checker!=='boolean'||typeof project.ui.highlight!=='boolean'||
      !project.ui.layers||!['original','strokes','color','shadows'].every(k=>typeof project.ui.layers[k]==='boolean')) throw new Error('La vista del proyecto no es válida.');
   StrokePresets.normalizePresetUi(project.ui);
@@ -491,17 +554,27 @@ function validateProject(project) {
     if(project.ui.view==='mask'&&!result.mask_preview_png) throw new Error('El proyecto no contiene una máscara de tinta.');
     if(!atob(result.zip).startsWith('PK\x03\x04')) throw new Error('El archivo de capas del proyecto no es válido.');
   } else if(project.ui.view!=='original') throw new Error('La vista guardada necesita capas generadas.');
+  if(project.colorEditor!=null) {
+    const editor=project.colorEditor;
+    if(!result||typeof editor.svg!=='string'||!Number.isInteger(editor.inset)||editor.inset<0||editor.inset>3||
+       !editor.colors||typeof editor.colors!=='object'||Array.isArray(editor.colors)||Object.keys(editor.colors).length>256||
+       !Object.entries(editor.colors).every(([key,value])=>/^#[0-9a-f]{6}$/.test(key)&&typeof value==='string'&&/^#[0-9a-f]{6}$/.test(value))||
+       typeof editor.showStrokes!=='boolean'||typeof editor.above!=='boolean') throw new Error('Los colores del proyecto no son válidos.');
+    validateSvg(editor.svg,result.width,result.height,true);
+  } else if(project.ui.view==='color-groups') throw new Error('El proyecto no contiene grupos de color.');
   return new File([bytes],project.source.name,{type:project.source.type});
 }
 async function saveProject() {
   if(!state.file||$('#save-project').disabled) return;
+  if(colorGroupsBusy||(colorGroups&&Number($('#color-groups-inset').value)!==colorGroups.inset)) return toast('Espera a que termine el análisis de colores antes de guardar.');
   const file=state.file, sequence=state.sequence, revision=state.revision;
   try {
     const source=await readBase64(file);
-    if(sequence!==state.sequence||revision!==state.revision||file!==state.file||$('#save-project').disabled) throw new Error('La sesión cambió; vuelve a guardar el proyecto.');
+    if(sequence!==state.sequence||revision!==state.revision||file!==state.file||$('#save-project').disabled||colorGroupsBusy) throw new Error('La sesión cambió; vuelve a guardar el proyecto.');
     const project={format:'trazo-studio',version:1,source:{name:file.name,type:file.type,data:source},options:projectOptions(),result:state.result,
-      ui:{view:$('.tab.active').dataset.view==='color-groups'?'result':$('.tab.active').dataset.view,settingsTab:$('.settings-tab[aria-selected="true"]').id.replace('settings-tab-',''),
-          layers:$('.tab.active').dataset.view==='color-groups'?{original:false,strokes:Boolean(state.urls.strokes),color:Boolean(state.urls.color),shadows:Boolean(state.urls.shadows)}:{...state.enabled},zoom:state.zoom,checker:$('#artboard').classList.contains('checker'),highlight:$('#highlight-outer').checked,
+      colorEditor:colorGroups?{svg:colorGroups.svg,inset:colorGroups.inset,colors:{...colorGroups.colors},showStrokes:$('#color-groups-strokes').checked,above:$('#color-groups-above').checked}:null,
+      ui:{view:$('.tab.active').dataset.view,settingsTab:$('.settings-tab[aria-selected="true"]').id.replace('settings-tab-',''),
+          layers:{...state.enabled},zoom:state.zoom,checker:$('#artboard').classList.contains('checker'),highlight:$('#highlight-outer').checked,
           strokePreset:$('#stroke-preset').value,advancedOpen:$('#stroke-advanced-toggle').getAttribute('aria-expanded')==='true'}};
     const blob=new Blob([JSON.stringify(project)],{type:'application/json'});
     if(blob.size>projectLimit) throw new Error('El proyecto supera el límite de 128 MB.');
@@ -533,6 +606,11 @@ async function openProject(file) {
       if(project.result) {
         showResults(project.result);
         if(project.ui.highlight&&!$('#highlight-outer').disabled) {$('#highlight-outer').checked=true;renderOuterPreview();}
+        if(project.colorEditor) {
+          colorGroups={svg:project.colorEditor.svg,inset:project.colorEditor.inset,colors:{...project.colorEditor.colors}};
+          $('#color-groups-inset').value=String(colorGroups.inset);$('#color-groups-strokes').checked=project.colorEditor.showStrokes;$('#color-groups-above').checked=project.colorEditor.above;
+          $('#color-groups-status').textContent='Colores restaurados. El ZIP conserva las capas originales.';$('#color-download-status').textContent='Color simplificado listo para descargar.';renderColorGroups();
+        }
         setView(project.ui.view);
       }
       for(const key of Object.keys(state.enabled)) state.enabled[key]=project.ui.layers[key]&&Boolean(key==='original'||state.urls[key]);

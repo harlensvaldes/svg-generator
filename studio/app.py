@@ -168,15 +168,18 @@ def demo():
     return FileResponse(ROOT / "examples/referencias/julio-cesar/julio-cesar.png", media_type="image/png")
 
 
-def _color_group_variants(data, fill_under_ink=False, smooth=False, inset=2):
+def _color_group_variants(data, fill_under_ink=False, smooth=False, inset=2, simplified_only=False):
     """Generate an independent comparison without modifying exported layers."""
     if type(inset) is not int or not 0 <= inset <= 3:
         raise ValueError("El margen debe estar entre 0 y 3 px.")
     prepared = prepare_image(data, TraceOptions())
     selection = _color_selection(prepared, "auto")
     variants = {}
-    for name, settings in (("actual", {}), ("simplified", {"merge_distance": 20, "min_component_pixels": 6,
-                                                            "merge_island_pixels": 48, "inset_pixels": inset})):
+    modes = (("simplified", {"merge_distance": 20, "min_component_pixels": 6,
+                              "merge_island_pixels": 48, "inset_pixels": inset}),)
+    if not simplified_only:
+        modes = (("actual", {}),) + modes
+    for name, settings in modes:
         # The simplified export can be drawn after the strokes. Leave the ink
         # transparent even when the general color export uses under-ink fill.
         svg, _ = color_layer(prepared, _selection=selection, fill_under_ink=fill_under_ink if name == "actual" else False,
@@ -187,13 +190,13 @@ def _color_group_variants(data, fill_under_ink=False, smooth=False, inset=2):
 
 @app.post("/api/color-groups")
 async def color_groups(file: UploadFile = File(...), fill_under_ink: bool = Form(False),
-                       smooth: bool = Form(False), inset: int = Form(2)):
+                       smooth: bool = Form(False), inset: int = Form(2), simplified_only: bool = Form(False)):
     data = await file.read(MAX_UPLOAD_BYTES + 1)
     await file.close()
     if len(data) > MAX_UPLOAD_BYTES:
         raise HTTPException(413, "La imagen supera el límite de 12 MB.")
     try:
-        return await run_in_threadpool(_color_group_variants, data, fill_under_ink, smooth, inset)
+        return await run_in_threadpool(_color_group_variants, data, fill_under_ink, smooth, inset, simplified_only)
     except (ConversionError, ValueError) as error:
         raise HTTPException(422, str(error)) from error
 

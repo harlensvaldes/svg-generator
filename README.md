@@ -54,7 +54,7 @@ Abre <http://127.0.0.1:8765>, carga un PNG/JPEG y pulsa **Generar capas**. En **
 
 - Guarda y abre proyectos `.trazo` con su imagen, ajustes y capas.
 - Usa ajustes preestablecidos, controles avanzados y la vista de máscara.
-- Compara grupos de color y descarga un SVG simplificado con margen de protección ajustable.
+- Edita grupos de color, ajusta el margen de protección y descarga el resultado simplificado en SVG o PNG.
 - Exporta una vista previa GIF o MP4 de los trazos sobre blanco.
 - Amplía el lienzo con las barras contraíbles, el modo enfoque y el zoom.
 

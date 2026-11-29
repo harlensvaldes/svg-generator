@@ -3,7 +3,10 @@ import base64
 import asyncio
 import io
 import re
+import shutil
+import subprocess
 import unittest
+from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from PIL import Image, ImageDraw
@@ -30,6 +33,13 @@ def sample():
 
 
 class ColorGroupsTests(unittest.TestCase):
+    @unittest.skipUnless(shutil.which('node'), 'Node.js no está disponible')
+    def test_color_editor_interactions(self):
+        root = Path(__file__).resolve().parent.parent
+        result = subprocess.run(['node', '--test', str(root / 'tests/color_editor.test.cjs')],
+                                cwd=root, capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
     def test_small_near_color_islands_join_neighbors_without_erasing_details(self):
         from svg_generator.color_regions import _merge_nearby_islands
         labels = np.ones((30, 40), dtype=np.uint16)
@@ -80,10 +90,19 @@ class ColorGroupsTests(unittest.TestCase):
                               color_format="both", color_smooth=True)
         before = conversion["zip"]
         upload = UploadFile(filename="sample.png", file=io.BytesIO(data))
-        result = asyncio.run(color_groups(upload, False, True, 2))
+        result = asyncio.run(color_groups(upload, False, True, 2, False))
         self.assertEqual(result["actual"], conversion["files"]["color.svg"]["data"])
         self.assertEqual(conversion["zip"], before)
         self.assertEqual(conversion["color_group_options"], {"fill_under_ink": False, "smooth": True})
+
+    def test_simplified_only_endpoint_avoids_the_unused_actual_variant(self):
+        data = sample()
+        both = _color_group_variants(data, inset=1)
+        upload = UploadFile(filename="sample.png", file=io.BytesIO(data))
+        edited = asyncio.run(color_groups(upload, False, False, 1, True))
+        self.assertNotIn("actual", edited)
+        self.assertEqual(edited["simplified"], both["simplified"])
+        self.assertEqual((edited["width"], edited["height"]), (120, 90))
 
     def test_simplified_svg_keeps_ink_transparent_for_color_drawn_after_strokes(self):
         image = Image.new("RGB", (100, 80), "white")

@@ -22,30 +22,35 @@ capa en la herramienta de destino. En VideoScribe puede hacer falta ajustar manu
 
 ## Grupos de color
 
-Después de generar las capas, abre **Grupos de color** y pulsa **Analizar colores**.
-La vista compara el SVG actual con una variante experimental que agrupa tonos
-similares y reasigna pequeñas islas a colores cercanos. Los componentes de menos
-de seis píxeles se descartan. Usa el selector para
-alternar entre ambas, las casillas para inspeccionar cada grupo y **Mostrar
-trazos** para comprobar la superposición. La cifra de contornos incluye tanto
-formas separadas como huecos.
+Después de generar las capas, abre **Grupos de color**. También puedes abrir
+**Color** en el panel derecho para preparar las descargas. Se analiza el SVG
+simplificado automáticamente: selecciona cada muestra para cambiar su color.
+Cada grupo se puede restaurar individualmente o puedes restaurar todos a la vez.
+La cifra de contornos incluye tanto formas separadas como huecos. El algoritmo
+agrupa tonos similares, reasigna pequeñas islas a tonos cercanos y descarta
+componentes de menos de seis píxeles.
 
 La variante simplificada deja libre la tinta detectada para que el color,
 al animarse después de los trazos, no los cubra. Esto se aplica aunque la opción
 general **Rellenar bajo los trazos** esté activada para la exportación de color
-habitual. Es la variante seleccionada por defecto y añade un margen de protección
+habitual. Añade un margen de protección
 de **2 px por borde** alrededor del color, tanto junto al fondo como junto a
-trazos interiores. Puedes elegir entre 0 y 3 px y volver a analizar. El margen
+trazos interiores. Puedes elegir entre 0 y 3 px; Studio recalcula la vista. El margen
 conserva el lienzo y no separa regiones de color que se tocan, pero puede borrar
 detalles finos. La detección es aproximada: comprueba la superposición y la
 animación en VideoScribe, especialmente en trazos modificados.
 
-**Descargar SVG completo** guarda la variante seleccionada con todos sus
-grupos, incluso los ocultos en la vista. La comparación no modifica el PNG,
-los trazos ni el ZIP de capas; el análisis se vuelve a ejecutar al abrir el
-proyecto. La simplificación puede perder detalles pequeños o unir tonos
-próximos, por lo que conviene comparar el resultado antes de usarlo. Comprueba
-la importación y la animación en tu versión de VideoScribe.
+Usa **Color encima de trazos** para simular su orden de aparición. En la pestaña
+**Color** puedes descargar el SVG editado o un PNG rasterizado de ese mismo SVG,
+con igual lienzo y transparencia. También puedes descargar el PNG original si
+lo incluiste al generar las capas. **Exportar capas originales** descarga el
+ZIP generado antes de editar los colores; no contiene los cambios del editor.
+
+El proyecto `.trazo` guarda el resultado simplificado, los colores elegidos y
+el margen. Al volver a generar las capas se pide confirmación si hay colores o
+un margen personalizado, ya que los grupos pueden cambiar. La simplificación
+puede perder detalles pequeños o unir tonos próximos; comprueba el resultado y
+su animación en tu versión de VideoScribe.
 
 ## Ajustes de trazos
 
