@@ -51,7 +51,10 @@ def preprocess_stroke_mask(prepared, options):
     if method == "none":
         return before, {"method": method, "added_pixels": 0, "removed_pixels": 0}
 
-    gray = np.clip(np.rint(prepared.gray), 0, 255).astype(np.uint8)
+    # Dark-ink filters must operate on the selected ink, not on unrelated
+    # dark fills, when hue rather than luminance defined the source mask.
+    gray = (np.where(before, 0, 255).astype(np.uint8) if options.ink_mode == "magenta" else
+            np.clip(np.rint(prepared.gray), 0, 255).astype(np.uint8))
     threshold = prepared.threshold
     visible = prepared.alpha > 0
     if options.ink_mode == "neutral":

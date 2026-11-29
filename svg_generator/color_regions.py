@@ -110,6 +110,13 @@ def _color_selection(prepared, background_mode):
     else:
         foreground = prepared.alpha > 0
         background_report = {"status": "kept"}
+    if getattr(prepared, "ink_mode", "all") == "magenta":
+        # In this mode black and dark gray belong to the illustration, not
+        # automatically to the drawing ink. Use the original chromatic ink
+        # mask, before any stroke-specific preprocessing, for every color
+        # export and for the protection margin.
+        line_art = prepared.mask & foreground
+        return foreground, line_art, background_report, np.zeros_like(line_art), None
     pixel_luminance = prepared.rgb @ np.array([0.299, 0.587, 0.114])
     neutral = np.ptp(prepared.rgb, axis=2) < 35
     dark_neutral = (pixel_luminance < 100) & neutral & foreground
@@ -273,12 +280,14 @@ def color_png(prepared, background_mode="auto", *, _selection=None, fill_under_i
     rgba[rgba[..., 3] == 0, :3] = 0
     stream = io.BytesIO()
     Image.fromarray(rgba).save(stream, format="PNG", optimize=True)
+    magenta = getattr(prepared, "ink_mode", "all") == "magenta"
     return stream.getvalue(), {
         "method": "reconstructed-neutral-regions-rgba-v5", **adjustments,
         "background": background_report,
         "omitted_dark_pixels": int(np.count_nonzero(line_art & foreground & (prepared.alpha > 0))),
         "reconstructed_dark_pixels": int(selection[3].sum()),
-        "line_art": "dark neutral lines omitted; interior dark and gray regions approximated; some marks or gaps may remain",
+        "line_art": ("magenta ink omitted; dark fills retained" if magenta else
+                     "dark neutral lines omitted; interior dark and gray regions approximated; some marks or gaps may remain"),
     }
 
 
@@ -293,6 +302,9 @@ def color_layer(prepared, max_colors=32, background_mode="auto", *, _selection=N
     (foreground, line_art, background_report, recovered, recovered_rgb), adjustments = _adjust_selection(prepared, selection, fill_under_ink, smooth)
     palette_input = recovered_rgb.copy() if recovered_rgb is not None else prepared.rgb.copy()
     palette_input[~foreground] = 255
+    if getattr(prepared, "ink_mode", "all") == "magenta":
+        # Excluded ink must not consume palette slots or tint adjacent colors.
+        palette_input[line_art] = 255
     indexed = Image.fromarray(palette_input, mode="RGB").quantize(
         colors=max_colors, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE
     )
@@ -354,6 +366,7 @@ def color_layer(prepared, max_colors=32, background_mode="auto", *, _selection=N
         "omitted_dark_pixels": omitted_dark_pixels,
         "reconstructed_dark_pixels": int(selection[3].sum()),
         "background": background_report,
-        "line_art": "dark neutral lines omitted; interior dark and gray regions approximated; some marks or gaps may remain",
+        "line_art": ("magenta ink omitted; dark fills retained" if getattr(prepared, "ink_mode", "all") == "magenta" else
+                     "dark neutral lines omitted; interior dark and gray regions approximated; some marks or gaps may remain"),
     }
     return "\n".join(lines) + "\n", summary

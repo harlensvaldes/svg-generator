@@ -4,7 +4,7 @@ Abre una imagen y pulsa **Generar capas** para empezar.
 
 ## Exportar una vista previa
 
-En **Animación → Exportar animación** puedes descargar una vista previa en GIF o MP4, con duración de 6, 12 o 20 segundos, resolución máxima de 320, 480 o 640 px y la mano opcional. Se utiliza el orden de los trazos de Studio, sobre fondo blanco. El GIF comienza con el dibujo iniciado y termina con una transición al color original y una breve pausa; si no hay color, termina con los trazos. La duración seleccionada incluye la transición y la pausa. El GIF se genera localmente a 10 fotogramas por segundo y puede tardar en prepararse. El MP4 contiene solo trazos, se graba en tiempo real y está disponible solo si el navegador admite su codificación; mantén la pestaña activa durante la grabación. Ninguno incluye sombras ni audio. La animación es una vista de Studio y puede diferir de la reproducción en VideoScribe.
+En **Animación → Exportar animación** puedes descargar una vista previa en GIF o MP4, con duración de 6, 12 o 20 segundos, resolución máxima de 320, 480 o 640 px y la mano opcional. Se utiliza el orden de los trazos de Studio, sobre fondo blanco. El GIF comienza con el dibujo iniciado y termina con una transición al color y una breve pausa; si analizaste los grupos utiliza la paleta y el margen editados, y si no, usa el color original. Si no hay color, termina con los trazos. La duración seleccionada incluye la transición y la pausa. El GIF se genera localmente a 10 fotogramas por segundo y puede tardar en prepararse. El MP4 contiene solo trazos, se graba en tiempo real y está disponible solo si el navegador admite su codificación; mantén la pestaña activa durante la grabación. Ninguno incluye sombras ni audio. La animación es una vista de Studio y puede diferir de la reproducción en VideoScribe.
 
 Si acabas de actualizar Studio y la exportación GIF indica que el servidor no está actualizado, guarda tu proyecto y reinicia el servidor para cargar la nueva versión del backend.
 
@@ -17,6 +17,16 @@ ejecución puede tardar en detenerse.
 La pestaña **Máscara** muestra la tinta seleccionada antes de convertirla en
 trazos. Puedes guardar el trabajo con **Guardar proyecto** y volver a abrir el
 archivo `.trazo`, incluidos la imagen, los ajustes y las capas ya generadas.
+
+Para una imagen con líneas magenta, selecciona **Trazos → Avanzado → Selección
+de tinta → Tinta magenta (tonos)** y vuelve a generar las capas. La selección
+admite variaciones de magenta sin exigir un valor RGB exacto; el SVG de trazos
+resultante es negro por defecto y la capa de color conserva los rellenos negros
+y grises. Reserva los tonos magenta para los trazos: un relleno similar puede
+confundirse con tinta y una línea de otro color no se detectará en este modo.
+El umbral y la reducción de textura oscura no se aplican a la selección magenta.
+Revisa la máscara y el color, especialmente los bordes suavizados y los detalles
+pequeños; el resultado depende de la imagen.
 La exportación descarga un ZIP convencional; descomprímelo para importar cada
 capa en la herramienta de destino. En VideoScribe puede hacer falta ajustar manualmente la escala y la posición; consulta la [prueba de importación](../examples/referencias/videoscribe-caja-comun/README.md).
 
@@ -50,6 +60,14 @@ Usa **Color encima de trazos** para simular su orden de aparición. En la pesta�
 con igual lienzo y transparencia. También puedes descargar el PNG original si
 lo incluiste al generar las capas. **Exportar capas originales** descarga el
 ZIP generado antes de editar los colores; no contiene los cambios del editor.
+En esa misma sección, **Exportar resultado editado · ZIP** reúne los trazos,
+el color simplificado en SVG y PNG con la paleta y el margen actuales y, si se
+generaron, las sombras. El ZIP original sigue disponible por separado. Para
+apreciar los cambios de margen, amplía el dibujo o desactiva **Mostrar trazos**;
+el panel dispone de un espacio propio cuando el visor es suficientemente ancho.
+La vista de animación y el GIF utilizan el color simplificado editado cuando los
+grupos están analizados; el MP4 solo contiene trazos. Si el margen se está
+actualizando, espera a que termine antes de reproducir o exportar el GIF.
 
 El proyecto `.trazo` guarda el resultado simplificado, los colores elegidos y
 el margen. Al volver a generar las capas se pide confirmación si hay colores o
@@ -84,14 +102,17 @@ volver a abrirlas y generar capas sigue disponible en la barra derecha. Usa
 Los atajos son `[` y `]` para las barras, `F` para el enfoque y `Esc` para salir
 del enfoque. El navegador recuerda el estado de las barras, pero no el modo
 enfoque; estas preferencias no se guardan en el proyecto. En pantallas estrechas
-la barra derecha empieza contraída en la primera visita y las barras se
-superponen al lienzo cuando falta espacio. El lienzo se ajusta al cambiar el
+la barra derecha empieza contraída en la primera visita. Entre 601 y 800 px las
+barras comparten el ancho con el lienzo; por debajo se superponen al dibujo al
+expandirlas. El lienzo se ajusta al cambiar el
 espacio disponible salvo que hayas elegido un zoom manual; **Ajustar** vuelve a
 activar el encuadre automático.
 
 En **Resultado**, el botón **Fondo** alterna todo el área entre blanco y el
 patrón que representa la transparencia. Usa la rueda del ratón sobre el área
 para acercar o alejar el dibujo, y **Ajustar** para restablecer el encuadre.
+Las pestañas de vistas se pueden recorrer con las flechas del teclado; Inicio y
+Fin llevan a la primera y la última vista disponibles.
 En **Animación**, la rueda también controla el zoom entre el 50 % y el encuadre
 completo; la mano se adapta al visor para que el antebrazo continúe fuera del
 borde inferior.

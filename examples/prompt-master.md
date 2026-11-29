@@ -27,3 +27,19 @@ COLOR AND FINISH: [ACABADO: black-and-white line art / flat color / simple cel s
 BACKGROUND: Isolated on a pure solid white background, no ground, no floor shadow, no floating props.
 
 STYLE AND COMPOSITION: [ESTILO: expressive animated-film illustration / detailed coloring-book art / clean vector illustration], [TONO: friendly / educational / professional / other]. Center the subject with generous white margins and keep all requested body parts or object features visible. High resolution, [FORMATO: square / portrait / landscape].
+
+
+# OPCIÓN DE TINTA MAGENTA PARA TRAZOSTUDIO
+
+Para probar la detección de tinta magenta, utiliza cualquiera de las variantes
+anteriores y **sustituye** su apartado OUTLINE por el siguiente. En COLOR o
+COLOR AND FINISH, permite rellenos oscuros y evita el magenta y los tonos
+similares en todos los rellenos, sombras y objetos. Selecciona después
+**Tinta magenta (tonos)** en TrazoStudio: el SVG de trazos se generará en negro.
+
+OUTLINE — MANDATORY: Draw every external contour and every internal drawing stroke in the same vivid solid magenta (#FF00C8, RGB 255, 0, 200), including facial, clothing and structural lines. Use smooth, clearly separated and continuous strokes, with no sketching or hatching. Reserve magenta and similar pink or purple hues exclusively for outlines: never use them in fills, highlights, shading or background. Dark and black areas intended as solid fills may remain dark; do not use dark lines in place of magenta outlines.
+
+Los generadores no garantizan el color exacto ni que todas las líneas cumplan
+el prompt. Revisa la pestaña **Máscara**: las líneas oscuras que no sean
+magenta no se detectarán en este modo, y los rellenos magenta pueden confundirse
+con tinta.

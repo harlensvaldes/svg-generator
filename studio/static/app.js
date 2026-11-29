@@ -7,8 +7,10 @@ let toastTimer;
 let currentJob=null;
 let outerSource=null, outerZip=null, outerPreviewUrl=null, outerTimer=null, outerRevision=0, exportedOuterWidth=null;
 let animationFrame=0, animationStarted=0, animationPaths=[], animationDuration=12000;
+let animationColorSnapshot=null;
 let colorGroups=null, colorGroupsPreview=null, colorGroupsRequest=0, colorGroupsBusy=false, colorGroupsAbort=null, colorGroupsTimer=null, selectedColorGroup=null;
 let colorEditorOpen=false;
+let colorPackageBusy=false;
 function toast(message) { const e=$('#toast'); e.textContent=message; e.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>e.classList.remove('show'),6000); }
 function setDirty(value) {state.dirty=value;$('#project-dirty').hidden=!value;}
 function markDirty() {if(state.file&&!state.restoring){state.revision++;setDirty(true);}}
@@ -20,9 +22,9 @@ function revokeResults() {
   if(colorGroupsAbort) colorGroupsAbort.abort(); colorGroupsAbort=null;
   if(colorGroupsPreview) URL.revokeObjectURL(colorGroupsPreview); colorGroupsPreview=null;
   $('#view-color-groups').removeAttribute('src'); colorEditorOpen=false;
-  $('#color-groups-results').hidden=true; $('#color-groups-status').textContent=''; $('#analyze-color-groups').hidden=false; $('#analyze-color-groups').textContent='Analizar colores';
+  $('#color-groups-results').hidden=true; $('#color-groups-status').textContent='Pulsa «Analizar colores» para preparar la vista editable.'; $('#analyze-color-groups').hidden=false; $('#analyze-color-groups').textContent='Analizar colores';
   $('#color-download-status').textContent='Genera las capas para preparar las descargas.';
-  $('#download-edited-svg').disabled=true; $('#download-edited-png').disabled=true; $('#download-original-png').disabled=true;
+  $('#download-edited-svg').disabled=true; $('#download-edited-png').disabled=true; $('#download-edited-zip').disabled=true; $('#download-original-png').disabled=true;
   clearTimeout(outerTimer); outerRevision++; outerSource=null; outerZip=null; exportedOuterWidth=null;
   if(outerPreviewUrl) {URL.revokeObjectURL(outerPreviewUrl);outerPreviewUrl=null;}
   $('#highlight-outer').disabled=true; $('#highlight-outer').checked=false;
@@ -30,6 +32,7 @@ function revokeResults() {
   $('#outer-hint').textContent='Activa la detección y genera las capas para ajustar y resaltar los bordes.';
   stopAnimation(); $('#view-animation').replaceChildren(); $('[data-view="animation"]').disabled=true;
   $('#animation-color').removeAttribute('src');
+  if(animationColorSnapshot) animationColorSnapshot.release(); animationColorSnapshot=null;
   $('#view-mask').removeAttribute('src'); $('[data-view="mask"]').disabled=true;
   Object.values(state.urls).forEach(URL.revokeObjectURL); state.urls={};
   state.result=null; updateThresholdLabel(); $('#texture-suggestion').hidden=true;
@@ -72,8 +75,10 @@ function setView(view) {
   $('#play-animation').classList.toggle('hidden',!animated);
   $('#open-animation-export').classList.toggle('hidden',!animated);
   $('#hand-option').classList.toggle('hidden',!animated);
-  $$('.tab').forEach(t=>t.classList.toggle('active',t.dataset.view===view)); syncLayers();
-  if(animated) {fitCanvas();setZoom(state.zoom,manualZoom);playAnimation();}
+  $$('.tab').forEach(t=>{const selected=t.dataset.view===view;t.classList.toggle('active',selected);t.setAttribute('aria-selected',String(selected));t.tabIndex=selected?0:-1;});
+  $('#drop-zone').setAttribute('aria-labelledby',`view-tab-${view}`); syncLayers();
+  fitCanvas();
+  if(animated) {setZoom(state.zoom,manualZoom);playAnimation();}
   else updateAnimationHandSize();
 }
 function loadFile(file,demo=false,onLoaded=null) {
@@ -102,6 +107,8 @@ function colorGroupsReady(ready) {
   ready=ready&&Boolean(colorGroups)&&!colorGroupsBusy&&Number($('#color-groups-inset').value)===colorGroups.inset;
   $('#download-edited-svg').disabled=!ready;
   $('#download-edited-png').disabled=!ready;
+  const zip=$('#download-edited-zip');
+  if(zip) zip.disabled=!ready||colorPackageBusy||$('#download-all').disabled;
 }
 function editedColorDocument() {
   const doc=new DOMParser().parseFromString(atob(colorGroups.svg),'image/svg+xml');
@@ -112,6 +119,26 @@ function editedColorDocument() {
   return doc;
 }
 function editedColorSvg() {return new XMLSerializer().serializeToString(editedColorDocument());}
+// Animation and GIF use an unhighlighted, independent snapshot of the visible color.
+function animationColorIsReady() {
+  return !colorGroupsBusy&&(!colorGroups||Number($('#color-groups-inset').value)===colorGroups.inset);
+}
+function animationColorUnavailableMessage() {
+  return colorGroupsBusy?'Espera a que termine la actualización del margen de protección.':'Vuelve a analizar los colores para aplicar el margen de protección.';
+}
+function snapshotAnimationColor() {
+  if(!animationColorIsReady()) throw new Error(animationColorUnavailableMessage());
+  if(!colorGroups) return {url:state.urls.color||null,release(){}};
+  const url=URL.createObjectURL(new Blob([editedColorSvg()],{type:'image/svg+xml'}));
+  return {url,release(){URL.revokeObjectURL(url);}};
+}
+function syncAnimationColor() {
+  const next=snapshotAnimationColor();
+  if(next.url) $('#animation-color').src=next.url;
+  else $('#animation-color').removeAttribute('src');
+  if(animationColorSnapshot) animationColorSnapshot.release();
+  animationColorSnapshot=next;
+}
 function updateColorGroupsPreview() {
   if(!colorGroups) return;
   const doc=editedColorDocument();
@@ -170,6 +197,7 @@ async function analyzeColorGroups() {
   const request=++colorGroupsRequest, sequence=state.sequence, file=state.file, form=new FormData(), inset=Number($('#color-groups-inset').value);
   const options=state.result.color_group_options||{smooth:$('#color-smooth').checked};
   form.append('file',file); form.append('smooth',options.smooth); form.append('inset',inset); form.append('simplified_only','true');
+  form.append('ink_mode',options.ink_mode||'all');
   const controller=new AbortController(); colorGroupsAbort=controller; colorGroupsBusy=true; colorGroupsReady(false);
   $('#color-analysis-overlay').hidden=false;
   $('#analyze-color-groups').hidden=true; $('#color-groups-status').textContent='Actualizando colores…'; $('#color-download-status').textContent='Preparando color simplificado…';
@@ -180,7 +208,7 @@ async function analyzeColorGroups() {
     if(data.width!==state.width||data.height!==state.height) throw new Error('Las dimensiones del análisis no coinciden.');
     validateSvg(data.simplified,state.width,state.height,true);
     const colors=colorGroups?.colors||{}; colorGroups={svg:data.simplified,inset,colors}; colorGroupsBusy=false;
-    $('#color-groups-status').textContent='Colores listos. El ZIP conserva las capas originales.'; $('#color-download-status').textContent='Color simplificado listo para descargar.';
+    $('#color-groups-status').textContent='Colores listos. Selecciona una fila para resaltar sus zonas.'; $('#color-download-status').textContent='Color simplificado listo para descargar o exportar con las capas.';
     renderColorGroups(); markDirty();
   } catch(error) {
     if(request===colorGroupsRequest&&sequence===state.sequence&&error.name!=='AbortError') {
@@ -206,6 +234,7 @@ function setColorEditorOpen(open) {
   $('#color-groups-panel').hidden=!active||!open;
   $('#toggle-color-editor').setAttribute('aria-expanded',String(active&&open));
   if(!open&&selectedColorGroup) {selectedColorGroup=null;renderColorGroups();}
+  fitCanvas();
 }
 $('#toggle-color-editor').addEventListener('click',()=>setColorEditorOpen(!colorEditorOpen));
 $('#close-color-editor').addEventListener('click',()=>{setColorEditorOpen(false);$('#toggle-color-editor').focus();});
@@ -219,24 +248,66 @@ $('#download-edited-svg').addEventListener('click',()=>{
 $('#download-edited-png').addEventListener('click',async()=>{
   if(!colorGroups||colorGroupsBusy) return;
   const svg=editedColorSvg(), width=state.width, height=state.height, name=state.packageName, sequence=state.sequence, revision=state.revision;
+  try {
+    const blob=await rasterizeEditedColor(svg,width,height);
+    if(sequence!==state.sequence||revision!==state.revision||colorGroupsBusy) throw new Error('El proyecto cambió mientras se preparaba el PNG.');
+    const target=URL.createObjectURL(blob);download(target,`${name}-color-simplificado.png`);setTimeout(()=>URL.revokeObjectURL(target),1000);
+  } catch(error) {toast(error.message||'No se pudo generar el PNG.');}
+});
+$('#download-original-png').addEventListener('click',()=>{if(state.urls.colorPng) download(state.urls.colorPng,`${state.packageName}-color-original.png`);});
+function editedExportSnapshot() {
+  return {sequence:state.sequence,revision:state.revision,result:state.result,groups:colorGroups,
+    inset:Number($('#color-groups-inset').value),outerRevision};
+}
+function editedExportIsCurrent(snapshot) {
+  return snapshot.sequence===state.sequence&&snapshot.revision===state.revision&&snapshot.result===state.result&&
+    snapshot.groups===colorGroups&&snapshot.inset===Number($('#color-groups-inset').value)&&
+    snapshot.inset===colorGroups?.inset&&snapshot.outerRevision===outerRevision&&!colorGroupsBusy&&!$('#download-all').disabled;
+}
+async function rasterizeEditedColor(svg,width,height) {
   const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'})), img=new Image();
   try {
     await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error('No se pudo preparar el PNG.'));img.src=url;});
-    if(sequence!==state.sequence||revision!==state.revision||colorGroupsBusy) throw new Error('El proyecto cambió mientras se preparaba el PNG.');
     const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
     const ctx=canvas.getContext('2d');if(!ctx) throw new Error('El navegador no pudo preparar el PNG.');
     ctx.drawImage(img,0,0,width,height);
     const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
     if(!blob) throw new Error('El navegador no pudo generar el PNG.');
-    if(sequence!==state.sequence||revision!==state.revision||colorGroupsBusy) throw new Error('El proyecto cambió mientras se preparaba el PNG.');
-    const target=URL.createObjectURL(blob);download(target,`${name}-color-simplificado.png`);setTimeout(()=>URL.revokeObjectURL(target),1000);
-  } catch(error) {toast(error.message||'No se pudo generar el PNG.');} finally {URL.revokeObjectURL(url);}
-});
-$('#download-original-png').addEventListener('click',()=>{if(state.urls.colorPng) download(state.urls.colorPng,`${state.packageName}-color-original.png`);});
+    return blob;
+  } finally {URL.revokeObjectURL(url);}
+}
+async function exportEditedPackage() {
+  if(!colorGroups||colorGroupsBusy||colorPackageBusy||!state.result?.zip||$('#download-all').disabled||
+      Number($('#color-groups-inset').value)!==colorGroups.inset) return;
+  const snapshot=editedExportSnapshot(),svg=editedColorSvg(),name=state.packageName;
+  colorPackageBusy=true;colorGroupsReady(true);
+  $('#color-download-status').textContent='Preparando el resultado editado…';
+  try {
+    const png=await rasterizeEditedColor(svg,state.width,state.height);
+    if(!editedExportIsCurrent(snapshot)) throw new Error('El proyecto cambió; vuelve a exportar el resultado.');
+    const form=new FormData();
+    form.append('file',new Blob([Uint8Array.from(atob(snapshot.result.zip),c=>c.charCodeAt(0))],{type:'application/zip'}),'capas.zip');
+    form.append('color_svg',new Blob([svg],{type:'image/svg+xml'}),'color.svg');
+    form.append('color_png',png,'color.png');
+    const response=await fetch('/api/export-edited',{method:'POST',body:form});
+    if(!response.ok) {
+      if(response.status===404) throw new Error('Reinicia el servidor de Studio para habilitar la exportación del resultado editado.');
+      let detail;try{detail=(await response.json()).detail;}catch{} throw new Error(typeof detail==='string'?detail:'No se pudo preparar el ZIP editado.');
+    }
+    const archive=await response.blob();
+    if(!editedExportIsCurrent(snapshot)) throw new Error('El proyecto cambió; vuelve a exportar el resultado.');
+    const url=URL.createObjectURL(archive);download(url,`${name}-resultado-editado.zip`);setTimeout(()=>URL.revokeObjectURL(url),1000);
+    $('#color-download-status').textContent='Resultado editado listo para descargar.';
+  } catch(error) {
+    if(snapshot.sequence===state.sequence) {$('#color-download-status').textContent=error.message||'No se pudo preparar el ZIP editado.';toast($('#color-download-status').textContent);}
+  } finally {colorPackageBusy=false;colorGroupsReady(true);}
+}
+$('#download-edited-zip').addEventListener('click',exportEditedPackage);
 function setOuterExportReady(ready) {
   $('#download-all').disabled=!ready;
   $('#save-project').disabled=!ready||!state.file;
   const button=$('#download-strokes'); if(button) button.disabled=!ready;
+  colorGroupsReady(true);
 }
 function renderOuterPreview() {
   if(!outerSource) return;
@@ -373,6 +444,14 @@ input.addEventListener('change',()=>{const file=input.files[0];input.value='';if
 $('#download-all').addEventListener('click',()=>state.urls.zip&&download(state.urls.zip,`${state.packageName}-capas.zip`));
 $$('[data-toggle]').forEach(b=>b.addEventListener('click',()=>{if($('.tab.active').dataset.view==='animation') setView('result'); const k=b.dataset.toggle;state.enabled[k]=!state.enabled[k];if(k==='strokes') $('#color-groups-strokes').checked=state.enabled.strokes;syncLayers();}));
 $$('.tab').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+$('.tabs').addEventListener('keydown',event=>{
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+  const tabs=$$('.tab').filter(tab=>!tab.disabled), current=tabs.indexOf(document.activeElement);
+  if(current<0) return;
+  event.preventDefault();
+  const next=event.key==='Home'?0:event.key==='End'?tabs.length-1:(current+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;
+  setView(tabs[next].dataset.view);tabs[next].focus();
+});
 const settingsTabs=$$('.settings-tab');
 function selectSettingsTab(tab, focus=false) {
   for(const item of settingsTabs) {
@@ -396,11 +475,15 @@ settingsTabs.forEach((tab,index)=>{
   });
 });
 function updateThresholdLabel() {
-  const automatic=$('#auto-threshold').checked, last=state.result;
-  $('#threshold').disabled=automatic;
-  $('#threshold-value').textContent=automatic?(last?.threshold_automatic&&Number.isInteger(last.threshold_used)?`Auto · último: ${last.threshold_used}`:'Automático'):$('#threshold').value;
+  const automatic=$('#auto-threshold').checked, magenta=$('#ink-mode').value==='magenta', last=state.result;
+  $('#threshold').disabled=automatic||magenta; $('#auto-threshold').disabled=magenta;
+  $('#threshold-magenta-help').hidden=!magenta;
+  $('#suppress-dark-texture').disabled=magenta; $('#texture-magenta-help').hidden=!magenta;
+  updateTextureSuggestion();
+  $('#threshold-value').textContent=magenta?'No se utiliza':automatic?(last?.threshold_automatic&&Number.isInteger(last.threshold_used)?`Auto · último: ${last.threshold_used}`:'Automático'):$('#threshold').value;
 }
 $('#auto-threshold').addEventListener('change',updateThresholdLabel);
+$('#ink-mode').addEventListener('change',updateThresholdLabel);
 $('#threshold').addEventListener('input',()=>{$('#threshold-value').textContent=$('#threshold').value;});
 $('#strength').addEventListener('input',()=>{$('#strength-value').textContent=`${$('#strength').value}%`;});
 $('#spacing').addEventListener('input',()=>{$('#spacing-value').textContent=`${$('#spacing').value} px`;});
@@ -461,6 +544,12 @@ function prepareAnimation(source) {
 }
 function playAnimation() {
   stopAnimation();
+  if(!animationColorIsReady()) {
+    $('#animation-color').removeAttribute('src');
+    if(animationColorSnapshot) animationColorSnapshot.release(); animationColorSnapshot=null;
+    toast(animationColorUnavailableMessage());return;
+  }
+  syncAnimationColor();
   const target=$('#view-animation');
   animationPaths=[...target.querySelectorAll('path')].map(path=>{
     path.style.visibility='hidden';
@@ -495,7 +584,7 @@ function playAnimation() {
       hand.classList.remove('hidden');
     } else hand.classList.add('hidden');
     if(now-animationStarted<animationDuration) animationFrame=requestAnimationFrame(frame);
-    else {animationFrame=0;$('#play-animation').textContent='Reproducir dibujo';if(state.urls.color) $('#artboard').classList.add('reveal-animation-color');}
+    else {animationFrame=0;$('#play-animation').textContent='Reproducir dibujo';if(animationColorSnapshot?.url) $('#artboard').classList.add('reveal-animation-color');}
   }
   animationFrame=requestAnimationFrame(frame);
 }
@@ -521,14 +610,20 @@ function updateAnimationHandSize() {
     ? `${animationHandHeight(height,zone.clientHeight,state.zoom,size)}px` : `${size*1.1}%`;
 }
 function setZoom(v, manual=false) {manualZoom=manual;const max=$('#drop-zone').classList.contains('animation-stage')?1:2;state.zoom=Math.max(.5,Math.min(max,v));$('#artboard').style.transform=`scale(${state.zoom})`;$('#zoom-label').textContent=`${Math.round(state.zoom*100)}%`;updateAnimationHandSize();}
-function fitCanvas() {const zone=$('#drop-zone'), scale=Math.min(zone.clientWidth*.92/state.width,zone.clientHeight*.90/state.height); if(scale>0){$('#artboard').style.width=`${state.width*scale}px`;$('#artboard').style.height=`${state.height*scale}px`;updateAnimationHandSize();}}
+function fitCanvas() {
+  const zone=$('#drop-zone'), docked=!$('#color-groups-panel').hidden&&zone.clientWidth>=620;
+  zone.classList.toggle('color-editor-docked',docked);
+  const availableWidth=zone.clientWidth-(docked?284:0);
+  const scale=Math.min(availableWidth*.92/state.width,zone.clientHeight*.90/state.height);
+  if(scale>0){$('#artboard').style.width=`${state.width*scale}px`;$('#artboard').style.height=`${state.height*scale}px`;updateAnimationHandSize();}
+}
 window.addEventListener('resize',()=>{if(!manualZoom||$('#drop-zone').classList.contains('animation-stage')) fitCanvas();else updateAnimationHandSize();});
 document.addEventListener('input',event=>{if(event.target.matches('input, select') && !event.target.closest('#animation-export-dialog') && event.target.id!=='file-input' && event.target.id!=='project-input') markDirty();});
 document.addEventListener('change',event=>{if(event.target.matches('input, select') && !event.target.closest('#animation-export-dialog') && event.target.id!=='file-input' && event.target.id!=='project-input') markDirty();});
 document.addEventListener('click',event=>{
   if(event.target.closest('.tab, .settings-tab, [data-toggle], #background-toggle, #zoom-out, #zoom-in, #zoom-fit')) markDirty();
 });
-function updateTextureSuggestion() {$('#texture-suggestion').hidden=!state.result?.suggest_texture_reduction||$('#suppress-dark-texture').checked;}
+function updateTextureSuggestion() {$('#texture-suggestion').hidden=$('#ink-mode').value==='magenta'||!state.result?.suggest_texture_reduction||$('#suppress-dark-texture').checked;}
 $('#suppress-dark-texture').addEventListener('change',updateTextureSuggestion);
 for(const s of ['#threshold','#auto-threshold','#ink-mode','#preprocessing','#suppress-dark-texture','#stroke-width','#outer-width','#simplify','#min-path-length','#stroke-order','#pupils','#color-format','#color-fill-under-ink','#color-smooth','#shadows','#strength','#spacing']) $(s).addEventListener('change',()=>{if(state.urls.zip) $('#footer-text').textContent='Ajustes modificados · vuelve a generar para aplicarlos';});
 
@@ -652,7 +747,7 @@ async function openProject(file) {
           colorGroups={svg:project.colorEditor.svg,inset:project.colorEditor.inset,colors:{...project.colorEditor.colors}};
           $('#analyze-color-groups').hidden=true;
           $('#color-groups-inset').value=String(colorGroups.inset);$('#color-groups-strokes').checked=project.colorEditor.showStrokes;$('#color-groups-above').checked=project.colorEditor.above;
-          $('#color-groups-status').textContent='Colores restaurados. El ZIP conserva las capas originales.';$('#color-download-status').textContent='Color simplificado listo para descargar.';renderColorGroups();
+          $('#color-groups-status').textContent='Colores restaurados. Selecciona una fila para resaltar sus zonas.';$('#color-download-status').textContent='Color simplificado listo para descargar o exportar con las capas.';renderColorGroups();
         }
         setView(project.ui.view);
       }

@@ -13,9 +13,11 @@ function animation(color = true) {
   const button = {textContent:''};
   const path = {style:{}, getTotalLength:()=>100, getPointAtLength:()=>({x:0,y:0})};
   const svg = {querySelectorAll:()=>[path], viewBox:{baseVal:{width:100,height:100}}};
-  const els = {'#artboard':artboard,'#drawing-hand':hand,'#play-animation':button,'#view-animation':svg,'#show-hand':{checked:false}};
+  const colorElement = {removeAttribute(){}};
+  const els = {'#artboard':artboard,'#drawing-hand':hand,'#play-animation':button,'#view-animation':svg,'#show-hand':{checked:false},'#animation-color':colorElement};
   const context = vm.createContext({$:(s)=>els[s], state:{urls:{color:color?'blob:color':null}},
-    animationFrame:0,animationPaths:[],animationStarted:0,animationDuration:1000,
+    animationFrame:0,animationPaths:[],animationStarted:0,animationDuration:1000,animationColorSnapshot:null,
+    animationColorIsReady:()=>true,animationColorUnavailableMessage:()=> 'Espera la actualización del margen.',syncAnimationColor(){context.animationColorSnapshot={url:context.state.urls.color,release(){}};},
     cancelAnimationFrame(){},requestAnimationFrame(f){callback=f;return 1;},performance:{now:()=>0},toast(){}});
   vm.runInContext(code,context);
   return {context, classes, frame:t=>callback(t), button};
@@ -33,4 +35,42 @@ test('el color aparece tras terminar los trazos y se oculta al reiniciar',()=>{
 test('la animación termina sin mostrar color si no existe capa',()=>{
   const a=animation(false); a.context.playAnimation(); a.frame(1000);
   assert.equal(a.classes.has('reveal-animation-color'),false);
+});
+
+test('un margen pendiente detiene la animación y descarta el color anterior',()=>{
+  const a=animation(); let released=false, notice='';
+  a.context.animationColorSnapshot={url:'blob:anterior',release(){released=true;}};
+  a.context.animationColorIsReady=()=>false; a.context.toast=value=>{notice=value;};
+  a.context.playAnimation();
+  assert.equal(released,true); assert.equal(a.context.animationColorSnapshot,null);
+  assert.match(notice,/margen/); assert.equal(a.classes.has('reveal-animation-color'),false);
+});
+
+test('la animación usa una copia limpia de la paleta y no un grupo resaltado',async()=>{
+  const originals=[{fill:'#ff8800',d:'M 1 1 Z'},{fill:'#2277cc',d:'M 2 2 Z'}];
+  class Element {
+    constructor(attrs){this.attrs={...attrs};}
+    getAttribute(name){return this.attrs[name];}
+    setAttribute(name,value){this.attrs[name]=value;}
+  }
+  class Parser {parseFromString(value){return {documentElement:{children:JSON.parse(value).map(attrs=>new Element(attrs))}};}}
+  class Serializer {serializeToString(doc){return JSON.stringify(doc.documentElement.children.map(path=>path.attrs));}}
+  const blobs=[], revoked=[];
+  const urls={createObjectURL(blob){blobs.push(blob);return `blob:${blobs.length}`;},revokeObjectURL(url){revoked.push(url);}};
+  const inset={value:'2'}, image={src:'',removeAttribute(){this.src='';}};
+  const context=vm.createContext({DOMParser:Parser,XMLSerializer:Serializer,atob,
+    Blob,URL:urls,$:s=>s==='#color-groups-inset'?inset:image,
+    state:{urls:{color:'blob:original'}},colorGroups:null,colorGroupsBusy:false,animationColorSnapshot:null,
+    selectedColorGroup:'#ff8800'});
+  const functions=source.slice(source.indexOf('function editedColorDocument()'),source.indexOf('function updateColorGroupsPreview()'));
+  vm.runInContext(functions,context);
+  let snap=context.snapshotAnimationColor();assert.equal(snap.url,'blob:original');snap.release();
+  context.colorGroups={svg:Buffer.from(JSON.stringify(originals)).toString('base64'),inset:2,colors:{'#ff8800':'#11aa22'}};
+  snap=context.snapshotAnimationColor();
+  assert.deepEqual(JSON.parse(await blobs[0].text()),[{fill:'#11aa22',d:'M 1 1 Z'},originals[1]]);
+  snap.release();assert.deepEqual(revoked,['blob:1']);
+  context.syncAnimationColor();assert.equal(image.src,'blob:2');
+  context.syncAnimationColor();assert.equal(image.src,'blob:3');assert.ok(revoked.includes('blob:2'));
+  inset.value='3';assert.throws(()=>context.snapshotAnimationColor(),/margen/);
+  inset.value='2';context.colorGroupsBusy=true;assert.throws(()=>context.snapshotAnimationColor(),/margen/);
 });

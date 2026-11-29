@@ -77,6 +77,11 @@
   const asPng = canvas => new Promise((resolve, reject) => canvas.toBlob(blob =>
     blob ? resolve(blob) : reject(new Error('No se pudo crear un fotograma.')), 'image/png'));
   function check(signal) { if (signal.aborted) throw new DOMException('Cancelado', 'AbortError'); }
+  function checkGifSnapshot(snapshot) {
+    if (snapshot.sequence !== state.sequence || snapshot.revision !== state.revision ||
+        snapshot.strokesRevision !== outerRevision || !animationColorIsReady())
+      throw new Error('El proyecto cambió durante la exportación. Vuelve a intentarlo.');
+  }
   function update(value, message) { progress.value = value; status.textContent = message; }
 
   function gifFrame(index, count, hasColor) {
@@ -180,12 +185,16 @@
     const signal = aborter.signal, type = format.value;
     const controls = [format, $('#animation-duration'), $('#animation-resolution'), $('#animation-export-hand'), $('#animation-export-start')];
     controls.forEach(element => element.disabled = true); progress.hidden = false; update(0, 'Preparando animación…');
+    let colorSnapshot = null;
     try {
-      const colorImage = type === 'gif' ? await loadColorImage(state.urls.color, signal) : null;
+      const snapshot = {sequence:state.sequence, revision:state.revision, strokesRevision:outerRevision};
+      if (type === 'gif') colorSnapshot = snapshotAnimationColor();
+      const colorImage = colorSnapshot ? await loadColorImage(colorSnapshot.url, signal) : null;
+      if (type === 'gif') checkGifSnapshot(snapshot);
       const render = renderer(Number($('#animation-resolution').value), $('#animation-export-hand').checked, colorImage);
       const seconds = Number($('#animation-duration').value);
       const blob = type === 'gif' ? await exportGif(render, seconds, signal, Boolean(colorImage)) : await exportMp4(render, seconds, signal);
-      check(signal);
+      check(signal); if (type === 'gif') checkGifSnapshot(snapshot);
       const url = URL.createObjectURL(blob);
       download(url, `${state.packageName}-animacion.${type}`);
       setTimeout(() => URL.revokeObjectURL(url), 60000);
@@ -194,6 +203,7 @@
       if (error.name === 'AbortError') {dialog.close(); toast('Exportación cancelada.');}
       else status.textContent = error.message || 'No se pudo exportar la animación.';
     } finally {
+      if (colorSnapshot) colorSnapshot.release();
       controls.forEach(element => element.disabled = false); aborter = null; progress.hidden = true;
     }
   });

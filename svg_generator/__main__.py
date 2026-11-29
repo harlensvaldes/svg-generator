@@ -66,8 +66,8 @@ def main(argv=None):
     parser.add_argument("--output", "-o", type=Path, required=True, help="SVG destination, or PNG for colors or shadows-only")
     parser.add_argument("--report", type=Path, help="Optional JSON conversion report")
     parser.add_argument("--threshold", type=int, help="Ink threshold, 0-255 (automatic by default)")
-    parser.add_argument("--ink-mode", choices=("all", "neutral"), default="all",
-                        help="Use all dark colors, or only near-neutral black and gray ink")
+    parser.add_argument("--ink-mode", choices=("all", "neutral", "magenta"), default="all",
+                        help="Select all dark colors, neutral black and gray ink, or magenta hues (threshold ignored)")
     parser.add_argument("--suppress-dark-texture", action="store_true",
                         help="Experimental: suppress marks inside broad dark-gray fills; may remove details")
     parser.add_argument("--preprocessing", choices=("none", "hysteresis", "components", "sauvola", "median", "closing", "aligned_gaps", "ridge"), default="none",

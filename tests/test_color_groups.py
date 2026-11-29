@@ -13,7 +13,7 @@ from PIL import Image, ImageDraw
 import numpy as np
 from skimage.measure import points_in_poly
 
-from fastapi import UploadFile
+from fastapi import HTTPException, UploadFile
 from studio.app import _color_group_variants, _convert, color_groups
 from svg_generator import TraceOptions
 from svg_generator.color_regions import _color_selection, color_layer
@@ -33,6 +33,13 @@ def sample():
 
 
 class ColorGroupsTests(unittest.TestCase):
+    def test_missing_magenta_explains_the_problem_in_spanish(self):
+        upload = UploadFile(filename="sample.png", file=io.BytesIO(sample()))
+        with self.assertRaises(HTTPException) as raised:
+            asyncio.run(color_groups(upload, False, False, 2, True, "magenta"))
+        self.assertEqual(raised.exception.status_code, 422)
+        self.assertIn("No se encontró tinta magenta visible", raised.exception.detail)
+
     @unittest.skipUnless(shutil.which('node'), 'Node.js no está disponible')
     def test_color_editor_interactions(self):
         root = Path(__file__).resolve().parent.parent
@@ -93,7 +100,25 @@ class ColorGroupsTests(unittest.TestCase):
         result = asyncio.run(color_groups(upload, False, True, 2, False))
         self.assertEqual(result["actual"], conversion["files"]["color.svg"]["data"])
         self.assertEqual(conversion["zip"], before)
-        self.assertEqual(conversion["color_group_options"], {"fill_under_ink": False, "smooth": True})
+        self.assertEqual(conversion["color_group_options"], {"fill_under_ink": False, "smooth": True, "ink_mode": "all"})
+
+    def test_magenta_generation_and_color_groups_share_ink_selection(self):
+        image = Image.new("RGB", (120, 90), "white")
+        draw = ImageDraw.Draw(image)
+        draw.rectangle((12, 12, 105, 78), fill="#eeaa55", outline="#ff00c8", width=5)
+        draw.rectangle((30, 30, 55, 55), fill="#202020")
+        data = io.BytesIO()
+        image.save(data, format="PNG")
+        raw = data.getvalue()
+        conversion = _convert(raw, 90, None, "trace", False, .65, 6,
+                              color_format="both", ink_mode="magenta")
+        self.assertEqual(conversion["color_group_options"]["ink_mode"], "magenta")
+        upload = UploadFile(filename="magenta.png", file=io.BytesIO(raw))
+        groups = asyncio.run(color_groups(upload, False, False, 2, False, "magenta"))
+        self.assertEqual(groups["actual"], conversion["files"]["color.svg"]["data"])
+        with Image.open(io.BytesIO(base64.b64decode(conversion["files"]["color.png"]["data"]))) as color:
+            self.assertGreater(color.convert("RGBA").getpixel((40, 40))[3], 0)
+            self.assertEqual(color.convert("RGBA").getpixel((14, 14))[3], 0)
 
     def test_simplified_only_endpoint_avoids_the_unused_actual_variant(self):
         data = sample()

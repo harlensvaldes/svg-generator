@@ -53,8 +53,8 @@ class TraceOptions:
             raise ValueError("invalid preprocessing method")
         if self.preprocessing != "none" and (self.layer != "strokes" or self.shadows_only):
             raise ValueError("preprocessing requires a drawing layer")
-        if self.ink_mode not in ("all", "neutral"):
-            raise ValueError("ink_mode must be 'all' or 'neutral'")
+        if self.ink_mode not in ("all", "neutral", "magenta"):
+            raise ValueError("ink_mode must be 'all', 'neutral' or 'magenta'")
         if self.pupils not in ("trace", "circles"):
             raise ValueError("pupils must be 'trace' or 'circles'")
         if self.layer not in ("strokes", "colors"):

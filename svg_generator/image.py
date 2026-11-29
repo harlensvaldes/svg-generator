@@ -24,6 +24,22 @@ class PreparedImage:
     alpha: np.ndarray
     rgba: np.ndarray
     threshold: int
+    ink_mode: str = "all"
+
+
+def magenta_ink_mask(composite: np.ndarray, alpha: np.ndarray) -> np.ndarray:
+    """Identify visible magenta hues, including moderately antialiased edges.
+
+    RGB differences make the hue test stable as ink blends with white, while
+    a minimum chroma prevents neutral pixels and very faint JPEG noise from
+    being classified as ink. Magenta-like artwork fills remain ambiguous and
+    should be avoided in the source palette.
+    """
+    rgb = composite.astype(np.float32)
+    red = rgb[..., 0] - rgb[..., 1]
+    blue = rgb[..., 2] - rgb[..., 1]
+    return ((alpha > 0) & (red >= 20) & (blue >= 20)
+            & (blue >= 0.30 * red) & (red >= 0.30 * blue))
 
 
 def _automatic_threshold(gray8: np.ndarray, composite: np.ndarray) -> int:
@@ -76,19 +92,28 @@ def prepare_image(image_bytes: bytes, options: TraceOptions) -> PreparedImage:
     gray = np.dot(composite, np.array([0.299, 0.587, 0.114], dtype=np.float32))
     gray8 = np.clip(np.rint(gray), 0, 255).astype(np.uint8)
     threshold = options.threshold
-    if threshold is None:
-        threshold = _automatic_threshold(gray8, composite)
-    mask = (gray8 <= threshold) & (gray8 < 255) & (alpha > 0)
-    if options.ink_mode == "neutral":
-        mask &= np.ptp(composite, axis=2) < 35
+    if options.ink_mode == "magenta":
+        # Threshold is not used to select this chromatic ink. Keep an integer
+        # internally for mask preprocessing; the report exposes it as unused.
+        threshold = 127
+        mask = magenta_ink_mask(composite, alpha)
+    else:
+        if threshold is None:
+            threshold = _automatic_threshold(gray8, composite)
+        mask = (gray8 <= threshold) & (gray8 < 255) & (alpha > 0)
+        if options.ink_mode == "neutral":
+            mask &= np.ptp(composite, axis=2) < 35
     if not np.any(mask):
+        if options.ink_mode == "magenta":
+            raise ConversionError("No visible magenta ink found; use magenta outlines on the image")
         raise ConversionError("No visible dark ink found; use a line drawing on white or transparency")
 
     # Use the same visible-on-white color space as the contrast measurement.
     colors = np.clip(np.rint(composite[mask]), 0, 255).astype(np.uint8)
     values, counts = np.unique(colors, axis=0, return_counts=True)
     dominant = values[np.argmax(counts)]
-    color = options.stroke_color or "#" + "".join(f"{int(value):02x}" for value in dominant)
+    color = options.stroke_color or ("#000000" if options.ink_mode == "magenta" else
+                                      "#" + "".join(f"{int(value):02x}" for value in dominant))
     # Compositing one ink over white changes brightness, not its hue.
     spans = np.ptp(colors.astype(np.int16), axis=1)
     chromatic = spans > 20
@@ -104,4 +129,5 @@ def prepare_image(image_bytes: bytes, options: TraceOptions) -> PreparedImage:
     height, width = mask.shape
     luminance = float(dominant @ np.array([0.299, 0.587, 0.114]))
     return PreparedImage(width, height, mask, gray, color.lower(), luminance, notices,
-                         np.clip(np.rint(composite), 0, 255).astype(np.uint8), alpha, rgba, threshold)
+                         np.clip(np.rint(composite), 0, 255).astype(np.uint8), alpha, rgba, threshold,
+                         options.ink_mode)

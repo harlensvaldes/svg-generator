@@ -60,3 +60,15 @@ test('cancelar interrumpe la carga de la capa de color',async()=>{
   controller.abort();
   await assert.rejects(pending,error=>error.name==='AbortError');
 });
+
+test('el GIF descarta resultados si cambian proyecto, trazos o margen durante la exportación',()=>{
+  const state={sequence:1,revision:2}; let ready=true;
+  const context=vm.createContext({state,outerRevision:3,animationColorIsReady:()=>ready});
+  vm.runInContext(source.slice(source.indexOf('  function checkGifSnapshot('),source.indexOf('  function update(')),context);
+  const snapshot={sequence:1,revision:2,strokesRevision:3};
+  assert.doesNotThrow(()=>context.checkGifSnapshot(snapshot));
+  state.revision++;assert.throws(()=>context.checkGifSnapshot(snapshot),/proyecto cambió/);state.revision--;
+  state.sequence++;assert.throws(()=>context.checkGifSnapshot(snapshot),/proyecto cambió/);state.sequence--;
+  context.outerRevision++;assert.throws(()=>context.checkGifSnapshot(snapshot),/proyecto cambió/);context.outerRevision--;
+  ready=false;assert.throws(()=>context.checkGifSnapshot(snapshot),/proyecto cambió/);
+});

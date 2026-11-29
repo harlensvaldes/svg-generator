@@ -27,8 +27,9 @@ TrazoStudio ayuda a creadores y docentes a preparar capas para animaciones de pi
 ## Qué puedes hacer en Studio
 
 - **Afinar el trazado:** utiliza preajustes para ilustraciones limpias, imágenes con textura o líneas finas; los controles avanzados permiten experimentar con la selección de tinta y la preparación de la máscara. Los filtros de preparación son experimentales y pueden eliminar o unir detalles.
+- **Detectar tinta magenta:** para imágenes preparadas con contornos magenta, selecciona **Trazos → Avanzado → Selección de tinta → Tinta magenta (tonos)**. El motor identifica una gama de tonos, genera trazos negros y conserva los rellenos oscuros como color.
 - **Editar grupos de color:** selecciona una fila para localizar ese tono, cámbialo y observa la composición con el color por encima de los trazos. El SVG simplificado agrupa tonos parecidos; cada grupo puede contener varias formas y huecos.
-- **Revisar la animación:** observa el recorrido de los trazos con una mano y la aparición del color original al finalizar. La vista previa es propia de Studio y puede diferir de VideoScribe.
+- **Revisar la animación:** observa el recorrido de los trazos con una mano y la aparición del color al finalizar. Si analizaste los grupos, verás el color editado; de lo contrario, el original. La vista previa es propia de Studio y puede diferir de VideoScribe.
 - **Retomar el trabajo:** guarda un proyecto `.trazo` con la imagen, los ajustes, las capas generadas y la edición de color.
 
 ## Qué obtienes
@@ -39,7 +40,7 @@ TrazoStudio ayuda a creadores y docentes a preparar capas para animaciones de pi
 | **Color** | PNG transparente o SVG relleno simplificado | Capa independiente; puede colocarse después de los trazos |
 | **Sombras** | PNG transparente o SVG de rayado | Capa opcional y experimental |
 
-Los SVG de trazos y de color simplificado y los PNG conservan el tamaño y el origen del lienzo original; las zonas sin color son transparentes. Descarga el SVG o PNG simplificado desde **Color** para incluir la paleta y el margen editados. El ZIP de **capas originales** no incluye esas ediciones.
+Los SVG de trazos y de color simplificado y los PNG conservan el tamaño y el origen del lienzo original; las zonas sin color son transparentes. Desde **Color** descarga el SVG o PNG simplificado, o usa **Exportar resultado editado · ZIP** para reunirlos con los trazos y las sombras disponibles. Incluyen la paleta y el margen editados. El ZIP de **capas originales** sigue disponible sin esas ediciones.
 
 **En VideoScribe, las capas pueden requerir un ajuste manual de escala y posición.** En una [prueba de importación](examples/referencias/videoscribe-caja-comun/README.md), el PNG apareció más pequeño incluso al usar la misma caja que el SVG. Consulta el [flujo de importación](docs/videoscribe.md) y comprueba el resultado en tu versión.
 
@@ -71,7 +72,7 @@ python3.12 -m venv .venv
 .venv/bin/python -m uvicorn studio.app:app --host 127.0.0.1 --port 8765
 ```
 
-Abre <http://127.0.0.1:8765>, carga una imagen y pulsa **Generar capas**. En **Resultado → Grupos de color** pulsa **Analizar colores** para comenzar a editar la paleta. En **Animación** puedes reproducir el trazado y exportar una vista previa sobre blanco: el GIF termina con el color original; el MP4 contiene los trazos. Ninguno incluye sombras.
+Abre <http://127.0.0.1:8765>, carga una imagen y pulsa **Generar capas**. En **Resultado → Grupos de color** pulsa **Analizar colores** para comenzar a editar la paleta. En **Animación** puedes reproducir el trazado y exportar una vista previa sobre blanco: el GIF termina con el color editado si hay grupos analizados, o el original en caso contrario; el MP4 contiene los trazos. Ninguno incluye sombras.
 
 Consulta la [guía de Studio](docs/guia-studio.md) para los controles, formatos, atajos y limitaciones de exportación.
 
@@ -83,6 +84,9 @@ python -m svg_generator imagen.png -o trazos.svg --layer strokes --threshold 55
 
 # Trazos con reducción experimental de rellenos grises oscuros
 python -m svg_generator imagen.png -o trazos.svg --threshold 90 --ink-mode neutral --suppress-dark-texture
+
+# Trazos a partir de contornos magenta
+python -m svg_generator imagen.png -o trazos.svg --ink-mode magenta
 
 # Capa de color
 python -m svg_generator imagen.png -o color.png --layer colors
@@ -120,6 +124,8 @@ La [plantilla de prompt](examples/prompt-master.md) ofrece dos variantes:
 
 Ambas solicitan tinta negra pura y rellenos que se distingan de ella. Los generadores de imágenes pueden añadir píxeles intermedios en los bordes o no seguir exactamente el prompt, por lo que conviene revisar la imagen y la máscara antes de exportar. Los detalles finos y las sombras de color pueden dificultar el trazado.
 
+Como alternativa, la plantilla incluye una **opción de tinta magenta**: reserva el magenta para todos los trazos y no lo uses en los rellenos. Este modo puede conservar rellenos negros y grises, pero no convierte en trazos las líneas oscuras que no sean magenta; revisa la máscara y los bordes del color.
+
 Referencias generadas: [león básico](examples/referencias/leon-variantes/leon-basico.png), [león avanzado](examples/referencias/leon-variantes/leon-avanzado.png) y [T. rex](examples/referencias/trex/trex.png).
 
 ## Limitaciones conocidas
@@ -128,7 +134,7 @@ Referencias generadas: [león básico](examples/referencias/leon-variantes/leon-
 - Las líneas finas y las texturas de lápiz pueden fragmentarse.
 - La capa de color puede dejar huecos o bordes oscuros junto al contorno. El relleno bajo trazos y el suavizado son opcionales y experimentales: pueden introducir artefactos.
 - Las sombras y la detección de bordes exteriores son experimentales.
-- La animación de Studio utiliza la capa de color original; los cambios de la paleta se incluyen en las descargas simplificadas, no en la animación ni en el ZIP original.
+- La animación y el GIF muestran el color simplificado editado si se han analizado los grupos; el MP4 solo incluye trazos. El ZIP original no incluye los cambios de la paleta.
 - **Compatibilidad con VideoScribe:** el SVG se ha diseñado para esa herramienta, pero la importación y la animación deben comprobarse en tu versión. Una vista correcta no demuestra por sí sola que anime bien.
 
 ## Estado del proyecto

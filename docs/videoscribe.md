@@ -5,6 +5,9 @@ opciones pueden cambiar según la versión. En una [prueba visual con un cuadrad
 el PNG se importó más pequeño que el SVG; el SVG de color se mostró del tamaño
 de su selección. La prueba no garantiza la alineación ni la animación de todas
 las ilustraciones.
+En una prueba posterior comunicada por el usuario con el SVG simplificado, la
+alineación fue casi perfecta y solo requirió un ajuste de tamaño aproximado de
+dos píxeles. El resultado puede variar con la imagen y la versión de VideoScribe.
 
 ## Preparar las capas
 
@@ -12,9 +15,10 @@ las ilustraciones.
    revisa los trazos y, en **Grupos de color**, pulsa **Analizar colores**.
 2. Comprueba el margen y activa **Color encima de trazos** para simular el
    orden. Ajusta los colores si lo deseas.
-3. Descarga el **SVG simplificado** desde la sección **Color**. Descarga también
-   las capas originales y extrae el SVG de trazos del ZIP. El ZIP no contiene
-   los cambios del editor de color.
+3. En la sección **Color**, pulsa **Exportar resultado editado · ZIP** y
+   extrae el SVG de trazos y el SVG de color simplificado. El paquete incluye
+   la paleta y el margen elegidos. También puedes descargar los archivos por
+   separado; **Exportar capas originales** conserva las capas sin esas ediciones.
 
 ## Importar y comprobar
 

@@ -30,6 +30,7 @@ test('request options reflect the controls at generation time', () => {
   const automatic = strokeRequestValues({...values, 'auto-threshold':true});
   assert.equal('threshold' in automatic, false);
   assert.equal(automatic.width, '2');
+  assert.equal(strokeRequestValues({...values, 'ink-mode':'magenta'}).ink_mode, 'magenta');
 });
 
 test('project UI defaults old projects to custom and preserves new state', () => {

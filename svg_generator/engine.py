@@ -122,11 +122,13 @@ def convert_image(image_bytes: bytes, options: TraceOptions | None = None, *, _p
         if options.color_format == "png":
             png, color_report = color_png(prepared, options.color_background, _selection=_color_selection, fill_under_ink=options.color_fill_under_ink, smooth=options.color_smooth)
             svg = ""
-            color_warnings = ["Dark neutral outlines are omitted from the PNG."]
+            color_warnings = ["Magenta outlines are omitted from the PNG." if prepared.ink_mode == "magenta" else
+                              "Dark neutral outlines are omitted from the PNG."]
         else:
             svg, color_report = color_layer(prepared, options.color_count, options.color_background, _selection=_color_selection, fill_under_ink=options.color_fill_under_ink, smooth=options.color_smooth)
             png = None
-            color_warnings = ["Color regions are quantized; dark neutral outlines are omitted."]
+            color_warnings = ["Color regions are quantized; magenta outlines are omitted." if prepared.ink_mode == "magenta" else
+                              "Color regions are quantized; dark neutral outlines are omitted."]
         if color_report["reconstructed_dark_pixels"]:
             color_warnings.append("Dense dark areas were reconstructed approximately; inspect the color layer.")
         if color_report["background"]["status"] == "undetected":
@@ -159,7 +161,8 @@ def convert_image(image_bytes: bytes, options: TraceOptions | None = None, *, _p
         tracing_image = replace(prepared, mask=processed_mask)
     if options.pupils == "circles" and not options.shadows_only:
         pupil_result = reconstruct_pupils(tracing_image)
-        if not pupil_result.strokes and options.threshold is None and options.preprocessing == "none":
+        if (not pupil_result.strokes and options.threshold is None and options.preprocessing == "none"
+                and options.ink_mode != "magenta"):
             # Eye context can disappear at a conservative auto threshold. Use
             # the global mask only to find pupils; do not reintroduce its fill.
             gray8 = np.clip(np.rint(prepared.gray), 0, 255).astype(np.uint8)
@@ -173,7 +176,7 @@ def convert_image(image_bytes: bytes, options: TraceOptions | None = None, *, _p
                 pupil_result = replace(fallback, mask=tracing_image.mask & ~removed)
         tracing_image = replace(tracing_image, mask=pupil_result.mask)
     texture_pixels_removed = 0
-    if options.suppress_dark_texture:
+    if options.suppress_dark_texture and options.ink_mode != "magenta":
         filtered_mask, texture_pixels_removed = suppress_dark_fill_texture(tracing_image)
         tracing_image = replace(tracing_image, mask=filtered_mask)
     if _diagnostic is not None and not options.shadows_only:
@@ -212,6 +215,10 @@ def convert_image(image_bytes: bytes, options: TraceOptions | None = None, *, _p
     strokes = tuple(replace(s, identifier=f"stroke-{i:04d}") for i, s in enumerate(strokes, 1))
     ordered_trace_strokes = strokes
     notices = list(prepared.warnings)
+    if options.ink_mode == "magenta" and options.suppress_dark_texture:
+        notices.append("Dark texture suppression is ignored for magenta ink selection.")
+    if options.ink_mode == "magenta" and options.pupils == "circles":
+        notices.append("Circular pupil detection uses magenta ink only; dark filled pupils may not be detected.")
     if options.min_path_length:
         notices.append("Short stroke filtering may remove intentional details; inspect the result.")
     if options.preprocessing != "none":
@@ -251,11 +258,11 @@ def convert_image(image_bytes: bytes, options: TraceOptions | None = None, *, _p
         "output_mode": "shadows_only" if options.shadows_only else "drawing_and_shadows" if options.shadows else "drawing",
         "source_sha256": hashlib.sha256(image_bytes).hexdigest(),
         "width": prepared.width, "height": prepared.height,
-        "ink_pixels": int(prepared.mask.sum()), "threshold_used": prepared.threshold, "path_count": len(strokes),
+        "ink_pixels": int(prepared.mask.sum()), "threshold_used": None if options.ink_mode == "magenta" else prepared.threshold, "path_count": len(strokes),
         "preprocessing": preprocessing_report,
         "duplicate_paths_removed": duplicates_removed,
         "short_paths_removed": short_paths_removed,
-        "dark_texture": {"enabled": options.suppress_dark_texture, "removed_ink_pixels": texture_pixels_removed},
+        "dark_texture": {"enabled": options.suppress_dark_texture, "applied": options.suppress_dark_texture and options.ink_mode != "magenta", "removed_ink_pixels": texture_pixels_removed},
         "drawing_path_count": drawing_path_count, "shadow_path_count": len(shadow_strokes),
         "pupils": pupil_result.report if pupil_result is not None else None,
         "outer_strokes": outline_report,

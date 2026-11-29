@@ -38,6 +38,13 @@ app = FastAPI(title="Trazo Studio", docs_url=None, redoc_url=None)
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
 
+def _studio_error(error):
+    message = str(error)
+    if message == "No visible magenta ink found; use magenta outlines on the image":
+        return "No se encontró tinta magenta visible. Utiliza una imagen con trazos magenta."
+    return message
+
+
 @app.get("/api/animation/gif")
 def animation_gif_status():
     return {"available": True}
@@ -158,6 +165,129 @@ async def update_outer_width(file: UploadFile = File(...), width: float = Form(.
         raise HTTPException(422, str(error)) from error
 
 
+def _export_canvas(svg):
+    """Read a bounded, integer-sized SVG canvas without expanding XML entities."""
+    try:
+        text = svg.decode("utf-8")
+        if "<!" in text or "\x00" in text:
+            raise ValueError
+        root = ElementTree.fromstring(text)
+        view = root.get("viewBox", "").split()
+        if root.tag != "{http://www.w3.org/2000/svg}svg" or len(view) != 4:
+            raise ValueError
+        x, y, width, height = (float(value) for value in view)
+        if (x != 0 or y != 0 or not math.isfinite(width) or not math.isfinite(height)
+                or not width.is_integer() or not height.is_integer() or width < 1 or height < 1
+                or width * height > 16000000):
+            raise ValueError
+        for attr, expected in (("width", width), ("height", height)):
+            match = re.fullmatch(r"([0-9]+(?:\.[0-9]+)?)(?:px)?", root.get(attr, ""))
+            if not match or float(match.group(1)) != expected:
+                raise ValueError
+        return root, (int(width), int(height))
+    except (ElementTree.ParseError, TypeError, ValueError, OverflowError, UnicodeDecodeError) as error:
+        raise ValueError("El lienzo SVG no es válido.") from error
+
+
+def _validate_export_strokes(svg):
+    root, dimensions = _export_canvas(svg)
+    if set(root.attrib) - {"version", "width", "height", "viewBox"}:
+        raise ValueError("El SVG de trazos contiene atributos no admitidos.")
+    allowed = {"id", "data-outline", "d", "fill", "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin"}
+    for path in root:
+        try:
+            width = float(path.get("stroke-width", ""))
+        except ValueError as error:
+            raise ValueError("El grosor de trazo no es válido.") from error
+        if (path.tag != "{http://www.w3.org/2000/svg}path" or len(path)
+                or set(path.attrib) - allowed or not math.isfinite(width) or width <= 0
+                or not re.fullmatch(r"[MLCAZmlcaz0-9.,eE+\-\s]+", path.get("d", ""))
+                or path.get("fill") != "none"
+                or not re.fullmatch(r"#[0-9a-fA-F]{6}", path.get("stroke", ""))
+                or any(path.get(name, "round") != "round" for name in ("stroke-linecap", "stroke-linejoin"))):
+            raise ValueError("El SVG de trazos contiene elementos no admitidos.")
+    return dimensions
+
+
+def _validate_edited_color_svg(svg, canvas):
+    root, dimensions = _export_canvas(svg)
+    if dimensions != canvas:
+        raise ValueError("Las dimensiones de las capas no coinciden.")
+    if set(root.attrib) - {"version", "width", "height", "viewBox"}:
+        raise ValueError("El SVG de color contiene atributos no admitidos.")
+    allowed = {"id", "d", "fill", "fill-rule", "stroke"}
+    for path in root:
+        if (path.tag != "{http://www.w3.org/2000/svg}path" or len(path)
+                or set(path.attrib) - allowed
+                or not re.fullmatch(r"[MLCAZmlcaz0-9.,eE+\-\s]+", path.get("d", ""))
+                or not re.fullmatch(r"#[0-9a-fA-F]{6}", path.get("fill", ""))
+                or path.get("stroke") != "none"
+                or path.get("fill-rule", "evenodd") != "evenodd"):
+            raise ValueError("El SVG de color contiene trazados no admitidos.")
+
+
+def _export_edited(archive_bytes, color_svg, color_png):
+    """Create a separate archive, preserving original strokes and shadows."""
+    try:
+        with zipfile.ZipFile(io.BytesIO(archive_bytes)) as source:
+            infos = source.infolist()
+            names = [entry.filename for entry in infos]
+            if (len(names) != len(set(names)) or len(infos) > 4
+                    or sum(entry.file_size for entry in infos) > MAX_ARCHIVE_BYTES):
+                raise ValueError("El archivo de capas no es válido.")
+            legacy = {"trazos.svg", "color.png", "color.svg", "sombras.png"}
+            if "trazos.svg" in names and set(names) <= legacy:
+                stroke_name, shadow_name = "trazos.svg", "sombras.png"
+                svg_name, png_name = "color-simplificado.svg", "color-simplificado.png"
+            else:
+                candidates = [name for name in names if name.endswith("-trazos.svg")]
+                match = re.fullmatch(r"([a-z0-9]+(?:-[a-z0-9]+)*)/\1-trazos\.svg", candidates[0] if len(candidates) == 1 else "")
+                if not match:
+                    raise ValueError("El archivo de capas no es válido.")
+                base = match.group(1)
+                stroke_name, shadow_name = f"{base}/{base}-trazos.svg", f"{base}/{base}-sombras.png"
+                allowed = {stroke_name, shadow_name, f"{base}/{base}-color.png", f"{base}/{base}-color.svg"}
+                if not set(names) <= allowed:
+                    raise ValueError("El archivo de capas no es válido.")
+                svg_name, png_name = f"{base}/{base}-color-simplificado.svg", f"{base}/{base}-color-simplificado.png"
+            strokes = source.read(stroke_name)
+            shadows = source.read(shadow_name) if shadow_name in names else None
+        canvas = _validate_export_strokes(strokes)
+        _validate_edited_color_svg(color_svg, canvas)
+        with Image.open(io.BytesIO(color_png)) as image:
+            if image.format != "PNG" or image.size != canvas:
+                raise ValueError("El PNG de color no coincide con el lienzo.")
+            image.load()
+        output = io.BytesIO()
+        with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as target:
+            target.writestr(stroke_name, strokes)
+            target.writestr(svg_name, color_svg)
+            target.writestr(png_name, color_png)
+            if shadows is not None:
+                target.writestr(shadow_name, shadows)
+        return output.getvalue()
+    except (zipfile.BadZipFile, ElementTree.ParseError, KeyError, RuntimeError, OSError, Image.DecompressionBombError) as error:
+        raise ValueError("No se ha podido preparar el archivo de capas editadas.") from error
+
+
+@app.post("/api/export-edited")
+async def export_edited(file: UploadFile = File(...), color_svg: UploadFile = File(...),
+                        color_png: UploadFile = File(...)):
+    uploads = (file, color_svg, color_png)
+    try:
+        parts = [await upload.read(MAX_ARCHIVE_BYTES + 1) for upload in uploads]
+        if any(len(part) > MAX_ARCHIVE_BYTES for part in parts) or sum(map(len, parts)) > MAX_ARCHIVE_BYTES:
+            raise HTTPException(413, "Las capas superan el tamaño permitido.")
+        try:
+            archive = await run_in_threadpool(_export_edited, *parts)
+        except ValueError as error:
+            raise HTTPException(422, str(error)) from error
+        return Response(archive, media_type="application/zip")
+    finally:
+        for upload in uploads:
+            await upload.close()
+
+
 @app.get("/")
 def index():
     return FileResponse(STATIC / "index.html", headers={"Cache-Control": "no-cache"})
@@ -168,11 +298,11 @@ def demo():
     return FileResponse(ROOT / "examples/referencias/julio-cesar/julio-cesar.png", media_type="image/png")
 
 
-def _color_group_variants(data, fill_under_ink=False, smooth=False, inset=2, simplified_only=False):
+def _color_group_variants(data, fill_under_ink=False, smooth=False, inset=2, simplified_only=False, ink_mode="all"):
     """Generate an independent comparison without modifying exported layers."""
     if type(inset) is not int or not 0 <= inset <= 3:
         raise ValueError("El margen debe estar entre 0 y 3 px.")
-    prepared = prepare_image(data, TraceOptions())
+    prepared = prepare_image(data, TraceOptions(ink_mode=ink_mode))
     selection = _color_selection(prepared, "auto")
     variants = {}
     modes = (("simplified", {"merge_distance": 20, "min_component_pixels": 6,
@@ -190,15 +320,16 @@ def _color_group_variants(data, fill_under_ink=False, smooth=False, inset=2, sim
 
 @app.post("/api/color-groups")
 async def color_groups(file: UploadFile = File(...), fill_under_ink: bool = Form(False),
-                       smooth: bool = Form(False), inset: int = Form(2), simplified_only: bool = Form(False)):
+                       smooth: bool = Form(False), inset: int = Form(2), simplified_only: bool = Form(False),
+                       ink_mode: Annotated[str, Form()] = "all"):
     data = await file.read(MAX_UPLOAD_BYTES + 1)
     await file.close()
     if len(data) > MAX_UPLOAD_BYTES:
         raise HTTPException(413, "La imagen supera el límite de 12 MB.")
     try:
-        return await run_in_threadpool(_color_group_variants, data, fill_under_ink, smooth, inset, simplified_only)
+        return await run_in_threadpool(_color_group_variants, data, fill_under_ink, smooth, inset, simplified_only, ink_mode)
     except (ConversionError, ValueError) as error:
-        raise HTTPException(422, str(error)) from error
+        raise HTTPException(422, _studio_error(error)) from error
 
 
 def _convert(data, threshold, width, pupils, shadows, strength, spacing, simplify=0.65, progress=None, ink_mode="all", outer_width=None, filename=None, color_format="png", suppress_dark_texture=False, preprocessing="none", min_path_length=0.0, color_canvas="full", stroke_order="proximity", color_fill_under_ink=False, color_smooth=False):
@@ -246,7 +377,7 @@ def _convert(data, threshold, width, pupils, shadows, strength, spacing, simplif
     for fmt in ("png", "svg"):
         if color_format not in (fmt, "both"):
             continue
-        color = convert_image(data, TraceOptions(layer="colors", color_format=fmt, color_fill_under_ink=color_fill_under_ink, color_smooth=color_smooth), _prepared=prepared, _progress=measured_progress,
+        color = convert_image(data, TraceOptions(layer="colors", color_format=fmt, color_fill_under_ink=color_fill_under_ink, color_smooth=color_smooth, ink_mode=ink_mode), _prepared=prepared, _progress=measured_progress,
                               _color_selection=shared_color_selection)
         payload = color.png if fmt == "png" else color.svg.encode("utf-8")
         if fmt == "png":
@@ -285,7 +416,7 @@ def _convert(data, threshold, width, pupils, shadows, strength, spacing, simplif
         "mask_preview_png": mask_preview,
         "color_export_png": base64.b64encode(export_color_png).decode("ascii") if export_color_png else None,
         "color_png_bounds": color_bounds, "color_canvas": "full",
-        "color_group_options": {"fill_under_ink": color_fill_under_ink, "smooth": color_smooth},
+        "color_group_options": {"fill_under_ink": color_fill_under_ink, "smooth": color_smooth, "ink_mode": ink_mode},
         "timings_ms": {**{name: round(value, 3) for name, value in timings.items()}, "total": round((perf_counter() - timing_started) * 1000, 3)},
         "zip": base64.b64encode(archive.getvalue()).decode("ascii"),
     }
@@ -311,7 +442,7 @@ def _run_job(job_id, data, options):
             JOBS[job_id].update(status="cancelled", updated=monotonic())
     except Exception as error:
         with JOB_LOCK:
-            JOBS[job_id].update(status="failed", error=str(error), updated=monotonic())
+            JOBS[job_id].update(status="failed", error=_studio_error(error), updated=monotonic())
 
 
 @app.post("/api/jobs")
@@ -392,4 +523,4 @@ async def convert(file: UploadFile = File(...), threshold: int | None = Form(Non
     try:
         return await run_in_threadpool(_convert, data, threshold, width, pupils, shadows, strength, spacing, simplify, None, ink_mode, outer_width, file.filename, color_format, suppress_dark_texture, preprocessing, min_path_length, color_canvas, stroke_order, color_fill_under_ink, color_smooth)
     except (ConversionError, ValueError) as error:
-        raise HTTPException(422, str(error)) from error
+        raise HTTPException(422, _studio_error(error)) from error

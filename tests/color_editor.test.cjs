@@ -99,9 +99,9 @@ test('Resultado muestra el color simplificado respetando la visibilidad de la ca
 
 test('la vista antigua de grupos abre Resultado con el editor visible',()=>{
   const elements={};const element=name=>elements[name]??=(new FakeElement());
-  const tabs=['original','result','mask','animation'].map(view=>({dataset:{view},classList:{toggle(){}}}));
+  const tabs=['original','result','mask','animation'].map(view=>({dataset:{view},classList:{toggle(){}},setAttribute(){}}));
   const context=vm.createContext({state:{enabled:{},urls:{color:'c',strokes:'s'},restoring:true},colorEditorOpen:false,colorGroups:{},colorGroupsBusy:false,
-    $:element,$$:()=>tabs,stopAnimation(){},syncResultBackground(){},syncLayers(){},updateAnimationHandSize(){},analyzeColorGroups(){}});
+    $:element,$$:()=>tabs,stopAnimation(){},syncResultBackground(){},syncLayers(){},updateAnimationHandSize(){},fitCanvas(){},analyzeColorGroups(){}});
   vm.runInContext(source.slice(source.indexOf('function setView('),source.indexOf('function loadFile(')),context);
   context.setView('color-groups');
   assert.equal(context.colorEditorOpen,true);assert.equal(element('#color-groups-panel').hidden,false);
@@ -113,7 +113,7 @@ test('abrir y cerrar el editor conserva Resultado y elimina el resaltado tempora
   const elements={};const element=name=>elements[name]??=(new FakeElement());
   let renders=0;
   const context=vm.createContext({colorEditorOpen:false,selectedColorGroup:'#ff8800',colorGroups:{},colorGroupsBusy:false,
-    $:s=>s==='.tab.active'?{dataset:{view:'result'}}:element(s),renderColorGroups:()=>renders++,analyzeColorGroups(){}});
+    $:s=>s==='.tab.active'?{dataset:{view:'result'}}:element(s),renderColorGroups:()=>renders++,fitCanvas(){},analyzeColorGroups(){}});
   vm.runInContext(source.slice(source.indexOf('function setColorEditorOpen('),source.indexOf("$('#toggle-color-editor').addEventListener")),context);
   context.setColorEditorOpen(true);assert.equal(element('#color-groups-panel').hidden,false);
   assert.equal(element('#toggle-color-editor').attributes['aria-expanded'],'true');
@@ -129,7 +129,7 @@ test('el análisis inicial solo comienza al pulsar Analizar colores',()=>{
     colorEditorOpen:false,selectedColorGroup:null,colorGroups:null,colorGroupsBusy:false,
     $:s=>s==='.tab.active'?{dataset:{view:'result'}}:element(s),$$:()=>[],
     analyzeColorGroups:()=>analyses++,renderColorGroups(){},markDirty(){},stopAnimation(){},
-    syncResultBackground(){},syncLayers(){},updateAnimationHandSize(){}});
+    syncResultBackground(){},syncLayers(){},updateAnimationHandSize(){},fitCanvas(){}});
   vm.runInContext(source.slice(source.indexOf('function setView('),source.indexOf('function loadFile(')),context);
   vm.runInContext(source.slice(source.indexOf('function setColorEditorOpen('),source.indexOf("$('#toggle-color-editor').addEventListener")),context);
   vm.runInContext(source.slice(source.indexOf("$('#analyze-color-groups').addEventListener"),source.indexOf("$('#reset-color-groups').addEventListener")),context);
@@ -161,6 +161,42 @@ test('el indicador permanece visible hasta terminar el análisis más reciente y
   pending[2].reject(new Error('Error de prueba'));await failed;
   assert.equal(element('#color-analysis-overlay').hidden,true);
   assert.equal(element('#analyze-color-groups').hidden,false);
+});
+
+test('el análisis usa la tinta de las capas generadas y conserva compatibilidad con proyectos antiguos',async()=>{
+  const elements={};const element=name=>elements[name]??=(new FakeElement());
+  element('#color-groups-inset').value='2';
+  const submissions=[];
+  class FakeFormData {constructor(){this.values={};}append(key,value){this.values[key]=value;}}
+  const context=vm.createContext({state:{file:{},result:{color_group_options:{smooth:false,ink_mode:'magenta'}},sequence:1,width:100,height:80},
+    colorGroups:null,colorGroupsRequest:0,colorGroupsBusy:false,colorGroupsAbort:null,colorGroupsTimer:null,
+    $:element,FormData:FakeFormData,AbortController,clearTimeout(){},colorGroupsReady(){},validateSvg(){},renderColorGroups(){},markDirty(){},
+    fetch:async(_url,options)=>{submissions.push(options.body.values);return {ok:true,json:async()=>({width:100,height:80,simplified:'svg'})};}});
+  vm.runInContext(source.slice(source.indexOf('async function analyzeColorGroups()'),source.indexOf("$('#analyze-color-groups').addEventListener")),context);
+  await context.analyzeColorGroups();assert.equal(submissions[0].ink_mode,'magenta');
+  context.state.result.color_group_options={smooth:false};
+  await context.analyzeColorGroups();assert.equal(submissions[1].ink_mode,'all');
+});
+
+test('el modo magenta desactiva temporalmente el umbral y restaura sus ajustes al salir',()=>{
+  const elements={'#ink-mode':{value:'neutral'},'#auto-threshold':{checked:true},'#threshold':{value:'90'},
+    '#threshold-value':{},'#threshold-magenta-help':{},'#suppress-dark-texture':{checked:true},'#texture-magenta-help':{}};
+  const context=vm.createContext({state:{result:null},$:name=>elements[name],updateTextureSuggestion(){}});
+  vm.runInContext(source.slice(source.indexOf('function updateThresholdLabel()'),source.indexOf("$('#auto-threshold').addEventListener")),context);
+  context.updateThresholdLabel();assert.equal(elements['#threshold'].disabled,true);
+  assert.equal(elements['#auto-threshold'].disabled,false);assert.equal(elements['#threshold-value'].textContent,'Automático');
+  elements['#ink-mode'].value='magenta';context.updateThresholdLabel();
+  assert.equal(elements['#threshold'].disabled,true);assert.equal(elements['#auto-threshold'].disabled,true);
+  assert.equal(elements['#auto-threshold'].checked,true);assert.equal(elements['#threshold-magenta-help'].hidden,false);
+  assert.equal(elements['#suppress-dark-texture'].disabled,true);assert.equal(elements['#suppress-dark-texture'].checked,true);
+  assert.equal(elements['#texture-magenta-help'].hidden,false);
+  elements['#ink-mode'].value='all';context.updateThresholdLabel();
+  assert.equal(elements['#auto-threshold'].disabled,false);assert.equal(elements['#threshold'].disabled,true);
+  assert.equal(elements['#suppress-dark-texture'].disabled,false);assert.equal(elements['#suppress-dark-texture'].checked,true);
+  assert.equal(elements['#texture-magenta-help'].hidden,true);
+  assert.equal(elements['#threshold-value'].textContent,'Automático');
+  elements['#auto-threshold'].checked=false;context.updateThresholdLabel();
+  assert.equal(elements['#threshold'].disabled,false);assert.equal(elements['#threshold-value'].textContent,'90');
 });
 
 test('un margen pendiente impide descargar un resultado anterior',()=>{
@@ -250,7 +286,7 @@ test('acepta proyectos anteriores y valida la paleta guardada',()=>{
 
 test('las descargas SVG y PNG usan el mismo SVG editado y el lienzo completo',async()=>{
   const elements={};
-  for(const name of ['#download-edited-svg','#download-edited-png','#download-original-png']) elements[name]=new FakeElement();
+  for(const name of ['#download-edited-svg','#download-edited-png','#download-original-png','#download-edited-zip']) elements[name]=new FakeElement();
   const blobs=new Map(),downloads=[];let next=0,drawn;
   const svg='<svg viewBox="0 0 100 80"><path fill="#22aa55"/></svg>';
   const state={width:100,height:80,packageName:'sample',sequence:1,revision:2,urls:{}};
@@ -270,4 +306,34 @@ test('las descargas SVG y PNG usan el mismo SVG editado y el lienzo completo',as
   assert.equal(await blobs.get(drawn.img.url).text(),svg);
   assert.deepEqual([drawn.x,drawn.y,drawn.w,drawn.h],[0,0,100,80]);
   assert.equal(blobs.get(downloads[1].url).type,'image/png');
+});
+
+test('el ZIP editado usa la paleta actual y descarta exportaciones obsoletas',async()=>{
+  const elements={};
+  for(const name of ['#download-edited-svg','#download-edited-png','#download-edited-zip','#color-groups-inset','#color-download-status','#download-all']) elements[name]=new FakeElement();
+  elements['#color-groups-inset'].value='2';elements['#download-all'].disabled=false;
+  const state={sequence:1,revision:1,result:{zip:Buffer.from('original zip').toString('base64')},width:100,height:80,packageName:'muestra'};
+  const downloads=[],requests=[],messages=[];
+  let resolvePng;
+  const context=vm.createContext({state,colorGroups:{inset:2},colorGroupsBusy:false,colorPackageBusy:false,outerRevision:0,
+    $:name=>elements[name],Blob,FormData,Uint8Array,atob:data=>Buffer.from(data,'base64').toString(),
+    editedColorSvg:()=>'<svg>paleta editada</svg>',
+    URL:{createObjectURL:blob=>{downloads.push({blob});return 'blob:zip';},revokeObjectURL(){}},
+    download:(url,name)=>{downloads.at(-1).name=name;},setTimeout(){},toast:message=>messages.push(message),
+    fetch:async(url,options)=>{requests.push({url,options});return {ok:true,blob:async()=>new Blob(['zip'])};}});
+  vm.runInContext(source.slice(source.indexOf('function colorGroupsReady('),source.indexOf('function editedColorDocument(')),context);
+  vm.runInContext(source.slice(source.indexOf('function editedExportSnapshot('),source.indexOf("$('#download-edited-zip').addEventListener")),context);
+  context.rasterizeEditedColor=()=>new Promise(resolve=>{resolvePng=resolve;});
+  const pending=context.exportEditedPackage();
+  assert.equal(elements['#download-edited-zip'].disabled,true);
+  state.revision++;
+  resolvePng(new Blob(['png'],{type:'image/png'}));await pending;
+  assert.equal(downloads.length,0);assert.equal(requests.length,0);assert.match(messages[0],/cambió/);
+  context.rasterizeEditedColor=async()=>new Blob(['png'],{type:'image/png'});
+  await context.exportEditedPackage();
+  assert.equal(requests[0].url,'/api/export-edited');
+  assert.equal(await requests[0].options.body.get('color_svg').text(),'<svg>paleta editada</svg>');
+  assert.equal(await requests[0].options.body.get('color_png').text(),'png');
+  assert.equal(downloads[0].name,'muestra-resultado-editado.zip');
+  assert.equal(elements['#download-edited-zip'].disabled,false);
 });
