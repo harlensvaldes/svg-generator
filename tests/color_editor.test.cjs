@@ -148,7 +148,7 @@ test('el indicador permanece visible hasta terminar el análisis más reciente y
     colorGroups:null,colorGroupsRequest:0,colorGroupsBusy:false,colorGroupsAbort:null,colorGroupsTimer:null,
     $:element,document:{activeElement:null},FormData:FakeFormData,AbortController,clearTimeout(){},colorGroupsReady(){},validateSvg(){},renderColorGroups(){},markDirty(){},
     fetch:()=>new Promise((resolve,reject)=>pending.push({resolve,reject}))});
-  vm.runInContext(source.slice(source.indexOf('async function analyzeColorGroups()'),source.indexOf("$('#analyze-color-groups').addEventListener")),context);
+  vm.runInContext(source.slice(source.indexOf('async function requestColorGroups('),source.indexOf("$('#analyze-color-groups').addEventListener")),context);
   const first=context.analyzeColorGroups();
   assert.equal(element('#color-analysis-overlay').hidden,false);
   const second=context.analyzeColorGroups();
@@ -172,7 +172,7 @@ test('el análisis usa la tinta de las capas generadas y conserva compatibilidad
     colorGroups:null,colorGroupsRequest:0,colorGroupsBusy:false,colorGroupsAbort:null,colorGroupsTimer:null,
     $:element,document:{activeElement:null},FormData:FakeFormData,AbortController,clearTimeout(){},colorGroupsReady(){},validateSvg(){},renderColorGroups(){},markDirty(){},
     fetch:async(_url,options)=>{submissions.push(options.body.values);return {ok:true,json:async()=>({width:100,height:80,simplified:'svg'})};}});
-  vm.runInContext(source.slice(source.indexOf('async function analyzeColorGroups()'),source.indexOf("$('#analyze-color-groups').addEventListener")),context);
+  vm.runInContext(source.slice(source.indexOf('async function requestColorGroups('),source.indexOf("$('#analyze-color-groups').addEventListener")),context);
   await context.analyzeColorGroups();assert.equal(submissions[0].ink_mode,'magenta');
   context.state.result.color_group_options={smooth:false};
   await context.analyzeColorGroups();assert.equal(submissions[1].ink_mode,'all');
@@ -223,7 +223,7 @@ test('el proyecto guarda el SVG base, los colores y el margen elegidos',async()=
   const file={name:'sample.png',type:'image/png'};
   const state={file,sequence:4,revision:7,result:{package_name:'sample'},packageName:'sample',
                enabled:{original:false,strokes:true,color:false,shadows:false},zoom:1};
-  const colorGroups={svg:'c3Zn',inset:3,colors:{'#ff8800':'#22aa55'}};
+  const colorGroups={svg:'c3Zn',inset:3,colors:{'#ff8800':'#22aa55'},regions:[{original:'#ff8800',x:20,y:30,color:'#112233'}]};
   const context=vm.createContext({state,colorGroups,colorGroupsBusy:false,$:s=>elements[s],Blob,
     readBase64:async()=> 'aW1hZ2U=',projectOptions:()=>({}),projectLimit:128*1024*1024,
     URL:{createObjectURL:blob=>{saved=blob;return 'blob:project';},revokeObjectURL(){}},
@@ -232,7 +232,7 @@ test('el proyecto guarda el SVG base, los colores y el margen elegidos',async()=
   vm.runInContext(code,context);await context.saveProject();
   const project=JSON.parse(await saved.text());
   assert.equal(project.ui.view,'color-groups');
-  assert.deepEqual(project.colorEditor,{svg:'c3Zn',inset:3,colors:{'#ff8800':'#22aa55'},showStrokes:true,above:true});
+  assert.deepEqual(project.colorEditor,{svg:'c3Zn',inset:3,colors:{'#ff8800':'#22aa55'},regions:[{original:'#ff8800',x:20,y:30,color:'#112233'}],showStrokes:true,above:true});
 });
 
 test('abrir proyecto restaura el margen y la paleta sin regenerar geometría',async()=>{

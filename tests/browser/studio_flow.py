@@ -18,6 +18,8 @@ def main():
     parser.add_argument("--url", default="http://127.0.0.1:8765", help="Running Studio URL")
     parser.add_argument("--browser-executable", help="Optional Chromium-compatible executable")
     parser.add_argument("--image", type=Path, help="Optional PNG or JPEG; defaults to Studio's sample image")
+    parser.add_argument("--ink-mode", choices=("all", "neutral", "magenta"), help="Optional ink mode")
+    parser.add_argument("--simulate-color-disconnect", action="store_true", help="Fail the first color request and verify retry")
     parser.add_argument("--screenshots", type=Path, help="Optional directory for screenshots")
     parser.add_argument("--paint-output", type=Path, help="Optional path for the tested guided-paint ZIP")
     args = parser.parse_args()
@@ -37,6 +39,8 @@ def main():
                 window.fetch = function(url, options) {
                     if (url === '/api/jobs' && options?.body instanceof FormData)
                         window.testSubmittedStrokeOrder = options.body.get('stroke_order');
+                    if (url === '/api/color-groups' && options?.body instanceof FormData)
+                        window.testSubmittedColorInk = options.body.get('ink_mode');
                     return originalFetch.apply(this, arguments);
                 };""")
             page.goto(args.url, wait_until="networkidle")
@@ -50,6 +54,9 @@ def main():
             else:
                 expect(page.locator("#canvas-dimensions")).to_have_text(re.compile(r"^\d+ × \d+ px$"), timeout=30000)
                 expected_size = tuple(map(int, re.findall(r"\d+", page.locator("#canvas-dimensions").inner_text())))
+            if args.ink_mode:
+                page.locator("#view-tab-mask").click()
+                page.locator("#ink-mode").select_option(args.ink_mode)
             page.locator("#stroke-advanced-toggle").click()
             page.locator("#stroke-order").select_option("width")
             page.locator("#generate").focus()
@@ -72,10 +79,20 @@ def main():
             page.locator("#toggle-color-editor").focus()
             page.keyboard.press("Enter")
             expect(page.locator("#color-groups-panel")).to_be_visible()
+            if args.simulate_color_disconnect:
+                def disconnect_once(route):
+                    route.abort("failed")
+                    page.unroute("**/api/color-groups", disconnect_once)
+                page.route("**/api/color-groups", disconnect_once)
             page.locator("#analyze-color-groups").focus()
             page.keyboard.press("Enter")
             expect(page.locator("#color-groups-status")).to_be_focused()
+            if args.simulate_color_disconnect:
+                expect(page.locator("#color-groups-status")).to_contain_text("servidor de Studio", timeout=30000)
+                page.get_by_role("button", name="Reintentar análisis").click()
             page.locator("#color-groups-results").wait_for(state="visible", timeout=180000)
+            if args.ink_mode:
+                assert page.evaluate("window.testSubmittedColorInk") == args.ink_mode, "Unexpected color analysis ink mode"
             print("Colores analizados", flush=True)
             if args.screenshots:
                 page.screenshot(path=str(args.screenshots / "groups-desktop.png"))

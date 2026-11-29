@@ -9,6 +9,7 @@ let outerSource=null, outerZip=null, outerPreviewUrl=null, outerTimer=null, oute
 let animationFrame=0, animationStarted=0, animationPaths=[], animationDuration=12000;
 let animationColorSnapshot=null;
 let colorGroups=null, colorGroupsPreview=null, colorGroupsRequest=0, colorGroupsBusy=false, colorGroupsAbort=null, colorGroupsTimer=null, selectedColorGroup=null;
+let selectedColorRegions=[], regionSelectionMode=false;
 let colorEditorOpen=false;
 let colorPackageBusy=false;
 let paintPackageBusy=false;
@@ -21,7 +22,8 @@ function confirmReplace() {return !state.dirty||window.confirm('Hay cambios sin 
 window.addEventListener('beforeunload',event=>{if(state.dirty){event.preventDefault();event.returnValue='';}});
 function revokeResults() {
   cancelLiveMask(); if(maskLiveUrl) URL.revokeObjectURL(maskLiveUrl); maskLiveUrl=null;
-  colorGroupsRequest++; colorGroups=null; colorGroupsBusy=false; selectedColorGroup=null; clearTimeout(colorGroupsTimer);
+  colorGroupsRequest++; colorGroups=null; colorGroupsBusy=false; selectedColorGroup=null; selectedColorRegions=[]; regionSelectionMode=false; $('#region-selection-toggle').setAttribute('aria-pressed','false'); $('#drop-zone').classList.remove('selecting-color-regions'); clearTimeout(colorGroupsTimer);
+  $('#selected-color-region').hidden=true;
   $('#color-analysis-overlay').hidden=true;
   if(colorGroupsAbort) colorGroupsAbort.abort(); colorGroupsAbort=null;
   if(colorGroupsPreview) URL.revokeObjectURL(colorGroupsPreview); colorGroupsPreview=null;
@@ -52,6 +54,7 @@ function syncLayers() {
   }
   $('#layer-count').textContent=String(1+['strokes','color','shadows'].filter(k=>state.urls[k]).length).padStart(2,'0');
   syncColorPreview();
+  if(typeof syncRegionSelectionControl==='function') syncRegionSelectionControl();
 }
 function syncColorPreview() {
   const active=$('.tab.active').dataset.view==='result', simplified=active&&state.enabled.color&&Boolean(colorGroups);
@@ -64,6 +67,7 @@ function syncResultBackground() {
   zone.classList.toggle('result-checker',zone.classList.contains('result-stage') && $('#artboard').classList.contains('checker'));
 }
 function setView(view) {
+  if(view!=='result'&&view!=='color-groups'&&typeof regionSelectionMode!=='undefined'&&regionSelectionMode) setRegionSelectionMode(false);
   if(view==='color-groups') {view='result';colorEditorOpen=true;}
   if($('.tab.active')?.dataset?.view!==view) maskZoomOffset={x:0,y:0};
   stopAnimation(); const result=view==='result', animated=view==='animation'; state.enabled.original=view==='original';
@@ -114,26 +118,49 @@ function loadFile(file,demo=false,onLoaded=null) {
 function blobUrl(data,mime) {return URL.createObjectURL(new Blob([Uint8Array.from(atob(data),c=>c.charCodeAt(0))],{type:mime}));}
 function download(url,name) {const a=document.createElement('a'); a.href=url; a.download=name; document.body.append(a); a.click(); a.remove();}
 function colorGroupsReady(ready) {
-  ready=ready&&Boolean(colorGroups)&&!colorGroupsBusy&&Number($('#color-groups-inset').value)===colorGroups.inset;
+  ready=ready&&Boolean(colorGroups)&&!colorGroupsBusy&&!colorGroups.unresolved&&Number($('#color-groups-inset').value)===colorGroups.inset;
   $('#download-edited-svg').disabled=!ready;
   $('#download-edited-png').disabled=!ready;
   const zip=$('#download-edited-zip');
   if(zip) zip.disabled=!ready||colorPackageBusy||$('#download-all').disabled;
+  if(typeof syncRegionSelectionControl==='function') syncRegionSelectionControl();
 }
 function editedColorDocument() {
   const doc=new DOMParser().parseFromString(atob(colorGroups.svg),'image/svg+xml');
-  for(const path of doc.documentElement.children) {
+  const paths=[...doc.documentElement.children];
+  for(const path of paths) {
     const original=path.getAttribute('fill').toLowerCase();
+    path._originalColor=original;
     if(colorGroups.colors[original]) path.setAttribute('fill',colorGroups.colors[original]);
   }
+  let unresolved=0;
+  for(const [index,region] of (colorGroups.regions||[]).entries()) {
+    const path=paths.find(item=>item._originalColor===region.original);
+    const split=path&&ColorRegions.splitPath(path.getAttribute('d'),region.x,region.y);
+    if(!split) {unresolved++;continue;}
+    const part=path.cloneNode(false);
+    part.setAttribute('id',`region-edit-${index+1}`);part.setAttribute('d',split.selected);part.setAttribute('fill',region.color);
+    part._originalColor=region.original;part._regionIndex=index;
+    path.setAttribute('d',split.remaining);path.parentNode.insertBefore(part,path.nextSibling);
+  }
+  for(const path of paths) if(!path.getAttribute('d')) path.remove();
+  colorGroups.unresolved=unresolved;
   return doc;
+}
+function colorRegionAt(doc,x,y) {
+  for(const path of [...doc.documentElement.children].reverse()) {
+    const split=ColorRegions.splitPath(path.getAttribute('d'),x,y);
+    if(split) return {path,split,original:path._originalColor,index:path._regionIndex,color:path.getAttribute('fill').toLowerCase()};
+  }
+  return null;
 }
 function editedColorSvg() {return new XMLSerializer().serializeToString(editedColorDocument());}
 // Animation and GIF use an unhighlighted, independent snapshot of the visible color.
 function animationColorIsReady() {
-  return !colorGroupsBusy&&(!colorGroups||Number($('#color-groups-inset').value)===colorGroups.inset);
+  return !colorGroupsBusy&&(!colorGroups||(!colorGroups.unresolved&&Number($('#color-groups-inset').value)===colorGroups.inset));
 }
 function animationColorUnavailableMessage() {
+  if(colorGroups?.unresolved) return 'Recupera el margen anterior o restaura las zonas editadas antes de continuar.';
   return colorGroupsBusy?'Espera a que termine la actualización del margen de protección.':'Vuelve a analizar los colores para aplicar el margen de protección.';
 }
 function snapshotAnimationColor() {
@@ -152,14 +179,23 @@ function syncAnimationColor() {
 function updateColorGroupsPreview() {
   if(!colorGroups) return;
   const doc=editedColorDocument();
+  const warning=$('#color-region-warning'),resetRegions=$('#reset-color-regions');
+  if(warning) {warning.hidden=!colorGroups.unresolved;warning.textContent=colorGroups.unresolved?'Hay zonas editadas que no existen con este margen. Recupera el margen anterior o restaura las zonas editadas.':'';}
+  if(resetRegions) resetRegions.hidden=!(colorGroups.regions||[]).length;
   if(selectedColorGroup) {
-    const originals=new DOMParser().parseFromString(atob(colorGroups.svg),'image/svg+xml').documentElement.children;
-    for(let i=0;i<doc.documentElement.children.length;i++) {
-      const path=doc.documentElement.children[i];
-      if(originals[i].getAttribute('fill').toLowerCase()===selectedColorGroup) {
+    for(const path of doc.documentElement.children) {
+      if(path._originalColor===selectedColorGroup) {
         path.setAttribute('stroke','#b149ed'); path.setAttribute('stroke-width','3');
         path.setAttribute('stroke-linejoin','round');
       } else path.setAttribute('opacity','0.2');
+    }
+  }
+  if(typeof selectedColorRegions!=='undefined'&&selectedColorRegions.length) {
+    const hits=selectedColorRegions.map(region=>colorRegionAt(doc,region.x,region.y)).filter(Boolean);
+    for(const hit of hits) {
+      const outline=hit.path.cloneNode(false);outline.setAttribute('d',hit.split.selected);
+      outline.setAttribute('fill','none');outline.setAttribute('stroke','#b149ed');outline.setAttribute('stroke-width','3');
+      outline.setAttribute('stroke-linejoin','round');doc.documentElement.appendChild(outline);
     }
   }
   const svg=new XMLSerializer().serializeToString(doc);
@@ -192,6 +228,8 @@ function renderColorGroups() {
     picker.addEventListener('input',()=>setColor(picker.value.toLowerCase()));
     reset.addEventListener('click',()=>setColor(original));
     row.addEventListener('click',event=>{
+      if(typeof selectedColorRegions!=='undefined') selectedColorRegions=[];
+      const selected=$('#selected-color-region');if(selected) selected.hidden=true;
       selectedColorGroup=event.target===picker||event.target===reset?original:(selectedColorGroup===original?null:original);
       for(const item of list.children) {
         const active=item===row&&selectedColorGroup===original;
@@ -208,6 +246,18 @@ function renderColorGroups() {
     (row?.children[focusedIndex]||$('#color-groups-status')).focus();
   }
 }
+async function requestColorGroups(form,signal) {
+  let response;
+  try {
+    response=await fetch('/api/color-groups',{method:'POST',body:form,signal});
+  } catch(error) {
+    if(error.name==='AbortError') throw error;
+    throw new Error('No se pudo conectar con el servidor de Studio. Comprueba que siga abierto y pulsa «Reintentar análisis».');
+  }
+  const data=await response.json();
+  if(!response.ok) throw new Error(typeof data.detail==='string'?data.detail:'No se pudieron analizar los colores.');
+  return data;
+}
 async function analyzeColorGroups() {
   if(!state.file||!state.result) return;
   clearTimeout(colorGroupsTimer); if(colorGroupsAbort) colorGroupsAbort.abort();
@@ -220,12 +270,11 @@ async function analyzeColorGroups() {
   if(document.activeElement===$('#analyze-color-groups')) $('#color-groups-status').focus();
   $('#analyze-color-groups').hidden=true; $('#color-groups-status').textContent='Actualizando colores…'; $('#color-download-status').textContent='Preparando color simplificado…';
   try {
-    const response=await fetch('/api/color-groups',{method:'POST',body:form,signal:controller.signal}), data=await response.json();
-    if(!response.ok) throw new Error(typeof data.detail==='string'?data.detail:'No se pudieron analizar los colores.');
+    const data=await requestColorGroups(form,controller.signal);
     if(request!==colorGroupsRequest||sequence!==state.sequence||file!==state.file) return;
     if(data.width!==state.width||data.height!==state.height) throw new Error('Las dimensiones del análisis no coinciden.');
     validateSvg(data.simplified,state.width,state.height,true);
-    const colors=colorGroups?.colors||{}; colorGroups={svg:data.simplified,inset,colors}; colorGroupsBusy=false;
+    const colors=colorGroups?.colors||{},regions=colorGroups?.regions||[]; colorGroups={svg:data.simplified,inset,colors,regions}; colorGroupsBusy=false;
     $('#color-groups-status').textContent='Colores listos. Selecciona una fila para resaltar sus zonas.'; $('#color-download-status').textContent='Color simplificado listo para descargar o exportar con las capas.';
     renderColorGroups(); markDirty();
   } catch(error) {
@@ -234,7 +283,7 @@ async function analyzeColorGroups() {
       $('#color-download-status').textContent='No se pudo preparar el color. Abre Grupos de color para reintentar.';
       $('#analyze-color-groups').textContent='Reintentar análisis'; $('#analyze-color-groups').hidden=false;
     }
-  } finally {if(request===colorGroupsRequest) {colorGroupsBusy=false;colorGroupsAbort=null;$('#color-analysis-overlay').hidden=true;}}
+  } finally {if(request===colorGroupsRequest) {colorGroupsBusy=false;colorGroupsAbort=null;$('#color-analysis-overlay').hidden=true;if(typeof syncRegionSelectionControl==='function') syncRegionSelectionControl();}}
 }
 $('#analyze-color-groups').addEventListener('click',analyzeColorGroups);
 $('#color-groups-inset').addEventListener('change',()=>{
@@ -245,13 +294,83 @@ $('#color-groups-inset').addEventListener('change',()=>{
   markDirty(); colorGroupsBusy=true; colorGroupsReady(false); $('#color-groups-status').textContent='Actualizando margen…'; $('#color-download-status').textContent='Actualizando margen…';
   clearTimeout(colorGroupsTimer);colorGroupsTimer=setTimeout(analyzeColorGroups,300);
 });
-$('#reset-color-groups').addEventListener('click',()=>{if(colorGroups){colorGroups.colors={};renderColorGroups();markDirty();}});
+function syncRegionSelectionControl() {
+  const button=$('#region-selection-toggle'); if(!button) return;
+  const result=$('.tab.active').dataset.view==='result';
+  button.hidden=!result;
+  button.disabled=!colorGroups||colorGroupsBusy||!state.enabled.color;
+  button.title=button.disabled?'Analiza los colores y muestra la capa de color para seleccionar zonas':'Seleccionar zonas de color';
+  $('#drop-zone').classList.toggle('selecting-color-regions',result&&regionSelectionMode&&!button.disabled);
+}
+function setRegionSelectionMode(enabled) {
+  regionSelectionMode=enabled;
+  $('#region-selection-toggle').setAttribute('aria-pressed',String(enabled));
+  if(!enabled) {selectedColorRegions=[];$('#selected-color-region').hidden=true;if(colorGroups) updateColorGroupsPreview();}
+  syncRegionSelectionControl();
+}
+function updateRegionSelectionControls() {
+  const section=$('#selected-color-region');
+  if(!colorGroups||!selectedColorRegions.length) {section.hidden=true;return;}
+  const doc=editedColorDocument(),hits=selectedColorRegions.map(region=>colorRegionAt(doc,region.x,region.y)).filter(Boolean);
+  section.hidden=!hits.length;if(!hits.length) return;
+  $('#region-selection-count').textContent=`${hits.length} ${hits.length===1?'zona seleccionada':'zonas seleccionadas'}`;
+  $('#region-color').value=hits[0].color;
+  $('#reset-color-region').textContent=hits.length===1?'Restaurar esta zona':'Restaurar zonas seleccionadas';
+}
+$('#region-selection-toggle').addEventListener('click',()=>{
+  if(!regionSelectionMode&&!colorEditorOpen) setColorEditorOpen(true);
+  setRegionSelectionMode(!regionSelectionMode);
+});
+$('#reset-color-groups').addEventListener('click',()=>{if(colorGroups){colorGroups.colors={};colorGroups.regions=[];selectedColorRegions=[];$('#selected-color-region').hidden=true;renderColorGroups();markDirty();}});
+$('#artboard').addEventListener('click',event=>{
+  if(!regionSelectionMode||!colorEditorOpen||!colorGroups||colorGroupsBusy||!state.enabled.color||$('.tab.active').dataset.view!=='result') return;
+  const rect=$('#artboard').getBoundingClientRect();
+  const x=(event.clientX-rect.left)*state.width/rect.width,y=(event.clientY-rect.top)*state.height/rect.height;
+  const hit=colorRegionAt(editedColorDocument(),x,y);
+  if(!hit) {if(!event.shiftKey) selectedColorRegions=[];updateRegionSelectionControls();updateColorGroupsPreview();return;}
+  const region={x,y,original:hit.original};
+  if(event.shiftKey) {
+    const index=selectedColorRegions.findIndex(item=>item.original===hit.original&&ColorRegions.splitPath(hit.split.selected,item.x,item.y));
+    if(index>=0) selectedColorRegions.splice(index,1);else selectedColorRegions.push(region);
+  } else selectedColorRegions=[region];
+  selectedColorGroup=null;updateRegionSelectionControls();renderColorGroups();
+});
+$('#region-color').addEventListener('input',event=>{
+  if(!colorGroups||!selectedColorRegions.length||colorGroupsBusy) return;
+  const value=event.target.value.toLowerCase(),regions=colorGroups.regions||(colorGroups.regions=[]),doc=editedColorDocument();
+  const hits=selectedColorRegions.map(item=>colorRegionAt(doc,item.x,item.y)).filter(Boolean);
+  const net=hits.reduce((n,hit)=>n+(Number.isInteger(hit.index)?(value===(colorGroups.colors[hit.original]||hit.original)?-1:0):(value===(colorGroups.colors[hit.original]||hit.original)?0:1)),0);
+  if(regions.length+net>4096) {event.target.value=hits[0]?.color||value;toast('Se ha alcanzado el l\u00edmite de zonas editadas.');return;}
+  for(const selected of selectedColorRegions) {
+    const hit=colorRegionAt(editedColorDocument(),selected.x,selected.y);if(!hit) continue;
+    const base=colorGroups.colors[hit.original]||hit.original;
+    if(value===base) {if(Number.isInteger(hit.index)) regions.splice(hit.index,1);}
+    else if(Number.isInteger(hit.index)) regions[hit.index].color=value;
+    else regions.push({original:hit.original,x:selected.x,y:selected.y,color:value});
+  }
+  updateColorGroupsPreview();colorGroupsReady(true);markDirty();
+});
+$('#reset-color-region').addEventListener('click',()=>{
+  if(!colorGroups||!selectedColorRegions.length||colorGroupsBusy) return;
+  let changed=false;
+  for(const selected of selectedColorRegions) {
+    const hit=colorRegionAt(editedColorDocument(),selected.x,selected.y);
+    if(hit&&Number.isInteger(hit.index)) {colorGroups.regions.splice(hit.index,1);changed=true;}
+  }
+  updateRegionSelectionControls();updateColorGroupsPreview();colorGroupsReady(true);if(changed) markDirty();
+});
+$('#deselect-color-region').addEventListener('click',()=>{selectedColorRegions=[];updateRegionSelectionControls();updateColorGroupsPreview();});
+$('#reset-color-regions').addEventListener('click',()=>{if(colorGroups){colorGroups.regions=[];selectedColorRegions=[];$('#selected-color-region').hidden=true;updateColorGroupsPreview();colorGroupsReady(true);markDirty();}});
 function setColorEditorOpen(open) {
   colorEditorOpen=open;
   const active=$('.tab.active').dataset.view==='result';
   $('#color-groups-panel').hidden=!active||!open;
   $('#toggle-color-editor').setAttribute('aria-expanded',String(active&&open));
-  if(!open&&selectedColorGroup) {selectedColorGroup=null;renderColorGroups();}
+  if(!open&&typeof regionSelectionMode!=='undefined'&&regionSelectionMode) setRegionSelectionMode(false);
+  if(!open&&(selectedColorGroup||(typeof selectedColorRegions!=='undefined'&&selectedColorRegions.length))) {
+    selectedColorGroup=null;if(typeof selectedColorRegions!=='undefined') selectedColorRegions=[];
+    const selected=$('#selected-color-region');if(selected) selected.hidden=true;renderColorGroups();
+  }
   fitCanvas();
 }
 $('#toggle-color-editor').addEventListener('click',()=>setColorEditorOpen(!colorEditorOpen));
@@ -260,11 +379,11 @@ $('#color-groups-panel').addEventListener('wheel',event=>event.stopPropagation()
 $('#color-groups-strokes').addEventListener('change',()=>{if($('.tab.active').dataset.view==='result'){state.enabled.strokes=$('#color-groups-strokes').checked&&Boolean(state.urls.strokes);syncLayers();}markDirty();});
 $('#color-groups-above').addEventListener('change',()=>{$('#artboard').classList.toggle('group-color-above',$('.tab.active').dataset.view==='result'&&$('#color-groups-above').checked);markDirty();});
 $('#download-edited-svg').addEventListener('click',()=>{
-  if(!colorGroups||colorGroupsBusy) return;const url=URL.createObjectURL(new Blob([editedColorSvg()],{type:'image/svg+xml'}));
+  if(!colorGroups||colorGroupsBusy||colorGroups.unresolved) return;const url=URL.createObjectURL(new Blob([editedColorSvg()],{type:'image/svg+xml'}));
   download(url,`${state.packageName}-color-simplificado.svg`);setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
 $('#download-edited-png').addEventListener('click',async()=>{
-  if(!colorGroups||colorGroupsBusy) return;
+  if(!colorGroups||colorGroupsBusy||colorGroups.unresolved) return;
   const svg=editedColorSvg(), width=state.width, height=state.height, name=state.packageName, sequence=state.sequence, revision=state.revision;
   try {
     const blob=await rasterizeEditedColor(svg,width,height);
@@ -295,7 +414,7 @@ async function rasterizeEditedColor(svg,width,height) {
   } finally {URL.revokeObjectURL(url);}
 }
 async function exportEditedPackage() {
-  if(!colorGroups||colorGroupsBusy||colorPackageBusy||!state.result?.zip||$('#download-all').disabled||
+  if(!colorGroups||colorGroupsBusy||colorGroups.unresolved||colorPackageBusy||!state.result?.zip||$('#download-all').disabled||
       Number($('#color-groups-inset').value)!==colorGroups.inset) return;
   const snapshot=editedExportSnapshot(),svg=editedColorSvg(),name=state.packageName;
   colorPackageBusy=true;colorGroupsReady(true);
@@ -325,7 +444,7 @@ $('#download-paint-package')?.addEventListener('click',async()=>{
   if(paintPackageBusy||!state.file||!state.result?.mask_preview_png||!state.result.files?.['trazos.svg']||$('#download-all').disabled) return;
   if(!animationColorIsReady()) {toast(animationColorUnavailableMessage());return;}
   const file=state.file,result=state.result,sequence=state.sequence,revision=state.revision,name=state.packageName,outer=outerRevision;
-  const groups=colorGroups,inset=groups?.inset,svg=groups&&Object.keys(groups.colors).length?editedColorSvg():null;
+  const groups=colorGroups,inset=groups?.inset,svg=groups&&(Object.keys(groups.colors).length||(groups.regions||[]).length)?editedColorSvg():null;
   const current=()=>sequence===state.sequence&&revision===state.revision&&result===state.result&&outer===outerRevision&&
     groups===colorGroups&&(!groups||inset===Number($('#color-groups-inset').value))&&animationColorIsReady()&&!$('#download-all').disabled;
   const button=$('#download-paint-package'),status=$('#paint-export-status');
@@ -419,7 +538,7 @@ $('#cancel-generation').addEventListener('click',()=>{
 $('#processing-dialog').addEventListener('cancel',event=>{event.preventDefault();$('#cancel-generation').click();});
 async function generate() {
   if(!state.file) return toast('Abre una imagen para comenzar.');
-  if(colorGroups&&(Object.keys(colorGroups.colors).length||colorGroups.inset!==2||Number($('#color-groups-inset').value)!==colorGroups.inset)&&
+  if(colorGroups&&(Object.keys(colorGroups.colors).length||(colorGroups.regions||[]).length||colorGroups.inset!==2||Number($('#color-groups-inset').value)!==colorGroups.inset)&&
      !window.confirm('Al generar las capas de nuevo se reemplazarán los colores editados y el margen de protección. ¿Quieres continuar?')) return;
   const sequence=++state.sequence, form=new FormData(); form.append('file',state.file);
   clearTimeout(outerTimer); outerRevision++;
@@ -808,6 +927,9 @@ function validateProject(project) {
     if(!result||typeof editor.svg!=='string'||!Number.isInteger(editor.inset)||editor.inset<0||editor.inset>3||
        !editor.colors||typeof editor.colors!=='object'||Array.isArray(editor.colors)||Object.keys(editor.colors).length>256||
        !Object.entries(editor.colors).every(([key,value])=>/^#[0-9a-f]{6}$/.test(key)&&typeof value==='string'&&/^#[0-9a-f]{6}$/.test(value))||
+       (editor.regions!==undefined&&(!Array.isArray(editor.regions)||editor.regions.length>4096||!editor.regions.every(r=>r&&
+         typeof r.original==='string'&&typeof r.color==='string'&&/^#[0-9a-f]{6}$/.test(r.original)&&/^#[0-9a-f]{6}$/.test(r.color)&&Number.isFinite(r.x)&&Number.isFinite(r.y)&&
+         r.x>=0&&r.x<result.width&&r.y>=0&&r.y<result.height)))||
        typeof editor.showStrokes!=='boolean'||typeof editor.above!=='boolean') throw new Error('Los colores del proyecto no son válidos.');
     validateSvg(editor.svg,result.width,result.height,true);
   } else if(project.ui.view==='color-groups') throw new Error('El proyecto no contiene grupos de color.');
@@ -821,7 +943,7 @@ async function saveProject() {
     const source=await readBase64(file);
     if(sequence!==state.sequence||revision!==state.revision||file!==state.file||$('#save-project').disabled||colorGroupsBusy) throw new Error('La sesión cambió; vuelve a guardar el proyecto.');
     const project={format:'trazo-studio',version:1,source:{name:file.name,type:file.type,data:source},options:projectOptions(),result:state.result,
-      colorEditor:colorGroups?{svg:colorGroups.svg,inset:colorGroups.inset,colors:{...colorGroups.colors},showStrokes:$('#color-groups-strokes').checked,above:$('#color-groups-above').checked}:null,
+      colorEditor:colorGroups?{svg:colorGroups.svg,inset:colorGroups.inset,colors:{...colorGroups.colors},regions:(colorGroups.regions||[]).map(r=>({...r})),showStrokes:$('#color-groups-strokes').checked,above:$('#color-groups-above').checked}:null,
       ui:{view:$('.tab.active').dataset.view,settingsTab:$('.settings-tab[aria-selected="true"]').id.replace('settings-tab-',''),
           layers:{...state.enabled},zoom:state.zoom,checker:$('#artboard').classList.contains('checker'),highlight:$('#highlight-outer').checked,
           strokePreset:$('#stroke-preset').value,advancedOpen:$('#stroke-advanced-toggle').getAttribute('aria-expanded')==='true'}};
@@ -856,7 +978,7 @@ async function openProject(file) {
         showResults(project.result);
         if(project.ui.highlight&&!$('#highlight-outer').disabled) {$('#highlight-outer').checked=true;renderOuterPreview();}
         if(project.colorEditor) {
-          colorGroups={svg:project.colorEditor.svg,inset:project.colorEditor.inset,colors:{...project.colorEditor.colors}};
+          colorGroups={svg:project.colorEditor.svg,inset:project.colorEditor.inset,colors:{...project.colorEditor.colors},regions:(project.colorEditor.regions||[]).map(r=>({...r}))};
           $('#analyze-color-groups').hidden=true;
           $('#color-groups-inset').value=String(colorGroups.inset);$('#color-groups-strokes').checked=project.colorEditor.showStrokes;$('#color-groups-above').checked=project.colorEditor.above;
           $('#color-groups-status').textContent='Colores restaurados. Selecciona una fila para resaltar sus zonas.';$('#color-download-status').textContent='Color simplificado listo para descargar o exportar con las capas.';renderColorGroups();

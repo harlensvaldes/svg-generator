@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Trazo Studio — tu dibujo, en movimiento</title>
   <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
-  <link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/extras.css?v=20261129-responsive-editors-2">
+  <link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/extras.css?v=20261129-region-selection-2">
 </head>
 <body>
 <svg class="icons" xmlns="http://www.w3.org/2000/svg">
@@ -52,14 +52,16 @@
  <section class="canvas-section">
   <button type="button" id="exit-focus" class="exit-focus" hidden>Salir de enfoque · Esc</button>
   <div class="canvas-toolbar"><div class="tabs" role="tablist" aria-label="Vistas del dibujo"><button type="button" class="tab active" id="view-tab-original" role="tab" aria-selected="true" aria-controls="drop-zone" tabindex="0" data-view="original">Original</button><button type="button" class="tab" id="view-tab-mask" role="tab" aria-selected="false" aria-controls="drop-zone" tabindex="-1" data-view="mask" disabled>Máscara</button><button type="button" class="tab" id="view-tab-result" role="tab" aria-selected="false" aria-controls="drop-zone" tabindex="-1" data-view="result" disabled>Resultado</button><button type="button" class="tab" id="view-tab-animation" role="tab" aria-selected="false" aria-controls="drop-zone" tabindex="-1" data-view="animation" disabled>Animación</button></div><div class="toolbar-right"><button type="button" id="toggle-color-editor" class="color-editor-toggle" aria-controls="color-groups-panel" aria-expanded="false" hidden>Grupos de color</button><span id="canvas-dimensions">—</span><span class="toolbar-separator"></span><span>Fondo</span><button id="background-toggle" class="checker-button" title="Cambiar fondo" aria-label="Cambiar fondo"></button></div></div>
-  <div class="canvas-area" id="drop-zone" role="tabpanel" aria-labelledby="view-tab-original"><div class="artboard" id="artboard"><img id="view-original" class="canvas-layer" alt="Imagen original"><img id="view-color" class="canvas-layer hidden" alt="Capa de color"><img id="view-color-groups" class="canvas-layer hidden" alt="Grupos de color SVG"><img id="view-shadows" class="canvas-layer hidden" alt="Capa de sombras"><img id="view-strokes" class="canvas-layer hidden" alt="Capa de trazos"><img id="view-mask" class="canvas-layer hidden" alt="Máscara de tinta antes de vectorizar"><img id="animation-color" class="canvas-layer" alt="" aria-hidden="true"><svg id="view-animation" class="canvas-layer hidden" aria-label="Vista animada de trazos"></svg><img id="drawing-hand" class="drawing-hand hidden" src="/static/drawing-hand.png" alt="" aria-hidden="true" draggable="false"></div><aside id="color-groups-panel" class="color-groups-panel" aria-label="Editor de grupos de color" hidden>
-  <div class="color-editor-heading"><strong>Grupos de color</strong><button type="button" id="close-color-editor" aria-label="Cerrar grupos de color">&times;</button></div><p>Pulsa una fila para localizar sus zonas o una muestra para cambiar su color. Vuelve a pulsar la fila para quitar la selecci&oacute;n.</p>
+  <div class="canvas-area" id="drop-zone" role="tabpanel" aria-labelledby="view-tab-original"><button type="button" id="region-selection-toggle" class="region-selection-toggle" aria-label="Seleccionar zonas de color" aria-pressed="false" title="Seleccionar zonas de color" disabled hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M4 15v5h5"/><path d="m10 9 7 5-3 .5-1 3z"/></svg></button><div class="artboard" id="artboard"><img id="view-original" class="canvas-layer" alt="Imagen original"><img id="view-color" class="canvas-layer hidden" alt="Capa de color"><img id="view-color-groups" class="canvas-layer hidden" alt="Grupos de color SVG"><img id="view-shadows" class="canvas-layer hidden" alt="Capa de sombras"><img id="view-strokes" class="canvas-layer hidden" alt="Capa de trazos"><img id="view-mask" class="canvas-layer hidden" alt="Máscara de tinta antes de vectorizar"><img id="animation-color" class="canvas-layer" alt="" aria-hidden="true"><svg id="view-animation" class="canvas-layer hidden" aria-label="Vista animada de trazos"></svg><img id="drawing-hand" class="drawing-hand hidden" src="/static/drawing-hand.png" alt="" aria-hidden="true" draggable="false"></div><aside id="color-groups-panel" class="color-groups-panel" aria-label="Editor de grupos de color" hidden>
+  <div class="color-editor-heading"><strong>Grupos de color</strong><button type="button" id="close-color-editor" aria-label="Cerrar grupos de color">&times;</button></div><p>Activa el bot&oacute;n de selecci&oacute;n del dibujo y pulsa una zona. Mant&eacute;n May&uacute;s para seleccionar varias. Una muestra cambia todo su grupo.</p>
   <label for="color-groups-inset">Margen de protecci&oacute;n</label><select id="color-groups-inset" aria-describedby="color-margin-help"><option value="0">Sin margen adicional</option><option value="1">1 px por borde</option><option value="2" selected>2 px por borde</option><option value="3">3 px por borde</option></select>
   <p id="color-margin-help">Separa el color de la tinta para proteger los trazos. Para apreciar la diferencia, amplía el dibujo o desmarca «Mostrar trazos». Un margen mayor puede reducir detalles finos.</p><p id="color-groups-status" role="status" aria-live="polite" tabindex="-1">Pulsa «Analizar colores» para preparar la vista editable.</p>
   <div id="color-groups-results" hidden><p id="color-groups-stats"></p>
    <label class="color-groups-overlay"><input type="checkbox" id="color-groups-strokes" checked> Mostrar trazos</label>
    <label class="color-groups-overlay"><input type="checkbox" id="color-groups-above" checked> Color encima de trazos</label>
    <p>La animación y el GIF mostrarán estos colores. Descarga las capas editadas desde Color.</p>
+   <div id="selected-color-region" hidden><strong id="region-selection-count">1 zona seleccionada</strong><label for="region-color">Color de la selecci&oacute;n</label><input type="color" id="region-color"><button type="button" id="reset-color-region">Restaurar esta zona</button><button type="button" id="deselect-color-region">Quitar selección</button></div>
+   <p id="color-region-warning" role="status" hidden></p><button type="button" id="reset-color-regions" hidden>Restaurar zonas editadas</button>
    <div id="color-groups-list" aria-label="Colores editables"></div>
    <button type="button" id="reset-color-groups">Restaurar todos los colores</button>
    <p>Descarga el resultado desde la secci&oacute;n Color.</p>
@@ -137,6 +139,7 @@
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="/static/stroke-presets.js?v=1" defer></script>
 <script src="/static/workspace-layout.js?v=1" defer></script>
-<script src="/static/app.js?v=20261129-responsive-editors-2" defer></script>
+<script src="/static/color-regions.js?v=1" defer></script>
+<script src="/static/app.js?v=20261129-region-selection-2" defer></script>
 <script src="/static/animation-export.js?v=6" defer></script>
 </body></html>

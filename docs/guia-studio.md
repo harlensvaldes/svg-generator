@@ -85,6 +85,26 @@ La cifra de contornos incluye tanto formas separadas como huecos. El algoritmo
 agrupa tonos similares, reasigna pequeñas islas a tonos cercanos y descarta
 componentes de menos de seis píxeles.
 
+Para modificar zonas concretas, activa **Seleccionar zonas de color** con el
+botón situado arriba a la izquierda del visor y pulsa una zona del dibujo.
+Mantén pulsada **Mayús** mientras haces clic para añadir o quitar zonas de
+la selección. Elige **Color de la selección** en el editor para cambiar todas
+las seleccionadas. Las demás zonas conservan su color; **Restaurar esta zona**
+o **Restaurar zonas seleccionadas** deshace los cambios correspondientes.
+Vuelve a pulsar el botón para salir del modo de selección. Las ediciones
+individuales se guardan en el proyecto y se incluyen en las descargas editadas,
+la animación y el pintado por capas. Los grupos siguen permitiendo cambiar
+todas las zonas de un mismo tono; una edición individual tiene prioridad.
+Si un cambio de margen elimina el punto de una zona editada, Studio avisa y
+espera a que recuperes el margen anterior o restaures las zonas editadas antes
+de exportar. Para proyectos antiguos con curvas SVG no reconocidas puede ser
+necesario volver a analizar los colores para seleccionar zonas individuales.
+
+Si aparece un error de conexión durante el análisis, comprueba que Studio siga
+abierto y pulsa **Reintentar análisis**. La selección de tinta magenta también
+se utiliza al analizar los grupos; los tonos magenta reservados para los trazos
+no deben usarse como relleno.
+
 La variante simplificada deja libre la tinta detectada para que el color,
 al animarse después de los trazos, no los cubra. Esto se aplica aunque la opción
 general **Rellenar bajo los trazos** esté activada para la exportación de color
