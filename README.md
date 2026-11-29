@@ -1,14 +1,11 @@
 # trazostudio
 
 **De ilustración a dibujo animado de pizarra.**
-Convierte un PNG/JPEG en trazos SVG de línea central listos para animar (estilo mano dibujando), más capas independientes de color y sombras. Todo se procesa en local.
+TrazoStudio convierte ilustraciones PNG o JPEG en trazos SVG que una mano puede seguir y capas de color independientes. Desde su Studio local puedes revisar el trazado, editar la paleta y previsualizar cómo se dibuja.
 
 ![Demostración del trazado y aparición del color de un T. rex](examples/referencias/trex/demo-trazos.gif)
 
 *Demostración generada con los recorridos del motor; el primer fotograma ya muestra parte del dibujo.*
-
-<!-- Cuadrícula de resultados (mapache astronauta): original, trazos, color, sombras -->
-![Comparación de la ilustración, los trazos, el color y las sombras](examples/referencias/estudio-parametros-mapache/comparacion.png)
 
 ---
 
@@ -20,15 +17,31 @@ Muchos convertidores de imagen a SVG producen siluetas rellenas; para simular un
 
 TrazoStudio ayuda a creadores y docentes a preparar capas para animaciones de pizarra y a previsualizar el dibujo. No genera un vídeo completo a partir de un guion ni sustituye un editor de escenas.
 
+## Del dibujo a las capas
+
+1. **Carga una ilustración** PNG o JPEG y genera sus capas.
+2. **Revisa los trazos:** consulta la máscara de tinta, compara el resultado y ajusta umbral, simplificación o preparación de la imagen.
+3. **Personaliza el color:** analiza los grupos, identifica sus zonas en el dibujo, cambia los tonos y ajusta el margen que protege los trazos.
+4. **Previsualiza y guarda:** reproduce el dibujo con una mano, guarda el proyecto para seguir después y descarga las capas o una vista previa.
+
+## Qué puedes hacer en Studio
+
+- **Afinar el trazado:** utiliza preajustes para ilustraciones limpias, imágenes con textura o líneas finas; los controles avanzados permiten experimentar con la selección de tinta y la preparación de la máscara. Los filtros de preparación son experimentales y pueden eliminar o unir detalles.
+- **Editar grupos de color:** selecciona una fila para localizar ese tono, cámbialo y observa la composición con el color por encima de los trazos. El SVG simplificado agrupa tonos parecidos; cada grupo puede contener varias formas y huecos.
+- **Revisar la animación:** observa el recorrido de los trazos con una mano y la aparición del color original al finalizar. La vista previa es propia de Studio y puede diferir de VideoScribe.
+- **Retomar el trabajo:** guarda un proyecto `.trazo` con la imagen, los ajustes, las capas generadas y la edición de color.
+
 ## Qué obtienes
 
 | Capa | Formato | Uso |
 |---|---|---|
 | **Trazos** | SVG (`fill="none"`, grosor y orden definidos) | La capa que se anima |
-| **Color** | PNG transparente (o SVG relleno) | Aparece después de los trazos |
+| **Color** | PNG transparente o SVG relleno simplificado | Capa independiente; puede colocarse después de los trazos |
 | **Sombras** | PNG transparente o SVG de rayado | Capa opcional y experimental |
 
-El SVG de trazos y los PNG conservan el tamaño y el origen del lienzo original; las zonas sin color son transparentes. **En VideoScribe, las capas pueden requerir un ajuste manual de escala y posición.** En una [prueba de importación](examples/referencias/videoscribe-caja-comun/README.md), el PNG apareció más pequeño incluso al usar la misma caja que el SVG.
+Los SVG de trazos y de color simplificado y los PNG conservan el tamaño y el origen del lienzo original; las zonas sin color son transparentes. Descarga el SVG o PNG simplificado desde **Color** para incluir la paleta y el margen editados. El ZIP de **capas originales** no incluye esas ediciones.
+
+**En VideoScribe, las capas pueden requerir un ajuste manual de escala y posición.** En una [prueba de importación](examples/referencias/videoscribe-caja-comun/README.md), el PNG apareció más pequeño incluso al usar la misma caja que el SVG. Consulta el [flujo de importación](docs/videoscribe.md) y comprueba el resultado en tu versión.
 
 ## Inicio rápido
 
@@ -42,6 +55,14 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m uvicorn studio.app:app --host 127.0.0.1 --port 8765
 ```
 
+También puedes hacer doble clic en [Iniciar TrazoStudio.cmd](Iniciar%20TrazoStudio.cmd). Necesitas
+Python 3.12 instalado y el lanzador `py`; la primera ejecución crea `.venv` e
+instala las dependencias desde Internet. Mantén abierta la ventana que aparece:
+el navegador se abrirá cuando el servidor esté listo. Para detenerlo, cierra
+esa ventana o pulsa `Ctrl+C`. Si el puerto 8765 está ocupado, ciérralo en la
+otra aplicación antes de iniciar. Este lanzador no incluye Python ni es un
+instalador autónomo.
+
 En macOS y Linux:
 
 ```sh
@@ -50,14 +71,7 @@ python3.12 -m venv .venv
 .venv/bin/python -m uvicorn studio.app:app --host 127.0.0.1 --port 8765
 ```
 
-Abre <http://127.0.0.1:8765>, carga un PNG/JPEG y pulsa **Generar capas**. En **Animación** puedes ver el trazado y la aparición del color; **Exportar capas** descarga el ZIP.
-
-- Guarda y abre proyectos `.trazo` con su imagen, ajustes y capas.
-- Usa ajustes preestablecidos, controles avanzados y la vista de máscara.
-- Edita grupos de color, ajusta el margen de protección y descarga el resultado simplificado en SVG o PNG.
-- Exporta una vista previa GIF o MP4 de los trazos sobre blanco.
-- Amplía el lienzo con las barras contraíbles, el modo enfoque y el zoom.
-
+Abre <http://127.0.0.1:8765>, carga una imagen y pulsa **Generar capas**. En **Resultado → Grupos de color** pulsa **Analizar colores** para comenzar a editar la paleta. En **Animación** puedes reproducir el trazado y exportar una vista previa GIF o MP4 sobre blanco; estos archivos contienen los trazos, sin color ni sombras.
 
 Consulta la [guía de Studio](docs/guia-studio.md) para los controles, formatos, atajos y limitaciones de exportación.
 
@@ -114,6 +128,7 @@ Referencias generadas: [león básico](examples/referencias/leon-variantes/leon-
 - Las líneas finas y las texturas de lápiz pueden fragmentarse.
 - La capa de color puede dejar huecos o bordes oscuros junto al contorno. El relleno bajo trazos y el suavizado son opcionales y experimentales: pueden introducir artefactos.
 - Las sombras y la detección de bordes exteriores son experimentales.
+- La animación de Studio utiliza la capa de color original; los cambios de la paleta se incluyen en las descargas simplificadas, no en la animación ni en el ZIP original.
 - **Compatibilidad con VideoScribe:** el SVG se ha diseñado para esa herramienta, pero la importación y la animación deben comprobarse en tu versión. Una vista correcta no demuestra por sí sola que anime bien.
 
 ## Estado del proyecto
@@ -124,16 +139,18 @@ Referencias generadas: [león básico](examples/referencias/leon-variantes/leon-
 - [x] Pruebas de trazos e importación en VideoScribe; alineación automática de capas pendiente
 - [x] Relleno bajo trazos opcional y experimental; precisión sin huecos ni halos pendiente
 - [x] Exportación de vista previa GIF/MP4, ajustes preestablecidos y modo enfoque
-- [ ] Instalador / lanzador de doble clic
+- [x] Lanzador de doble clic para Windows con Python 3.12 instalado
+- [ ] Instalador autónomo sin requisito previo de Python
 - [ ] Mejor soporte de líneas finas
 
 ## Documentación
 
 - [Guía de Studio](docs/guia-studio.md)
+- [Importar capas en VideoScribe](docs/videoscribe.md)
 - [Prueba de alineación en VideoScribe](examples/referencias/videoscribe-caja-comun/README.md)
 - [Contrato del SVG de salida](.agents/skills/videoscribe-svg/references/contrato-svg.md)
 - [Ejemplos de referencia](examples/referencias/)
-- [Estudio del prompt y parámetros del motor](examples/referencias/estudio-parametros-mapache/README.md)
+- [Estudio de parámetros con el mapache astronauta](examples/referencias/estudio-parametros-mapache/README.md): comparación histórica de ajustes, incluida su [lámina de resultados](examples/referencias/estudio-parametros-mapache/comparacion.png).
 - [Matriz de mejoras del motor](docs/matriz-mejoras-motor.md)
 
 ## Pruebas
