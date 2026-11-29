@@ -248,12 +248,15 @@ def extract_strokes(prepared, options):
         points = tuple((float(x) + 0.5, float(y) + 0.5) for y, x in chain)
         if len(points) == 1:
             x, y = points[0]
-            width = options.stroke_width or max(1, float(2 * distances[chain[0]] - 1))
-            strokes.append(Stroke(((x - 0.025, y), (x + 0.025, y)), width, prepared.color))
+            detected = max(1, float(2 * distances[chain[0]] - 1))
+            width = options.stroke_width or detected
+            strokes.append(Stroke(((x - 0.025, y), (x + 0.025, y)), width, prepared.color,
+                                  source_width=detected if options.stroke_order == "width" else None))
             continue
         widths, points = _widths(points, distances, strength, hole_distances)
         if options.stroke_width is not None:
-            strokes.append(Stroke(points, options.stroke_width, prepared.color, points[0] == points[-1]))
+            strokes.append(Stroke(points, options.stroke_width, prepared.color, points[0] == points[-1],
+                                  source_width=float(np.median(widths)) if options.stroke_order == "width" else None))
             continue
         start = 0
         anchor = float(np.median(widths[:min(15, len(widths))]))

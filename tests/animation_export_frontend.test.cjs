@@ -5,6 +5,16 @@ const vm = require('node:vm');
 const path = require('node:path');
 const source = fs.readFileSync(path.join(__dirname, '../studio/static/animation-export.js'), 'utf8');
 
+test('el progreso visual se actualiza en cada paso y los anuncios se espacian',()=>{
+  const progress={value:0},announcements=[];
+  const status={set textContent(value){announcements.push(value);}};
+  const context=vm.createContext({progress,status});
+  vm.runInContext('let lastAnnouncedProgress=-1;\n'+source.slice(source.indexOf('  function update('),source.indexOf('  function gifFrame(')),context);
+  for(let value=0;value<=100;value++) context.update(value,`Progreso ${value}`);
+  assert.equal(progress.value,100);
+  assert.deepEqual(announcements,Array.from({length:11},(_,i)=>`Progreso ${i*10}`));
+});
+
 test('el GIF comienza avanzado, completa los trazos y termina con color',()=>{
   const context=vm.createContext({});
   vm.runInContext(source.slice(source.indexOf('  function gifFrame('),source.indexOf('  async function loadColorImage(')),context);

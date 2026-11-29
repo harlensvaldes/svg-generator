@@ -64,7 +64,8 @@ def _image_svg(image, bbox):
     return root
 
 
-def paint_reveal_svg(image: Image.Image, *, brush_width: int = 24, ink_mask: Image.Image | None = None):
+def paint_reveal_svg(image: Image.Image, *, brush_width: int = 24, ink_mask: Image.Image | None = None,
+                     artwork_bbox: tuple[int, int, int, int] | None = None):
     """Embed color and paint neighboring areas in varied directions.
 
     Guides cover every nontransparent pixel, including disconnected details.
@@ -81,6 +82,12 @@ def paint_reveal_svg(image: Image.Image, *, brush_width: int = 24, ink_mask: Ima
     bbox = rgba.getchannel("A").getbbox()
     if bbox is None:
         raise ValueError("La imagen no contiene píxeles visibles para pintar.")
+    if artwork_bbox is not None:
+        left, top, right, bottom = artwork_bbox
+        if not (0 <= left <= bbox[0] and 0 <= top <= bbox[1]
+                and bbox[2] <= right <= width and bbox[3] <= bottom <= height):
+            raise ValueError("El color editado excede los límites de la imagen original.")
+        bbox = artwork_bbox
     if ink_mask is not None:
         if ink_mask.size != rgba.size:
             raise ValueError("La máscara no coincide con el lienzo de la imagen.")

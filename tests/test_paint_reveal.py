@@ -207,6 +207,49 @@ class PaintRevealTests(unittest.TestCase):
             self.assertEqual(color.getpixel((12-x, 30-y))[3], 0)
             self.assertEqual(color.getpixel((33-x, 30-y)), (21, 21, 21, 255))
 
+    def test_edited_color_keeps_canvas_bounds_and_does_not_overpaint_ink(self):
+        original = self.sample()
+        source = io.BytesIO()
+        original.save(source, format="PNG")
+        data = source.getvalue()
+        result = _convert(data, 90, None, "trace", False, .65, 6, filename="prueba.png")
+        mask_data = base64.b64decode(result["mask_preview_png"])
+        stroke_data = base64.b64decode(result["files"]["trazos.svg"]["data"])
+        edited = Image.new("RGBA", original.size)
+        draw = ImageDraw.Draw(edited)
+        # Simulate a simplified polygon already inset from the detected ink.
+        draw.rectangle((17, 15, 60, 54), fill="#11aa55")
+        draw.rectangle((78, 3, 79, 4), fill="#0088aa")
+        encoded = io.BytesIO()
+        edited.save(encoded, format="PNG")
+
+        async def request(color_bytes):
+            return await paint_reveal(UploadFile(filename="prueba.png", file=io.BytesIO(data)),
+                UploadFile(filename="mask.png", file=io.BytesIO(mask_data)),
+                UploadFile(filename="strokes.svg", file=io.BytesIO(stroke_data)), 12, "all",
+                UploadFile(filename="editado.png", file=io.BytesIO(color_bytes)))
+
+        response = asyncio.run(request(encoded.getvalue()))
+        with zipfile.ZipFile(io.BytesIO(response.body)) as package:
+            outline = ET.fromstring(package.read("prueba/prueba-linea-guiada.svg"))
+            color = ET.fromstring(package.read("prueba/prueba-color-guiado.svg"))
+            self.assertEqual(outline.get("viewBox"), color.get("viewBox"))
+            image_tag = "{http://www.w3.org/2000/svg}image"
+            line_picture, color_picture = outline.find(image_tag), color.find(image_tag)
+            for attr in ("x", "y", "width", "height"):
+                self.assertEqual(line_picture.get(attr), color_picture.get(attr))
+            href = color_picture.get("{http://www.w3.org/1999/xlink}href")
+            picture = Image.open(io.BytesIO(base64.b64decode(href.split(",", 1)[1]))).convert("RGBA")
+            x, y = int(color_picture.get("x")), int(color_picture.get("y"))
+            self.assertEqual(picture.getpixel((17-x, 18-y)), (17, 170, 85, 255))
+            self.assertEqual(picture.getpixel((12-x, 18-y))[3], 0)
+            self.assertEqual(picture.getpixel((78-x, 3-y)), (0, 136, 170, 255))
+
+        wrong_size = io.BytesIO()
+        Image.new("RGBA", (10, 10), "red").save(wrong_size, format="PNG")
+        with self.assertRaises(HTTPException):
+            asyncio.run(request(wrong_size.getvalue()))
+
 
 if __name__ == "__main__":
     unittest.main()

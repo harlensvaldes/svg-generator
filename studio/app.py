@@ -363,15 +363,23 @@ async def color_groups(file: UploadFile = File(...), fill_under_ink: bool = Form
         raise HTTPException(422, _studio_error(error)) from error
 
 
-def _paint_package(data, mask_data, strokes, brush_width, ink_mode, filename):
+def _paint_package(data, mask_data, strokes, brush_width, ink_mode, filename, edited_color_data=None):
     canvas = _validate_export_strokes(strokes)
     artwork = prepare_paint_image(data, ink_mode=ink_mode)
+    color_artwork = artwork
+    if edited_color_data is not None:
+        with Image.open(io.BytesIO(edited_color_data)) as edited:
+            if edited.format != "PNG" or edited.size != canvas:
+                raise ValueError("El color editado debe ser un PNG con el mismo lienzo.")
+            edited.load()
+            color_artwork = edited.convert("RGBA")
     with Image.open(io.BytesIO(mask_data)) as mask:
         if mask.format != "PNG" or mask.size != canvas or artwork.size != canvas:
             raise ValueError("Las capas y la máscara deben tener el mismo lienzo.")
         mask.load()
         outline = paint_outline_svg(artwork, mask, strokes)
-        color, _ = paint_reveal_svg(artwork, brush_width=brush_width, ink_mask=mask)
+        color, _ = paint_reveal_svg(color_artwork, brush_width=brush_width, ink_mask=mask,
+                                    artwork_bbox=artwork.getchannel("A").getbbox())
     name = _package_name(filename)
     output = io.BytesIO()
     with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
@@ -382,14 +390,17 @@ def _paint_package(data, mask_data, strokes, brush_width, ink_mode, filename):
 
 @app.post("/api/paint-reveal")
 async def paint_reveal(file: UploadFile = File(...), mask: UploadFile = File(...),
-                       strokes: UploadFile = File(...), brush_width: int = Form(24), ink_mode: str = Form("all")):
-    uploads = (file, mask, strokes)
+                       strokes: UploadFile = File(...), brush_width: int = Form(24), ink_mode: str = Form("all"),
+                       edited_color: Annotated[UploadFile | None, File()] = None):
+    uploads = (file, mask, strokes) + ((edited_color,) if edited_color is not None else ())
     try:
-        data, mask_data, stroke_data = [await upload.read(MAX_UPLOAD_BYTES + 1) for upload in uploads]
-        if any(len(part) > MAX_UPLOAD_BYTES for part in (data, mask_data, stroke_data)):
+        parts = [await upload.read(MAX_UPLOAD_BYTES + 1) for upload in uploads]
+        data, mask_data, stroke_data = parts[:3]
+        if any(len(part) > MAX_UPLOAD_BYTES for part in parts):
             raise HTTPException(413, "Las capas superan el tamaño permitido.")
         try:
-            archive = await run_in_threadpool(_paint_package, data, mask_data, stroke_data, brush_width, ink_mode, file.filename)
+            archive = await run_in_threadpool(_paint_package, data, mask_data, stroke_data, brush_width,
+                                              ink_mode, file.filename, parts[3] if edited_color is not None else None)
         except (ConversionError, ValueError, OSError, Image.DecompressionBombError) as error:
             raise HTTPException(422, _studio_error(error)) from error
         return Response(archive, media_type="application/zip")

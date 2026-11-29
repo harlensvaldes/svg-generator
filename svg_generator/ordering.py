@@ -70,6 +70,41 @@ def order_standing_strokes(strokes, progress=None):
     return ordered, pen_up_distance(baseline)
 
 
+def order_width_strokes(strokes, progress=None):
+    """Draw substantial strokes by source width before short details."""
+    if not strokes:
+        return [], 0.0
+    xs = [p[0] for s in strokes for p in s.points]
+    ys = [p[1] for s in strokes for p in s.points]
+    diagonal = dist((min(xs), min(ys)), (max(xs), max(ys)))
+    main, details = [], []
+    for stroke in strokes:
+        width = stroke.source_width if stroke.source_width is not None else stroke.width
+        # Short junction fragments and specks may be wide; defer them without
+        # deleting them. Both terms scale with the drawing's own geometry.
+        (details if stroke.length < max(diagonal * 0.015, width * 2.5) else main).append(stroke)
+    if not main:
+        return order_strokes(strokes, progress)
+    widths = [s.source_width if s.source_width is not None else s.width for s in main]
+    low, high = min(widths), max(widths)
+    groups = [[], [], []]
+    variation = high - low > max(0.5, float(np.median(widths)) * 0.15)
+    for stroke, width in zip(main, widths):
+        band = min(2, int(3 * (width - low) / (high - low))) if variation else 0
+        groups[2 - band].append(stroke)
+    groups.append(details)
+    ordered = []
+    for group in groups:
+        if not group:
+            continue
+        if not ordered:
+            segment, _ = order_strokes(group, progress)
+        else:
+            segment = _nearest_order(sorted(group, key=_raster_key), ordered[-1].end, progress)
+        ordered.extend(segment)
+    return ordered, pen_up_distance(sorted(strokes, key=_raster_key))
+
+
 def _nearest_order(baseline, origin, progress=None):
     # Index every possible start of a closed ring and both ends of open paths.
     # Retired entries are ignored and the index is rebuilt as they accumulate.

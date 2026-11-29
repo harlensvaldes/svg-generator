@@ -1,6 +1,6 @@
 # Plan de mejora de la experiencia de TrazoStudio
 
-Estado: dos iteraciones implementadas y verificadas. Los hallazgos y límites de la revisión están en la [auditoría inicial](auditoria-ui-ux.md).
+Estado: cuatro iteraciones implementadas. Los hallazgos y límites de la revisión están en la [auditoría inicial](auditoria-ui-ux.md).
 
 ## Objetivo y límites
 
@@ -78,5 +78,8 @@ Actualizar el README y la guía del Studio solo donde haya cambiado el funcionam
 | Implementación y verificación | Primera iteración hecha | ZIP editado y pruebas del recorrido real; la suite completa terminó con 171 pruebas correctas. |
 | Documentación y entrega | Primera iteración hecha | README, guía de Studio y guía de VideoScribe actualizados. La comprobación en VideoScribe del nuevo ZIP queda pendiente. |
 | Segunda iteración: animación y tamaños intermedios | Hecha | La animación y el GIF usan el color editado; comprobación real de los fotogramas en Edge. Entre 601 y 800 px las barras comparten espacio con el lienzo; prueba de geometría y teclado en tres anchuras. La suite completa terminó con 171 pruebas correctas. |
+| Tercera iteración: editores y barras en espacios estrechos | Hecha | Máscara y Grupos de color reservan espacio lateral o inferior según el ancho disponible. En Edge se comprobó la geometría a 390, 601, 700 y 800 px y el acceso a Ajustar con las barras contraídas. También se recorrieron generación, edición de color, descargas ZIP y guardado y apertura de proyecto. La suite terminó con 192 pruebas Python y 37 de JavaScript. |
 
-En tamaños intermedios el editor de grupos sigue siendo flotante y puede cubrir parte del dibujo. Por debajo de 601 px las barras también se superponen al expandirse. Quedan pendientes una revisión de lectores de pantalla y pruebas más amplias de estos tamaños.
+| Cuarta iteración: pintado editado, barras y accesibilidad | Hecha | El ZIP de pintado respeta la paleta editada; se comprobó el contenido exportado en Edge y la reproducción de una muestra en VideoScribe para Windows. Las barras expandidas se sitúan debajo del lienzo en pantallas de hasta 600 px. Se mejoró el foco durante el análisis de colores y los anuncios de progreso. Pruebas de interfaz en anchuras de 320 a 800 px; 193 pruebas Python y 42 JavaScript correctas. |
+
+Quedan pendientes una revisión con lectores de pantalla reales y pruebas de VideoScribe con más ilustraciones y versiones. La alineación observada en una muestra no garantiza el mismo resultado para todas las imágenes; puede requerirse ajuste manual.

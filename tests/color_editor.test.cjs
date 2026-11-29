@@ -146,7 +146,7 @@ test('el indicador permanece visible hasta terminar el análisis más reciente y
   class FakeFormData {append(){}}
   const context=vm.createContext({state:{file:{},result:{color_group_options:{}},sequence:1,width:100,height:80},
     colorGroups:null,colorGroupsRequest:0,colorGroupsBusy:false,colorGroupsAbort:null,colorGroupsTimer:null,
-    $:element,FormData:FakeFormData,AbortController,clearTimeout(){},colorGroupsReady(){},validateSvg(){},renderColorGroups(){},markDirty(){},
+    $:element,document:{activeElement:null},FormData:FakeFormData,AbortController,clearTimeout(){},colorGroupsReady(){},validateSvg(){},renderColorGroups(){},markDirty(){},
     fetch:()=>new Promise((resolve,reject)=>pending.push({resolve,reject}))});
   vm.runInContext(source.slice(source.indexOf('async function analyzeColorGroups()'),source.indexOf("$('#analyze-color-groups').addEventListener")),context);
   const first=context.analyzeColorGroups();
@@ -170,7 +170,7 @@ test('el análisis usa la tinta de las capas generadas y conserva compatibilidad
   class FakeFormData {constructor(){this.values={};}append(key,value){this.values[key]=value;}}
   const context=vm.createContext({state:{file:{},result:{color_group_options:{smooth:false,ink_mode:'magenta'}},sequence:1,width:100,height:80},
     colorGroups:null,colorGroupsRequest:0,colorGroupsBusy:false,colorGroupsAbort:null,colorGroupsTimer:null,
-    $:element,FormData:FakeFormData,AbortController,clearTimeout(){},colorGroupsReady(){},validateSvg(){},renderColorGroups(){},markDirty(){},
+    $:element,document:{activeElement:null},FormData:FakeFormData,AbortController,clearTimeout(){},colorGroupsReady(){},validateSvg(){},renderColorGroups(){},markDirty(){},
     fetch:async(_url,options)=>{submissions.push(options.body.values);return {ok:true,json:async()=>({width:100,height:80,simplified:'svg'})};}});
   vm.runInContext(source.slice(source.indexOf('async function analyzeColorGroups()'),source.indexOf("$('#analyze-color-groups').addEventListener")),context);
   await context.analyzeColorGroups();assert.equal(submissions[0].ink_mode,'magenta');

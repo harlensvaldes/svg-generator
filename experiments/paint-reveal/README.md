@@ -38,3 +38,12 @@ el recuento de píxeles grises definidos como casi neutros, luminosidad inferior
 a 235 y distancia euclídea hasta 2,83 px de la tinta pasó de 10 400 a cero.
 El resultado mantiene la caja y el lienzo. Este recuento no garantiza ausencia
 de halos en otras imágenes; el margen puede eliminar detalles finos de color.
+
+El 29 de noviembre de 2026 se volvió a probar en VideoScribe para Windows,
+con la versión sin anotar, el ZIP generado desde Studio para la muestra de
+Julio César. Se editó un grupo de color a `#13aaf5`, se seleccionó un margen
+de 3 px y se utilizó un pincel de 48 px. Se importó el SVG de líneas, se duplicó
+y se sustituyó el duplicado por el SVG de color guiado. Durante la reproducción
+se observó primero el trazado y después el revelado del color azul elegido; las
+capas se vieron alineadas en esa muestra. Es una comprobación visual, no una
+medición de precisión ni una garantía para otras imágenes o versiones.

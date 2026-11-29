@@ -78,8 +78,8 @@ def main(argv=None):
     parser.add_argument("--simplify-tolerance", type=float, default=0.65, help="Curve simplification tolerance in pixels")
     parser.add_argument("--min-path-length", type=float, default=0.0,
                         help="Experimental: remove traced paths shorter than this length in pixels (0-50; default 0)")
-    parser.add_argument("--stroke-order", choices=("proximity", "standing"), default="proximity",
-                        help="Stroke ordering: nearest paths, or experimental top-to-bottom zones for standing figures")
+    parser.add_argument("--stroke-order", choices=("proximity", "standing", "width"), default="proximity",
+                        help="Stroke ordering: proximity, experimental standing zones, or source width bands")
     parser.add_argument("--max-pixels", type=int, default=16_000_000, help="Maximum decoded image pixels")
     parser.add_argument("--pupils", choices=("trace", "circles"), default="trace",
                         help="Trace pupils normally or reconstruct detected pupils as circles with white highlights")

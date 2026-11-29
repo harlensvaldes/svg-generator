@@ -130,7 +130,7 @@ Referencias generadas: [león básico](examples/referencias/leon-variantes/leon-
 
 ## Limitaciones conocidas
 
-- El orden de dibujo es geométrico (por proximidad), no semántico.
+- El orden de dibujo es geométrico (por proximidad o por grupos de grosor), no semántico.
 - Las líneas finas y las texturas de lápiz pueden fragmentarse.
 - La capa de color puede dejar huecos o bordes oscuros junto al contorno. El relleno bajo trazos y el suavizado son opcionales y experimentales: pueden introducir artefactos.
 - Las sombras y la detección de bordes exteriores son experimentales.

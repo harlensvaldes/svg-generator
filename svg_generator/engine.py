@@ -12,7 +12,7 @@ from .image import prepare_image
 from .color_regions import color_layer, color_png
 from .geometry import number, path_data
 from .models import ConversionError, Stroke, TraceOptions, TraceResult
-from .ordering import order_strokes, order_standing_strokes
+from .ordering import order_strokes, order_standing_strokes, order_width_strokes
 from .outline import style_outer_strokes
 from .pupils import reconstruct_pupils
 from .shadows import generate_shadows, render_shadow_png
@@ -194,6 +194,9 @@ def convert_image(image_bytes: bytes, options: TraceOptions | None = None, *, _p
     if not options.shadows_only:
         progress("tracing")
         traced_strokes = extract_strokes(tracing_image, options)
+        if options.stroke_order == "width":
+            traced_strokes = [replace(s, source_width=s.source_width if s.source_width is not None else s.width)
+                              for s in traced_strokes]
         if options.min_path_length:
             before = len(traced_strokes)
             traced_strokes = [s for s in traced_strokes if s.length >= options.min_path_length]
@@ -211,7 +214,7 @@ def convert_image(image_bytes: bytes, options: TraceOptions | None = None, *, _p
         if not strokes and not (pupil_result and pupil_result.strokes):
             raise ConversionError("No central paths could be reconstructed")
         progress("ordering", len(strokes))
-        ordering = order_standing_strokes if options.stroke_order == "standing" else order_strokes
+        ordering = {"standing": order_standing_strokes, "width": order_width_strokes}.get(options.stroke_order, order_strokes)
         strokes, baseline_distance = ordering(strokes, lambda: progress("ordering", len(strokes)))
         strokes, duplicates_removed = _remove_duplicate_paths(
             strokes, prepared.width, prepared.height, options.simplify_tolerance

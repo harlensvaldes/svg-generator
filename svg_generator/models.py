@@ -40,8 +40,8 @@ class TraceOptions:
     stroke_order: str = "proximity"
 
     def __post_init__(self):
-        if self.stroke_order not in ("proximity", "standing"):
-            raise ValueError("stroke_order must be 'proximity' or 'standing'")
+        if self.stroke_order not in ("proximity", "standing", "width"):
+            raise ValueError("stroke_order must be 'proximity', 'standing' or 'width'")
         if self.stroke_order != "proximity" and (self.layer != "strokes" or self.shadows_only):
             raise ValueError("stroke_order requires a drawing layer")
         if (isinstance(self.min_path_length, bool) or not isinstance(self.min_path_length, Real)
@@ -129,6 +129,8 @@ class Stroke:
     identifier: str = ""
     circle: tuple[float, float, float] | None = None
     outer: bool = False
+    # Detected source width is kept separately when styling changes output width.
+    source_width: float | None = None
 
     @property
     def start(self) -> Point:

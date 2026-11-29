@@ -27,8 +27,9 @@ conservan la misma posición y escala. Configura el tiempo y la mano de cada
 elemento y reproduce la secuencia. La animación de Studio no representa este
 efecto: compruébalo en VideoScribe antes de utilizarlo.
 
-El color procede del original y no incorpora los cambios de **Grupos de color**.
-La tinta seleccionada en la máscara y un margen de protección de 2 px se dejan
+Si cambias la paleta en **Grupos de color**, el pintado usa el color simplificado
+editado y el margen seleccionado; sin cambios de paleta conserva el color original.
+La tinta seleccionada en la máscara y un margen de protección mínimo de 2 px se dejan
 transparentes en esta segunda capa, que se coloca sobre la primera. El margen
 reduce halos del suavizado, pero puede eliminar detalles de color muy finos.
 Se intenta quitar un fondo blanco conectado al
@@ -133,6 +134,17 @@ aplicarlo. El proyecto guarda el ajuste seleccionado y el estado de Avanzado;
 los proyectos anteriores se abren como Personalizado. Los valores se pueden
 calibrar en `studio/static/stroke-presets.js`.
 
+En **Trazos → Avanzado → Orden de dibujo**, **Grosor: de grueso a fino**
+prioriza los recorridos principales según el grosor estimado de la imagen,
+de gruesos a finos, y deja los fragmentos cortos para el final. Reduce los
+saltos dentro de cada grupo y también utiliza el grosor estimado si has fijado
+un grosor uniforme de salida. Es una aproximación geométrica: un trazo grueso no
+tiene por qué ser exterior y una línea de grosor variable puede dividirse; las
+uniones cortas podrían completarse más tarde en la animación. Las
+pupilas circulares y las sombras conservan su tratamiento independiente al
+final. Selecciona **Proximidad** para volver al orden habitual y regenera las
+capas después de cambiar la opción.
+
 ## Espacio de trabajo
 
 Las dos barras laterales pueden contraerse por separado; sus iconos permiten
@@ -142,8 +154,10 @@ Los atajos son `[` y `]` para las barras, `F` para el enfoque y `Esc` para salir
 del enfoque. El navegador recuerda el estado de las barras, pero no el modo
 enfoque; estas preferencias no se guardan en el proyecto. En pantallas estrechas
 la barra derecha empieza contraída en la primera visita. Entre 601 y 800 px las
-barras comparten el ancho con el lienzo; por debajo se superponen al dibujo al
-expandirlas. El lienzo se ajusta al cambiar el
+barras comparten el ancho con el lienzo; por debajo, al expandirlas se colocan
+debajo del lienzo. Cuando el espacio del lienzo es estrecho, los ajustes de Máscara y
+el editor de grupos de color se colocan debajo del dibujo y pueden desplazarse.
+El lienzo se ajusta al cambiar el
 espacio disponible salvo que hayas elegido un zoom manual; **Ajustar** vuelve a
 activar el encuadre automático.
 

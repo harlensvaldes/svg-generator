@@ -171,14 +171,17 @@ function updateColorGroupsPreview() {
 function renderColorGroups() {
   if(!colorGroups) return;
   const doc=new DOMParser().parseFromString(atob(colorGroups.svg),'image/svg+xml');
-  const list=$('#color-groups-list'); list.replaceChildren();
+  const list=$('#color-groups-list'), focused=document.activeElement;
+  const focusedRow=focused&&list.contains?.(focused)?focused.closest('.color-groups-row'):null;
+  const focusedColor=focusedRow?.getAttribute('data-original-color'), focusedIndex=focusedRow?[...focusedRow.children].indexOf(focused):-1;
+  list.replaceChildren();
   const paths=[...doc.documentElement.children]; let contours=0;
   if(selectedColorGroup&&!paths.some(path=>path.getAttribute('fill').toLowerCase()===selectedColorGroup)) selectedColorGroup=null;
   for(const path of paths) {
     const original=path.getAttribute('fill').toLowerCase(), count=(path.getAttribute('d').match(/M\s/g)||[]).length;
     contours+=count;
     const row=document.createElement('div'), picker=document.createElement('input'), text=document.createElement('button'), reset=document.createElement('button');
-    row.className='color-groups-row'; picker.type='color'; picker.value=colorGroups.colors[original]||original;
+    row.className='color-groups-row'; row.setAttribute('data-original-color',original); picker.type='color'; picker.value=colorGroups.colors[original]||original;
     picker.setAttribute('aria-label',`Cambiar color ${original}`); text.className='color-groups-info';
     text.type='button'; text.setAttribute('aria-label',`Resaltar zonas del color ${original}`);
     text.setAttribute('aria-pressed',String(selectedColorGroup===original));
@@ -200,6 +203,10 @@ function renderColorGroups() {
   }
   $('#color-groups-stats').textContent=`${paths.length} grupos · ${contours.toLocaleString('es-ES')} contornos (incluyen huecos)`;
   $('#color-groups-results').hidden=false; updateColorGroupsPreview(); colorGroupsReady(!colorGroupsBusy);
+  if(focusedRow) {
+    const row=[...list.children].find(item=>item.getAttribute('data-original-color')===focusedColor);
+    (row?.children[focusedIndex]||$('#color-groups-status')).focus();
+  }
 }
 async function analyzeColorGroups() {
   if(!state.file||!state.result) return;
@@ -210,6 +217,7 @@ async function analyzeColorGroups() {
   form.append('ink_mode',options.ink_mode||'all');
   const controller=new AbortController(); colorGroupsAbort=controller; colorGroupsBusy=true; colorGroupsReady(false);
   $('#color-analysis-overlay').hidden=false;
+  if(document.activeElement===$('#analyze-color-groups')) $('#color-groups-status').focus();
   $('#analyze-color-groups').hidden=true; $('#color-groups-status').textContent='Actualizando colores…'; $('#color-download-status').textContent='Preparando color simplificado…';
   try {
     const response=await fetch('/api/color-groups',{method:'POST',body:form,signal:controller.signal}), data=await response.json();
@@ -315,7 +323,11 @@ async function exportEditedPackage() {
 $('#download-edited-zip').addEventListener('click',exportEditedPackage);
 $('#download-paint-package')?.addEventListener('click',async()=>{
   if(paintPackageBusy||!state.file||!state.result?.mask_preview_png||!state.result.files?.['trazos.svg']||$('#download-all').disabled) return;
+  if(!animationColorIsReady()) {toast(animationColorUnavailableMessage());return;}
   const file=state.file,result=state.result,sequence=state.sequence,revision=state.revision,name=state.packageName,outer=outerRevision;
+  const groups=colorGroups,inset=groups?.inset,svg=groups&&Object.keys(groups.colors).length?editedColorSvg():null;
+  const current=()=>sequence===state.sequence&&revision===state.revision&&result===state.result&&outer===outerRevision&&
+    groups===colorGroups&&(!groups||inset===Number($('#color-groups-inset').value))&&animationColorIsReady()&&!$('#download-all').disabled;
   const button=$('#download-paint-package'),status=$('#paint-export-status');
   paintPackageBusy=true;button.disabled=true;status.textContent='Preparando las guías de pintado…';
   try {
@@ -324,10 +336,15 @@ $('#download-paint-package')?.addEventListener('click',async()=>{
     form.append('strokes',new Blob([Uint8Array.from(atob(result.files['trazos.svg'].data),c=>c.charCodeAt(0))],{type:'image/svg+xml'}),'trazos.svg');
     form.append('brush_width',$('#paint-brush-width').value);
     form.append('ink_mode',result.color_group_options?.ink_mode||'all');
+    if(svg) {
+      const edited=await rasterizeEditedColor(svg,state.width,state.height);
+      if(!current()) throw new Error('El proyecto cambió; vuelve a exportar el pintado.');
+      form.append('edited_color',edited,'color-editado.png');
+    }
     const response=await fetch('/api/paint-reveal',{method:'POST',body:form});
     if(!response.ok) {let detail;try{detail=(await response.json()).detail;}catch{}throw new Error(typeof detail==='string'?detail:'No se pudo preparar el pintado.');}
     const archive=await response.blob();
-    if(sequence!==state.sequence||revision!==state.revision||result!==state.result||outer!==outerRevision||$('#download-all').disabled) throw new Error('El proyecto cambió; vuelve a exportar el pintado.');
+    if(!current()) throw new Error('El proyecto cambió; vuelve a exportar el pintado.');
     const url=URL.createObjectURL(archive);download(url,`${name}-pintado-por-capas.zip`);setTimeout(()=>URL.revokeObjectURL(url),1000);
     status.textContent='Paquete preparado. Importa primero las líneas y después el color guiado.';
   } catch(error) {if(sequence===state.sequence){status.textContent=error.message||'No se pudo preparar el pintado.';toast(status.textContent);}}
@@ -698,13 +715,22 @@ function zoomMaskAtPoint(clientX,clientY,nextZoom) {
   setZoom(zoom,true);
 }
 function fitCanvas() {
-  const zone=$('#drop-zone'), docked=(!$('#color-groups-panel').hidden||!$('#mask-panel').hidden)&&zone.clientWidth>=620;
-  zone.classList.toggle('color-editor-docked',docked);
+  const zone=$('#drop-zone'), {docked,editorHeight}=updateEditorLayout();
   const availableWidth=zone.clientWidth-(docked?284:0);
-  const scale=Math.min(availableWidth*.92/state.width,zone.clientHeight*.90/state.height);
+  const scale=Math.min(availableWidth*.92/state.width,(zone.clientHeight-editorHeight)*.90/state.height);
   if(scale>0){$('#artboard').style.width=`${state.width*scale}px`;$('#artboard').style.height=`${state.height*scale}px`;updateAnimationHandSize();}
 }
-window.addEventListener('resize',()=>{if(!manualZoom||$('#drop-zone').classList.contains('animation-stage')) fitCanvas();else updateAnimationHandSize();});
+function updateEditorLayout() {
+  const zone=$('#drop-zone'), color=$('#color-groups-panel'), mask=$('#mask-panel');
+  const panel=!color.hidden?color:!mask.hidden?mask:null;
+  const docked=Boolean(panel)&&zone.clientWidth>=620, bottom=Boolean(panel)&&!docked;
+  zone.classList.toggle('color-editor-docked',docked);
+  zone.classList.toggle('color-editor-bottom',bottom);
+  const editorHeight=bottom?panel.offsetHeight:0;
+  zone.style.setProperty('--editor-height',`${editorHeight}px`);
+  return {docked,editorHeight};
+}
+window.addEventListener('resize',()=>{if(!manualZoom||$('#drop-zone').classList.contains('animation-stage')) fitCanvas();else {updateEditorLayout();updateAnimationHandSize();}});
 document.addEventListener('input',event=>{if(event.target.matches('input, select') && !event.target.closest('#animation-export-dialog') && event.target.id!=='file-input' && event.target.id!=='project-input') markDirty();});
 document.addEventListener('change',event=>{if(event.target.matches('input, select') && !event.target.closest('#animation-export-dialog') && event.target.id!=='file-input' && event.target.id!=='project-input') markDirty();});
 document.addEventListener('click',event=>{
@@ -928,6 +954,6 @@ document.addEventListener('keydown',event=>{
 });
 let fitTimer;
 if(typeof ResizeObserver!=='undefined') new ResizeObserver(()=>{
-  clearTimeout(fitTimer); fitTimer=setTimeout(()=>{if(!manualZoom||$('#drop-zone').classList.contains('animation-stage')) fitCanvas();else updateAnimationHandSize();},200);
+  clearTimeout(fitTimer); fitTimer=setTimeout(()=>{if(!manualZoom||$('#drop-zone').classList.contains('animation-stage')) fitCanvas();else {updateEditorLayout();updateAnimationHandSize();}},200);
 }).observe($('#drop-zone'));
 renderWorkspace();

@@ -10,7 +10,7 @@
   const mp4Option = format.querySelector('[value="mp4"]');
   mp4Option.disabled = !mp4Type || !HTMLCanvasElement.prototype.captureStream;
   $('#mp4-unavailable').hidden = !mp4Option.disabled;
-  let aborter = null;
+  let aborter = null, lastAnnouncedProgress = -1;
 
   function dimensions(width, height, limit) {
     const scale = Math.min(1, limit / Math.max(width, height));
@@ -82,7 +82,14 @@
         snapshot.strokesRevision !== outerRevision || !animationColorIsReady())
       throw new Error('El proyecto cambió durante la exportación. Vuelve a intentarlo.');
   }
-  function update(value, message) { progress.value = value; status.textContent = message; }
+  function update(value, message) {
+    progress.value = value;
+    const milestone = Math.floor(value / 10);
+    if (milestone > lastAnnouncedProgress) {
+      lastAnnouncedProgress = milestone;
+      status.textContent = message;
+    }
+  }
 
   function gifFrame(index, count, hasColor) {
     const fadeFrames = hasColor ? 8 : 0, holdFrames = 5;
@@ -174,14 +181,14 @@
 
   $('#open-animation-export').addEventListener('click', () => {
     $('#animation-export-hand').checked = $('#show-hand').checked;
-    status.textContent = ''; progress.hidden = true; dialog.showModal();
+    status.textContent = ''; progress.hidden = true; lastAnnouncedProgress = -1; dialog.showModal();
   });
   function cancel() {if (aborter) {aborter.abort(); status.textContent = 'Cancelando…';} else dialog.close();}
   $('#animation-export-cancel').addEventListener('click', cancel);
   dialog.addEventListener('cancel', event => {event.preventDefault(); cancel();});
   $('#animation-export-start').addEventListener('click', async () => {
     if (aborter) return;
-    aborter = new AbortController();
+    aborter = new AbortController(); lastAnnouncedProgress = -1;
     const signal = aborter.signal, type = format.value;
     const controls = [format, $('#animation-duration'), $('#animation-resolution'), $('#animation-export-hand'), $('#animation-export-start')];
     controls.forEach(element => element.disabled = true); progress.hidden = false; update(0, 'Preparando animación…');

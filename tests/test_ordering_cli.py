@@ -15,6 +15,66 @@ from svg_generator import Stroke, convert_image
 
 
 class OrderingAndCliTests(unittest.TestCase):
+    def test_width_order_groups_thick_before_fine_and_keeps_geometry(self):
+        from svg_generator.ordering import order_width_strokes
+        strokes = [Stroke(((10, 10), (110, 10)), 2, "#000000", identifier="fine"),
+                   Stroke(((10, 30), (110, 30)), 10, "#000000", identifier="thick"),
+                   Stroke(((10, 20), (110, 20)), 5, "#000000", identifier="medium"),
+                   Stroke(((130, 30), (230, 30)), 9, "#000000", identifier="thick2")]
+        ordered, _ = order_width_strokes(strokes)
+        self.assertEqual({s.identifier for s in ordered[:2]}, {"thick", "thick2"})
+        self.assertEqual([s.identifier for s in ordered[2:]], ["medium", "fine"])
+        for stroke in ordered:
+            original = next(s for s in strokes if s.identifier == stroke.identifier)
+            self.assertIn(stroke.points, (original.points, tuple(reversed(original.points))))
+        self.assertEqual(order_width_strokes([]), ([], 0.0))
+        self.assertEqual(order_width_strokes(strokes), order_width_strokes(strokes))
+
+    def test_width_order_defers_short_thick_details_and_keeps_every_path(self):
+        from svg_generator.ordering import order_width_strokes
+        strokes = [Stroke(((0, 0), (3, 0)), 12, "#000000", identifier="dot"),
+                   Stroke(((0, 40), (120, 40)), 10, "#000000", identifier="outline"),
+                   Stroke(((0, 80), (120, 80)), 2, "#000000", identifier="fine-long"),
+                   Stroke(((5, 0), (9, 0)), 2, "#000000", identifier="fine-detail")]
+        ordered, _ = order_width_strokes(strokes)
+        self.assertEqual([s.identifier for s in ordered[:2]], ["outline", "fine-long"])
+        self.assertEqual({s.identifier for s in ordered[2:]}, {"dot", "fine-detail"})
+        self.assertEqual(len(ordered), len(strokes))
+        for stroke in ordered:
+            original = next(s for s in strokes if s.identifier == stroke.identifier)
+            self.assertIn(stroke.points, (original.points, tuple(reversed(original.points))))
+
+    def test_width_order_defers_short_details_even_at_uniform_width_and_scale(self):
+        from svg_generator.ordering import order_width_strokes
+        for factor in (1, 4):
+            strokes = [Stroke(((0, 0), (2 * factor, 0)), 4 * factor, "#000000", identifier="short"),
+                       Stroke(((0, 30 * factor), (80 * factor, 30 * factor)), 4 * factor, "#000000", identifier="long")]
+            ordered, _ = order_width_strokes(strokes)
+            self.assertEqual([s.identifier for s in ordered], ["long", "short"])
+
+    def test_width_order_uses_original_estimates_when_output_width_is_fixed(self):
+        from svg_generator import TraceOptions
+        image = Image.new("RGB", (120, 90), "white")
+        draw = ImageDraw.Draw(image)
+        draw.line((15, 15, 95, 15), fill="black", width=3)
+        draw.line((15, 65, 95, 65), fill="black", width=13)
+        stream = io.BytesIO()
+        image.save(stream, format="PNG")
+        result = convert_image(stream.getvalue(), TraceOptions(threshold=90, stroke_width=4, stroke_order="width"))
+        baseline = convert_image(stream.getvalue(), TraceOptions(threshold=90, stroke_width=4))
+        self.assertEqual(len(result.strokes), 2)
+        self.assertTrue(all(s.width == 4 for s in result.strokes))
+        self.assertGreater(result.strokes[0].start[1], result.strokes[1].start[1])
+        canonical = lambda strokes: {min(s.points, tuple(reversed(s.points))) for s in strokes}
+        self.assertEqual(canonical(result.strokes), canonical(baseline.strokes))
+        self.assertLess(result.svg.index('stroke-0001'), result.svg.index('stroke-0002'))
+        self.assertEqual(result.report['options']['stroke_order'], 'width')
+
+    def test_width_order_equal_widths_uses_existing_proximity_order(self):
+        from svg_generator.ordering import order_strokes, order_width_strokes
+        strokes = [Stroke(((x, 10), (x + 5, 10)), 4, "#000000") for x in (40, 10, 80)]
+        self.assertEqual(order_width_strokes(strokes), order_strokes(strokes))
+
     def test_standing_order_keeps_geometry_and_prioritizes_vertical_zones(self):
         from svg_generator.ordering import order_standing_strokes
         strokes = [Stroke(((0, 88), (10, 90)), 2, "#000000", identifier="feet"),
@@ -157,6 +217,14 @@ class OrderingAndCliTests(unittest.TestCase):
             self.assertEqual(run.returncode, 0, run.stderr)
             self.assertIn('fill="none"', output.read_text(encoding="utf-8"))
             self.assertEqual(json.loads(report.read_text(encoding="utf-8"))["path_count"], 1)
+
+    def test_cli_accepts_width_order(self):
+        with tempfile.TemporaryDirectory() as folder:
+            source = self.make_input(folder)
+            output, report = Path(folder) / "output.svg", Path(folder) / "report.json"
+            run = self.run_cli(source, "--output", output, "--report", report, "--stroke-order", "width")
+            self.assertEqual(run.returncode, 0, run.stderr)
+            self.assertEqual(json.loads(report.read_text(encoding="utf-8"))["options"]["stroke_order"], "width")
 
     def test_cli_dark_texture_option_and_layer_validation(self):
         with tempfile.TemporaryDirectory() as folder:
