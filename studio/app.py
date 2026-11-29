@@ -341,12 +341,12 @@ def _paint_package(data, mask_data, strokes, brush_width, ink_mode, filename):
             raise ValueError("Las capas y la máscara deben tener el mismo lienzo.")
         mask.load()
         outline = paint_outline_svg(artwork, mask, strokes)
-    complete, _ = paint_reveal_svg(artwork, brush_width=brush_width)
+        color, _ = paint_reveal_svg(artwork, brush_width=brush_width, ink_mask=mask)
     name = _package_name(filename)
     output = io.BytesIO()
     with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
         archive.writestr(f"{name}/{name}-linea-guiada.svg", outline)
-        archive.writestr(f"{name}/{name}-imagen-completa.svg", complete)
+        archive.writestr(f"{name}/{name}-color-guiado.svg", color)
     return output.getvalue()
 
 

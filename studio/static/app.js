@@ -321,7 +321,7 @@ $('#download-paint-package')?.addEventListener('click',async()=>{
     const archive=await response.blob();
     if(sequence!==state.sequence||revision!==state.revision||result!==state.result||outer!==outerRevision||$('#download-all').disabled) throw new Error('El proyecto cambió; vuelve a exportar el pintado.');
     const url=URL.createObjectURL(archive);download(url,`${name}-pintado-por-capas.zip`);setTimeout(()=>URL.revokeObjectURL(url),1000);
-    status.textContent='Paquete preparado. Importa primero las líneas y después la imagen completa.';
+    status.textContent='Paquete preparado. Importa primero las líneas y después el color guiado.';
   } catch(error) {if(sequence===state.sequence){status.textContent=error.message||'No se pudo preparar el pintado.';toast(status.textContent);}}
   finally {paintPackageBusy=false;button.disabled=!state.result?.mask_preview_png||$('#download-all').disabled;}
 });
