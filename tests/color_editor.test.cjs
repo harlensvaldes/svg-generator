@@ -101,7 +101,7 @@ test('la vista antigua de grupos abre Resultado con el editor visible',()=>{
   const elements={};const element=name=>elements[name]??=(new FakeElement());
   const tabs=['original','result','mask','animation'].map(view=>({dataset:{view},classList:{toggle(){}},setAttribute(){}}));
   const context=vm.createContext({state:{enabled:{},urls:{color:'c',strokes:'s'},restoring:true},colorEditorOpen:false,colorGroups:{},colorGroupsBusy:false,
-    $:element,$$:()=>tabs,stopAnimation(){},syncResultBackground(){},syncLayers(){},updateAnimationHandSize(){},fitCanvas(){},analyzeColorGroups(){}});
+    $:element,$$:()=>tabs,maskZoomOffset:{x:0,y:0},manualZoom:false,setZoom(){},stopAnimation(){},syncResultBackground(){},syncLayers(){},updateAnimationHandSize(){},fitCanvas(){},analyzeColorGroups(){}});
   vm.runInContext(source.slice(source.indexOf('function setView('),source.indexOf('function loadFile(')),context);
   context.setView('color-groups');
   assert.equal(context.colorEditorOpen,true);assert.equal(element('#color-groups-panel').hidden,false);
@@ -126,7 +126,7 @@ test('el análisis inicial solo comienza al pulsar Analizar colores',()=>{
   const elements={};const element=name=>elements[name]??=(new FakeElement());
   let analyses=0;
   const context=vm.createContext({state:{file:{},result:{},restoring:false,enabled:{},urls:{}},
-    colorEditorOpen:false,selectedColorGroup:null,colorGroups:null,colorGroupsBusy:false,
+    colorEditorOpen:false,selectedColorGroup:null,colorGroups:null,colorGroupsBusy:false,maskZoomOffset:{x:0,y:0},manualZoom:false,setZoom(){},
     $:s=>s==='.tab.active'?{dataset:{view:'result'}}:element(s),$$:()=>[],
     analyzeColorGroups:()=>analyses++,renderColorGroups(){},markDirty(){},stopAnimation(){},
     syncResultBackground(){},syncLayers(){},updateAnimationHandSize(){},fitCanvas(){}});

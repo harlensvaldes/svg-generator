@@ -46,13 +46,14 @@ def main():
             page.get_by_text("Capas generadas", exact=True).wait_for(timeout=90000)
             print("Capas generadas", flush=True)
 
-            page.locator("#view-tab-result").focus()
+            page.locator("#view-tab-original").focus()
             page.keyboard.press("ArrowRight")
             expect(page.locator("#view-tab-mask")).to_have_attribute("aria-selected", "true")
             assert page.evaluate("document.activeElement.id") == "view-tab-mask"
             page.keyboard.press("ArrowRight")
+            expect(page.locator("#view-tab-result")).to_have_attribute("aria-selected", "true")
+            page.keyboard.press("ArrowRight")
             expect(page.locator("#view-tab-animation")).to_have_attribute("aria-selected", "true")
-            page.keyboard.press("ArrowLeft")
             page.keyboard.press("ArrowLeft")
             expect(page.locator("#view-tab-result")).to_have_attribute("aria-selected", "true")
 

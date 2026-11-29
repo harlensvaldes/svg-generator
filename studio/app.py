@@ -22,6 +22,7 @@ from starlette.concurrency import run_in_threadpool
 
 from svg_generator import ConversionError, TraceOptions, convert_image
 from svg_generator.image import prepare_image
+from svg_generator.engine import _prepare_tracing_image
 from svg_generator.color_regions import _color_selection, color_layer
 from svg_generator.paint_reveal import paint_outline_svg, paint_reveal_svg, prepare_paint_image
 from studio.animation import encode_gif, MAX_FRAME_BYTES, MAX_FRAMES, MAX_TOTAL_BYTES
@@ -297,6 +298,35 @@ def index():
 @app.get("/api/demo")
 def demo():
     return FileResponse(ROOT / "examples/referencias/julio-cesar/julio-cesar.png", media_type="image/png")
+
+
+def _preview_mask(data, threshold, ink_mode, preprocessing, suppress_dark_texture, pupils):
+    options = TraceOptions(threshold=threshold, ink_mode=ink_mode, preprocessing=preprocessing,
+                           suppress_dark_texture=suppress_dark_texture, pupils=pupils)
+    prepared = prepare_image(data, options)
+    tracing, _, _, _ = _prepare_tracing_image(prepared, options)
+    output = io.BytesIO()
+    Image.fromarray(255 - tracing.mask.astype("uint8") * 255).save(output, format="PNG", optimize=True)
+    return {"mask_preview_png": base64.b64encode(output.getvalue()).decode("ascii"),
+            "width": prepared.width, "height": prepared.height,
+            "threshold_used": None if ink_mode == "magenta" else prepared.threshold}
+
+
+@app.post("/api/mask-preview")
+async def preview_mask(file: UploadFile = File(...), threshold: int | None = Form(None),
+                       ink_mode: str = Form("all"), preprocessing: str = Form("none"),
+                       suppress_dark_texture: bool = Form(False), pupils: str = Form("trace")):
+    try:
+        data = await file.read(MAX_UPLOAD_BYTES + 1)
+        if len(data) > MAX_UPLOAD_BYTES:
+            raise HTTPException(413, "La imagen supera el tamaño permitido.")
+        try:
+            return await run_in_threadpool(_preview_mask, data, threshold, ink_mode, preprocessing,
+                                           suppress_dark_texture, pupils)
+        except (ConversionError, ValueError, OSError) as error:
+            raise HTTPException(422, _studio_error(error)) from error
+    finally:
+        await file.close()
 
 
 def _color_group_variants(data, fill_under_ink=False, smooth=False, inset=2, simplified_only=False, ink_mode="all"):

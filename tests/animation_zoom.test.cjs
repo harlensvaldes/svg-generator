@@ -10,7 +10,7 @@ function setup(animated = true) {
   const board = {style:{height:'720px',width:'480px'}};
   const hand = {style:{}}, label = {textContent:''};
   const elements = {'#drop-zone':zone,'#artboard':board,'#drawing-hand':hand,'#hand-size':{value:'60'},'#zoom-label':label};
-  const context=vm.createContext({$:(s)=>elements[s], state:{zoom:1,width:1000,height:1500}, manualZoom:false});
+  const context=vm.createContext({$:(s)=>elements[s], state:{zoom:1,width:1000,height:1500}, manualZoom:false,maskZoomOffset:{x:0,y:0}});
   vm.runInContext(code,context);
   return {context, board, hand, label};
 }

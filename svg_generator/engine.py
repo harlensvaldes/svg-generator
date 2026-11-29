@@ -105,6 +105,36 @@ def _remove_duplicate_paths(strokes, width, height, tolerance):
     return result, len(strokes) - len(result)
 
 
+def _prepare_tracing_image(prepared, options):
+    """Apply the exact mask stages shared by tracing and Studio's preview."""
+    pupil_result = None
+    tracing_image = prepared
+    processed_mask, preprocessing_report = preprocess_stroke_mask(prepared, options)
+    if options.preprocessing != "none":
+        if not processed_mask.any():
+            raise ConversionError("Preprocessing removed all visible ink; try another method")
+        tracing_image = replace(prepared, mask=processed_mask)
+    if options.pupils == "circles" and not options.shadows_only:
+        pupil_result = reconstruct_pupils(tracing_image)
+        if (not pupil_result.strokes and options.threshold is None and options.preprocessing == "none"
+                and options.ink_mode != "magenta"):
+            gray8 = np.clip(np.rint(prepared.gray), 0, 255).astype(np.uint8)
+            global_threshold = min(245, int(threshold_otsu(gray8)))
+            context = (gray8 <= global_threshold) & (gray8 < 255) & (prepared.alpha > 0)
+            if options.ink_mode == "neutral":
+                context &= np.ptp(prepared.rgb, axis=2) < 35
+            fallback = reconstruct_pupils(replace(tracing_image, mask=context))
+            if fallback.strokes:
+                removed = context & ~fallback.mask
+                pupil_result = replace(fallback, mask=tracing_image.mask & ~removed)
+        tracing_image = replace(tracing_image, mask=pupil_result.mask)
+    texture_pixels_removed = 0
+    if options.suppress_dark_texture and options.ink_mode != "magenta":
+        filtered_mask, texture_pixels_removed = suppress_dark_fill_texture(tracing_image)
+        tracing_image = replace(tracing_image, mask=filtered_mask)
+    return tracing_image, pupil_result, preprocessing_report, texture_pixels_removed
+
+
 def convert_image(image_bytes: bytes, options: TraceOptions | None = None, *, _prepared=None, _progress=None, _diagnostic=None, _color_selection=None) -> TraceResult:
     started = perf_counter()
     if options is None:
@@ -152,33 +182,7 @@ def convert_image(image_bytes: bytes, options: TraceOptions | None = None, *, _p
         else:
             report["svg_sha256"] = hashlib.sha256(svg.encode("utf-8")).hexdigest()
         return TraceResult(svg, (), prepared.width, prepared.height, report, tuple(report["warnings"]), png=png)
-    pupil_result = None
-    tracing_image = prepared
-    processed_mask, preprocessing_report = preprocess_stroke_mask(prepared, options)
-    if options.preprocessing != "none":
-        if not processed_mask.any():
-            raise ConversionError("Preprocessing removed all visible ink; try another method")
-        tracing_image = replace(prepared, mask=processed_mask)
-    if options.pupils == "circles" and not options.shadows_only:
-        pupil_result = reconstruct_pupils(tracing_image)
-        if (not pupil_result.strokes and options.threshold is None and options.preprocessing == "none"
-                and options.ink_mode != "magenta"):
-            # Eye context can disappear at a conservative auto threshold. Use
-            # the global mask only to find pupils; do not reintroduce its fill.
-            gray8 = np.clip(np.rint(prepared.gray), 0, 255).astype(np.uint8)
-            global_threshold = min(245, int(threshold_otsu(gray8)))
-            context = (gray8 <= global_threshold) & (gray8 < 255) & (prepared.alpha > 0)
-            if options.ink_mode == "neutral":
-                context &= np.ptp(prepared.rgb, axis=2) < 35
-            fallback = reconstruct_pupils(replace(tracing_image, mask=context))
-            if fallback.strokes:
-                removed = context & ~fallback.mask
-                pupil_result = replace(fallback, mask=tracing_image.mask & ~removed)
-        tracing_image = replace(tracing_image, mask=pupil_result.mask)
-    texture_pixels_removed = 0
-    if options.suppress_dark_texture and options.ink_mode != "magenta":
-        filtered_mask, texture_pixels_removed = suppress_dark_fill_texture(tracing_image)
-        tracing_image = replace(tracing_image, mask=filtered_mask)
+    tracing_image, pupil_result, preprocessing_report, texture_pixels_removed = _prepare_tracing_image(prepared, options)
     if _diagnostic is not None and not options.shadows_only:
         _diagnostic(tracing_image.mask)
     strokes = []

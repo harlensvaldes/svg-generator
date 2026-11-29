@@ -43,11 +43,21 @@ Durante la generación se muestra una ventana con la etapa actual y un botón pa
 cancelar. La cancelación se solicita de inmediato; una etapa que ya está en
 ejecución puede tardar en detenerse.
 
-La pestaña **Máscara** muestra la tinta seleccionada antes de convertirla en
-trazos. Puedes guardar el trabajo con **Guardar proyecto** y volver a abrir el
+La pestaña **Máscara** está disponible al abrir la imagen y muestra la tinta
+seleccionada antes de convertirla en trazos. Ajusta allí el umbral, el tipo de
+tinta, la preparación, la reducción de textura y las pupilas; la vista se
+actualiza al dejar de mover el control y muestra un indicador mientras se calcula.
+Usa la rueda del ratón sobre el dibujo para ampliar alrededor del cursor y
+**Ajustar** para recuperar el encuadre. Los preajustes de Trazos también pueden
+modificar algunos de estos valores.
+Un umbral más alto puede recuperar líneas claras y también incluir ruido. En
+modo magenta no se utiliza el umbral. Con pupilas circulares, el motor puede
+sustituir parte de la tinta por trazos de pupila que no aparecen en la máscara.
+La previsualización no regenera las capas existentes: pulsa **Generar capas**
+cuando estés conforme. Puedes guardar el trabajo con **Guardar proyecto** y volver a abrir el
 archivo `.trazo`, incluidos la imagen, los ajustes y las capas ya generadas.
 
-Para una imagen con líneas magenta, selecciona **Trazos → Avanzado → Selección
+Para una imagen con líneas magenta, selecciona **Máscara → Selección
 de tinta → Tinta magenta (tonos)** y vuelve a generar las capas. La selección
 admite variaciones de magenta sin exigir un valor RGB exacto; el SVG de trazos
 resultante es negro por defecto y la capa de color conserva los rellenos negros
@@ -149,7 +159,7 @@ borde inferior.
 ## Rellenos grises
 
 Si un relleno gris oscuro aparece como una masa de trazos, activa **Reducir
-rellenos grises y textura oscura** en Trazos y vuelve a generar. El filtro
+rellenos grises y textura oscura** en Máscara y vuelve a generar. El filtro
 experimental intenta retirar regiones grises amplias conservando la tinta más
 oscura; también puede eliminar líneas grises conectadas al relleno. Compara la
 vista **Máscara** y el resultado antes de exportar. Otra opción es bajar el

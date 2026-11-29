@@ -12,12 +12,15 @@ let colorGroups=null, colorGroupsPreview=null, colorGroupsRequest=0, colorGroups
 let colorEditorOpen=false;
 let colorPackageBusy=false;
 let paintPackageBusy=false;
+let maskLiveRequest=0, maskLiveTimer=null, maskLiveAbort=null, maskLiveUrl=null;
+let maskZoomOffset={x:0,y:0};
 function toast(message) { const e=$('#toast'); e.textContent=message; e.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>e.classList.remove('show'),6000); }
 function setDirty(value) {state.dirty=value;$('#project-dirty').hidden=!value;}
 function markDirty() {if(state.file&&!state.restoring){state.revision++;setDirty(true);}}
 function confirmReplace() {return !state.dirty||window.confirm('Hay cambios sin guardar. ¿Quieres reemplazar el proyecto actual?');}
 window.addEventListener('beforeunload',event=>{if(state.dirty){event.preventDefault();event.returnValue='';}});
 function revokeResults() {
+  cancelLiveMask(); if(maskLiveUrl) URL.revokeObjectURL(maskLiveUrl); maskLiveUrl=null;
   colorGroupsRequest++; colorGroups=null; colorGroupsBusy=false; selectedColorGroup=null; clearTimeout(colorGroupsTimer);
   $('#color-analysis-overlay').hidden=true;
   if(colorGroupsAbort) colorGroupsAbort.abort(); colorGroupsAbort=null;
@@ -62,6 +65,7 @@ function syncResultBackground() {
 }
 function setView(view) {
   if(view==='color-groups') {view='result';colorEditorOpen=true;}
+  if($('.tab.active')?.dataset?.view!==view) maskZoomOffset={x:0,y:0};
   stopAnimation(); const result=view==='result', animated=view==='animation'; state.enabled.original=view==='original';
   for(const k of ['strokes','color','shadows']) state.enabled[k]=result&&Boolean(state.urls[k]);
   $('#color-groups-strokes').checked=state.enabled.strokes;
@@ -70,7 +74,9 @@ function setView(view) {
   $('#artboard').classList.toggle('group-color-above',result&&$('#color-groups-above').checked);
   $('#artboard').classList.toggle('checker',result); $('#view-animation').classList.toggle('hidden',!animated);
   $('#view-mask').classList.toggle('hidden',view!=='mask');
+  $('#mask-panel').hidden=view!=='mask';
   $('#drop-zone').classList.toggle('animation-stage',animated);
+  $('#drop-zone').classList.toggle('mask-stage',view==='mask');
   $('#drop-zone').classList.toggle('result-stage',result); syncResultBackground();
   $('#background-toggle').disabled=animated;
   $('#background-toggle').title=animated?'La animación utiliza fondo blanco':'Cambiar fondo';
@@ -79,9 +85,11 @@ function setView(view) {
   $('#hand-option').classList.toggle('hidden',!animated);
   $$('.tab').forEach(t=>{const selected=t.dataset.view===view;t.classList.toggle('active',selected);t.setAttribute('aria-selected',String(selected));t.tabIndex=selected?0:-1;});
   $('#drop-zone').setAttribute('aria-labelledby',`view-tab-${view}`); syncLayers();
+  if(view==='mask' && typeof scheduleLiveMask==='function') {syncLiveMaskControls();scheduleLiveMask();}
+  else if(typeof cancelLiveMask==='function') cancelLiveMask();
   fitCanvas();
-  if(animated) {setZoom(state.zoom,manualZoom);playAnimation();}
-  else updateAnimationHandSize();
+  setZoom(state.zoom,manualZoom);
+  if(animated) playAnimation();
 }
 function loadFile(file,demo=false,onLoaded=null) {
   if(!file||!['image/png','image/jpeg'].includes(file.type)) return toast('Selecciona una imagen PNG o JPEG.');
@@ -90,7 +98,7 @@ function loadFile(file,demo=false,onLoaded=null) {
   probe.onload=()=>{
     if(request!==state.sequence){URL.revokeObjectURL(url);return;}
     if(revision!==state.revision){URL.revokeObjectURL(url);$('#generate').disabled=!state.file;$('#generate span').textContent='Generar capas';toast('La sesión cambió mientras se abría la imagen.');return;}
-    if(state.sourceUrl) URL.revokeObjectURL(state.sourceUrl); state.sourceUrl=url; state.file=file; revokeResults();
+    if(state.sourceUrl) URL.revokeObjectURL(state.sourceUrl); state.sourceUrl=url; state.file=file; revokeResults(); $('[data-view="mask"]').disabled=false;
     $('#source-thumb').src=url; $('#view-original').src=url;
     $('#source-name').textContent=demo?'Julio César':file.name;
     $('#source-meta').textContent=demo?'Imagen de ejemplo':`${(file.size/1024/1024).toFixed(2)} MB · ${file.type==='image/png'?'PNG':'JPEG'}`;
@@ -444,7 +452,8 @@ function showResults(data) {
     state.packageName=data.package_name; state.urls.zip=blobUrl(data.zip,'application/zip'); $('#download-all').disabled=false; $('[data-view="result"]').disabled=false;
     $('#download-original-png').disabled=!state.urls.colorPng;
     $('#color-download-status').textContent='Abre Grupos de color y pulsa Analizar colores para preparar las descargas.';
-    if(data.mask_preview_png) {state.urls.mask=blobUrl(data.mask_preview_png,'image/png');$('#view-mask').src=state.urls.mask;$('[data-view="mask"]').disabled=false;}
+    if(data.mask_preview_png) {state.urls.mask=blobUrl(data.mask_preview_png,'image/png');$('#view-mask').src=state.urls.mask;}
+    $('[data-view="mask"]').disabled=!state.file;
     $('#download-paint-package').disabled=!data.mask_preview_png; $('#paint-export-status').textContent='Preparado para exportar las capas de pintado.';
     prepareAnimation(atob(data.files['trazos.svg'].data)); $('[data-view="animation"]').disabled=false;
     const parsed=new DOMParser().parseFromString(atob(data.files['trazos.svg'].data),'image/svg+xml');
@@ -530,8 +539,55 @@ function applyStrokePreset(name) {
   }
   updateThresholdLabel();
   for(const id of ['simplify','min-path-length']) document.getElementById(id).dispatchEvent(new Event('input'));
-  updateTextureSuggestion(); selectStrokePreset(name);
+  updateTextureSuggestion(); selectStrokePreset(name); syncLiveMaskControls(); scheduleLiveMask();
 }
+const liveMaskFields=['threshold','auto-threshold','ink-mode','preprocessing','suppress-dark-texture','pupils'];
+function syncLiveMaskControls() {
+  const magenta=$('#ink-mode').value==='magenta';
+  $('#mask-threshold-help').textContent=magenta?'El umbral no se utiliza con tinta magenta.':
+    'Un valor mayor detecta tonos más claros y puede incluir ruido.';
+}
+function cancelLiveMask() {
+  maskLiveRequest++; clearTimeout(maskLiveTimer); maskLiveTimer=null;
+  if(maskLiveAbort) maskLiveAbort.abort(); maskLiveAbort=null;
+  $('#mask-analysis-overlay').hidden=true;
+}
+function scheduleLiveMask() {
+  if(!state.file||$('.tab.active')?.dataset.view!=='mask') return;
+  cancelLiveMask(); const request=maskLiveRequest, sequence=state.sequence, file=state.file;
+  $('#mask-analysis-overlay').hidden=false;
+  $('#mask-live-status').textContent='Actualizando la máscara…';
+  maskLiveTimer=setTimeout(async()=>{
+    const controller=new AbortController(); maskLiveAbort=controller;
+    const form=new FormData(); form.append('file',file);
+    const options=StrokePresets.strokeRequestValues(strokeControlValues());
+    for(const key of ['threshold','ink_mode','preprocessing','suppress_dark_texture','pupils'])
+      if(options[key]!==undefined) form.append(key,options[key]);
+    try {
+      const response=await fetch('/api/mask-preview',{method:'POST',body:form,signal:controller.signal});
+      const data=await response.json();
+      if(!response.ok) throw new Error(typeof data.detail==='string'?data.detail:'No se pudo calcular la máscara.');
+      if(request!==maskLiveRequest||sequence!==state.sequence||file!==state.file||$('.tab.active')?.dataset.view!=='mask') return;
+      if(data.width!==state.width||data.height!==state.height||!data.mask_preview_png) throw new Error('La máscara no coincide con la imagen.');
+      const url=blobUrl(data.mask_preview_png,'image/png'); $('#view-mask').src=url;
+      if(maskLiveUrl) URL.revokeObjectURL(maskLiveUrl); maskLiveUrl=url;
+      const auto=$('#auto-threshold').checked && $('#ink-mode').value!=='magenta';
+      if(auto && Number.isInteger(data.threshold_used)) $('#threshold-value').textContent=`Auto · ${data.threshold_used}`;
+      $('#mask-live-status').textContent='Vista actualizada. Pulsa Generar capas para aplicar los ajustes.';
+    } catch(error) {
+      if(error.name!=='AbortError'&&request===maskLiveRequest&&sequence===state.sequence)
+        $('#mask-live-status').textContent=error.message||'No se pudo actualizar la máscara.';
+    } finally {
+      if(maskLiveAbort===controller) maskLiveAbort=null;
+      if(request===maskLiveRequest) $('#mask-analysis-overlay').hidden=true;
+    }
+  },300);
+}
+for(const id of liveMaskFields) {
+  const source=$(`#${id}`);
+  source.addEventListener(id==='threshold'?'input':'change',()=>{syncLiveMaskControls();scheduleLiveMask();});
+}
+$('#mask-panel').addEventListener('wheel',event=>event.stopPropagation());
 function setStrokeAdvanced(open) {
   $('#stroke-advanced-toggle').setAttribute('aria-expanded',String(open));
   $('#stroke-advanced').hidden=!open;
@@ -541,7 +597,7 @@ $('#stroke-preset').addEventListener('change',event=>{
   applyStrokePreset(event.target.value);
   if(state.urls.zip) $('#footer-text').textContent='Ajustes modificados · vuelve a generar para aplicarlos';
 });
-for(const type of ['input','change']) $('#settings-strokes').addEventListener(type,event=>{
+for(const container of ['#settings-strokes','#mask-panel']) for(const type of ['input','change']) $(container).addEventListener(type,event=>{
   if(!state.restoring && event.target.matches('input, select') && event.target.id!=='stroke-preset') selectStrokePreset('custom');
 });
 $('#stroke-advanced-toggle').addEventListener('click',()=>{
@@ -633,9 +689,16 @@ function updateAnimationHandSize() {
   hand.style.height=zone.classList.contains('animation-stage') && height>0 && zone.clientHeight>0
     ? `${animationHandHeight(height,zone.clientHeight,state.zoom,size)}px` : `${size*1.1}%`;
 }
-function setZoom(v, manual=false) {manualZoom=manual;const max=$('#drop-zone').classList.contains('animation-stage')?1:2;state.zoom=Math.max(.5,Math.min(max,v));$('#artboard').style.transform=`scale(${state.zoom})`;$('#zoom-label').textContent=`${Math.round(state.zoom*100)}%`;updateAnimationHandSize();}
+function setZoom(v, manual=false) {manualZoom=manual;const max=$('#drop-zone').classList.contains('animation-stage')?1:2;state.zoom=Math.max(.5,Math.min(max,v));$('#artboard').style.transform=`translate(${maskZoomOffset.x}px, ${maskZoomOffset.y}px) scale(${state.zoom})`;$('#zoom-label').textContent=`${Math.round(state.zoom*100)}%`;updateAnimationHandSize();}
+function zoomMaskAtPoint(clientX,clientY,nextZoom) {
+  const oldZoom=state.zoom, zoom=Math.max(.5,Math.min(2,nextZoom));
+  const rect=$('#artboard').getBoundingClientRect(), ratio=zoom/oldZoom;
+  maskZoomOffset.x+=(clientX-(rect.left+rect.width/2))*(1-ratio);
+  maskZoomOffset.y+=(clientY-(rect.top+rect.height/2))*(1-ratio);
+  setZoom(zoom,true);
+}
 function fitCanvas() {
-  const zone=$('#drop-zone'), docked=!$('#color-groups-panel').hidden&&zone.clientWidth>=620;
+  const zone=$('#drop-zone'), docked=(!$('#color-groups-panel').hidden||!$('#mask-panel').hidden)&&zone.clientWidth>=620;
   zone.classList.toggle('color-editor-docked',docked);
   const availableWidth=zone.clientWidth-(docked?284:0);
   const scale=Math.min(availableWidth*.92/state.width,zone.clientHeight*.90/state.height);
@@ -712,9 +775,8 @@ function validateProject(project) {
       else if(!decoded.startsWith('\x89PNG\r\n\x1a\n')) throw new Error('El PNG del proyecto no es válido.');
     }
     for(const name of ['color_preview_png','color_export_png','mask_preview_png']) if(result[name]!=null && (typeof result[name]!=='string'||!atob(result[name]).startsWith('\x89PNG\r\n\x1a\n'))) throw new Error('El PNG del proyecto no es válido.');
-    if(project.ui.view==='mask'&&!result.mask_preview_png) throw new Error('El proyecto no contiene una máscara de tinta.');
     if(!atob(result.zip).startsWith('PK\x03\x04')) throw new Error('El archivo de capas del proyecto no es válido.');
-  } else if(project.ui.view!=='original') throw new Error('La vista guardada necesita capas generadas.');
+  } else if(!['original','mask'].includes(project.ui.view)) throw new Error('La vista guardada necesita capas generadas.');
   if(project.colorEditor!=null) {
     const editor=project.colorEditor;
     if(!result||typeof editor.svg!=='string'||!Number.isInteger(editor.inset)||editor.inset<0||editor.inset>3||
@@ -774,7 +836,7 @@ async function openProject(file) {
           $('#color-groups-status').textContent='Colores restaurados. Selecciona una fila para resaltar sus zonas.';$('#color-download-status').textContent='Color simplificado listo para descargar o exportar con las capas.';renderColorGroups();
         }
         setView(project.ui.view);
-      }
+      } else if(project.ui.view==='mask') setView('mask');
       for(const key of Object.keys(state.enabled)) state.enabled[key]=project.ui.layers[key]&&Boolean(key==='original'||state.urls[key]);
       if(project.ui.view==='color-groups') state.enabled.color=Boolean(state.urls.color);
       $('#color-groups-strokes').checked=state.enabled.strokes;
@@ -791,11 +853,13 @@ async function openProject(file) {
 $('#save-project').addEventListener('click',saveProject);
 $('#open-project').addEventListener('click',()=>$('#project-input').click());
 $('#project-input').addEventListener('change',()=>{const file=$('#project-input').files[0];$('#project-input').value='';if(file&&confirmReplace()) openProject(file);});
-$('#zoom-in').addEventListener('click',()=>setZoom(state.zoom+.1,true)); $('#zoom-out').addEventListener('click',()=>setZoom(state.zoom-.1,true)); $('#zoom-fit').addEventListener('click',()=>{setZoom(1);fitCanvas();});
+$('#zoom-in').addEventListener('click',()=>setZoom(state.zoom+.1,true)); $('#zoom-out').addEventListener('click',()=>setZoom(state.zoom-.1,true)); $('#zoom-fit').addEventListener('click',()=>{maskZoomOffset={x:0,y:0};setZoom(1);fitCanvas();});
 const zone=$('#drop-zone');
 zone.addEventListener('wheel',event=>{
-  if((!zone.classList.contains('result-stage')&&!zone.classList.contains('animation-stage')) || event.ctrlKey || event.metaKey || event.deltaY===0) return;
-  event.preventDefault(); setZoom(state.zoom+(event.deltaY<0?.1:-.1),true);
+  const mask=zone.classList.contains('mask-stage');
+  if((!mask&&!zone.classList.contains('result-stage')&&!zone.classList.contains('animation-stage')) || event.ctrlKey || event.metaKey || event.deltaY===0) return;
+  event.preventDefault(); const next=state.zoom+(event.deltaY<0?.1:-.1);
+  if(mask) zoomMaskAtPoint(event.clientX,event.clientY,next); else setZoom(next,true);
 },{passive:false});
 for(const n of ['dragenter','dragover']) zone.addEventListener(n,e=>{e.preventDefault();zone.classList.add('dragging');});
 for(const n of ['dragleave','drop']) zone.addEventListener(n,e=>{e.preventDefault();zone.classList.remove('dragging');});

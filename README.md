@@ -26,8 +26,8 @@ TrazoStudio ayuda a creadores y docentes a preparar capas para animaciones de pi
 
 ## Qué puedes hacer en Studio
 
-- **Afinar el trazado:** utiliza preajustes para ilustraciones limpias, imágenes con textura o líneas finas; los controles avanzados permiten experimentar con la selección de tinta y la preparación de la máscara. Los filtros de preparación son experimentales y pueden eliminar o unir detalles.
-- **Detectar tinta magenta:** para imágenes preparadas con contornos magenta, selecciona **Trazos → Avanzado → Selección de tinta → Tinta magenta (tonos)**. El motor identifica una gama de tonos, genera trazos negros y conserva los rellenos oscuros como color.
+- **Afinar el trazado:** utiliza preajustes para ilustraciones limpias, imágenes con textura o líneas finas; en Máscara puedes ajustar y previsualizar la selección de tinta y su preparación. Los filtros de preparación son experimentales y pueden eliminar o unir detalles.
+- **Detectar tinta magenta:** para imágenes preparadas con contornos magenta, selecciona **Máscara → Selección de tinta → Tinta magenta (tonos)**. El motor identifica una gama de tonos, genera trazos negros y conserva los rellenos oscuros como color.
 - **Editar grupos de color:** selecciona una fila para localizar ese tono, cámbialo y observa la composición con el color por encima de los trazos. El SVG simplificado agrupa tonos parecidos; cada grupo puede contener varias formas y huecos.
 - **Revisar la animación:** observa el recorrido de los trazos con una mano y la aparición del color al finalizar. Si analizaste los grupos, verás el color editado; de lo contrario, el original. La vista previa es propia de Studio y puede diferir de VideoScribe.
 - **Retomar el trabajo:** guarda un proyecto `.trazo` con la imagen, los ajustes, las capas generadas y la edición de color.

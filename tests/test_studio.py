@@ -81,6 +81,34 @@ class StudioTests(unittest.TestCase):
         with zipfile.ZipFile(io.BytesIO(base64.b64decode(result["zip"]))) as archive:
             self.assertFalse(any("mask" in name for name in archive.namelist()))
 
+    def test_live_mask_matches_generation_without_tracing(self):
+        from studio.app import _preview_mask
+        data = image_bytes()
+        for threshold, preprocessing, pupils, suppress in ((90, "none", "trace", False),
+                (55, "median", "trace", False), (None, "none", "circles", True)):
+            with self.subTest(threshold=threshold, preprocessing=preprocessing, pupils=pupils, suppress=suppress):
+                generated = _convert(data, threshold, None, pupils, False, .65, 6,
+                    ink_mode="neutral", preprocessing=preprocessing, suppress_dark_texture=suppress)
+                with patch("svg_generator.engine.extract_strokes", side_effect=AssertionError("must not trace")):
+                    preview = _preview_mask(data, threshold, "neutral", preprocessing, suppress, pupils)
+                self.assertEqual(preview["mask_preview_png"], generated["mask_preview_png"])
+                self.assertEqual(preview["threshold_used"], generated["threshold_used"])
+                self.assertEqual((preview["width"], preview["height"]), (100, 120))
+
+    def test_live_mask_matches_magenta_generation_and_validates_options(self):
+        from studio.app import _preview_mask
+        image = Image.new("RGB", (90, 70), "white")
+        ImageDraw.Draw(image).rectangle((10, 10, 75, 60), fill="#222222", outline="#ff00c8", width=4)
+        data = io.BytesIO()
+        image.save(data, format="PNG")
+        generated = _convert(data.getvalue(), 90, None, "trace", False, .65, 6,
+            ink_mode="magenta", preprocessing="closing")
+        live = _preview_mask(data.getvalue(), 90, "magenta", "closing", False, "trace")
+        self.assertEqual(live["mask_preview_png"], generated["mask_preview_png"])
+        self.assertIsNone(live["threshold_used"])
+        with self.assertRaises(ValueError):
+            _preview_mask(data.getvalue(), 300, "magenta", "closing", False, "trace")
+
     def test_color_canvas_mode_aligns_export_and_zip_without_changing_preview(self):
         image = Image.new("RGB", (160, 100), "white")
         ImageDraw.Draw(image).rectangle((97, 13, 128, 42), fill="#d88a41", outline="black", width=3)
