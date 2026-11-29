@@ -11,6 +11,7 @@ let animationColorSnapshot=null;
 let colorGroups=null, colorGroupsPreview=null, colorGroupsRequest=0, colorGroupsBusy=false, colorGroupsAbort=null, colorGroupsTimer=null, selectedColorGroup=null;
 let colorEditorOpen=false;
 let colorPackageBusy=false;
+let paintPackageBusy=false;
 function toast(message) { const e=$('#toast'); e.textContent=message; e.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>e.classList.remove('show'),6000); }
 function setDirty(value) {state.dirty=value;$('#project-dirty').hidden=!value;}
 function markDirty() {if(state.file&&!state.restoring){state.revision++;setDirty(true);}}
@@ -25,6 +26,7 @@ function revokeResults() {
   $('#color-groups-results').hidden=true; $('#color-groups-status').textContent='Pulsa «Analizar colores» para preparar la vista editable.'; $('#analyze-color-groups').hidden=false; $('#analyze-color-groups').textContent='Analizar colores';
   $('#color-download-status').textContent='Genera las capas para preparar las descargas.';
   $('#download-edited-svg').disabled=true; $('#download-edited-png').disabled=true; $('#download-edited-zip').disabled=true; $('#download-original-png').disabled=true;
+  $('#download-paint-package').disabled=true; $('#paint-export-status').textContent='Genera las capas para preparar esta exportación.';
   clearTimeout(outerTimer); outerRevision++; outerSource=null; outerZip=null; exportedOuterWidth=null;
   if(outerPreviewUrl) {URL.revokeObjectURL(outerPreviewUrl);outerPreviewUrl=null;}
   $('#highlight-outer').disabled=true; $('#highlight-outer').checked=false;
@@ -303,10 +305,31 @@ async function exportEditedPackage() {
   } finally {colorPackageBusy=false;colorGroupsReady(true);}
 }
 $('#download-edited-zip').addEventListener('click',exportEditedPackage);
+$('#download-paint-package')?.addEventListener('click',async()=>{
+  if(paintPackageBusy||!state.file||!state.result?.mask_preview_png||!state.result.files?.['trazos.svg']||$('#download-all').disabled) return;
+  const file=state.file,result=state.result,sequence=state.sequence,revision=state.revision,name=state.packageName,outer=outerRevision;
+  const button=$('#download-paint-package'),status=$('#paint-export-status');
+  paintPackageBusy=true;button.disabled=true;status.textContent='Preparando las guías de pintado…';
+  try {
+    const form=new FormData();form.append('file',file);
+    form.append('mask',new Blob([Uint8Array.from(atob(result.mask_preview_png),c=>c.charCodeAt(0))],{type:'image/png'}),'mascara.png');
+    form.append('strokes',new Blob([Uint8Array.from(atob(result.files['trazos.svg'].data),c=>c.charCodeAt(0))],{type:'image/svg+xml'}),'trazos.svg');
+    form.append('brush_width',$('#paint-brush-width').value);
+    form.append('ink_mode',result.color_group_options?.ink_mode||'all');
+    const response=await fetch('/api/paint-reveal',{method:'POST',body:form});
+    if(!response.ok) {let detail;try{detail=(await response.json()).detail;}catch{}throw new Error(typeof detail==='string'?detail:'No se pudo preparar el pintado.');}
+    const archive=await response.blob();
+    if(sequence!==state.sequence||revision!==state.revision||result!==state.result||outer!==outerRevision||$('#download-all').disabled) throw new Error('El proyecto cambió; vuelve a exportar el pintado.');
+    const url=URL.createObjectURL(archive);download(url,`${name}-pintado-por-capas.zip`);setTimeout(()=>URL.revokeObjectURL(url),1000);
+    status.textContent='Paquete preparado. Importa primero las líneas y después la imagen completa.';
+  } catch(error) {if(sequence===state.sequence){status.textContent=error.message||'No se pudo preparar el pintado.';toast(status.textContent);}}
+  finally {paintPackageBusy=false;button.disabled=!state.result?.mask_preview_png||$('#download-all').disabled;}
+});
 function setOuterExportReady(ready) {
   $('#download-all').disabled=!ready;
   $('#save-project').disabled=!ready||!state.file;
   const button=$('#download-strokes'); if(button) button.disabled=!ready;
+  $('#download-paint-package').disabled=!ready||paintPackageBusy||!state.result?.mask_preview_png;
   colorGroupsReady(true);
 }
 function renderOuterPreview() {
@@ -422,6 +445,7 @@ function showResults(data) {
     $('#download-original-png').disabled=!state.urls.colorPng;
     $('#color-download-status').textContent='Abre Grupos de color y pulsa Analizar colores para preparar las descargas.';
     if(data.mask_preview_png) {state.urls.mask=blobUrl(data.mask_preview_png,'image/png');$('#view-mask').src=state.urls.mask;$('[data-view="mask"]').disabled=false;}
+    $('#download-paint-package').disabled=!data.mask_preview_png; $('#paint-export-status').textContent='Preparado para exportar las capas de pintado.';
     prepareAnimation(atob(data.files['trazos.svg'].data)); $('[data-view="animation"]').disabled=false;
     const parsed=new DOMParser().parseFromString(atob(data.files['trazos.svg'].data),'image/svg+xml');
     const outerPaths=parsed.querySelectorAll('path[data-outline="outer"]');

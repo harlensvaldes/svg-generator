@@ -8,6 +8,27 @@ En **Animación → Exportar animación** puedes descargar una vista previa en G
 
 Si acabas de actualizar Studio y la exportación GIF indica que el servidor no está actualizado, guarda tu proyecto y reinicia el servidor para cargar la nueva versión del backend.
 
+## Pintado por capas en VideoScribe (experimental)
+
+Después de generar las capas, abre **Color → Pintado por capas** y exporta el ZIP.
+Contiene dos SVG con imágenes PNG incrustadas y guías invisibles: el primero
+revela la tinta detectada siguiendo los trazos del motor; el segundo revela la
+imagen completa con pasadas horizontales. El tamaño de pincel controla la altura
+de estas pasadas. Es una exportación distinta de los SVG vectoriales habituales.
+
+En VideoScribe, importa `linea-guiada.svg`, duplícalo y, en las propiedades del
+duplicado, sustituye su imagen por `imagen-completa.svg`. Así ambos elementos
+conservan la misma posición y escala. Configura el tiempo y la mano de cada
+elemento y reproduce la secuencia. La animación de Studio no representa este
+efecto: compruébalo en VideoScribe antes de utilizarlo.
+
+La imagen completa procede del original y no incorpora los cambios de **Grupos
+de color**. Se intenta quitar un fondo blanco conectado al borde; zonas blancas
+abiertas pueden confundirse con el fondo. Con tinta magenta, la tinta detectada
+se convierte en negro en la imagen completa. Los anclajes invisibles que ayudan
+a alinear las capas pueden introducir movimientos adicionales de la mano.
+La alineación y la cobertura dependen de la imagen y de la versión de VideoScribe.
+
 ## Generación y proyectos
 
 Durante la generación se muestra una ventana con la etapa actual y un botón para

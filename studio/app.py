@@ -23,6 +23,7 @@ from starlette.concurrency import run_in_threadpool
 from svg_generator import ConversionError, TraceOptions, convert_image
 from svg_generator.image import prepare_image
 from svg_generator.color_regions import _color_selection, color_layer
+from svg_generator.paint_reveal import paint_outline_svg, paint_reveal_svg, prepare_paint_image
 from studio.animation import encode_gif, MAX_FRAME_BYTES, MAX_FRAMES, MAX_TOTAL_BYTES
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -330,6 +331,41 @@ async def color_groups(file: UploadFile = File(...), fill_under_ink: bool = Form
         return await run_in_threadpool(_color_group_variants, data, fill_under_ink, smooth, inset, simplified_only, ink_mode)
     except (ConversionError, ValueError) as error:
         raise HTTPException(422, _studio_error(error)) from error
+
+
+def _paint_package(data, mask_data, strokes, brush_width, ink_mode, filename):
+    canvas = _validate_export_strokes(strokes)
+    artwork = prepare_paint_image(data, ink_mode=ink_mode)
+    with Image.open(io.BytesIO(mask_data)) as mask:
+        if mask.format != "PNG" or mask.size != canvas or artwork.size != canvas:
+            raise ValueError("Las capas y la máscara deben tener el mismo lienzo.")
+        mask.load()
+        outline = paint_outline_svg(artwork, mask, strokes)
+    complete, _ = paint_reveal_svg(artwork, brush_width=brush_width)
+    name = _package_name(filename)
+    output = io.BytesIO()
+    with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr(f"{name}/{name}-linea-guiada.svg", outline)
+        archive.writestr(f"{name}/{name}-imagen-completa.svg", complete)
+    return output.getvalue()
+
+
+@app.post("/api/paint-reveal")
+async def paint_reveal(file: UploadFile = File(...), mask: UploadFile = File(...),
+                       strokes: UploadFile = File(...), brush_width: int = Form(24), ink_mode: str = Form("all")):
+    uploads = (file, mask, strokes)
+    try:
+        data, mask_data, stroke_data = [await upload.read(MAX_UPLOAD_BYTES + 1) for upload in uploads]
+        if any(len(part) > MAX_UPLOAD_BYTES for part in (data, mask_data, stroke_data)):
+            raise HTTPException(413, "Las capas superan el tamaño permitido.")
+        try:
+            archive = await run_in_threadpool(_paint_package, data, mask_data, stroke_data, brush_width, ink_mode, file.filename)
+        except (ConversionError, ValueError, OSError, Image.DecompressionBombError) as error:
+            raise HTTPException(422, _studio_error(error)) from error
+        return Response(archive, media_type="application/zip")
+    finally:
+        for upload in uploads:
+            await upload.close()
 
 
 def _convert(data, threshold, width, pupils, shadows, strength, spacing, simplify=0.65, progress=None, ink_mode="all", outer_width=None, filename=None, color_format="png", suppress_dark_texture=False, preprocessing="none", min_path_length=0.0, color_canvas="full", stroke_order="proximity", color_fill_under_ink=False, color_smooth=False):
