@@ -4,7 +4,7 @@ Abre una imagen y pulsa **Generar capas** para empezar.
 
 ## Exportar una vista previa
 
-En **Animación → Exportar animación** puedes descargar una vista previa en GIF o MP4, con duración de 6, 12 o 20 segundos, resolución máxima de 320, 480 o 640 px y la mano opcional. Se utiliza el orden de los trazos de Studio, sobre fondo blanco; esta primera versión no incluye color, sombras ni audio. El GIF se genera localmente a 10 fotogramas por segundo y puede tardar en prepararse. El MP4 se graba en tiempo real y está disponible solo si el navegador admite su codificación; mantén la pestaña activa durante la grabación. La animación es una vista de Studio y puede diferir de la reproducción en VideoScribe.
+En **Animación → Exportar animación** puedes descargar una vista previa en GIF o MP4, con duración de 6, 12 o 20 segundos, resolución máxima de 320, 480 o 640 px y la mano opcional. Se utiliza el orden de los trazos de Studio, sobre fondo blanco. El GIF comienza con el dibujo iniciado y termina con una transición al color original y una breve pausa; si no hay color, termina con los trazos. La duración seleccionada incluye la transición y la pausa. El GIF se genera localmente a 10 fotogramas por segundo y puede tardar en prepararse. El MP4 contiene solo trazos, se graba en tiempo real y está disponible solo si el navegador admite su codificación; mantén la pestaña activa durante la grabación. Ninguno incluye sombras ni audio. La animación es una vista de Studio y puede diferir de la reproducción en VideoScribe.
 
 Si acabas de actualizar Studio y la exportación GIF indica que el servidor no está actualizado, guarda tu proyecto y reinicia el servidor para cargar la nueva versión del backend.
 

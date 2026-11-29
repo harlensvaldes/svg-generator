@@ -71,7 +71,7 @@ python3.12 -m venv .venv
 .venv/bin/python -m uvicorn studio.app:app --host 127.0.0.1 --port 8765
 ```
 
-Abre <http://127.0.0.1:8765>, carga una imagen y pulsa **Generar capas**. En **Resultado → Grupos de color** pulsa **Analizar colores** para comenzar a editar la paleta. En **Animación** puedes reproducir el trazado y exportar una vista previa GIF o MP4 sobre blanco; estos archivos contienen los trazos, sin color ni sombras.
+Abre <http://127.0.0.1:8765>, carga una imagen y pulsa **Generar capas**. En **Resultado → Grupos de color** pulsa **Analizar colores** para comenzar a editar la paleta. En **Animación** puedes reproducir el trazado y exportar una vista previa sobre blanco: el GIF termina con el color original; el MP4 contiene los trazos. Ninguno incluye sombras.
 
 Consulta la [guía de Studio](docs/guia-studio.md) para los controles, formatos, atajos y limitaciones de exportación.
 

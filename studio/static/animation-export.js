@@ -18,7 +18,7 @@
     return [Math.max(2, Math.floor(width * scale / 2) * 2), Math.max(2, Math.floor(height * scale / 2) * 2)];
   }
 
-  function renderer(limit, includeHand) {
+  function renderer(limit, includeHand, colorImage = null) {
     const svg = $('#view-animation'), box = svg.viewBox.baseVal;
     if (!(box.width > 0 && box.height > 0)) throw new Error('No hay trazos para exportar.');
     const [width, height] = dimensions(box.width, box.height, limit);
@@ -27,7 +27,6 @@
     const ctx = canvas.getContext('2d'), base = completed.getContext('2d');
     const scale = Math.min(width / box.width, height / box.height);
     const x = (width - box.width * scale) / 2, y = (height - box.height * scale) / 2;
-    base.fillStyle = '#fff'; base.fillRect(0, 0, width, height);
     base.setTransform(scale, 0, 0, scale, x - box.x * scale, y - box.y * scale);
     const paths = [...svg.querySelectorAll('path')].map(path => {
       const length = path.getTotalLength();
@@ -49,12 +48,18 @@
       context.lineDashOffset = item.length * (1 - drawn / item.span);
       context.stroke(item.shape); context.setLineDash([]); context.lineDashOffset = 0;
     }
-    return {canvas, draw(fraction) {
+    return {canvas, draw(fraction, colorOpacity = 0) {
       const distance = Math.min(1, Math.max(0, fraction)) * total;
       while (index < paths.length && distance >= done + paths[index].span) {
         const item = paths[index++]; stroke(base, item, item.span); done += item.span;
       }
-      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, width, height); ctx.drawImage(completed, 0, 0);
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, width, height);
+      if (colorImage && colorOpacity > 0) {
+        ctx.save(); ctx.globalAlpha = Math.max(0, Math.min(1, colorOpacity));
+        ctx.drawImage(colorImage, x, y, box.width * scale, box.height * scale); ctx.restore();
+      }
+      ctx.drawImage(completed, 0, 0);
       const item = paths[index], drawn = item ? Math.max(0, distance - done) : 0;
       if (item && drawn > 0) {
         ctx.save(); ctx.setTransform(scale, 0, 0, scale, x - box.x * scale, y - box.y * scale);
@@ -74,7 +79,31 @@
   function check(signal) { if (signal.aborted) throw new DOMException('Cancelado', 'AbortError'); }
   function update(value, message) { progress.value = value; status.textContent = message; }
 
-  async function exportGif(render, seconds, signal) {
+  function gifFrame(index, count, hasColor) {
+    const fadeFrames = hasColor ? 8 : 0, holdFrames = 5;
+    const drawingFrames = count - fadeFrames - holdFrames;
+    if (index < drawingFrames) return {drawing:(index + 5) / (drawingFrames + 4), color:0};
+    if (index < drawingFrames + fadeFrames) return {drawing:1, color:(index - drawingFrames + 1) / fadeFrames};
+    return {drawing:1, color:hasColor ? 1 : 0};
+  }
+
+  async function loadColorImage(url, signal) {
+    if (!url) return null;
+    check(signal);
+    const image = new Image();
+    await new Promise((resolve, reject) => {
+      const cleanup = () => signal.removeEventListener('abort', cancel);
+      const cancel = () => {cleanup(); image.src = ''; reject(new DOMException('Cancelado', 'AbortError'));};
+      image.onload = () => {cleanup(); resolve();};
+      image.onerror = () => {cleanup(); reject(new Error('No se pudo cargar la capa de color para el GIF.'));};
+      signal.addEventListener('abort', cancel, {once:true});
+      image.src = url;
+    });
+    check(signal);
+    return image;
+  }
+
+  async function exportGif(render, seconds, signal, hasColor) {
     const outdated = 'El servidor de Studio no tiene la exportación GIF actualizada. Reinícialo y vuelve a intentarlo.';
     let health;
     try { health = await fetch('/api/animation/gif', {signal}); }
@@ -91,7 +120,7 @@
     const fps = 10, count = seconds * fps, form = new FormData();
     form.append('fps', fps);
     for (let i = 0; i < count; i++) {
-      check(signal); render.draw(i / (count - 1));
+      check(signal); const frame = gifFrame(i, count, hasColor); render.draw(frame.drawing, frame.color);
       form.append('frames', await asPng(render.canvas), `frame-${i}.png`);
       update(Math.round((i + 1) / count * 85), `Preparando fotogramas: ${i + 1} de ${count}`);
       if (i % 4 === 0) await nextFrame();
@@ -152,9 +181,10 @@
     const controls = [format, $('#animation-duration'), $('#animation-resolution'), $('#animation-export-hand'), $('#animation-export-start')];
     controls.forEach(element => element.disabled = true); progress.hidden = false; update(0, 'Preparando animación…');
     try {
-      const render = renderer(Number($('#animation-resolution').value), $('#animation-export-hand').checked);
+      const colorImage = type === 'gif' ? await loadColorImage(state.urls.color, signal) : null;
+      const render = renderer(Number($('#animation-resolution').value), $('#animation-export-hand').checked, colorImage);
       const seconds = Number($('#animation-duration').value);
-      const blob = type === 'gif' ? await exportGif(render, seconds, signal) : await exportMp4(render, seconds, signal);
+      const blob = type === 'gif' ? await exportGif(render, seconds, signal, Boolean(colorImage)) : await exportMp4(render, seconds, signal);
       check(signal);
       const url = URL.createObjectURL(blob);
       download(url, `${state.packageName}-animacion.${type}`);

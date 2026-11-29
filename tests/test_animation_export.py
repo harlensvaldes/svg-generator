@@ -1,5 +1,8 @@
 import io
+import shutil
+import subprocess
 import unittest
+from pathlib import Path
 
 from PIL import Image
 from studio.animation import encode_gif
@@ -12,6 +15,13 @@ def png(size, color):
 
 
 class AnimationExportTests(unittest.TestCase):
+    @unittest.skipUnless(shutil.which('node'), 'Node.js no está disponible')
+    def test_frontend_gif_frames_and_color(self):
+        root = Path(__file__).resolve().parent.parent
+        result = subprocess.run(['node', '--test', str(root / 'tests/animation_export_frontend.test.cjs')],
+                                cwd=root, capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
     def test_gif_has_ordered_frames_and_expected_timing(self):
         result = encode_gif([png((16, 12), 'white'), png((16, 12), 'black')], 10)
         with Image.open(io.BytesIO(result)) as gif:
