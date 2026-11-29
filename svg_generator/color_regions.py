@@ -8,7 +8,13 @@ from scipy import ndimage
 from skimage.measure import approximate_polygon, find_contours
 
 
-def _path_for_mask(mask):
+def _path_for_mask(mask, min_component_pixels=1):
+    if min_component_pixels > 1:
+        components, _ = ndimage.label(mask, structure=np.ones((3, 3), dtype=bool))
+        sizes = np.bincount(components.ravel())
+        keep = sizes >= min_component_pixels
+        keep[0] = False
+        mask = keep[components]
     pieces = []
     padded = np.pad(mask, 1, mode="constant")
     for contour in find_contours(padded.astype(np.uint8), 0.5, fully_connected="high"):
@@ -28,6 +34,30 @@ def _path_for_mask(mask):
         commands.append("Z")
         pieces.append(" ".join(commands))
     return " ".join(pieces)
+
+
+def _merge_nearby_islands(labels, palette, visible, max_pixels, max_distance):
+    """Reassign small islands only when an adjacent color is sufficiently close."""
+    result = labels.copy()
+    structure = np.ones((3, 3), dtype=bool)
+    for label in np.unique(labels[visible]):
+        components, _ = ndimage.label(visible & (labels == label), structure=structure)
+        sizes = np.bincount(components.ravel())
+        for index, bounds in enumerate(ndimage.find_objects(components), 1):
+            if bounds is None or sizes[index] > max_pixels:
+                continue
+            y, x = bounds
+            region = (slice(max(0, y.start - 1), min(labels.shape[0], y.stop + 1)),
+                      slice(max(0, x.start - 1), min(labels.shape[1], x.stop + 1)))
+            island = components[region] == index
+            adjacent = ndimage.binary_dilation(island, structure=structure) & ~island & visible[region]
+            candidates, counts = np.unique(labels[region][adjacent], return_counts=True)
+            color = palette[label].astype(np.int32)
+            choices = [(int(count), int(other)) for other, count in zip(candidates, counts)
+                       if other != label and int(np.sum((color - palette[other].astype(np.int32)) ** 2)) <= max_distance ** 2]
+            if choices:
+                result[region][island] = max(choices)[1]
+    return result
 
 
 def _foreground_mask(rgb, alpha):
@@ -252,7 +282,7 @@ def color_png(prepared, background_mode="auto", *, _selection=None, fill_under_i
     }
 
 
-def color_layer(prepared, max_colors=32, background_mode="auto", *, _selection=None, fill_under_ink=False, smooth=False):
+def color_layer(prepared, max_colors=32, background_mode="auto", *, _selection=None, fill_under_ink=False, smooth=False, merge_distance=0, min_component_pixels=1, merge_island_pixels=0, inset_pixels=0):
     """Return fill-only SVG and summary for an illustration with flat colors.
 
     Dark neutral lines are treated as line art; substantial gray fills are retained.
@@ -268,19 +298,45 @@ def color_layer(prepared, max_colors=32, background_mode="auto", *, _selection=N
     )
     labels = np.asarray(indexed, dtype=np.uint16)
     palette = np.asarray(indexed.getpalette(), dtype=np.uint8).reshape(-1, 3)
+    if merge_distance:
+        # Map nearby palette entries to the most common visible representative.
+        # This combines their masks before extracting contours, rather than
+        # merely putting thousands of disconnected contours into one path.
+        visible = (prepared.alpha > 0) & foreground & ~line_art
+        present, visible_counts = np.unique(labels[visible], return_counts=True)
+        representatives = []
+        mapping = np.arange(len(palette), dtype=np.uint16)
+        for label in present[np.argsort(-visible_counts.astype(np.int64))]:
+            rgb = palette[label].astype(np.int32)
+            matches = [(int(np.sum((rgb - palette[other].astype(np.int32)) ** 2)), other)
+                       for other in representatives]
+            closest = min(matches, default=None)
+            if closest is not None and closest[0] <= merge_distance ** 2:
+                mapping[label] = closest[1]
+            else:
+                representatives.append(label)
+        labels = mapping[labels]
+    alpha_visible = (prepared.alpha > 0) & foreground
+    if merge_island_pixels:
+        labels = _merge_nearby_islands(labels, palette, alpha_visible & ~line_art,
+                                       max_pixels=merge_island_pixels, max_distance=32)
+    color_mask = alpha_visible & ~line_art
+    if inset_pixels:
+        # Erode the union, not individual colors: touching colors should not
+        # acquire artificial transparent seams at their shared boundary.
+        color_mask = ndimage.binary_erosion(color_mask, iterations=inset_pixels, border_value=0)
     labels_present, label_counts = np.unique(labels, return_counts=True)
     counts = sorted(zip(labels_present.tolist(), label_counts.tolist()), key=lambda item: item[1], reverse=True)
     colors = []
     paths = []
     omitted_dark_pixels = int(np.count_nonzero(line_art & (prepared.alpha > 0)))
-    alpha_visible = (prepared.alpha > 0) & foreground
 
     for label, _ in counts:
         rgb = palette[label]
-        mask = (labels == label) & alpha_visible & ~line_art
+        mask = (labels == label) & color_mask
         if int(mask.sum()) < 4:
             continue
-        data = _path_for_mask(mask)
+        data = _path_for_mask(mask, min_component_pixels=min_component_pixels)
         if not data:
             continue
         color = "#" + "".join(f"{int(channel):02x}" for channel in rgb)

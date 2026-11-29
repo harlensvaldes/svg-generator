@@ -22,7 +22,7 @@ from starlette.concurrency import run_in_threadpool
 
 from svg_generator import ConversionError, TraceOptions, convert_image
 from svg_generator.image import prepare_image
-from svg_generator.color_regions import _color_selection
+from svg_generator.color_regions import _color_selection, color_layer
 from studio.animation import encode_gif, MAX_FRAME_BYTES, MAX_FRAMES, MAX_TOTAL_BYTES
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -168,6 +168,36 @@ def demo():
     return FileResponse(ROOT / "examples/referencias/julio-cesar/julio-cesar.png", media_type="image/png")
 
 
+def _color_group_variants(data, fill_under_ink=False, smooth=False, inset=2):
+    """Generate an independent comparison without modifying exported layers."""
+    if type(inset) is not int or not 0 <= inset <= 3:
+        raise ValueError("El margen debe estar entre 0 y 3 px.")
+    prepared = prepare_image(data, TraceOptions())
+    selection = _color_selection(prepared, "auto")
+    variants = {}
+    for name, settings in (("actual", {}), ("simplified", {"merge_distance": 20, "min_component_pixels": 6,
+                                                            "merge_island_pixels": 48, "inset_pixels": inset})):
+        # The simplified export can be drawn after the strokes. Leave the ink
+        # transparent even when the general color export uses under-ink fill.
+        svg, _ = color_layer(prepared, _selection=selection, fill_under_ink=fill_under_ink if name == "actual" else False,
+                             smooth=smooth, **settings)
+        variants[name] = base64.b64encode(svg.encode("utf-8")).decode("ascii")
+    return {"width": prepared.width, "height": prepared.height, **variants}
+
+
+@app.post("/api/color-groups")
+async def color_groups(file: UploadFile = File(...), fill_under_ink: bool = Form(False),
+                       smooth: bool = Form(False), inset: int = Form(2)):
+    data = await file.read(MAX_UPLOAD_BYTES + 1)
+    await file.close()
+    if len(data) > MAX_UPLOAD_BYTES:
+        raise HTTPException(413, "La imagen supera el límite de 12 MB.")
+    try:
+        return await run_in_threadpool(_color_group_variants, data, fill_under_ink, smooth, inset)
+    except (ConversionError, ValueError) as error:
+        raise HTTPException(422, str(error)) from error
+
+
 def _convert(data, threshold, width, pupils, shadows, strength, spacing, simplify=0.65, progress=None, ink_mode="all", outer_width=None, filename=None, color_format="png", suppress_dark_texture=False, preprocessing="none", min_path_length=0.0, color_canvas="full", stroke_order="proximity", color_fill_under_ink=False, color_smooth=False):
     if color_format not in {"png", "svg", "both"}:
         raise ValueError("El formato de color debe ser PNG, SVG o ambos.")
@@ -252,6 +282,7 @@ def _convert(data, threshold, width, pupils, shadows, strength, spacing, simplif
         "mask_preview_png": mask_preview,
         "color_export_png": base64.b64encode(export_color_png).decode("ascii") if export_color_png else None,
         "color_png_bounds": color_bounds, "color_canvas": "full",
+        "color_group_options": {"fill_under_ink": color_fill_under_ink, "smooth": color_smooth},
         "timings_ms": {**{name: round(value, 3) for name, value in timings.items()}, "total": round((perf_counter() - timing_started) * 1000, 3)},
         "zip": base64.b64encode(archive.getvalue()).decode("ascii"),
     }
