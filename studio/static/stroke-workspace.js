@@ -15,7 +15,7 @@
     const toggle=el('button',{type:'button',id:'editor-zones-toggle','aria-controls':'editor-zones-panel','aria-expanded':'true',hidden:''},'Zonas y grupos');
     $('.editor-comparison').append(toggle);
     const grouping=el('div',{class:'editor-grouping-controls'});
-    markup(grouping,'<div class="editor-zone-actions"><button type="button" id="editor-analyze-zones">Proponer zonas</button><button type="button" id="editor-new-zone">Zona nueva</button><label><input type="checkbox" id="editor-show-zones"> Ver zonas</label></div><p id="editor-grouping-status" role="status" aria-live="polite"></p>');
+    markup(grouping,'<div class="editor-zone-actions"><button type="button" id="editor-analyze-zones">Proponer zonas</button><button type="button" id="editor-new-zone">Zona nueva</button><label><input type="checkbox" id="editor-show-zones"> Ver zonas</label><label title="Oculta el color solo al editar Trazos; las exportaciones conservan el color."><input type="checkbox" id="editor-show-color" checked aria-controls="view-color view-color-groups" aria-describedby="editor-color-visibility-help"> Mostrar capa de color</label></div><p id="editor-color-visibility-help" class="editor-color-visibility-help"></p><p id="editor-grouping-status" role="status" aria-live="polite"></p>');
     const body=panel.querySelector('.editor-zones-body');body.append(grouping);
     const orderNotice=el('section',{id:'editor-order-notice',class:'editor-order-notice','aria-labelledby':'editor-order-notice-title',hidden:''});
     markup(orderNotice,'<strong id="editor-order-notice-title"></strong><p id="editor-order-notice-text" role="status" aria-live="polite"></p><button type="button" id="editor-apply-order" aria-controls="editor-sequence-list">Actualizar orden</button>');body.append(orderNotice);
@@ -31,6 +31,7 @@
     function setPanelOpen(open){panelOpen=open;renderControls();}
     toggle.addEventListener('click',()=>setPanelOpen(!panelOpen));
     $('#editor-zones-close').addEventListener('click',()=>{setPanelOpen(false);toggle.focus({preventScroll:true});});
+    $('#editor-show-color').addEventListener('change',event=>o.setColorVisible(event.target.checked));
     // Panel scrolling belongs to the list, including when the canvas is zoomed.
     panel.addEventListener('wheel',event=>event.stopPropagation(),{passive:true});
     for(const name of ['dragenter','dragleave','dragover','drop'])panel.addEventListener(name,event=>event.stopPropagation());

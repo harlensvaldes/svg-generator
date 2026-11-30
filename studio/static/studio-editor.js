@@ -8,6 +8,7 @@
   const strokeDragType='application/x-trazostudio-stroke';let strokeDragToken=null;
   let maskImageRequest=0, listLimit=250, maskLoaded=false, maskRefreshTimer=0;
   let playbackOrigin=null;
+  let traceColorVisible=true; // Inspection only; never saved in the drawing or layer settings.
   let localMask=null, maskBaseFile=null, maskBaseKey='', maskImageData=null;
   const doc=()=>history.present;
   const activeView=()=>$('.tab.active')?.dataset.view;
@@ -73,6 +74,7 @@
   insert(document.body,'<dialog id="editor-group-dialog" class="editor-dialog"><form method="dialog"><h2>Crear grupo de dibujo</h2><label for="editor-group-name">Nombre</label><input id="editor-group-name" maxlength="100" required placeholder="Por ejemplo, Cara"><div class="editor-dialog-actions"><button value="cancel" formnovalidate>Cancelar</button><button value="create" class="editor-primary">Crear grupo</button></div></form></dialog><dialog id="editor-versions-dialog" class="editor-dialog"><h2>Versiones del resultado</h2><p>Conserva un punto de retorno antes de seguir experimentando. Se guardan hasta cinco versiones dentro del proyecto.</p><button type="button" id="editor-save-version">Guardar versión actual</button><div id="editor-version-list"></div><form method="dialog"><button>Cerrar</button></form></dialog>');
 
   const workspace=StrokeWorkspace.attach({document:doc,selection:()=>[...selected],change,select:ids=>select(ids),render,toast,surface:screen,mode:()=>mode,tool:()=>tool,
+    setColorVisible:setTraceColorVisible,
     interactive:()=>mode==='traces'&&activeView()==='result'&&state.enabled.strokes&&!$('#processing-dialog').open,
     token:()=>`${state.sequence}:${state.revision}`,file:()=>state.file,result:()=>state.result,processing:()=>$('#processing-dialog').open,
     pending:()=>maskPending()||Boolean(state.result&&appliedOptions&&optionsKey()!==appliedOptions)});
@@ -94,7 +96,15 @@
     try {if(E.commit(history,label,next)){markDirty();render();if(activeView()==='mask')scheduleLiveMask();}}
     catch(error){toast(error.message);if(activeView()==='mask'){refreshMaskPreview(true);scheduleLiveMask();}}
   }
+  function setTraceColorVisible(visible){traceColorVisible=Boolean(visible);syncTraceColorVisibility();}
+  function syncTraceColorVisibility(){
+    const inspecting=mode==='traces'&&activeView()==='result',available=Boolean(state.urls.color),enabled=Boolean(state.enabled.color);
+    const toggle=$('#editor-show-color');toggle.checked=available&&enabled&&traceColorVisible;toggle.disabled=!inspecting||!available||!enabled;
+    $('#editor-color-visibility-help').textContent=!available?'No hay capa de color en este resultado.':!inspecting?'Disponible al volver a la edición de Trazos.':!enabled?'Activa Color en Capas para mostrarlo aquí.':'Solo cambia la vista de Trazos.';
+    artboard.classList.toggle('editor-hide-trace-color',inspecting&&!traceColorVisible);
+  }
   function syncVisibility(){
+    syncTraceColorVisibility();
     const view=activeView(),editing=view==='result'&&Boolean(state.result)&&state.enabled.strokes;
     screen.style.display=editing?'block':'none';screen.style.pointerEvents=editing&&mode==='traces'&&['select','lasso'].includes(tool)?'auto':'none';
     screen.style.zIndex=mode==='color'&&$('#color-groups-above').checked?'0':'3';
@@ -309,7 +319,7 @@
     }
     if(project.result&&data.document.strokes.length!==project.result.paths)throw new Error('La secuencia no coincide con las capas del proyecto.');
   }
-  function loaded(){workspace.reset();history=E.history(E.create(state.width,state.height));selected.clear();versions=[];pendingVersion=null;sourceStrokes=null;appliedMask=[];appliedOptions='';lastSvg='';maskLoaded=false;localMask=null;maskBaseFile=null;maskBaseKey='';maskImageData=null;listLimit=250;maskZoomOffset={x:0,y:0};manualZoom=false;setZoom(1);maskCanvas.width=state.width;maskCanvas.height=state.height;setMode('mask');render();}
+  function loaded(){workspace.reset();traceColorVisible=true;history=E.history(E.create(state.width,state.height));selected.clear();versions=[];pendingVersion=null;sourceStrokes=null;appliedMask=[];appliedOptions='';lastSvg='';maskLoaded=false;localMask=null;maskBaseFile=null;maskBaseKey='';maskImageData=null;listLimit=250;maskZoomOffset={x:0,y:0};manualZoom=false;setZoom(1);maskCanvas.width=state.width;maskCanvas.height=state.height;setMode('mask');render();}
   function generated(data){
     if(restoring)return;workspace.reset();const edits=E.clone(doc().maskEdits),next=E.create(data.width,data.height);next.strokes=recordFromSvg(data.files['trazos.svg'].data);next.maskEdits=edits;
     if(pendingVersion)remember(pendingVersion);pendingVersion=null;history=E.history(next);selected.clear();sourceStrokes=data.files['trazos.svg'].data;appliedMask=E.clone(edits);appliedOptions=optionsKey();lastSvg='';maskLoaded=false;setMode('traces');render();

@@ -177,3 +177,7 @@
  .manual-studio .project{min-width:80px}
  .manual-studio #project-name{width:100%;min-width:0;max-width:100%}
 }
+
+/* Temporary inspection hides artwork color, independently of the zone overlay. */
+.editor-hide-trace-color #view-color,.editor-hide-trace-color #view-color-groups{visibility:hidden}
+.editor-color-visibility-help{font-size:11px;line-height:1.5;color:var(--ui-muted);margin:4px 0 0}

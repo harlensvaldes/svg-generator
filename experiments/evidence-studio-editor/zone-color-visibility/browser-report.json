@@ -1,0 +1,81 @@
+{
+  "checks": [
+    {
+      "name": "zones offer an independent color visibility control",
+      "pass": true
+    },
+    {
+      "name": "the color layer starts visible",
+      "pass": true
+    },
+    {
+      "name": "inspection hides the original color layer",
+      "pass": true
+    },
+    {
+      "name": "zones remain visible while illustration colors are hidden",
+      "pass": true
+    },
+    {
+      "name": "the toggle preserves document, palette, export, global eyes and selection",
+      "pass": true
+    },
+    {
+      "name": "Color keeps its normal color layer",
+      "pass": true
+    },
+    {
+      "name": "returning to Traces remembers the inspection preference",
+      "pass": true
+    },
+    {
+      "name": "showing illustration color again is reversible",
+      "pass": true
+    },
+    {
+      "name": "edited SVG color is visible before inspection",
+      "pass": true
+    },
+    {
+      "name": "inspection also hides the edited SVG color layer",
+      "pass": true
+    },
+    {
+      "name": "edited color and SVG export remain unchanged",
+      "pass": true
+    },
+    {
+      "name": "the inspection preference survives a theme change",
+      "pass": true
+    },
+    {
+      "name": "a globally hidden color layer disables the contextual control clearly",
+      "pass": true
+    },
+    {
+      "name": "restoring the global eye keeps the temporary inspection choice",
+      "pass": true
+    },
+    {
+      "name": "both zone and color controls are reachable on mobile",
+      "pass": true
+    },
+    {
+      "name": "mobile has no horizontal page overflow",
+      "pass": true
+    },
+    {
+      "name": "the inspection control is disabled without a generated color layer",
+      "pass": true
+    },
+    {
+      "name": "a new source starts with color visible again",
+      "pass": true
+    },
+    {
+      "name": "no uncaught browser errors",
+      "pass": true
+    }
+  ],
+  "errors": []
+}

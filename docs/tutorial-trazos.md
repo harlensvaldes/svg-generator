@@ -65,6 +65,8 @@ Un grupo puede contener trazos dispersos en la secuencia. Crear «Articulaciones
 
 *La propuesta distingue regiones de la figura. Los colores de consulta no recolorean la ilustración ni se exportan.*
 
+Si los colores originales dificultan leer el mapa, desmarca **Mostrar capa de color**, junto a **Ver zonas**: el mapa permanece visible y solo se oculta el color de la ilustración en Trazos; al abrir Color o reproducir la animación se conserva el color normal, sin modificar el proyecto ni las exportaciones.
+
 El programa analiza formas, contención y colores; no reconoce nombres anatómicos. Por eso aparecen «Zona 1», «Zona 2»… y algunas zonas pueden incluir partes que tú preferirías separar. Un trazo que atraviesa varias regiones se asigna completo a la región predominante, sin dividir su geometría.
 
 ### Seleccionar y comprobar una zona
