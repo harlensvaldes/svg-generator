@@ -19,6 +19,7 @@ from .shadows import generate_shadows, render_shadow_png
 from .svg import serialize
 from .tracing import extract_strokes, suppress_dark_fill_texture
 from .preprocessing import preprocess_stroke_mask
+from .mask_edits import apply_mask_edits
 
 
 def _fit_canvas(stroke, width, height, explicit_width):
@@ -105,8 +106,21 @@ def _remove_duplicate_paths(strokes, width, height, tolerance):
     return result, len(strokes) - len(result)
 
 
-def _prepare_tracing_image(prepared, options):
+def _prepare_tracing_image(prepared, options, mask_edits=None):
     """Apply the exact mask stages shared by tracing and Studio's preview."""
+    if mask_edits:
+        # Manual corrections target the fully prepared ink selection. Rebuild
+        # pupils only from that corrected selection, never from the source.
+        tracing, _, report, removed = _prepare_tracing_image(prepared, replace(options, pupils="trace"))
+        corrected = apply_mask_edits(tracing.mask, mask_edits)
+        # Width fitting also samples luminance. Added ink must have matching
+        # strength in this tracing-only copy, otherwise it collapses to 1 px.
+        gray = np.where(corrected & ~tracing.mask, tracing.ink_luminance, tracing.gray)
+        tracing = replace(tracing, mask=corrected, gray=gray)
+        pupils = reconstruct_pupils(tracing) if options.pupils == "circles" else None
+        if pupils is not None:
+            tracing = replace(tracing, mask=pupils.mask)
+        return tracing, pupils, report, removed
     pupil_result = None
     tracing_image = prepared
     processed_mask, preprocessing_report = preprocess_stroke_mask(prepared, options)
@@ -135,7 +149,7 @@ def _prepare_tracing_image(prepared, options):
     return tracing_image, pupil_result, preprocessing_report, texture_pixels_removed
 
 
-def convert_image(image_bytes: bytes, options: TraceOptions | None = None, *, _prepared=None, _progress=None, _diagnostic=None, _color_selection=None) -> TraceResult:
+def convert_image(image_bytes: bytes, options: TraceOptions | None = None, *, _prepared=None, _progress=None, _diagnostic=None, _color_selection=None, _mask_edits=None) -> TraceResult:
     started = perf_counter()
     if options is None:
         options = TraceOptions()
@@ -182,7 +196,7 @@ def convert_image(image_bytes: bytes, options: TraceOptions | None = None, *, _p
         else:
             report["svg_sha256"] = hashlib.sha256(svg.encode("utf-8")).hexdigest()
         return TraceResult(svg, (), prepared.width, prepared.height, report, tuple(report["warnings"]), png=png)
-    tracing_image, pupil_result, preprocessing_report, texture_pixels_removed = _prepare_tracing_image(prepared, options)
+    tracing_image, pupil_result, preprocessing_report, texture_pixels_removed = _prepare_tracing_image(prepared, options, _mask_edits)
     if _diagnostic is not None and not options.shadows_only:
         _diagnostic(tracing_image.mask)
     strokes = []

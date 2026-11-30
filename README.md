@@ -19,18 +19,21 @@ TrazoStudio ayuda a creadores y docentes a preparar capas para animaciones de pi
 
 ## Del dibujo a las capas
 
-1. **Carga una ilustración** PNG o JPEG y genera sus capas.
-2. **Revisa los trazos:** consulta la máscara de tinta, compara el resultado y ajusta umbral, simplificación o preparación de la imagen.
-3. **Personaliza el color:** analiza los grupos, identifica sus zonas en el dibujo, cambia los tonos y ajusta el margen que protege los trazos.
-4. **Previsualiza y guarda:** reproduce el dibujo con una mano, guarda el proyecto para seguir después y descarga las capas o una vista previa.
+1. **Prepara la tinta:** carga una ilustración PNG o JPEG y revisa Máscara. Puedes añadir o quitar tinta con el pincel antes de generar.
+2. **Decide cómo se dibuja:** en Trazos selecciona recorridos, agrúpalos, cambia su orden, grosor o dirección y revisa la secuencia.
+3. **Personaliza el color:** en Color analiza los grupos, identifica sus zonas, cambia los tonos y ajusta el margen que protege los trazos.
+4. **Previsualiza y guarda:** reproduce la secuencia con una mano, conserva versiones en el proyecto y utiliza Exportar para descargar el resultado editado o los originales del motor.
 
 ## Qué puedes hacer en Studio
 
 - **Afinar el trazado:** utiliza preajustes para ilustraciones limpias, imágenes con textura o líneas finas; en Máscara puedes ajustar y previsualizar la selección de tinta y su preparación. Los filtros de preparación son experimentales y pueden eliminar o unir detalles.
 - **Detectar tinta magenta:** para imágenes preparadas con contornos magenta, selecciona **Máscara → Selección de tinta → Tinta magenta (tonos)**. El motor identifica una gama de tonos, genera trazos negros y conserva los rellenos oscuros como color.
+- **Corregir la selección de tinta:** Añadir tinta y Quitar tinta actúan sobre la máscara sin alterar la imagen original. Ajusta su tamaño de **1 a 256 px** junto al lienzo. El pincel responde localmente; cambiar la detección recalcula la máscara base. Al **Actualizar trazado**, la capa de color reconstruye la tinta borrada con tonos vecinos, también en el SVG y la paleta editable. La reconstrucción es aproximada en límites entre colores.
+- **Editar la secuencia:** selecciona trazos en el lienzo o en la lista del panel derecho, usa Mayús para seleccionar varios, crea grupos y arrástralos para ordenar el dibujo. Puedes invertir recorridos y cambiar su grosor. No hay división, unión ni edición libre de nodos.
+- **Experimentar y recuperar:** deshacer/rehacer conserva hasta 60 acciones manuales durante la sesión; cada pincelada cuenta como una acción. Versiones conserva hasta cinco resultados recuperables dentro del `.trazo`; al regenerar guarda el resultado anterior. El historial de acciones se reinicia al abrir o recuperar una versión.
 - **Editar grupos de color:** selecciona una fila para localizar ese tono, cámbialo y observa la composición con el color por encima de los trazos. El SVG simplificado agrupa tonos parecidos; cada grupo puede contener varias formas y huecos.
 - **Revisar la animación:** observa el recorrido de los trazos con una mano y la aparición del color al finalizar. Si analizaste los grupos, verás el color editado; de lo contrario, el original. La vista previa es propia de Studio y puede diferir de VideoScribe.
-- **Retomar el trabajo:** guarda un proyecto `.trazo` con la imagen, los ajustes, las capas generadas y la edición de color.
+- **Retomar el trabajo:** en Archivo guarda un proyecto `.trazo` con imagen, ajustes, capas, edición de color, correcciones de tinta, grupos, secuencia y versiones. Los proyectos anteriores siguen abriéndose.
 
 ## Qué obtienes
 
@@ -41,6 +44,8 @@ TrazoStudio ayuda a creadores y docentes a preparar capas para animaciones de pi
 | **Sombras** | PNG transparente o SVG de rayado | Capa opcional y experimental |
 
 Los SVG de trazos y de color simplificado y los PNG conservan el tamaño y el origen del lienzo original; las zonas sin color son transparentes. Desde **Color** descarga el SVG o PNG simplificado, o usa **Exportar resultado editado · ZIP** para reunirlos con los trazos y las sombras disponibles. Incluyen la paleta y el margen editados. El ZIP de **capas originales** sigue disponible sin esas ediciones.
+
+El menú **Exportar** ofrece el SVG de trazos editados, el ZIP editado y **SVG para Inkscape**, que descarga geometría limpia con el orden, dirección, grosor y lienzo actuales. Esta opción no inicia Inkscape ni importa sus cambios de vuelta. El ZIP original del motor se conserva por separado; las ayudas de selección y comparación no se exportan.
 
 **En VideoScribe, las capas pueden requerir un ajuste manual de escala y posición.** En una [prueba de importación](examples/referencias/videoscribe-caja-comun/README.md), el PNG apareció más pequeño incluso al usar la misma caja que el SVG. Consulta el [flujo de importación](docs/videoscribe.md) y comprueba el resultado en tu versión.
 
@@ -72,7 +77,7 @@ python3.12 -m venv .venv
 .venv/bin/python -m uvicorn studio.app:app --host 127.0.0.1 --port 8765
 ```
 
-Abre <http://127.0.0.1:8765>, carga una imagen y pulsa **Generar capas**. En **Resultado → Grupos de color** pulsa **Analizar colores** para comenzar a editar la paleta. En **Animación** puedes reproducir el trazado y exportar una vista previa sobre blanco: el GIF termina con el color editado si hay grupos analizados, o el original en caso contrario; el MP4 contiene los trazos. Ninguno incluye sombras.
+Abre <http://127.0.0.1:8765>, carga una imagen, revisa **Máscara** y pulsa **Generar capas**. En **Color** pulsa **Analizar colores** para editar la paleta. Al pie del lienzo puedes reproducir y revisar el trazado; **Exportar → Vista previa · GIF / MP4** prepara una vista previa sobre blanco: el GIF termina con el color editado si hay grupos analizados, o el original en caso contrario; el MP4 contiene los trazos. Ninguno incluye sombras.
 
 Consulta la [guía de Studio](docs/guia-studio.md) para los controles, formatos, atajos y limitaciones de exportación.
 
@@ -130,7 +135,7 @@ Referencias generadas: [león básico](examples/referencias/leon-variantes/leon-
 
 ## Limitaciones conocidas
 
-- El orden de dibujo es geométrico (por proximidad o por grupos de grosor), no semántico.
+- El orden automático es geométrico (por proximidad o por grupos de grosor), no semántico. Los grupos y el orden manual los decide el usuario.
 - Las líneas finas y las texturas de lápiz pueden fragmentarse.
 - La capa de color puede dejar huecos o bordes oscuros junto al contorno. El relleno bajo trazos y el suavizado son opcionales y experimentales: pueden introducir artefactos.
 - Las sombras y la detección de bordes exteriores son experimentales.

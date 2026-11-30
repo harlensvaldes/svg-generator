@@ -80,3 +80,20 @@ test('los controles de selección de tinta existen una sola vez en Máscara', ()
   }
   assert.ok(strokes.includes('id="simplify"'));
 });
+
+test('un pincel con máscara base válida evita peticiones y cancela respuestas antiguas',()=>{
+  let scheduled=0, aborted=0;
+  const elements={'#mask-analysis-overlay':{hidden:false},'#mask-live-status':{}};
+  const context=vm.createContext({
+    state:{file:{},sequence:1},$:s=>s==='.tab.active'?{dataset:{view:'mask'}}:elements[s],
+    maskLiveRequest:1,maskLiveTimer:1,maskLiveAbort:{abort(){aborted++;}},maskLiveUrl:null,
+    StudioEditor:{refreshMaskPreview:()=>true},
+    clearTimeout(){},setTimeout(){scheduled++;},
+  });
+  const start=source.indexOf('function cancelLiveMask()'),end=source.indexOf('\nfor(const id of liveMaskFields) {',start);
+  vm.runInContext(source.slice(start,end),context);
+  context.scheduleLiveMask();
+  assert.equal(scheduled,0,'local brushing must not wait or contact the server');
+  assert.equal(aborted,1);assert.equal(elements['#mask-analysis-overlay'].hidden,true);
+  assert.match(elements['#mask-live-status'].textContent,/Vista actualizada/);
+});

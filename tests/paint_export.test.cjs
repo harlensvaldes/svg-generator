@@ -52,3 +52,20 @@ test('no envía ni descarga una exportación si la paleta o el margen cambian du
   assert.equal(app.downloads.length,0);
   assert.match(app.element('#paint-export-status').textContent,/cambió/);
 });
+
+test('el pintado conserva el color reparado aunque no se haya editado la paleta',async()=>{
+  const app=setup(null,async()=>{throw Error('PNG already generated');});
+  app.state.result.color_group_options={mask_edits:[{mode:'remove',size:12,points:[[10,10]]}]};
+  app.state.result.files['color.png']={data:btoa('repaired color')};
+  await app.element('#download-paint-package').click();
+  assert.equal(await app.submissions[0].edited_color.text(),'repaired color');
+});
+
+test('el pintado rasteriza el color reparado en proyectos que generan solo SVG',async()=>{
+  const png=new Blob(['repaired svg'],{type:'image/png'});
+  const app=setup(null,async svg=>{assert.equal(svg,'<svg/>');return png;});
+  app.state.result.color_group_options={mask_edits:[{mode:'remove',size:12,points:[[10,10]]}]};
+  app.state.result.files['color.svg']={data:btoa('<svg/>')};
+  await app.element('#download-paint-package').click();
+  assert.equal(app.submissions[0].edited_color,png);
+});

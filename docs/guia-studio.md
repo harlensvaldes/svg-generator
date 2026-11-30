@@ -1,16 +1,33 @@
 # Guía de Studio
 
-Abre una imagen y pulsa **Generar capas** para empezar.
+En **Archivo**, abre una imagen o un proyecto. La cabecera permite cambiar el nombre del proyecto, deshacer/rehacer y acceder a Versiones y Exportar. El lienzo se mantiene en el centro al cambiar entre **Máscara**, **Trazos** y **Color**; las propiedades de la derecha acompañan la tarea.
+
+## Corregir la tinta y ordenar el dibujo
+
+1. En **Máscara**, elige el tipo de tinta y revisa la detección. **Añadir tinta** y **Quitar tinta**, en la barra junto al lienzo, modifican solo la selección de tinta. Al activar cualquiera de las dos, ajusta **Tamaño** sobre el lienzo con el deslizador o el campo numérico, de **1 a 256 px** del original. El pincel y la goma comparten el tamaño elegido; el control sigue disponible con el panel lateral cerrado. Una pincelada completa cuenta como una acción de historial.
+2. Activa **Superponer original** y ajusta su opacidad para comparar la máscara o los trazos con la referencia. **Ver original** permite consultar la imagen; estas ayudas no se exportan. Las vistas conservan el zoom y el desplazamiento.
+3. Pulsa **Generar capas** o **Actualizar trazado**. El SVG usa la máscara corregida y la capa de color rellena la tinta borrada con tonos vecinos; por ejemplo, una boca eliminada puede recuperar el color de la cara. La imagen original se conserva. Si se produce un error o se cancela, el resultado anterior permanece disponible.
+4. En **Trazos**, pulsa un recorrido en el dibujo o su fila en **Secuencia de dibujo**, en el panel derecho. La lista tiene desplazamiento propio y las propiedades de la selección quedan debajo. Mayús + clic añade o quita trazos. El punto indica el inicio y la flecha, la dirección. Las propiedades permiten invertirla y cambiar el grosor.
+5. Usa **Subir / Bajar**, las flechas arriba/abajo o arrastra filas para cambiar el orden. **Agrupar** reúne la selección con un nombre. Puedes seleccionar y mover el grupo completo; para sacar un miembro, desagrupa primero. Los grupos son planos: reagrupar miembros de otro grupo sustituye esa agrupación anterior.
+6. **Reproducir**, al pie del lienzo, muestra el orden editado; **Avance** permite inspeccionar una posición de la secuencia. La reproducción también está disponible en Color. Esta entrega no edita tiempos individuales ni divide o une geometría. Para retoque fino utiliza **Exportar → SVG para Inkscape**; descarga un SVG y no abre la aplicación ni reimporta cambios.
+
+**Deshacer / Rehacer** conserva hasta 60 acciones manuales de máscara y secuencia durante la sesión. Los atajos son Ctrl+Z y Ctrl+Mayús+Z (también Ctrl+Y). Seleccionar, desplazar o comparar no añade acciones. Los ajustes automáticos y la edición de color mantienen sus controles de restauración propios.
+
+**Versiones** conserva hasta cinco puntos de retorno con resultado, edición manual, ajustes y color. Puedes guardar una versión expresamente; una generación completada conserva el resultado anterior. Recuperar una versión o abrir el proyecto inicia un historial nuevo. Archivo → Guardar proyecto conserva las correcciones, grupos, orden y versiones en el `.trazo`, junto con los datos anteriores. Los proyectos antiguos siguen abriéndose; las importaciones se validan antes de sustituir la sesión.
+
+El aviso **Cambios pendientes de generar** distingue los ajustes o retoques de máscara del resultado ya calculado. Si quedan retoques de tinta pendientes, actualiza el trazado antes de descargarlo desde el menú del editor. Los archivos originales del motor siguen disponibles por separado.
+
+El pincel actualiza la máscara localmente, también al deshacer y rehacer. Cambiar la detección de tinta vuelve a calcular la base; espera a que termine antes de seguir pintando. La reconstrucción de color se aplica al generar y se conserva en PNG, SVG, paleta, ZIP y pintado por capas. La limpieza incluye los bordes suavizados alrededor de la tinta borrada para evitar restos del contorno. Conserva los trazos restantes y las zonas blancas que atravieses con la goma. En límites entre tonos el relleno es aproximado; si no encuentra muestras cercanas válidas, conserva el hueco. **Rellenar bajo los trazos** sigue siendo una opción independiente para actuar sobre la tinta restante. Los retoques pendientes no cambian la paleta del último resultado generado.
 
 ## Exportar una vista previa
 
-En **Animación → Exportar animación** puedes descargar una vista previa en GIF o MP4, con duración de 6, 12 o 20 segundos, resolución máxima de 320, 480 o 640 px y la mano opcional. Se utiliza el orden de los trazos de Studio, sobre fondo blanco. El GIF comienza con el dibujo iniciado y termina con una transición al color y una breve pausa; si analizaste los grupos utiliza la paleta y el margen editados, y si no, usa el color original. Si no hay color, termina con los trazos. La duración seleccionada incluye la transición y la pausa. El GIF se genera localmente a 10 fotogramas por segundo y puede tardar en prepararse. El MP4 contiene solo trazos, se graba en tiempo real y está disponible solo si el navegador admite su codificación; mantén la pestaña activa durante la grabación. Ninguno incluye sombras ni audio. La animación es una vista de Studio y puede diferir de la reproducción en VideoScribe.
+En **Exportar → Vista previa · GIF / MP4** puedes descargar una vista previa en GIF o MP4, con duración de 6, 12 o 20 segundos, resolución máxima de 320, 480 o 640 px y la mano opcional. Se utiliza el orden de los trazos de Studio, sobre fondo blanco. El GIF comienza con el dibujo iniciado y termina con una transición al color y una breve pausa; si analizaste los grupos utiliza la paleta y el margen editados, y si no, usa el color original. Si no hay color, termina con los trazos. La duración seleccionada incluye la transición y la pausa. El GIF se genera localmente a 10 fotogramas por segundo y puede tardar en prepararse. El MP4 contiene solo trazos, se graba en tiempo real y está disponible solo si el navegador admite su codificación; mantén la pestaña activa durante la grabación. Ninguno incluye sombras ni audio. La animación es una vista de Studio y puede diferir de la reproducción en VideoScribe.
 
 Si acabas de actualizar Studio y la exportación GIF indica que el servidor no está actualizado, guarda tu proyecto y reinicia el servidor para cargar la nueva versión del backend.
 
 ## Pintado por capas en VideoScribe (experimental)
 
-Después de generar las capas, abre **Color → Pintado por capas** y exporta el ZIP.
+Después de generar las capas, abre **Color → Descargas de color → Pintado por capas** y exporta el ZIP.
 Contiene dos SVG con imágenes PNG incrustadas y guías invisibles: el primero
 revela la tinta detectada siguiendo los trazos del motor; el segundo revela el
 color por zonas, alternando pasadas horizontales y verticales. El
@@ -44,7 +61,7 @@ Durante la generación se muestra una ventana con la etapa actual y un botón pa
 cancelar. La cancelación se solicita de inmediato; una etapa que ya está en
 ejecución puede tardar en detenerse.
 
-La pestaña **Máscara** está disponible al abrir la imagen y muestra la tinta
+El espacio **Máscara** está disponible al abrir la imagen y muestra la tinta
 seleccionada antes de convertirla en trazos. Ajusta allí el umbral, el tipo de
 tinta, la preparación, la reducción de textura y las pupilas; la vista se
 actualiza al dejar de mover el control y muestra un indicador mientras se calcula.
@@ -72,11 +89,7 @@ capa en la herramienta de destino. En VideoScribe puede hacer falta ajustar manu
 
 ## Grupos de color
 
-Después de generar las capas, abre **Resultado** y pulsa **Grupos de color**
-para mostrar u ocultar el editor y pulsa **Analizar colores** para preparar el
-SVG simplificado. Después se muestra en Resultado cuando la capa de color está
-visible; selecciona cada muestra para cambiar su color. Las descargas están en
-**Color**, en el panel derecho.
+Después de generar las capas, abre **Color** y pulsa **Analizar colores** para preparar el SVG simplificado. Se muestra en el lienzo cuando la capa de color está visible; selecciona cada muestra para cambiar su color. Los archivos individuales se descargan desde **Descargas de color**, en ese mismo panel. El menú superior **Exportar → Resultado editado · ZIP** incluye también el orden, dirección y grosor manuales de los trazos.
 Pulsa la fila de un grupo para resaltar sus zonas en el dibujo; vuelve a
 pulsarla para quitar la selección. El resaltado solo aparece en la vista y no
 se incluye en los archivos exportados.
@@ -176,17 +189,16 @@ enfoque; estas preferencias no se guardan en el proyecto. En pantallas estrechas
 la barra derecha empieza contraída en la primera visita. Entre 601 y 800 px las
 barras comparten el ancho con el lienzo; por debajo, al expandirlas se colocan
 debajo del lienzo. Cuando el espacio del lienzo es estrecho, los ajustes de Máscara y
-el editor de grupos de color se colocan debajo del dibujo y pueden desplazarse.
+el editor de grupos de color se consultan en el inspector derecho o inferior, que puede desplazarse independientemente.
 El lienzo se ajusta al cambiar el
 espacio disponible salvo que hayas elegido un zoom manual; **Ajustar** vuelve a
 activar el encuadre automático.
 
-En **Resultado**, el botón **Fondo** alterna todo el área entre blanco y el
+En **Trazos**, el botón **Fondo** alterna todo el área entre blanco y el
 patrón que representa la transparencia. Usa la rueda del ratón sobre el área
 para acercar o alejar el dibujo, y **Ajustar** para restablecer el encuadre.
-Las pestañas de vistas se pueden recorrer con las flechas del teclado; Inicio y
-Fin llevan a la primera y la última vista disponibles.
-En **Animación**, la rueda también controla el zoom entre el 50 % y el encuadre
+Los espacios y las herramientas se pueden recorrer con Tab y activar con Enter o Espacio. V selecciona, H desplaza y B/E activan Añadir/Quitar tinta en Máscara; mantén Espacio sobre el lienzo para desplazar temporalmente.
+Durante la reproducción, la rueda también controla el zoom entre el 50 % y el encuadre
 completo; la mano se adapta al visor para que el antebrazo continúe fuera del
 borde inferior.
 

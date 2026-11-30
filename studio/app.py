@@ -2,6 +2,7 @@
 
 import base64
 import io
+import json
 import math
 from pathlib import Path
 import re
@@ -24,6 +25,7 @@ from svg_generator import ConversionError, TraceOptions, convert_image
 from svg_generator.image import prepare_image
 from svg_generator.engine import _prepare_tracing_image
 from svg_generator.color_regions import _color_selection, color_layer
+from svg_generator.mask_color import edited_color_selection
 from svg_generator.paint_reveal import paint_outline_svg, paint_reveal_svg, prepare_paint_image
 from studio.animation import encode_gif, MAX_FRAME_BYTES, MAX_FRAMES, MAX_TOTAL_BYTES
 
@@ -228,9 +230,45 @@ def _validate_edited_color_svg(svg, canvas):
             raise ValueError("El SVG de color contiene trazados no admitidos.")
 
 
-def _export_edited(archive_bytes, color_svg, color_png):
+def _replace_archive_strokes(archive_bytes, strokes_svg):
+    """Replace only the stroke member; retain source color/shadow bytes."""
+    try:
+        with zipfile.ZipFile(io.BytesIO(archive_bytes)) as source:
+            infos = source.infolist()
+            names = [entry.filename for entry in infos]
+            if (len(names) != len(set(names)) or not 1 <= len(names) <= 4
+                    or sum(entry.file_size for entry in infos) > MAX_ARCHIVE_BYTES):
+                raise ValueError('El archivo de capas no es válido.')
+            candidates = [name for name in names if name == 'trazos.svg' or name.endswith('-trazos.svg')]
+            if len(candidates) != 1:
+                raise ValueError('El archivo de capas no contiene trazos únicos.')
+            stroke_name = candidates[0]
+            if stroke_name == 'trazos.svg':
+                allowed = {'trazos.svg', 'color.png', 'color.svg', 'sombras.png'}
+            else:
+                match = re.fullmatch(r'([a-z0-9]+(?:-[a-z0-9]+)*)/\1-trazos\.svg', stroke_name)
+                if not match:
+                    raise ValueError('El archivo de capas no es válido.')
+                base = match.group(1)
+                allowed = {f'{base}/{base}-{name}' for name in ('trazos.svg', 'color.png', 'color.svg', 'sombras.png')}
+            if not set(names) <= allowed:
+                raise ValueError('El archivo de capas contiene entradas no admitidas.')
+            if _validate_export_strokes(source.read(stroke_name)) != _validate_export_strokes(strokes_svg):
+                raise ValueError('Las dimensiones de los trazos no coinciden.')
+            output = io.BytesIO()
+            with zipfile.ZipFile(output, 'w', zipfile.ZIP_DEFLATED) as target:
+                for name in names:
+                    target.writestr(name, strokes_svg if name == stroke_name else source.read(name))
+            return output.getvalue()
+    except (zipfile.BadZipFile, KeyError) as error:
+        raise ValueError('El archivo de capas no es válido.') from error
+
+
+def _export_edited(archive_bytes, color_svg, color_png, strokes_svg=None):
     """Create a separate archive, preserving original strokes and shadows."""
     try:
+        if strokes_svg is not None:
+            archive_bytes = _replace_archive_strokes(archive_bytes, strokes_svg)
         with zipfile.ZipFile(io.BytesIO(archive_bytes)) as source:
             infos = source.infolist()
             names = [entry.filename for entry in infos]
@@ -274,8 +312,9 @@ def _export_edited(archive_bytes, color_svg, color_png):
 
 @app.post("/api/export-edited")
 async def export_edited(file: UploadFile = File(...), color_svg: UploadFile = File(...),
-                        color_png: UploadFile = File(...)):
-    uploads = (file, color_svg, color_png)
+                        color_png: UploadFile = File(...),
+                        strokes: Annotated[UploadFile | None, File()] = None):
+    uploads = (file, color_svg, color_png) + ((strokes,) if strokes is not None else ())
     try:
         parts = [await upload.read(MAX_ARCHIVE_BYTES + 1) for upload in uploads]
         if any(len(part) > MAX_ARCHIVE_BYTES for part in parts) or sum(map(len, parts)) > MAX_ARCHIVE_BYTES:
@@ -300,11 +339,40 @@ def demo():
     return FileResponse(ROOT / "examples/referencias/julio-cesar/julio-cesar.png", media_type="image/png")
 
 
-def _preview_mask(data, threshold, ink_mode, preprocessing, suppress_dark_texture, pupils):
+@app.post('/api/export-strokes')
+async def export_strokes(file: UploadFile = File(...), strokes: UploadFile = File(...)):
+    try:
+        archive_data = await file.read(MAX_ARCHIVE_BYTES + 1)
+        stroke_data = await strokes.read(MAX_UPLOAD_BYTES + 1)
+        if len(archive_data) > MAX_ARCHIVE_BYTES or len(stroke_data) > MAX_UPLOAD_BYTES:
+            raise HTTPException(413, 'Las capas superan el tamaño permitido.')
+        try:
+            archive = await run_in_threadpool(_replace_archive_strokes, archive_data, stroke_data)
+        except ValueError as error:
+            raise HTTPException(422, str(error)) from error
+        return Response(archive, media_type='application/zip')
+    finally:
+        await file.close()
+        await strokes.close()
+
+
+def _parse_mask_edits(value):
+    try:
+        if not isinstance(value, str) or len(value) > 4 * 1024 * 1024:
+            raise ValueError()
+        edits = json.loads(value)
+        if not isinstance(edits, list) or len(edits) > 2000:
+            raise ValueError()
+        return edits
+    except (ValueError, TypeError) as error:
+        raise HTTPException(422, "Las correcciones de tinta no son válidas.") from error
+
+
+def _preview_mask(data, threshold, ink_mode, preprocessing, suppress_dark_texture, pupils, mask_edits=None):
     options = TraceOptions(threshold=threshold, ink_mode=ink_mode, preprocessing=preprocessing,
                            suppress_dark_texture=suppress_dark_texture, pupils=pupils)
     prepared = prepare_image(data, options)
-    tracing, _, _, _ = _prepare_tracing_image(prepared, options)
+    tracing, _, _, _ = _prepare_tracing_image(prepared, options, mask_edits)
     output = io.BytesIO()
     Image.fromarray(255 - tracing.mask.astype("uint8") * 255).save(output, format="PNG", optimize=True)
     return {"mask_preview_png": base64.b64encode(output.getvalue()).decode("ascii"),
@@ -315,26 +383,28 @@ def _preview_mask(data, threshold, ink_mode, preprocessing, suppress_dark_textur
 @app.post("/api/mask-preview")
 async def preview_mask(file: UploadFile = File(...), threshold: int | None = Form(None),
                        ink_mode: str = Form("all"), preprocessing: str = Form("none"),
-                       suppress_dark_texture: bool = Form(False), pupils: str = Form("trace")):
+                       suppress_dark_texture: bool = Form(False), pupils: str = Form("trace"),
+                       mask_edits: Annotated[str, Form()] = "[]"):
     try:
         data = await file.read(MAX_UPLOAD_BYTES + 1)
         if len(data) > MAX_UPLOAD_BYTES:
             raise HTTPException(413, "La imagen supera el tamaño permitido.")
         try:
             return await run_in_threadpool(_preview_mask, data, threshold, ink_mode, preprocessing,
-                                           suppress_dark_texture, pupils)
+                                           suppress_dark_texture, pupils, _parse_mask_edits(mask_edits))
         except (ConversionError, ValueError, OSError) as error:
             raise HTTPException(422, _studio_error(error)) from error
     finally:
         await file.close()
 
 
-def _color_group_variants(data, fill_under_ink=False, smooth=False, inset=2, simplified_only=False, ink_mode="all"):
+def _color_group_variants(data, fill_under_ink=False, smooth=False, inset=2, simplified_only=False, ink_mode="all", mask_edits=None):
     """Generate an independent comparison without modifying exported layers."""
     if type(inset) is not int or not 0 <= inset <= 3:
         raise ValueError("El margen debe estar entre 0 y 3 px.")
     prepared = prepare_image(data, TraceOptions(ink_mode=ink_mode))
     selection = _color_selection(prepared, "auto")
+    selection = edited_color_selection(prepared, mask_edits, selection=selection)
     variants = {}
     modes = (("simplified", {"merge_distance": 20, "min_component_pixels": 6,
                               "merge_island_pixels": 48, "inset_pixels": inset}),)
@@ -352,13 +422,14 @@ def _color_group_variants(data, fill_under_ink=False, smooth=False, inset=2, sim
 @app.post("/api/color-groups")
 async def color_groups(file: UploadFile = File(...), fill_under_ink: bool = Form(False),
                        smooth: bool = Form(False), inset: int = Form(2), simplified_only: bool = Form(False),
-                       ink_mode: Annotated[str, Form()] = "all"):
+                       ink_mode: Annotated[str, Form()] = "all", mask_edits: Annotated[str, Form()] = "[]"):
     data = await file.read(MAX_UPLOAD_BYTES + 1)
     await file.close()
     if len(data) > MAX_UPLOAD_BYTES:
         raise HTTPException(413, "La imagen supera el límite de 12 MB.")
     try:
-        return await run_in_threadpool(_color_group_variants, data, fill_under_ink, smooth, inset, simplified_only, ink_mode)
+        return await run_in_threadpool(_color_group_variants, data, fill_under_ink, smooth, inset, simplified_only, ink_mode,
+                                       _parse_mask_edits(mask_edits))
     except (ConversionError, ValueError) as error:
         raise HTTPException(422, _studio_error(error)) from error
 
@@ -409,7 +480,7 @@ async def paint_reveal(file: UploadFile = File(...), mask: UploadFile = File(...
             await upload.close()
 
 
-def _convert(data, threshold, width, pupils, shadows, strength, spacing, simplify=0.65, progress=None, ink_mode="all", outer_width=None, filename=None, color_format="png", suppress_dark_texture=False, preprocessing="none", min_path_length=0.0, color_canvas="full", stroke_order="proximity", color_fill_under_ink=False, color_smooth=False):
+def _convert(data, threshold, width, pupils, shadows, strength, spacing, simplify=0.65, progress=None, ink_mode="all", outer_width=None, filename=None, color_format="png", suppress_dark_texture=False, preprocessing="none", min_path_length=0.0, color_canvas="full", stroke_order="proximity", color_fill_under_ink=False, color_smooth=False, mask_edits=None):
     if color_format not in {"png", "svg", "both"}:
         raise ValueError("El formato de color debe ser PNG, SVG o ambos.")
     # Accept the former "crop" value from older clients, but always export
@@ -441,16 +512,17 @@ def _convert(data, threshold, width, pupils, shadows, strength, spacing, simplif
         output = io.BytesIO()
         Image.fromarray(255 - mask.astype("uint8") * 255).save(output, format="PNG", optimize=True)
         mask_preview = base64.b64encode(output.getvalue()).decode("ascii")
-    strokes = convert_image(data, trace_options, _prepared=prepared, _progress=measured_progress, _diagnostic=record_mask)
+    strokes = convert_image(data, trace_options, _prepared=prepared, _progress=measured_progress, _diagnostic=record_mask, _mask_edits=mask_edits)
     files = {"trazos.svg": (strokes.svg.encode("utf-8"), "image/svg+xml")}
     reports = [strokes.report]
     preview_color_png = None
     export_color_png = None
     color_bounds = None
     shared_color_selection = None
-    if color_format == "both":
+    if color_format == "both" or mask_edits:
         measured_progress("color", None)
         shared_color_selection = _color_selection(prepared, "auto")
+        shared_color_selection = edited_color_selection(prepared, mask_edits, selection=shared_color_selection)
     for fmt in ("png", "svg"):
         if color_format not in (fmt, "both"):
             continue
@@ -493,7 +565,8 @@ def _convert(data, threshold, width, pupils, shadows, strength, spacing, simplif
         "mask_preview_png": mask_preview,
         "color_export_png": base64.b64encode(export_color_png).decode("ascii") if export_color_png else None,
         "color_png_bounds": color_bounds, "color_canvas": "full",
-        "color_group_options": {"fill_under_ink": color_fill_under_ink, "smooth": color_smooth, "ink_mode": ink_mode},
+        "color_group_options": {"fill_under_ink": color_fill_under_ink, "smooth": color_smooth, "ink_mode": ink_mode,
+                                **({"mask_edits": json.loads(json.dumps(mask_edits))} if mask_edits else {})},
         "timings_ms": {**{name: round(value, 3) for name, value in timings.items()}, "total": round((perf_counter() - timing_started) * 1000, 3)},
         "zip": base64.b64encode(archive.getvalue()).decode("ascii"),
     }
@@ -533,7 +606,8 @@ async def create_job(file: UploadFile = File(...), threshold: int | None = Form(
                      color_canvas: Annotated[str, Form()] = "full",
                      stroke_order: Annotated[str, Form()] = "proximity",
                      color_fill_under_ink: Annotated[bool, Form()] = False,
-                     color_smooth: Annotated[bool, Form()] = False):
+                     color_smooth: Annotated[bool, Form()] = False,
+                  mask_edits: Annotated[str, Form()] = "[]"):
     data = await file.read(MAX_UPLOAD_BYTES + 1)
     await file.close()
     if len(data) > MAX_UPLOAD_BYTES:
@@ -546,7 +620,7 @@ async def create_job(file: UploadFile = File(...), threshold: int | None = Form(
                    strength=strength, spacing=spacing, simplify=simplify, ink_mode=ink_mode, outer_width=outer_width,
                    filename=file.filename, color_format=color_format, suppress_dark_texture=suppress_dark_texture,
                    preprocessing=preprocessing, min_path_length=min_path_length, color_canvas=color_canvas, stroke_order=stroke_order,
-                   color_fill_under_ink=color_fill_under_ink, color_smooth=color_smooth)
+                   color_fill_under_ink=color_fill_under_ink, color_smooth=color_smooth, mask_edits=_parse_mask_edits(mask_edits))
     job_id = uuid4().hex
     with JOB_LOCK:
         now = monotonic()
@@ -592,12 +666,13 @@ async def convert(file: UploadFile = File(...), threshold: int | None = Form(Non
                   color_canvas: Annotated[str, Form()] = "full",
                   stroke_order: Annotated[str, Form()] = "proximity",
                   color_fill_under_ink: Annotated[bool, Form()] = False,
-                  color_smooth: Annotated[bool, Form()] = False):
+                  color_smooth: Annotated[bool, Form()] = False,
+                  mask_edits: Annotated[str, Form()] = "[]"):
     data = await file.read(MAX_UPLOAD_BYTES + 1)
     await file.close()
     if len(data) > MAX_UPLOAD_BYTES:
         raise HTTPException(413, "La imagen supera el límite de 12 MB.")
     try:
-        return await run_in_threadpool(_convert, data, threshold, width, pupils, shadows, strength, spacing, simplify, None, ink_mode, outer_width, file.filename, color_format, suppress_dark_texture, preprocessing, min_path_length, color_canvas, stroke_order, color_fill_under_ink, color_smooth)
+        return await run_in_threadpool(_convert, data, threshold, width, pupils, shadows, strength, spacing, simplify, None, ink_mode, outer_width, file.filename, color_format, suppress_dark_texture, preprocessing, min_path_length, color_canvas, stroke_order, color_fill_under_ink, color_smooth, _parse_mask_edits(mask_edits))
     except (ConversionError, ValueError) as error:
         raise HTTPException(422, _studio_error(error)) from error

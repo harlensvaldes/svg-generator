@@ -55,6 +55,7 @@ function syncLayers() {
   $('#layer-count').textContent=String(1+['strokes','color','shadows'].filter(k=>state.urls[k]).length).padStart(2,'0');
   syncColorPreview();
   if(typeof syncRegionSelectionControl==='function') syncRegionSelectionControl();
+  globalThis.StudioEditor?.layersChanged();
 }
 function syncColorPreview() {
   const active=$('.tab.active').dataset.view==='result', simplified=active&&state.enabled.color&&Boolean(colorGroups);
@@ -69,7 +70,7 @@ function syncResultBackground() {
 function setView(view) {
   if(view!=='result'&&view!=='color-groups'&&typeof regionSelectionMode!=='undefined'&&regionSelectionMode) setRegionSelectionMode(false);
   if(view==='color-groups') {view='result';colorEditorOpen=true;}
-  if($('.tab.active')?.dataset?.view!==view) maskZoomOffset={x:0,y:0};
+  if(!globalThis.StudioEditor&&$('.tab.active')?.dataset?.view!==view) maskZoomOffset={x:0,y:0};
   stopAnimation(); const result=view==='result', animated=view==='animation'; state.enabled.original=view==='original';
   for(const k of ['strokes','color','shadows']) state.enabled[k]=result&&Boolean(state.urls[k]);
   $('#color-groups-strokes').checked=state.enabled.strokes;
@@ -94,6 +95,7 @@ function setView(view) {
   fitCanvas();
   setZoom(state.zoom,manualZoom);
   if(animated) playAnimation();
+  globalThis.StudioEditor?.changedView(view);
 }
 function loadFile(file,demo=false,onLoaded=null) {
   if(!file||!['image/png','image/jpeg'].includes(file.type)) return toast('Selecciona una imagen PNG o JPEG.');
@@ -111,6 +113,7 @@ function loadFile(file,demo=false,onLoaded=null) {
     state.width=probe.naturalWidth; state.height=probe.naturalHeight; fitCanvas();
     $('#footer-text').textContent=`${demo?'Imagen de ejemplo':'Imagen cargada'} · lista para generar`;
     $('#status-label').textContent='Listo para crear'; $('#generate').disabled=false; $('#save-project').disabled=false; $('#generate span').textContent='Generar capas'; setView('original');
+    globalThis.StudioEditor?.loaded();
     if(onLoaded) onLoaded(); else if(demo) setDirty(false); else markDirty();
   };
   probe.onerror=()=>{URL.revokeObjectURL(url);if(request===state.sequence){$('#generate').disabled=!state.file;$('#generate span').textContent='Generar capas';$('#status-label').textContent=state.file?'Listo para crear':'Abre una imagen';}toast('No se ha podido abrir la imagen.');}; probe.src=url;
@@ -265,6 +268,7 @@ async function analyzeColorGroups() {
   const options=state.result.color_group_options||{smooth:$('#color-smooth').checked};
   form.append('file',file); form.append('smooth',options.smooth); form.append('inset',inset); form.append('simplified_only','true');
   form.append('ink_mode',options.ink_mode||'all');
+  form.append('mask_edits',JSON.stringify(options.mask_edits||[]));
   const controller=new AbortController(); colorGroupsAbort=controller; colorGroupsBusy=true; colorGroupsReady(false);
   $('#color-analysis-overlay').hidden=false;
   if(document.activeElement===$('#analyze-color-groups')) $('#color-groups-status').focus();
@@ -426,6 +430,7 @@ async function exportEditedPackage() {
     form.append('file',new Blob([Uint8Array.from(atob(snapshot.result.zip),c=>c.charCodeAt(0))],{type:'application/zip'}),'capas.zip');
     form.append('color_svg',new Blob([svg],{type:'image/svg+xml'}),'color.svg');
     form.append('color_png',png,'color.png');
+    if(globalThis.StudioEditor?.hasStrokes()) form.append('strokes',new Blob([StudioEditor.svg()],{type:'image/svg+xml'}),'trazos.svg');
     const response=await fetch('/api/export-edited',{method:'POST',body:form});
     if(!response.ok) {
       if(response.status===404) throw new Error('Reinicia el servidor de Studio para habilitar la exportación del resultado editado.');
@@ -459,6 +464,12 @@ $('#download-paint-package')?.addEventListener('click',async()=>{
       const edited=await rasterizeEditedColor(svg,state.width,state.height);
       if(!current()) throw new Error('El proyecto cambió; vuelve a exportar el pintado.');
       form.append('edited_color',edited,'color-editado.png');
+    } else if(result.color_group_options?.mask_edits?.some(edit=>edit.mode==='remove')) {
+      const png=result.color_export_png||result.files['color.png']?.data;
+      const repaired=png?new Blob([Uint8Array.from(atob(png),c=>c.charCodeAt(0))],{type:'image/png'}):
+        await rasterizeEditedColor(atob(result.files['color.svg'].data),state.width,state.height);
+      if(!current()) throw new Error('El proyecto cambió; vuelve a exportar el pintado.');
+      form.append('edited_color',repaired,'color-reparado.png');
     }
     const response=await fetch('/api/paint-reveal',{method:'POST',body:form});
     if(!response.ok) {let detail;try{detail=(await response.json()).detail;}catch{}throw new Error(typeof detail==='string'?detail:'No se pudo preparar el pintado.');}
@@ -478,6 +489,7 @@ function setOuterExportReady(ready) {
 }
 function renderOuterPreview() {
   if(!outerSource) return;
+  if(globalThis.StudioEditor?.hasStrokes()) {StudioEditor.refreshStrokes();return;}
   const doc=outerSource.cloneNode(true), width=$('#live-outer-width').value;
   for(const path of doc.querySelectorAll('path[data-outline="outer"]')) {
     path.setAttribute('stroke-width',width);
@@ -497,6 +509,12 @@ function activateResultStrokes() {
 $('#highlight-outer').addEventListener('change',()=>{activateResultStrokes();renderOuterPreview();});
 $('#live-outer-width').addEventListener('input',()=>{
   if(!outerSource||!outerZip) return;
+  if(globalThis.StudioEditor?.hasStrokes()) {
+    const width=Number($('#live-outer-width').value);
+    $('#live-outer-value').textContent=`${width.toFixed(1).replace('.',',')} px`;
+    activateResultStrokes();
+    StudioEditor.setOuterWidth(width);return;
+  }
   const width=$('#live-outer-width').value, revision=++outerRevision, sequence=state.sequence;
   $('#live-outer-value').textContent=`${Number(width).toFixed(1).replace('.',',')} px`;
   activateResultStrokes(); renderOuterPreview(); setOuterExportReady(false);
@@ -540,7 +558,9 @@ async function generate() {
   if(!state.file) return toast('Abre una imagen para comenzar.');
   if(colorGroups&&(Object.keys(colorGroups.colors).length||(colorGroups.regions||[]).length||colorGroups.inset!==2||Number($('#color-groups-inset').value)!==colorGroups.inset)&&
      !window.confirm('Al generar las capas de nuevo se reemplazarán los colores editados y el margen de protección. ¿Quieres continuar?')) return;
+  globalThis.StudioEditor?.beginGeneration();
   const sequence=++state.sequence, form=new FormData(); form.append('file',state.file);
+  if(globalThis.StudioEditor) form.append('mask_edits',JSON.stringify(StudioEditor.maskEdits()));
   clearTimeout(outerTimer); outerRevision++;
   if(outerSource && exportedOuterWidth!==null) {$('#live-outer-width').value=exportedOuterWidth;$('#live-outer-value').textContent=`${Number(exportedOuterWidth).toFixed(1).replace('.',',')} px`;renderOuterPreview();setOuterExportReady(true);}
   for(const [key,value] of Object.entries(StrokePresets.strokeRequestValues(strokeControlValues()))) form.append(key,value);
@@ -577,6 +597,7 @@ async function generate() {
   finally {if(sequence===state.sequence) {cancelJob(); $('#generate').disabled=false; $('#save-project').disabled=!state.file; $('#generate span').textContent='Generar capas'; closeProcessing();}}
 }
 function showResults(data) {
+    globalThis.StudioEditor?.validateResult(data);
     revokeResults(); state.result=data; updateThresholdLabel();
     updateTextureSuggestion();
     const mapping={'trazos.svg':'strokes','color.png':'colorPng','color.svg':'colorSvg','sombras.png':'shadows'};
@@ -607,6 +628,7 @@ function showResults(data) {
       if(!state.urls[key]) continue; const button=document.createElement('button'); button.id=`download-${key}`; button.textContent=`↓ ${label}`; button.addEventListener('click',()=>download(state.urls[key],`${state.packageName}-${name}`)); downloads.append(button);
     }
     $('.settings-bottom').prepend(downloads); $('#status-label').textContent='Capas generadas'; $('#footer-text').textContent=`${data.paths} trazos · ${data.width} × ${data.height} px`; setView('result');
+    globalThis.StudioEditor?.generated(data);
 }
 ['#open-top','#open-rail','#open-side','#source-card'].forEach(s=>$(s).addEventListener('click',()=>input.click()));
 input.addEventListener('change',()=>{const file=input.files[0];input.value='';if(file&&confirmReplace()) loadFile(file);}); $('#generate').addEventListener('click',generate);
@@ -690,6 +712,9 @@ function cancelLiveMask() {
 }
 function scheduleLiveMask() {
   if(!state.file||$('.tab.active')?.dataset.view!=='mask') return;
+  if(globalThis.StudioEditor?.refreshMaskPreview?.()) {
+    cancelLiveMask();$('#mask-live-status').textContent='Vista actualizada. Pulsa Generar capas para aplicar los ajustes.';return;
+  }
   cancelLiveMask(); const request=maskLiveRequest, sequence=state.sequence, file=state.file;
   $('#mask-analysis-overlay').hidden=false;
   $('#mask-live-status').textContent='Actualizando la máscara…';
@@ -699,6 +724,10 @@ function scheduleLiveMask() {
     const options=StrokePresets.strokeRequestValues(strokeControlValues());
     for(const key of ['threshold','ink_mode','preprocessing','suppress_dark_texture','pupils'])
       if(options[key]!==undefined) form.append(key,options[key]);
+    if(globalThis.StudioEditor) {
+      if(!StudioEditor.localMaskPreview)form.append('mask_edits',JSON.stringify(StudioEditor.maskEdits()));
+      form.set('pupils','trace');
+    }
     try {
       const response=await fetch('/api/mask-preview',{method:'POST',body:form,signal:controller.signal});
       const data=await response.json();
@@ -706,6 +735,7 @@ function scheduleLiveMask() {
       if(request!==maskLiveRequest||sequence!==state.sequence||file!==state.file||$('.tab.active')?.dataset.view!=='mask') return;
       if(data.width!==state.width||data.height!==state.height||!data.mask_preview_png) throw new Error('La máscara no coincide con la imagen.');
       const url=blobUrl(data.mask_preview_png,'image/png'); $('#view-mask').src=url;
+      globalThis.StudioEditor?.maskPreview(data.mask_preview_png);
       if(maskLiveUrl) URL.revokeObjectURL(maskLiveUrl); maskLiveUrl=url;
       const auto=$('#auto-threshold').checked && $('#ink-mode').value!=='magenta';
       if(auto && Number.isInteger(data.threshold_used)) $('#threshold-value').textContent=`Auto · ${data.threshold_used}`;
@@ -840,6 +870,7 @@ function fitCanvas() {
   if(scale>0){$('#artboard').style.width=`${state.width*scale}px`;$('#artboard').style.height=`${state.height*scale}px`;updateAnimationHandSize();}
 }
 function updateEditorLayout() {
+  if(globalThis.StudioEditor?.dockedInspector) return {docked:false,editorHeight:0};
   const zone=$('#drop-zone'), color=$('#color-groups-panel'), mask=$('#mask-panel');
   const panel=!color.hidden?color:!mask.hidden?mask:null;
   const docked=Boolean(panel)&&zone.clientWidth>=620, bottom=Boolean(panel)&&!docked;
@@ -850,8 +881,8 @@ function updateEditorLayout() {
   return {docked,editorHeight};
 }
 window.addEventListener('resize',()=>{if(!manualZoom||$('#drop-zone').classList.contains('animation-stage')) fitCanvas();else {updateEditorLayout();updateAnimationHandSize();}});
-document.addEventListener('input',event=>{if(event.target.matches('input, select') && !event.target.closest('#animation-export-dialog') && event.target.id!=='file-input' && event.target.id!=='project-input') markDirty();});
-document.addEventListener('change',event=>{if(event.target.matches('input, select') && !event.target.closest('#animation-export-dialog') && event.target.id!=='file-input' && event.target.id!=='project-input') markDirty();});
+document.addEventListener('input',event=>{if(event.target.matches('input, select') && !event.target.closest('#animation-export-dialog,.editor-comparison,.editor-seek,.editor-brush-controls,#editor-brush-properties,.editor-dialog') && event.target.id!=='file-input' && event.target.id!=='project-input') markDirty();});
+document.addEventListener('change',event=>{if(event.target.matches('input, select') && !event.target.closest('#animation-export-dialog,.editor-comparison,.editor-seek,.editor-brush-controls,#editor-brush-properties,.editor-dialog') && event.target.id!=='file-input' && event.target.id!=='project-input') markDirty();});
 document.addEventListener('click',event=>{
   if(event.target.closest('.tab, .settings-tab, [data-toggle], #background-toggle, #zoom-out, #zoom-in, #zoom-fit')) markDirty();
 });
@@ -921,6 +952,7 @@ function validateProject(project) {
     }
     for(const name of ['color_preview_png','color_export_png','mask_preview_png']) if(result[name]!=null && (typeof result[name]!=='string'||!atob(result[name]).startsWith('\x89PNG\r\n\x1a\n'))) throw new Error('El PNG del proyecto no es válido.');
     if(!atob(result.zip).startsWith('PK\x03\x04')) throw new Error('El archivo de capas del proyecto no es válido.');
+    globalThis.StudioEditor?.validateResult(result);
   } else if(!['original','mask'].includes(project.ui.view)) throw new Error('La vista guardada necesita capas generadas.');
   if(project.colorEditor!=null) {
     const editor=project.colorEditor;
@@ -933,6 +965,10 @@ function validateProject(project) {
        typeof editor.showStrokes!=='boolean'||typeof editor.above!=='boolean') throw new Error('Los colores del proyecto no son válidos.');
     validateSvg(editor.svg,result.width,result.height,true);
   } else if(project.ui.view==='color-groups') throw new Error('El proyecto no contiene grupos de color.');
+  if(project.editor!=null) {
+    if(!globalThis.StudioEditor) throw new Error('Esta versión no admite la edición manual del proyecto.');
+    StudioEditor.validateProject(project);
+  }
   return new File([bytes],project.source.name,{type:project.source.type});
 }
 async function saveProject() {
@@ -947,6 +983,7 @@ async function saveProject() {
       ui:{view:$('.tab.active').dataset.view,settingsTab:$('.settings-tab[aria-selected="true"]').id.replace('settings-tab-',''),
           layers:{...state.enabled},zoom:state.zoom,checker:$('#artboard').classList.contains('checker'),highlight:$('#highlight-outer').checked,
           strokePreset:$('#stroke-preset').value,advancedOpen:$('#stroke-advanced-toggle').getAttribute('aria-expanded')==='true'}};
+    if(globalThis.StudioEditor) project.editor=StudioEditor.serialize();
     const blob=new Blob([JSON.stringify(project)],{type:'application/json'});
     if(blob.size>projectLimit) throw new Error('El proyecto supera el límite de 128 MB.');
     const name=state.result?state.packageName:(file.name.replace(/\.[^.]+$/,'').replace(/[\\/:*?"<>|]+/g,'-')||'proyecto');
@@ -965,6 +1002,7 @@ async function openProject(file) {
     await new Promise((resolve,reject)=>{probe.onload=resolve;probe.onerror=()=>reject(new Error('La imagen del proyecto no se puede abrir.'));probe.src=url;}).finally(()=>URL.revokeObjectURL(url));
     if(sequence!==state.sequence||revision!==state.revision) throw new Error('La sesión cambió mientras se abría el proyecto.');
     if(project.result&&(project.result.width!==probe.naturalWidth||project.result.height!==probe.naturalHeight)) throw new Error('Las dimensiones del proyecto no coinciden.');
+    if(project.editor&&(project.editor.document.width!==probe.naturalWidth||project.editor.document.height!==probe.naturalHeight)) throw new Error('La edición no coincide con la imagen del proyecto.');
     loadFile(image,false,()=>{
       state.restoring=true;
       try {
@@ -985,6 +1023,8 @@ async function openProject(file) {
         }
         setView(project.ui.view);
       } else if(project.ui.view==='mask') setView('mask');
+      globalThis.StudioEditor?.restore(project.editor,project.ui);
+      setView(project.ui.view);
       for(const key of Object.keys(state.enabled)) state.enabled[key]=project.ui.layers[key]&&Boolean(key==='original'||state.urls[key]);
       if(project.ui.view==='color-groups') state.enabled.color=Boolean(state.urls.color);
       $('#color-groups-strokes').checked=state.enabled.strokes;
