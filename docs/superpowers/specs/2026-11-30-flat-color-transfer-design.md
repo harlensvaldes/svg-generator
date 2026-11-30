@@ -159,8 +159,7 @@ y metadatos de empaquetado no participan en esa comparación.
 
 ## Experiencia de usuario e integración
 
-Entrada accesible desde Archivo: **Colorear desde referencia…**. Abre el modo
-Color incluso antes de generar trazos. El panel muestra miniaturas con roles
+Entrada en la pestaña **Color**, disponible incluso antes de generar trazos. El panel muestra miniaturas con roles
 explícitos **Boceto** y **Referencia cromática**, y la acción **Proponer colores**.
 La entrada habitual de una sola imagen sigue funcionando.
 

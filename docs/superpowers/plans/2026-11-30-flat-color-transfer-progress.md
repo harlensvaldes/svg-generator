@@ -1,4 +1,4 @@
-﻿# Progreso: transferencia de colores planos
+# Progreso: transferencia de colores planos
 
 ## Preparacion — 2026-11-30
 
@@ -14,4 +14,6 @@
 
 ## Estado
 
-Preparacion y diagnostico iniciados. El motor y la interfaz de transferencia aun no estan implementados.
+La base de regiones conserva los componentes sin pixeles editables, protege la tinta magenta y valida barreras y limites. Pasan 12 pruebas sinteticas de regiones; se debe seguir probando la funcion durante su integracion y verificar en particular el diagnostico individual de barreras multiples.
+
+La tarea de propuesta de colores esta iniciada. Todavia no estan implementadas la composicion, API, interfaz ni persistencia. La entrada acordada se situara en la pestana Color, incluso antes de generar trazos.

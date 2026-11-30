@@ -259,7 +259,7 @@ instantánea inmutable mediante `callbacks.apply(snapshot)`.
   regiones review/confirmed/locked, blanco confirmado y barrera que invalida
   topología. Testear también respuesta tardía tras cambiar cada entrada.
 - [ ] Ejecutar `node --test tests/flat_color_state.test.cjs tests/flat_color_workspace.test.cjs`.
-- [ ] Implementar entrada **Colorear desde referencia…**, roles de miniaturas,
+- [ ] Implementar entrada **Colorear desde referencia** en la pestaña Color, incluso antes de generar trazos, roles de miniaturas,
   **Proponer colores**, superposición y ajuste de escala/posición. Cargar una
   referencia no debe reemplazar el boceto ni activar una generación de trazos.
 - [ ] Implementar selección por mapa RGB, candidatos, selector manual, bloqueo,
