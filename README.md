@@ -164,6 +164,7 @@ Referencias generadas: [león básico](examples/referencias/leon-variantes/leon-
 - [Ejemplos de referencia](examples/referencias/)
 - [Estudio de parámetros con el mapache astronauta](examples/referencias/estudio-parametros-mapache/README.md): comparación histórica de ajustes, incluida su [lámina de resultados](examples/referencias/estudio-parametros-mapache/comparacion.png).
 - [Matriz de mejoras del motor](docs/matriz-mejoras-motor.md)
+- [Hito planificado: transferencia de colores planos desde una referencia](docs/superpowers/plans/2026-11-30-flat-color-transfer.md): dos imágenes aportadas por el usuario; implementación pendiente.
 
 ## Pruebas
 
