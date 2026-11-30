@@ -1,0 +1,17 @@
+﻿# Progreso: transferencia de colores planos
+
+## Preparacion — 2026-11-30
+
+- Worktree `.worktrees/flat-color-transfer`, rama `feat/flat-color-transfer`, base `8d7f636`.
+- Decision de interfaz actualizada: entrada en la pestana Color, tambien antes de generar trazos.
+- Linea base: 230 pruebas Python y 124 pruebas Node, todas aprobadas.
+- Boceto `boceto.png`: SHA-256 `c6389450fc337ee8cffbdac0207d340dabdccaf7fffd1a6d6372f5c2c3b379f8`.
+- Referencia `boceto-color.png`: SHA-256 `e46db6c699160f6209ff0811468b7604dbce32a5cae170ab8b096d8686e56c8e`.
+- Probe diagnostico en 1254 x 1254: 260852 pixeles de tinta del trazador, 402598 protegidos por magenta conservador y 141746 protegidos fuera de esa mascara; 27 componentes interiores, 22 con al menos 25 pixeles. Esto no valida la calidad semantica de la segmentacion.
+- Superposicion visual: hay desviaciones entre contornos de las dos imagenes y franjas/texturas en la referencia sin limites equivalentes en el boceto. El soporte diagnostico de bordes de identidad a 8 px fue 0,973; no garantiza correspondencia cromatica ni semantica.
+- Ejecucion local del probe: 0,935 s y 90 084 228 bytes de pico medido por tracemalloc para el par real; 1,183 s y 220 660 036 bytes para un caso sintetico de 2000 x 2000. Son mediciones del probe, no limites ni garantias del motor futuro; tracemalloc no sustituye memoria RSS del proceso.
+- Mapas y superposicion generados en `experiments/evidence-studio-editor/flat-color-probe/`, ignorados por Git. Los originales permanecen intactos.
+
+## Estado
+
+Preparacion y diagnostico iniciados. El motor y la interfaz de transferencia aun no estan implementados.

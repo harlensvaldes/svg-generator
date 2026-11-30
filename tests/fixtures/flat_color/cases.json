@@ -1,0 +1,13 @@
+﻿{
+  "version": 1,
+  "coordinate_system": "original image pixels, x right and y down",
+  "cases": [
+    {"id":"closed_rectangles", "description":"Two separate closed rectangles with #ff00ff outlines and white interiors."},
+    {"id":"faint_magenta", "description":"Ink has a #fff0ff antialiased edge; preserve it exactly."},
+    {"id":"filled_pupil", "description":"A solid magenta pupil inside a white eye island is protected."},
+    {"id":"black_garment", "description":"The reference contains a broad black region, not just a dark contour."},
+    {"id":"open_outline", "description":"A one-pixel gap connects the interior to the exterior; do not close it."},
+    {"id":"diagonal_barrier", "description":"A diagonal virtual barrier divides a region without an unfilled seam."},
+    {"id":"translated_reference", "description":"A reference shifted relative to the sketch must be aligned or require review."}
+  ]
+}
