@@ -36,7 +36,7 @@ def _decisions(regions, decisions):
     if not isinstance(decisions, (list, tuple)): raise ValueError('Invalid decisions')
     expected={region.id for region in regions.regions}; found={}
     for decision in decisions:
-        if not isinstance(decision, RegionDecision) or decision.region_id not in expected or decision.region_id in found or decision.status not in ('confirmed','locked'):
+        if not isinstance(decision, RegionDecision) or not isinstance(decision.region_id, str) or decision.region_id not in expected or decision.region_id in found or decision.status not in ('confirmed','locked'):
             raise ValueError('Invalid, duplicate or unconfirmed region decision')
         if decision.status == 'confirmed' and (not isinstance(decision.color,str) or not re.fullmatch(r'#[0-9a-fA-F]{6}', decision.color)):
             raise ValueError('Invalid fill color')

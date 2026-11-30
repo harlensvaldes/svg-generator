@@ -29,6 +29,7 @@ from svg_generator.mask_color import edited_color_selection
 from svg_generator.paint_reveal import paint_outline_svg, paint_reveal_svg, prepare_paint_image
 from studio.animation import encode_gif, MAX_FRAME_BYTES, MAX_FRAMES, MAX_TOTAL_BYTES
 from studio.grouping import router as grouping_router
+from studio.flat_color_api import router as flat_color_router
 
 ROOT = Path(__file__).resolve().parent.parent
 STATIC = Path(__file__).parent / "static"
@@ -41,6 +42,7 @@ JOB_TTL = 600
 
 app = FastAPI(title="Trazo Studio", docs_url=None, redoc_url=None)
 app.include_router(grouping_router)
+app.include_router(flat_color_router)
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
 
