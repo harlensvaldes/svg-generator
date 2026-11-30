@@ -80,3 +80,52 @@ class ReferenceTests(unittest.TestCase):
         reference = data(image); a = propose_colors(regions, reference, ReferenceOptions()); b = propose_colors(regions, reference, ReferenceOptions())
         self.assertEqual(a.proposal_hash, b.proposal_hash)
         self.assertEqual(a.assignments, b.assignments)
+
+    def test_equal_candidates_use_rgb_lexicographic_tie(self):
+        sketch = Image.new('RGB', (40, 40), 'white')
+        ImageDraw.Draw(sketch).rectangle((2, 2, 37, 37), outline='#ff00ff')
+        reference = Image.new('RGB', (40, 40), '#00ff00')
+        ImageDraw.Draw(reference).rectangle((20, 0, 39, 39), fill='red')
+        p = propose_colors(build_regions(data(sketch), RegionOptions()), data(reference), ReferenceOptions(reference_to_sketch=((1,0,0),(0,1,0))))
+        self.assertEqual(p.assignments[0].candidates[:2], (('#00ff00', .5), ('#ff0000', .5)))
+        self.assertEqual(p.assignments[0].color, '#00ff00')
+        self.assertEqual(p.assignments[0].status, 'review')
+
+    def test_strict_manual_transform_numbers_and_exact_limits(self):
+        regions, reference = sample()
+        for value in (True, '1', None, float('inf'), float('nan')):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                propose_colors(regions, reference, ReferenceOptions(reference_to_sketch=((value,0,0),(0,value,0))))
+        for scale in (.25, 4):
+            p = propose_colors(regions, reference, ReferenceOptions(reference_to_sketch=((scale,0,200),(0,scale,-120))))
+            self.assertEqual(p.transform, ((scale,0.,200.),(0.,scale,-120.)))
+
+    def test_transparent_reference_is_composited_over_white(self):
+        regions, _ = sample()
+        image = Image.new('RGBA', (100,60), (0,0,0,0))
+        p = propose_colors(regions, data(image), ReferenceOptions(reference_to_sketch=((1,0,0),(0,1,0))))
+        self.assertEqual([a.color for a in p.assignments], ['#ffffff', '#ffffff'])
+
+    def test_sparse_protected_noise_does_not_erode_sampling_topology(self):
+        sketch = Image.new('RGB', (40,40), 'white'); ImageDraw.Draw(sketch).rectangle((2,2,37,37), outline='#ff00ff')
+        for y in range(5,36,5):
+            for x in range(5,36,5): sketch.putpixel((x,y),(255,254,255))
+        p = propose_colors(build_regions(data(sketch), RegionOptions()), data(Image.new('RGB',(40,40),'red')), ReferenceOptions(reference_to_sketch=((1,0,0),(0,1,0))))
+        self.assertGreater(p.assignments[0].samples_used, 500)
+        self.assertEqual(p.assignments[0].color, '#ff0000')
+
+    def test_noneditable_region_has_explicit_review_reason(self):
+        sketch = Image.new('RGB',(20,20),'white'); draw = ImageDraw.Draw(sketch)
+        draw.rectangle((2,2,17,17),fill='black',outline='#ff00ff')
+        p = propose_colors(build_regions(data(sketch),RegionOptions()), data(sketch),ReferenceOptions())
+        self.assertIn('no_editable_pixels',p.assignments[0].reasons)
+        self.assertEqual(p.assignments[0].color,None)
+
+    def test_thin_dark_reference_samples_are_excluded_but_reported(self):
+        regions, _ = sample(); image = Image.new('RGB',(100,60),'red')
+        ImageDraw.Draw(image).rectangle((18,0,20,59), fill='black')
+        p = propose_colors(regions,data(image),ReferenceOptions(reference_to_sketch=((1,0,0),(0,1,0))))
+        assignment = p.assignments[0]
+        self.assertEqual(assignment.color,'#ff0000')
+        self.assertGreater(assignment.excluded_dark_samples,0)
+        self.assertEqual(assignment.valid_samples,assignment.samples_used+assignment.excluded_dark_samples)

@@ -12,7 +12,19 @@ from skimage.registration import phase_cross_correlation
 from .flat_color_regions import MAX_BYTES, MAX_PIXELS, RegionMap
 from .image import decode_rgba, magenta_ink_mask
 
-ALGORITHM_VERSION = 'flat-reference-v1'
+ALGORITHM_VERSION = 'flat-reference-v2'
+ALGORITHM_CONFIG = {
+    'connectivity': 4, 'white_minimum': 240, 'white_channel_range': 8,
+    'protection': 'R > G and B > G', 'interior_distance': 3,
+    'minimum_samples': 16, 'minimum_coverage': .80, 'minimum_dominance': .65,
+    'minimum_margin': .20, 'minimum_edge_support': .70, 'edge_distance': 8,
+    'dark_luminance': 48, 'dark_boundary_distance': 4,
+    'dark_exclusion': 'heuristic; extensive black interiors are retained',
+    'palette_method': 'median-cut; no dithering; row-major reference pixels',
+    'palette_tie': 'RGB lexicographic', 'barrier_distance': 'four-connected shortest path; region ID tie',
+    'registration_tie': 'least abs(log(scale)) + abs(tx)/width + abs(ty)/height, then lexicographic',
+    'sampling': 'nearest neighbor; sketch topology is unchanged',
+}
 
 
 @dataclass(frozen=True)
@@ -31,6 +43,10 @@ class RegionProposal:
     dominance: float
     margin: float
     reasons: tuple
+    interior_samples: int = 0
+    valid_samples: int = 0
+    excluded_dark_samples: int = 0
+    samples_used: int = 0
 
 
 @dataclass(frozen=True)
@@ -54,6 +70,11 @@ def _reference_rgb(raw):
 
 
 def _validate_transform(matrix, width, height):
+    if not isinstance(matrix, (tuple, list)) or len(matrix) != 2 or any(
+        not isinstance(row, (tuple, list)) or len(row) != 3 or any(
+            isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value)
+            for value in row) for row in matrix
+    ): raise ValueError('Invalid transform')
     try: value = np.asarray(matrix, dtype=np.float64)
     except (ValueError, TypeError) as error: raise ValueError('Invalid transform') from error
     if value.shape != (2,3) or not np.isfinite(value).all(): raise ValueError('Invalid transform')
@@ -96,7 +117,8 @@ def _registration(sketch_ink, reference_edges, manual):
             proposed=(scale,tx+float(shift[1]),ty+float(shift[0]))
             if abs(proposed[1]) <= 2*width and abs(proposed[2]) <= 2*height: candidates.append(proposed)
     ranked = [(evaluate(t),t) for t in candidates]
-    return min(ranked, key=lambda item: (-item[0],abs(math.log(item[1][0]))+abs(item[1][1])/width+abs(item[1][2])/height,item[1]))[::-1]
+    score, transform = min(ranked, key=lambda item: (-item[0],abs(math.log(item[1][0]))+abs(item[1][1])/width+abs(item[1][2])/height,item[1]))
+    return transform, score
 
 
 def propose_colors(regions: RegionMap, reference_bytes: bytes, options: ReferenceOptions) -> ColorProposal:
@@ -112,12 +134,14 @@ def propose_colors(regions: RegionMap, reference_bytes: bytes, options: Referenc
     valid = _warp(np.ones(rgb.shape[:2], dtype=np.uint8),scale,tx,ty,shape).astype(bool)
     luminance = np.dot(rgb.astype(np.float32),np.array([.299,.587,.114],dtype=np.float32))
     dark = luminance < 48
-    dark_border_distance = ndimage.distance_transform_edt(dark)
+    dark_border_distance = ndimage.distance_transform_edt(np.pad(dark, 1, constant_values=False))[1:-1,1:-1]
     excluded = _warp((dark & (dark_border_distance <= 4)).astype(np.uint8),scale,tx,ty,shape).astype(bool)
     assignments=[]
     for n,region in enumerate(regions.regions,1):
-        x0,y0,x1,y1=region.bbox; mask=regions.labels[y0:y1,x0:x1]==n
-        interior=ndimage.distance_transform_edt(np.pad(mask,1,constant_values=False))[1:-1,1:-1] > 3
+        x0,y0,x1,y1=region.bbox
+        topology = regions.topology_labels if regions.topology_labels is not None else regions.labels
+        mask=topology[y0:y1,x0:x1]==n
+        interior=(ndimage.distance_transform_edt(np.pad(mask,1,constant_values=False))[1:-1,1:-1] > 3) & regions.editable[y0:y1,x0:x1]
         denominator=int(interior.sum()); usable=interior & valid[y0:y1,x0:x1] & ~excluded[y0:y1,x0:x1]
         count=int(usable.sum()); coverage=count/denominator if denominator else 0.
         values=indices[y0:y1,x0:x1][usable]; histogram=np.bincount(values,minlength=len(palette)) if count else np.zeros(len(palette),dtype=int)
@@ -125,13 +149,16 @@ def propose_colors(regions: RegionMap, reference_bytes: bytes, options: Referenc
         ranked.sort(key=lambda item:(-item[0],item[1])); candidates=tuple(('#%02x%02x%02x'%color, amount/count) for amount,color in ranked[:5])
         dominance=ranked[0][0]/count if count else 0.; second=ranked[1][0]/count if len(ranked)>1 else 0.; margin=dominance-second
         reasons=[]
+        if not region.editable_area: reasons.append('no_editable_pixels')
         if support < .70: reasons.append('insufficient_alignment')
         if count < 16: reasons.append('insufficient_samples')
         if coverage < .80: reasons.append('insufficient_coverage')
         if dominance < .65: reasons.append('ambiguous_color')
         if margin < .20: reasons.append('low_margin')
-        assignments.append(RegionProposal(region.id,candidates[0][0] if candidates else None,'review' if reasons else 'proposed',candidates,coverage,dominance,margin,tuple(reasons)))
+        valid_samples = int(np.count_nonzero(interior & valid[y0:y1,x0:x1]))
+        assignments.append(RegionProposal(region.id,candidates[0][0] if candidates else None,'review' if reasons else 'proposed',candidates,coverage,dominance,margin,tuple(reasons),denominator,valid_samples,valid_samples-count,count))
     matrix=((scale,0.,tx),(0.,scale,ty)); reference_hash=hashlib.sha256(reference_bytes).hexdigest()
-    payload={'version':ALGORITHM_VERSION,'segmentation':regions.segmentation_hash,'reference':reference_hash,'palette_size':options.palette_size,'transform':matrix,'support':support,'assignments':[asdict(a) for a in assignments]}
+    normalized_options = ReferenceOptions(options.palette_size, None if options.reference_to_sketch is None else matrix)
+    payload={'version':ALGORITHM_VERSION,'segmentation':regions.segmentation_hash,'reference':reference_hash,'options':asdict(normalized_options),'configuration':ALGORITHM_CONFIG,'transform':matrix,'support':support,'assignments':[asdict(a) for a in assignments]}
     digest=hashlib.sha256(json.dumps(payload,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
-    return ColorProposal(regions,reference_hash,matrix,tuple(assignments),digest,ALGORITHM_VERSION,options,support)
+    return ColorProposal(regions,reference_hash,matrix,tuple(assignments),digest,ALGORITHM_VERSION,normalized_options,support)

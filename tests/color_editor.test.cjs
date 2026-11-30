@@ -178,6 +178,20 @@ test('el análisis usa la tinta de las capas generadas y conserva compatibilidad
   await context.analyzeColorGroups();assert.equal(submissions[1].ink_mode,'all');
 });
 
+test('analizar usa el color aplicado con la tinta original y exige regenerar primero',async()=>{
+  const elements={},element=name=>elements[name]??=(new FakeElement()),original={},applied={},submissions=[],messages=[];
+  element('#color-groups-inset').value='2';
+  class FakeFormData {constructor(){this.values={};}append(key,value){this.values[key]=value;}}
+  const editor={processingSourceFile:()=>applied,flatColorPending:()=>false};
+  const context=vm.createContext({state:{file:original,result:{color_group_options:{smooth:false,ink_mode:'magenta'}},sequence:1,width:100,height:80},
+    StudioEditor:editor,colorGroups:null,colorGroupsRequest:0,colorGroupsBusy:false,colorGroupsAbort:null,colorGroupsTimer:null,
+    $:element,document:{activeElement:null},FormData:FakeFormData,AbortController,clearTimeout(){},colorGroupsReady(){},validateSvg(){},renderColorGroups(){},markDirty(){},toast:message=>messages.push(message),
+    fetch:async(_url,options)=>{submissions.push(options.body.values);return {ok:true,json:async()=>({width:100,height:80,simplified:'svg'})};}});
+  vm.runInContext(source.slice(source.indexOf('async function requestColorGroups('),source.indexOf("$('#analyze-color-groups').addEventListener")),context);
+  await context.analyzeColorGroups();assert.equal(submissions[0].file,applied);assert.equal(submissions[0].ink_source,original);
+  editor.flatColorPending=()=>true;await context.analyzeColorGroups();assert.equal(submissions.length,1);assert.match(messages[0],/Actualiza las capas/);
+});
+
 test('el modo magenta desactiva temporalmente el umbral y restaura sus ajustes al salir',()=>{
   const elements={'#ink-mode':{value:'neutral'},'#auto-threshold':{checked:true},'#threshold':{value:'90'},
     '#threshold-value':{},'#threshold-magenta-help':{},'#suppress-dark-texture':{checked:true},'#texture-magenta-help':{}};
@@ -253,7 +267,7 @@ test('abrir proyecto restaura el margen y la paleta sin regenerar geometría',as
     validateProject:()=>({name:'sample.png'}),Image:FakeImage,Event:FakeEvent,queueMicrotask,
     URL:{createObjectURL:()=> 'blob:image',revokeObjectURL(){}},
     document:{getElementById:id=>element('#'+id)},$:s=>element(s),
-    loadFile:(image,demo,callback)=>callback(),showResults(){},renderColorGroups(){rendered++;},
+    loadFile:(image,demo,callback)=>{state.file=image;return callback();},showResults(){},renderColorGroups(){rendered++;},
     StrokePresets:{normalizePresetUi:()=>({strokePreset:'cartoon',advancedOpen:false})},
     selectStrokePreset(){},setStrokeAdvanced(){},selectSettingsTab(){},setView:view=>{openedView=view;},
     renderOuterPreview(){},syncLayers(){},syncResultBackground(){},setZoom(){},setDirty(){},

@@ -3,25 +3,48 @@ import base64
 from dataclasses import asdict
 import io
 import json
+import math
+import re
 import zipfile
 
 import numpy as np
-from fastapi import APIRouter, File, Form, HTTPException, UploadFile
+from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import Response
+from fastapi.routing import APIRoute
 from PIL import Image
 from starlette.concurrency import run_in_threadpool
 
 from svg_generator.flat_color import RegionDecision, analyze_flat_color, render_flat_color
-from svg_generator.flat_color_regions import MAX_BYTES, RegionOptions
-from svg_generator.flat_color_reference import ReferenceOptions
+from svg_generator.flat_color_regions import MAX_BYTES, MAX_REGIONS, RegionOptions
+from svg_generator.flat_color_reference import ALGORITHM_CONFIG, ReferenceOptions
 
-router = APIRouter(prefix='/api/flat-color')
+class FlatColorRoute(APIRoute):
+    def get_route_handler(self):
+        handler = super().get_route_handler()
+        async def bounded_form(request: Request):
+            # Starlette's default 1 MiB field limit would reject valid decisions.
+            await request.form(max_files=2, max_fields=3, max_part_size=2 * 1024 * 1024)
+            return await handler(request)
+        return bounded_form
+
+
+router = APIRouter(prefix='/api/flat-color', route_class=FlatColorRoute)
 
 
 def _json_object(text, limit, label):
-    if len(text.encode('utf-8')) > limit: raise ValueError(f'{label} exceeds size limit')
-    try: value=json.loads(text, parse_constant=lambda value: (_ for _ in ()).throw(ValueError('Non-finite number')))
-    except (ValueError,TypeError) as error: raise ValueError(f'Invalid {label}') from error
+    if not isinstance(text, str) or len(text.encode('utf-8')) > limit: raise ValueError(f'{label} exceeds size limit')
+    def pairs(items):
+        result = {}
+        for key, value in items:
+            if key in result: raise ValueError('Duplicate JSON key')
+            result[key] = value
+        return result
+    def number(value):
+        result = float(value)
+        if not math.isfinite(result): raise ValueError('Non-finite number')
+        return result
+    try: value=json.loads(text, object_pairs_hook=pairs, parse_float=number, parse_constant=number)
+    except (ValueError,TypeError,RecursionError) as error: raise ValueError(f'Invalid {label}') from error
     return value
 
 
@@ -58,14 +81,31 @@ def _manifest(proposal):
             'algorithm_version':proposal.algorithm_version,'transform':proposal.transform,'edge_support':proposal.edge_support,
             'regions':[asdict(region) for region in proposal.regions.regions],
             'assignments':[asdict(assignment) for assignment in proposal.assignments],
+            'options':asdict(proposal.options),'configuration':dict(ALGORITHM_CONFIG),
             'region_map_png':_base64(_png(image)),'sketch_preview_png':_base64(_png(proposal.regions.source_rgba)),
-            'ineffective_barriers':proposal.regions.ineffective_barriers}
+            'ineffective_barriers':proposal.regions.ineffective_barriers,
+            'ineffective_barrier_indices':proposal.regions.ineffective_barrier_indices}
 
 
 def _render(sketch,reference,options,decisions,expected):
-    proposal=_analyze(sketch,reference,options)
-    parsed=_decisions(decisions,len(proposal.regions.regions))
+    # Reject malformed/big metadata before repeating expensive image analysis.
+    if not isinstance(expected, str) or not re.fullmatch(r'[0-9a-f]{64}', expected): raise ValueError('The proposal is invalid or stale')
+    region_options, reference_options = _options(options)
+    parsed=_decisions(decisions,MAX_REGIONS)
+    proposal=analyze_flat_color(sketch,reference,region_options,reference_options)
     return render_flat_color(proposal,parsed,expected_proposal_hash=expected)
+
+
+def _render_manifest(result):
+    return {'composite_png':_base64(result.composite_png),'fills_png':_base64(result.fills_png),'fills_svg':_base64(result.fills_svg),'report':result.report,'result_hash':result.result_hash}
+
+
+def _archive(result):
+    output=io.BytesIO()
+    with zipfile.ZipFile(output,'w',compression=zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr('boceto-coloreado.png',result.composite_png);archive.writestr('color.png',result.fills_png)
+        archive.writestr('color.svg',result.fills_svg);archive.writestr('informe.json',json.dumps(result.report,sort_keys=True,ensure_ascii=False))
+    return output.getvalue()
 
 
 async def _inputs(sketch,reference):
@@ -95,7 +135,7 @@ async def render(sketch: UploadFile=File(...),reference: UploadFile=File(...),op
     images=await _inputs(sketch,reference)
     try:
         result=await run_in_threadpool(_render,*images,options,decisions,expected_proposal_hash)
-        return {'composite_png':_base64(result.composite_png),'fills_png':_base64(result.fills_png),'fills_svg':_base64(result.fills_svg),'report':result.report,'result_hash':result.result_hash}
+        return await run_in_threadpool(_render_manifest,result)
     except ValueError as error: raise _failure(error) from error
 
 
@@ -104,9 +144,6 @@ async def export(sketch: UploadFile=File(...),reference: UploadFile=File(...),op
     images=await _inputs(sketch,reference)
     try:
         result=await run_in_threadpool(_render,*images,options,decisions,expected_proposal_hash)
-        output=io.BytesIO()
-        with zipfile.ZipFile(output,'w',compression=zipfile.ZIP_DEFLATED) as archive:
-            archive.writestr('boceto-coloreado.png',result.composite_png);archive.writestr('color.png',result.fills_png)
-            archive.writestr('color.svg',result.fills_svg);archive.writestr('informe.json',json.dumps(result.report,sort_keys=True,ensure_ascii=False))
-        return Response(output.getvalue(),media_type='application/zip',headers={'Content-Disposition':'attachment; filename="coloreado.zip"'})
+        body = await run_in_threadpool(_archive,result)
+        return Response(body,media_type='application/zip',headers={'Content-Disposition':'attachment; filename="coloreado.zip"'})
     except ValueError as error: raise _failure(error) from error

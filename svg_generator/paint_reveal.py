@@ -17,13 +17,13 @@ ET.register_namespace("", SVG)
 ET.register_namespace("xlink", XLINK)
 
 
-def prepare_paint_image(data: bytes, *, ink_mode: str = "all") -> Image.Image:
+def prepare_paint_image(data: bytes, *, ink_mode: str = "all", _prepared=None) -> Image.Image:
     """Keep the original artwork, removing a white background connected to the edge.
 
     Original alpha is preserved. When magenta was selected as ink, turn the
     detected pixels black so the second layer does not repaint pink outlines.
     """
-    prepared = prepare_image(data, TraceOptions(ink_mode=ink_mode))
+    prepared = _prepared if _prepared is not None else prepare_image(data, TraceOptions(ink_mode=ink_mode))
     rgba = prepared.rgba.copy()
     height, width = prepared.alpha.shape
     border_alpha = np.concatenate((prepared.alpha[0], prepared.alpha[-1],
