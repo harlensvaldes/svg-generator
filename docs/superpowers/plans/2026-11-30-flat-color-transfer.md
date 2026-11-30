@@ -20,23 +20,9 @@ JavaScript sin framework, Canvas/SVG, unittest, node:test y navegador real.
 El encargo actual autoriza guardar y publicar la planificación y los pendientes,
 no iniciar la implementación del producto.
 
-## Pendiente del producto: Limpieza
+## Limpieza de microdetalles
 
-**Limpieza sigue pendiente de implementación.** Será una operación explícita
-para proponer la eliminación de microdetalles de los trazos existentes.
-
-- Proponer candidatos y resaltarlos sobre el dibujo antes de eliminar nada.
-- Permitir revisar la selección y conservar detalles pequeños intencionados.
-- Eliminar únicamente los candidatos que confirme el usuario, con deshacer/rehacer.
-- Actualizar coherentemente la secuencia, zonas, grupos, contadores, animación
-  y SVG exportado después de aplicar la limpieza.
-
-La colección actual **Microdetalles** clasifica y selecciona recorridos; todavía
-no los elimina. El filtro **Eliminar trazos cortos** de generación es otra
-operación y no sustituye esta función. Tampoco se trata de eliminar regiones
-pequeñas de color. Limpieza tendrá planificación propia; este recordatorio
-conserva el pendiente sin ampliar las tareas del hito cromático ni fijar su
-prioridad respecto a él.
+La limpieza está disponible en la colección **Microdetalles** del panel Zonas y grupos. Permite revisar los candidatos resaltados, conservar los que se deseleccionen y eliminar los seleccionados con deshacer y rehacer. Debe quedar al menos un trazo. El filtro de generación **Eliminar trazos cortos** sigue siendo una operación independiente.
 
 ## Global Constraints
 

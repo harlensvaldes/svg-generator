@@ -98,7 +98,7 @@ Click the **pencil** for Zona 1, type **Cabeza** (Head), and confirm the dialog.
 
 **Microdetalles** gathers paths considered short and thin. It is a selection for review or drawing at a different priority. They are not automatically deleted. In this figure, some small joint centers may be simplified during generation; compare the result with the original if their shape matters.
 
-The collection does not create those lines; it identifies existing paths. Some are disposable fragments and others intentional details. The current interface lets you select them and change their pass, width, or direction; it does not offer a button to selectively delete collection members. **Eliminar trazos cortos** in generation settings is a different filter: it acts by length when regenerating and can remove useful details. Save a version before trying it; do not confuse it with deleting only selected microdetails.
+The collection identifies existing paths. Select the cleanup icon beside **Microdetalles** to highlight the candidates. Shift-click candidates to keep or reselect them, then choose **Eliminar seleccionados** to remove the remaining selection, or **Cancelar**. Cleanup can be undone and redone. At least one stroke must remain. **Eliminar trazos cortos** in generation settings is a separate filter applied when regenerating and can remove useful details.
 
 ## 4. Correct zones with the lasso
 

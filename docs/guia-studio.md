@@ -27,6 +27,8 @@ The light theme uses an ivory workspace and white panels; the dark theme uses da
 5. In **Secuencia**, use **Subir / Bajar**, the up/down arrows, or drag rows to change the order. **Agrupar** saves the selection under a name, even when its strokes are interleaved. A stroke can belong to several groups, and moving it preserves those memberships. **Desagrupar** removes selected strokes from manual groups without changing the order.
 6. **Reproducir** below the canvas shows the edited order; **Avance** lets you inspect a position in the sequence. Playback is also available in Color. This release does not edit individual timings or split or join geometry. For fine retouching use **Exportar → SVG para Inkscape**; it downloads an SVG and does not open the application or reimport changes.
 
+Use **Vista previa** below the canvas to open an independent floating animation of the current strokes. Drag its title or use the arrow keys to move it; use + and - to resize it. You can play, pause, restart or close it while editing. Changes to strokes reset the preview.
+
 When playback started with **Reproducir** ends, Studio automatically returns to the previous editing workspace with the selection, tool, zones, and framing preserved. You can return earlier using **Trazos** or **Color**. Moving **Avance** pauses the preview at that position until you leave it.
 
 **Deshacer / Rehacer** retains up to 60 manual mask and sequence actions during the session. Shortcuts are Ctrl+Z and Ctrl+Shift+Z (also Ctrl+Y). Selecting, panning, and comparing do not add actions. Automatic settings and color edits have their own reset controls.
@@ -41,7 +43,7 @@ The brush updates the mask locally, including during undo and redo. Changing ink
 
 In **Trazos**, the **Zonas y grupos** panel is inside the viewer beside the canvas tools. The right sidebar retains **Secuencia de dibujo** and stroke properties, visible while working with zones. The viewer panel scrolls independently; close it with **×** and reopen it using **Zonas y grupos** above the canvas when you need more space. It is also available in focus mode.
 
-In the panel, **Proponer zonas** analyzes the generated result's mask and assigns a primary zone to each complete path. It considers the silhouette, large interior regions, and colors; names are generic and can be changed. The **Silueta exterior** and **Microdetalles** collections select paths by classification. Microdetails must be short and thin; they are not automatically deleted.
+In the panel, **Proponer zonas** analyzes the generated result's mask and assigns a primary zone to each complete path. It considers the silhouette, large interior regions, and colors; names are generic and can be changed. The **Silueta exterior** and **Microdetalles** collections select paths by classification. Microdetails must be short and thin; they are not automatically deleted. Use the cleanup icon beside **Microdetalles** to highlight candidates, Shift-click to revise the selection, and choose **Eliminar seleccionados** to remove the selected candidates. You can cancel or undo the operation; at least one stroke must remain.
 
 Enable **Ver zonas** to inspect the proposal. Uncheck **Mostrar capa de color** beside it to see the map more clearly: this hides color only in Trazos, remembers the choice when returning from Color, and preserves the palette, animation, and exports; a new image or project starts with color visible. Select strokes in the same panel and use **Zona principal** to correct membership, or **Zona nueva** to create a zone. **Agrupar / Desagrupar** organizes manual selections. **Pasada** classifies them as main, interior/detail, or microdetail. Manual corrections survive recalculation for the same result. Geometric zones can combine parts you would prefer to separate, and the exterior silhouette can omit paths that also cross the interior. Faces, garments, and objects are not recognized by meaning.
 
@@ -95,7 +97,7 @@ Export downloads a conventional ZIP; extract it to import each layer into the de
 
 ## Color groups
 
-After generating layers, open **Color** and click **Analizar colores** to prepare the simplified SVG. It appears on the canvas when the color layer is visible; select each swatch to change its color. Download individual files from **Descargas de color** in the same panel. The top menu **Exportar → Resultado editado · ZIP** also includes manual stroke order, direction, and width.
+After generating layers, open **Color** and click **Analizar colores** to prepare the simplified SVG. The detected colors appear in a panel on the right of the viewer, or below the drawing when the viewer is narrow. Select a swatch to change its color; the simplified SVG appears on the canvas when the color layer is visible. Download individual files from **Descargas de color** in the right sidebar. The top menu **Exportar → Resultado editado · ZIP** also includes manual stroke order, direction, and width.
 
 Click a group row to highlight its regions in the drawing; click again to clear the selection. Highlighting is only visible in the preview and is not exported. Each group can be restored individually or all at once. The outline count includes both separate shapes and holes. The algorithm groups similar colors, reassigns small islands to nearby colors, and discards components smaller than six pixels.
 

@@ -8,12 +8,27 @@
     const markup=(node,html)=>{const t=document.createElement('template');t.innerHTML=html;node.append(t.content);};
     const colors=['#b79af3','#75c8c0','#e5b673','#df91b6','#8aafe7','#c5c779'];
     const zoneColor=id=>{const n=/^zone-(\d+)$/.exec(id);return colors[n?(Number(n[1])-1)%colors.length:[...id].reduce((sum,c)=>sum+c.charCodeAt(0),0)%colors.length];};
-    let panelOpen=true,busy=false,request=0,abort=null,dialogAction=null,message='',zoneDrag=null;
+    let panelOpen=true,busy=false,request=0,abort=null,dialogAction=null,message='',zoneDrag=null,cleanupCandidates=null;
     const panel=el('section',{id:'editor-zones-panel',class:'editor-zones-panel','aria-labelledby':'editor-zones-title',hidden:''});
     markup(panel,'<div class="editor-zones-header"><div><strong id="editor-zones-title">Zonas y grupos</strong><span id="editor-zones-count"></span></div><button type="button" id="editor-zones-close" aria-label="Cerrar zonas y grupos" title="Cerrar panel">×</button></div><div class="editor-zones-body"></div>');
     $('#drop-zone').append(panel);
     const toggle=el('button',{type:'button',id:'editor-zones-toggle','aria-controls':'editor-zones-panel','aria-expanded':'true',hidden:''},'Zonas y grupos');
     $('.editor-comparison').append(toggle);
+    const cleanupControls=el('div',{id:'editor-cleanup-controls',class:'editor-cleanup-controls',hidden:''});
+    markup(cleanupControls,'<span id="editor-cleanup-status" role="status" aria-live="polite"></span><button type="button" id="editor-cleanup-apply">Eliminar seleccionados</button><button type="button" id="editor-cleanup-cancel">Cancelar</button>');
+    function startCleanup(){
+      const candidates=o.document().strokes.filter(s=>s.pass==='micro').map(s=>s.id);
+      if(!candidates.length){o.toast('No hay microdetalles. Prop\u00f3n zonas o clasifica trazos como microdetalle.');return;}
+      cleanupCandidates=new Set(candidates);o.selectTool();o.select(candidates);
+    }
+    cleanupControls.querySelector('#editor-cleanup-cancel').addEventListener('click',()=>{cleanupCandidates=null;o.select([]);});
+    cleanupControls.querySelector('#editor-cleanup-apply').addEventListener('click',()=>{
+      const ids=o.selection().filter(id=>cleanupCandidates?.has(id));
+      if(!ids.length)return;
+      if(ids.length===o.document().strokes.length){o.toast('Conserva al menos un trazo para mantener el resultado editable.');return;}
+      try{const next=E.removeStrokes(o.document(),ids);cleanupCandidates=null;o.change('Limpiar microdetalles',next);}catch(error){o.toast(error.message);}
+    });
+
     const grouping=el('div',{class:'editor-grouping-controls'});
     markup(grouping,'<div class="editor-zone-actions"><button type="button" id="editor-analyze-zones">Proponer zonas</button><button type="button" id="editor-new-zone">Zona nueva</button><label><input type="checkbox" id="editor-show-zones"> Ver zonas</label><label title="Oculta el color solo al editar Trazos; las exportaciones conservan el color."><input type="checkbox" id="editor-show-color" checked aria-controls="view-color view-color-groups" aria-describedby="editor-color-visibility-help"> Mostrar capa de color</label></div><p id="editor-color-visibility-help" class="editor-color-visibility-help"></p><p id="editor-grouping-status" role="status" aria-live="polite"></p>');
     const body=panel.querySelector('.editor-zones-body');body.append(grouping);
@@ -21,7 +36,7 @@
     markup(orderNotice,'<strong id="editor-order-notice-title"></strong><p id="editor-order-notice-text" role="status" aria-live="polite"></p><button type="button" id="editor-apply-order" aria-controls="editor-sequence-list">Actualizar orden</button>');body.append(orderNotice);
     const groupActions=el('div',{class:'editor-sequence-actions editor-group-actions'});
     for(const id of ['editor-group','editor-ungroup','editor-clear-selection'])groupActions.append($(`#${id}`));body.append(groupActions);
-    const list=el('div',{id:'editor-groups-list','aria-label':'Zonas, colecciones y grupos manuales'});body.append(list);
+    const list=el('div',{id:'editor-groups-list','aria-label':'Zonas, colecciones y grupos manuales'});body.append(list,cleanupControls);
     const policies=el('div',{class:'editor-order-policies',role:'group','aria-label':'Orden de animación'});
     markup(policies,'<button type="button" data-order-policy="manual">Manual</button><button type="button" data-order-policy="objects">Por objeto</button><button type="button" data-order-policy="passes">Por pasadas</button>');
     $('#editor-sequence-body').prepend(policies);
@@ -50,7 +65,7 @@
       selection:o.selection,commit:ids=>o.select(ids),operation:()=>operation,criterion:()=>$('#editor-lasso-criterion').value,
       token:o.token,preview:ids=>{const chosen=new Set(ids||[]);for(const line of o.surface.querySelectorAll('[data-drawing-id]'))line.classList.toggle('editor-lasso-preview',ids!==null&&chosen.has(line.dataset.drawingId));if(ids!==null)$('#editor-sequence-count').textContent=`${ids.length} trazos en el lazo`;else updateCount();}});
     function updateCount(){const doc=o.document(),n=o.selection().length;$('#editor-sequence-count').textContent=`${doc.strokes.length} trazos${n?` · ${n} seleccionados`:''}`;}
-    function reset(){request++;abort?.abort();abort=null;busy=false;message='';clearZoneDrag();lasso.cancel();panelOpen=true;$('#editor-show-zones').checked=false;}
+    function reset(){cleanupCandidates=null;request++;abort?.abort();abort=null;busy=false;message='';clearZoneDrag();lasso.cancel();panelOpen=true;$('#editor-show-zones').checked=false;}
     function openDialog(kind,id=null){
       const doc=o.document(),item=id?(kind==='zone'?doc.zones:doc.groups).find(g=>g.id===id):null;
       dialogAction={kind,id,token:o.token(),ids:[...o.selection()]};
@@ -99,6 +114,12 @@
     function renderControls(){
       const doc=o.document(),ready=Boolean(o.result()&&doc.strokes.length),selected=new Set(o.selection()),chosen=doc.strokes.filter(s=>selected.has(s.id));
       lassoButton.hidden=o.mode()!=='traces';lassoControls.hidden=!(o.interactive()&&o.tool()==='lasso');
+      if(cleanupCandidates){const existing=new Set(doc.strokes.map(s=>s.id));for(const id of cleanupCandidates)if(!existing.has(id))cleanupCandidates.delete(id);}
+      cleanupControls.hidden=!cleanupCandidates||o.mode()!=='traces'||!ready;
+      const cleanupCount=cleanupCandidates?[...selected].filter(id=>cleanupCandidates.has(id)).length:0;
+      $('#editor-cleanup-status').textContent=cleanupCandidates?`${cleanupCount} de ${cleanupCandidates.size} candidatos seleccionados. May\u00fas + clic para conservar o volver a seleccionar.`:'';
+      $('#editor-cleanup-apply').disabled=!cleanupCount||busy||o.processing();
+
       toggle.hidden=o.mode()!=='traces'||!ready;panel.hidden=toggle.hidden||!panelOpen;toggle.setAttribute('aria-expanded',String(!panel.hidden));toggle.setAttribute('aria-pressed',String(!panel.hidden));
       $('#editor-zones-count').textContent=chosen.length?`${chosen.length} trazos seleccionados`:`${doc.zones.length} zonas · ${doc.groups.length} grupos`;
       properties.hidden=!chosen.length;
@@ -141,12 +162,16 @@
           node.addEventListener('dragend',clearZoneDrag);
           node.addEventListener('keydown',event=>{if(!event.altKey||!['ArrowUp','ArrowDown'].includes(event.key)||!event.target.matches('.editor-group-choose'))return;event.preventDefault();event.stopPropagation();const zones=o.document().zones,index=zones.findIndex(z=>z.id===id);if(event.key==='ArrowUp'&&index>0)moveZone(id,zones[index-1].id);if(event.key==='ArrowDown'&&index<zones.length-1)moveZone(id,zones[index+2]?.id??null);});
         }
+        if(kind==='micro'){
+          const clean=el('button',{type:'button',class:'editor-group-remove','aria-label':'Limpiar microdetalles',title:'Revisar limpieza de microdetalles','aria-controls':'editor-cleanup-controls','aria-expanded':String(Boolean(cleanupCandidates))},'\u{1f5d1}');
+          clean.disabled=!ids.length||busy||o.processing();clean.addEventListener('click',startCleanup);node.append(clean);
+        }
         if(id){const rename=el('button',{type:'button',class:'editor-group-rename','aria-label':`Cambiar nombre de ${name}`,title:'Cambiar nombre'},'✎');rename.dataset.groupFocus=`rename:${key}`;rename.addEventListener('click',()=>openDialog(kind,id));node.append(rename);
           if(kind==='group'||doc.zones.find(z=>z.id===id)?.manual){const remove=el('button',{type:'button',class:'editor-group-remove','aria-label':`Quitar ${name}`,title:'Quitar conjunto'},'×');remove.addEventListener('click',()=>{const next=E.clone(o.document());if(kind==='group')next.groups=next.groups.filter(g=>g.id!==id);else{next.zones=next.zones.filter(z=>z.id!==id);for(const s of next.strokes)if(s.zone===id){s.zone=null;s.zonePinned=false;}next.orderStale=next.orderPolicy!=='manual';}o.change('Quitar conjunto',next);});node.append(remove);}}
         list.append(node);
       }
       if(doc.zones.length){section('Zonas');list.append(el('p',{class:'editor-zone-order-help'},'Arrastra para ordenar · Alt + ↑/↓. Después aplica Por objeto.'));doc.zones.forEach(z=>row(z.name,doc.strokes.filter(s=>s.zone===z.id).map(s=>s.id),zoneColor(z.id),'zone',z.id));}
-      section('Colecciones');row('Silueta exterior',doc.strokes.filter(s=>s.exterior||s.outer).map(s=>s.id),'#c9b1ef');row('Microdetalles',doc.strokes.filter(s=>s.pass==='micro').map(s=>s.id),'#e5b673');
+      section('Colecciones');row('Silueta exterior',doc.strokes.filter(s=>s.exterior||s.outer).map(s=>s.id),'#c9b1ef');row('Microdetalles',doc.strokes.filter(s=>s.pass==='micro').map(s=>s.id),'#e5b673','micro');
       if(doc.groups.length){section('Grupos manuales');for(const group of doc.groups)row(group.name,group.members,'#bfa4e5','group',group.id);}
       if(!doc.groups.length&&!doc.zones.length)list.append(el('p',{class:'editor-help'},'Rodea trazos con el lazo y pulsa Agrupar o Zona nueva.'));
       list.scrollTop=scroll;

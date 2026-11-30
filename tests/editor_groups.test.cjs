@@ -102,3 +102,16 @@ test('invalid zone drag identifiers are rejected without changing the document',
   assert.throws(()=>E.moveZone(original,'missing','z1'),/datos de edición/);assert.throws(()=>E.moveZone(original,'z1','missing'),/datos de edición/);
   assert.equal(JSON.stringify(original),saved);
 });
+
+test('cleanup removes only selected strokes and preserves history, groups and manual order',()=>{
+  const grouped=E.group(E.setOrderPolicy(classified(),'objects'),['a','b'],'Group');
+  const history=E.history(grouped),cleaned=E.removeStrokes(grouped,['b']);
+  assert.deepEqual(cleaned.strokes.map(s=>s.id),['a','c','d']);
+  assert.deepEqual(cleaned.groups[0].members,['a']);
+  assert.deepEqual(cleaned.manualOrder,['a','c','d']);
+  assert.deepEqual(E.setOrderPolicy(cleaned,'manual').strokes.map(s=>s.id),['a','c','d']);
+  assert.throws(()=>E.removeStrokes(cleaned,['missing']));
+  assert.throws(()=>E.removeStrokes(cleaned,['a','c','d']));
+  E.commit(history,'cleanup',cleaned);E.undo(history);assert.deepEqual(history.present,grouped);
+  E.redo(history);assert.deepEqual(history.present,cleaned);
+});

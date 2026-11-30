@@ -60,3 +60,16 @@ test('al reorganizar el panel con zoom manual no se modifica el zoom', () => {
   assert.equal(state.zoom,1.5);
   assert.ok(classes.has('color-editor-bottom'));
 });
+
+test('en Studio la paleta del visor reserva espacio sin mover el panel de mascara',()=>{
+  const classes=new Set(),props={};
+  const zone={clientWidth:800,clientHeight:600,classList:{toggle:(name,on)=>on?classes.add(name):classes.delete(name)},style:{setProperty:(name,value)=>props[name]=value}};
+  const results={hidden:false,offsetHeight:180},mask={hidden:false,offsetHeight:200},artboard={style:{}};
+  const elements={'#drop-zone':zone,'#editor-color-results':results,'#mask-panel':mask,'#artboard':artboard};
+  const context=vm.createContext({$:selector=>elements[selector],StudioEditor:{dockedInspector:true},state:{width:400,height:600},updateAnimationHandSize(){}});
+  const start=source.indexOf('function fitCanvas()'),end=source.indexOf("window.addEventListener('resize'",start);
+  vm.runInContext(source.slice(start,end),context);
+  context.fitCanvas();assert.ok(classes.has('color-editor-docked'));assert.equal(props['--editor-height'],'0px');
+  zone.clientWidth=400;context.fitCanvas();assert.ok(classes.has('color-editor-bottom'));assert.equal(props['--editor-height'],'180px');
+  results.hidden=true;context.fitCanvas();assert.ok(!classes.has('color-editor-bottom'));assert.ok(!classes.has('color-editor-docked'));
+});

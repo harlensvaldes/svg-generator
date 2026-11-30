@@ -104,6 +104,14 @@
     const index=beforeId==null?remaining.length:remaining.findIndex(s=>s.id===beforeId);
     if(index<0)fail();remaining.splice(index,0,...moving);next.strokes=remaining;next.manualOrder=remaining.map(s=>s.id);next.orderPolicy='manual';next.orderStale=false;return validate(next);
   }
+  function removeStrokes(doc,ids){
+    const next=validate(doc),chosen=new Set(ids),known=new Set(next.strokes.map(s=>s.id));
+    if(!chosen.size||[...chosen].some(id=>!known.has(id))||chosen.size===known.size)fail();
+    next.strokes=next.strokes.filter(s=>!chosen.has(s.id));
+    for(const group of next.groups)group.members=group.members.filter(id=>!chosen.has(id));
+    if(next.manualOrder!==null)next.manualOrder=next.manualOrder.filter(id=>!chosen.has(id));
+    return validate(next);
+  }
   function group(doc,ids,name){
     if(typeof name!=='string'||!name.trim()||name.length>100)fail();
     const next=validate(doc),selection=new Set(ids);if(!selection.size||[...selection].some(id=>!next.strokes.some(s=>s.id===id)))fail();
@@ -164,5 +172,5 @@
     }
     next.orderPolicy=policy;next.orderStale=false;return validate(next);
   }
-  return {clone,create,validate,upgrade:validate,pathSegments,normalizePath,reversePath,history,commit,undo,redo,move,group,ungroup,assignZone,createZone,applyAnalysis,setOrderPolicy,setPass,moveZone};
+  return {clone,create,validate,upgrade:validate,pathSegments,normalizePath,reversePath,history,commit,undo,redo,move,removeStrokes,group,ungroup,assignZone,createZone,applyAnalysis,setOrderPolicy,setPass,moveZone};
 });

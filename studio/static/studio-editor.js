@@ -57,12 +57,52 @@
   const playback=element('div',{class:'editor-playback','aria-label':'Vista previa del dibujo'});
   playback.append(sequence.querySelector('#editor-play'),sequence.querySelector('.editor-seek'));
   $('.canvas-footer').prepend(playback);
+  const previewButton=element('button',{type:'button',id:'editor-preview-toggle','aria-controls':'editor-animation-preview','aria-expanded':'false',disabled:''},'Vista previa');playback.append(previewButton);
+  const animationPreview=AnimationPreview.attach(zone,{available:()=>Boolean(state.result&&doc().strokes.length&&mode!=='mask'&&activeView()==='result'),source:()=>svg(),duration:()=>animationDuration,onClose:()=>previewButton.setAttribute('aria-expanded','false')});
+  previewButton.addEventListener('click',()=>{if(animationPreview.isOpen())animationPreview.close();else{animationPreview.show();previewButton.setAttribute('aria-expanded','true');}});
+
   const inspector=$('.settings-content');
   const selectionProperties=element('section',{id:'editor-selection-properties',class:'editor-properties',hidden:''});
   insert(selectionProperties,'<strong id="editor-selection-title">Selección</strong><p id="editor-selection-description"></p><label for="editor-stroke-width">Grosor del trazo</label><div class="editor-unit-input"><input type="number" id="editor-stroke-width" min="0.1" max="1000" step="0.1"><span>px</span></div><button type="button" id="editor-reverse">Invertir dirección</button><p class="editor-help">El punto marca el inicio y la flecha, el sentido del dibujo.</p>');
   const brushProperties=element('section',{id:'editor-brush-properties',class:'editor-properties'});
   insert(brushProperties,'<strong>Corrección de tinta</strong><p id="editor-tool-description">Selecciona Añadir tinta o Quitar tinta para retocar la máscara.</p><p class="editor-help">Ajusta el tamaño junto al lienzo. El pincel y la goma comparten el valor elegido, medido en píxeles de la imagen original.</p>');
   inspector.prepend(sequence,selectionProperties,brushProperties,$('#mask-panel'),$('#color-groups-panel'));
+  const colorResultsPanel=element('aside',{id:'editor-color-results',class:'color-groups-panel','aria-label':'Colores detectados',hidden:''});
+  const colorResultsHandle=element('button',{type:'button',class:'editor-color-results-handle','aria-label':'Mover panel de colores con las flechas',title:'Arrastra para mover el panel; usa las flechas con el teclado'},'Colores detectados  ⠇');
+  colorResultsPanel.append(colorResultsHandle,$('#color-groups-results'));zone.append(colorResultsPanel);
+  let colorPanelPosition=null,colorPanelDrag=null;
+  function placeColorPanel(x,y){
+    const width=zone.clientWidth,height=zone.clientHeight;
+    colorPanelPosition={x:Math.max(0,Math.min(x,Math.max(0,width-colorResultsPanel.offsetWidth))),y:Math.max(0,Math.min(y,Math.max(0,height-colorResultsPanel.offsetHeight)))};
+    Object.assign(colorResultsPanel.style,{left:`${colorPanelPosition.x}px`,top:`${colorPanelPosition.y}px`,right:'auto',bottom:'auto'});
+  }
+  function currentColorPanelPosition(){
+    const panel=colorResultsPanel.getBoundingClientRect(),area=zone.getBoundingClientRect();
+    return {x:panel.left-area.left-zone.clientLeft,y:panel.top-area.top-zone.clientTop};
+  }
+  colorResultsHandle.addEventListener('pointerdown',event=>{
+    if(event.button!==0)return;event.preventDefault();const position=currentColorPanelPosition();
+    colorPanelDrag={id:event.pointerId,x:event.clientX,y:event.clientY,position};colorResultsHandle.setPointerCapture(event.pointerId);
+    colorResultsHandle.classList.add('is-dragging');
+  });
+  colorResultsHandle.addEventListener('pointermove',event=>{
+    if(!colorPanelDrag||event.pointerId!==colorPanelDrag.id)return;
+    placeColorPanel(colorPanelDrag.position.x+event.clientX-colorPanelDrag.x,colorPanelDrag.position.y+event.clientY-colorPanelDrag.y);
+  });
+  function endColorPanelDrag(event){if(colorPanelDrag?.id===event.pointerId){colorPanelDrag=null;colorResultsHandle.classList.remove('is-dragging');}}
+  colorResultsHandle.addEventListener('pointerup',endColorPanelDrag);colorResultsHandle.addEventListener('pointercancel',endColorPanelDrag);colorResultsHandle.addEventListener('lostpointercapture',endColorPanelDrag);
+  colorResultsHandle.addEventListener('keydown',event=>{
+    const directions={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]},direction=directions[event.key];if(!direction)return;
+    event.preventDefault();event.stopPropagation();const position=currentColorPanelPosition(),step=event.shiftKey?30:10;placeColorPanel(position.x+direction[0]*step,position.y+direction[1]*step);
+  });
+  new ResizeObserver(()=>{if(colorPanelPosition&&!colorResultsPanel.hidden)placeColorPanel(colorPanelPosition.x,colorPanelPosition.y);}).observe(zone);
+  colorResultsPanel.addEventListener('wheel',event=>event.stopPropagation(),{passive:true});
+  function syncColorResults(){
+    const hidden=mode!=='color'||activeView()!=='result'||$('#color-groups-results').hidden;
+    if(colorResultsPanel.hidden!==hidden){colorResultsPanel.hidden=hidden;fitCanvas();if(!hidden&&colorPanelPosition)placeColorPanel(colorPanelPosition.x,colorPanelPosition.y);}
+  }
+  new MutationObserver(syncColorResults).observe($('#color-groups-results'),{attributes:true,attributeFilter:['hidden']});
+
   $('#editor-move-up').textContent='↑ Subir';$('#editor-move-down').textContent='↓ Bajar';
   const generation=element('details',{id:'editor-generation',class:'editor-generation'});insert(generation,'<summary>Ajustes de generación</summary>');
   generation.addEventListener('toggle',()=>inspector.classList.toggle('editor-generation-open',generation.open));
@@ -74,7 +114,7 @@
   insert(document.body,'<dialog id="editor-group-dialog" class="editor-dialog"><form method="dialog"><h2>Crear grupo de dibujo</h2><label for="editor-group-name">Nombre</label><input id="editor-group-name" maxlength="100" required placeholder="Por ejemplo, Cara"><div class="editor-dialog-actions"><button value="cancel" formnovalidate>Cancelar</button><button value="create" class="editor-primary">Crear grupo</button></div></form></dialog><dialog id="editor-versions-dialog" class="editor-dialog"><h2>Versiones del resultado</h2><p>Conserva un punto de retorno antes de seguir experimentando. Se guardan hasta cinco versiones dentro del proyecto.</p><button type="button" id="editor-save-version">Guardar versión actual</button><div id="editor-version-list"></div><form method="dialog"><button>Cerrar</button></form></dialog>');
 
   const workspace=StrokeWorkspace.attach({document:doc,selection:()=>[...selected],change,select:ids=>select(ids),render,toast,surface:screen,mode:()=>mode,tool:()=>tool,
-    setColorVisible:setTraceColorVisible,
+    setColorVisible:setTraceColorVisible,selectTool:()=>{workspace.cancelLasso();tool='select';setView('result');syncStatus();syncVisibility();},
     interactive:()=>mode==='traces'&&activeView()==='result'&&state.enabled.strokes&&!$('#processing-dialog').open,
     token:()=>`${state.sequence}:${state.revision}`,file:()=>state.file,result:()=>state.result,processing:()=>$('#processing-dialog').open,
     pending:()=>maskPending()||Boolean(state.result&&appliedOptions&&optionsKey()!==appliedOptions)});
@@ -104,7 +144,7 @@
     artboard.classList.toggle('editor-hide-trace-color',inspecting&&!traceColorVisible);
   }
   function syncVisibility(){
-    syncTraceColorVisibility();
+    syncColorResults();animationPreview.updateVisibility();syncTraceColorVisibility();
     const view=activeView(),editing=view==='result'&&Boolean(state.result)&&state.enabled.strokes;
     screen.style.display=editing?'block':'none';screen.style.pointerEvents=editing&&mode==='traces'&&['select','lasso'].includes(tool)?'auto':'none';
     screen.style.zIndex=mode==='color'&&$('#color-groups-above').checked?'0':'3';
@@ -148,7 +188,7 @@
       }
     }
     if(state.result&&doc().strokes.length){
-      const source=svg();if(source!==lastSvg){lastSvg=source;const encoded=encode(source);state.result.files['trazos.svg'].data=encoded;
+      const source=svg();if(source!==lastSvg){lastSvg=source;if(animationPreview.isOpen())animationPreview.setSource(source);const encoded=encode(source);state.result.files['trazos.svg'].data=encoded;state.result.paths=doc().strokes.length;$('#footer-text').textContent=`${doc().strokes.length} trazos \u00b7 ${doc().width} \u00d7 ${doc().height} px`;
         if(state.urls.strokes)URL.revokeObjectURL(state.urls.strokes);state.urls.strokes=blobUrl(encoded,'image/svg+xml');$('#view-strokes').src=state.urls.strokes;prepareAnimation(source);}
     }
     renderSequence();renderProperties();syncStatus();syncVisibility();
@@ -163,6 +203,7 @@
     const focused=[...selected].at(-1);
     if(focused)$('#editor-sequence-list').querySelector(`[data-selection-id="${CSS.escape(focused)}"]`)?.scrollIntoView({block:'nearest',inline:'nearest'});
   }
+  const collapsedSequenceZones=new Set();
   function renderSequence(){
     const list=$('#editor-sequence-list'),focusId=list.contains(document.activeElement)?document.activeElement.dataset.selectionId:null;
     list.replaceChildren();const shown=doc().strokes.slice(0,listLimit);
@@ -176,7 +217,21 @@
       node.addEventListener('dragleave',()=>node.classList.remove('drop-before'));
       node.addEventListener('drop',event=>{if(!isStrokeDrag(event))return;event.preventDefault();event.stopPropagation();const ids=dragIds;clearStrokeDrag();requestMove(ids,s.id);});parent.append(node);
     }
-    for(const s of shown)row(s,doc().strokes.indexOf(s),list);
+    if(doc().orderPolicy==='objects'){
+      const indexes=new Map(doc().strokes.map((s,i)=>[s.id,i]));
+      const zoneIds=new Set(doc().zones.map(z=>z.id));
+      function zoneGroup(key,name,strokes){
+        const group=element('details',{class:'editor-sequence-group'});
+        group.open=!collapsedSequenceZones.has(key);
+        group.addEventListener('toggle',()=>{if(group.open)collapsedSequenceZones.delete(key);else collapsedSequenceZones.add(key);});
+        group.append(element('summary',{},`${name} (${strokes.length})`));
+        for(const s of strokes)if(indexes.get(s.id)<listLimit)row(s,indexes.get(s.id),group);
+        list.append(group);
+      }
+      for(const zone of doc().zones)zoneGroup(`zone:${zone.id}`,zone.name,doc().strokes.filter(s=>s.zone===zone.id));
+      const unassigned=doc().strokes.filter(s=>!zoneIds.has(s.zone));
+      if(unassigned.length)zoneGroup('unassigned','Sin zona',unassigned);
+    }else for(const s of shown)row(s,doc().strokes.indexOf(s),list);
     if(!doc().strokes.length)list.append(element('p',{class:'editor-empty'},'El motor propondrá una secuencia. Aquí podrás cambiarla.'));
     if(listLimit<doc().strokes.length){const more=element('button',{type:'button',class:'editor-show-more'},'Mostrar más trazos');more.addEventListener('click',()=>{listLimit+=250;renderSequence();});list.append(more);}
     if(focusId)list.querySelector(`[data-selection-id="${CSS.escape(focusId)}"]`)?.focus({preventScroll:true});
@@ -206,7 +261,7 @@
     $('#editor-undo').disabled=!history.past.length||busy;$('#editor-redo').disabled=!history.future.length||busy;
     $('#editor-undo').title=history.past.length?`Deshacer: ${history.past.at(-1).label} (Ctrl+Z)`:'Deshacer (Ctrl+Z)';
     $('#editor-redo').title=history.future.length?`Rehacer: ${history.future.at(-1).label} (Ctrl+Mayús+Z)`:'Rehacer (Ctrl+Mayús+Z)';
-    for(const id of ['editor-export-svg','editor-export-zip','editor-export-inkscape','editor-export-animation','editor-play','editor-versions','editor-seek'])$(`#${id}`).disabled=!ready||busy;
+    for(const id of ['editor-export-svg','editor-export-zip','editor-export-inkscape','editor-export-animation','editor-play','editor-preview-toggle','editor-versions','editor-seek'])$(`#${id}`).disabled=!ready||busy;
     for(const id of ['editor-move-up','editor-move-down','editor-group','editor-clear-selection'])$(`#${id}`).disabled=!selected.size||busy;
     $('#editor-ungroup').disabled=!doc().groups.some(g=>g.members.some(id=>selected.has(id)))||busy;
     $('button[data-editor-mode="traces"]').disabled=!ready;$('button[data-editor-mode="color"]').disabled=!ready;
@@ -280,7 +335,7 @@
   maskCanvas.addEventListener('pointerup',event=>endPaint(event));maskCanvas.addEventListener('pointercancel',event=>endPaint(event,true));
   zone.addEventListener('pointermove',event=>{const visible=mode==='mask'&&['add','remove'].includes(tool)&&activeView()==='mask';brushCursor.hidden=!visible;if(visible){const diameter=Number($('#editor-brush-size').value)*maskCanvas.getBoundingClientRect().width/doc().width;brushCursor.style.width=brushCursor.style.height=`${Math.max(3,diameter)}px`;brushCursor.style.left=`${event.clientX}px`;brushCursor.style.top=`${event.clientY}px`;}});
   zone.addEventListener('pointerleave',()=>brushCursor.hidden=true);
-  zone.addEventListener('pointerdown',event=>{if(event.button!==0||tool!=='pan'||event.target.closest('button,.editor-zones-panel'))return;event.preventDefault();event.stopPropagation();panning={x:event.clientX,y:event.clientY,id:event.pointerId};zone.setPointerCapture(event.pointerId);},true);
+  zone.addEventListener('pointerdown',event=>{if(event.button!==0||tool!=='pan'||event.target.closest('button,.editor-zones-panel,#editor-color-results,#editor-animation-preview'))return;event.preventDefault();event.stopPropagation();panning={x:event.clientX,y:event.clientY,id:event.pointerId};zone.setPointerCapture(event.pointerId);},true);
   zone.addEventListener('pointermove',event=>{if(!panning||panning.id!==event.pointerId)return;maskZoomOffset.x+=event.clientX-panning.x;maskZoomOffset.y+=event.clientY-panning.y;panning.x=event.clientX;panning.y=event.clientY;setZoom(state.zoom,true);});
   for(const name of ['pointerup','pointercancel'])zone.addEventListener(name,event=>{if(panning?.id===event.pointerId){panning=null;if(zone.hasPointerCapture(event.pointerId))zone.releasePointerCapture(event.pointerId);}});
   screen.addEventListener('click',event=>{if(tool==='select'&&event.target===screen&&!event.shiftKey)select([]);});
@@ -319,13 +374,13 @@
     }
     if(project.result&&data.document.strokes.length!==project.result.paths)throw new Error('La secuencia no coincide con las capas del proyecto.');
   }
-  function loaded(){workspace.reset();traceColorVisible=true;history=E.history(E.create(state.width,state.height));selected.clear();versions=[];pendingVersion=null;sourceStrokes=null;appliedMask=[];appliedOptions='';lastSvg='';maskLoaded=false;localMask=null;maskBaseFile=null;maskBaseKey='';maskImageData=null;listLimit=250;maskZoomOffset={x:0,y:0};manualZoom=false;setZoom(1);maskCanvas.width=state.width;maskCanvas.height=state.height;setMode('mask');render();}
+  function loaded(){animationPreview.close();workspace.reset();traceColorVisible=true;history=E.history(E.create(state.width,state.height));selected.clear();versions=[];pendingVersion=null;sourceStrokes=null;appliedMask=[];appliedOptions='';lastSvg='';maskLoaded=false;localMask=null;maskBaseFile=null;maskBaseKey='';maskImageData=null;listLimit=250;maskZoomOffset={x:0,y:0};manualZoom=false;setZoom(1);maskCanvas.width=state.width;maskCanvas.height=state.height;setMode('mask');render();}
   function generated(data){
-    if(restoring)return;workspace.reset();const edits=E.clone(doc().maskEdits),next=E.create(data.width,data.height);next.strokes=recordFromSvg(data.files['trazos.svg'].data);next.maskEdits=edits;
+    if(restoring)return;animationPreview.close();workspace.reset();const edits=E.clone(doc().maskEdits),next=E.create(data.width,data.height);next.strokes=recordFromSvg(data.files['trazos.svg'].data);next.maskEdits=edits;
     if(pendingVersion)remember(pendingVersion);pendingVersion=null;history=E.history(next);selected.clear();sourceStrokes=data.files['trazos.svg'].data;appliedMask=E.clone(edits);appliedOptions=optionsKey();lastSvg='';maskLoaded=false;setMode('traces');render();
   }
   function restore(data,legacyUi){
-    workspace.reset();
+    animationPreview.close();workspace.reset();
     if(!data){if(state.result)setMode(legacyUi?.settingsTab==='color'||legacyUi?.view==='color-groups'?'color':'traces');return;}
     history=E.history(data.document);versions=data.versions.map(v=>({...E.clone(v),document:E.upgrade(v.document)}));sourceStrokes=data.sourceStrokes;appliedMask=E.clone(data.maskApplied);appliedOptions=data.appliedOptions??optionsKey();title.textContent=data.title;lastSvg='';selected.clear();setMode(data.mode);render();
   }

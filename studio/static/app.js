@@ -870,9 +870,9 @@ function fitCanvas() {
   if(scale>0){$('#artboard').style.width=`${state.width*scale}px`;$('#artboard').style.height=`${state.height*scale}px`;updateAnimationHandSize();}
 }
 function updateEditorLayout() {
-  if(globalThis.StudioEditor?.dockedInspector) return {docked:false,editorHeight:0};
-  const zone=$('#drop-zone'), color=$('#color-groups-panel'), mask=$('#mask-panel');
-  const panel=!color.hidden?color:!mask.hidden?mask:null;
+  const zone=$('#drop-zone'), manual=Boolean(globalThis.StudioEditor?.dockedInspector);
+  const color=$(manual?'#editor-color-results':'#color-groups-panel'), mask=$('#mask-panel');
+  const panel=!color.hidden?color:!manual&&!mask.hidden?mask:null;
   const docked=Boolean(panel)&&zone.clientWidth>=620, bottom=Boolean(panel)&&!docked;
   zone.classList.toggle('color-editor-docked',docked);
   zone.classList.toggle('color-editor-bottom',bottom);
