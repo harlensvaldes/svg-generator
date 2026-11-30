@@ -21,3 +21,7 @@ La propuesta de colores incorpora registro por escala y traslacion, cuantizacion
 ## Composicion experimental
 
 La composicion genera PNG compuesto, PNG transparente y SVG de rellenos por region; valida decisiones, hash de propuesta y conservacion RGBA. Una prueba diagnostica con el par real, confirmando programaticamente todas las propuestas incluso las dudosas, arroja cero cambios en pixeles protegidos y fuera de permiso. Esto no es una revision humana ni una salida final aprobada. La inspeccion visual muestra halos claros y ruido blanco abundante dentro de los rellenos, consecuencia de conservar los pixeles originales no autorizados: es una limitacion visible que requiere revision de producto y no debe ocultarse ni declararse resuelta. La API permite analizar, generar y exportar tras recalcular la propuesta y validar las decisiones. Pasan 31 pruebas del nuevo motor y API, 23 de Studio y 12 de grupos de color. La interfaz sigue pendiente.
+
+## Estado de revision en desarrollo
+
+Se ha iniciado un modelo independiente para decisiones y una sesion de red que invalida resultados tardios tras cambios de entrada o barreras. Aun no hay interfaz visible ni conexion con el proyecto, la generacion o el historial; no se considera terminada la tarea 6. Pasaron 261 pruebas Python y 132 pruebas Node en la rama. El resultado visual del par real sigue mostrando los halos y ruido ya documentados.

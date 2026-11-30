@@ -52,11 +52,11 @@ def validate_flat_color(regions: RegionMap, decisions, composite_rgba, fills_rgb
         raise ValueError('Invalid result dimensions or type')
     allowed=np.zeros(regions.labels.shape,dtype=bool)
     for index,region in enumerate(regions.regions,1):
-        decision=found[region.id]; mask=regions.labels == index
+        decision=found[region.id]; x0,y0,x1,y1=region.bbox; mask=regions.labels[y0:y1,x0:x1] == index
         if decision.status == 'confirmed':
-            allowed |= mask
+            allowed[y0:y1,x0:x1] |= mask
             color=np.array([int(decision.color[i:i+2],16) for i in (1,3,5)]+[255],dtype=np.uint8)
-            if np.any(composite_rgba[mask] != color) or np.any(fills_rgba[mask] != color): raise ValueError('Confirmed region is not a flat fill')
+            if np.any(composite_rgba[y0:y1,x0:x1][mask] != color) or np.any(fills_rgba[y0:y1,x0:x1][mask] != color): raise ValueError('Confirmed region is not a flat fill')
     changed=np.any(composite_rgba != source,axis=2)
     protected_changed=int(np.count_nonzero(changed & regions.protected))
     outside_changed=int(np.count_nonzero(changed & ~allowed))
