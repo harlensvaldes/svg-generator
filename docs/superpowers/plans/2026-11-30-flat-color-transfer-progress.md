@@ -17,3 +17,7 @@
 La base de regiones conserva los componentes sin pixeles editables, protege la tinta magenta y valida barreras y limites. Pasan 12 pruebas sinteticas de regiones; se debe seguir probando la funcion durante su integracion y verificar en particular el diagnostico individual de barreras multiples.
 
 La propuesta de colores incorpora registro por escala y traslacion, cuantizacion, deteccion de contornos oscuros y estados de revision; pasan 10 pruebas sinteticas. En el par real produce 27 regiones, soporte geometrico 0,9732, 15 propuestas y 12 regiones para revision; dos ejecuciones produjeron el mismo hash. Las cifras no certifican la calidad visual de los colores. Todavia no estan implementadas la composicion, API, interfaz ni persistencia. La entrada acordada se situara en la pestana Color, incluso antes de generar trazos.
+
+## Composicion experimental
+
+La composicion genera PNG compuesto, PNG transparente y SVG de rellenos por region; valida decisiones, hash de propuesta y conservacion RGBA. Una prueba diagnostica con el par real, confirmando programaticamente todas las propuestas incluso las dudosas, arroja cero cambios en pixeles protegidos y fuera de permiso. Esto no es una revision humana ni una salida final aprobada. La inspeccion visual muestra halos claros y ruido blanco abundante dentro de los rellenos, consecuencia de conservar los pixeles originales no autorizados: es una limitacion visible que requiere revision de producto y no debe ocultarse ni declararse resuelta. La API y la interfaz siguen pendientes.
