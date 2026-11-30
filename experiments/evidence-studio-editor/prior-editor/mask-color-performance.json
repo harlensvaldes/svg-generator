@@ -1,0 +1,91 @@
+{
+  "maskPerformanceBefore": {
+    "image": [
+      1254,
+      1254
+    ],
+    "brush": 32,
+    "previewDurationsMs": [
+      726,
+      737,
+      756,
+      744,
+      744
+    ],
+    "maskRequests": 5,
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+  },
+  "maskPerformanceFinal": {
+    "image": [
+      1254,
+      1254
+    ],
+    "brush": 32,
+    "previewDurationsMs": [
+      149,
+      140,
+      170,
+      143,
+      165
+    ],
+    "maskRequests": 0,
+    "differingPixels": 0,
+    "segmentRasterMs": {
+      "samples": 45,
+      "max": 0.30000000074505806,
+      "average": 0.04000000005794896
+    },
+    "gpu": {
+      "api": true,
+      "adapter": true
+    }
+  },
+  "maskBrowserRegression": {
+    "status": "PASS",
+    "undoRedo": true,
+    "cancel": true,
+    "requests": 0,
+    "maskParity": true,
+    "mouth": [
+      255,
+      192,
+      128,
+      255
+    ],
+    "liveEdits": 2,
+    "paletteKeepsPendingInk": true
+  },
+  "maskProjectRoundtrip": {
+    "status": "PASS",
+    "mask": 255,
+    "color": [
+      255,
+      192,
+      128,
+      255
+    ],
+    "appliedEdits": 1,
+    "title": "face-mask-color",
+    "projectBytes": 7899
+  },
+  "maskCacheInvalidation": {
+    "status": "PASS",
+    "staleResponseIgnored": true,
+    "cachedSettingsRequests": 1,
+    "newSourceRequests": 2,
+    "sourceWidth": 80
+  },
+  "caesarRepair": {
+    "status": "PASS",
+    "mouthRGBA": [
+      253,
+      202,
+      142,
+      255
+    ],
+    "edits": 2,
+    "groups": 89752,
+    "paths": 385
+  },
+  "notes": "Local Playwright measurements, Chrome 158 on Windows. Gesture durations include eight pointer moves and tool dispatch. No explicit GPU acceleration. Correctness compared against server pixels."
+}

@@ -2,14 +2,20 @@
 
 En **Archivo**, abre una imagen o un proyecto. La cabecera permite cambiar el nombre del proyecto, deshacer/rehacer y acceder a Versiones y Exportar. El lienzo se mantiene en el centro al cambiar entre **Máscara**, **Trazos** y **Color**; las propiedades de la derecha acompañan la tarea.
 
+Para aprender las herramientas con una figura concreta, sigue el [tutorial ilustrado de Trazos: zonas, grupos y secuencia](tutorial-trazos.md). Incluye capturas de cada etapa y un proyecto de ejemplo que puedes abrir.
+
+**Guardar proyecto** descarga un `.trazo` con el nombre de la cabecera, también si todavía no has generado capas. Puedes cambiarlo allí antes de guardar. El archivo conserva el nombre original de la imagen en su interior.
+
 ## Corregir la tinta y ordenar el dibujo
 
 1. En **Máscara**, elige el tipo de tinta y revisa la detección. **Añadir tinta** y **Quitar tinta**, en la barra junto al lienzo, modifican solo la selección de tinta. Al activar cualquiera de las dos, ajusta **Tamaño** sobre el lienzo con el deslizador o el campo numérico, de **1 a 256 px** del original. El pincel y la goma comparten el tamaño elegido; el control sigue disponible con el panel lateral cerrado. Una pincelada completa cuenta como una acción de historial.
 2. Activa **Superponer original** y ajusta su opacidad para comparar la máscara o los trazos con la referencia. **Ver original** permite consultar la imagen; estas ayudas no se exportan. Las vistas conservan el zoom y el desplazamiento.
 3. Pulsa **Generar capas** o **Actualizar trazado**. El SVG usa la máscara corregida y la capa de color rellena la tinta borrada con tonos vecinos; por ejemplo, una boca eliminada puede recuperar el color de la cara. La imagen original se conserva. Si se produce un error o se cancela, el resultado anterior permanece disponible.
 4. En **Trazos**, pulsa un recorrido en el dibujo o su fila en **Secuencia de dibujo**, en el panel derecho. La lista tiene desplazamiento propio y las propiedades de la selección quedan debajo. Mayús + clic añade o quita trazos. El punto indica el inicio y la flecha, la dirección. Las propiedades permiten invertirla y cambiar el grosor.
-5. Usa **Subir / Bajar**, las flechas arriba/abajo o arrastra filas para cambiar el orden. **Agrupar** reúne la selección con un nombre. Puedes seleccionar y mover el grupo completo; para sacar un miembro, desagrupa primero. Los grupos son planos: reagrupar miembros de otro grupo sustituye esa agrupación anterior.
+5. En **Secuencia**, usa **Subir / Bajar**, las flechas arriba/abajo o arrastra filas para cambiar el orden. **Agrupar** guarda la selección con un nombre, aunque sus trazos estén intercalados. Un trazo puede pertenecer a varios grupos; moverlo conserva esas pertenencias. **Desagrupar** quita los trazos seleccionados de los grupos manuales sin alterar el orden.
 6. **Reproducir**, al pie del lienzo, muestra el orden editado; **Avance** permite inspeccionar una posición de la secuencia. La reproducción también está disponible en Color. Esta entrega no edita tiempos individuales ni divide o une geometría. Para retoque fino utiliza **Exportar → SVG para Inkscape**; descarga un SVG y no abre la aplicación ni reimporta cambios.
+
+Al terminar la reproducción iniciada con **Reproducir**, vuelves automáticamente al espacio de edición anterior con la selección, la herramienta, las zonas y el encuadre conservados. Puedes regresar antes con **Trazos** o **Color**. Mover **Avance** pausa la vista previa y la mantiene en esa posición hasta que salgas de ella.
 
 **Deshacer / Rehacer** conserva hasta 60 acciones manuales de máscara y secuencia durante la sesión. Los atajos son Ctrl+Z y Ctrl+Mayús+Z (también Ctrl+Y). Seleccionar, desplazar o comparar no añade acciones. Los ajustes automáticos y la edición de color mantienen sus controles de restauración propios.
 
@@ -18,6 +24,34 @@ En **Archivo**, abre una imagen o un proyecto. La cabecera permite cambiar el no
 El aviso **Cambios pendientes de generar** distingue los ajustes o retoques de máscara del resultado ya calculado. Si quedan retoques de tinta pendientes, actualiza el trazado antes de descargarlo desde el menú del editor. Los archivos originales del motor siguen disponibles por separado.
 
 El pincel actualiza la máscara localmente, también al deshacer y rehacer. Cambiar la detección de tinta vuelve a calcular la base; espera a que termine antes de seguir pintando. La reconstrucción de color se aplica al generar y se conserva en PNG, SVG, paleta, ZIP y pintado por capas. La limpieza incluye los bordes suavizados alrededor de la tinta borrada para evitar restos del contorno. Conserva los trazos restantes y las zonas blancas que atravieses con la goma. En límites entre tonos el relleno es aproximado; si no encuentra muestras cercanas válidas, conserva el hueco. **Rellenar bajo los trazos** sigue siendo una opción independiente para actuar sobre la tinta restante. Los retoques pendientes no cambian la paleta del último resultado generado.
+
+## Zonas, grupos y políticas de dibujo
+
+En **Trazos**, el panel **Zonas y grupos** está dentro del visor, junto a las herramientas del lienzo. La barra derecha conserva la **Secuencia de dibujo** y las propiedades del trazo, visibles mientras trabajas con las zonas. El panel del visor tiene desplazamiento propio; ciérralo con **×** y vuelve a abrirlo desde **Zonas y grupos**, sobre el lienzo, cuando necesites más espacio. También está disponible en modo enfoque.
+
+Dentro del panel, **Proponer zonas** analiza la máscara del resultado generado y asigna una zona principal a cada recorrido completo. Tiene en cuenta la silueta, las regiones interiores grandes y los colores; los nombres son genéricos y puedes cambiarlos. Las colecciones **Silueta exterior** y **Microdetalles** permiten seleccionar recorridos por su clasificación. Los microdetalles deben ser cortos y finos; no se eliminan automáticamente.
+
+Activa **Ver zonas** para inspeccionar la propuesta. En ese mismo panel, selecciona trazos y usa **Zona principal** para corregir su pertenencia, o **Zona nueva** para crear una. **Agrupar / Desagrupar** organiza selecciones manuales. **Pasada** permite clasificarlos como principal, interior/detalle o microdetalle. Las correcciones manuales se conservan al recalcular zonas del mismo resultado. Las zonas geométricas pueden juntar partes que tú prefieras separar, y la silueta exterior puede omitir recorridos que también atraviesan el interior. No se reconocen automáticamente caras, prendas u objetos por su significado.
+
+En la barra derecha eliges la política de orden:
+
+Antes de aplicarla, puedes **arrastrar las zonas desde el asa de puntos** para ordenar su lista, o enfocar el nombre y usar **Alt + ↑/↓**. Se insertan antes o después de la fila indicada por la marca lila. El movimiento conserva miembros, colores y la secuencia actual; pulsa **Por objeto** para que los trazos sigan el nuevo orden de zonas. Puedes deshacerlo y el orden se conserva al guardar o recalcular zonas del mismo resultado.
+
+- **Manual:** recupera la última secuencia manual.
+- **Por objeto:** termina cada zona, con sus trazos principales antes de los detalles.
+- **Por pasadas:** dibuja los principales de todas las zonas, después los interiores y al final los microdetalles.
+
+Estas políticas cambian el orden sin modificar curvas ni invertir direcciones. Reasignar zonas o pasadas conserva la secuencia actual y avisa si hay que volver a aplicar la política automática. Agrupar, renombrar o seleccionar tampoco reordena. Una regeneración crea una nueva propuesta de trazos y conserva el resultado anterior en **Versiones**.
+
+El aviso **Orden pendiente de actualizar**, dentro del visor, incluye **Actualizar orden** para reaplicar la política activa. Desaparece al aplicarla y vuelve si deshaces esa actualización. Con el panel cerrado, **Zonas y grupos · Pendiente** recuerda que hay cambios sin aplicar. En Manual aparece una explicación y **Aplicar por objeto**, para iniciar el orden por zonas sin confundirlo con una actualización pendiente.
+
+## Seleccionar con el lazo
+
+En **Trazos**, pulsa **Lazo** o **L** y rodea los recorridos. **Mayor parte dentro** selecciona un trazo cuando más de la mitad de su longitud está en el lazo; **Cualquier parte dentro** incluye los que lo tocan. Siempre se selecciona el recorrido entero. Si cruza varias partes del dibujo, usa el criterio más adecuado antes de agruparlo.
+
+Elige **Reemplazar**, **Añadir** o **Restar**; Mayús añade y Alt resta durante el gesto. **Esc** cancela y **Espacio** cancela para activar temporalmente el desplazamiento. El lazo funciona con el zoom y desplazamiento actuales. La selección provisional no se guarda en el historial; crear grupos, asignar zonas y aplicar una política sí se pueden deshacer.
+
+El proyecto guarda zonas, pertenencias, pasadas y la secuencia manual. Los documentos antiguos y sus versiones se migran al abrirlos. Si la máscara o los ajustes tienen cambios pendientes, actualiza el trazado antes de proponer zonas. El análisis usa una cuadrícula de hasta 320 px y un máximo de 32 zonas propuestas; el lazo utiliza muestras de las curvas, por lo que los casos muy próximos al 50 % pueden variar ligeramente.
 
 ## Exportar una vista previa
 

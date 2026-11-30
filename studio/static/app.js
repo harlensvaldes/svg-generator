@@ -67,7 +67,7 @@ function syncResultBackground() {
   const zone=$('#drop-zone');
   zone.classList.toggle('result-checker',zone.classList.contains('result-stage') && $('#artboard').classList.contains('checker'));
 }
-function setView(view) {
+function setView(view,onPlaybackComplete) {
   if(view!=='result'&&view!=='color-groups'&&typeof regionSelectionMode!=='undefined'&&regionSelectionMode) setRegionSelectionMode(false);
   if(view==='color-groups') {view='result';colorEditorOpen=true;}
   if(!globalThis.StudioEditor&&$('.tab.active')?.dataset?.view!==view) maskZoomOffset={x:0,y:0};
@@ -94,7 +94,7 @@ function setView(view) {
   else if(typeof cancelLiveMask==='function') cancelLiveMask();
   fitCanvas();
   setZoom(state.zoom,manualZoom);
-  if(animated) playAnimation();
+  if(animated) playAnimation(onPlaybackComplete);
   globalThis.StudioEditor?.changedView(view);
 }
 function loadFile(file,demo=false,onLoaded=null) {
@@ -788,7 +788,7 @@ function prepareAnimation(source) {
   }
   animationPaths=[];
 }
-function playAnimation() {
+function playAnimation(onComplete) {
   stopAnimation();
   if(!animationColorIsReady()) {
     $('#animation-color').removeAttribute('src');
@@ -830,7 +830,7 @@ function playAnimation() {
       hand.classList.remove('hidden');
     } else hand.classList.add('hidden');
     if(now-animationStarted<animationDuration) animationFrame=requestAnimationFrame(frame);
-    else {animationFrame=0;$('#play-animation').textContent='Reproducir dibujo';if(animationColorSnapshot?.url) $('#artboard').classList.add('reveal-animation-color');}
+    else {animationFrame=0;$('#play-animation').textContent='Reproducir dibujo';if(animationColorSnapshot?.url) $('#artboard').classList.add('reveal-animation-color');if(typeof onComplete==='function')onComplete();}
   }
   animationFrame=requestAnimationFrame(frame);
 }
@@ -881,8 +881,8 @@ function updateEditorLayout() {
   return {docked,editorHeight};
 }
 window.addEventListener('resize',()=>{if(!manualZoom||$('#drop-zone').classList.contains('animation-stage')) fitCanvas();else {updateEditorLayout();updateAnimationHandSize();}});
-document.addEventListener('input',event=>{if(event.target.matches('input, select') && !event.target.closest('#animation-export-dialog,.editor-comparison,.editor-seek,.editor-brush-controls,#editor-brush-properties,.editor-dialog') && event.target.id!=='file-input' && event.target.id!=='project-input') markDirty();});
-document.addEventListener('change',event=>{if(event.target.matches('input, select') && !event.target.closest('#animation-export-dialog,.editor-comparison,.editor-seek,.editor-brush-controls,#editor-brush-properties,.editor-dialog') && event.target.id!=='file-input' && event.target.id!=='project-input') markDirty();});
+document.addEventListener('input',event=>{if(event.target.matches('input, select') && !event.target.closest('#animation-export-dialog,.editor-comparison,.editor-seek,.editor-brush-controls,.editor-grouping-controls,.editor-lasso-controls,.editor-zone-properties,#editor-brush-properties,.editor-dialog') && event.target.id!=='file-input' && event.target.id!=='project-input') markDirty();});
+document.addEventListener('change',event=>{if(event.target.matches('input, select') && !event.target.closest('#animation-export-dialog,.editor-comparison,.editor-seek,.editor-brush-controls,.editor-grouping-controls,.editor-lasso-controls,.editor-zone-properties,#editor-brush-properties,.editor-dialog') && event.target.id!=='file-input' && event.target.id!=='project-input') markDirty();});
 document.addEventListener('click',event=>{
   if(event.target.closest('.tab, .settings-tab, [data-toggle], #background-toggle, #zoom-out, #zoom-in, #zoom-fit')) markDirty();
 });
@@ -971,6 +971,12 @@ function validateProject(project) {
   }
   return new File([bytes],project.source.name,{type:project.source.type});
 }
+function projectDownloadName(title) {
+  let name=String(title??'').trim().replace(/\.trazo$/i,'').replace(/[\\/:*?"<>|\u0000-\u001f]+/g,'-').slice(0,120).replace(/[. ]+$/g,'');
+  if(!name)name='Sin título';
+  if(/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(name))name='_'+name;
+  return `${name}.trazo`;
+}
 async function saveProject() {
   if(!state.file||$('#save-project').disabled) return;
   if(colorGroupsBusy||(colorGroups&&Number($('#color-groups-inset').value)!==colorGroups.inset)) return toast('Espera a que termine el análisis de colores antes de guardar.');
@@ -986,8 +992,8 @@ async function saveProject() {
     if(globalThis.StudioEditor) project.editor=StudioEditor.serialize();
     const blob=new Blob([JSON.stringify(project)],{type:'application/json'});
     if(blob.size>projectLimit) throw new Error('El proyecto supera el límite de 128 MB.');
-    const name=state.result?state.packageName:(file.name.replace(/\.[^.]+$/,'').replace(/[\\/:*?"<>|]+/g,'-')||'proyecto');
-    const url=URL.createObjectURL(blob); download(url,`${name}.trazo`); setTimeout(()=>URL.revokeObjectURL(url),1000);
+    const name=projectDownloadName(project.editor?.title??$('#project-name')?.textContent);
+    const url=URL.createObjectURL(blob); download(url,name); setTimeout(()=>URL.revokeObjectURL(url),1000);
     setDirty(false); toast('Proyecto guardado en Descargas.');
   } catch(error) {toast(error.message||'No se pudo guardar el proyecto.');}
 }

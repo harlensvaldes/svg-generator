@@ -213,13 +213,14 @@ test('un margen pendiente impide descargar un resultado anterior',()=>{
 
 test('el proyecto guarda el SVG base, los colores y el margen elegidos',async()=>{
   const elements={
+    '#project-name':{textContent:'Mi paleta'},
     '#save-project':{disabled:false},'.tab.active':{dataset:{view:'color-groups'}},
     '.settings-tab[aria-selected="true"]':{id:'settings-tab-color'},
     '#artboard':{classList:{contains:()=>true}},'#highlight-outer':{checked:false},
     '#stroke-preset':{value:'cartoon'},'#stroke-advanced-toggle':{getAttribute:()=> 'false'},
     '#color-groups-inset':{value:'3'},'#color-groups-strokes':{checked:true},'#color-groups-above':{checked:true}
   };
-  let saved;
+  let saved,filename;
   const file={name:'sample.png',type:'image/png'};
   const state={file,sequence:4,revision:7,result:{package_name:'sample'},packageName:'sample',
                enabled:{original:false,strokes:true,color:false,shadows:false},zoom:1};
@@ -227,11 +228,12 @@ test('el proyecto guarda el SVG base, los colores y el margen elegidos',async()=
   const context=vm.createContext({state,colorGroups,colorGroupsBusy:false,$:s=>elements[s],Blob,
     readBase64:async()=> 'aW1hZ2U=',projectOptions:()=>({}),projectLimit:128*1024*1024,
     URL:{createObjectURL:blob=>{saved=blob;return 'blob:project';},revokeObjectURL(){}},
-    download(){},setTimeout(){},setDirty(){},toast:message=>{if(message!=='Proyecto guardado en Descargas.') throw Error(message);}});
-  const code=source.slice(source.indexOf('async function saveProject()'),source.indexOf('async function openProject('));
+    download(url,name){filename=name;},setTimeout(){},setDirty(){},toast:message=>{if(message!=='Proyecto guardado en Descargas.') throw Error(message);}});
+  const code=source.slice(source.indexOf('function projectDownloadName('),source.indexOf('async function openProject('));
   vm.runInContext(code,context);await context.saveProject();
   const project=JSON.parse(await saved.text());
   assert.equal(project.ui.view,'color-groups');
+  assert.equal(filename,'Mi paleta.trazo');assert.equal(project.source.name,'sample.png');
   assert.deepEqual(project.colorEditor,{svg:'c3Zn',inset:3,colors:{'#ff8800':'#22aa55'},regions:[{original:'#ff8800',x:20,y:30,color:'#112233'}],showStrokes:true,above:true});
 });
 

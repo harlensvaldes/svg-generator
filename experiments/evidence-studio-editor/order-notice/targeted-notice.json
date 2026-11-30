@@ -1,0 +1,22 @@
+{
+  "checks": [
+    "manual state explains how zones become an order",
+    "manual CTA applies object order",
+    "renaming does not produce a pending warning",
+    "reordering creates actionable notice",
+    "warning does not itself reorder strokes",
+    "collapsed panel retains pending indication",
+    "update CTA reapplies object policy and clears notice",
+    "undo restores pending notice",
+    "redo clears pending notice",
+    "notice names current pass policy",
+    "update preserves pass policy",
+    "saved pending state reopens with update action",
+    "update action disabled during generation",
+    "mobile update button is reachable and fits",
+    "short desktop viewer keeps action reachable",
+    "short desktop action updates sequence",
+    "no browser runtime errors"
+  ],
+  "errors": []
+}

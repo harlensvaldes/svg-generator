@@ -30,11 +30,11 @@ test('moving a selection preserves its internal drawing order',()=>{
   assert.deepEqual(drawing().strokes.map(s=>s.id),['a','b','c','d']);
 });
 
-test('grouping gathers selected strokes and moves the whole group together',()=>{
+test('grouping preserves sequence and selected members can be moved together explicitly',()=>{
   const grouped=Editor.group(drawing(),['a','c'],'Cara');
-  assert.deepEqual(grouped.strokes.map(s=>s.id),['a','c','b','d']);
+  assert.deepEqual(grouped.strokes.map(s=>s.id),['a','b','c','d']);
   assert.equal(grouped.groups[0].name,'Cara');
-  assert.equal(grouped.strokes[0].group,grouped.strokes[1].group);
+  assert.deepEqual(grouped.groups[0].members,['a','c']);
   const moved=Editor.move(grouped,['a','c'],null);
   assert.deepEqual(moved.strokes.map(s=>s.id),['b','d','a','c']);
 });
@@ -72,13 +72,12 @@ test('serialized editor data preserves edited order, groups and mask operations'
   assert.deepEqual(restored,doc);
 });
 
-test('regrouping part of an existing group leaves an unambiguous flat sequence',()=>{
+test('grouping overlapping selections preserves memberships and sequence',()=>{
   const face=Editor.group(drawing(),['a','b','c'],'Cara');
   const eyes=Editor.group(face,['b','d'],'Ojos');
-  assert.deepEqual(eyes.strokes.map(s=>s.id),['a','b','d','c']);
-  assert.equal(eyes.strokes.find(s=>s.id==='a').group,null);
-  assert.equal(eyes.strokes.find(s=>s.id==='c').group,null);
-  assert.deepEqual(eyes.groups.map(g=>g.name),['Ojos']);
+  assert.deepEqual(eyes.strokes.map(s=>s.id),['a','b','c','d']);
+  assert.deepEqual(eyes.groups.map(g=>g.members),[['a','b','c'],['b','d']]);
+  assert.deepEqual(eyes.groups.map(g=>g.name),['Cara','Ojos']);
 });
 
 test('imported sequence IDs must be strings rather than coercible values',()=>{

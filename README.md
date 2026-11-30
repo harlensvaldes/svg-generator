@@ -29,7 +29,7 @@ TrazoStudio ayuda a creadores y docentes a preparar capas para animaciones de pi
 - **Afinar el trazado:** utiliza preajustes para ilustraciones limpias, imágenes con textura o líneas finas; en Máscara puedes ajustar y previsualizar la selección de tinta y su preparación. Los filtros de preparación son experimentales y pueden eliminar o unir detalles.
 - **Detectar tinta magenta:** para imágenes preparadas con contornos magenta, selecciona **Máscara → Selección de tinta → Tinta magenta (tonos)**. El motor identifica una gama de tonos, genera trazos negros y conserva los rellenos oscuros como color.
 - **Corregir la selección de tinta:** Añadir tinta y Quitar tinta actúan sobre la máscara sin alterar la imagen original. Ajusta su tamaño de **1 a 256 px** junto al lienzo. El pincel responde localmente; cambiar la detección recalcula la máscara base. Al **Actualizar trazado**, la capa de color reconstruye la tinta borrada con tonos vecinos, también en el SVG y la paleta editable. La reconstrucción es aproximada en límites entre colores.
-- **Editar la secuencia:** selecciona trazos en el lienzo o en la lista del panel derecho, usa Mayús para seleccionar varios, crea grupos y arrástralos para ordenar el dibujo. Puedes invertir recorridos y cambiar su grosor. No hay división, unión ni edición libre de nodos.
+- **Organizar y ordenar:** propone zonas geométricas, corrígelas con el lazo y crea grupos de trazos intercalados o solapados desde **Zonas y grupos**, un panel plegable dentro del visor. La secuencia permanece en el inspector derecho. Alterna **Manual / Por objeto / Por pasadas**, mueve selecciones en la lista, invierte recorridos o cambia su grosor. Los grupos no alteran el orden por sí solos.
 - **Experimentar y recuperar:** deshacer/rehacer conserva hasta 60 acciones manuales durante la sesión; cada pincelada cuenta como una acción. Versiones conserva hasta cinco resultados recuperables dentro del `.trazo`; al regenerar guarda el resultado anterior. El historial de acciones se reinicia al abrir o recuperar una versión.
 - **Editar grupos de color:** selecciona una fila para localizar ese tono, cámbialo y observa la composición con el color por encima de los trazos. El SVG simplificado agrupa tonos parecidos; cada grupo puede contener varias formas y huecos.
 - **Revisar la animación:** observa el recorrido de los trazos con una mano y la aparición del color al finalizar. Si analizaste los grupos, verás el color editado; de lo contrario, el original. La vista previa es propia de Studio y puede diferir de VideoScribe.
@@ -135,7 +135,7 @@ Referencias generadas: [león básico](examples/referencias/leon-variantes/leon-
 
 ## Limitaciones conocidas
 
-- El orden automático es geométrico (por proximidad o por grupos de grosor), no semántico. Los grupos y el orden manual los decide el usuario.
+- Las zonas y el orden automático son geométricos. Pueden requerir correcciones con el lazo; no reconocen nombres de objetos. La clasificación de silueta y microdetalles es aproximada y no elimina trazos.
 - Las líneas finas y las texturas de lápiz pueden fragmentarse.
 - La capa de color puede dejar huecos o bordes oscuros junto al contorno. El relleno bajo trazos y el suavizado son opcionales y experimentales: pueden introducir artefactos.
 - Las sombras y la detección de bordes exteriores son experimentales.
@@ -157,6 +157,7 @@ Referencias generadas: [león básico](examples/referencias/leon-variantes/leon-
 ## Documentación
 
 - [Guía de Studio](docs/guia-studio.md)
+- [Tutorial ilustrado de Trazos: zonas, grupos y secuencia](docs/tutorial-trazos.md): práctica con el maniquí magenta, capturas reales y proyecto de ejemplo.
 - [Importar capas en VideoScribe](docs/videoscribe.md)
 - [Prueba de alineación en VideoScribe](examples/referencias/videoscribe-caja-comun/README.md)
 - [Contrato del SVG de salida](.agents/skills/videoscribe-svg/references/contrato-svg.md)

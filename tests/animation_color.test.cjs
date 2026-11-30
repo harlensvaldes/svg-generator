@@ -6,7 +6,7 @@ const source = fs.readFileSync(require('node:path').join(__dirname, '../studio/s
 const code = source.slice(source.indexOf('function stopAnimation()'), source.indexOf("$('#show-hand').addEventListener"));
 
 function animation(color = true) {
-  let callback;
+  let callback,frameId=0;
   const classes = new Set();
   const artboard = {classList:{add:v=>classes.add(v), remove:v=>classes.delete(v), contains:v=>classes.has(v)}};
   const hand = {classList:{add(){}, remove(){}}, style:{}};
@@ -18,10 +18,19 @@ function animation(color = true) {
   const context = vm.createContext({$:(s)=>els[s], state:{urls:{color:color?'blob:color':null}},
     animationFrame:0,animationPaths:[],animationStarted:0,animationDuration:1000,animationColorSnapshot:null,
     animationColorIsReady:()=>true,animationColorUnavailableMessage:()=> 'Espera la actualización del margen.',syncAnimationColor(){context.animationColorSnapshot={url:context.state.urls.color,release(){}};},
-    cancelAnimationFrame(){},requestAnimationFrame(f){callback=f;return 1;},performance:{now:()=>0},toast(){}});
+    cancelAnimationFrame(id){if(id===frameId)callback=null;},requestAnimationFrame(f){callback=f;return ++frameId;},performance:{now:()=>0},toast(){}});
   vm.runInContext(code,context);
-  return {context, classes, frame:t=>callback(t), button};
+  return {context, classes, frame:t=>{const next=callback;callback=null;if(next)next(t);}, button};
 }
+
+test('completion callback runs after the last stroke and is canceled with playback',()=>{
+  const a=animation();let completed=0;a.context.playAnimation(()=>completed++);a.frame(500);assert.equal(completed,0);a.frame(1000);assert.equal(completed,1);
+  a.context.playAnimation(()=>completed++);a.frame(500);a.context.stopAnimation();a.frame(1000);assert.equal(completed,1);
+});
+
+test('ordinary playback click events do not become completion callbacks',()=>{
+  const a=animation();a.context.playAnimation({type:'click'});assert.doesNotThrow(()=>a.frame(1000));
+});
 
 test('el color aparece tras terminar los trazos y se oculta al reiniciar',()=>{
   const a=animation(); a.context.playAnimation(); a.frame(500);

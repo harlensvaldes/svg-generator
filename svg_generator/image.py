@@ -66,15 +66,16 @@ def _automatic_threshold(gray8: np.ndarray, composite: np.ndarray) -> int:
     return refined if refined <= global_threshold - 20 and ambiguous_area >= gray8.size * 0.05 else global_threshold
 
 
-def prepare_image(image_bytes: bytes, options: TraceOptions) -> PreparedImage:
+def decode_rgba(image_bytes: bytes, max_pixels: int) -> np.ndarray:
+    """Decode/orient source pixels without making a fresh ink selection."""
     try:
         with warnings.catch_warnings():
             warnings.simplefilter("error", Image.DecompressionBombWarning)
             with Image.open(io.BytesIO(image_bytes)) as original:
                 if original.format not in {"PNG", "JPEG"}:
                     raise ConversionError("Only PNG and JPEG images are supported")
-                if original.width * original.height > options.max_pixels:
-                    raise ConversionError(f"Image exceeds the {options.max_pixels:,} pixel limit")
+                if original.width * original.height > max_pixels:
+                    raise ConversionError(f"Image exceeds the {max_pixels:,} pixel limit")
                 oriented = ImageOps.exif_transpose(original)
                 if oriented.mode in {"I;16", "I;16B", "I;16L", "I"}:
                     values = np.asarray(oriented, dtype=np.float64)
@@ -86,7 +87,11 @@ def prepare_image(image_bytes: bytes, options: TraceOptions) -> PreparedImage:
     except (UnidentifiedImageError, OSError, ValueError, TypeError,
             Image.DecompressionBombError, Image.DecompressionBombWarning) as error:
         raise ConversionError(f"Cannot decode the image: {error}") from error
+    return rgba
 
+
+def prepare_image(image_bytes: bytes, options: TraceOptions) -> PreparedImage:
+    rgba = decode_rgba(image_bytes, options.max_pixels)
     alpha = rgba[..., 3].astype(np.float32) / 255
     composite = rgba[..., :3].astype(np.float32) * alpha[..., None] + 255 * (1 - alpha[..., None])
     gray = np.dot(composite, np.array([0.299, 0.587, 0.114], dtype=np.float32))

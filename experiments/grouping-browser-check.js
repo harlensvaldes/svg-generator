@@ -1,0 +1,152 @@
+// Execute with Playwright browser_run_code_unsafe after starting Studio :8768
+// and grouping-reference-check.py --prepare --serve on :8769.
+async(page)=>{
+  const p=await page.context().newPage(),errors=[],checks=[];
+  const assert=(value,name)=>{if(!value)throw new Error(name);checks.push(name);};
+  p.on('pageerror',error=>errors.push(error.message));
+  const snapshot=()=>p.evaluate(()=>StudioEditor.serialize().document);
+  const selected=()=>p.locator('[data-drawing-id][stroke="#a779df"]').evaluateAll(nodes=>nodes.map(n=>n.dataset.drawingId).sort());
+  const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  async function draw(poly,modifier){
+    const points=await p.evaluate(poly=>{const m=document.querySelector('#editor-stroke-canvas').getScreenCTM();return poly.map(([x,y])=>({x:m.a*x+m.c*y+m.e,y:m.b*x+m.d*y+m.f}));},poly);
+    if(modifier)await p.keyboard.down(modifier);
+    await p.mouse.move(points[0].x,points[0].y);await p.mouse.down();
+    for(const q of points.slice(1))await p.mouse.move(q.x,q.y,{steps:6});
+    const drawn=await p.evaluate(async()=>{await new Promise(requestAnimationFrame);const d=document.querySelector('.editor-lasso-outline')?.getAttribute('d')||'';const n=d.match(/-?\d+(?:\.\d+)?(?:e[-+]?\d+)?/gi)?.map(Number)||[];return Array.from({length:n.length/2},(_,i)=>n.slice(i*2,i*2+2));});
+    await p.mouse.up();if(modifier)await p.keyboard.up(modifier);return drawn;
+  }
+  try{
+    await p.setViewportSize({width:1440,height:1000});await p.goto('http://127.0.0.1:8768');
+    await p.waitForFunction(()=>state.file!==null);
+    await p.evaluate(()=>{setPanel('right',false);setPanel('left',false);if(layoutState.focus)document.querySelector('#focus-mode').click();});
+    await p.locator('#generate').click();await p.waitForFunction(()=>state.result!==null&&!document.querySelector('#processing-dialog').open,null,{timeout:60000});
+    assert(!(await p.locator('button[data-editor-mode=traces]').isDisabled()),'traces button enabled after first generation');
+    await p.locator('#editor-play').click();await p.locator('button[data-editor-mode=traces]').click();assert(await p.evaluate(()=>document.querySelector('.tab.active').dataset.view==='result'),'return directly from playback to traces');
+    assert(await p.locator('#drop-zone #editor-zones-panel').count()===1&&await p.locator('.settings-content #editor-analyze-zones').count()===0,'zone operations live in viewer');
+    let initial=await snapshot();const original=initial.strokes.map(s=>s.id),ids=[original[0],original[5],original[10]];
+    await p.evaluate(ids=>StudioEditor.select(ids),ids);
+    await p.locator('#editor-group').click();await p.locator('#editor-group-name').fill('Grupo intercalado');await p.locator('#editor-group-dialog button[value=create]').click();
+    await p.waitForFunction(()=>StudioEditor.serialize().document.groups.length===1);
+    let d=await snapshot();assert(equal(d.strokes.map(s=>s.id),original),'group creation preserves interleaved sequence');
+    assert(equal(d.groups[0].members,ids),'group contains selected IDs');
+    await p.locator('#editor-analyze-zones').click();await p.waitForFunction(()=>StudioEditor.serialize().document.zones.length>0);
+    d=await snapshot();assert(equal(d.strokes.map(s=>s.id),original)&&d.groups.length===1,'analysis preserves sequence and manual group');
+    assert(await p.locator('#editor-groups-list .editor-group-row').count()>0&&await p.locator('#editor-sequence-list .editor-sequence-row').count()>0,'zones and sequence display simultaneously');
+    assert(d.zones.length>1&&d.strokes.some(s=>s.exterior),'automatic zones and exterior collection');
+    assert(await p.locator('#editor-order-notice').isVisible()&&await p.locator('#editor-apply-order').textContent()==='Aplicar por objeto','manual order has an explicit apply action');
+    await p.locator('#editor-apply-order').click();assert((await snapshot()).orderPolicy==='objects'&&await p.locator('#editor-order-notice').isHidden(),'initial apply action orders by zones');await p.locator('[data-order-policy=manual]').click();
+    const beforePlayback=await snapshot(),selectedBeforePlayback=await selected();await p.evaluate(()=>{animationDuration=250;state.enabled.color=false;syncLayers();setZoom(1.3,true);maskZoomOffset={x:25,y:35};setZoom(state.zoom,true);});
+    await p.locator('#editor-play').click();await p.locator('#editor-play').click();await p.waitForFunction(()=>document.querySelector('.tab.active').dataset.view==='result');assert(equal(await snapshot(),beforePlayback)&&equal(await selected(),selectedBeforePlayback),'playback restart returns automatically with document and selection');
+    assert(await p.evaluate(()=>state.zoom===1.3&&maskZoomOffset.x===25&&maskZoomOffset.y===35&&!state.enabled.color),'playback restores zoom pan and layers');await p.evaluate(()=>{animationDuration=12000;state.enabled.color=true;syncLayers();maskZoomOffset={x:0,y:0};setZoom(1);});
+    const zoneId=d.zones[0].id;await p.locator('#editor-groups-list .editor-group-rename').first().click();await p.locator('#editor-group-name').fill('Zona del visor');await p.locator('#editor-group-dialog button[value=create]').click();
+    await p.waitForFunction(id=>StudioEditor.serialize().document.zones.find(z=>z.id===id)?.name==='Zona del visor',zoneId);assert(true,'rename zone from viewer panel');await p.locator('#editor-undo').click();
+    await p.evaluate(id=>StudioEditor.select([id]),ids[0]);const targetZone=d.zones.find(z=>z.id!==d.strokes[0].zone).id;
+    await p.locator('#editor-zone-assignment').selectOption(targetZone);assert((await snapshot()).strokes[0].zone===targetZone,'assign selected stroke from viewer');await p.locator('#editor-undo').click();
+    const zoom=await p.evaluate(()=>state.zoom);await p.locator('#editor-groups-list').evaluate(n=>n.scrollTop=0);await p.locator('#editor-groups-list').hover();await p.mouse.wheel(0,260);await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+    assert(await p.evaluate(zoom=>state.zoom===zoom&&document.querySelector('#editor-groups-list').scrollTop>0,zoom),'zone list scroll does not zoom canvas');
+    await p.locator('[data-editor-tool=pan]').click();const offset=await p.evaluate(()=>({...maskZoomOffset})),header=await p.locator('.editor-zones-header').boundingBox();await p.mouse.move(header.x+50,header.y+15);await p.mouse.down();await p.mouse.move(header.x+80,header.y+25);await p.mouse.up();assert(equal(await p.evaluate(()=>maskZoomOffset),offset),'pointer interaction in panel does not pan canvas');await p.locator('[data-editor-tool=select]').click();
+    await p.locator('#focus-mode').click();assert(await p.locator('#editor-zones-panel').isVisible(),'zones available in focus mode');await p.locator('#focus-mode').click();
+    const beforeZoneDrag=await snapshot(),zoneA=beforeZoneDrag.zones[0].id,zoneB=beforeZoneDrag.zones[1].id;
+    await p.locator('#editor-groups-list').evaluate(n=>n.scrollTop=0);
+    await p.locator(`[data-zone-id="${zoneB}"] .editor-zone-handle`).dragTo(p.locator(`[data-zone-id="${zoneA}"]`),{targetPosition:{x:80,y:3}});
+    assert((await snapshot()).zones[0].id===zoneB&&equal((await snapshot()).strokes,beforeZoneDrag.strokes),'native zone drag preserves stroke sequence');
+    await p.locator(`[data-zone-id="${zoneB}"] .editor-group-choose`).focus();await p.keyboard.press('Alt+ArrowDown');assert((await snapshot()).zones[0].id===zoneA,'zone keyboard down');await p.keyboard.press('Alt+ArrowUp');assert((await snapshot()).zones[0].id===zoneB,'zone keyboard up');
+    await p.locator('#editor-undo').click();assert((await snapshot()).zones[0].id===zoneA,'undo zone move');await p.locator('#editor-redo').click();assert((await snapshot()).zones[0].id===zoneB,'redo zone move');
+    const crossDrag=await p.evaluate(()=>{const rows=[...document.querySelectorAll('#editor-sequence-list .editor-sequence-row')],before=StudioEditor.serialize().document,stroke=new DataTransfer();rows[0].dispatchEvent(new DragEvent('dragstart',{bubbles:true,dataTransfer:stroke}));rows[0].dispatchEvent(new DragEvent('dragend',{bubbles:true,dataTransfer:stroke}));const zone=new DataTransfer(),node=document.querySelector('[data-zone-id]');node.dispatchEvent(new DragEvent('dragstart',{bubbles:true,dataTransfer:zone}));rows[2].dispatchEvent(new DragEvent('drop',{bubbles:true,cancelable:true,dataTransfer:zone}));node.dispatchEvent(new DragEvent('dragend',{bubbles:true,dataTransfer:zone}));return JSON.stringify(before)===JSON.stringify(StudioEditor.serialize().document);});assert(crossDrag,'zone drop cannot reuse a canceled stroke drag');
+    const zoneOrder=(await snapshot()).zones.map(z=>z.id);await p.locator('#editor-analyze-zones').click();await p.waitForFunction(()=>!document.querySelector('#editor-analyze-zones').disabled);assert(equal((await snapshot()).zones.map(z=>z.id),zoneOrder),'reanalysis preserves zone order');
+    await p.locator('[data-order-policy=objects]').click();let objects=await snapshot();
+    assert(objects.strokes[0].zone===zoneB,'object policy applies reordered zones');
+    await p.evaluate(id=>StudioEditor.select([id]),ids[0]);const role=objects.strokes.find(s=>s.id===ids[0]).pass==='main'?'detail':'main';await p.locator('#editor-pass-assignment').selectOption(role);
+    assert(await p.locator('#editor-order-notice-title').textContent()==='Orden pendiente de actualizar','classification shows update notice');await p.locator('#editor-zones-close').click();assert((await p.locator('#editor-zones-toggle').textContent()).includes('Pendiente'),'closed panel signals pending order');await p.locator('#editor-zones-toggle').click();await p.locator('#editor-apply-order').click();
+    assert((await snapshot()).orderPolicy==='objects'&&!(await snapshot()).orderStale&&await p.locator('#editor-order-notice').isHidden(),'update action clears pending state without changing policy');await p.locator('#editor-undo').click();assert((await snapshot()).orderStale&&await p.locator('#editor-order-notice').isVisible(),'undo brings update notice back');await p.locator('#editor-undo').click();
+    await p.locator('[data-order-policy=passes]').click();let passes=await snapshot();
+    assert(new Set(passes.strokes.map(s=>s.id)).size===original.length,'policies preserve each stroke once');
+    assert(equal([...passes.strokes].sort((a,b)=>a.id.localeCompare(b.id)).map(s=>[s.id,s.d,s.width]),[...d.strokes].sort((a,b)=>a.id.localeCompare(b.id)).map(s=>[s.id,s.d,s.width])),'policies preserve geometry and direction');
+    await p.locator('[data-order-policy=manual]').click();assert(equal((await snapshot()).strokes.map(s=>s.id),original),'manual policy restores exact manual sequence');
+    await p.evaluate(ids=>StudioEditor.select([ids[0]]),ids);
+    await p.locator('#editor-move-down').click();d=await snapshot();assert(d.strokes[1].id===ids[0]&&d.groups[0].members.includes(ids[0]),'member moves independently with membership retained');
+    await p.locator('#editor-undo').click();assert(equal((await snapshot()).strokes.map(s=>s.id),original),'undo restores sequence');
+    await p.locator('#editor-redo').click();assert((await snapshot()).strokes[1].id===ids[0],'redo restores independent move');
+    await p.locator('#editor-undo').click();
+    const beforeClose=await snapshot();await p.locator('#editor-zones-close').click();assert(await p.locator('#editor-zones-panel').isHidden()&&equal(await snapshot(),beforeClose),'closing zones preserves document and sequence');
+    // Exact closure and native click dispatch must preserve this selection.
+    await p.locator('[data-editor-tool=lasso]').click();
+    const head=[[200,30],[560,30],[560,430],[200,430],[200,30]];
+    const expected=await p.evaluate(poly=>StrokeSelection.select(StudioEditor.geometry(),poly).sort(),head);
+    const drawn=await draw(head),drawnExpected=await p.evaluate(poly=>StrokeSelection.select(StudioEditor.geometry(),poly).sort(),drawn),actual=await selected();assert(drawnExpected.length>0&&equal(actual,drawnExpected),`native closed lasso matches length selection (${actual.length}/${drawnExpected.length})`);
+    const other=[[620,240],[1010,240],[1010,600],[620,600],[620,240]];
+    const drawnOther=await draw(other,'Shift');
+    const added=await p.evaluate(({poly,before})=>StrokeSelection.combine(before,StrokeSelection.select(StudioEditor.geometry(),poly),'add').sort(),{poly:drawnOther,before:actual});
+    assert(equal(await selected(),added),'Shift lasso extends selection');
+    const drawnRemoved=await draw(other,'Alt');
+    const removed=await p.evaluate(({poly,before})=>StrokeSelection.combine(before,StrokeSelection.select(StudioEditor.geometry(),poly),'remove').sort(),{poly:drawnRemoved,before:added});
+    assert(equal(await selected(),removed),'Alt lasso subtracts selection');
+    const beforeCancel=await selected(),box=await p.locator('#editor-stroke-canvas').boundingBox();
+    await p.mouse.move(box.x+box.width*.3,box.y+20);await p.mouse.down();await p.mouse.move(box.x+box.width*.5,box.y+100);await p.keyboard.press('Escape');await p.mouse.up();
+    assert(equal(await selected(),beforeCancel),'Escape cancels provisional lasso');
+    await p.evaluate(()=>{setZoom(1.3,true);maskZoomOffset.x=25;maskZoomOffset.y=30;setZoom(state.zoom,true);});
+    const visiblePoly=await p.evaluate(()=>{const s=document.querySelector('#editor-stroke-canvas'),r=document.querySelector('#drop-zone').getBoundingClientRect(),b=s.getBoundingClientRect(),m=s.getScreenCTM().inverse(),left=Math.max(r.x+80,b.x)+20,right=Math.min(r.right,b.right)-25,top=Math.max(r.y,b.y)+25,bottom=Math.min(r.bottom,b.bottom)-30;return [[left,top],[right,top],[right,bottom],[left,bottom],[left,top]].map(([x,y])=>{const q=new DOMPoint(x,y).matrixTransform(m);return [q.x,q.y];});});
+    const zoomDrawn=await draw(visiblePoly),zoomExpected=await p.evaluate(poly=>StrokeSelection.select(StudioEditor.geometry(),poly).sort(),zoomDrawn);assert(zoomExpected.length>0&&equal(await selected(),zoomExpected),`lasso coordinates survive zoom and pan (${(await selected()).length}/${zoomExpected.length})`);
+    await p.locator('#zoom-fit').click();
+    // A late response must not overwrite a manual correction.
+    await p.locator('#editor-zones-toggle').click();
+    let release,arrived;const gate=new Promise(r=>release=r),seen=new Promise(r=>arrived=r);
+    await p.route('**/api/stroke-zones',async route=>{const response=await route.fetch();arrived();await gate;await route.fulfill({response});});
+    await p.locator('#editor-analyze-zones').click();await seen;
+    await p.evaluate(ids=>StudioEditor.select([ids[0]]),ids);await p.locator('#editor-pass-assignment').selectOption('micro');
+    const pinned=await snapshot();release();await p.waitForFunction(()=>!document.querySelector('#editor-analyze-zones').disabled);
+    assert(equal(await snapshot(),pinned),'late analysis cannot overwrite corrected document');await p.unroute('**/api/stroke-zones');
+    // Capture project/SVG download payloads without touching the user's downloads.
+    await p.evaluate(()=>{globalThis.__downloads=[];download=(url,name)=>{__downloads.push(fetch(url).then(r=>r.text()).then(text=>({name,text})));};});
+    await p.locator('#project-name').fill('Prueba de organización');await p.locator('#project-name').blur();await p.evaluate(()=>saveProject());const saved=await p.evaluate(async()=>await Promise.all(__downloads));
+    const project=saved.find(x=>x.name.endsWith('.trazo'));assert(Boolean(project),'new project saved');
+    assert(project.name==='Prueba de organización.trazo','project download follows the project title');
+    await p.evaluate(()=>{__downloads=[];});await p.locator('#editor-export-svg').evaluate(b=>b.click());
+    const exports=await p.evaluate(async()=>await Promise.all(__downloads));
+    const exported=await p.evaluate(text=>[...new DOMParser().parseFromString(text,'image/svg+xml').querySelectorAll('path')].map(n=>n.id),exports[0].text);
+    assert(equal(exported,pinned.strokes.map(s=>s.id)),'SVG export uses the sequence once');
+    await p.evaluate(()=>{globalThis.__zip=null;download=(url,name)=>{__zip=fetch(url).then(r=>r.blob()).then(blob=>new Promise(resolve=>{const reader=new FileReader();reader.onload=()=>resolve({archive:reader.result.split(',')[1],ids:StudioEditor.serialize().document.strokes.map(s=>s.id),viewBox:`0 0 ${state.width} ${state.height}`});reader.readAsDataURL(blob);}));};});
+    await p.locator('#editor-export-zip').evaluate(b=>b.click());await p.waitForFunction(()=>__zip!==null);
+    const archive=await p.evaluate(async()=>await __zip);const archived=await p.request.post('http://127.0.0.1:8769/export',{data:archive});assert(archived.status()===200,'edited ZIP captured for independent verification');
+    await p.evaluate(async text=>{await openProject(new File([text],'round-trip.trazo',{type:'application/json'}));},project.text);
+    await p.waitForFunction(()=>document.querySelector('#status-label').textContent==='Proyecto abierto');
+    assert(equal(await snapshot(),pinned),'new project round trip retains document exactly');
+    await p.locator('[data-editor-mode=mask]').click();await p.locator('[data-editor-tool=add]').click();
+    await p.waitForFunction(()=>StudioEditor.refreshMaskPreview());
+    const maskBox=await p.locator('#editor-mask-canvas').boundingBox();
+    await p.mouse.click(maskBox.x+maskBox.width*.75,maskBox.y+maskBox.height*.25);
+    await p.waitForFunction(()=>StudioEditor.maskEdits().length>0);
+    await p.locator('[data-editor-mode=traces]').click();assert(await p.locator('#editor-analyze-zones').isDisabled(),'pending mask blocks zone analysis');
+    await p.locator('#editor-undo').click();assert(!(await p.locator('#editor-analyze-zones').isDisabled()),'undo pending mask restores zone analysis');
+    // Legacy project contains v1 group and saved versions.
+    const legacy=await(await p.request.get('http://127.0.0.1:8769/legacy.trazo')).text();
+    const old=JSON.parse(legacy),oldOrder=old.editor.document.strokes.map(s=>s.id);
+    old.editor.versions=[{...old.editor,versions:undefined,name:'Legado',result:old.result,options:old.options,colorEditor:old.colorEditor}];
+    await p.evaluate(async text=>{await openProject(new File([text],'legacy.trazo',{type:'application/json'}));},JSON.stringify(old));
+    await p.waitForFunction(n=>StudioEditor.serialize().document.strokes.length===n,oldOrder.length);
+    d=await snapshot();assert(d.version===2&&equal(d.strokes.map(s=>s.id),oldOrder),'legacy project migrates with exact sequence');
+    assert(d.groups.length===old.editor.document.groups.length&&d.groups.every(g=>Array.isArray(g.members)),'legacy memberships migrate');
+    assert(await p.evaluate(()=>StudioEditor.serialize().versions.every(v=>v.document.version===2)),'legacy saved snapshots migrate before resaving');
+    await p.evaluate(ids=>StudioEditor.select(ids),[oldOrder[0],oldOrder[10]]);
+    const groupOrder=(await snapshot()).strokes.map(s=>s.id);await p.locator('.editor-group-choose:not(:disabled)').first().click();await p.keyboard.press('ArrowDown');
+    assert(equal((await snapshot()).strokes.map(s=>s.id),groupOrder),'group keyboard navigation does not reorder');
+    await p.locator('#editor-versions').click();const versions=p.locator('.editor-version');
+    if(await versions.count()){await versions.first().click();assert((await snapshot()).version===2,'legacy saved version migrates');}else await p.locator('#editor-versions-dialog form button').click();
+    // Mobile inspector remains scrollable and canvas page has no horizontal overflow.
+    await p.evaluate(()=>StudioEditor.select([StudioEditor.serialize().document.strokes[0].id]));
+    await p.setViewportSize({width:390,height:844});await p.evaluate(()=>setPanel('right',false));
+    await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+    await p.waitForFunction(()=>document.querySelector('#editor-zones-panel').getBoundingClientRect().width>190);
+    const layout=await p.evaluate(()=>({page:document.documentElement.scrollWidth,width:innerWidth,overflow:getComputedStyle(document.querySelector('.settings-content')).overflowY}));
+    assert(layout.page<=layout.width&&layout.overflow==='auto','mobile inspector and page layout '+JSON.stringify(layout));
+    const panelLayout=await p.evaluate(()=>{const panel=document.querySelector('#editor-zones-panel').getBoundingClientRect(),viewer=document.querySelector('#drop-zone').getBoundingClientRect();return {panel:panel.toJSON(),viewer:viewer.toJSON(),fits:panel.width>190&&panel.right<=viewer.right+1&&panel.bottom<=viewer.bottom+1};});
+    await p.screenshot({path:'C:/0.-REPOSITORIOS-DESARROLLO/0003. EN DESARROLLO/trazoStudio/.worktrees/deterministic-groups/experiments/evidence-studio-editor/grouping-check/zones-mobile.png',fullPage:true});assert(panelLayout.fits,'mobile zone panel stays inside viewer '+JSON.stringify(panelLayout));
+    await p.locator('#editor-zone-assignment').scrollIntoViewIfNeeded();assert(await p.locator('#editor-zone-assignment').isVisible(),'mobile membership controls remain reachable');
+    await p.locator('[data-editor-mode=mask]').click();assert(await p.locator('#editor-zones-panel').isHidden()&&await p.locator('#editor-zones-toggle').isHidden(),'zones hide in mask workspace');
+    await p.locator('[data-editor-mode=color]').click();assert(await p.locator('#editor-zones-panel').isHidden(),'zones hide in color workspace');
+    assert(errors.length===0,'no browser runtime errors');
+    const report={checks,errors,counts:{source:original.length,zones:objects.zones.length,lasso:actual.length}};
+    await p.request.post('http://127.0.0.1:8769/browser-report',{data:report});return report;
+  }catch(error){throw new Error(error.message+'; completed: '+checks.join(' | '));}
+  finally{await p.evaluate(()=>setDirty(false)).catch(()=>{});await p.close();}
+}
