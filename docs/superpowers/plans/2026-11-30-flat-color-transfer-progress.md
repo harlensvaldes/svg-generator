@@ -62,3 +62,13 @@ Las tareas técnicas 1–7 y la demostración reproducible están terminadas en 
 ## Correccion de exportacion
 
 Se reprodujo un bloqueo despues de aplicar color y regenerar: los controles de descarga se calculaban antes de actualizar la revision de color generada. Ahora se sincronizan al terminar. La prueba de navegador descarga el ZIP y comprueba que ambos SVG contienen PNG con alfa visible y se renderizan; pasan las 155 pruebas JavaScript y las 9 de pintado.
+
+## Diagnóstico del pintado aparentemente vacío
+
+El proyecto facilitado del cowboy conserva la referencia y una propuesta de 67 regiones: 41 confirmadas, 13 bloqueadas y 13 pendientes de revisión. No contiene ningún resultado de transferencia aplicado; las capas generadas corresponden todavía al boceto original. Por ello, el SVG de color anterior contenía principalmente blanco. La corrección previa del botón de descarga no resolvía esta causa.
+
+La descarga de pintado ahora muestra qué falta antes de la primera aplicación: proponer, revisar, aplicar color al proyecto o actualizar las capas. Impide descargar el boceto como si fuera la transferencia terminada. Los proyectos sin referencia mantienen su exportación normal; cambiar una referencia conserva la posibilidad de exportar el último color ya aplicado y generado. Deshacer y reabrir recalculan este estado.
+
+Verificación: 158 pruebas JavaScript y las 9 pruebas Python de pintado correctas; sintaxis y `git diff --check` correctos. En Chromium se abrió el archivo proporcionado, se comprobó el aviso de 13 regiones, se bloquearon esas dudas únicamente en la sesión automatizada, se aplicaron las 41 regiones ya confirmadas, se actualizaron las capas y se descargó el ZIP. El SVG de color contiene 334.475 píxeles coloreados visibles tanto en su PNG incrustado como al renderizarlo en Chromium, en un lienzo de 1086 × 1448. No hubo errores de página. El proyecto original no se modificó; estas decisiones de prueba no sustituyen la revisión artística del usuario. La importación y animación en VideoScribe siguen pendientes.
+
+La prueba opcional `tests/browser/paint_export.py` admite `--project` para repetir este flujo con un proyecto local y ahora verifica contenido coloreado además de alfa. Las capturas, el ZIP y el informe de la ejecución local permanecen en la carpeta de evidencia ignorada por Git.

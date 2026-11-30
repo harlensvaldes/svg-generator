@@ -13,6 +13,7 @@ let selectedColorRegions=[], regionSelectionMode=false;
 let colorEditorOpen=false;
 let colorPackageBusy=false;
 let paintPackageBusy=false;
+let paintExportBlocked=false;
 let maskLiveRequest=0, maskLiveTimer=null, maskLiveAbort=null, maskLiveUrl=null;
 let maskZoomOffset={x:0,y:0};
 function toast(message) { const e=$('#toast'); e.textContent=message; e.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>e.classList.remove('show'),6000); }
@@ -451,6 +452,8 @@ async function exportEditedPackage() {
 }
 $('#download-edited-zip').addEventListener('click',exportEditedPackage);
 $('#download-paint-package')?.addEventListener('click',async()=>{
+  const blocker=globalThis.StudioEditor?.paintExportBlocker?.();
+  if(blocker){syncPaintExport();toast(blocker);return;}
   if(paintPackageBusy||!state.file||!state.result?.mask_preview_png||!state.result.files?.['trazos.svg']||$('#download-all').disabled) return;
   if(!animationColorIsReady()) {toast(animationColorUnavailableMessage());return;}
   const file=state.file,result=state.result,sequence=state.sequence,revision=state.revision,name=state.packageName,outer=outerRevision;
@@ -483,14 +486,21 @@ $('#download-paint-package')?.addEventListener('click',async()=>{
     const url=URL.createObjectURL(archive);download(url,`${name}-pintado-por-capas.zip`);setTimeout(()=>URL.revokeObjectURL(url),1000);
     status.textContent='Paquete preparado. Importa primero las líneas y después el color guiado.';
   } catch(error) {if(sequence===state.sequence){status.textContent=error.message||'No se pudo preparar el pintado.';toast(status.textContent);}}
-  finally {paintPackageBusy=false;button.disabled=!state.result?.mask_preview_png||$('#download-all').disabled;}
+  finally {paintPackageBusy=false;syncPaintExport();}
 });
+function syncPaintExport(){
+  const blocker=globalThis.StudioEditor?.paintExportBlocker?.()||'',status=$('#paint-export-status');
+  $('#download-paint-package').disabled=Boolean(blocker)||paintPackageBusy||!state.result?.mask_preview_png||$('#download-all').disabled;
+  if(blocker)status.textContent=blocker;
+  else if(paintExportBlocked)status.textContent=state.result?'Preparado para exportar las capas de pintado.':'Genera las capas para preparar esta exportación.';
+  paintExportBlocked=Boolean(blocker);
+}
 function setOuterExportReady(ready) {
   ready=ready&&!globalThis.StudioEditor?.flatColorPending?.();
   $('#download-all').disabled=!ready;
   $('#save-project').disabled=!state.file;
   const button=$('#download-strokes'); if(button) button.disabled=!ready;
-  $('#download-paint-package').disabled=!ready||paintPackageBusy||!state.result?.mask_preview_png;
+  syncPaintExport();
   colorGroupsReady(true);
 }
 function renderOuterPreview() {

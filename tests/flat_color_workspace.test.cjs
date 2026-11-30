@@ -22,6 +22,33 @@ function fixture(overrides={}){
   function confirm(){model.confirmAutomatic();model.decision({region_id:'r000002',color:'#000000',status:'confirmed'});}
   return {model,source,ref,changes,events,requests,makeProposal,proposed,confirm};
 }
+
+test('el pintado distingue revisión, aplicación y regeneración sin bloquear el último aplicado',async()=>{
+  const f=fixture();await f.model.reset(f.source);
+  assert.equal(f.model.paintExportBlocker(),'');
+  await f.model.setReference(f.ref);
+  assert.match(f.model.paintExportBlocker(),/Proponer colores/);
+  await f.model.analyze();
+  assert.match(f.model.paintExportBlocker(),/2 regiones por revisar/);
+  f.model.confirmAutomatic();
+  assert.match(f.model.paintExportBlocker(),/1 región por revisar/);
+  f.confirm();
+  assert.match(f.model.paintExportBlocker(),/Aplicar color al proyecto/);
+  const reviewed=f.model.getSnapshot();
+  await f.model.apply();
+  assert.match(f.model.paintExportBlocker(),/Actualiza las capas/);
+  f.model.generated();
+  const generated=f.model.getSnapshot();
+  assert.equal(f.model.paintExportBlocker(),'');
+  await f.model.setReference(image('otra referencia'));
+  assert.equal(f.model.paintExportBlocker(),'');
+  f.model.restoreSnapshot(reviewed);
+  assert.match(f.model.paintExportBlocker(),/Aplicar color al proyecto/);
+  f.model.restoreSnapshot(generated);
+  assert.equal(f.model.paintExportBlocker(),'');
+  const reopened=fixture();await reopened.model.restore(await f.model.serialize(),f.source);
+  assert.equal(reopened.model.paintExportBlocker(),'');
+});
 test('el mapa RGB de 24 bits conserva la identidad, incluido cero protegido',()=>{assert.equal(W.decodeRegionId([0,0,0]),0);assert.equal(W.decodeRegionId([0,1,0]),256);assert.equal(W.decodeRegionId([0,255,255]),65535);});
 test('reset publica una revisión limpia inmediatamente y cargar referencia espera su hash',async()=>{
   const hashed=deferred(),f=fixture({digest:async file=>file.name==='boceto.png'?hashed.promise:sha(file)});const resetting=f.model.reset(f.source),empty=f.model.getSnapshot();assert.deepEqual(Object.keys(empty),['id']);

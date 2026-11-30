@@ -126,9 +126,10 @@
   }
   flatWorkspace=FlatColorWorkspace.mount(inspector,{artboard,viewer:zone,sketch:()=>state.file,dimensions:()=>({width:state.width,height:state.height}),canInteract:()=>!$('#processing-dialog').open,
     toast,changed:(label,snapshot)=>{const next=E.clone(doc());next.flatColorSnapshot=snapshot;change(label,next);},
-    applied:flatSourceChanged});
+    applied:flatSourceChanged,updated:syncPaintExport});
   function processingSourceFile(){return flatWorkspace?.processingFile()||state.file;}
   function flatColorPending(){return Boolean(flatWorkspace?.isPending());}
+  function paintExportBlocker(){return flatWorkspace?.paintExportBlocker()||'';}
   function syncFlatSnapshot(){if(flatWorkspace&&doc().flatColorSnapshot?.id!==flatWorkspace.getSnapshot()?.id)flatWorkspace.restoreSnapshot(doc().flatColorSnapshot);}
   async function restoreFlatColor(saved,file){const source=file||state.file;await flatReady;if(source!==state.file)return false;return flatWorkspace.restore(saved,source);}
   async function validateFlatColorProject(project,file,dimensions){
@@ -294,6 +295,7 @@
     if(!busy)$('#generate span').textContent=state.result?'Actualizar trazado':'Generar capas';
     for(const b of tools.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.editorTool===tool));
     workspace.renderControls();
+    syncPaintExport();
     if(flatColorPending()){for(const id of ['download-all','download-edited-svg','download-edited-png','download-edited-zip','download-original-png','download-paint-package','editor-export-svg','editor-export-zip','editor-export-inkscape','editor-export-animation'])$(`#${id}`).disabled=true;}
   }
   function setMode(next){
@@ -478,7 +480,7 @@
   document.addEventListener('click',event=>{for(const menu of $$('.editor-menu'))if(!menu.contains(event.target))menu.open=false;});
   function refreshStrokes(){lastSvg='';render();if(activeView()==='animation')playAnimation();}
   function setOuterWidth(width){const next=E.clone(doc());for(const stroke of next.strokes)if(stroke.outer)stroke.width=width;change('Cambiar grosor exterior',next);}
-  window.StudioEditor={processingSourceFile,flatColorPending,serializeFlatColor:()=>flatWorkspace.serialize(),restoreFlatColor,validateFlatColorProject,flatColorBusy:()=>flatWorkspace.busy(),dockedInspector:true,localMaskPreview:true,refreshMaskPreview,loaded,generated,changedView,maskPreview,layersChanged:syncVisibility,svg,serialize,restore,validateProject:validateEditor,validateResult,refreshStrokes,setOuterWidth,maskEdits:()=>E.clone(doc().maskEdits),hasStrokes:()=>Boolean(doc().strokes.length),geometry:workspace.geometry,analyzeGroups:workspace.analyze,beginGeneration:()=>{flatWorkspace.cancel();workspace.reset();pendingVersion=state.result?captureVersion():null;},select,setMode};
+  window.StudioEditor={processingSourceFile,flatColorPending,paintExportBlocker,serializeFlatColor:()=>flatWorkspace.serialize(),restoreFlatColor,validateFlatColorProject,flatColorBusy:()=>flatWorkspace.busy(),dockedInspector:true,localMaskPreview:true,refreshMaskPreview,loaded,generated,changedView,maskPreview,layersChanged:syncVisibility,svg,serialize,restore,validateProject:validateEditor,validateResult,refreshStrokes,setOuterWidth,maskEdits:()=>E.clone(doc().maskEdits),hasStrokes:()=>Boolean(doc().strokes.length),geometry:workspace.geometry,analyzeGroups:workspace.analyze,beginGeneration:()=>{flatWorkspace.cancel();workspace.reset();pendingVersion=state.result?captureVersion():null;},select,setMode};
   document.body.classList.add('manual-studio');brushCursor.hidden=true;
   if(state.file){loaded();if(state.result)generated(state.result);}else{syncStatus();syncVisibility();}
 })();

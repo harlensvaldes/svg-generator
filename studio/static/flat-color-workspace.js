@@ -112,6 +112,13 @@
     function sourceRevision(){return record()?.sourceKey||null;}
     function generated(){if(!record())return;write(expanded(),{generatedKey:sourceRevision()});}
     function isPending(){const r=record();return Boolean(r&&(r.appliedId||r.generatedKey)&&r.sourceKey!==r.generatedKey);}
+    function paintExportBlocker(){
+      if(isPending())return 'Actualiza las capas para exportar el color aplicado.';
+      const r=record();if(!r?.referenceId||r.appliedId)return '';
+      if(!r.state.proposalId)return 'La referencia todavía no se ha aplicado. Pulsa «Proponer colores», revisa las regiones y aplica el color al proyecto.';
+      const count=Object.values(r.state.decisions).filter(d=>!['confirmed','locked'].includes(d.status)).length;
+      return count?`La transferencia todavía no se ha aplicado: ${count} ${count===1?'región por revisar':'regiones por revisar'}. Confirma un color o bloquea cada región pendiente y pulsa «Aplicar color al proyecto».`:'Revisión terminada. Pulsa «Aplicar color al proyecto» y actualiza las capas antes de exportar el pintado.';
+    }
     async function serialize(){await ready;const stored={version:1,sketchHash,current,clean,records:copy(records),proposals:copy(proposals),assets:{}},storedAssets={...assets};for(const [key,a] of Object.entries(storedAssets))stored.assets[key]={kind:a.kind,name:a.name,type:a.type,sha256:a.sha256,width:a.width,height:a.height,base64:await encode(a.file),...(a.kind==='applied'?{resultHash:a.resultHash,sourceHash:a.sourceHash}:{})};return stored;}
     async function prepare(saved,file,dims){
       if(!saved||saved.version!==1||!hash(saved.sketchHash)||!saved.records||!saved.proposals||!saved.assets||Object.keys(saved.records).length>10000||Object.keys(saved.assets).length>4096||!Object.hasOwn(saved.records,saved.current)||!Object.hasOwn(saved.records,saved.clean))error('El proyecto de color no es válido.');
@@ -139,7 +146,7 @@
     }
     async function validate(saved,file,dims){const decoded=await prepare(saved,file,dims);Object.values(decoded).forEach(a=>a.bitmap.close?.());return true;}
     async function restore(saved,file=sketch){if(saved==null){await reset(file);return true;}const dims=config.dimensions?.()||dimensions,ticket=serial;const decoded=await prepare(saved,file,dims);if(ticket!==serial){Object.values(decoded).forEach(a=>a.bitmap.close?.());return false;}const before=record()?.appliedId;cancel();Object.values(assets).forEach(a=>a.bitmap.close?.());records=copy(saved.records);proposals=Object.fromEntries(Object.entries(saved.proposals).map(([key,p])=>[key,freeze(copy(p))]));assets=decoded;current=saved.current;clean=saved.clean;sketch=file;sketchHash=saved.sketchHash;dimensions=dims;ready=Promise.resolve();emit();appliedChanged(before);return true;}
-    return {reset,setReference,changeOptions,barriers,decision,confirmAutomatic,analyze:()=>request('analyze'),apply:()=>request('render'),export:()=>request('export'),cancel,busy:()=>pending,getSnapshot,restoreSnapshot,hasSnapshot,serialize,restore,validate,processingFile,sourceRevision,generated,isPending,state:expanded,record:()=>copy(record()),asset:key=>assets[key]||null,dimensions:()=>({...dimensions})};
+    return {reset,setReference,changeOptions,barriers,decision,confirmAutomatic,analyze:()=>request('analyze'),apply:()=>request('render'),export:()=>request('export'),cancel,busy:()=>pending,getSnapshot,restoreSnapshot,hasSnapshot,serialize,restore,validate,processingFile,sourceRevision,generated,isPending,paintExportBlocker,state:expanded,record:()=>copy(record()),asset:key=>assets[key]||null,dimensions:()=>({...dimensions})};
   }
   async function validate(saved,sketchFile,dimensions){return createWorkspaceModel({fetcher:()=>{},dimensions:()=>dimensions}).validate(saved,sketchFile,dimensions);}
   function mount(host,callbacks={}){
@@ -153,7 +160,7 @@
     const $=key=>panel.querySelector(`[data-fc="${key}"]`)||reviewer.querySelector(`[data-fc="${key}"]`);
     let visible=false,reviewOpen=false,selected=null,tool='select',line=null,map=null,mapKey=null,sketchBitmap=null,sketchUrl=null,referenceUrl=null,referenceKey=null,preview=null,paintTicket=0,listLimit=100,tinyLimit=100;
     const saveBlob=blob=>{const url=URL.createObjectURL(blob),a=el('a',{href:url,download:'colores-planos.zip'});a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
-    const model=createWorkspaceModel({dimensions:callbacks.dimensions,canInteract:callbacks.canInteract,onChange:callbacks.changed,onApplied:callbacks.applied,onUpdate:()=>render(),onExport:saveBlob});
+    const model=createWorkspaceModel({dimensions:callbacks.dimensions,canInteract:callbacks.canInteract,onChange:callbacks.changed,onApplied:callbacks.applied,onUpdate:()=>{render();callbacks.updated?.();},onExport:saveBlob});
     const run=fn=>async(...args)=>{try{await fn(...args);}catch(e){callbacks.toast?.(e.message||'No se pudo completar la transferencia de color.');}};
     function visibility(){panel.hidden=!visible;layer.hidden=!(visible&&reviewOpen&&sketchBitmap);reviewer.hidden=!(visible&&reviewOpen);$('open').setAttribute('aria-expanded',String(reviewOpen));if(visible&&reviewOpen)draw();}
     function setVisible(value){visible=Boolean(value);visibility();}
