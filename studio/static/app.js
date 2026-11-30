@@ -635,6 +635,8 @@ function showResults(data) {
     }
     $('.settings-bottom').prepend(downloads); $('#status-label').textContent='Capas generadas'; $('#footer-text').textContent=`${data.paths} trazos · ${data.width} × ${data.height} px`; setView('result');
     globalThis.StudioEditor?.generated(data);
+    setOuterExportReady(true);
+    $('#download-original-png').disabled=!state.urls.colorPng;
 }
 ['#open-top','#open-rail','#open-side','#source-card'].forEach(s=>$(s).addEventListener('click',()=>input.click()));
 input.addEventListener('change',()=>{const file=input.files[0];input.value='';if(file&&confirmReplace()) loadFile(file);}); $('#generate').addEventListener('click',generate);

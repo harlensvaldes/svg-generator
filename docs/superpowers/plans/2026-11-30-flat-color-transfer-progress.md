@@ -58,3 +58,7 @@ Mediciones locales del motor con validación y repetición: el par real de 1254 
 Las [capturas y el resumen del navegador](../../../experiments/boceto-a-color/evidence-flat-v1/browser/) incluyen SHA-256 y comandos de reproducción. En pantallas estrechas la tarjeta de revisión tiene desplazamiento interno y ocupa parte del dibujo; se puede cerrar y reabrir sin perder decisiones. La comparación se cierra al volver al flujo normal de Color.
 
 Las tareas técnicas 1–7 y la demostración reproducible están terminadas en `feat/flat-color-transfer` (integración `3d53119`, conservación de ajustes de tinta `275b358`). Sigue pendiente la evaluación artística humana de los colores dudosos y de los halos/ruido ya observados. Se distingue de las pruebas técnicas; no se presenta la ilustración real como resultado final aprobado. No se ha integrado esta rama en `main` ni publicado.
+
+## Correccion de exportacion
+
+Se reprodujo un bloqueo despues de aplicar color y regenerar: los controles de descarga se calculaban antes de actualizar la revision de color generada. Ahora se sincronizan al terminar. La prueba de navegador descarga el ZIP y comprueba que ambos SVG contienen PNG con alfa visible y se renderizan; pasan las 155 pruebas JavaScript y las 9 de pintado.
