@@ -18,6 +18,14 @@ test('la fuente derivada conserva el archivo original y permite volver a él',()
   context.flatWorkspace.processingFile=()=>null;assert.equal(context.processingSourceFile(),file);
 });
 
+test('aplicar color invalida previsualizaciones sin cambiar la selección de tinta',()=>{
+  const inkMode={value:'all'},calls=[],context=vm.createContext({$:()=>inkMode,
+    state:{file:{}},processingSourceFile:()=>({}),maskImageRequest:0,localMask:{},maskLoaded:true,maskBaseFile:{},colorGroupsRequest:0,colorGroupsBusy:true,
+    colorGroupsAbort:{abort(){calls.push('abort');}},cancelLiveMask(){calls.push('mask');},setOuterExportReady(){},colorGroupsReady(){},syncStatus(){},syncVisibility(){},activeView:()=>'result'});
+  vm.runInContext(source.slice(source.indexOf('  function flatSourceChanged('),source.indexOf('  flatWorkspace=FlatColorWorkspace.mount(')),context);
+  context.flatSourceChanged();assert.equal(inkMode.value,'all');assert.equal(context.maskLoaded,false);assert.equal(context.colorGroupsBusy,false);assert.deepEqual(calls,['mask','abort']);
+});
+
 test('los proyectos anteriores abren sin transferencia y se rechazan revisiones huérfanas',async()=>{
   const {context,file}=fixture();await context.validateFlatColorProject({},file,{width:64,height:64});
   for(const editor of [{document:{flatColorSnapshot:{id:'missing'}},versions:[]},{document:{},versions:[{document:{flatColorSnapshot:{id:'missing'}}}]}]){

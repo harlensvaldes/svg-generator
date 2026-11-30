@@ -120,7 +120,6 @@
     token:()=>`${state.sequence}:${state.revision}`,file:()=>state.file,result:()=>state.result,processing:()=>$('#processing-dialog').open,
     pending:()=>maskPending()||Boolean(state.result&&appliedOptions&&optionsKey()!==appliedOptions)});
   function flatSourceChanged(){
-    if(processingSourceFile()!==state.file){$('#ink-mode').value='magenta';}
     maskImageRequest++;localMask=null;maskLoaded=false;maskBaseFile=null;cancelLiveMask();colorGroupsRequest++;colorGroupsAbort?.abort();colorGroupsBusy=false;
     setOuterExportReady(true);colorGroupsReady(true);syncStatus();syncVisibility();
     if(activeView()==='mask')scheduleLiveMask();
