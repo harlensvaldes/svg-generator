@@ -156,6 +156,8 @@
       if(!$('#editor-show-zones').checked||o.mode()!=='traces'||!o.interactive())return;
       const doc=o.document();if(!doc.zoneGrid)return;
       const group=document.createElementNS(ns,'g');group.setAttribute('class','editor-zone-overlay');group.setAttribute('pointer-events','none');
+      // Zone tint is a viewing aid; never inherit the icon SVG stroke from the interface.
+      group.setAttribute('stroke','none');
       doc.zones.forEach(zone=>{if(!zone.path)return;const path=document.createElementNS(ns,'path');path.setAttribute('d',zone.path);path.setAttribute('transform',`scale(${doc.width/doc.zoneGrid.width} ${doc.height/doc.zoneGrid.height})`);path.setAttribute('fill',zoneColor(zone.id));path.setAttribute('fill-opacity','.14');path.setAttribute('fill-rule','evenodd');group.append(path);});o.surface.prepend(group);
     }
     return {renderControls,renderOverlay,geometry,analyze,reset,cancelLasso:lasso.cancel,isLassoActive:lasso.isActive};

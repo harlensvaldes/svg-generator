@@ -6,6 +6,18 @@ Para aprender las herramientas con una figura concreta, sigue el [tutorial ilust
 
 **Guardar proyecto** descarga un `.trazo` con el nombre de la cabecera, también si todavía no has generado capas. Puedes cambiarlo allí antes de guardar. El archivo conserva el nombre original de la imagen en su interior.
 
+## Tema claro y oscuro
+
+En la cabecera, usa **Claro / Oscuro** para cambiar la apariencia del estudio. En pantallas pequeñas verás los iconos de sol y luna; sus nombres aparecen al mantener el puntero encima. Con el teclado, enfoca el selector con Tab y cambia de tema con las flechas.
+
+La primera vez, trazoStudio sigue el tema de tu sistema y sus cambios. Una elección explícita se recuerda en este navegador y tiene prioridad sobre el sistema. Si el navegador impide guardar preferencias, puedes cambiar igualmente el tema durante la sesión. Esta preferencia es independiente de los archivos `.trazo` y del historial de edición.
+
+El tema claro usa una mesa marfil y paneles blancos; el oscuro usa superficies petróleo. Ambos comparten acciones naranjas con texto petróleo. El dibujo, la transparencia, los colores de las zonas y los archivos exportados conservan sus colores propios.
+
+![Tema claro: mesa marfil, paneles blancos y zonas junto al dibujo](assets/identidad/tema-claro.png)
+
+![Tema oscuro: paneles petróleo y la misma secuencia de trazos](assets/identidad/tema-oscuro.png)
+
 ## Corregir la tinta y ordenar el dibujo
 
 1. En **Máscara**, elige el tipo de tinta y revisa la detección. **Añadir tinta** y **Quitar tinta**, en la barra junto al lienzo, modifican solo la selección de tinta. Al activar cualquiera de las dos, ajusta **Tamaño** sobre el lienzo con el deslizador o el campo numérico, de **1 a 256 px** del original. El pincel y la goma comparten el tamaño elegido; el control sigue disponible con el panel lateral cerrado. Una pincelada completa cuenta como una acción de historial.
@@ -35,7 +47,7 @@ Activa **Ver zonas** para inspeccionar la propuesta. En ese mismo panel, selecci
 
 En la barra derecha eliges la política de orden:
 
-Antes de aplicarla, puedes **arrastrar las zonas desde el asa de puntos** para ordenar su lista, o enfocar el nombre y usar **Alt + ↑/↓**. Se insertan antes o después de la fila indicada por la marca lila. El movimiento conserva miembros, colores y la secuencia actual; pulsa **Por objeto** para que los trazos sigan el nuevo orden de zonas. Puedes deshacerlo y el orden se conserva al guardar o recalcular zonas del mismo resultado.
+Antes de aplicarla, puedes **arrastrar las zonas desde el asa de puntos** para ordenar su lista, o enfocar el nombre y usar **Alt + ↑/↓**. Se insertan antes o después de la fila indicada por la marca de inserción. El movimiento conserva miembros, colores y la secuencia actual; pulsa **Por objeto** para que los trazos sigan el nuevo orden de zonas. Puedes deshacerlo y el orden se conserva al guardar o recalcular zonas del mismo resultado.
 
 - **Manual:** recupera la última secuencia manual.
 - **Por objeto:** termina cada zona, con sus trazos principales antes de los detalles.

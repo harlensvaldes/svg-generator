@@ -124,7 +124,7 @@
     screen.setAttribute('viewBox',`0 0 ${doc().width} ${doc().height}`);screen.replaceChildren();
     const geometry=svgNode('g'),hits=svgNode('g');screen.append(geometry,hits);
     for(const s of doc().strokes){
-      const line=svgNode('path',{d:s.d,fill:'none',stroke:selected.has(s.id)?'#a779df':($('#highlight-outer').checked&&s.outer?'#d777ba':s.color),'stroke-width':s.width,'stroke-linecap':'round','stroke-linejoin':'round','data-drawing-id':s.id});
+      const line=svgNode('path',{d:s.d,fill:'none',stroke:selected.has(s.id)?'var(--ui-canvas-selection)':($('#highlight-outer').checked&&s.outer?'#d777ba':s.color),'stroke-width':s.width,'stroke-linecap':'round','stroke-linejoin':'round','data-drawing-id':s.id});
       geometry.append(line);
       const hit=svgNode('path',{d:s.d,fill:'none',stroke:'transparent','stroke-width':Math.max(s.width,10*doc().width/Math.max(1,artboard.getBoundingClientRect().width)),'pointer-events':'stroke','data-stroke-id':s.id});
       hits.append(hit);
@@ -132,9 +132,9 @@
       if(selected.has(s.id)){
         const length=line.getTotalLength(),a=line.getPointAtLength(0),b=line.getPointAtLength(length),near=line.getPointAtLength(Math.max(0,length-2));
         const radius=Math.max(2,doc().width/Math.max(1,artboard.getBoundingClientRect().width)*3);
-        geometry.append(svgNode('circle',{cx:a.x,cy:a.y,r:radius,fill:'#a779df',stroke:'white','stroke-width':radius/3}));
+        geometry.append(svgNode('circle',{cx:a.x,cy:a.y,r:radius,fill:'var(--ui-canvas-selection)',stroke:'white','stroke-width':radius/3}));
         const angle=Math.atan2(b.y-near.y,b.x-near.x),r=radius*2;
-        geometry.append(svgNode('path',{d:`M ${b.x} ${b.y} L ${b.x-r*Math.cos(angle-.5)} ${b.y-r*Math.sin(angle-.5)} L ${b.x-r*Math.cos(angle+.5)} ${b.y-r*Math.sin(angle+.5)} Z`,fill:'#a779df'}));
+        geometry.append(svgNode('path',{d:`M ${b.x} ${b.y} L ${b.x-r*Math.cos(angle-.5)} ${b.y-r*Math.sin(angle-.5)} L ${b.x-r*Math.cos(angle+.5)} ${b.y-r*Math.sin(angle+.5)} Z`,fill:'var(--ui-canvas-selection)'}));
       }
     }
     if(state.result&&doc().strokes.length){

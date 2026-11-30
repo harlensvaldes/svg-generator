@@ -1,0 +1,137 @@
+/* Interface colors are independent of artwork, masks and zone colors. */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ui-bg: #F5F3EE;
+  --ui-panel: #FFFFFF;
+  --ui-surface: #F5F3EE;
+  --ui-surface-hover: #EAECE7;
+  --ui-overlay: #FFFFFFF5;
+  --ui-text: #142C35;
+  --ui-muted: #52656D;
+  --ui-border: #CDD4D3;
+  --ui-control-border: #75878E;
+  --ui-selected-bg: #FCE9D8;
+  --ui-selected-text: #142C35;
+  --ui-selection-border: #142C35;
+  --ui-focus: #142C35;
+  --ui-accent-ink: #142C35;
+  --ui-warning: #875011;
+  --ui-warning-bg: #FFF0D8;
+  --ui-warning-border: #9B691F;
+  --ui-success: #32674A;
+  --ui-danger: #A92F35;
+  --ui-scrollbar: #75878E;
+  --ui-toggle-off: #667982;
+  --ui-grid: #142C3514;
+  --ui-shadow: #142C3526;
+  --ui-backdrop: #0F202770;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ui-bg: #0F2027;
+  --ui-panel: #142C35;
+  --ui-surface: #1C3741;
+  --ui-surface-hover: #294751;
+  --ui-overlay: #142C35F5;
+  --ui-text: #F5F3EE;
+  --ui-muted: #B1C0C5;
+  --ui-border: #39515A;
+  --ui-control-border: #66818C;
+  --ui-selected-bg: #403D31;
+  --ui-selected-text: #F5F3EE;
+  --ui-selection-border: #F28C35;
+  --ui-focus: #F28C35;
+  --ui-accent-ink: #F28C35;
+  --ui-warning: #FFCF8D;
+  --ui-warning-bg: #3B3020;
+  --ui-warning-border: #BC8C4E;
+  --ui-success: #A8D9B8;
+  --ui-danger: #FFB5AC;
+  --ui-scrollbar: #66818C;
+  --ui-toggle-off: #52656D;
+  --ui-grid: #FFFFFF09;
+  --ui-shadow: #00000066;
+  --ui-backdrop: #071219BF;
+}
+
+:root {
+  --ui-accent: #F28C35;
+  --ui-accent-hover: #E57D25;
+  --ui-on-accent: #142C35;
+  --ui-canvas-selection: #A85815;
+  --bg: var(--ui-bg);
+  --panel: var(--ui-panel);
+  --surface: var(--ui-surface);
+  --line: var(--ui-border);
+  --muted: var(--ui-muted);
+  --text: var(--ui-text);
+  --purple: var(--ui-accent-ink);
+}
+
+html { background: var(--ui-bg); }
+::selection { background: var(--ui-selected-bg); color: var(--ui-selected-text); }
+
+/* The supplied logo keeps its original colors on a white plate. */
+.brand .brand-logo {
+  display: block;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  background: #FFFFFF;
+  border-radius: 6px;
+}
+.brand .brand-name {
+  color: var(--ui-text);
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -.5px;
+  white-space: nowrap;
+}
+.theme-switch {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+  align-items: center;
+  padding: 3px;
+  border: 1px solid var(--ui-control-border);
+  border-radius: 7px;
+  background: var(--ui-panel);
+}
+.theme-switch .theme-choice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 32px;
+  min-height: 30px;
+  padding: 5px 7px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ui-muted);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+.theme-switch .theme-choice:hover { background: var(--ui-surface-hover); color: var(--ui-text); }
+.theme-switch .theme-choice[aria-pressed="true"] {
+  border-color: var(--ui-selection-border);
+  background: var(--ui-selected-bg);
+  color: var(--ui-selected-text);
+}
+.theme-switch .theme-choice svg { flex: none; width: 16px; height: 16px; }
+.theme-switch .theme-choice:focus-visible { outline: 2px solid var(--ui-focus); outline-offset: 2px; }
+@media (max-width: 1150px) {
+  .theme-choice-label { display: none; }
+}
+@media (max-width: 600px) {
+  .brand .brand-logo { width: 32px; height: 32px; border-radius: 4px; }
+  .brand .brand-name { display: none; }
+  .theme-switch { gap: 1px; padding: 2px; border-radius: 5px; }
+  .theme-switch .theme-choice { min-width: 27px; min-height: 28px; padding: 5px; }
+  .theme-switch .theme-choice svg { width: 15px; height: 15px; }
+}

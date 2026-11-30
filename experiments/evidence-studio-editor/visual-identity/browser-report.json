@@ -1,0 +1,141 @@
+﻿{
+  "checks": [
+    {
+      "name": "first use follows a dark system",
+      "pass": true
+    },
+    {
+      "name": "the dark panel uses the approved petroleum",
+      "pass": true
+    },
+    {
+      "name": "system changes are followed before an explicit choice",
+      "pass": true
+    },
+    {
+      "name": "following the system does not persist an explicit choice",
+      "pass": true
+    },
+    {
+      "name": "keyboard selects dark and moves focus",
+      "pass": true
+    },
+    {
+      "name": "an explicit choice overrides subsequent system changes",
+      "pass": true
+    },
+    {
+      "name": "the explicit theme survives reload",
+      "pass": true
+    },
+    {
+      "name": "light mesa uses the supplied ivory",
+      "pass": true
+    },
+    {
+      "name": "the official logo is decoded",
+      "pass": true
+    },
+    {
+      "name": "active generation tab has a contrasting indicator in light theme",
+      "pass": true
+    },
+    {
+      "name": "zone overlays show translucent color without inherited outlines in light theme",
+      "pass": true
+    },
+    {
+      "name": "active generation tab has a contrasting indicator in dark theme",
+      "pass": true
+    },
+    {
+      "name": "zone overlays show translucent color without inherited outlines in dark theme",
+      "pass": true
+    },
+    {
+      "name": "selected stroke uses a theme-independent canvas selection token",
+      "pass": true
+    },
+    {
+      "name": "changing theme preserves the document, selection, zoom, dirty state and exported bytes",
+      "pass": true
+    },
+    {
+      "name": "SVG export contains artwork colors and no interface tokens",
+      "pass": true
+    },
+    {
+      "name": "zone colors remain distinct",
+      "pass": true
+    },
+    {
+      "name": "versions dialog follows dark surfaces",
+      "pass": true
+    },
+    {
+      "name": "mask brush controls remain available after theme change",
+      "pass": true
+    },
+    {
+      "name": "mobile header reserves visible space for the official logo",
+      "pass": true
+    },
+    {
+      "name": "mobile header keeps controls inside the viewport",
+      "pass": true
+    },
+    {
+      "name": "header retains branding and controls without horizontal overflow at 320px",
+      "pass": true
+    },
+    {
+      "name": "header retains branding and controls without horizontal overflow at 375px",
+      "pass": true
+    },
+    {
+      "name": "header retains branding and controls without horizontal overflow at 600px",
+      "pass": true
+    },
+    {
+      "name": "header retains branding and controls without horizontal overflow at 601px",
+      "pass": true
+    },
+    {
+      "name": "header retains branding and controls without horizontal overflow at 768px",
+      "pass": true
+    },
+    {
+      "name": "header retains branding and controls without horizontal overflow at 801px",
+      "pass": true
+    },
+    {
+      "name": "header retains branding and controls without horizontal overflow at 810px",
+      "pass": true
+    },
+    {
+      "name": "header retains branding and controls without horizontal overflow at 1024px",
+      "pass": true
+    },
+    {
+      "name": "header retains branding and controls without horizontal overflow at 1280px",
+      "pass": true
+    },
+    {
+      "name": "a malformed stored preference falls back to the system",
+      "pass": true
+    },
+    {
+      "name": "the real application starts when localStorage access is denied",
+      "pass": true
+    },
+    {
+      "name": "theme selection still works with blocked browser storage",
+      "pass": true
+    },
+    {
+      "name": "browser execution has no uncaught errors",
+      "pass": true
+    }
+  ],
+  "errors": []
+}

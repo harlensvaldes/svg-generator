@@ -2,10 +2,12 @@
 <html lang="es">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <script src="/static/studio-theme.js?v=1"></script>
   <title>Trazo Studio — tu dibujo, en movimiento</title>
-  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
-  <link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/extras.css?v=20261129-region-selection-2">
-  <link rel="stylesheet" href="/static/studio-editor.css?v=7">
+  <link rel="icon" type="image/svg+xml" href="/static/brand/logo-symbol.svg">
+  <link rel="stylesheet" href="/static/theme.css?v=1">
+  <link rel="stylesheet" href="/static/style.css?v=20261130-identity"><link rel="stylesheet" href="/static/extras.css?v=20261130-identity">
+  <link rel="stylesheet" href="/static/studio-editor.css?v=20261130-identity">
 </head>
 <body>
 <svg class="icons" xmlns="http://www.w3.org/2000/svg">
@@ -22,11 +24,13 @@
  <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z"/></symbol>
  <symbol id="i-brand" viewBox="0 0 24 24"><path d="M3 19c1.5 1.2 3.2 1.3 4.7.2l4.3-3.1"/><path d="m12 16 1-4 6.1-6.1 3 3L16 15l-4 1Z"/><path d="m17.5 7.5 3 3"/></symbol>
  <symbol id="i-focus" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+ <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.8 13A9 9 0 0 1 11 3.2 9 9 0 1 0 20.8 13Z"/></symbol>
 </svg>
 <header class="topbar">
- <div class="brand"><div class="brand-mark"><svg aria-hidden="true"><use href="#i-brand"/></svg></div><div><strong>trazo<span>studio</span></strong><small>EL ESTUDIO DE TU DIBUJO</small></div></div>
+ <div class="brand"><img class="brand-logo" src="/static/brand/logo-symbol.svg" alt="trazoStudio" width="42" height="42"><span class="brand-name" aria-hidden="true">trazoStudio</span></div>
  <div class="top-divider"></div><div class="project"><span>ESPACIO DE TRABAJO</span><strong id="project-name">Sin título</strong></div>
- <div class="top-actions"><span class="local-label"><span></span> Estudio local</span><button class="button ghost" id="focus-mode" type="button" title="Modo enfoque (F)" aria-label="Modo enfoque (F)" aria-pressed="false"><svg><use href="#i-focus"/></svg>Modo enfoque</button><button class="button ghost" id="open-top"><svg><use href="#i-upload"/></svg>Abrir imagen</button><button class="button export" id="download-all" disabled><svg><use href="#i-download"/></svg>Exportar capas originales</button></div>
+ <div class="top-actions"><span class="local-label"><span></span> Estudio local</span><div class="theme-switch" role="group" aria-label="Tema de la interfaz"><button type="button" class="theme-choice" data-theme-choice="light" aria-label="Tema claro" aria-pressed="false" title="Tema claro"><svg aria-hidden="true"><use href="#i-sun"/></svg><span class="theme-choice-label">Claro</span></button><button type="button" class="theme-choice" data-theme-choice="dark" aria-label="Tema oscuro" aria-pressed="false" title="Tema oscuro"><svg aria-hidden="true"><use href="#i-moon"/></svg><span class="theme-choice-label">Oscuro</span></button></div><button class="button ghost" id="focus-mode" type="button" title="Modo enfoque (F)" aria-label="Modo enfoque (F)" aria-pressed="false"><svg><use href="#i-focus"/></svg>Modo enfoque</button><button class="button ghost" id="open-top"><svg><use href="#i-upload"/></svg>Abrir imagen</button><button class="button export" id="download-all" disabled><svg><use href="#i-download"/></svg>Exportar capas originales</button></div>
 </header>
 <main class="workspace">
  <aside class="rail" aria-label="Herramientas"><button class="rail-button active" title="Estudio" aria-label="Estudio"><svg><use href="#i-layers"/></svg></button><button class="rail-button" id="open-rail" title="Abrir imagen" aria-label="Abrir imagen"><svg><use href="#i-image"/></svg></button><div class="rail-bottom"><span class="rail-dot">?</span></div></aside>
@@ -144,9 +148,9 @@
 <script src="/static/editor-document.js?v=3" defer></script>
 <script src="/static/stroke-selection.js?v=1" defer></script>
 <script src="/static/stroke-lasso.js?v=1" defer></script>
-<script src="/static/stroke-workspace.js?v=4" defer></script>
+<script src="/static/stroke-workspace.js?v=5" defer></script>
 <script src="/static/mask-raster.js?v=2" defer></script>
 <script src="/static/app.js?v=20261130-project-name-3" defer></script>
-<script src="/static/studio-editor.js?v=11" defer></script>
+<script src="/static/studio-editor.js?v=20261130-identity" defer></script>
 <script src="/static/animation-export.js?v=6" defer></script>
 </body></html>
