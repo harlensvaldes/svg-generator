@@ -12,16 +12,49 @@
 - Ejecucion local del probe: 0,935 s y 90 084 228 bytes de pico medido por tracemalloc para el par real; 1,183 s y 220 660 036 bytes para un caso sintetico de 2000 x 2000. Son mediciones del probe, no limites ni garantias del motor futuro; tracemalloc no sustituye memoria RSS del proceso.
 - Mapas y superposicion generados en `experiments/evidence-studio-editor/flat-color-probe/`, ignorados por Git. Los originales permanecen intactos.
 
-## Estado
+## Regiones y propuestas — estado intermedio
 
 La base de regiones conserva los componentes sin pixeles editables, protege la tinta magenta y valida barreras y limites. Pasan 12 pruebas sinteticas de regiones; se debe seguir probando la funcion durante su integracion y verificar en particular el diagnostico individual de barreras multiples.
 
 La propuesta de colores incorpora registro por escala y traslacion, cuantizacion, deteccion de contornos oscuros y estados de revision; pasan 10 pruebas sinteticas. En el par real produce 27 regiones, soporte geometrico 0,9732, 15 propuestas y 12 regiones para revision; dos ejecuciones produjeron el mismo hash. Las cifras no certifican la calidad visual de los colores. La composicion y la API ya estan iniciadas; la interfaz y la persistencia siguen pendientes. La entrada acordada se situara en la pestana Color, incluso antes de generar trazos.
 
-## Composicion experimental
+## Composicion experimental — estado intermedio
 
 La composicion genera PNG compuesto, PNG transparente y SVG de rellenos por region; valida decisiones, hash de propuesta y conservacion RGBA. Una prueba diagnostica con el par real, confirmando programaticamente todas las propuestas incluso las dudosas, arroja cero cambios en pixeles protegidos y fuera de permiso. Esto no es una revision humana ni una salida final aprobada. La inspeccion visual muestra halos claros y ruido blanco abundante dentro de los rellenos, consecuencia de conservar los pixeles originales no autorizados: es una limitacion visible que requiere revision de producto y no debe ocultarse ni declararse resuelta. La API permite analizar, generar y exportar tras recalcular la propuesta y validar las decisiones. Pasan 31 pruebas del nuevo motor y API, 23 de Studio y 12 de grupos de color. La interfaz sigue pendiente.
 
-## Estado de revision en desarrollo
+## Modelo de revision — estado intermedio
 
 Se ha iniciado un modelo independiente para decisiones y una sesion de red que invalida resultados tardios tras cambios de entrada o barreras. Aun no hay interfaz visible ni conexion con el proyecto, la generacion o el historial; no se considera terminada la tarea 6. Pasaron 261 pruebas Python y 132 pruebas Node en la rama. El resultado visual del par real sigue mostrando los halos y ruido ya documentados.
+
+## Integración funcional — 2026-11-30
+
+La función está disponible en **Color → Colorear desde referencia**, incluso antes de generar trazos. El visor permite comparar las dos entradas, ajustar solo la referencia, elegir regiones, confirmar colores (incluidos blanco y negro), bloquear y dibujar barreras. Las regiones diminutas se conservan; las que carecen de píxeles editables quedan bloqueadas automáticamente. Los cambios de topología exigen otra propuesta. La revisión se cierra sin perder decisiones.
+
+La aplicación de color utiliza una fuente derivada reversible. El boceto original y los bytes de ambas entradas se conservan. La generación, la máscara, el análisis de colores y el revelado reciben la fuente aplicada y la tinta del original por separado; así los rellenos, incluso magenta, no se convierten en trazos ni alteran sus grosores. Se conservan las capas existentes hasta regenerar y se bloquean las exportaciones que mezclarían revisiones distintas.
+
+El proyecto JSON v1 guarda activos compartidos, propuestas, decisiones, barreras, alineación y revisiones. El documento del editor solo referencia snapshots por ID: no duplica imágenes en cada acción. Deshacer/rehacer y Versiones recuperan la fuente adecuada. La validación precede a la sustitución de sesión, incluye las referencias de Versiones y conserva la apertura de proyectos antiguos. Las respuestas tardías y restauraciones desplazadas por otro archivo se descartan. El guardado vuelve a comprobar la revisión después de serializar.
+
+Se reforzaron los límites reales de regiones y metadatos, los desempates deterministas, los diagnósticos por barrera y la correspondencia píxel a píxel entre rellenos SVG y PNG. El informe declara los algoritmos `flat-regions-v2` y `flat-reference-v2`, sus parámetros y los contadores de protección. No se añadieron dependencias de producto.
+
+### Evidencia del motor
+
+El [manifiesto reproducible](../../../experiments/boceto-a-color/evidence-flat-v1/manifest.json) identifica entradas, decisiones y salidas por SHA-256. El probe admite `--engine`, `--repeat`, `--synthetic-4m` y `--artifacts`. Los recursos raster/SVG completos se regeneran en una carpeta explícita; se versionan las métricas compactas.
+
+Con la versión final del algoritmo, el par inicial conserva 27 regiones: 13 propuestas automáticas y 14 por revisar antes de los bloqueos automáticos de la UI. Las decisiones del probe confirman propuestas y bloquean dudas; las decisiones realizadas a través de controles manuales en la prueba de navegador también son automatización. Ninguna representa aprobación artística humana ni debe atribuirse al algoritmo como correspondencia semántica correcta.
+
+La integridad se comprueba por igualdad RGBA: cero cambios en píxeles protegidos y cero fuera del permiso. Las variantes pictóricas producen regiones pendientes y no se presentan como transferencia de estilos. El ejemplo real conserva halos claros y numerosos puntos claros/ruido heredados del boceto; la protección conservadora no los elimina. Corregir esa apariencia requiere una política posterior explícita.
+
+Mediciones locales del motor con validación y repetición: el par real de 1254 × 1254 tarda 4,14–4,60 s, con pico trazado de 120,2 MB. El caso sintético de 2000 × 2000 tarda 8,34–9,81 s, con pico trazado de 304,0 MB. Los tiempos y picos concretos figuran en el manifiesto; `tracemalloc` no mide la memoria RSS total ni constituye una garantía de rendimiento. No se declara aceleración GPU ni validación nativa en VideoScribe.
+
+### Verificación de la entrega
+
+- Suite completa Python: **288 pruebas correctas**. La prueba de pipeline comprueba igualdad del SVG de trazos antes y después de colorear, un relleno magenta que no se convierte en tinta y borrado posterior de una línea con reconstrucción del RGB aplicado.
+- Suite completa JavaScript: **155 pruebas correctas**. Incluye proyectos antiguos, referencias de Versiones, restauración tardía, permisos de exportación, decisiones masivas, conservación de los ajustes de tinta al aplicar y ausencia de copias de binarios por decisión. Sintaxis de JavaScript y compilación Python correctas; `git diff --check` limpio.
+- Navegador real: ocho combinaciones de caso sintético/par real, 1280/390 px y temas claro/oscuro. Carga, comparación, revisión, exportación ZIP, aplicación, deshacer/rehacer y guardar/reabrir verifican origen y fuente aplicada por SHA-256. Ambos contadores de integridad permanecen en cero.
+- Regeneración adicional en caso sintético y real: los trabajos reciben el color aplicado y `ink_source` original, la máscara conserva su hash exacto, las Versiones recuperan ambas fuentes y el ZIP generado mantiene un lienzo coherente. El caso real produce 262 trazos con las opciones de la prueba; no es una cantidad contractual.
+- Cambiar referencia conserva el último aplicado al guardar/reabrir. Una imagen guardada corrupta se rechaza sin modificar la sesión. También se abre un proyecto v1 sin transferencia.
+- Prueba estrecha a 400 px: barrera dibujada con ratón, invalidación, deshacer/rehacer, recálculo de 2 a 3 regiones y persistencia sin cambios de máscara. Teclado, cierre con Escape y retorno de foco, zoom y desplazamiento con revisión abierta funcionan. No hubo errores de página. Las cancelaciones esperadas de máscara se registran aparte.
+
+Las [capturas y el resumen del navegador](../../../experiments/boceto-a-color/evidence-flat-v1/browser/) incluyen SHA-256 y comandos de reproducción. En pantallas estrechas la tarjeta de revisión tiene desplazamiento interno y ocupa parte del dibujo; se puede cerrar y reabrir sin perder decisiones. La comparación se cierra al volver al flujo normal de Color.
+
+Las tareas técnicas 1–7 y la demostración reproducible están terminadas en `feat/flat-color-transfer` (integración `3d53119`, conservación de ajustes de tinta `275b358`). Sigue pendiente la evaluación artística humana de los colores dudosos y de los halos/ruido ya observados. Se distingue de las pruebas técnicas; no se presenta la ilustración real como resultado final aprobado. No se ha integrado esta rama en `main` ni publicado.

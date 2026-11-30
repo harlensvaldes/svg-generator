@@ -1,6 +1,6 @@
 # Transferencia determinista de colores planos
 
-**Estado:** diseño del hito; funcionalidad todavía no implementada.
+**Estado:** implementación funcional en `feat/flat-color-transfer`; pruebas y límites observados en el [registro de progreso](../plans/2026-11-30-flat-color-transfer-progress.md).
 **Fecha:** 2026-11-30.
 **Base de código revisada:** `a4498c8b7501d6e2d2602fa4e2aab2cdb33b8924`.
 **Plan de ejecución:** [tareas y comprobaciones](../plans/2026-11-30-flat-color-transfer.md).

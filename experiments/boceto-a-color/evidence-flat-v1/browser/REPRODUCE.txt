@@ -1,0 +1,37 @@
+Browser evidence - flat color transfer v1
+
+Product commit: 3d53119. Two screenshots show the validated real generated result
+in dark mode at 1280x900 and 400x900. The saved capture state follows a reference
+change and retains the previously applied source and generated layers.
+
+The 11 choices made through manual region controls on the real pair were test
+automation, NOT human color approval. Artistic review is still pending.
+
+Run from the flat-color-transfer worktree in PowerShell. These are optional
+browser tests; Playwright is isolated tooling, not an app dependency. This machine
+already has the following compatible Python package and cached Chromium:
+
+$env:PYTHONPATH='C:/Users/MANU/AppData/Local/Temp/trazostudio-playwright-check'
+$browser='C:/Users/MANU/AppData/Local/ms-playwright/chromium-1234/chrome-win64/chrome.exe'
+$studioPython=(Resolve-Path ../../.venv/Scripts/python.exe).Path
+
+Start a dedicated test server in another terminal (port 8766 only):
+& $studioPython -m uvicorn studio.app:app --host 127.0.0.1 --port 8766
+
+Reproduce the 8-case basic matrix:
+& $studioPython tests/browser/flat_color.py --case synthetic --case real --width 1280 --width 390 --theme light --theme dark --browser-executable $browser --artifacts $env:TEMP/trazo-matrix
+
+Reproduce real generation, original ink routing, versions and compatibility:
+& $studioPython tests/browser/flat_color.py --case real --width 1280 --theme dark --generate --extended --browser-executable $browser --artifacts $env:TEMP/trazo-real
+
+Reproduce final narrow synthetic generation, barrier and keyboard checks:
+& $studioPython tests/browser/flat_color.py --case synthetic --width 400 --theme dark --generate --extended --barriers --interactions --browser-executable $browser --artifacts $env:TEMP/trazo-barrier
+
+Reproduce the two clean captures from the generated real run's reference-change state:
+& $studioPython tests/browser/flat_color.py --capture-project $env:TEMP/trazo-real/real-1280-dark/changed-reference.trazo --browser-executable $browser --artifacts $env:TEMP/trazo-captures
+
+Tests create fixtures/downloads/screenshots under --artifacts. The archive keeps
+only two PNGs, a compact summary, this reproduction guide and a SHA256 manifest.
+This sandbox required escalated read access for the pre-existing tooling caches.
+All test browsers were headless and closed; the dedicated 8766 server was stopped.
+The existing 8765 user session was not accessed or changed.

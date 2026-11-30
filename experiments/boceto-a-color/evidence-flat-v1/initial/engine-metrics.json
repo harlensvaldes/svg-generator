@@ -1,0 +1,1509 @@
+{
+  "algorithm_version": "flat-reference-v2",
+  "artifacts_directory": "experiments\\evidence-studio-editor\\flat-color-engine\\initial",
+  "assignments": [
+    {
+      "candidates": [
+        [
+          "#fdd19b",
+          0.7183176378956312
+        ],
+        [
+          "#f3dab0",
+          0.1938539970261276
+        ],
+        [
+          "#c7a58c",
+          0.05493167174113149
+        ],
+        [
+          "#6d475b",
+          0.013991361608723359
+        ],
+        [
+          "#fed9a8",
+          0.013141683778234086
+        ]
+      ],
+      "color": "#fdd19b",
+      "coverage": 0.944025560813882,
+      "dominance": 0.7183176378956312,
+      "excluded_dark_samples": 4187,
+      "interior_samples": 74802,
+      "margin": 0.5244636408695036,
+      "reasons": [],
+      "region_id": "r000001",
+      "samples_used": 70615,
+      "status": "proposed",
+      "valid_samples": 74802
+    },
+    {
+      "candidates": [
+        [
+          "#fdd19b",
+          0.6157037982764124
+        ],
+        [
+          "#c7a58c",
+          0.29013724864347273
+        ],
+        [
+          "#f3dab0",
+          0.04436642195978296
+        ],
+        [
+          "#fed9a8",
+          0.02138525375039898
+        ],
+        [
+          "#6d475b",
+          0.01883179061602298
+        ]
+      ],
+      "color": "#fdd19b",
+      "coverage": 0.946239806704923,
+      "dominance": 0.6157037982764124,
+      "excluded_dark_samples": 356,
+      "interior_samples": 6622,
+      "margin": 0.3255665496329397,
+      "reasons": [
+        "ambiguous_color"
+      ],
+      "region_id": "r000002",
+      "samples_used": 6266,
+      "status": "review",
+      "valid_samples": 6622
+    },
+    {
+      "candidates": [
+        [
+          "#fdd19b",
+          0.5827539021215526
+        ],
+        [
+          "#c7a58c",
+          0.2947534126180649
+        ],
+        [
+          "#f3dab0",
+          0.11119516726556676
+        ],
+        [
+          "#fed9a8",
+          0.005017410749051587
+        ],
+        [
+          "#6d475b",
+          0.004844972020425646
+        ]
+      ],
+      "color": "#fdd19b",
+      "coverage": 0.98980322200566,
+      "dominance": 0.5827539021215526,
+      "excluded_dark_samples": 1852,
+      "interior_samples": 181626,
+      "margin": 0.2880004895034877,
+      "reasons": [
+        "ambiguous_color"
+      ],
+      "region_id": "r000003",
+      "samples_used": 179774,
+      "status": "review",
+      "valid_samples": 181626
+    },
+    {
+      "candidates": [
+        [
+          "#587fb4",
+          0.5821994120993742
+        ],
+        [
+          "#fefcfb",
+          0.38866631898350085
+        ],
+        [
+          "#fdfdfc",
+          0.007384316328465769
+        ],
+        [
+          "#010101",
+          0.005001896453631709
+        ],
+        [
+          "#c7a58c",
+          0.004456666034515456
+        ]
+      ],
+      "color": "#587fb4",
+      "coverage": 0.9757925538682181,
+      "dominance": 0.5821994120993742,
+      "excluded_dark_samples": 2093,
+      "interior_samples": 86461,
+      "margin": 0.19353309311587336,
+      "reasons": [
+        "ambiguous_color",
+        "low_margin"
+      ],
+      "region_id": "r000004",
+      "samples_used": 84368,
+      "status": "review",
+      "valid_samples": 86461
+    },
+    {
+      "candidates": [
+        [
+          "#587fb4",
+          0.6212501956019477
+        ],
+        [
+          "#fefcfb",
+          0.3709165216911054
+        ],
+        [
+          "#fdfdfc",
+          0.004409098021889008
+        ],
+        [
+          "#fefefc",
+          0.0021078986367694843
+        ],
+        [
+          "#f3dab0",
+          0.0008468413737239849
+        ]
+      ],
+      "color": "#587fb4",
+      "coverage": 0.9996687370600414,
+      "dominance": 0.6212501956019477,
+      "excluded_dark_samples": 36,
+      "interior_samples": 108675,
+      "margin": 0.2503336739108423,
+      "reasons": [
+        "ambiguous_color"
+      ],
+      "region_id": "r000005",
+      "samples_used": 108639,
+      "status": "review",
+      "valid_samples": 108675
+    },
+    {
+      "candidates": [
+        [
+          "#fdd19b",
+          0.8759259259259259
+        ],
+        [
+          "#fed9a8",
+          0.1111111111111111
+        ],
+        [
+          "#f3dab0",
+          0.012962962962962963
+        ]
+      ],
+      "color": "#fdd19b",
+      "coverage": 1.0,
+      "dominance": 0.8759259259259259,
+      "excluded_dark_samples": 0,
+      "interior_samples": 1080,
+      "margin": 0.7648148148148148,
+      "reasons": [],
+      "region_id": "r000006",
+      "samples_used": 1080,
+      "status": "proposed",
+      "valid_samples": 1080
+    },
+    {
+      "candidates": [
+        [
+          "#fdd19b",
+          0.9915540540540541
+        ],
+        [
+          "#fed9a8",
+          0.008445945945945946
+        ]
+      ],
+      "color": "#fdd19b",
+      "coverage": 1.0,
+      "dominance": 0.9915540540540541,
+      "excluded_dark_samples": 0,
+      "interior_samples": 1184,
+      "margin": 0.9831081081081081,
+      "reasons": [],
+      "region_id": "r000007",
+      "samples_used": 1184,
+      "status": "proposed",
+      "valid_samples": 1184
+    },
+    {
+      "candidates": [],
+      "color": null,
+      "coverage": 0.0,
+      "dominance": 0.0,
+      "excluded_dark_samples": 0,
+      "interior_samples": 0,
+      "margin": 0.0,
+      "reasons": [
+        "insufficient_samples",
+        "insufficient_coverage",
+        "ambiguous_color",
+        "low_margin"
+      ],
+      "region_id": "r000008",
+      "samples_used": 0,
+      "status": "review",
+      "valid_samples": 0
+    },
+    {
+      "candidates": [
+        [
+          "#fefcfb",
+          0.5144356955380578
+        ],
+        [
+          "#f3dab0",
+          0.48293963254593175
+        ],
+        [
+          "#c7a58c",
+          0.0026246719160104987
+        ]
+      ],
+      "color": "#fefcfb",
+      "coverage": 1.0,
+      "dominance": 0.5144356955380578,
+      "excluded_dark_samples": 0,
+      "interior_samples": 381,
+      "margin": 0.03149606299212604,
+      "reasons": [
+        "ambiguous_color",
+        "low_margin"
+      ],
+      "region_id": "r000009",
+      "samples_used": 381,
+      "status": "review",
+      "valid_samples": 381
+    },
+    {
+      "candidates": [
+        [
+          "#fefcfb",
+          0.5552631578947368
+        ],
+        [
+          "#c7a58c",
+          0.2631578947368421
+        ],
+        [
+          "#f3dab0",
+          0.18157894736842106
+        ]
+      ],
+      "color": "#fefcfb",
+      "coverage": 1.0,
+      "dominance": 0.5552631578947368,
+      "excluded_dark_samples": 0,
+      "interior_samples": 380,
+      "margin": 0.2921052631578947,
+      "reasons": [
+        "ambiguous_color"
+      ],
+      "region_id": "r000010",
+      "samples_used": 380,
+      "status": "review",
+      "valid_samples": 380
+    },
+    {
+      "candidates": [],
+      "color": null,
+      "coverage": 0.0,
+      "dominance": 0.0,
+      "excluded_dark_samples": 0,
+      "interior_samples": 0,
+      "margin": 0.0,
+      "reasons": [
+        "no_editable_pixels",
+        "insufficient_samples",
+        "insufficient_coverage",
+        "ambiguous_color",
+        "low_margin"
+      ],
+      "region_id": "r000011",
+      "samples_used": 0,
+      "status": "review",
+      "valid_samples": 0
+    },
+    {
+      "candidates": [
+        [
+          "#c7a58c",
+          0.5245009074410163
+        ],
+        [
+          "#fdd19b",
+          0.3490623109497883
+        ],
+        [
+          "#fed9a8",
+          0.07562008469449485
+        ],
+        [
+          "#f3dab0",
+          0.02601330913490623
+        ],
+        [
+          "#6d475b",
+          0.02117362371445856
+        ]
+      ],
+      "color": "#c7a58c",
+      "coverage": 0.9649737302977233,
+      "dominance": 0.5245009074410163,
+      "excluded_dark_samples": 60,
+      "interior_samples": 1713,
+      "margin": 0.175438596491228,
+      "reasons": [
+        "ambiguous_color",
+        "low_margin"
+      ],
+      "region_id": "r000012",
+      "samples_used": 1653,
+      "status": "review",
+      "valid_samples": 1713
+    },
+    {
+      "candidates": [
+        [
+          "#fdd19b",
+          0.886726893676164
+        ],
+        [
+          "#c7a58c",
+          0.113273106323836
+        ]
+      ],
+      "color": "#fdd19b",
+      "coverage": 1.0,
+      "dominance": 0.886726893676164,
+      "excluded_dark_samples": 0,
+      "interior_samples": 1439,
+      "margin": 0.773453787352328,
+      "reasons": [],
+      "region_id": "r000013",
+      "samples_used": 1439,
+      "status": "proposed",
+      "valid_samples": 1439
+    },
+    {
+      "candidates": [
+        [
+          "#c7a58c",
+          1.0
+        ]
+      ],
+      "color": "#c7a58c",
+      "coverage": 1.0,
+      "dominance": 1.0,
+      "excluded_dark_samples": 0,
+      "interior_samples": 57,
+      "margin": 1.0,
+      "reasons": [],
+      "region_id": "r000014",
+      "samples_used": 57,
+      "status": "proposed",
+      "valid_samples": 57
+    },
+    {
+      "candidates": [],
+      "color": null,
+      "coverage": 0.0,
+      "dominance": 0.0,
+      "excluded_dark_samples": 0,
+      "interior_samples": 0,
+      "margin": 0.0,
+      "reasons": [
+        "insufficient_samples",
+        "insufficient_coverage",
+        "ambiguous_color",
+        "low_margin"
+      ],
+      "region_id": "r000015",
+      "samples_used": 0,
+      "status": "review",
+      "valid_samples": 0
+    },
+    {
+      "candidates": [],
+      "color": null,
+      "coverage": 0.0,
+      "dominance": 0.0,
+      "excluded_dark_samples": 0,
+      "interior_samples": 0,
+      "margin": 0.0,
+      "reasons": [
+        "no_editable_pixels",
+        "insufficient_samples",
+        "insufficient_coverage",
+        "ambiguous_color",
+        "low_margin"
+      ],
+      "region_id": "r000016",
+      "samples_used": 0,
+      "status": "review",
+      "valid_samples": 0
+    },
+    {
+      "candidates": [
+        [
+          "#fefcfb",
+          0.8333716387037463
+        ],
+        [
+          "#c7a58c",
+          0.13383896422278405
+        ],
+        [
+          "#010101",
+          0.015858423350953804
+        ],
+        [
+          "#f3dab0",
+          0.01072550371562093
+        ],
+        [
+          "#6d475b",
+          0.004443422967900099
+        ]
+      ],
+      "color": "#fefcfb",
+      "coverage": 0.9655299948221022,
+      "dominance": 0.8333716387037463,
+      "excluded_dark_samples": 466,
+      "interior_samples": 13519,
+      "margin": 0.6995326744809622,
+      "reasons": [],
+      "region_id": "r000017",
+      "samples_used": 13053,
+      "status": "proposed",
+      "valid_samples": 13519
+    },
+    {
+      "candidates": [
+        [
+          "#6d475b",
+          0.785465975561523
+        ],
+        [
+          "#587fb4",
+          0.21424259455858782
+        ],
+        [
+          "#1f222e",
+          0.0002914298798892566
+        ]
+      ],
+      "color": "#6d475b",
+      "coverage": 1.0,
+      "dominance": 0.785465975561523,
+      "excluded_dark_samples": 0,
+      "interior_samples": 48039,
+      "margin": 0.5712233810029351,
+      "reasons": [],
+      "region_id": "r000018",
+      "samples_used": 48039,
+      "status": "proposed",
+      "valid_samples": 48039
+    },
+    {
+      "candidates": [
+        [
+          "#fefcfb",
+          0.9822706397522162
+        ],
+        [
+          "#c7a58c",
+          0.005340168749332479
+        ],
+        [
+          "#6d475b",
+          0.004592545124425932
+        ],
+        [
+          "#f3dab0",
+          0.003844921499519385
+        ],
+        [
+          "#fefefc",
+          0.0013884438748264444
+        ]
+      ],
+      "color": "#fefcfb",
+      "coverage": 0.9731836607421266,
+      "dominance": 0.9822706397522162,
+      "excluded_dark_samples": 258,
+      "interior_samples": 9621,
+      "margin": 0.9769304710028837,
+      "reasons": [],
+      "region_id": "r000019",
+      "samples_used": 9363,
+      "status": "proposed",
+      "valid_samples": 9621
+    },
+    {
+      "candidates": [
+        [
+          "#6d475b",
+          0.7035504641721186
+        ],
+        [
+          "#587fb4",
+          0.2923120684750847
+        ],
+        [
+          "#010101",
+          0.003387551395102273
+        ],
+        [
+          "#1f222e",
+          0.0007499159576943963
+        ]
+      ],
+      "color": "#6d475b",
+      "coverage": 0.9905735290350675,
+      "dominance": 0.7035504641721186,
+      "excluded_dark_samples": 368,
+      "interior_samples": 39039,
+      "margin": 0.41123839569703396,
+      "reasons": [],
+      "region_id": "r000020",
+      "samples_used": 38671,
+      "status": "proposed",
+      "valid_samples": 39039
+    },
+    {
+      "candidates": [],
+      "color": null,
+      "coverage": 0.0,
+      "dominance": 0.0,
+      "excluded_dark_samples": 0,
+      "interior_samples": 0,
+      "margin": 0.0,
+      "reasons": [
+        "no_editable_pixels",
+        "insufficient_samples",
+        "insufficient_coverage",
+        "ambiguous_color",
+        "low_margin"
+      ],
+      "region_id": "r000021",
+      "samples_used": 0,
+      "status": "review",
+      "valid_samples": 0
+    },
+    {
+      "candidates": [
+        [
+          "#6d475b",
+          0.7769232823306363
+        ],
+        [
+          "#587fb4",
+          0.20152741061176532
+        ],
+        [
+          "#010101",
+          0.011962936259980239
+        ],
+        [
+          "#1f222e",
+          0.009586370797618093
+        ]
+      ],
+      "color": "#6d475b",
+      "coverage": 0.9771938522558254,
+      "dominance": 0.7769232823306363,
+      "excluded_dark_samples": 874,
+      "interior_samples": 38323,
+      "margin": 0.575395871718871,
+      "reasons": [],
+      "region_id": "r000022",
+      "samples_used": 37449,
+      "status": "proposed",
+      "valid_samples": 38323
+    },
+    {
+      "candidates": [
+        [
+          "#6d475b",
+          0.7022696589143338
+        ],
+        [
+          "#587fb4",
+          0.2851465980589449
+        ],
+        [
+          "#010101",
+          0.011462923809766412
+        ],
+        [
+          "#1f222e",
+          0.001120819216954938
+        ]
+      ],
+      "color": "#6d475b",
+      "coverage": 0.98253034663997,
+      "dominance": 0.7022696589143338,
+      "excluded_dark_samples": 698,
+      "interior_samples": 39955,
+      "margin": 0.4171230608553889,
+      "reasons": [],
+      "region_id": "r000023",
+      "samples_used": 39257,
+      "status": "proposed",
+      "valid_samples": 39955
+    },
+    {
+      "candidates": [
+        [
+          "#c7a58c",
+          0.5195173882185947
+        ],
+        [
+          "#6d475b",
+          0.4799503193754436
+        ],
+        [
+          "#1f222e",
+          0.0005322924059616749
+        ]
+      ],
+      "color": "#c7a58c",
+      "coverage": 0.9922535211267606,
+      "dominance": 0.5195173882185947,
+      "excluded_dark_samples": 44,
+      "interior_samples": 5680,
+      "margin": 0.03956706884315114,
+      "reasons": [
+        "ambiguous_color",
+        "low_margin"
+      ],
+      "region_id": "r000024",
+      "samples_used": 5636,
+      "status": "review",
+      "valid_samples": 5680
+    },
+    {
+      "candidates": [
+        [
+          "#fefcfb",
+          0.792632545329355
+        ],
+        [
+          "#c7a58c",
+          0.15446408078953408
+        ],
+        [
+          "#010101",
+          0.028689465228368145
+        ],
+        [
+          "#f3dab0",
+          0.012279091117741565
+        ],
+        [
+          "#6d475b",
+          0.0063116823502409915
+        ]
+      ],
+      "color": "#fefcfb",
+      "coverage": 0.9521416083916084,
+      "dominance": 0.792632545329355,
+      "excluded_dark_samples": 438,
+      "interior_samples": 9152,
+      "margin": 0.6381684645398209,
+      "reasons": [],
+      "region_id": "r000025",
+      "samples_used": 8714,
+      "status": "proposed",
+      "valid_samples": 9152
+    },
+    {
+      "candidates": [
+        [
+          "#fefcfb",
+          0.7766497461928934
+        ],
+        [
+          "#c7a58c",
+          0.17517870092199317
+        ],
+        [
+          "#f3dab0",
+          0.022065679063503575
+        ],
+        [
+          "#6d475b",
+          0.009841500051797368
+        ],
+        [
+          "#fefefe",
+          0.007355226354501192
+        ]
+      ],
+      "color": "#fefcfb",
+      "coverage": 0.9483249828077415,
+      "dominance": 0.7766497461928934,
+      "excluded_dark_samples": 526,
+      "interior_samples": 10179,
+      "margin": 0.6014710452709002,
+      "reasons": [],
+      "region_id": "r000026",
+      "samples_used": 9653,
+      "status": "proposed",
+      "valid_samples": 10179
+    },
+    {
+      "candidates": [
+        [
+          "#c7a58c",
+          0.5090614011360562
+        ],
+        [
+          "#6d475b",
+          0.48709764674060047
+        ],
+        [
+          "#010101",
+          0.003732756288882878
+        ],
+        [
+          "#1f222e",
+          0.00010819583446037328
+        ]
+      ],
+      "color": "#c7a58c",
+      "coverage": 0.9896669879002035,
+      "dominance": 0.5090614011360562,
+      "excluded_dark_samples": 193,
+      "interior_samples": 18678,
+      "margin": 0.02196375439545578,
+      "reasons": [
+        "ambiguous_color",
+        "low_margin"
+      ],
+      "region_id": "r000027",
+      "samples_used": 18485,
+      "status": "review",
+      "valid_samples": 18678
+    }
+  ],
+  "configuration": {
+    "barrier_distance": "four-connected shortest path; region ID tie",
+    "connectivity": 4,
+    "dark_boundary_distance": 4,
+    "dark_exclusion": "heuristic; extensive black interiors are retained",
+    "dark_luminance": 48,
+    "edge_distance": 8,
+    "interior_distance": 3,
+    "minimum_coverage": 0.8,
+    "minimum_dominance": 0.65,
+    "minimum_edge_support": 0.7,
+    "minimum_margin": 0.2,
+    "minimum_samples": 16,
+    "palette_method": "median-cut; no dithering; row-major reference pixels",
+    "palette_tie": "RGB lexicographic",
+    "protection": "R > G and B > G",
+    "registration_tie": "least abs(log(scale)) + abs(tx)/width + abs(ty)/height, then lexicographic",
+    "sampling": "nearest neighbor; sketch topology is unchanged",
+    "white_channel_range": 8,
+    "white_minimum": 240
+  },
+  "edge_support": 0.9731993620903807,
+  "input_bytes_unchanged": true,
+  "inputs": {
+    "kind": "user-supplied",
+    "reference": "boceto-color.png",
+    "sketch": "boceto.png"
+  },
+  "integrity": {
+    "confirmed_regions": 13,
+    "locked_regions": 14,
+    "outside_allowed_pixels_changed": 0,
+    "protected_pixels_changed": 0
+  },
+  "limitations": [
+    "Geometric edge support does not certify semantic alignment or appropriate colors.",
+    "The strict magenta/white permission policy retains original pale halos and noise; these are not repaired.",
+    "Locked review regions retain the original pixels. This is a pipeline integrity test, not a finished color illustration.",
+    "tracemalloc reports traced allocations, not process RSS or a hard memory guarantee."
+  ],
+  "mode": "implemented-engine",
+  "options": {
+    "palette_size": 12,
+    "reference_to_sketch": null
+  },
+  "proposal_status_counts": {
+    "proposed": 13,
+    "review": 14
+  },
+  "reference_sha256": "e46db6c699160f6209ff0811468b7604dbce32a5cae170ab8b096d8686e56c8e",
+  "reference_to_sketch": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ]
+  ],
+  "region_count": 27,
+  "regions": [
+    {
+      "anchor": [
+        602,
+        58
+      ],
+      "area": 91791,
+      "bbox": [
+        312,
+        58,
+        979,
+        302
+      ],
+      "editable_area": 77027,
+      "id": "r000001",
+      "tiny": false
+    },
+    {
+      "anchor": [
+        365,
+        238
+      ],
+      "area": 9217,
+      "bbox": [
+        290,
+        238,
+        478,
+        373
+      ],
+      "editable_area": 7052,
+      "id": "r000002",
+      "tiny": false
+    },
+    {
+      "anchor": [
+        497,
+        273
+      ],
+      "area": 223422,
+      "bbox": [
+        284,
+        273,
+        943,
+        891
+      ],
+      "editable_area": 187285,
+      "id": "r000003",
+      "tiny": false
+    },
+    {
+      "anchor": [
+        142,
+        288
+      ],
+      "area": 96867,
+      "bbox": [
+        142,
+        288,
+        400,
+        892
+      ],
+      "editable_area": 87662,
+      "id": "r000004",
+      "tiny": false
+    },
+    {
+      "anchor": [
+        934,
+        288
+      ],
+      "area": 119949,
+      "bbox": [
+        828,
+        288,
+        1110,
+        912
+      ],
+      "editable_area": 110054,
+      "id": "r000005",
+      "tiny": false
+    },
+    {
+      "anchor": [
+        768,
+        372
+      ],
+      "area": 2309,
+      "bbox": [
+        681,
+        372,
+        811,
+        410
+      ],
+      "editable_area": 1270,
+      "id": "r000006",
+      "tiny": false
+    },
+    {
+      "anchor": [
+        474,
+        374
+      ],
+      "area": 2425,
+      "bbox": [
+        441,
+        374,
+        579,
+        411
+      ],
+      "editable_area": 1384,
+      "id": "r000007",
+      "tiny": false
+    },
+    {
+      "anchor": [
+        919,
+        416
+      ],
+      "area": 1,
+      "bbox": [
+        919,
+        416,
+        920,
+        417
+      ],
+      "editable_area": 1,
+      "id": "r000008",
+      "tiny": true
+    },
+    {
+      "anchor": [
+        509,
+        433
+      ],
+      "area": 831,
+      "bbox": [
+        491,
+        433,
+        538,
+        455
+      ],
+      "editable_area": 451,
+      "id": "r000009",
+      "tiny": false
+    },
+    {
+      "anchor": [
+        734,
+        433
+      ],
+      "area": 836,
+      "bbox": [
+        719,
+        433,
+        766,
+        455
+      ],
+      "editable_area": 443,
+      "id": "r000010",
+      "tiny": false
+    },
+    {
+      "anchor": [
+        364,
+        506
+      ],
+      "area": 1,
+      "bbox": [
+        364,
+        506,
+        365,
+        507
+      ],
+      "editable_area": 0,
+      "id": "r000011",
+      "tiny": true
+    },
+    {
+      "anchor": [
+        887,
+        512
+      ],
+      "area": 3020,
+      "bbox": [
+        865,
+        512,
+        910,
+        648
+      ],
+      "editable_area": 1945,
+      "id": "r000012",
+      "tiny": false
+    },
+    {
+      "anchor": [
+        613,
+        656
+      ],
+      "area": 2517,
+      "bbox": [
+        569,
+        656,
+        700,
+        685
+      ],
+      "editable_area": 1631,
+      "id": "r000013",
+      "tiny": false
+    },
+    {
+      "anchor": [
+        370,
+        665
+      ],
+      "area": 370,
+      "bbox": [
+        362,
+        665,
+        382,
+        707
+      ],
+      "editable_area": 117,
+      "id": "r000014",
+      "tiny": false
+    },
+    {
+      "anchor": [
+        382,
+        707
+      ],
+      "area": 1,
+      "bbox": [
+        382,
+        707,
+        383,
+        708
+      ],
+      "editable_area": 1,
+      "id": "r000015",
+      "tiny": true
+    },
+    {
+      "anchor": [
+        415,
+        767
+      ],
+      "area": 1,
+      "bbox": [
+        415,
+        767,
+        416,
+        768
+      ],
+      "editable_area": 0,
+      "id": "r000016",
+      "tiny": true
+    },
+    {
+      "anchor": [
+        416,
+        768
+      ],
+      "area": 16627,
+      "bbox": [
+        416,
+        768,
+        594,
+        1014
+      ],
+      "editable_area": 13827,
+      "id": "r000017",
+      "tiny": false
+    },
+    {
+      "anchor": [
+        398,
+        777
+      ],
+      "area": 54418,
+      "bbox": [
+        273,
+        777,
+        502,
+        1192
+      ],
+      "editable_area": 48785,
+      "id": "r000018",
+      "tiny": false
+    },
+    {
+      "anchor": [
+        810,
+        795
+      ],
+      "area": 12100,
+      "bbox": [
+        678,
+        795,
+        811,
+        1010
+      ],
+      "editable_area": 9945,
+      "id": "r000019",
+      "tiny": false
+    },
+    {
+      "anchor": [
+        828,
+        801
+      ],
+      "area": 44403,
+      "bbox": [
+        772,
+        801,
+        965,
+        1192
+      ],
+      "editable_area": 39709,
+      "id": "r000020",
+      "tiny": false
+    },
+    {
+      "anchor": [
+        329,
+        838
+      ],
+      "area": 1,
+      "bbox": [
+        329,
+        838,
+        330,
+        839
+      ],
+      "editable_area": 0,
+      "id": "r000021",
+      "tiny": true
+    },
+    {
+      "anchor": [
+        327,
+        839
+      ],
+      "area": 44319,
+      "bbox": [
+        143,
+        839,
+        329,
+        1192
+      ],
+      "editable_area": 39165,
+      "id": "r000022",
+      "tiny": false
+    },
+    {
+      "anchor": [
+        899,
+        860
+      ],
+      "area": 45869,
+      "bbox": [
+        899,
+        860,
+        1110,
+        1192
+      ],
+      "editable_area": 40784,
+      "id": "r000023",
+      "tiny": false
+    },
+    {
+      "anchor": [
+        614,
+        907
+      ],
+      "area": 7082,
+      "bbox": [
+        573,
+        907,
+        696,
+        988
+      ],
+      "editable_area": 5904,
+      "id": "r000024",
+      "tiny": false
+    },
+    {
+      "anchor": [
+        708,
+        955
+      ],
+      "area": 11625,
+      "bbox": [
+        679,
+        955,
+        776,
+        1192
+      ],
+      "editable_area": 9536,
+      "id": "r000025",
+      "tiny": false
+    },
+    {
+      "anchor": [
+        559,
+        958
+      ],
+      "area": 12604,
+      "bbox": [
+        486,
+        958,
+        592,
+        1192
+      ],
+      "editable_area": 10564,
+      "id": "r000026",
+      "tiny": false
+    },
+    {
+      "anchor": [
+        624,
+        1000
+      ],
+      "area": 21830,
+      "bbox": [
+        558,
+        1000,
+        717,
+        1192
+      ],
+      "editable_area": 19117,
+      "id": "r000027",
+      "tiny": false
+    }
+  ],
+  "repeatable": true,
+  "review_reason_counts": {
+    "ambiguous_color": 14,
+    "insufficient_coverage": 5,
+    "insufficient_samples": 5,
+    "low_margin": 10,
+    "no_editable_pixels": 3
+  },
+  "runs": [
+    {
+      "analysis_seconds": 2.828711,
+      "fingerprints": {
+        "assignments_json_sha256": "fb763ff4bd846bd212d9c33aa73ef9e04083b9b1dcda691c018ea5bbd3693a06",
+        "composite_rgba_sha256": "6bcac48098d819a0e0ee5e8efa007929ec623406b96a98255d59c41306364600",
+        "decisions_json_sha256": "aeb4c99c46adda8689a37c960b395ada32612cd3b70c60dd3f0cf3bfe1642436",
+        "fills_rgba_sha256": "eb0c288bc5ef96f0882d415ddf8fb6238acd7d47bc772d3782d58dae45356867",
+        "fills_svg_sha256": "243d28bd2d0338e8d3835551afaf2c7c461ffb7be370288a866449d98b8c4828",
+        "map_uint32_le_sha256": "99877ea89348789e6b264cd86ff616f5583f095e4390c27e3627dae5077f450c",
+        "normalized_report_sha256": "8de280b4667b0daf3d9edd3409223175acb3f2473038de6e3912596f8c4e3d91",
+        "proposal_hash": "e25b60464131ad23db78e15056799f2d757034ff7fa81a1cd24e75390e34113a",
+        "reference_sha256": "e46db6c699160f6209ff0811468b7604dbce32a5cae170ab8b096d8686e56c8e",
+        "result_hash": "112df72fd2fcf7071a6b160b8f53a17fc8426f167f8029953480d0a04ccc73dc",
+        "segmentation_hash": "d5f6825e9efd5d4d3ab465ff8736243b166124eb923bd4126d36dea8aeafdcf4",
+        "source_sha256": "c6389450fc337ee8cffbdac0207d340dabdccaf7fffd1a6d6372f5c2c3b379f8",
+        "topology_uint32_le_sha256": "3c8922b019c4ee2261c590e743ed2253b0f6919983843dc38d6cb83f0449cb2d"
+      },
+      "render_seconds": 1.622893,
+      "run": 1,
+      "total_with_verification_seconds": 4.595981,
+      "tracemalloc_peak_bytes": 120168163
+    },
+    {
+      "analysis_seconds": 2.426798,
+      "fingerprints": {
+        "assignments_json_sha256": "fb763ff4bd846bd212d9c33aa73ef9e04083b9b1dcda691c018ea5bbd3693a06",
+        "composite_rgba_sha256": "6bcac48098d819a0e0ee5e8efa007929ec623406b96a98255d59c41306364600",
+        "decisions_json_sha256": "aeb4c99c46adda8689a37c960b395ada32612cd3b70c60dd3f0cf3bfe1642436",
+        "fills_rgba_sha256": "eb0c288bc5ef96f0882d415ddf8fb6238acd7d47bc772d3782d58dae45356867",
+        "fills_svg_sha256": "243d28bd2d0338e8d3835551afaf2c7c461ffb7be370288a866449d98b8c4828",
+        "map_uint32_le_sha256": "99877ea89348789e6b264cd86ff616f5583f095e4390c27e3627dae5077f450c",
+        "normalized_report_sha256": "8de280b4667b0daf3d9edd3409223175acb3f2473038de6e3912596f8c4e3d91",
+        "proposal_hash": "e25b60464131ad23db78e15056799f2d757034ff7fa81a1cd24e75390e34113a",
+        "reference_sha256": "e46db6c699160f6209ff0811468b7604dbce32a5cae170ab8b096d8686e56c8e",
+        "result_hash": "112df72fd2fcf7071a6b160b8f53a17fc8426f167f8029953480d0a04ccc73dc",
+        "segmentation_hash": "d5f6825e9efd5d4d3ab465ff8736243b166124eb923bd4126d36dea8aeafdcf4",
+        "source_sha256": "c6389450fc337ee8cffbdac0207d340dabdccaf7fffd1a6d6372f5c2c3b379f8",
+        "topology_uint32_le_sha256": "3c8922b019c4ee2261c590e743ed2253b0f6919983843dc38d6cb83f0449cb2d"
+      },
+      "render_seconds": 1.574469,
+      "run": 2,
+      "total_with_verification_seconds": 4.135316,
+      "tracemalloc_peak_bytes": 119537844
+    }
+  ],
+  "runtime_versions": {
+    "numpy": "2.5.5",
+    "pillow": "13.0.0",
+    "python": "3.12.10",
+    "scikit_image": "0.26.0",
+    "scipy": "1.18.1"
+  },
+  "sketch_size": [
+    1254,
+    1254
+  ],
+  "source_pixel_counts": {
+    "editable": 713659,
+    "protected": 402598,
+    "protected_outside_trace_mask": 141746,
+    "topology_interior_not_editable": 110777
+  },
+  "source_sha256": "c6389450fc337ee8cffbdac0207d340dabdccaf7fffd1a6d6372f5c2c3b379f8",
+  "test_decision_policy": "Confirm proposed colors; lock every review region. Programmatic test decisions, not human or aesthetic approval.",
+  "test_decisions": [
+    {
+      "color": "#fdd19b",
+      "region_id": "r000001",
+      "status": "confirmed"
+    },
+    {
+      "color": null,
+      "region_id": "r000002",
+      "status": "locked"
+    },
+    {
+      "color": null,
+      "region_id": "r000003",
+      "status": "locked"
+    },
+    {
+      "color": null,
+      "region_id": "r000004",
+      "status": "locked"
+    },
+    {
+      "color": null,
+      "region_id": "r000005",
+      "status": "locked"
+    },
+    {
+      "color": "#fdd19b",
+      "region_id": "r000006",
+      "status": "confirmed"
+    },
+    {
+      "color": "#fdd19b",
+      "region_id": "r000007",
+      "status": "confirmed"
+    },
+    {
+      "color": null,
+      "region_id": "r000008",
+      "status": "locked"
+    },
+    {
+      "color": null,
+      "region_id": "r000009",
+      "status": "locked"
+    },
+    {
+      "color": null,
+      "region_id": "r000010",
+      "status": "locked"
+    },
+    {
+      "color": null,
+      "region_id": "r000011",
+      "status": "locked"
+    },
+    {
+      "color": null,
+      "region_id": "r000012",
+      "status": "locked"
+    },
+    {
+      "color": "#fdd19b",
+      "region_id": "r000013",
+      "status": "confirmed"
+    },
+    {
+      "color": "#c7a58c",
+      "region_id": "r000014",
+      "status": "confirmed"
+    },
+    {
+      "color": null,
+      "region_id": "r000015",
+      "status": "locked"
+    },
+    {
+      "color": null,
+      "region_id": "r000016",
+      "status": "locked"
+    },
+    {
+      "color": "#fefcfb",
+      "region_id": "r000017",
+      "status": "confirmed"
+    },
+    {
+      "color": "#6d475b",
+      "region_id": "r000018",
+      "status": "confirmed"
+    },
+    {
+      "color": "#fefcfb",
+      "region_id": "r000019",
+      "status": "confirmed"
+    },
+    {
+      "color": "#6d475b",
+      "region_id": "r000020",
+      "status": "confirmed"
+    },
+    {
+      "color": null,
+      "region_id": "r000021",
+      "status": "locked"
+    },
+    {
+      "color": "#6d475b",
+      "region_id": "r000022",
+      "status": "confirmed"
+    },
+    {
+      "color": "#6d475b",
+      "region_id": "r000023",
+      "status": "confirmed"
+    },
+    {
+      "color": null,
+      "region_id": "r000024",
+      "status": "locked"
+    },
+    {
+      "color": "#fefcfb",
+      "region_id": "r000025",
+      "status": "confirmed"
+    },
+    {
+      "color": "#fefcfb",
+      "region_id": "r000026",
+      "status": "confirmed"
+    },
+    {
+      "color": null,
+      "region_id": "r000027",
+      "status": "locked"
+    }
+  ],
+  "version": 1
+}

@@ -28,6 +28,33 @@ RGB de 1254 × 1254 píxeles y se conservan sin modificación.
 Estas variantes amplían el contexto de producto. No amplían el alcance
 del primer hito a modelos de IA, catálogo de estilos, texturas o realismo.
 
+## Transferencia de colores planos implementada
+
+El flujo está disponible en **Color → Colorear desde referencia**. El
+[manifiesto del motor](evidence-flat-v1/manifest.json) identifica entradas,
+regiones, decisiones de prueba y hashes de salida, además de tiempos y memoria
+observados. Dos ejecuciones por caso producen los mismos mapas, asignaciones,
+RGBA e informes normalizados. La política de prueba confirma propuestas
+automáticas y bloquea dudas; no equivale a aprobación artística humana.
+
+Para reproducir el caso inicial desde la raíz del repositorio:
+
+```powershell
+python experiments/flat-color-probe.py experiments/boceto-a-color/boceto.png experiments/boceto-a-color/boceto-color.png experiments/boceto-a-color/evidence-flat-v1/initial --engine --repeat 2 --artifacts experiments/evidence-studio-editor/flat-color-engine/initial
+```
+
+Para el caso de 4 millones de píxeles, añadir `--synthetic-4m` y usar otra
+carpeta de salida. El script de navegador está en
+[`tests/browser/flat_color.py`](../../tests/browser/flat_color.py), requiere
+Playwright como herramienta de pruebas y un servidor Studio ya iniciado.
+
+El par inicial produce 27 regiones: 13 propuestas y 14 por revisar antes de
+los bloqueos de regiones sin píxeles editables. Ambos contadores de integridad
+son cero. Los halos y el ruido del boceto original siguen visibles; los casos
+con geometría o textura diferentes exigen revisión y no demuestran soporte
+de estilos. El [registro de progreso](../../docs/superpowers/plans/2026-11-30-flat-color-transfer-progress.md)
+detalla la integración y sus comprobaciones.
+
 ## Integridad de los originales
 
 | Archivo | SHA-256 |

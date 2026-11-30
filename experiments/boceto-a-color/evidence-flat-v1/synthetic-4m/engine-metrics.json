@@ -1,0 +1,219 @@
+{
+  "algorithm_version": "flat-reference-v2",
+  "artifacts_directory": null,
+  "assignments": [
+    {
+      "candidates": [
+        [
+          "#ee5533",
+          1.0
+        ]
+      ],
+      "color": "#ee5533",
+      "coverage": 1.0,
+      "dominance": 1.0,
+      "excluded_dark_samples": 0,
+      "interior_samples": 1588643,
+      "margin": 1.0,
+      "reasons": [],
+      "region_id": "r000001",
+      "samples_used": 1588643,
+      "status": "proposed",
+      "valid_samples": 1588643
+    },
+    {
+      "candidates": [
+        [
+          "#3366dd",
+          1.0
+        ]
+      ],
+      "color": "#3366dd",
+      "coverage": 1.0,
+      "dominance": 1.0,
+      "excluded_dark_samples": 0,
+      "interior_samples": 1586856,
+      "margin": 1.0,
+      "reasons": [],
+      "region_id": "r000002",
+      "samples_used": 1586856,
+      "status": "proposed",
+      "valid_samples": 1586856
+    }
+  ],
+  "configuration": {
+    "barrier_distance": "four-connected shortest path; region ID tie",
+    "connectivity": 4,
+    "dark_boundary_distance": 4,
+    "dark_exclusion": "heuristic; extensive black interiors are retained",
+    "dark_luminance": 48,
+    "edge_distance": 8,
+    "interior_distance": 3,
+    "minimum_coverage": 0.8,
+    "minimum_dominance": 0.65,
+    "minimum_edge_support": 0.7,
+    "minimum_margin": 0.2,
+    "minimum_samples": 16,
+    "palette_method": "median-cut; no dithering; row-major reference pixels",
+    "palette_tie": "RGB lexicographic",
+    "protection": "R > G and B > G",
+    "registration_tie": "least abs(log(scale)) + abs(tx)/width + abs(ty)/height, then lexicographic",
+    "sampling": "nearest neighbor; sketch topology is unchanged",
+    "white_channel_range": 8,
+    "white_minimum": 240
+  },
+  "edge_support": 1.0,
+  "input_bytes_unchanged": true,
+  "inputs": {
+    "kind": "synthetic",
+    "recipe": "synthetic_pair() in experiments/flat-color-probe.py; 2000 x 2000 RGB; two enclosed interiors"
+  },
+  "integrity": {
+    "confirmed_regions": 2,
+    "locked_regions": 0,
+    "outside_allowed_pixels_changed": 0,
+    "protected_pixels_changed": 0
+  },
+  "limitations": [
+    "Geometric edge support does not certify semantic alignment or appropriate colors.",
+    "The strict magenta/white permission policy retains original pale halos and noise; these are not repaired.",
+    "Locked review regions retain the original pixels. This is a pipeline integrity test, not a finished color illustration.",
+    "tracemalloc reports traced allocations, not process RSS or a hard memory guarantee."
+  ],
+  "mode": "implemented-engine",
+  "options": {
+    "palette_size": 12,
+    "reference_to_sketch": null
+  },
+  "proposal_status_counts": {
+    "proposed": 2
+  },
+  "reference_sha256": "73cf216dbe04f1c29eb0ea933caa8058fcd7fe8da749f50064961eccd92a8b1f",
+  "reference_to_sketch": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ]
+  ],
+  "region_count": 2,
+  "regions": [
+    {
+      "anchor": [
+        104,
+        104
+      ],
+      "area": 1604735,
+      "bbox": [
+        104,
+        104,
+        999,
+        1897
+      ],
+      "editable_area": 1604735,
+      "id": "r000001",
+      "tiny": false
+    },
+    {
+      "anchor": [
+        1003,
+        104
+      ],
+      "area": 1602942,
+      "bbox": [
+        1003,
+        104,
+        1897,
+        1897
+      ],
+      "editable_area": 1602942,
+      "id": "r000002",
+      "tiny": false
+    }
+  ],
+  "repeatable": true,
+  "review_reason_counts": {},
+  "runs": [
+    {
+      "analysis_seconds": 6.099623,
+      "fingerprints": {
+        "assignments_json_sha256": "4946ed4ba72f04535e302e333f5c379163a039e47b5c35904cf5678860a6c774",
+        "composite_rgba_sha256": "68b55c349c2d11aa6cf256911e794a5c86abaf3b66b30bfd4c674b1d1d18c7d5",
+        "decisions_json_sha256": "eede73fd96d32fce5f05c4c99e6cd78bec42d20bac23c13f9bd1422f58f4dcc9",
+        "fills_rgba_sha256": "db02bc8214736920c90ddc5ae5d9d5fdda3f01cdf1c975a1f2d3dcd434096b5d",
+        "fills_svg_sha256": "11fbbac1e6d19dcf6b42bcd88966366675f79935ffd7fbf88216ba8c2d62ef1b",
+        "map_uint32_le_sha256": "bd55447edf6556a2c15c80f159419724b9d809e5777d73ab2114f9e07bbac95c",
+        "normalized_report_sha256": "ab8dcf028a4c41e8897ec9b35e0223c80214351922103e3cde1db72581be21c7",
+        "proposal_hash": "da2b713bec6d0fafbf4ee8818f5e24cd33814e5a56ee05f3afc7b45f03fcfaed",
+        "reference_sha256": "73cf216dbe04f1c29eb0ea933caa8058fcd7fe8da749f50064961eccd92a8b1f",
+        "result_hash": "b5b625d02a1a9d81ed248f63ba680e03c057f55eb64e1082931f1434080bfda0",
+        "segmentation_hash": "ea8f9120c59c4cfb15bc0e5a1096d9485b59e31a1f45c002b60a9e0b8a22aaf6",
+        "source_sha256": "afe1bc7d61c8da964c1ed29124f0a9d08d2c4ef8082368da5665b88299d8271a",
+        "topology_uint32_le_sha256": "bd55447edf6556a2c15c80f159419724b9d809e5777d73ab2114f9e07bbac95c"
+      },
+      "render_seconds": 1.989966,
+      "run": 1,
+      "total_with_verification_seconds": 8.340376,
+      "tracemalloc_peak_bytes": 304019381
+    },
+    {
+      "analysis_seconds": 7.003599,
+      "fingerprints": {
+        "assignments_json_sha256": "4946ed4ba72f04535e302e333f5c379163a039e47b5c35904cf5678860a6c774",
+        "composite_rgba_sha256": "68b55c349c2d11aa6cf256911e794a5c86abaf3b66b30bfd4c674b1d1d18c7d5",
+        "decisions_json_sha256": "eede73fd96d32fce5f05c4c99e6cd78bec42d20bac23c13f9bd1422f58f4dcc9",
+        "fills_rgba_sha256": "db02bc8214736920c90ddc5ae5d9d5fdda3f01cdf1c975a1f2d3dcd434096b5d",
+        "fills_svg_sha256": "11fbbac1e6d19dcf6b42bcd88966366675f79935ffd7fbf88216ba8c2d62ef1b",
+        "map_uint32_le_sha256": "bd55447edf6556a2c15c80f159419724b9d809e5777d73ab2114f9e07bbac95c",
+        "normalized_report_sha256": "ab8dcf028a4c41e8897ec9b35e0223c80214351922103e3cde1db72581be21c7",
+        "proposal_hash": "da2b713bec6d0fafbf4ee8818f5e24cd33814e5a56ee05f3afc7b45f03fcfaed",
+        "reference_sha256": "73cf216dbe04f1c29eb0ea933caa8058fcd7fe8da749f50064961eccd92a8b1f",
+        "result_hash": "b5b625d02a1a9d81ed248f63ba680e03c057f55eb64e1082931f1434080bfda0",
+        "segmentation_hash": "ea8f9120c59c4cfb15bc0e5a1096d9485b59e31a1f45c002b60a9e0b8a22aaf6",
+        "source_sha256": "afe1bc7d61c8da964c1ed29124f0a9d08d2c4ef8082368da5665b88299d8271a",
+        "topology_uint32_le_sha256": "bd55447edf6556a2c15c80f159419724b9d809e5777d73ab2114f9e07bbac95c"
+      },
+      "render_seconds": 2.487527,
+      "run": 2,
+      "total_with_verification_seconds": 9.814055,
+      "tracemalloc_peak_bytes": 304010835
+    }
+  ],
+  "runtime_versions": {
+    "numpy": "2.5.5",
+    "pillow": "13.0.0",
+    "python": "3.12.10",
+    "scikit_image": "0.26.0",
+    "scipy": "1.18.1"
+  },
+  "sketch_size": [
+    2000,
+    2000
+  ],
+  "source_pixel_counts": {
+    "editable": 3207677,
+    "protected": 35924,
+    "protected_outside_trace_mask": 0,
+    "topology_interior_not_editable": 0
+  },
+  "source_sha256": "afe1bc7d61c8da964c1ed29124f0a9d08d2c4ef8082368da5665b88299d8271a",
+  "test_decision_policy": "Confirm proposed colors; lock every review region. Programmatic test decisions, not human or aesthetic approval.",
+  "test_decisions": [
+    {
+      "color": "#ee5533",
+      "region_id": "r000001",
+      "status": "confirmed"
+    },
+    {
+      "color": "#3366dd",
+      "region_id": "r000002",
+      "status": "confirmed"
+    }
+  ],
+  "version": 1
+}

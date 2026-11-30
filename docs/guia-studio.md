@@ -95,6 +95,20 @@ For an image with magenta lines, select **Máscara → Selección de tinta → T
 
 Export downloads a conventional ZIP; extract it to import each layer into the destination tool. VideoScribe may require manual scale and position adjustments; see the [import test](../examples/referencias/videoscribe-caja-comun/README.md).
 
+## Color from a reference
+
+Open **Color** after loading a magenta sketch; tracing does not need to be generated first. In **Colorear desde referencia**, choose a second PNG or JPEG as the chromatic reference. The original sketch remains the project's source. Both inputs are limited to 12 MiB and 4,000,000 pixels for this operation.
+
+Click **Proponer colores** to prepare regions and candidates. In the viewer, compare the sketch, aligned reference, overlay and proposed flat fills. Scale and position controls affect the reference only. Select a region in the drawing or review list, choose a candidate or manual color, then confirm it. **Bloquear** preserves that region's original pixels. White is a valid confirmed color. Tiny regions are retained in a collapsed section.
+
+Alignment supports uniform scale from 0.25 to 4 and translation up to twice the sketch dimensions per axis. It does not correct rotation, perspective or changed anatomy. Automatic normalization requires aspect ratios within 2%. Close the review card to return to the regular Color view, then use **Abrir revisión en el visor** to continue. Escape closes the review and returns keyboard focus; on the canvas it cancels a barrier.
+
+**Confirmar propuestas** confirms the automatic suggestions; ambiguous regions still require individual review. If a surface needs dividing, use **Barrera** and draw across it. Barriers affect only color segmentation and require another proposal; they do not become ink or animated strokes. A notice identifies ineffective barriers.
+
+When every region is confirmed or locked, **Aplicar color al proyecto** creates a derived source, and **Exportar** downloads the composite PNG, transparent fills PNG, fills SVG and report. After applying, use **Actualizar trazado**. The resulting layers then use the same source. Applying preserves the existing stroke edits until you explicitly regenerate. Pending layers cannot be exported.
+
+The sketch, reference, decisions, alignment, barriers and last applied color are saved. Undo and redo cover the color actions. Pixel protection is conservative: all magenta, including faint edges, and pixels outside the permitted white range are retained. This can leave pale halos and visible noise. A reference with altered geometry or textures may need manual corrections; this first version transfers flat colors, not styles or textures.
+
 ## Color groups
 
 After generating layers, open **Color** and click **Analizar colores** to prepare the simplified SVG. The detected colors appear in a panel on the right of the viewer, or below the drawing when the viewer is narrow. Select a swatch to change its color; the simplified SVG appears on the canvas when the color layer is visible. Download individual files from **Descargas de color** in the right sidebar. The top menu **Exportar → Resultado editado · ZIP** also includes manual stroke order, direction, and width.

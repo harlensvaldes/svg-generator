@@ -16,9 +16,11 @@ JavaScript sin framework, Canvas/SVG, unittest, node:test y navegador real.
 
 **Spec:** [Diseño y contrato del hito](../specs/2026-11-30-flat-color-transfer-design.md).
 
-**Estado:** plan preparado; ninguna tarea de implementación está ejecutada.
-El encargo actual autoriza guardar y publicar la planificación y los pendientes,
-no iniciar la implementación del producto.
+**Estado:** implementación funcional en el worktree `.worktrees/flat-color-transfer`,
+rama `feat/flat-color-transfer`, autorizada posteriormente por el usuario.
+El [registro de progreso](2026-11-30-flat-color-transfer-progress.md) recoge la
+integración, las pruebas y las limitaciones visuales. La integración en `main`
+y la publicación de esta rama quedan fuera de esta ejecución.
 
 ## Limpieza de microdetalles
 
@@ -83,8 +85,9 @@ La limpieza está disponible en la colección **Microdetalles** del panel Zonas 
 | `experiments/boceto-a-color/` | Referencias del usuario, inventario y evidencia futura identificada |
 | `docs/guia-studio.md`, `README.md` | Flujo disponible y límites, después de implementarlo |
 
-Los nombres/interfaces siguientes son propuestos; todavía no existen en el
-producto. No reestructurar todo `app.js` ni sustituir la capa de color existente.
+Los nombres/interfaces siguientes documentan el contrato de partida; consultar
+el código y el registro de progreso para sus ajustes durante la implementación.
+No reestructurar todo `app.js` ni sustituir la capa de color existente.
 
 ## Tarea 1: Preparación y conjunto de pruebas reproducible
 
@@ -95,23 +98,23 @@ explícita de salida, mapas, superposiciones, configuración y métricas;
 no modifica entradas. Los fixtures sintéticos se construyen en los tests con
 Pillow/NumPy y posiciones/colores exactos descritos en `cases.json`.
 
-- [ ] Verificar rama/base limpia y crear `feat/flat-color-transfer` en un nuevo
+- [x] Verificar rama/base limpia y crear `feat/flat-color-transfer` en un nuevo
   worktree con el skill correspondiente. Reutilizar el entorno Python existente.
-- [ ] Ejecutar una vez las suites actuales y registrar la base. Comandos:
+- [x] Ejecutar una vez las suites actuales y registrar la base. Comandos:
   `python -m unittest discover -s tests -q` y `node --test tests/*.test.cjs`.
   Si la shell no expande el glob, pasar los archivos enumerados por PowerShell.
-- [ ] Definir casos sintéticos: dos rectángulos cerrados con tinta `#ff00ff`,
+- [x] Definir casos sintéticos: dos rectángulos cerrados con tinta `#ff00ff`,
   bordes débiles `#fff0ff`, pupila magenta rellena, isla blanca de ojo,
   ropa negra, hueco de 1 px, barrera diagonal y referencia desplazada.
-- [ ] Documentar roles y SHA-256 del par real inicial. Las variantes de estilos
+- [x] Documentar roles y SHA-256 del par real inicial. Las variantes de estilos
   se usan solo como entradas difíciles, no como salidas que deban imitarse.
-- [ ] Medir en el probe el mapa topológico, ruido tenue y correspondencia del
+- [x] Medir en el probe el mapa topológico, ruido tenue y correspondencia del
   par real. Guardar capturas de los fallos; no asumir 22 regiones correctas ni
   exigir un resultado automático perfecto a una referencia reinterpretada.
-- [ ] Registrar tiempo y memoria observados para 1254 × 1254 y un caso de
+- [x] Registrar tiempo y memoria observados para 1254 × 1254 y un caso de
   4 000 000 px. No prometer aceleración ni GPU; verificar que no se exceden los
   límites antes de decodificar/asignar mapas completos cuando sea posible.
-- [ ] Commit de fixtures/probe y observaciones, sin código de producto todavía.
+- [x] Commit de fixtures/probe y observaciones, sin código de producto todavía.
 
 ## Tarea 2: Regiones, barreras y protección independiente
 
@@ -126,20 +129,20 @@ Pillow/NumPy y posiciones/colores exactos descritos en `cases.json`.
 - `build_regions(sketch_bytes: bytes, options: RegionOptions) -> RegionMap`.
   Los arrays recibidos/devueltos no deben ser modificados por consumidores.
 
-- [ ] Escribir tests que fallen para `test_closed_regions_have_repeatable_ids`,
+- [x] Escribir tests que fallen para `test_closed_regions_have_repeatable_ids`,
   `test_faint_and_filled_magenta_are_protected`, `test_nonwhite_is_not_editable`,
   `test_open_outline_does_not_silently_close` y `test_tiny_regions_are_retained`.
-- [ ] Ejecutar `python -m unittest discover -s tests -p test_flat_color_regions.py -v`;
+- [x] Ejecutar `python -m unittest discover -s tests -p test_flat_color_regions.py -v`;
   comprobar fallo por interfaces ausentes antes de implementar.
-- [ ] Implementar `build_regions()` con la protección y conectividad exactas
+- [x] Implementar `build_regions()` con la protección y conectividad exactas
   del contrato, separación entre máscara topológica y permiso de escritura,
   validación de formato/alfa/límites y hashes deterministas.
-- [ ] Añadir tests de barreras: división real, barrera ineficaz, píxeles sin
+- [x] Añadir tests de barreras: división real, barrera ineficaz, píxeles sin
   costura, extremos en el lienzo y ninguna modificación de RGBA/tinta. Ordenar
   IDs por primer píxel; incluir geometría de barreras en `segmentation_hash`.
   Añadir `test_region_limit_rejects_without_dropping_components`.
-- [ ] Reejecutar esos tests; exigir PASS y comparar arrays con igualdad exacta.
-- [ ] Commit: regiones y protección con sus pruebas.
+- [x] Reejecutar esos tests; exigir PASS y comparar arrays con igualdad exacta.
+- [x] Commit: regiones y protección con sus pruebas.
 
 ## Tarea 3: Registro y propuesta automática de colores
 
@@ -156,25 +159,25 @@ Pillow/NumPy y posiciones/colores exactos descritos en `cases.json`.
 - `propose_colors(regions: RegionMap, reference_bytes: bytes,
   options: ReferenceOptions) -> ColorProposal`.
 
-- [ ] Escribir tests que fallen para color rojo/azul exacto en regiones
+- [x] Escribir tests que fallen para color rojo/azul exacto en regiones
   conocidas, blanco confirmado, relleno negro amplio, exclusión de contorno
   negro fino, referencia trasladada y cobertura parcial fuera de la imagen.
-- [ ] Ejecutar `python -m unittest discover -s tests -p test_flat_color_reference.py -v`.
-- [ ] Implementar registro de candidatos, superposición diagnóstica y la
+- [x] Ejecutar `python -m unittest discover -s tests -p test_flat_color_reference.py -v`.
+- [x] Implementar registro de candidatos, superposición diagnóstica y la
   transformación exclusivamente sobre referencia. Usar herramientas existentes
   de scikit-image/SciPy, con desempates y configuración serializados. Respetar
   los límites de escala/traslación, soporte de bordes y muestreo por vecino más
   cercano del diseño; probar soporte insuficiente y límites exactos.
-- [ ] Implementar muestreo interior, paleta sin dithering, soporte dominante y
+- [x] Implementar muestreo interior, paleta sin dithering, soporte dominante y
   reglas 0,80/0,65/0,20. RGB elegido debe corresponder a una entrada de paleta;
   empates se resuelven por RGB lexicográfico. Reportar cobertura excluida.
-- [ ] Añadir tests `test_two_equal_support_colors_require_review`,
+- [x] Añadir tests `test_two_equal_support_colors_require_review`,
   `test_texture_has_a_repeatable_flat_proposal_or_review`,
   `test_reference_changes_keep_region_ids` y `test_invalid_transform_rejected`.
-- [ ] Repetir el mismo caso dos veces: igualdad de IDs, RGB, estados, matriz e
+- [x] Repetir el mismo caso dos veces: igualdad de IDs, RGB, estados, matriz e
   informe normalizado. Ejecutar tests y probe real; documentar ajustes de
   umbrales con versión y nuevos casos si los datos los justifican.
-- [ ] Commit: correspondencia y propuesta determinista.
+- [x] Commit: correspondencia y propuesta determinista.
 
 ## Tarea 4: Composición, validación y archivos de salida
 
@@ -192,23 +195,23 @@ Pillow/NumPy y posiciones/colores exactos descritos en `cases.json`.
 - `validate_flat_color(regions: RegionMap, decisions, composite_rgba,
   fills_rgba) -> dict` con contadores exactos y estado final.
 
-- [ ] Escribir tests que fallen: `test_rgba_protection_is_exact`,
+- [x] Escribir tests que fallen: `test_rgba_protection_is_exact`,
   `test_changes_stay_inside_permissions`, `test_flat_fill_per_region`,
   `test_pending_or_stale_proposal_cannot_render_final` y
   `test_duplicate_unknown_or_missing_decisions_rejected`.
-- [ ] Ejecutar `python -m unittest discover -s tests -p test_flat_color_render.py -v`.
-- [ ] Componer desde una copia de `source_rgba`; escribir exclusivamente el
+- [x] Ejecutar `python -m unittest discover -s tests -p test_flat_color_render.py -v`.
+- [x] Componer desde una copia de `source_rgba`; escribir exclusivamente el
   permiso de regiones confirmadas. Locked conserva origen. No suavizar,
   repintar magenta ni resolver halos cambiando sus píxeles.
-- [ ] Exportar PNG compuesto, rellenos PNG transparentes y SVG de rellenos por
+- [x] Exportar PNG compuesto, rellenos PNG transparentes y SVG de rellenos por
   región (`stroke="none"`, huecos correctos, caja común). Reutilizar extracción
   de contornos existente sin volver a cuantizar los RGB ya confirmados.
-- [ ] Validar antes de publicar cualquier resultado: contadores cero,
+- [x] Validar antes de publicar cualquier resultado: contadores cero,
   dimensiones/alfa intactos, rellenos planos y decisiones completas. Añadir
   prueba que corrompe un píxel protegido y exige rechazo.
-- [ ] Ejecutar tests; inspeccionar visualmente el par real, el halo de un
+- [x] Ejecutar tests; inspeccionar visualmente el par real, el halo de un
   borde débil y la costura de una barrera. Registrar la limitación observada.
-- [ ] Commit: composición y entregables validados.
+- [x] Commit: composición y entregables validados.
 
 ## Tarea 5: API de dos entradas y exportación
 
@@ -226,20 +229,20 @@ los recursos de tarea 4 en base64. Export devuelve ZIP con `boceto-coloreado.png
 `color.png`, `color.svg`, `informe.json`. No crear rutas de descarga arbitrarias
 ni almacenamiento persistente en servidor.
 
-- [ ] Escribir tests HTTP que fallen para dos archivos válidos, una entrada
+- [x] Escribir tests HTTP que fallen para dos archivos válidos, una entrada
   ausente/corrupta, exceso de 12 MiB/4 Mpx, boceto transparente, opciones
   inválidas y hash obsoleto. La apertura anterior debe seguir utilizable.
-- [ ] Ejecutar `python -m unittest discover -s tests -p test_flat_color_api.py -v`.
-- [ ] Implementar router y trabajo de CPU fuera del event loop; limitar JSON
+- [x] Ejecutar `python -m unittest discover -s tests -p test_flat_color_api.py -v`.
+- [x] Implementar router y trabajo de CPU fuera del event loop; limitar JSON
   de opciones a 1 MiB, decisiones a 2 MiB y al número de regiones del mapa;
   hasta 4096 barreras, 2048 puntos por barrera y 100 000 acumulados. Validar
   finitud, rangos y límites exactos antes de rasterizar; añadir tests de exceso.
-- [ ] Registrar router sin modificar respuestas de las APIs existentes. Añadir
+- [x] Registrar router sin modificar respuestas de las APIs existentes. Añadir
   prueba de payload manipulado y de exportación pendiente: respuesta 422,
   sin archivo presentado como terminado.
-- [ ] Comparar PNG/SVG/informe entre API y motor, y comprobar contenidos del ZIP.
+- [x] Comparar PNG/SVG/informe entre API y motor, y comprobar contenidos del ZIP.
   Ejecutar tests de esta tarea más `test_studio.py` y `test_color_groups.py`.
-- [ ] Commit: API y pruebas de integración.
+- [x] Commit: API y pruebas de integración.
 
 ## Tarea 6: Visor de dos imágenes y revisión manual
 
@@ -255,23 +258,23 @@ modificar `studio/static/index.html`, `studio/static/studio-editor.js`.
 `FlatColorWorkspace.mount(host, callbacks)` controla DOM/red y publica una
 instantánea inmutable mediante `callbacks.apply(snapshot)`.
 
-- [ ] Escribir tests que fallen para transiciones vacío→dos entradas→propuesta,
+- [x] Escribir tests que fallen para transiciones vacío→dos entradas→propuesta,
   regiones review/confirmed/locked, blanco confirmado y barrera que invalida
   topología. Testear también respuesta tardía tras cambiar cada entrada.
-- [ ] Ejecutar `node --test tests/flat_color_state.test.cjs tests/flat_color_workspace.test.cjs`.
-- [ ] Implementar entrada **Colorear desde referencia** en la pestaña Color, incluso antes de generar trazos, roles de miniaturas,
+- [x] Ejecutar `node --test tests/flat_color_state.test.cjs tests/flat_color_workspace.test.cjs`.
+- [x] Implementar entrada **Colorear desde referencia** en la pestaña Color, incluso antes de generar trazos, roles de miniaturas,
   **Proponer colores**, superposición y ajuste de escala/posición. Cargar una
   referencia no debe reemplazar el boceto ni activar una generación de trazos.
-- [ ] Implementar selección por mapa RGB, candidatos, selector manual, bloqueo,
+- [x] Implementar selección por mapa RGB, candidatos, selector manual, bloqueo,
   barreras y confirmación conjunta de propuestas. Mostrar regiones diminutas
   plegadas y contador de revisión. Usar estados legibles además del color.
-- [ ] Deshabilitar aplicar/exportar si hay revisión, solicitudes o topología
+- [x] Deshabilitar aplicar/exportar si hay revisión, solicitudes o topología
   pendiente; permitir cancelar sin perder el último aplicado. Registrar revisión
   y secuencia de petición, y abortar/ignorar respuestas obsoletas.
-- [ ] Comprobar en navegador claro/oscuro, teclado, zoom/pan y tamaños estrechos;
+- [x] Comprobar en navegador claro/oscuro, teclado, zoom/pan y tamaños estrechos;
   separación de barreras respecto a herramientas de máscara/lazo de trazos.
   Ejecutar tests de la tarea y suite Node completa.
-- [ ] Commit: flujo de revisión accesible.
+- [x] Commit: flujo de revisión accesible.
 
 ## Tarea 7: Fuente de trabajo, historial y proyectos compatibles
 
@@ -285,27 +288,27 @@ crear `tests/flat_color_project.test.cjs`,
 `version:1`, referencia original, hashes, opciones, matriz, barreras, decisiones,
 último resultado aplicado y estado pendiente. No incluir binarios en cada undo.
 
-- [ ] Escribir tests que fallen de aplicar→generar→guardar→abrir con identidad
+- [x] Escribir tests que fallen de aplicar→generar→guardar→abrir con identidad
   de entradas, colores y máscaras; abrir un proyecto anterior sin `flatColor`;
   rechazar estado corrupto sin sustituir la sesión; respetar límite 128 MB.
-- [ ] Implementar `processingSourceFile()` y auditar sus consumidores: generar
+- [x] Implementar `processingSourceFile()` y auditar sus consumidores: generar
   capas, previsualizar máscara, analizar color y paquete de revelado. Validación
   y guardado del origen siguen leyendo `state.file`. Las rutas sin transferencia
   deben conservar exactamente su comportamiento anterior.
-- [ ] Aplicar el color como acción reversible; preservar el resultado anterior
+- [x] Aplicar el color como acción reversible; preservar el resultado anterior
   y sus ediciones hasta regeneración explícita. Mostrar **Color aplicado ·
   actualiza las capas** y bloquear exportaciones que mezclarían revisiones.
-- [ ] Conectar undo/redo de colores, bloqueos, barreras y aplicación al historial
+- [x] Conectar undo/redo de colores, bloqueos, barreras y aplicación al historial
   existente; no cambiar tinta ni orden/grupos por editar solo una propuesta.
-- [ ] Integrar la fuente derivada con correcciones de máscara existentes. Probar
+- [x] Integrar la fuente derivada con correcciones de máscara existentes. Probar
   borrado posterior de una boca magenta: reconstrucción de color y trazos
   regenerados deben usar la misma revisión, sin recuperar tinta borrada.
-- [ ] Cambiar boceto reinicia todo el flujo; cambiar solo referencia preserva
+- [x] Cambiar boceto reinicia todo el flujo; cambiar solo referencia preserva
   boceto y último aplicado, pero deja la nueva propuesta pendiente. Guardar/
   reabrir debe conservar esa diferencia y rechazar resultados tardíos.
-- [ ] Ejecutar tests de proyecto/pipeline, regresiones de máscara/color/export y
+- [x] Ejecutar tests de proyecto/pipeline, regresiones de máscara/color/export y
   la suite Node. Verificar restauración/versiones en navegador real.
-- [ ] Commit: integración no destructiva y persistencia.
+- [x] Commit: integración no destructiva y persistencia.
 
 ## Tarea 8: Demostración, documentación y cierre del hito
 
@@ -314,24 +317,29 @@ crear `tests/flat_color_project.test.cjs`,
 el documento de progreso; guardar evidencia en
 `experiments/boceto-a-color/evidence-flat-v1/` con manifiesto SHA-256.
 
+La demostración técnica y su evidencia están completas. El primer punto queda
+abierto únicamente por la evaluación artística humana: las decisiones del probe
+y de las pruebas de navegador están identificadas como automatización, y los
+halos/ruido observados se conservan como limitación.
+
 - [ ] Ejecutar el par inicial. Guardar entradas identificadas por hash, mapa,
   registro, propuesta inicial, regiones dudosas, correcciones humanas y resultado
   final. Etiquetar cada decisión manual; no atribuirla al algoritmo.
-- [ ] Abrir las otras referencias para comprobar que los cambios geométricos,
+- [x] Abrir las otras referencias para comprobar que los cambios geométricos,
   texturas y falta de dominancia se comunican como revisión; no afirmar soporte
   de esos estilos ni exigir su reproducción en esta fase.
-- [ ] Capturar el flujo real de carga, revisión, barrera, confirmación,
+- [x] Capturar el flujo real de carga, revisión, barrera, confirmación,
   reapertura y exportación. Comparar recursos exportados con el aplicado;
   confirmar ambos contadores de integridad en cero y salida plana por región.
-- [ ] Repetir mismos bytes/opciones/decisiones; comparar hashes de RGBA, mapas,
+- [x] Repetir mismos bytes/opciones/decisiones; comparar hashes de RGBA, mapas,
   asignaciones e informe normalizado. Excluir solo duraciones/metadatos ZIP.
-- [ ] Ejecutar suites completas Python/Node y controles de sintaxis pertinentes.
+- [x] Ejecutar suites completas Python/Node y controles de sintaxis pertinentes.
   Repetir únicamente lo invalidado por nuevos cambios. Revisar manualmente
   los cinco focos de riesgo y dejar fallos/limitaciones visibles en progreso.
-- [ ] Actualizar guía y README con la función efectivamente demostrada, formatos,
+- [x] Actualizar guía y README con la función efectivamente demostrada, formatos,
   límites de alineación, halos y revisión. Distinguir PNG preparado, capas SVG
   generadas y prueba nativa de VideoScribe, que no forma parte de este hito.
-- [ ] Registrar resultado, pruebas, riesgos y pendientes. Commit final de docs y
+- [x] Registrar resultado, pruebas, riesgos y pendientes. Commit final de docs y
   evidencia pertinente. Integrar/publicar el producto solo cuando esté autorizado
   para esa ejecución; no interpretar la publicación de este plan como tal.
 
