@@ -1,6 +1,6 @@
 # Transferencia determinista de colores planos
 
-**Estado:** diseño del hito; funcionalidad todavía no implementada.
+**Estado:** implementación funcional en `feat/flat-color-transfer`; pruebas y límites observados en el [registro de progreso](../plans/2026-11-30-flat-color-transfer-progress.md).
 **Fecha:** 2026-11-30.
 **Base de código revisada:** `a4498c8b7501d6e2d2602fa4e2aab2cdb33b8924`.
 **Plan de ejecución:** [tareas y comprobaciones](../plans/2026-11-30-flat-color-transfer.md).
@@ -159,8 +159,7 @@ y metadatos de empaquetado no participan en esa comparación.
 
 ## Experiencia de usuario e integración
 
-Entrada accesible desde Archivo: **Colorear desde referencia…**. Abre el modo
-Color incluso antes de generar trazos. El panel muestra miniaturas con roles
+Entrada en la pestaña **Color**, disponible incluso antes de generar trazos. El panel muestra miniaturas con roles
 explícitos **Boceto** y **Referencia cromática**, y la acción **Proponer colores**.
 La entrada habitual de una sola imagen sigue funcionando.
 

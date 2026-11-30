@@ -1,0 +1,274 @@
+{
+  "artifacts": "Optional initial composite/fills/region map/aligned reference/overlay/report were generated under experiments/evidence-studio-editor/flat-color-engine/initial, ignored by Git. Compact JSON evidence only is retained here.",
+  "cases": [
+    {
+      "case": "deco",
+      "edge_support": 0.9725438179504087,
+      "evidence": "deco/engine-metrics.json",
+      "evidence_sha256": "004e7bc0f1590de7ebe55322a925fd458091fe1fd3f6a9310de3b6c04208df28",
+      "input_bytes_unchanged": true,
+      "inputs": {
+        "kind": "user-supplied",
+        "reference": "estilo-deco.png",
+        "sketch": "boceto.png"
+      },
+      "integrity": {
+        "confirmed_regions": 0,
+        "locked_regions": 27,
+        "outside_allowed_pixels_changed": 0,
+        "protected_pixels_changed": 0
+      },
+      "proposal_status_counts": {
+        "review": 27
+      },
+      "reference_sha256": "c47c2ed78fa1bf1c659f4aeb09b890f3b9394ff9c4a79a1965c1133a97955c80",
+      "region_count": 27,
+      "repeatable": true,
+      "runs": [
+        {
+          "analysis_seconds": 2.816744,
+          "render_seconds": 0.666692,
+          "run": 1,
+          "total_with_verification_seconds": 3.638395,
+          "tracemalloc_peak_bytes": 120168058
+        },
+        {
+          "analysis_seconds": 2.785706,
+          "render_seconds": 0.564237,
+          "run": 2,
+          "total_with_verification_seconds": 3.502433,
+          "tracemalloc_peak_bytes": 119537985
+        }
+      ],
+      "source_sha256": "c6389450fc337ee8cffbdac0207d340dabdccaf7fffd1a6d6372f5c2c3b379f8"
+    },
+    {
+      "case": "fino-gibli",
+      "edge_support": 0.9725438179504087,
+      "evidence": "fino-gibli/engine-metrics.json",
+      "evidence_sha256": "79d2dfa39ec273d2507543909a73cdbdab42b498ac9c84255b54a68d420e3caa",
+      "input_bytes_unchanged": true,
+      "inputs": {
+        "kind": "user-supplied",
+        "reference": "boceto fino -estilo gibli.png",
+        "sketch": "boceto.png"
+      },
+      "integrity": {
+        "confirmed_regions": 0,
+        "locked_regions": 27,
+        "outside_allowed_pixels_changed": 0,
+        "protected_pixels_changed": 0
+      },
+      "proposal_status_counts": {
+        "review": 27
+      },
+      "reference_sha256": "c47c2ed78fa1bf1c659f4aeb09b890f3b9394ff9c4a79a1965c1133a97955c80",
+      "region_count": 27,
+      "repeatable": true,
+      "runs": [
+        {
+          "analysis_seconds": 3.163641,
+          "render_seconds": 0.584521,
+          "run": 1,
+          "total_with_verification_seconds": 3.927503,
+          "tracemalloc_peak_bytes": 120168010
+        },
+        {
+          "analysis_seconds": 2.715845,
+          "render_seconds": 0.561726,
+          "run": 2,
+          "total_with_verification_seconds": 3.426687,
+          "tracemalloc_peak_bytes": 119537884
+        }
+      ],
+      "source_sha256": "c6389450fc337ee8cffbdac0207d340dabdccaf7fffd1a6d6372f5c2c3b379f8"
+    },
+    {
+      "case": "gibli",
+      "edge_support": 0.9110070078051922,
+      "evidence": "gibli/engine-metrics.json",
+      "evidence_sha256": "7dda1a94d91a1c4e7245ce08bb2e4434e8f3cbdaf5849fc2bc81052c65101374",
+      "input_bytes_unchanged": true,
+      "inputs": {
+        "kind": "user-supplied",
+        "reference": "estilo-gibli.png",
+        "sketch": "boceto.png"
+      },
+      "integrity": {
+        "confirmed_regions": 7,
+        "locked_regions": 20,
+        "outside_allowed_pixels_changed": 0,
+        "protected_pixels_changed": 0
+      },
+      "proposal_status_counts": {
+        "proposed": 7,
+        "review": 20
+      },
+      "reference_sha256": "97a417a2f42620d21a3e97dd361b435cb69cf8e60254d13bd9a642d283a91718",
+      "region_count": 27,
+      "repeatable": true,
+      "runs": [
+        {
+          "analysis_seconds": 3.649696,
+          "render_seconds": 1.249477,
+          "run": 1,
+          "total_with_verification_seconds": 5.061812,
+          "tracemalloc_peak_bytes": 120167864
+        },
+        {
+          "analysis_seconds": 3.384385,
+          "render_seconds": 0.999515,
+          "run": 2,
+          "total_with_verification_seconds": 4.551622,
+          "tracemalloc_peak_bytes": 119537831
+        }
+      ],
+      "source_sha256": "c6389450fc337ee8cffbdac0207d340dabdccaf7fffd1a6d6372f5c2c3b379f8"
+    },
+    {
+      "case": "initial",
+      "edge_support": 0.9731993620903807,
+      "evidence": "initial/engine-metrics.json",
+      "evidence_sha256": "42f98aa50ef7dc17774048654afe5c6a35cbee467a03e450d8672b3e2d838130",
+      "input_bytes_unchanged": true,
+      "inputs": {
+        "kind": "user-supplied",
+        "reference": "boceto-color.png",
+        "sketch": "boceto.png"
+      },
+      "integrity": {
+        "confirmed_regions": 13,
+        "locked_regions": 14,
+        "outside_allowed_pixels_changed": 0,
+        "protected_pixels_changed": 0
+      },
+      "proposal_status_counts": {
+        "proposed": 13,
+        "review": 14
+      },
+      "reference_sha256": "e46db6c699160f6209ff0811468b7604dbce32a5cae170ab8b096d8686e56c8e",
+      "region_count": 27,
+      "repeatable": true,
+      "runs": [
+        {
+          "analysis_seconds": 2.828711,
+          "render_seconds": 1.622893,
+          "run": 1,
+          "total_with_verification_seconds": 4.595981,
+          "tracemalloc_peak_bytes": 120168163
+        },
+        {
+          "analysis_seconds": 2.426798,
+          "render_seconds": 1.574469,
+          "run": 2,
+          "total_with_verification_seconds": 4.135316,
+          "tracemalloc_peak_bytes": 119537844
+        }
+      ],
+      "source_sha256": "c6389450fc337ee8cffbdac0207d340dabdccaf7fffd1a6d6372f5c2c3b379f8"
+    },
+    {
+      "case": "realista",
+      "edge_support": 0.8454295922592121,
+      "evidence": "realista/engine-metrics.json",
+      "evidence_sha256": "809416bb770e93cb0db28dde716ef8f077a3aa00e18c34a4a4b91c8845e32927",
+      "input_bytes_unchanged": true,
+      "inputs": {
+        "kind": "user-supplied",
+        "reference": "estilo-realista.png",
+        "sketch": "boceto.png"
+      },
+      "integrity": {
+        "confirmed_regions": 6,
+        "locked_regions": 21,
+        "outside_allowed_pixels_changed": 0,
+        "protected_pixels_changed": 0
+      },
+      "proposal_status_counts": {
+        "proposed": 6,
+        "review": 21
+      },
+      "reference_sha256": "83b02e1f29408681cfc3cb285b7b9b5d7d22f7a6c2f671b015aa06882c3c5e55",
+      "region_count": 27,
+      "repeatable": true,
+      "runs": [
+        {
+          "analysis_seconds": 3.088193,
+          "render_seconds": 1.461684,
+          "run": 1,
+          "total_with_verification_seconds": 4.735247,
+          "tracemalloc_peak_bytes": 120167858
+        },
+        {
+          "analysis_seconds": 2.670791,
+          "render_seconds": 1.078871,
+          "run": 2,
+          "total_with_verification_seconds": 3.87864,
+          "tracemalloc_peak_bytes": 119537729
+        }
+      ],
+      "source_sha256": "c6389450fc337ee8cffbdac0207d340dabdccaf7fffd1a6d6372f5c2c3b379f8"
+    },
+    {
+      "case": "synthetic-4m",
+      "edge_support": 1.0,
+      "evidence": "synthetic-4m/engine-metrics.json",
+      "evidence_sha256": "cd913ee860ff203f8142858b168e876b4c310c437ce5dd10fd96319614a6ce8a",
+      "input_bytes_unchanged": true,
+      "inputs": {
+        "kind": "synthetic",
+        "recipe": "synthetic_pair() in experiments/flat-color-probe.py; 2000 x 2000 RGB; two enclosed interiors"
+      },
+      "integrity": {
+        "confirmed_regions": 2,
+        "locked_regions": 0,
+        "outside_allowed_pixels_changed": 0,
+        "protected_pixels_changed": 0
+      },
+      "proposal_status_counts": {
+        "proposed": 2
+      },
+      "reference_sha256": "73cf216dbe04f1c29eb0ea933caa8058fcd7fe8da749f50064961eccd92a8b1f",
+      "region_count": 2,
+      "repeatable": true,
+      "runs": [
+        {
+          "analysis_seconds": 6.099623,
+          "render_seconds": 1.989966,
+          "run": 1,
+          "total_with_verification_seconds": 8.340376,
+          "tracemalloc_peak_bytes": 304019381
+        },
+        {
+          "analysis_seconds": 7.003599,
+          "render_seconds": 2.487527,
+          "run": 2,
+          "total_with_verification_seconds": 9.814055,
+          "tracemalloc_peak_bytes": 304010835
+        }
+      ],
+      "source_sha256": "afe1bc7d61c8da964c1ed29124f0a9d08d2c4ef8082368da5665b88299d8271a"
+    }
+  ],
+  "checks": {
+    "all_cases_repeatable": true,
+    "all_input_bytes_unchanged": true,
+    "outside_allowed_pixels_changed": 0,
+    "protected_pixels_changed": 0,
+    "reference_changes_preserve_region_map": true,
+    "reference_changes_preserve_segmentation": true
+  },
+  "commands": {
+    "real": "python experiments/flat-color-probe.py experiments/boceto-a-color/boceto.png experiments/boceto-a-color/boceto-color.png experiments/boceto-a-color/evidence-flat-v1/initial --engine --artifacts experiments/evidence-studio-editor/flat-color-engine/initial",
+    "synthetic": "python experiments/flat-color-probe.py experiments/boceto-a-color/boceto.png experiments/boceto-a-color/boceto-color.png experiments/boceto-a-color/evidence-flat-v1/synthetic-4m --engine --synthetic-4m"
+  },
+  "limitations": [
+    "Geometric edge support does not certify semantic alignment or appropriate colors.",
+    "The strict magenta/white permission policy retains original pale halos and noise; these are not repaired.",
+    "Locked review regions retain the original pixels. This is a pipeline integrity test, not a finished color illustration.",
+    "tracemalloc reports traced allocations, not process RSS or a hard memory guarantee."
+  ],
+  "normalization": "RGBA and uint32 little-endian arrays; canonical sorted JSON. Times and artifact packaging are excluded from output hashes.",
+  "purpose": "Implemented engine integrity, deterministic repeatability and observed resource use; not human or aesthetic approval.",
+  "version": 1
+}

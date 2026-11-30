@@ -1,0 +1,207 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-30T20:14:31.062156+00:00",
+  "product_commit": "3d53119",
+  "status": "passed",
+  "passed_runs": 11,
+  "runs": [
+    {
+      "suite": "matrix",
+      "case": "synthetic-1280-light",
+      "passed": true,
+      "regions": 2,
+      "automated_manual_control_decisions": 0,
+      "generated": false,
+      "extended": false,
+      "barriers": false,
+      "interactions": false,
+      "page_errors": 0,
+      "expected_mask_aborts": 0
+    },
+    {
+      "suite": "matrix",
+      "case": "synthetic-1280-dark",
+      "passed": true,
+      "regions": 2,
+      "automated_manual_control_decisions": 0,
+      "generated": false,
+      "extended": false,
+      "barriers": false,
+      "interactions": false,
+      "page_errors": 0,
+      "expected_mask_aborts": 0
+    },
+    {
+      "suite": "matrix",
+      "case": "synthetic-390-light",
+      "passed": true,
+      "regions": 2,
+      "automated_manual_control_decisions": 0,
+      "generated": false,
+      "extended": false,
+      "barriers": false,
+      "interactions": false,
+      "page_errors": 0,
+      "expected_mask_aborts": 0
+    },
+    {
+      "suite": "matrix",
+      "case": "synthetic-390-dark",
+      "passed": true,
+      "regions": 2,
+      "automated_manual_control_decisions": 0,
+      "generated": false,
+      "extended": false,
+      "barriers": false,
+      "interactions": false,
+      "page_errors": 0,
+      "expected_mask_aborts": 0
+    },
+    {
+      "suite": "matrix",
+      "case": "real-1280-light",
+      "passed": true,
+      "regions": 27,
+      "automated_manual_control_decisions": 11,
+      "generated": false,
+      "extended": false,
+      "barriers": false,
+      "interactions": false,
+      "page_errors": 0,
+      "expected_mask_aborts": 1
+    },
+    {
+      "suite": "matrix",
+      "case": "real-1280-dark",
+      "passed": true,
+      "regions": 27,
+      "automated_manual_control_decisions": 11,
+      "generated": false,
+      "extended": false,
+      "barriers": false,
+      "interactions": false,
+      "page_errors": 0,
+      "expected_mask_aborts": 1
+    },
+    {
+      "suite": "matrix",
+      "case": "real-390-light",
+      "passed": true,
+      "regions": 27,
+      "automated_manual_control_decisions": 11,
+      "generated": false,
+      "extended": false,
+      "barriers": false,
+      "interactions": false,
+      "page_errors": 0,
+      "expected_mask_aborts": 1
+    },
+    {
+      "suite": "matrix",
+      "case": "real-390-dark",
+      "passed": true,
+      "regions": 27,
+      "automated_manual_control_decisions": 11,
+      "generated": false,
+      "extended": false,
+      "barriers": false,
+      "interactions": false,
+      "page_errors": 0,
+      "expected_mask_aborts": 1
+    },
+    {
+      "suite": "synthetic-generation",
+      "case": "synthetic-1280-dark",
+      "passed": true,
+      "regions": 2,
+      "automated_manual_control_decisions": 0,
+      "generated": true,
+      "extended": true,
+      "barriers": false,
+      "interactions": false,
+      "page_errors": 0,
+      "expected_mask_aborts": 0
+    },
+    {
+      "suite": "real-generation",
+      "case": "real-1280-dark",
+      "passed": true,
+      "regions": 27,
+      "automated_manual_control_decisions": 11,
+      "generated": true,
+      "extended": true,
+      "barriers": false,
+      "interactions": false,
+      "page_errors": 0,
+      "expected_mask_aborts": 2
+    },
+    {
+      "suite": "barrier-keyboard",
+      "case": "synthetic-400-dark",
+      "passed": true,
+      "regions": 2,
+      "automated_manual_control_decisions": 0,
+      "generated": true,
+      "extended": true,
+      "barriers": true,
+      "interactions": true,
+      "page_errors": 0,
+      "expected_mask_aborts": 0
+    }
+  ],
+  "captures": [
+    {
+      "width": 1280,
+      "height": 900,
+      "theme": "dark",
+      "source_sha256": "8c39f8844812d4cddbc338633e5af6a79353482dc8f2214c0a0225ae924fd73b",
+      "file": "real-1280-dark.png",
+      "browser": "Chromium",
+      "browser_version": "151.0.7922.34"
+    },
+    {
+      "width": 400,
+      "height": 900,
+      "theme": "dark",
+      "source_sha256": "8c39f8844812d4cddbc338633e5af6a79353482dc8f2214c0a0225ae924fd73b",
+      "file": "real-400-dark.png",
+      "browser": "Chromium",
+      "browser_version": "151.0.7922.34"
+    }
+  ],
+  "capture_state": "Real generated result reopened after changing the reference. The last applied source and generated layers remain intact; the new reference differs only at pixel (0,0), and its new proposal is intentionally invalidated. Review overlays and transient toasts are closed.",
+  "verified": [
+    "analyze, automatic confirmation and explicit region controls",
+    "flat-color ZIP and generated original engine ZIP",
+    "zero protected/outside-allowed pixel changes; original source bytes and displayed original SHA unchanged",
+    "apply source routing; undo/redo; save/open; immutable version restoration",
+    "ink_source contains original sketch; mask PNG hash unchanged after regeneration",
+    "new reference preserves last applied source through save/open",
+    "corrupt asset rejection preserves current session; pre-feature project opens",
+    "mouse-drawn barrier splits 2 to 3 regions; invalidates proposal; undo/redo/recalculate/save/open; mask unchanged",
+    "Tab, native select keys and Enter confirmation; Escape closes review and returns focus; Enter reopens",
+    "zoom and 18x12px pan with review open"
+  ],
+  "artistic_review": {
+    "status": "pending",
+    "human_approval": false,
+    "note": "Las 11 decisiones por controles manuales del par real fueron automatizacion de prueba, no aprobacion humana de colores. La revision artistica humana sigue pendiente."
+  },
+  "observations": [
+    "No JavaScript page errors. Real image sessions produced expected aborted mask-preview requests during source/session changes.",
+    "The narrow reviewer uses a small scroll area and overlaps the drawing; controls remain reachable.",
+    "Pale/white pinholes in the textured real input remain visible under the white-pixel authorization rule."
+  ],
+  "tooling": {
+    "python": "C:/Python313/python.exe",
+    "playwright_pythonpath": "C:/Users/MANU/AppData/Local/Temp/trazostudio-playwright-check",
+    "playwright_version": "1.65.2",
+    "browser_executable": "C:/Users/MANU/AppData/Local/ms-playwright/chromium-1234/chrome-win64/chrome.exe",
+    "browser_version": "151.0.7922.34"
+  },
+  "excluded_from_archive": [
+    "project .trazo downloads",
+    "ZIP downloads",
+    "large binary test fixtures"
+  ]
+}

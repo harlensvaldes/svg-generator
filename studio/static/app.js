@@ -13,6 +13,7 @@ let selectedColorRegions=[], regionSelectionMode=false;
 let colorEditorOpen=false;
 let colorPackageBusy=false;
 let paintPackageBusy=false;
+let paintExportBlocked=false;
 let maskLiveRequest=0, maskLiveTimer=null, maskLiveAbort=null, maskLiveUrl=null;
 let maskZoomOffset={x:0,y:0};
 function toast(message) { const e=$('#toast'); e.textContent=message; e.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>e.classList.remove('show'),6000); }
@@ -114,14 +115,14 @@ function loadFile(file,demo=false,onLoaded=null) {
     $('#footer-text').textContent=`${demo?'Imagen de ejemplo':'Imagen cargada'} · lista para generar`;
     $('#status-label').textContent='Listo para crear'; $('#generate').disabled=false; $('#save-project').disabled=false; $('#generate span').textContent='Generar capas'; setView('original');
     globalThis.StudioEditor?.loaded();
-    if(onLoaded) onLoaded(); else if(demo) setDirty(false); else markDirty();
+    if(onLoaded)Promise.resolve(onLoaded()).catch(error=>toast(error.message||'No se pudo restaurar el proyecto.')); else if(demo) setDirty(false); else markDirty();
   };
   probe.onerror=()=>{URL.revokeObjectURL(url);if(request===state.sequence){$('#generate').disabled=!state.file;$('#generate span').textContent='Generar capas';$('#status-label').textContent=state.file?'Listo para crear':'Abre una imagen';}toast('No se ha podido abrir la imagen.');}; probe.src=url;
 }
 function blobUrl(data,mime) {return URL.createObjectURL(new Blob([Uint8Array.from(atob(data),c=>c.charCodeAt(0))],{type:mime}));}
 function download(url,name) {const a=document.createElement('a'); a.href=url; a.download=name; document.body.append(a); a.click(); a.remove();}
 function colorGroupsReady(ready) {
-  ready=ready&&Boolean(colorGroups)&&!colorGroupsBusy&&!colorGroups.unresolved&&Number($('#color-groups-inset').value)===colorGroups.inset;
+  ready=ready&&!globalThis.StudioEditor?.flatColorPending?.()&&Boolean(colorGroups)&&!colorGroupsBusy&&!colorGroups.unresolved&&Number($('#color-groups-inset').value)===colorGroups.inset;
   $('#download-edited-svg').disabled=!ready;
   $('#download-edited-png').disabled=!ready;
   const zip=$('#download-edited-zip');
@@ -160,9 +161,11 @@ function colorRegionAt(doc,x,y) {
 function editedColorSvg() {return new XMLSerializer().serializeToString(editedColorDocument());}
 // Animation and GIF use an unhighlighted, independent snapshot of the visible color.
 function animationColorIsReady() {
+  if(globalThis.StudioEditor?.flatColorPending?.())return false;
   return !colorGroupsBusy&&(!colorGroups||(!colorGroups.unresolved&&Number($('#color-groups-inset').value)===colorGroups.inset));
 }
 function animationColorUnavailableMessage() {
+  if(globalThis.StudioEditor?.flatColorPending?.())return 'Actualiza las capas para previsualizar el color aplicado.';
   if(colorGroups?.unresolved) return 'Recupera el margen anterior o restaura las zonas editadas antes de continuar.';
   return colorGroupsBusy?'Espera a que termine la actualización del margen de protección.':'Vuelve a analizar los colores para aplicar el margen de protección.';
 }
@@ -263,10 +266,12 @@ async function requestColorGroups(form,signal) {
 }
 async function analyzeColorGroups() {
   if(!state.file||!state.result) return;
+  if(globalThis.StudioEditor?.flatColorPending?.())return toast('Actualiza las capas antes de analizar.');
   clearTimeout(colorGroupsTimer); if(colorGroupsAbort) colorGroupsAbort.abort();
   const request=++colorGroupsRequest, sequence=state.sequence, file=state.file, form=new FormData(), inset=Number($('#color-groups-inset').value);
   const options=state.result.color_group_options||{smooth:$('#color-smooth').checked};
-  form.append('file',file); form.append('smooth',options.smooth); form.append('inset',inset); form.append('simplified_only','true');
+  const processingFile=globalThis.StudioEditor?.processingSourceFile?.()||file;
+  form.append('file',processingFile);if(processingFile!==file)form.append('ink_source',file); form.append('smooth',options.smooth); form.append('inset',inset); form.append('simplified_only','true');
   form.append('ink_mode',options.ink_mode||'all');
   form.append('mask_edits',JSON.stringify(options.mask_edits||[]));
   const controller=new AbortController(); colorGroupsAbort=controller; colorGroupsBusy=true; colorGroupsReady(false);
@@ -292,6 +297,7 @@ async function analyzeColorGroups() {
 $('#analyze-color-groups').addEventListener('click',analyzeColorGroups);
 $('#color-groups-inset').addEventListener('change',()=>{
   if(!state.file||!state.result) return;
+  if(globalThis.StudioEditor?.flatColorPending?.())return toast('Actualiza las capas antes de analizar.');
   if(!colorGroups&&!colorGroupsBusy) {markDirty();return;}
   colorGroupsRequest++; if(colorGroupsAbort) colorGroupsAbort.abort(); colorGroupsAbort=null;
   $('#color-analysis-overlay').hidden=false;
@@ -446,6 +452,8 @@ async function exportEditedPackage() {
 }
 $('#download-edited-zip').addEventListener('click',exportEditedPackage);
 $('#download-paint-package')?.addEventListener('click',async()=>{
+  const blocker=globalThis.StudioEditor?.paintExportBlocker?.();
+  if(blocker){syncPaintExport();toast(blocker);return;}
   if(paintPackageBusy||!state.file||!state.result?.mask_preview_png||!state.result.files?.['trazos.svg']||$('#download-all').disabled) return;
   if(!animationColorIsReady()) {toast(animationColorUnavailableMessage());return;}
   const file=state.file,result=state.result,sequence=state.sequence,revision=state.revision,name=state.packageName,outer=outerRevision;
@@ -455,7 +463,7 @@ $('#download-paint-package')?.addEventListener('click',async()=>{
   const button=$('#download-paint-package'),status=$('#paint-export-status');
   paintPackageBusy=true;button.disabled=true;status.textContent='Preparando las guías de pintado…';
   try {
-    const form=new FormData();form.append('file',file);
+    const form=new FormData(),processingFile=globalThis.StudioEditor?.processingSourceFile?.()||file;form.append('file',processingFile);if(processingFile!==file)form.append('ink_source',file);
     form.append('mask',new Blob([Uint8Array.from(atob(result.mask_preview_png),c=>c.charCodeAt(0))],{type:'image/png'}),'mascara.png');
     form.append('strokes',new Blob([Uint8Array.from(atob(result.files['trazos.svg'].data),c=>c.charCodeAt(0))],{type:'image/svg+xml'}),'trazos.svg');
     form.append('brush_width',$('#paint-brush-width').value);
@@ -478,13 +486,21 @@ $('#download-paint-package')?.addEventListener('click',async()=>{
     const url=URL.createObjectURL(archive);download(url,`${name}-pintado-por-capas.zip`);setTimeout(()=>URL.revokeObjectURL(url),1000);
     status.textContent='Paquete preparado. Importa primero las líneas y después el color guiado.';
   } catch(error) {if(sequence===state.sequence){status.textContent=error.message||'No se pudo preparar el pintado.';toast(status.textContent);}}
-  finally {paintPackageBusy=false;button.disabled=!state.result?.mask_preview_png||$('#download-all').disabled;}
+  finally {paintPackageBusy=false;syncPaintExport();}
 });
+function syncPaintExport(){
+  const blocker=globalThis.StudioEditor?.paintExportBlocker?.()||'',status=$('#paint-export-status');
+  $('#download-paint-package').disabled=Boolean(blocker)||paintPackageBusy||!state.result?.mask_preview_png||$('#download-all').disabled;
+  if(blocker)status.textContent=blocker;
+  else if(paintExportBlocked)status.textContent=state.result?'Preparado para exportar las capas de pintado.':'Genera las capas para preparar esta exportación.';
+  paintExportBlocked=Boolean(blocker);
+}
 function setOuterExportReady(ready) {
+  ready=ready&&!globalThis.StudioEditor?.flatColorPending?.();
   $('#download-all').disabled=!ready;
-  $('#save-project').disabled=!ready||!state.file;
+  $('#save-project').disabled=!state.file;
   const button=$('#download-strokes'); if(button) button.disabled=!ready;
-  $('#download-paint-package').disabled=!ready||paintPackageBusy||!state.result?.mask_preview_png;
+  syncPaintExport();
   colorGroupsReady(true);
 }
 function renderOuterPreview() {
@@ -559,7 +575,7 @@ async function generate() {
   if(colorGroups&&(Object.keys(colorGroups.colors).length||(colorGroups.regions||[]).length||colorGroups.inset!==2||Number($('#color-groups-inset').value)!==colorGroups.inset)&&
      !window.confirm('Al generar las capas de nuevo se reemplazarán los colores editados y el margen de protección. ¿Quieres continuar?')) return;
   globalThis.StudioEditor?.beginGeneration();
-  const sequence=++state.sequence, form=new FormData(); form.append('file',state.file);
+  const sequence=++state.sequence,form=new FormData(),processingFile=globalThis.StudioEditor?.processingSourceFile?.()||state.file;form.append('file',processingFile);if(processingFile!==state.file)form.append('ink_source',state.file);
   if(globalThis.StudioEditor) form.append('mask_edits',JSON.stringify(StudioEditor.maskEdits()));
   clearTimeout(outerTimer); outerRevision++;
   if(outerSource && exportedOuterWidth!==null) {$('#live-outer-width').value=exportedOuterWidth;$('#live-outer-value').textContent=`${Number(exportedOuterWidth).toFixed(1).replace('.',',')} px`;renderOuterPreview();setOuterExportReady(true);}
@@ -625,14 +641,16 @@ function showResults(data) {
     } else if($('#outer-width').value) $('#outer-hint').textContent='No se han detectado bordes exteriores para ajustar.';
     const downloads=document.createElement('div'); downloads.id='individual-downloads'; downloads.className='individual-downloads';
     for(const [key,label,name] of [['strokes','Trazos SVG','trazos.svg'],['shadows','Sombras','sombras.png']]) {
-      if(!state.urls[key]) continue; const button=document.createElement('button'); button.id=`download-${key}`; button.textContent=`↓ ${label}`; button.addEventListener('click',()=>download(state.urls[key],`${state.packageName}-${name}`)); downloads.append(button);
+      if(!state.urls[key]) continue; const button=document.createElement('button'); button.id=`download-${key}`; button.textContent=`↓ ${label}`; button.addEventListener('click',()=>!globalThis.StudioEditor?.flatColorPending?.()&&download(state.urls[key],`${state.packageName}-${name}`)); downloads.append(button);
     }
     $('.settings-bottom').prepend(downloads); $('#status-label').textContent='Capas generadas'; $('#footer-text').textContent=`${data.paths} trazos · ${data.width} × ${data.height} px`; setView('result');
     globalThis.StudioEditor?.generated(data);
+    setOuterExportReady(true);
+    $('#download-original-png').disabled=!state.urls.colorPng;
 }
 ['#open-top','#open-rail','#open-side','#source-card'].forEach(s=>$(s).addEventListener('click',()=>input.click()));
 input.addEventListener('change',()=>{const file=input.files[0];input.value='';if(file&&confirmReplace()) loadFile(file);}); $('#generate').addEventListener('click',generate);
-$('#download-all').addEventListener('click',()=>state.urls.zip&&download(state.urls.zip,`${state.packageName}-capas.zip`));
+$('#download-all').addEventListener('click',()=>!globalThis.StudioEditor?.flatColorPending?.()&&state.urls.zip&&download(state.urls.zip,`${state.packageName}-capas.zip`));
 $$('[data-toggle]').forEach(b=>b.addEventListener('click',()=>{if($('.tab.active').dataset.view==='animation') setView('result'); const k=b.dataset.toggle;state.enabled[k]=!state.enabled[k];if(k==='strokes') $('#color-groups-strokes').checked=state.enabled.strokes;syncLayers();}));
 $$('.tab').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
 $('.tabs').addEventListener('keydown',event=>{
@@ -715,12 +733,12 @@ function scheduleLiveMask() {
   if(globalThis.StudioEditor?.refreshMaskPreview?.()) {
     cancelLiveMask();$('#mask-live-status').textContent='Vista actualizada. Pulsa Generar capas para aplicar los ajustes.';return;
   }
-  cancelLiveMask(); const request=maskLiveRequest, sequence=state.sequence, file=state.file;
+  cancelLiveMask(); const request=maskLiveRequest, sequence=state.sequence, file=state.file,workingFile=globalThis.StudioEditor?.processingSourceFile?.()||state.file;
   $('#mask-analysis-overlay').hidden=false;
   $('#mask-live-status').textContent='Actualizando la máscara…';
   maskLiveTimer=setTimeout(async()=>{
     const controller=new AbortController(); maskLiveAbort=controller;
-    const form=new FormData(); form.append('file',file);
+    const form=new FormData(); form.append('file',workingFile);
     const options=StrokePresets.strokeRequestValues(strokeControlValues());
     for(const key of ['threshold','ink_mode','preprocessing','suppress_dark_texture','pupils'])
       if(options[key]!==undefined) form.append(key,options[key]);
@@ -732,7 +750,7 @@ function scheduleLiveMask() {
       const response=await fetch('/api/mask-preview',{method:'POST',body:form,signal:controller.signal});
       const data=await response.json();
       if(!response.ok) throw new Error(typeof data.detail==='string'?data.detail:'No se pudo calcular la máscara.');
-      if(request!==maskLiveRequest||sequence!==state.sequence||file!==state.file||$('.tab.active')?.dataset.view!=='mask') return;
+      if(request!==maskLiveRequest||sequence!==state.sequence||file!==state.file||workingFile!==(globalThis.StudioEditor?.processingSourceFile?.()||state.file)||$('.tab.active')?.dataset.view!=='mask') return;
       if(data.width!==state.width||data.height!==state.height||!data.mask_preview_png) throw new Error('La máscara no coincide con la imagen.');
       const url=blobUrl(data.mask_preview_png,'image/png'); $('#view-mask').src=url;
       globalThis.StudioEditor?.maskPreview(data.mask_preview_png);
@@ -979,6 +997,7 @@ function projectDownloadName(title) {
 }
 async function saveProject() {
   if(!state.file||$('#save-project').disabled) return;
+  if(globalThis.StudioEditor?.flatColorBusy?.())return toast('Espera a que termine la transferencia de color.');
   if(colorGroupsBusy||(colorGroups&&Number($('#color-groups-inset').value)!==colorGroups.inset)) return toast('Espera a que termine el análisis de colores antes de guardar.');
   const file=state.file, sequence=state.sequence, revision=state.revision;
   try {
@@ -989,7 +1008,10 @@ async function saveProject() {
       ui:{view:$('.tab.active').dataset.view,settingsTab:$('.settings-tab[aria-selected="true"]').id.replace('settings-tab-',''),
           layers:{...state.enabled},zoom:state.zoom,checker:$('#artboard').classList.contains('checker'),highlight:$('#highlight-outer').checked,
           strokePreset:$('#stroke-preset').value,advancedOpen:$('#stroke-advanced-toggle').getAttribute('aria-expanded')==='true'}};
-    if(globalThis.StudioEditor) project.editor=StudioEditor.serialize();
+    if(globalThis.StudioEditor){project.editor=StudioEditor.serialize();if(StudioEditor.serializeFlatColor)project.flatColor=await StudioEditor.serializeFlatColor();}
+    if(sequence!==state.sequence||revision!==state.revision||file!==state.file||globalThis.StudioEditor?.flatColorBusy?.())throw new Error('La sesión cambió; vuelve a guardar el proyecto.');
+    if(sequence!==state.sequence||revision!==state.revision||file!==state.file)throw new Error('La sesi\u00f3n cambi\u00f3; vuelve a guardar el proyecto.');
+    if(sequence!==state.sequence||revision!==state.revision)throw new Error('La sesi\u00f3n cambi\u00f3.');
     const blob=new Blob([JSON.stringify(project)],{type:'application/json'});
     if(blob.size>projectLimit) throw new Error('El proyecto supera el límite de 128 MB.');
     const name=projectDownloadName(project.editor?.title??$('#project-name')?.textContent);
@@ -1009,7 +1031,12 @@ async function openProject(file) {
     if(sequence!==state.sequence||revision!==state.revision) throw new Error('La sesión cambió mientras se abría el proyecto.');
     if(project.result&&(project.result.width!==probe.naturalWidth||project.result.height!==probe.naturalHeight)) throw new Error('Las dimensiones del proyecto no coinciden.');
     if(project.editor&&(project.editor.document.width!==probe.naturalWidth||project.editor.document.height!==probe.naturalHeight)) throw new Error('La edición no coincide con la imagen del proyecto.');
-    loadFile(image,false,()=>{
+    if(globalThis.StudioEditor?.validateFlatColorProject)await StudioEditor.validateFlatColorProject(project,image,{width:probe.naturalWidth,height:probe.naturalHeight});
+    if(sequence!==state.sequence||revision!==state.revision)throw new Error('La sesi\u00f3n cambi\u00f3 mientras se abr\u00eda el proyecto.');
+    loadFile(image,false,async()=>{
+      const restoreSequence=state.sequence;
+      if(globalThis.StudioEditor?.restoreFlatColor&&await StudioEditor.restoreFlatColor(project.flatColor,image)===false)return;
+      if(image!==state.file||restoreSequence!==state.sequence)return;
       state.restoring=true;
       try {
       for(const id of projectFields) {const el=document.getElementById(id);if(el.type==='checkbox') el.checked=project.options[id];else el.value=project.options[id];}
