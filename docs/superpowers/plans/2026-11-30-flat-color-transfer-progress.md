@@ -16,4 +16,4 @@
 
 La base de regiones conserva los componentes sin pixeles editables, protege la tinta magenta y valida barreras y limites. Pasan 12 pruebas sinteticas de regiones; se debe seguir probando la funcion durante su integracion y verificar en particular el diagnostico individual de barreras multiples.
 
-La tarea de propuesta de colores esta iniciada. Todavia no estan implementadas la composicion, API, interfaz ni persistencia. La entrada acordada se situara en la pestana Color, incluso antes de generar trazos.
+La propuesta de colores incorpora registro por escala y traslacion, cuantizacion, deteccion de contornos oscuros y estados de revision; pasan 10 pruebas sinteticas. En el par real produce 27 regiones, soporte geometrico 0,9732, 15 propuestas y 12 regiones para revision; dos ejecuciones produjeron el mismo hash. Las cifras no certifican la calidad visual de los colores. Todavia no estan implementadas la composicion, API, interfaz ni persistencia. La entrada acordada se situara en la pestana Color, incluso antes de generar trazos.
