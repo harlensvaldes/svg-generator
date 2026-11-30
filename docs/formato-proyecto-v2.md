@@ -1,13 +1,10 @@
-# Diseño propuesto para proyectos `.trazo` versión 2
+# Proposed design for version 2 `.trazo` projects
 
-Estado: **diseño, no implementado**. Studio sigue guardando JSON versión 1 y
-abriendo esos archivos. La versión 1 duplica datos en base64 entre capas, vistas
-y ZIP; el objetivo de la versión 2 es conservar los datos necesarios una vez.
+Status: **design, not implemented**. Studio still saves version 1 JSON and opens those files. Version 1 duplicates base64 data across layers, previews, and ZIPs; the goal of version 2 is to store necessary data once.
 
-## Contenedor y contenido
+## Container and contents
 
-Propuesta: ZIP convencional con un manifiesto JSON versionado y recursos binarios
-identificados por nombres internos seguros. Ejemplo de contenido:
+Proposal: a conventional ZIP with a versioned JSON manifest and binary resources identified by safe internal names. Example contents:
 
 ```text
 manifest.json
@@ -19,30 +16,15 @@ layers/sombras.png
 diagnostics/mascara.png
 ```
 
-El manifiesto guardaría nombre y tipo de origen, dimensiones, ajustes actuales,
-opciones de la última generación, estado de vista, formato de exportación y, para
-un PNG ajustado, su rectángulo dentro del lienzo original. Solo se guardarían
-los recursos existentes. El PNG recortado podría regenerarse desde el de lienzo
-completo usando ese rectángulo. El ZIP de entrega podría construirse al abrir o
-exportar, sin guardarlo de nuevo dentro del proyecto. La reconstrucción debe
-preservar el contenido y nombres de los archivos de entrega; no se promete que
-los bytes del contenedor ZIP sean idénticos, pues la compresión puede variar.
+The manifest would store the source name and type, dimensions, current settings, last generation options, view state, export format, and, for a cropped PNG, its rectangle within the original canvas. Only existing resources would be stored. The cropped PNG could be regenerated from the full-canvas PNG using that rectangle. The delivery ZIP could be built on opening or export without storing it again inside the project. Reconstruction must preserve delivery file contents and names; identical ZIP container bytes are not promised because compression can vary.
 
-La implementación tendrá que decidir si el empaquetado se realiza localmente en
-el navegador o en el servidor. Debe preservar la privacidad del flujo local y
-establecer límites para tamaño descomprimido, cantidad de entradas, dimensiones,
-nombres, tipos, XML e integridad. No debe extraer rutas arbitrarias al disco.
+Implementation must decide whether packaging takes place locally in the browser or on the server. It must preserve the privacy of the local workflow and establish limits for uncompressed size, entry count, dimensions, names, types, XML, and integrity. It must not extract arbitrary paths to disk.
 
-## Compatibilidad y migración
+## Compatibility and migration
 
-1. Detectar v1 JSON o v2 por su firma y versión antes de leer recursos.
-2. Abrir v1 sin modificar el archivo original; aplicar valores predeterminados
-   documentados a opciones ausentes y conservar cualquier capa válida.
-3. Guardar una copia v2 únicamente después de validar los datos y completar la
-   conversión. Ante un error, mantener abierta la sesión y conservar el original.
-4. Rechazar versiones desconocidas con un mensaje claro, sin reemplazar la sesión.
+1. Detect v1 JSON or v2 by signature and version before reading resources.
+2. Open v1 without modifying the original file; apply documented defaults to missing options and preserve any valid layer.
+3. Save a v2 copy only after validating data and completing conversion. On error, keep the session open and preserve the original.
+4. Reject unknown versions with a clear message without replacing the session.
 
-Antes de adoptar v2 se necesitan pruebas en navegador para proyectos sin capas,
-con PNG, SVG y sombras, ajustes pendientes, máscara, grosor exterior en vivo,
-archivos corruptos y migración desde v1. También debe compararse el tamaño y el
-contenido de las exportaciones antes y después de migrar.
+Before adopting v2, browser tests are needed for projects without layers, with PNG, SVG, and shadows, pending settings, masks, live exterior width, corrupt files, and migration from v1. Export size and content must also be compared before and after migration.

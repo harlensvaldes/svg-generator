@@ -1,259 +1,130 @@
-# Guía de Studio
+# Studio guide
 
-En **Archivo**, abre una imagen o un proyecto. La cabecera permite cambiar el nombre del proyecto, deshacer/rehacer y acceder a Versiones y Exportar. El lienzo se mantiene en el centro al cambiar entre **Máscara**, **Trazos** y **Color**; las propiedades de la derecha acompañan la tarea.
+Open an image or project from **Archivo** (File). The header lets you rename the project, undo or redo, and access **Versiones** and **Exportar**. The canvas stays in the center as you switch between **Máscara** (Mask), **Trazos** (Strokes), and **Color**; the properties on the right change with the task.
 
-Para aprender las herramientas con una figura concreta, sigue el [tutorial ilustrado de Trazos: zonas, grupos y secuencia](tutorial-trazos.md). Incluye capturas de cada etapa y un proyecto de ejemplo que puedes abrir.
+To learn the tools with a specific figure, follow the [illustrated strokes tutorial: zones, groups, and sequence](tutorial-trazos.md). It includes screenshots of each stage and an example project.
 
-**Guardar proyecto** descarga un `.trazo` con el nombre de la cabecera, también si todavía no has generado capas. Puedes cambiarlo allí antes de guardar. El archivo conserva el nombre original de la imagen en su interior.
+**Guardar proyecto** downloads a `.trazo` file using the name in the header, even if you have not generated layers yet. You can change the name there before saving. The file retains the original image name internally.
 
-## Tema claro y oscuro
+## Light and dark themes
 
-En la cabecera, usa **Claro / Oscuro** para cambiar la apariencia del estudio. En pantallas pequeñas verás los iconos de sol y luna; sus nombres aparecen al mantener el puntero encima. Con el teclado, enfoca el selector con Tab y cambia de tema con las flechas.
+Use **Claro / Oscuro** in the header to change the Studio appearance. On small screens, sun and moon icons appear; hover over them to see their names. With the keyboard, focus the selector with Tab and use the arrow keys.
 
-La primera vez, trazoStudio sigue el tema de tu sistema y sus cambios. Una elección explícita se recuerda en este navegador y tiene prioridad sobre el sistema. Si el navegador impide guardar preferencias, puedes cambiar igualmente el tema durante la sesión. Esta preferencia es independiente de los archivos `.trazo` y del historial de edición.
+Initially, trazoStudio follows your system theme and changes to it. An explicit choice is remembered in this browser and takes priority over the system. If the browser prevents preferences from being saved, you can still change the theme for the session. This preference is independent of `.trazo` files and editing history.
 
-El tema claro usa una mesa marfil y paneles blancos; el oscuro usa superficies petróleo. Ambos comparten acciones naranjas con texto petróleo. El dibujo, la transparencia, los colores de las zonas y los archivos exportados conservan sus colores propios.
+The light theme uses an ivory workspace and white panels; the dark theme uses dark teal surfaces. Both use orange actions with dark teal text. The drawing, transparency, zone colors, and exported files retain their own colors.
 
-![Tema claro: mesa marfil, paneles blancos y zonas junto al dibujo](assets/identidad/tema-claro.png)
+![Light theme: ivory workspace, white panels, and zones beside the drawing](assets/identidad/tema-claro.png)
 
-![Tema oscuro: paneles petróleo y la misma secuencia de trazos](assets/identidad/tema-oscuro.png)
+![Dark theme: dark teal panels and the same stroke sequence](assets/identidad/tema-oscuro.png)
 
-## Corregir la tinta y ordenar el dibujo
+## Correcting ink and ordering the drawing
 
-1. En **Máscara**, elige el tipo de tinta y revisa la detección. **Añadir tinta** y **Quitar tinta**, en la barra junto al lienzo, modifican solo la selección de tinta. Al activar cualquiera de las dos, ajusta **Tamaño** sobre el lienzo con el deslizador o el campo numérico, de **1 a 256 px** del original. El pincel y la goma comparten el tamaño elegido; el control sigue disponible con el panel lateral cerrado. Una pincelada completa cuenta como una acción de historial.
-2. Activa **Superponer original** y ajusta su opacidad para comparar la máscara o los trazos con la referencia. **Ver original** permite consultar la imagen; estas ayudas no se exportan. Las vistas conservan el zoom y el desplazamiento.
-3. Pulsa **Generar capas** o **Actualizar trazado**. El SVG usa la máscara corregida y la capa de color rellena la tinta borrada con tonos vecinos; por ejemplo, una boca eliminada puede recuperar el color de la cara. La imagen original se conserva. Si se produce un error o se cancela, el resultado anterior permanece disponible.
-4. En **Trazos**, pulsa un recorrido en el dibujo o su fila en **Secuencia de dibujo**, en el panel derecho. La lista tiene desplazamiento propio y las propiedades de la selección quedan debajo. Mayús + clic añade o quita trazos. El punto indica el inicio y la flecha, la dirección. Las propiedades permiten invertirla y cambiar el grosor.
-5. En **Secuencia**, usa **Subir / Bajar**, las flechas arriba/abajo o arrastra filas para cambiar el orden. **Agrupar** guarda la selección con un nombre, aunque sus trazos estén intercalados. Un trazo puede pertenecer a varios grupos; moverlo conserva esas pertenencias. **Desagrupar** quita los trazos seleccionados de los grupos manuales sin alterar el orden.
-6. **Reproducir**, al pie del lienzo, muestra el orden editado; **Avance** permite inspeccionar una posición de la secuencia. La reproducción también está disponible en Color. Esta entrega no edita tiempos individuales ni divide o une geometría. Para retoque fino utiliza **Exportar → SVG para Inkscape**; descarga un SVG y no abre la aplicación ni reimporta cambios.
+1. In **Máscara**, choose the ink type and review detection. **Añadir tinta** and **Quitar tinta** in the toolbar beside the canvas change only the ink selection. When either is active, adjust **Tamaño** above the canvas using the slider or numeric field, from **1 to 256 px** in the original image. The brush and eraser share this size; the control remains available when the sidebar is closed. A complete brush stroke counts as one history action.
+2. Enable **Superponer original** and adjust its opacity to compare the mask or strokes with the reference. **Ver original** displays the image; these aids are not exported. Views retain zoom and pan.
+3. Click **Generar capas** or **Actualizar trazado**. The SVG uses the corrected mask, and the color layer fills erased ink with neighboring colors; for example, a removed mouth can recover the face color. The original image is preserved. If generation fails or is canceled, the previous result remains available.
+4. In **Trazos**, click a path in the drawing or its row in **Secuencia de dibujo** in the right panel. The list scrolls independently, and selection properties appear beneath it. Shift-click adds or removes strokes. The dot indicates the start and the arrow the direction. Properties let you reverse it and change the width.
+5. In **Secuencia**, use **Subir / Bajar**, the up/down arrows, or drag rows to change the order. **Agrupar** saves the selection under a name, even when its strokes are interleaved. A stroke can belong to several groups, and moving it preserves those memberships. **Desagrupar** removes selected strokes from manual groups without changing the order.
+6. **Reproducir** below the canvas shows the edited order; **Avance** lets you inspect a position in the sequence. Playback is also available in Color. This release does not edit individual timings or split or join geometry. For fine retouching use **Exportar → SVG para Inkscape**; it downloads an SVG and does not open the application or reimport changes.
 
-Al terminar la reproducción iniciada con **Reproducir**, vuelves automáticamente al espacio de edición anterior con la selección, la herramienta, las zonas y el encuadre conservados. Puedes regresar antes con **Trazos** o **Color**. Mover **Avance** pausa la vista previa y la mantiene en esa posición hasta que salgas de ella.
+When playback started with **Reproducir** ends, Studio automatically returns to the previous editing workspace with the selection, tool, zones, and framing preserved. You can return earlier using **Trazos** or **Color**. Moving **Avance** pauses the preview at that position until you leave it.
 
-**Deshacer / Rehacer** conserva hasta 60 acciones manuales de máscara y secuencia durante la sesión. Los atajos son Ctrl+Z y Ctrl+Mayús+Z (también Ctrl+Y). Seleccionar, desplazar o comparar no añade acciones. Los ajustes automáticos y la edición de color mantienen sus controles de restauración propios.
+**Deshacer / Rehacer** retains up to 60 manual mask and sequence actions during the session. Shortcuts are Ctrl+Z and Ctrl+Shift+Z (also Ctrl+Y). Selecting, panning, and comparing do not add actions. Automatic settings and color edits have their own reset controls.
 
-**Versiones** conserva hasta cinco puntos de retorno con resultado, edición manual, ajustes y color. Puedes guardar una versión expresamente; una generación completada conserva el resultado anterior. Recuperar una versión o abrir el proyecto inicia un historial nuevo. Archivo → Guardar proyecto conserva las correcciones, grupos, orden y versiones en el `.trazo`, junto con los datos anteriores. Los proyectos antiguos siguen abriéndose; las importaciones se validan antes de sustituir la sesión.
+**Versiones** retains up to five restore points containing the result, manual edits, settings, and color. You can explicitly save a version; a completed generation preserves the previous result. Restoring a version or opening a project starts a new history. Archivo → Guardar proyecto stores corrections, groups, order, and versions in the `.trazo` alongside the previous data. Older projects still open; imports are validated before replacing the session.
 
-El aviso **Cambios pendientes de generar** distingue los ajustes o retoques de máscara del resultado ya calculado. Si quedan retoques de tinta pendientes, actualiza el trazado antes de descargarlo desde el menú del editor. Los archivos originales del motor siguen disponibles por separado.
+The **Cambios pendientes de generar** notice distinguishes mask settings or corrections from the already computed result. If ink corrections are pending, update the tracing before downloading it from the editor menu. Original engine files remain available separately.
 
-El pincel actualiza la máscara localmente, también al deshacer y rehacer. Cambiar la detección de tinta vuelve a calcular la base; espera a que termine antes de seguir pintando. La reconstrucción de color se aplica al generar y se conserva en PNG, SVG, paleta, ZIP y pintado por capas. La limpieza incluye los bordes suavizados alrededor de la tinta borrada para evitar restos del contorno. Conserva los trazos restantes y las zonas blancas que atravieses con la goma. En límites entre tonos el relleno es aproximado; si no encuentra muestras cercanas válidas, conserva el hueco. **Rellenar bajo los trazos** sigue siendo una opción independiente para actuar sobre la tinta restante. Los retoques pendientes no cambian la paleta del último resultado generado.
+The brush updates the mask locally, including during undo and redo. Changing ink detection recalculates the base; wait for it to finish before painting again. Color reconstruction is applied during generation and retained in PNG, SVG, palette, ZIP, and layered painting. Cleanup includes antialiased edges around erased ink to prevent outline remnants. It preserves remaining strokes and white areas crossed by the eraser. Filling at color boundaries is approximate; if no valid nearby samples are found, the gap remains. **Rellenar bajo los trazos** remains a separate option for the remaining ink. Pending corrections do not change the palette of the last generated result.
 
-## Zonas, grupos y políticas de dibujo
+## Zones, groups, and drawing policies
 
-En **Trazos**, el panel **Zonas y grupos** está dentro del visor, junto a las herramientas del lienzo. La barra derecha conserva la **Secuencia de dibujo** y las propiedades del trazo, visibles mientras trabajas con las zonas. El panel del visor tiene desplazamiento propio; ciérralo con **×** y vuelve a abrirlo desde **Zonas y grupos**, sobre el lienzo, cuando necesites más espacio. También está disponible en modo enfoque.
+In **Trazos**, the **Zonas y grupos** panel is inside the viewer beside the canvas tools. The right sidebar retains **Secuencia de dibujo** and stroke properties, visible while working with zones. The viewer panel scrolls independently; close it with **×** and reopen it using **Zonas y grupos** above the canvas when you need more space. It is also available in focus mode.
 
-Dentro del panel, **Proponer zonas** analiza la máscara del resultado generado y asigna una zona principal a cada recorrido completo. Tiene en cuenta la silueta, las regiones interiores grandes y los colores; los nombres son genéricos y puedes cambiarlos. Las colecciones **Silueta exterior** y **Microdetalles** permiten seleccionar recorridos por su clasificación. Los microdetalles deben ser cortos y finos; no se eliminan automáticamente.
+In the panel, **Proponer zonas** analyzes the generated result's mask and assigns a primary zone to each complete path. It considers the silhouette, large interior regions, and colors; names are generic and can be changed. The **Silueta exterior** and **Microdetalles** collections select paths by classification. Microdetails must be short and thin; they are not automatically deleted.
 
-Activa **Ver zonas** para inspeccionar la propuesta. Desmarca **Mostrar capa de color**, junto a **Ver zonas**, para distinguir mejor el mapa: solo oculta el color en Trazos, recuerda la elección al volver desde Color y conserva la paleta, la animación y las exportaciones; una imagen o proyecto nuevo comienza con el color visible. En ese mismo panel, selecciona trazos y usa **Zona principal** para corregir su pertenencia, o **Zona nueva** para crear una. **Agrupar / Desagrupar** organiza selecciones manuales. **Pasada** permite clasificarlos como principal, interior/detalle o microdetalle. Las correcciones manuales se conservan al recalcular zonas del mismo resultado. Las zonas geométricas pueden juntar partes que tú prefieras separar, y la silueta exterior puede omitir recorridos que también atraviesan el interior. No se reconocen automáticamente caras, prendas u objetos por su significado.
+Enable **Ver zonas** to inspect the proposal. Uncheck **Mostrar capa de color** beside it to see the map more clearly: this hides color only in Trazos, remembers the choice when returning from Color, and preserves the palette, animation, and exports; a new image or project starts with color visible. Select strokes in the same panel and use **Zona principal** to correct membership, or **Zona nueva** to create a zone. **Agrupar / Desagrupar** organizes manual selections. **Pasada** classifies them as main, interior/detail, or microdetail. Manual corrections survive recalculation for the same result. Geometric zones can combine parts you would prefer to separate, and the exterior silhouette can omit paths that also cross the interior. Faces, garments, and objects are not recognized by meaning.
 
-En la barra derecha eliges la política de orden:
+Before applying an ordering policy, you can **drag zones by their dotted handle** to reorder their list, or focus a name and use **Alt + ↑/↓**. The insertion marker shows whether the zone will be placed before or after the target row. Moving a zone preserves members, colors, and the current sequence; click **Por objeto** to make strokes follow the new zone order. The move can be undone, and the order is preserved when saving or recalculating zones for the same result.
 
-Antes de aplicarla, puedes **arrastrar las zonas desde el asa de puntos** para ordenar su lista, o enfocar el nombre y usar **Alt + ↑/↓**. Se insertan antes o después de la fila indicada por la marca de inserción. El movimiento conserva miembros, colores y la secuencia actual; pulsa **Por objeto** para que los trazos sigan el nuevo orden de zonas. Puedes deshacerlo y el orden se conserva al guardar o recalcular zonas del mismo resultado.
+Choose an ordering policy in the right sidebar:
 
-- **Manual:** recupera la última secuencia manual.
-- **Por objeto:** termina cada zona, con sus trazos principales antes de los detalles.
-- **Por pasadas:** dibuja los principales de todas las zonas, después los interiores y al final los microdetalles.
+- **Manual:** restores the last manual sequence.
+- **Por objeto:** completes each zone, with its main strokes before details.
+- **Por pasadas:** draws main strokes for all zones, then interiors, and finally microdetails.
 
-Estas políticas cambian el orden sin modificar curvas ni invertir direcciones. Reasignar zonas o pasadas conserva la secuencia actual y avisa si hay que volver a aplicar la política automática. Agrupar, renombrar o seleccionar tampoco reordena. Una regeneración crea una nueva propuesta de trazos y conserva el resultado anterior en **Versiones**.
+These policies change order without modifying curves or reversing directions. Reassigning zones or passes retains the current sequence and warns when an automatic policy needs to be reapplied. Grouping, renaming, or selecting also leaves the order unchanged. Regenerating creates a new stroke proposal and retains the previous result in **Versiones**.
 
-El aviso **Orden pendiente de actualizar**, dentro del visor, incluye **Actualizar orden** para reaplicar la política activa. Desaparece al aplicarla y vuelve si deshaces esa actualización. Con el panel cerrado, **Zonas y grupos · Pendiente** recuerda que hay cambios sin aplicar. En Manual aparece una explicación y **Aplicar por objeto**, para iniciar el orden por zonas sin confundirlo con una actualización pendiente.
+The **Orden pendiente de actualizar** notice in the viewer includes **Actualizar orden** to reapply the active policy. It disappears when applied and returns if you undo the update. With the panel closed, **Zonas y grupos · Pendiente** indicates unapplied changes. In Manual, an explanation and **Aplicar por objeto** let you start ordering by zones without confusing this with a pending update.
 
-## Seleccionar con el lazo
+## Selecting with the lasso
 
-En **Trazos**, pulsa **Lazo** o **L** y rodea los recorridos. **Mayor parte dentro** selecciona un trazo cuando más de la mitad de su longitud está en el lazo; **Cualquier parte dentro** incluye los que lo tocan. Siempre se selecciona el recorrido entero. Si cruza varias partes del dibujo, usa el criterio más adecuado antes de agruparlo.
+In **Trazos**, click **Lazo** or press **L** and circle the paths. **Mayor parte dentro** selects a stroke when more than half its length is inside the lasso; **Cualquier parte dentro** includes those it touches. The whole path is always selected. If it crosses several parts of the drawing, choose the most suitable criterion before grouping it.
 
-Elige **Reemplazar**, **Añadir** o **Restar**; Mayús añade y Alt resta durante el gesto. **Esc** cancela y **Espacio** cancela para activar temporalmente el desplazamiento. El lazo funciona con el zoom y desplazamiento actuales. La selección provisional no se guarda en el historial; crear grupos, asignar zonas y aplicar una política sí se pueden deshacer.
+Choose **Reemplazar**, **Añadir**, or **Restar**; Shift adds and Alt subtracts during the gesture. **Esc** cancels, and **Space** cancels and temporarily activates panning. The lasso works with the current zoom and pan. The provisional selection is not saved in history; creating groups, assigning zones, and applying a policy can be undone.
 
-El proyecto guarda zonas, pertenencias, pasadas y la secuencia manual. Los documentos antiguos y sus versiones se migran al abrirlos. Si la máscara o los ajustes tienen cambios pendientes, actualiza el trazado antes de proponer zonas. El análisis usa una cuadrícula de hasta 320 px y un máximo de 32 zonas propuestas; el lazo utiliza muestras de las curvas, por lo que los casos muy próximos al 50 % pueden variar ligeramente.
+The project saves zones, memberships, passes, and the manual sequence. Older documents and their versions are migrated when opened. If the mask or settings have pending changes, update the tracing before proposing zones. Analysis uses a grid of up to 320 px and proposes at most 32 zones; the lasso samples curves, so cases very close to 50% may vary slightly.
 
-## Exportar una vista previa
+## Exporting a preview
 
-En **Exportar → Vista previa · GIF / MP4** puedes descargar una vista previa en GIF o MP4, con duración de 6, 12 o 20 segundos, resolución máxima de 320, 480 o 640 px y la mano opcional. Se utiliza el orden de los trazos de Studio, sobre fondo blanco. El GIF comienza con el dibujo iniciado y termina con una transición al color y una breve pausa; si analizaste los grupos utiliza la paleta y el margen editados, y si no, usa el color original. Si no hay color, termina con los trazos. La duración seleccionada incluye la transición y la pausa. El GIF se genera localmente a 10 fotogramas por segundo y puede tardar en prepararse. El MP4 contiene solo trazos, se graba en tiempo real y está disponible solo si el navegador admite su codificación; mantén la pestaña activa durante la grabación. Ninguno incluye sombras ni audio. La animación es una vista de Studio y puede diferir de la reproducción en VideoScribe.
+Under **Exportar → Vista previa · GIF / MP4**, download a GIF or MP4 preview lasting 6, 12, or 20 seconds, with a maximum resolution of 320, 480, or 640 px and an optional hand. It uses Studio's stroke order on a white background. The GIF begins with the drawing already started and ends with a transition to color and a short pause; if groups were analyzed, it uses the edited palette and margin, otherwise the original color. Without color, it ends with the strokes. The selected duration includes the transition and pause. The GIF is generated locally at 10 frames per second and can take time to prepare. MP4 contains strokes only, is recorded in real time, and is available only if the browser supports encoding it; keep the tab active while recording. Neither includes shadows or audio. Studio's animation may differ from VideoScribe playback.
 
-Si acabas de actualizar Studio y la exportación GIF indica que el servidor no está actualizado, guarda tu proyecto y reinicia el servidor para cargar la nueva versión del backend.
+If you have just updated Studio and GIF export reports that the server is out of date, save your project and restart the server to load the new backend.
 
-## Pintado por capas en VideoScribe (experimental)
+## Layered painting in VideoScribe (experimental)
 
-Después de generar las capas, abre **Color → Descargas de color → Pintado por capas** y exporta el ZIP.
-Contiene dos SVG con imágenes PNG incrustadas y guías invisibles: el primero
-revela la tinta detectada siguiendo los trazos del motor; el segundo revela el
-color por zonas, alternando pasadas horizontales y verticales. El
-tamaño de pincel controla el grosor de estas pasadas. Es una exportación distinta
-de los SVG vectoriales habituales.
+After generating layers, open **Color → Descargas de color → Pintado por capas** and export the ZIP. It contains two SVGs with embedded PNG images and invisible guides: the first reveals detected ink following the engine's strokes; the second reveals color by region, alternating horizontal and vertical passes. Brush size controls the width of these passes. This is a different export from the usual vector SVGs.
 
-El punto de partida es 48 px; 64 px puede reducir el número de pasadas, mientras
-que un pincel menor da más tiempo a los detalles. El efecto depende también del
-tamaño de la ilustración y de la duración elegida en VideoScribe.
+The starting point is 48 px; 64 px can reduce the number of passes, while a smaller brush gives details more time. The effect also depends on the illustration size and the duration chosen in VideoScribe.
 
-En VideoScribe, importa `linea-guiada.svg`, duplícalo y, en las propiedades del
-duplicado, sustituye su imagen por `color-guiado.svg`. Así ambos elementos
-conservan la misma posición y escala. Configura el tiempo y la mano de cada
-elemento y reproduce la secuencia. La animación de Studio no representa este
-efecto: compruébalo en VideoScribe antes de utilizarlo.
+In VideoScribe, import `linea-guiada.svg`, duplicate it, and replace the duplicate's image with `color-guiado.svg` in its properties. Both elements then retain the same position and scale. Set the time and hand for each element and play the sequence. Studio's animation does not represent this effect: check it in VideoScribe before using it.
 
-Si cambias la paleta en **Grupos de color**, el pintado usa el color simplificado
-editado y el margen seleccionado; sin cambios de paleta conserva el color original.
-La tinta seleccionada en la máscara y un margen de protección mínimo de 2 px se dejan
-transparentes en esta segunda capa, que se coloca sobre la primera. El margen
-reduce halos del suavizado, pero puede eliminar detalles de color muy finos.
-Se intenta quitar un fondo blanco conectado al
-borde; zonas blancas abiertas pueden confundirse con el fondo y trazos no
-detectados pueden quedar en la capa de color. Los anclajes invisibles que ayudan
-a alinear las capas pueden introducir movimientos adicionales de la mano.
-La alineación y la cobertura dependen de la imagen y de la versión de VideoScribe.
+If you change the palette in **Grupos de color**, painting uses the edited simplified color and selected margin; without palette changes it retains the original color. Ink selected in the mask and a minimum 2 px protection margin remain transparent in this second layer, which sits over the first. The margin reduces antialiasing halos but can remove very fine color details. The export attempts to remove white background connected to the edge; open white areas can be mistaken for background, and undetected strokes may remain in the color layer. Invisible anchors that help align layers may introduce extra hand movements. Alignment and coverage depend on the image and VideoScribe version.
 
-## Generación y proyectos
+## Generation and projects
 
-Durante la generación se muestra una ventana con la etapa actual y un botón para
-cancelar. La cancelación se solicita de inmediato; una etapa que ya está en
-ejecución puede tardar en detenerse.
+During generation, a window shows the current stage and a cancel button. Cancellation is requested immediately; a stage already running may take time to stop.
 
-El espacio **Máscara** está disponible al abrir la imagen y muestra la tinta
-seleccionada antes de convertirla en trazos. Ajusta allí el umbral, el tipo de
-tinta, la preparación, la reducción de textura y las pupilas; la vista se
-actualiza al dejar de mover el control y muestra un indicador mientras se calcula.
-Usa la rueda del ratón sobre el dibujo para ampliar alrededor del cursor y
-**Ajustar** para recuperar el encuadre. Los preajustes de Trazos también pueden
-modificar algunos de estos valores.
-Un umbral más alto puede recuperar líneas claras y también incluir ruido. En
-modo magenta no se utiliza el umbral. Con pupilas circulares, el motor puede
-sustituir parte de la tinta por trazos de pupila que no aparecen en la máscara.
-La previsualización no regenera las capas existentes: pulsa **Generar capas**
-cuando estés conforme. Puedes guardar el trabajo con **Guardar proyecto** y volver a abrir el
-archivo `.trazo`, incluidos la imagen, los ajustes y las capas ya generadas.
+**Máscara** is available when an image is opened and shows selected ink before conversion to strokes. Adjust threshold, ink type, preparation, texture reduction, and pupils there; the preview updates after you stop moving a control and displays an indicator while calculating. Use the mouse wheel over the drawing to zoom around the cursor and **Ajustar** to reset framing. Stroke presets can also change some of these values.
 
-Para una imagen con líneas magenta, selecciona **Máscara → Selección
-de tinta → Tinta magenta (tonos)** y vuelve a generar las capas. La selección
-admite variaciones de magenta sin exigir un valor RGB exacto; el SVG de trazos
-resultante es negro por defecto y la capa de color conserva los rellenos negros
-y grises. Reserva los tonos magenta para los trazos: un relleno similar puede
-confundirse con tinta y una línea de otro color no se detectará en este modo.
-El umbral y la reducción de textura oscura no se aplican a la selección magenta.
-Revisa la máscara y el color, especialmente los bordes suavizados y los detalles
-pequeños; el resultado depende de la imagen.
-La exportación descarga un ZIP convencional; descomprímelo para importar cada
-capa en la herramienta de destino. En VideoScribe puede hacer falta ajustar manualmente la escala y la posición; consulta la [prueba de importación](../examples/referencias/videoscribe-caja-comun/README.md).
+A higher threshold can recover light lines but also include noise. Threshold is not used in magenta mode. With circular pupils, the engine can replace some ink with pupil strokes that do not appear in the mask. Previewing does not regenerate existing layers: click **Generar capas** when satisfied. Save with **Guardar proyecto** and reopen the `.trazo`, including the image, settings, and generated layers.
 
-## Grupos de color
+For an image with magenta lines, select **Máscara → Selección de tinta → Tinta magenta (tonos)** and regenerate. Selection accepts magenta variations without requiring an exact RGB value; the resulting stroke SVG is black by default, and the color layer retains black and gray fills. Reserve magenta hues for strokes: a similar fill can be mistaken for ink, and a different-colored line will not be detected in this mode. Threshold and dark-texture reduction do not apply to magenta selection. Check the mask and color, especially antialiased edges and small details; results depend on the image.
 
-Después de generar las capas, abre **Color** y pulsa **Analizar colores** para preparar el SVG simplificado. Se muestra en el lienzo cuando la capa de color está visible; selecciona cada muestra para cambiar su color. Los archivos individuales se descargan desde **Descargas de color**, en ese mismo panel. El menú superior **Exportar → Resultado editado · ZIP** incluye también el orden, dirección y grosor manuales de los trazos.
-Pulsa la fila de un grupo para resaltar sus zonas en el dibujo; vuelve a
-pulsarla para quitar la selección. El resaltado solo aparece en la vista y no
-se incluye en los archivos exportados.
-Cada grupo se puede restaurar individualmente o puedes restaurar todos a la vez.
-La cifra de contornos incluye tanto formas separadas como huecos. El algoritmo
-agrupa tonos similares, reasigna pequeñas islas a tonos cercanos y descarta
-componentes de menos de seis píxeles.
+Export downloads a conventional ZIP; extract it to import each layer into the destination tool. VideoScribe may require manual scale and position adjustments; see the [import test](../examples/referencias/videoscribe-caja-comun/README.md).
 
-Para modificar zonas concretas, activa **Seleccionar zonas de color** con el
-botón situado arriba a la izquierda del visor y pulsa una zona del dibujo.
-Mantén pulsada **Mayús** mientras haces clic para añadir o quitar zonas de
-la selección. Elige **Color de la selección** en el editor para cambiar todas
-las seleccionadas. Las demás zonas conservan su color; **Restaurar esta zona**
-o **Restaurar zonas seleccionadas** deshace los cambios correspondientes.
-Vuelve a pulsar el botón para salir del modo de selección. Las ediciones
-individuales se guardan en el proyecto y se incluyen en las descargas editadas,
-la animación y el pintado por capas. Los grupos siguen permitiendo cambiar
-todas las zonas de un mismo tono; una edición individual tiene prioridad.
-Si un cambio de margen elimina el punto de una zona editada, Studio avisa y
-espera a que recuperes el margen anterior o restaures las zonas editadas antes
-de exportar. Para proyectos antiguos con curvas SVG no reconocidas puede ser
-necesario volver a analizar los colores para seleccionar zonas individuales.
+## Color groups
 
-Si aparece un error de conexión durante el análisis, comprueba que Studio siga
-abierto y pulsa **Reintentar análisis**. La selección de tinta magenta también
-se utiliza al analizar los grupos; los tonos magenta reservados para los trazos
-no deben usarse como relleno.
+After generating layers, open **Color** and click **Analizar colores** to prepare the simplified SVG. It appears on the canvas when the color layer is visible; select each swatch to change its color. Download individual files from **Descargas de color** in the same panel. The top menu **Exportar → Resultado editado · ZIP** also includes manual stroke order, direction, and width.
 
-La variante simplificada deja libre la tinta detectada para que el color,
-al animarse después de los trazos, no los cubra. Esto se aplica aunque la opción
-general **Rellenar bajo los trazos** esté activada para la exportación de color
-habitual. Añade un margen de protección
-de **2 px por borde** alrededor del color, tanto junto al fondo como junto a
-trazos interiores. Puedes elegir entre 0 y 3 px; Studio recalcula la vista. El margen
-conserva el lienzo y no separa regiones de color que se tocan, pero puede borrar
-detalles finos. La detección es aproximada: comprueba la superposición y la
-animación en VideoScribe, especialmente en trazos modificados.
+Click a group row to highlight its regions in the drawing; click again to clear the selection. Highlighting is only visible in the preview and is not exported. Each group can be restored individually or all at once. The outline count includes both separate shapes and holes. The algorithm groups similar colors, reassigns small islands to nearby colors, and discards components smaller than six pixels.
 
-Usa **Color encima de trazos** para simular su orden de aparición. En la pestaña
-**Color** puedes descargar el SVG editado o un PNG rasterizado de ese mismo SVG,
-con igual lienzo y transparencia. También puedes descargar el PNG original si
-lo incluiste al generar las capas. **Exportar capas originales** descarga el
-ZIP generado antes de editar los colores; no contiene los cambios del editor.
-En esa misma sección, **Exportar resultado editado · ZIP** reúne los trazos,
-el color simplificado en SVG y PNG con la paleta y el margen actuales y, si se
-generaron, las sombras. El ZIP original sigue disponible por separado. Para
-apreciar los cambios de margen, amplía el dibujo o desactiva **Mostrar trazos**;
-el panel dispone de un espacio propio cuando el visor es suficientemente ancho.
-La vista de animación y el GIF utilizan el color simplificado editado cuando los
-grupos están analizados; el MP4 solo contiene trazos. Si el margen se está
-actualizando, espera a que termine antes de reproducir o exportar el GIF.
+To modify specific regions, enable **Seleccionar zonas de color** with the button at the upper left of the viewer and click a region. Hold **Shift** while clicking to add or remove regions from the selection. Choose **Color de la selección** in the editor to change all selected regions. Other regions retain their color; **Restaurar esta zona** or **Restaurar zonas seleccionadas** undoes the corresponding changes. Click the button again to leave selection mode. Individual edits are saved in the project and included in edited downloads, animation, and layered painting. Groups still change all regions of the same color; an individual edit takes priority.
 
-El proyecto `.trazo` guarda el resultado simplificado, los colores elegidos y
-el margen. Al volver a generar las capas se pide confirmación si hay colores o
-un margen personalizado, ya que los grupos pueden cambiar. La simplificación
-puede perder detalles pequeños o unir tonos próximos; comprueba el resultado y
-su animación en tu versión de VideoScribe.
+If a margin change removes the point of an edited region, Studio warns you and waits for you to restore the previous margin or reset the edited regions before export. Older projects with unrecognized SVG curves may need color analysis again before individual regions can be selected.
 
-## Ajustes de trazos
+If a connection error occurs during analysis, check that Studio is still open and click **Reintentar análisis**. Magenta ink selection is also used when analyzing groups; magenta reserved for strokes should not be used as fill.
 
-Studio inicia con umbral manual **90**, tinta **negra y gris**, grosor automático,
-simplificación de **3 px**, orden por proximidad y pupilas originales. Las
-sombras, el grosor exterior y los filtros experimentales están desactivados.
-Son valores iniciales para dibujos de contorno grueso; reduce la simplificación
-o ajusta el umbral si se pierden detalles. Al abrir un proyecto `.trazo`, se recuperan sus ajustes
-guardados. Estos valores de Studio no cambian los valores de la CLI ni de la
-biblioteca. Véase el [estudio de parámetros](../examples/referencias/estudio-parametros-mapache/README.md).
+The simplified variant leaves detected ink clear so that color animated after strokes does not cover them. This applies even when **Rellenar bajo los trazos** is enabled for regular color export. It adds a **2 px per edge** protection margin around color, both by the background and by interior strokes. You can choose 0–3 px; Studio recalculates the preview. The margin retains the canvas and does not separate touching color regions, but can erase fine details. Detection is approximate: check overlap and animation in VideoScribe, especially for modified strokes.
 
-En **Trazos**, los ajustes preestablecidos ofrecen puntos de partida: **Cartoon
-limpio**, **Con textura o rayado** y **Líneas finas**. Este último usa tinta de
-todos los tonos oscuros y una simplificación menor. Al modificar manualmente un
-control aparece **Personalizado**; los controles adicionales están en
-**Avanzado**. Elegir un ajuste no genera capas: pulsa **Generar capas** para
-aplicarlo. El proyecto guarda el ajuste seleccionado y el estado de Avanzado;
-los proyectos anteriores se abren como Personalizado. Los valores se pueden
-calibrar en `studio/static/stroke-presets.js`.
+Use **Color encima de trazos** to simulate appearance order. In **Color**, download the edited SVG or a rasterized PNG of that SVG with the same canvas and transparency. You can also download the original PNG if included during generation. **Exportar capas originales** downloads the ZIP generated before color edits; it does not contain editor changes. In the same section, **Exportar resultado editado · ZIP** bundles strokes, simplified color in SVG and PNG with the current palette and margin, and shadows if generated. The original ZIP remains available separately. To see margin changes, zoom in or disable **Mostrar trazos**; the panel has its own space when the viewer is wide enough. Animation and GIF use edited simplified color when groups have been analyzed; MP4 contains only strokes. If the margin is updating, wait for it to finish before playing or exporting the GIF.
 
-En **Trazos → Avanzado → Orden de dibujo**, **Grosor: de grueso a fino**
-prioriza los recorridos principales según el grosor estimado de la imagen,
-de gruesos a finos, y deja los fragmentos cortos para el final. Reduce los
-saltos dentro de cada grupo y también utiliza el grosor estimado si has fijado
-un grosor uniforme de salida. Es una aproximación geométrica: un trazo grueso no
-tiene por qué ser exterior y una línea de grosor variable puede dividirse; las
-uniones cortas podrían completarse más tarde en la animación. Las
-pupilas circulares y las sombras conservan su tratamiento independiente al
-final. Selecciona **Proximidad** para volver al orden habitual y regenera las
-capas después de cambiar la opción.
+The `.trazo` project saves the simplified result, selected colors, and margin. Regeneration asks for confirmation if colors or the margin were customized, because groups can change. Simplification may lose small details or merge similar colors; check the result and its animation in your VideoScribe version.
 
-## Espacio de trabajo
+## Stroke settings
 
-Las dos barras laterales pueden contraerse por separado; sus iconos permiten
-volver a abrirlas y generar capas sigue disponible en la barra derecha. Usa
-**Modo enfoque** para ocultarlas mientras trabajas o reproduces la animación.
-Los atajos son `[` y `]` para las barras, `F` para el enfoque y `Esc` para salir
-del enfoque. El navegador recuerda el estado de las barras, pero no el modo
-enfoque; estas preferencias no se guardan en el proyecto. En pantallas estrechas
-la barra derecha empieza contraída en la primera visita. Entre 601 y 800 px las
-barras comparten el ancho con el lienzo; por debajo, al expandirlas se colocan
-debajo del lienzo. Cuando el espacio del lienzo es estrecho, los ajustes de Máscara y
-el editor de grupos de color se consultan en el inspector derecho o inferior, que puede desplazarse independientemente.
-El lienzo se ajusta al cambiar el
-espacio disponible salvo que hayas elegido un zoom manual; **Ajustar** vuelve a
-activar el encuadre automático.
+Studio starts with manual threshold **90**, **black and gray** ink, automatic width, **3 px** simplification, proximity ordering, and original pupils. Shadows, exterior width, and experimental filters are disabled. These are starting values for thick-outlined drawings; reduce simplification or adjust the threshold if details are lost. Opening a `.trazo` restores its saved settings. Studio defaults do not change CLI or library defaults. See the [parameter study](../examples/referencias/estudio-parametros-mapache/README.md).
 
-En **Trazos**, el botón **Fondo** alterna todo el área entre blanco y el
-patrón que representa la transparencia. Usa la rueda del ratón sobre el área
-para acercar o alejar el dibujo, y **Ajustar** para restablecer el encuadre.
-Los espacios y las herramientas se pueden recorrer con Tab y activar con Enter o Espacio. V selecciona, H desplaza y B/E activan Añadir/Quitar tinta en Máscara; mantén Espacio sobre el lienzo para desplazar temporalmente.
-Durante la reproducción, la rueda también controla el zoom entre el 50 % y el encuadre
-completo; la mano se adapta al visor para que el antebrazo continúe fuera del
-borde inferior.
+In **Trazos**, presets provide starting points: **Cartoon limpio**, **Con textura o rayado**, and **Líneas finas**. The last uses ink of all dark hues and less simplification. Manually changing a control displays **Personalizado**; additional controls are under **Avanzado**. Choosing a preset does not generate layers: click **Generar capas** to apply it. The project saves the selected preset and Advanced state; older projects open as Personalizado. Values can be calibrated in `studio/static/stroke-presets.js`.
 
-## Rellenos grises
+Under **Trazos → Avanzado → Orden de dibujo**, **Grosor: de grueso a fino** prioritizes main paths by estimated image width, thick to thin, leaving short fragments until last. It reduces jumps within each group and still uses estimated width if a uniform output width is set. This is a geometric approximation: a thick stroke is not necessarily exterior, and a variable-width line may be split; short joins may be completed later in the animation. Circular pupils and shadows retain their separate treatment at the end. Select **Proximidad** to restore the usual order and regenerate after changing the option.
 
-Si un relleno gris oscuro aparece como una masa de trazos, activa **Reducir
-rellenos grises y textura oscura** en Máscara y vuelve a generar. El filtro
-experimental intenta retirar regiones grises amplias conservando la tinta más
-oscura; también puede eliminar líneas grises conectadas al relleno. Compara la
-vista **Máscara** y el resultado antes de exportar. Otra opción es bajar el
-umbral manual, aunque esto puede perder líneas más claras. El filtro no modifica
-la capa de color.
+## Workspace
+
+The two sidebars can be collapsed independently; their icons reopen them, and layer generation remains available in the right sidebar. Use **Modo enfoque** to hide them while working or playing the animation. Shortcuts are `[` and `]` for the sidebars, `F` for focus, and `Esc` to leave focus. The browser remembers sidebar state but not focus mode; these preferences are not saved in the project. On narrow screens, the right sidebar starts collapsed on the first visit. Between 601 and 800 px, sidebars share width with the canvas; below that, expanded sidebars appear below the canvas. When the canvas area is narrow, mask settings and the color group editor appear in the independently scrollable right or bottom inspector. The canvas fits available space unless you chose manual zoom; **Ajustar** restores automatic framing.
+
+In **Trazos**, **Fondo** switches the entire area between white and the transparency pattern. Use the mouse wheel over the area to zoom and **Ajustar** to reset framing. Navigate workspaces and tools with Tab and activate them with Enter or Space. V selects, H pans, and B/E activate Add/Remove ink in Máscara; hold Space over the canvas to pan temporarily. During playback, the wheel also controls zoom between 50% and full fit; the hand adapts to the viewer so the forearm stays beyond the lower edge.
+
+## Gray fills
+
+If a dark gray fill appears as a mass of strokes, enable **Reducir rellenos grises y textura oscura** in Máscara and regenerate. The experimental filter attempts to remove large gray regions while retaining darker ink; it can also remove gray lines connected to the fill. Compare **Máscara** and the result before exporting. Alternatively, lower the manual threshold, although this can lose lighter lines. The filter does not modify the color layer.

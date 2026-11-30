@@ -1,359 +1,359 @@
-# Tutorial de Trazos: organizar y dibujar el maniquí magenta
+# Strokes tutorial: organizing and drawing the magenta mannequin
 
-Esta práctica recorre el espacio **Trazos** de Studio: seleccionar recorridos, revisar zonas, crear grupos, ordenar el dibujo y comprobar cómo lo dibuja la mano. Utilizaremos la misma figura de principio a fin.
+This exercise walks through Studio's **Trazos** workspace: selecting paths, reviewing zones, creating groups, ordering the drawing, and checking how the hand draws it. We will use the same figure throughout. Control names below match the Spanish interface.
 
-Puedes [descargar la figura magenta](assets/tutorial-trazos/figura-magenta.png) para empezar desde cero o [abrir el proyecto de ejemplo](assets/tutorial-trazos/maniqui-ejemplo.trazo) desde **Archivo → Abrir proyecto** para explorar el resultado. El proyecto incluye las zonas, los grupos, una secuencia manual y dos versiones recuperables.
+You can [download the magenta figure](assets/tutorial-trazos/figura-magenta.png) to start from scratch or [open the example project](assets/tutorial-trazos/maniqui-ejemplo.trazo) with **Archivo → Abrir proyecto** to explore the result. The project includes zones, groups, a manual sequence, and two recoverable versions.
 
-Las **20 capturas** proceden de una sesión real de Studio con esta imagen. Pulsa una captura para ampliarla. Con los ajustes usados aquí se obtuvieron **138 trazos y 13 zonas automáticas**; al crear una zona manual quedan 14 zonas. Estos números sirven para seguir la práctica, y pueden variar con otros ajustes o versiones del motor.
+The **20 screenshots** come from a real Studio session with this image. Click a screenshot to enlarge it. The settings used here produced **138 strokes and 13 automatic zones**; creating a manual zone brings the total to 14. These numbers help you follow the exercise and may vary with different settings or engine versions.
 
-**La acción clave:** cuando estés conforme con las zonas y su orden, pulsa **Aplicar por objeto** en el panel del visor, o **Por objeto** en la barra derecha. Si después cambias zonas o pasadas con una política automática activa, aparecerá **Orden pendiente de actualizar** con el botón **Actualizar orden**. Proponer zonas, seleccionarlas o cambiarles el nombre no aplica por sí solo una nueva secuencia.
+**The key action:** when you are satisfied with the zones and their order, click **Aplicar por objeto** in the viewer panel or **Por objeto** in the right sidebar. If you subsequently change zones or passes while an automatic policy is active, **Orden pendiente de actualizar** appears with an **Actualizar orden** button. Proposing, selecting, or renaming zones does not itself apply a new sequence.
 
-## 1. Preparar la figura
+## 1. Prepare the figure
 
-1. En **Archivo → Abrir imagen**, carga `figura-magenta.png`.
-2. Entra en **Máscara**.
-3. En **Selección de tinta**, elige **Tinta magenta (tonos)**.
-4. Comprueba que aparecen las líneas de la cabeza, brazos, articulaciones, piernas y pies. En la máscara se muestran en negro.
-5. Pulsa **Generar capas** y espera a que termine.
+1. Load `figura-magenta.png` using **Archivo → Abrir imagen**.
+2. Open **Máscara**.
+3. Under **Selección de tinta**, choose **Tinta magenta (tonos)**.
+4. Check that the head, arms, joints, legs, and feet appear. They are shown in black in the mask.
+5. Click **Generar capas** and wait for it to finish.
 
-La ilustración original conserva sus líneas magenta. La máscara indica qué tinta se convierte en recorridos, y el SVG de este modo utiliza trazos negros. El blanco del interior de la figura no debe confundirse con un trazo.
+The original illustration retains its magenta lines. The mask indicates which ink becomes paths, and the SVG in this mode uses black strokes. The white inside the figure should not be mistaken for a stroke.
 
-[![Máscara del maniquí con Tinta magenta seleccionada y el botón Generar capas](assets/tutorial-trazos/01-mascara-magenta.png)](assets/tutorial-trazos/01-mascara-magenta.png)
+[![Mannequin mask with magenta ink selected and the Generate layers button](assets/tutorial-trazos/01-mascara-magenta.png)](assets/tutorial-trazos/01-mascara-magenta.png)
 
-*Selección de tinta magenta, antes de generar. El umbral no se utiliza en este modo.*
+*Magenta ink selection before generation. Threshold is not used in this mode.*
 
-Para repetir las capturas, conserva los demás ajustes predeterminados. Si necesitas corregir tinta, consulta primero [la guía de Máscara](guia-studio.md#corregir-la-tinta-y-ordenar-el-dibujo). Completa esos retoques antes de organizar los trazos.
+To reproduce the screenshots, keep the other default settings. If you need to correct ink, first consult the [mask guide](guia-studio.md#correcting-ink-and-ordering-the-drawing). Complete those corrections before organizing strokes.
 
-## 2. Entender la pantalla
+## 2. Understand the screen
 
-Al terminar la generación, Studio abre **Trazos**. Encontrarás tres áreas:
+After generation, Studio opens **Trazos**. There are three areas:
 
-| Área | Para qué sirve |
+| Area | Purpose |
 |---|---|
-| **Visor central** | Consultar el dibujo, seleccionar recorridos y utilizar el lazo. |
-| **Zonas y grupos**, dentro del visor | Proponer zonas, corregir pertenencias y crear o seleccionar conjuntos. Tiene desplazamiento propio. |
-| **Secuencia de dibujo**, a la derecha | Elegir la política de orden y mover recorridos. Debajo aparecen el grosor y la dirección de la selección. |
+| **Central viewer** | Inspect the drawing, select paths, and use the lasso. |
+| **Zonas y grupos**, inside the viewer | Propose zones, correct membership, and create or select sets. It scrolls independently. |
+| **Secuencia de dibujo**, on the right | Choose the ordering policy and move paths. The selection's width and direction appear below. |
 
-[![Espacio Trazos con el maniquí en el centro, Zonas y grupos en el visor y la secuencia a la derecha](assets/tutorial-trazos/02-espacio-trazos.png)](assets/tutorial-trazos/02-espacio-trazos.png)
+[![Strokes workspace with the mannequin in the center, Zones and groups in the viewer, and the sequence on the right](assets/tutorial-trazos/02-espacio-trazos.png)](assets/tutorial-trazos/02-espacio-trazos.png)
 
-*Las zonas y la secuencia tienen listas separadas y pueden verse a la vez.*
+*Zones and sequence have separate lists and can be viewed at the same time.*
 
-El botón **×** cierra el panel del visor. **Zonas y grupos**, sobre el lienzo, lo vuelve a abrir. Cerrarlo no borra su contenido. La rueda sobre sus listas desplaza la lista; sobre el lienzo modifica el zoom. **Desplazar**, o **H**, permite mover el dibujo; **Ajustar** recupera el encuadre.
+The **×** button closes the viewer panel. **Zonas y grupos** above the canvas reopens it. Closing it does not erase its contents. The mouse wheel scrolls a list when over it and changes zoom over the canvas. **Desplazar**, or **H**, pans the drawing; **Ajustar** restores framing.
 
-### Trazo, zona, grupo, colección y secuencia
+### Stroke, zone, group, collection, and sequence
 
-| Concepto | Significado en esta figura | Regla |
+| Concept | Meaning in this figure | Rule |
 |---|---|---|
-| **Trazo** | Un recorrido que la mano seguirá: una curva de la cabeza o un detalle de una articulación. | Una línea visible puede estar formada por varios recorridos. Un recorrido también puede atravesar distintas partes de la figura. |
-| **Zona** | Un conjunto principal, como la propuesta que contiene la cabeza. | Cada trazo tiene una zona principal o queda **Sin zona**. Asignarlo a otra cambia esa pertenencia. |
-| **Grupo** | Una selección con nombre, como «Articulaciones». | Un trazo puede pertenecer a varios grupos, además de tener su zona principal. |
-| **Colección** | **Silueta exterior** o **Microdetalles**. | Es un acceso a trazos con esa clasificación, no una zona adicional ni una instrucción de orden. |
-| **Secuencia** | La lista de recorridos que dibujará la mano, de arriba abajo. | Cada trazo aparece una vez, aunque pertenezca a varios grupos. |
+| **Stroke** | A path the hand will follow, such as a head curve or joint detail. | A visible line may consist of several paths. A path can also cross different parts of the figure. |
+| **Zone** | A primary set, such as the proposal containing the head. | Each stroke has one primary zone or is **Sin zona**. Assigning another zone changes that membership. |
+| **Group** | A named selection, such as “Articulaciones” (Joints). | A stroke can belong to several groups as well as its primary zone. |
+| **Collection** | **Silueta exterior** or **Microdetalles**. | A way to access strokes with that classification, not an additional zone or ordering instruction. |
+| **Sequence** | The list of paths the hand will draw, from top to bottom. | Each stroke appears once, even if it belongs to several groups. |
 
-Un grupo puede contener trazos dispersos en la secuencia. Crear «Articulaciones» no reúne sus miembros en un bloque de dibujo: eso sucede cuando tú mueves la selección.
+A group's strokes can be scattered throughout the sequence. Creating “Articulaciones” does not bring its members together in a drawing block; that happens when you move the selection.
 
-## 3. Proponer y revisar zonas
+## 3. Propose and review zones
 
-### Obtener la propuesta
+### Get the proposal
 
-1. Abre **Zonas y grupos**.
-2. Pulsa **Proponer zonas**.
-3. Activa **Ver zonas** para consultar el mapa de colores.
-4. Recorre la lista. El número junto al nombre indica cuántos trazos contiene esa zona.
+1. Open **Zonas y grupos**.
+2. Click **Proponer zonas**.
+3. Enable **Ver zonas** to see the color map.
+4. Browse the list. The number beside a name indicates how many strokes the zone contains.
 
-[![Propuesta inicial de trece zonas geométricas sobre el maniquí](assets/tutorial-trazos/03-zonas-propuestas.png)](assets/tutorial-trazos/03-zonas-propuestas.png)
+[![Initial proposal of thirteen geometric zones on the mannequin](assets/tutorial-trazos/03-zonas-propuestas.png)](assets/tutorial-trazos/03-zonas-propuestas.png)
 
-*La propuesta distingue regiones de la figura. Los colores de consulta no recolorean la ilustración ni se exportan.*
+*The proposal distinguishes regions of the figure. Inspection colors do not recolor the illustration and are not exported.*
 
-Si los colores originales dificultan leer el mapa, desmarca **Mostrar capa de color**, junto a **Ver zonas**: el mapa permanece visible y solo se oculta el color de la ilustración en Trazos; al abrir Color o reproducir la animación se conserva el color normal, sin modificar el proyecto ni las exportaciones.
+If the original colors make the map hard to read, uncheck **Mostrar capa de color** beside **Ver zonas**. The map remains visible and only the illustration color in Trazos is hidden; opening Color or playing the animation retains normal color, without changing the project or exports.
 
-El programa analiza formas, contención y colores; no reconoce nombres anatómicos. Por eso aparecen «Zona 1», «Zona 2»… y algunas zonas pueden incluir partes que tú preferirías separar. Un trazo que atraviesa varias regiones se asigna completo a la región predominante, sin dividir su geometría.
+The program analyzes shapes, containment, and colors; it does not recognize anatomical names. That is why zones are named “Zona 1”, “Zona 2”, and so on, and some may include parts you would prefer to separate. A path crossing several regions is assigned in full to its predominant region, without splitting its geometry.
 
-### Seleccionar y comprobar una zona
+### Select and check a zone
 
-Pulsa **Zona 1**. En esta referencia contiene 14 recorridos de la cabeza. Los miembros se resaltan en lila y sus filas quedan seleccionadas en la secuencia. Mira el dibujo completo para comprobar qué se ha incluido.
+Click **Zona 1**. In this reference it contains 14 head paths. Members are highlighted in lilac and their rows are selected in the sequence. Look at the entire drawing to check what is included.
 
-[![Zona 1 seleccionada: sus catorce trazos se resaltan en la cabeza y en la secuencia](assets/tutorial-trazos/04-seleccionar-zona.png)](assets/tutorial-trazos/04-seleccionar-zona.png)
+[![Zona 1 selected: its fourteen strokes are highlighted in the head and sequence](assets/tutorial-trazos/04-seleccionar-zona.png)](assets/tutorial-trazos/04-seleccionar-zona.png)
 
-*Seleccionar sirve para inspeccionar y editar un conjunto; no cambia su posición en la secuencia.*
+*Selection lets you inspect and edit a set; it does not change its position in the sequence.*
 
-En las filas de zonas y grupos:
+On zone and group rows:
 
-- **Clic:** sustituye la selección por los miembros de esa fila.
-- **Mayús + clic:** añade sus miembros a la selección.
-- **Alt + clic:** resta sus miembros.
-- **Quitar selección:** deja de resaltar los recorridos, sin borrarlos.
+- **Click:** replace the selection with that row's members.
+- **Shift + click:** add its members to the selection.
+- **Alt + click:** subtract its members.
+- **Quitar selección:** clear highlighting without deleting paths.
 
-### Cambiar el nombre
+### Rename
 
-Pulsa el **lápiz** de Zona 1, escribe **Cabeza** y confirma el cuadro. En la interfaz actual el botón de confirmación del cuadro de nombres se muestra como **Crear grupo**, también al renombrar una zona.
+Click the **pencil** for Zona 1, type **Cabeza** (Head), and confirm the dialog. In the current interface, the dialog's confirmation button says **Crear grupo**, even when renaming a zone.
 
-[![La primera zona se llama Cabeza y mantiene los mismos catorce recorridos](assets/tutorial-trazos/05-zona-renombrada.png)](assets/tutorial-trazos/05-zona-renombrada.png)
+[![The first zone is named Cabeza and retains the same fourteen paths](assets/tutorial-trazos/05-zona-renombrada.png)](assets/tutorial-trazos/05-zona-renombrada.png)
 
-*Cambiar el nombre ayuda a reconocer una zona; no cambia sus trazos ni su orden.*
+*Renaming helps identify a zone; it changes neither its strokes nor their order.*
 
-### Qué significan las colecciones
+### What collections mean
 
-**Silueta exterior** selecciona recorridos clasificados cerca del borde exterior. Puede omitir un recorrido que combine borde e interior: no garantiza una silueta cerrada perfecta.
+**Silueta exterior** selects paths classified near the outer edge. It may omit a path that combines edge and interior; it does not guarantee a perfectly closed silhouette.
 
-**Microdetalles** reúne recorridos considerados cortos y finos. Es una selección para revisar o dibujar con otra prioridad. No se eliminan automáticamente. En esta figura, algunos centros pequeños de articulaciones pueden simplificarse al generar; compara el resultado con el original si su forma es importante.
+**Microdetalles** gathers paths considered short and thin. It is a selection for review or drawing at a different priority. They are not automatically deleted. In this figure, some small joint centers may be simplified during generation; compare the result with the original if their shape matters.
 
-La colección no crea esas líneas: identifica recorridos que ya existen. Algunos son fragmentos prescindibles y otros son detalles intencionados. La interfaz actual permite seleccionarlos y cambiar su pasada, grosor o dirección; no ofrece un botón para borrar selectivamente los miembros de esta colección. **Eliminar trazos cortos**, en Ajustes de generación, es un filtro diferente: actúa por longitud al regenerar y puede suprimir detalles útiles. Si lo pruebas, guarda antes una versión; no lo confundas con eliminar solo los microdetalles seleccionados.
+The collection does not create those lines; it identifies existing paths. Some are disposable fragments and others intentional details. The current interface lets you select them and change their pass, width, or direction; it does not offer a button to selectively delete collection members. **Eliminar trazos cortos** in generation settings is a different filter: it acts by length when regenerating and can remove useful details. Save a version before trying it; do not confuse it with deleting only selected microdetails.
 
-## 4. Corregir zonas con el lazo
+## 4. Correct zones with the lasso
 
-Vamos a crear una zona para la **mano y muñeca del lado derecho de la pantalla**. Las referencias a izquierda y derecha de este tutorial siempre describen la pantalla.
+We will create a zone for the **hand and wrist on the right side of the screen**. Left and right in this tutorial always refer to the screen.
 
-1. Cierra el panel con **×** para despejar el dibujo.
-2. Activa **Lazo**, en la barra del visor, o pulsa **L** con el foco en el lienzo.
-3. Mantén **Reemplazar** y **Mayor parte dentro**.
-4. Rodea la mano y la muñeca y suelta el puntero. El lazo se cierra automáticamente.
+1. Close the panel with **×** to clear the drawing.
+2. Activate **Lazo** in the viewer toolbar, or press **L** with focus on the canvas.
+3. Keep **Reemplazar** and **Mayor parte dentro** selected.
+4. Circle the hand and wrist and release the pointer. The lasso closes automatically.
 
-[![Lazo en curso alrededor de la mano y muñeca derechas del maniquí](assets/tutorial-trazos/06-lazo-mano.png)](assets/tutorial-trazos/06-lazo-mano.png)
+[![Lasso in progress around the mannequin's right hand and wrist](assets/tutorial-trazos/06-lazo-mano.png)](assets/tutorial-trazos/06-lazo-mano.png)
 
-*Mientras dibujas el lazo se muestra una selección provisional. Esc cancela el gesto.*
+*A provisional selection appears while drawing the lasso. Esc cancels the gesture.*
 
-Los dos criterios hacen cosas distintas:
+The two criteria work differently:
 
-| Criterio | Cuándo selecciona un recorrido |
+| Criterion | When it selects a path |
 |---|---|
-| **Mayor parte dentro** | Más de la mitad de su longitud queda dentro del lazo. Es el punto de partida recomendado. |
-| **Cualquier parte dentro** | Alguna parte toca o entra en el lazo. Es útil para recorridos largos, pero puede incluir más de lo esperado. |
+| **Mayor parte dentro** | More than half its length lies inside the lasso. This is the recommended starting point. |
+| **Cualquier parte dentro** | Any part touches or enters the lasso. Useful for long paths, but may include more than expected. |
 
-Siempre se selecciona el recorrido entero. El lazo no corta una línea por donde pasa. Usa **Añadir** para ampliar la selección y **Restar** para corregirla; también puedes mantener **Mayús** o **Alt** durante el gesto. Para retoques individuales, activa **Seleccionar**, o **V**, y usa Mayús + clic sobre un recorrido para añadirlo o quitarlo.
+The whole path is always selected. The lasso does not cut a line where it crosses it. Use **Añadir** to expand the selection and **Restar** to correct it; you can also hold **Shift** or **Alt** during the gesture. For individual corrections, activate **Seleccionar**, or **V**, and Shift-click a path to add or remove it.
 
-### Crear una zona o reasignar a una existente
+### Create a zone or reassign to an existing one
 
-En la práctica se seleccionaron **7 trazos**. Revisa tu selección antes de continuar: una forma de lazo ligeramente distinta puede producir otro resultado.
+The exercise selected **7 strokes**. Check your selection before continuing: a slightly different lasso may produce a different result.
 
-1. Vuelve a abrir **Zonas y grupos**.
-2. Pulsa **Zona nueva**.
-3. Escribe **Mano y muñeca** y confirma el cuadro.
-4. Comprueba el selector **Zona principal**, en la parte inferior del panel.
+1. Reopen **Zonas y grupos**.
+2. Click **Zona nueva**.
+3. Type **Mano y muñeca** (Hand and wrist) and confirm.
+4. Check the **Zona principal** selector at the bottom of the panel.
 
-[![Nueva zona manual Mano y muñeca con siete trazos y su pertenencia visible en el panel](assets/tutorial-trazos/07-zona-manual.png)](assets/tutorial-trazos/07-zona-manual.png)
+[![New manual Mano y muñeca zone with seven strokes and its membership visible in the panel](assets/tutorial-trazos/07-zona-manual.png)](assets/tutorial-trazos/07-zona-manual.png)
 
-*Los recorridos seleccionados pasan a esta zona principal. Siguen existiendo los mismos 138 trazos.*
+*The selected paths move to this primary zone. There are still the same 138 strokes.*
 
-Si la zona de destino ya existe, elígela directamente en **Zona principal**. **Varias zonas** significa que la selección contiene recorridos con pertenencias diferentes.
+If the destination zone already exists, choose it directly in **Zona principal**. **Varias zonas** means the selection contains paths with different memberships.
 
-La corrección cambia qué trazos pertenecen a cada zona; el mapa de colores sigue representando las regiones de la propuesta automática. Comprueba las pertenencias mediante el resaltado de la selección. Una zona creada a mano no dibuja una nueva región coloreada.
+The correction changes which strokes belong to each zone; the color map still represents the automatic proposal's regions. Check membership through selection highlighting. A manually created zone does not draw a new colored region.
 
-Una zona automática puede quedar con **0 trazos** después de reasignar sus miembros. En este ejemplo ocurre con Zona 7. No se ha perdido tinta: sus recorridos están en otra zona. La **×** de una zona manual elimina ese conjunto, no sus trazos; sus miembros quedan Sin zona. Las zonas automáticas no tienen ese botón.
+An automatic zone can have **0 strokes** after its members are reassigned. This happens to Zona 7 in the example. No ink has been lost: its paths are in another zone. The **×** on a manual zone deletes the set, not its strokes; its members become Sin zona. Automatic zones do not have that button.
 
-**Recalcular zonas** conserva las correcciones manuales y el orden de las zonas existentes mientras trabajes con el mismo resultado. Elegir **Sin zona** libera la pertenencia manual y permite que un análisis posterior vuelva a asignarla.
+**Recalcular zonas** preserves manual corrections and the order of existing zones while working with the same result. Choosing **Sin zona** releases manual membership and allows later analysis to assign it again.
 
-## 5. Crear grupos y entender el solapamiento
+## 5. Create groups and understand overlap
 
-### Grupo «Articulaciones»
+### “Articulaciones” group
 
-Crearemos un grupo con los pequeños recorridos centrales de **los dos codos y las dos rodillas**.
+We will create a group from the small central paths of **both elbows and both knees**.
 
-1. Cierra el panel y activa el lazo.
-2. Rodea el centro de un codo con **Reemplazar**.
-3. Mantén **Mayús** y rodea el centro del otro codo.
-4. Sigue añadiendo los centros de las dos rodillas.
-5. Abre el panel y pulsa **Agrupar**.
-6. Escribe **Articulaciones** y confirma.
+1. Close the panel and activate the lasso.
+2. Circle the center of one elbow with **Reemplazar**.
+3. Hold **Shift** and circle the center of the other elbow.
+4. Continue by adding the centers of both knees.
+5. Open the panel and click **Agrupar**.
+6. Type **Articulaciones** and confirm.
 
-[![Grupo Articulaciones con cuatro recorridos seleccionados en codos y rodillas](assets/tutorial-trazos/08-grupo-articulaciones.png)](assets/tutorial-trazos/08-grupo-articulaciones.png)
+[![Articulaciones group with four paths selected at elbows and knees](assets/tutorial-trazos/08-grupo-articulaciones.png)](assets/tutorial-trazos/08-grupo-articulaciones.png)
 
-*El grupo contiene cuatro trazos de zonas diferentes. «Varias zonas» es correcto en este caso.*
+*The group contains four strokes from different zones. “Varias zonas” is correct here.*
 
-### Grupo «Rodillas»
+### “Rodillas” group
 
-Haz una nueva selección con los dos centros de las rodillas. Pulsa **Agrupar** y llámala **Rodillas**.
+Make a new selection with the two knee centers. Click **Agrupar** and name it **Rodillas** (Knees).
 
-[![Grupos Articulaciones de cuatro miembros y Rodillas de dos miembros, con las rodillas seleccionadas](assets/tutorial-trazos/09-grupos-solapados.png)](assets/tutorial-trazos/09-grupos-solapados.png)
+[![Articulaciones group with four members and Rodillas group with two, with the knees selected](assets/tutorial-trazos/09-grupos-solapados.png)](assets/tutorial-trazos/09-grupos-solapados.png)
 
-*Los dos trazos de Rodillas también pertenecen a Articulaciones. No se han duplicado.*
+*The two Rodillas strokes also belong to Articulaciones. They have not been duplicated.*
 
-Un grupo es útil para seleccionar, mover, invertir o cambiar el grosor de una selección habitual. **Por objeto** utiliza las **zonas principales**, no los grupos manuales. Si quieres que un conjunto tenga un bloque propio bajo esa política, asígnale una zona principal.
+A group is useful for selecting, moving, reversing, or changing the width of a frequently used selection. **Por objeto** uses **primary zones**, not manual groups. To give a set its own block under that policy, assign it a primary zone.
 
-Para modificar los conjuntos:
+To modify sets:
 
-| Acción | Resultado |
+| Action | Result |
 |---|---|
-| Lápiz de un grupo | Cambia su nombre. |
-| **×** de un grupo | Elimina el grupo completo y conserva sus recorridos. |
-| Seleccionar trazos y pulsar **Desagrupar** | Quita esos trazos de todos los grupos manuales a los que pertenezcan. Los demás miembros permanecen. |
+| Group pencil | Renames it. |
+| Group **×** | Deletes the entire group but retains its paths. |
+| Select strokes and click **Desagrupar** | Removes those strokes from every manual group they belong to. Other members remain. |
 
-Por ejemplo, desagrupar las dos rodillas las retira tanto de Articulaciones como de Rodillas. No cambia sus zonas principales ni borra líneas. Puedes deshacer esa operación.
+For example, ungrouping both knees removes them from both Articulaciones and Rodillas. It does not change their primary zones or delete lines. You can undo the operation.
 
-## 6. Ordenar zonas y aplicar la propuesta
+## 6. Order zones and apply the proposal
 
-### Mover las zonas en su lista
+### Move zones in their list
 
-Las zonas tienen un asa de puntos **⠿** a la izquierda. Arrastra una fila desde el asa hasta otra zona. La marca lila indica si se insertará antes o después de la fila de destino. Para usar el teclado, enfoca el nombre de una zona y pulsa **Alt + ↑** o **Alt + ↓**.
+Zones have a dotted handle **⠿** on the left. Drag a row by its handle to another zone. The lilac marker indicates whether it will be inserted before or after the target row. To use the keyboard, focus a zone name and press **Alt + ↑** or **Alt + ↓**.
 
-Prueba a mover **Zona 2** por encima de **Cabeza**:
+Try moving **Zona 2** above **Cabeza**:
 
-[![Zona 2 colocada antes de Cabeza en la lista del visor, mientras la secuencia manual permanece igual](assets/tutorial-trazos/18-reordenar-zonas.png)](assets/tutorial-trazos/18-reordenar-zonas.png)
+[![Zona 2 placed before Cabeza in the viewer list while the manual sequence remains unchanged](assets/tutorial-trazos/18-reordenar-zonas.png)](assets/tutorial-trazos/18-reordenar-zonas.png)
 
-*Cambió el orden de las zonas. Los nombres se conservan y la secuencia todavía no ha cambiado.*
+*The zone order changed. Names are preserved and the sequence has not yet changed.*
 
-Puedes ordenar tanto las zonas automáticas como las creadas a mano. El arrastre no cambia sus miembros ni sus colores. El orden se guarda en el proyecto y puede deshacerse.
+You can order both automatic and manual zones. Dragging changes neither their members nor their colors. The order is saved in the project and can be undone.
 
-Para continuar con el ejemplo, devuelve **Cabeza** al primer lugar, o deshaz la prueba. Ahora elige cómo convertir esa organización en una secuencia.
+To continue the example, return **Cabeza** to first place or undo the test. Now choose how to turn that organization into a sequence.
 
-### Por objeto: terminar una zona antes de la siguiente
+### By object: finish one zone before the next
 
-Cuando estás en Manual, el panel del visor muestra **Estás usando orden manual** y el botón **Aplicar por objeto**. Púlsalo, o elige **Por objeto** encima de la secuencia de la derecha. No hace falta seleccionar todas las zonas.
+In Manual, the viewer panel displays **Estás usando orden manual** and the **Aplicar por objeto** button. Click it, or choose **Por objeto** above the sequence on the right. You do not need to select every zone.
 
-[![Política Por objeto aplicada: la secuencia comienza con los recorridos de Cabeza](assets/tutorial-trazos/10-orden-por-objeto.png)](assets/tutorial-trazos/10-orden-por-objeto.png)
+[![Por objeto policy applied: the sequence starts with Cabeza paths](assets/tutorial-trazos/10-orden-por-objeto.png)](assets/tutorial-trazos/10-orden-por-objeto.png)
 
-*Cabeza está primero en la lista de zonas y sus recorridos aparecen al principio de la secuencia.*
+*Cabeza is first in the zone list and its paths appear at the start of the sequence.*
 
-Studio sigue el orden de las zonas de arriba abajo. Dentro de cada una coloca principales, interiores/detalles y microdetalles, y utiliza la proximidad para ordenar recorridos dentro de esos bloques. Los trazos Sin zona se colocan después de las zonas definidas.
+Studio follows zone order from top to bottom. Within each zone it places main strokes, interiors/details, then microdetails, and uses proximity to order paths within those blocks. Sin zona strokes follow the defined zones.
 
-Si prefieres empezar por la mano, mueve **Mano y muñeca** al principio y pulsa **Actualizar orden** en el aviso que aparece. Cambiar el nombre de una zona no establece su prioridad ni genera un aviso de orden pendiente.
+To start with the hand, move **Mano y muñeca** to the top and click **Actualizar orden** in the notice that appears. Renaming a zone does not establish its priority or trigger a pending-order notice.
 
-### Corregir una pasada y volver a aplicar
+### Correct a pass and reapply
 
-Con **Por objeto** activo, selecciona el grupo **Rodillas** y elige **Principal** en **Pasada**, al pie del panel del visor:
+With **Por objeto** active, select the **Rodillas** group and choose **Principal** under **Pasada** at the bottom of the viewer panel:
 
-[![Las rodillas se clasifican como Principal y aparece el aviso para volver a aplicar el orden](assets/tutorial-trazos/11a-cambiar-pasada.png)](assets/tutorial-trazos/11a-cambiar-pasada.png)
+[![Knees classified as Principal and the notice to reapply order](assets/tutorial-trazos/11a-cambiar-pasada.png)](assets/tutorial-trazos/11a-cambiar-pasada.png)
 
-*«Orden pendiente de actualizar» explica que la secuencia conserva el orden anterior y ofrece una acción directa.*
+*“Orden pendiente de actualizar” explains that the sequence retains the previous order and provides a direct action.*
 
-Cambiar Pasada modifica la prioridad, no el grosor. Cuando reasignas zonas, cambias pasadas o reordenas zonas con una política automática aplicada, aparece el aviso **Orden pendiente de actualizar**. Pulsa **Actualizar orden**: utiliza la política activa, **Por objeto** o **Por pasadas**, y el aviso desaparece al aplicarla. También puedes elegir otra política en la barra derecha.
+Changing Pasada changes priority, not width. When you reassign zones, change passes, or reorder zones with an automatic policy applied, the **Orden pendiente de actualizar** notice appears. Click **Actualizar orden**: it uses the active policy, **Por objeto** or **Por pasadas**, and the notice disappears once applied. You can also choose another policy in the right sidebar.
 
-El aviso permanece mientras haya cambios pendientes. Si cierras el panel, el botón sobre el lienzo indica **Zonas y grupos · Pendiente** y la política activa queda marcada. Vuelve a abrir el panel para actualizar. Al deshacer una actualización, el aviso reaparece si recuperas cambios todavía sin aplicar. Guardar y abrir el proyecto también conserva ese estado.
+The notice remains while changes are pending. If you close the panel, the button above the canvas says **Zonas y grupos · Pendiente** and the active policy remains marked. Reopen the panel to update. If you undo an update, the notice reappears if unapplied changes are restored. Saving and reopening the project also preserves this state.
 
-### Por pasadas: trabajar por nivel de detalle
+### By passes: work by detail level
 
-Pulsa **Por pasadas** para comparar:
+Click **Por pasadas** to compare:
 
-[![Política Por pasadas aplicada al mismo maniquí, con otro orden de recorridos](assets/tutorial-trazos/11-orden-por-pasadas.png)](assets/tutorial-trazos/11-orden-por-pasadas.png)
+[![Por pasadas policy applied to the same mannequin, with a different path order](assets/tutorial-trazos/11-orden-por-pasadas.png)](assets/tutorial-trazos/11-orden-por-pasadas.png)
 
-*La figura conserva sus líneas. Lo que cambia es cuándo se dibuja cada una.*
+*The figure retains its lines. What changes is when each is drawn.*
 
-Esta política dibuja primero los **principales de todas las zonas**, después los **interiores y detalles**, y finalmente los **microdetalles**. Dentro de cada pasada también respeta el orden de zonas.
+This policy first draws **main strokes from all zones**, then **interiors and details**, and finally **microdetails**. Within each pass it also respects zone order.
 
-### Manual: recuperar tu secuencia
+### Manual: restore your sequence
 
-**Manual** recupera el último orden manual. Cambiar entre las políticas automáticas no lo sustituye. Si después mueves recorridos con Subir/Bajar o arrastrándolos, esa nueva secuencia pasa a ser tu orden manual.
+**Manual** restores the last manual order. Switching between automatic policies does not replace it. If you then move paths with Subir/Bajar or by dragging, the new sequence becomes your manual order.
 
-## 7. Ajustar la secuencia a mano
+## 7. Adjust the sequence manually
 
-La lista derecha se lee de arriba abajo. Una fila como **001 Trazo 0021** significa que el recorrido identificado como 0021 se dibujará en la posición 001. El identificador del trazo no es su posición actual.
+Read the right-hand list from top to bottom. A row such as **001 Trazo 0021** means path 0021 will be drawn in position 001. The stroke identifier is not its current position.
 
-Para empezar dibujando las cuatro articulaciones del ejemplo:
+To start by drawing the four joints in the example:
 
-1. Pulsa **Manual**.
-2. En el visor, selecciona el grupo **Articulaciones**.
-3. Usa **Subir** hasta situar sus cuatro filas al principio.
+1. Click **Manual**.
+2. In the viewer, select the **Articulaciones** group.
+3. Use **Subir** until its four rows are at the top.
 
-[![Los cuatro miembros de Articulaciones ocupan las primeras posiciones de la secuencia manual](assets/tutorial-trazos/12-orden-manual-grupo.png)](assets/tutorial-trazos/12-orden-manual-grupo.png)
+[![The four Articulaciones members occupy the first positions of the manual sequence](assets/tutorial-trazos/12-orden-manual-grupo.png)](assets/tutorial-trazos/12-orden-manual-grupo.png)
 
-*El grupo mantiene sus miembros y Rodillas sigue conteniendo los mismos dos trazos.*
+*The group retains its members and Rodillas still contains the same two strokes.*
 
-También puedes arrastrar una fila de la secuencia y soltarla sobre otra: la selección se coloca antes de la fila de destino. Si arrastras una fila seleccionada con otros recorridos seleccionados, se mueve la selección completa, conservando su orden relativo. Si arrastras una fila que no está seleccionada, se mueve ese recorrido.
+You can also drag a sequence row onto another: the selection is placed before the target row. If you drag a selected row with other paths selected, the whole selection moves, retaining relative order. If you drag an unselected row, only that path moves.
 
-Mover varios recorridos dispersos los reúne en el destino. Puedes mover un miembro individual de un grupo sin desagruparlo; su pertenencia se conserva. Para seleccionar varios recorridos individuales, usa **Mayús + clic** sobre sus filas o sobre el dibujo.
+Moving several scattered paths brings them together at the destination. You can move an individual group member without ungrouping it; membership is retained. To select several individual paths, use **Shift + click** on their rows or on the drawing.
 
-Los botones **Subir / Bajar** son útiles para ajustes pequeños y selecciones múltiples. Las flechas ↑/↓ también reordenan cuando el foco está en el contexto de la secuencia; dentro del panel de zonas no cambian el orden de los trazos. Si la lista es muy larga, tiene desplazamiento propio y puede ofrecer **Mostrar más trazos**.
+**Subir / Bajar** are useful for small adjustments and multiple selections. The ↑/↓ arrows also reorder when focus is in the sequence context; inside the zones panel they do not change stroke order. A long list scrolls independently and may offer **Mostrar más trazos**.
 
-## 8. Cambiar grosor y dirección
+## 8. Change width and direction
 
-1. Activa **Seleccionar**, o **V** con el foco en el lienzo.
-2. Selecciona un recorrido del contorno de la cabeza, o su fila en la secuencia.
-3. En las propiedades de la derecha, cambia **Grosor del trazo**, por ejemplo a **4 px**.
-4. Pulsa **Invertir dirección** para probar el sentido contrario.
+1. Activate **Seleccionar**, or press **V** with focus on the canvas.
+2. Select a path on the head outline or its sequence row.
+3. In the properties on the right, change **Grosor del trazo**, for example to **4 px**.
+4. Click **Invertir dirección** to try the opposite direction.
 
-[![Un recorrido de la cabeza seleccionado, con grosor de 4 px y la opción Invertir dirección](assets/tutorial-trazos/13-propiedades-trazo.png)](assets/tutorial-trazos/13-propiedades-trazo.png)
+[![A selected head path with width 4 px and the Reverse direction option](assets/tutorial-trazos/13-propiedades-trazo.png)](assets/tutorial-trazos/13-propiedades-trazo.png)
 
-*El punto marca el inicio y la flecha indica el sentido del recorrido.*
+*The dot marks the start and the arrow shows the path direction.*
 
-Cambiar el grosor conserva el camino central; invertirlo conserva su forma y cambia el extremo por el que comienza la mano. Con varios trazos seleccionados, ambas operaciones se aplican a toda la selección. **Varios** en el campo de grosor indica que sus anchuras son distintas.
+Changing width preserves the centerline; reversing preserves its shape and changes the end where the hand starts. With several strokes selected, both operations apply to the entire selection. **Varios** in the width field indicates different widths.
 
-En la práctica deshacemos estas dos pruebas antes de guardar el ejemplo. No necesitas **Actualizar trazado** para aplicar cambios manuales de orden, grosor o dirección. Studio no ofrece aquí división/unión de caminos ni edición libre de nodos; para retoque fino puedes exportar el SVG para Inkscape.
+In this exercise we undo both tests before saving the example. You do not need **Actualizar trazado** to apply manual order, width, or direction changes. Studio does not offer path splitting/joining or free node editing here; for fine retouching you can export the SVG for Inkscape.
 
-## 9. Revisar cómo se dibuja
+## 9. Review how it is drawn
 
-Pulsa **Reproducir**, al pie del visor. Observa el inicio y las transiciones entre zonas o conjuntos. Mueve **Avance** para detenerte en una posición del dibujo; puede quedar un trazo parcialmente dibujado.
+Click **Reproducir** below the viewer. Watch the start and transitions between zones or sets. Move **Avance** to stop at a position in the drawing; a stroke may be partially drawn.
 
-[![Reproducción detenida con Avance: aparecen primero las articulaciones y después parte del resto de la figura](assets/tutorial-trazos/14-revisar-animacion.png)](assets/tutorial-trazos/14-revisar-animacion.png)
+[![Playback paused using Avance: joints appear first, followed by part of the rest of the figure](assets/tutorial-trazos/14-revisar-animacion.png)](assets/tutorial-trazos/14-revisar-animacion.png)
 
-*La vista parcial permite comprobar el orden manual. Puedes mostrar u ocultar la mano con su casilla.*
+*The partial view helps check manual order. Use the checkbox to show or hide the hand.*
 
-El avance se distribuye por la longitud de los recorridos: no representa directamente el porcentaje de filas terminadas. **Al terminar la reproducción, Studio vuelve automáticamente al lienzo de edición**, conservando zonas, selección, orden, herramienta y encuadre. Si quieres regresar antes, pulsa **Trazos**. Si has utilizado Avance, la reproducción queda pausada en esa posición hasta que vuelvas a editar o la reinicies.
+Progress is distributed by path length; it does not directly represent the percentage of completed rows. **At the end of playback, Studio automatically returns to the editing canvas**, preserving zones, selection, order, tool, and framing. To return earlier, click **Trazos**. If you used Avance, playback remains paused at that position until you return to editing or restart it.
 
-[![Regreso automático a la edición tras reproducir, con Articulaciones todavía seleccionado](assets/tutorial-trazos/19-regreso-automatico.png)](assets/tutorial-trazos/19-regreso-automatico.png)
+[![Automatic return to editing after playback, with Articulaciones still selected](assets/tutorial-trazos/19-regreso-automatico.png)](assets/tutorial-trazos/19-regreso-automatico.png)
 
-*Al finalizar puedes continuar organizando la misma selección. No hace falta pasar por Color para recuperar el lienzo.*
+*When playback ends you can continue organizing the same selection. There is no need to go through Color to recover the canvas.*
 
-El botón **Exportar animación** permite preparar una vista previa; no es necesario exportar un vídeo para comprobar la secuencia.
+**Exportar animación** prepares a preview; exporting a video is not required to check the sequence.
 
-Este panel no asigna una duración individual a cada trazo. La reproducción de Studio es una comprobación local; para el resultado final en VideoScribe, revisa también la importación en tu versión.
+This panel does not assign an individual duration to each stroke. Studio playback is a local check; for the final VideoScribe result, also check importing in your version.
 
-## 10. Deshacer, guardar versiones y continuar otro día
+## 10. Undo, save versions, and continue later
 
-**Deshacer / Rehacer** permite recuperar hasta 60 acciones manuales durante la sesión, incluidos grupos, pertenencias y movimientos de zonas o trazos. Seleccionar y cerrar paneles no añade acciones. Abrir un proyecto o recuperar una versión inicia un historial nuevo.
+**Deshacer / Rehacer** restores up to 60 manual actions during the session, including groups, membership, and zone or stroke moves. Selecting and closing panels do not add actions. Opening a project or restoring a version starts a new history.
 
-Antes de experimentar con otro orden, abre **Versiones** y pulsa **Guardar versión actual**:
+Before experimenting with another order, open **Versiones** and click **Guardar versión actual**:
 
-[![Diálogo Versiones con dos resultados guardados durante la práctica](assets/tutorial-trazos/15-versiones.png)](assets/tutorial-trazos/15-versiones.png)
+[![Versiones dialog with two results saved during the exercise](assets/tutorial-trazos/15-versiones.png)](assets/tutorial-trazos/15-versiones.png)
 
-*El ejemplo conserva una versión anterior a las políticas y otra con la secuencia manual final.*
+*The example retains a version from before applying policies and another with the final manual sequence.*
 
-Puedes conservar hasta cinco versiones con resultado, correcciones, organización y ajustes. Al pulsar una versión de la lista se recupera ese estado. Usa una versión para volver a una etapa completa y Deshacer para retroceder acciones recientes.
+You can retain up to five versions with results, corrections, organization, and settings. Clicking a version in the list restores that state. Use a version to return to a complete stage and Undo to step back through recent actions.
 
-Para guardar todo en disco, usa **Archivo → Guardar proyecto**:
+To save everything to disk, use **Archivo → Guardar proyecto**.
 
-El archivo utiliza el **nombre del proyecto de la cabecera**, seguido de `.trazo`. Si lo llamas «Estudio de articulaciones», se descarga como `Estudio de articulaciones.trazo`, tanto antes como después de generar capas. Los caracteres que no admite el nombre del archivo se sustituyen por guiones. El nombre de la imagen original se conserva dentro del proyecto.
+The file uses the **project name in the header**, followed by `.trazo`. If you call it “Estudio de articulaciones”, it downloads as `Estudio de articulaciones.trazo`, both before and after layer generation. Characters not allowed in the filename are replaced with hyphens. The original image name is retained inside the project.
 
-[![Menú Archivo con Abrir imagen, Abrir proyecto y Guardar proyecto](assets/tutorial-trazos/17-guardar-proyecto.png)](assets/tutorial-trazos/17-guardar-proyecto.png)
+[![Archivo menu with Abrir imagen, Abrir proyecto, and Guardar proyecto](assets/tutorial-trazos/17-guardar-proyecto.png)](assets/tutorial-trazos/17-guardar-proyecto.png)
 
-El `.trazo` incluye la imagen, las capas generadas, zonas y su orden, grupos, pasadas, secuencia manual y versiones. Vuelve a abrirlo con **Archivo → Abrir proyecto**. [El proyecto preparado de esta práctica](assets/tutorial-trazos/maniqui-ejemplo.trazo) conserva los cuatro recorridos de Articulaciones al principio.
+The `.trazo` includes the image, generated layers, zones and their order, groups, passes, manual sequence, and versions. Reopen it with **Archivo → Abrir proyecto**. [The prepared project for this exercise](assets/tutorial-trazos/maniqui-ejemplo.trazo) keeps the four Articulaciones paths at the start.
 
-Si cambias Máscara o ajustes de generación, termina esas correcciones y actualiza el trazado antes de volver a proponer zonas. **Actualizar trazado** reconstruye los recorridos y su organización parte de un resultado nuevo; la versión anterior permite recuperar el trabajo previo. No lo pulses para confirmar una ordenación manual que ya te gusta.
+If you change Máscara or generation settings, finish those corrections and update the tracing before proposing zones again. **Actualizar trazado** rebuilds paths and their organization starts from a new result; the previous version lets you recover earlier work. Do not click it to confirm a manual order you already like.
 
-## 11. Exportar el resultado correcto
+## 11. Export the right result
 
-[![Menú Exportar con SVG editado, ZIP editado, SVG para Inkscape y vista previa](assets/tutorial-trazos/16-exportar.png)](assets/tutorial-trazos/16-exportar.png)
+[![Exportar menu with edited SVG, edited ZIP, SVG for Inkscape, and preview](assets/tutorial-trazos/16-exportar.png)](assets/tutorial-trazos/16-exportar.png)
 
-| Opción | Qué obtienes |
+| Option | What you get |
 |---|---|
-| **Trazos editados · SVG** | Los recorridos con el orden, grosor y dirección actuales. |
-| **Resultado editado · ZIP** | Los trazos editados junto con las capas disponibles; incluye las ediciones de color cuando existen. |
-| **SVG para Inkscape** | Un SVG de trazos para retoque externo. Descarga el archivo; no abre Inkscape ni reimporta sus cambios. |
-| **Vista previa · GIF / MP4** | Una animación para revisar o compartir. Consulta sus opciones en [la guía de exportación](guia-studio.md#exportar-una-vista-previa). |
-| **Exportar capas originales** | El resultado del motor, anterior a las ediciones manuales. |
+| **Trazos editados · SVG** | Paths with the current order, width, and direction. |
+| **Resultado editado · ZIP** | Edited strokes with available layers; includes color edits when present. |
+| **SVG para Inkscape** | A stroke SVG for external retouching. It downloads the file; it does not open Inkscape or reimport changes. |
+| **Vista previa · GIF / MP4** | An animation to review or share. See options in the [export guide](guia-studio.md#exporting-a-preview). |
+| **Exportar capas originales** | The engine result from before manual edits. |
 
-Para utilizar la secuencia que has preparado, elige una de las **exportaciones editadas**. Los conjuntos editables de Studio se conservan en el `.trazo`; el SVG utiliza la secuencia de caminos y no sustituye al proyecto para continuar organizando zonas y grupos.
+To use your prepared sequence, choose an **edited export**. Studio's editable sets are retained in the `.trazo`; the SVG uses the path sequence and does not replace the project for continued zone and group organization.
 
-Consulta [Importar capas en VideoScribe](videoscribe.md) para comprobar escala, alineación y animación en el destino.
+See [Importing layers into VideoScribe](videoscribe.md) to check scale, alignment, and animation at the destination.
 
-## 12. Atajos y dudas frecuentes
+## 12. Shortcuts and common questions
 
-| Atajo | Acción |
+| Shortcut | Action |
 |---|---|
-| **V** | Herramienta Seleccionar. |
-| **L** | Lazo, dentro de Trazos. |
-| **H** | Desplazar el dibujo. |
-| **Espacio** | Desplazamiento temporal desde el lienzo; cancela un lazo en curso. |
-| **Esc** | Cancelar un lazo en curso. |
-| **Mayús / Alt durante el lazo** | Añadir / restar recorridos. |
-| **Alt + ↑/↓ sobre el nombre de una zona** | Mover esa zona en su lista. |
-| **↑/↓ en el contexto de la secuencia** | Mover los trazos seleccionados. |
-| **Ctrl+Z** | Deshacer. |
-| **Ctrl+Mayús+Z / Ctrl+Y** | Rehacer. |
+| **V** | Select tool. |
+| **L** | Lasso, in Trazos. |
+| **H** | Pan the drawing. |
+| **Space** | Temporary panning from the canvas; cancels a lasso in progress. |
+| **Esc** | Cancel a lasso in progress. |
+| **Shift / Alt during lasso** | Add / subtract paths. |
+| **Alt + ↑/↓ on a zone name** | Move that zone in its list. |
+| **↑/↓ in the sequence context** | Move selected strokes. |
+| **Ctrl+Z** | Undo. |
+| **Ctrl+Shift+Z / Ctrl+Y** | Redo. |
 
-Los atajos de herramienta no actúan mientras escribes en un campo o tienes abierto un diálogo. Puedes utilizar siempre sus botones.
+Tool shortcuts do not act while you type in a field or have a dialog open. You can always use their buttons.
 
-**Las zonas están bien, pero la mano sigue dibujando como antes.** Usa **Aplicar por objeto** si estás en Manual. Si aparece **Orden pendiente de actualizar**, pulsa **Actualizar orden**. La vista previa utiliza la secuencia aplicada hasta que confirmas esos cambios.
+**The zones look right, but the hand still draws as before.** Use **Aplicar por objeto** if you are in Manual. If **Orden pendiente de actualizar** appears, click **Actualizar orden**. The preview uses the applied sequence until you confirm those changes.
 
-**He movido un grupo y ahora está activo Manual.** Es lo esperado: el movimiento de recorridos establece una secuencia manual. Volver a aplicar una política calcula otra secuencia a partir de zonas y pasadas.
+**I moved a group and Manual is now active.** This is expected: moving paths establishes a manual sequence. Reapplying a policy calculates another sequence from zones and passes.
 
-**Tengo Articulaciones y Rodillas; Por objeto no dibuja esos grupos en bloques.** Esa política sigue zonas principales. Selecciona un grupo y muévelo manualmente, o utiliza una zona principal para ese bloque de dibujo.
+**I have Articulaciones and Rodillas; Por objeto does not draw those groups as blocks.** That policy follows primary zones. Select a group and move it manually, or use a primary zone for that drawing block.
 
-**El lazo selecciona una línea que sale de la parte rodeada.** El recorrido se selecciona entero. Revisa el criterio Mayor parte dentro/Cualquier parte dentro y quita los recorridos que no quieras incluir.
+**The lasso selects a line that extends outside the circled area.** The whole path is selected. Review the Mayor parte dentro/Cualquier parte dentro criterion and remove paths you do not want.
 
-**No encuentro mi grupo o una propiedad.** Desplaza la lista del panel Zonas y grupos. Zona principal y Pasada aparecen cuando hay una selección; grosor y dirección están en la barra derecha. En pantallas pequeñas también puedes desplazar el contenido del panel.
+**I cannot find my group or a property.** Scroll the Zonas y grupos panel list. Zona principal and Pasada appear when there is a selection; width and direction are in the right sidebar. On small screens you can also scroll the panel contents.
 
-**Proponer/Recalcular zonas está deshabilitado.** Comprueba que existen capas generadas, que no hay un proceso activo y que no quedan cambios pendientes de máscara o generación. Si abres un proyecto antiguo sin la máscara necesaria para el análisis, guarda una versión y regenera primero.
+**Proponer/Recalcular zonas is disabled.** Check that generated layers exist, no process is active, and no mask or generation changes are pending. If you open an older project without the mask needed for analysis, save a version and regenerate first.
 
-**El color suave de una región no cambió al reasignar sus trazos.** Ese mapa corresponde a la propuesta geométrica. La pertenencia actual se comprueba seleccionando la zona y mirando sus recorridos resaltados.
+**The soft color of a region did not change when I reassigned its strokes.** That map represents the geometric proposal. Check current membership by selecting the zone and looking at its highlighted paths.
 
-**Quiero terminar con el mismo resultado que el ejemplo.** Debes conservar 138 recorridos, una zona Cabeza, una zona manual Mano y muñeca, Articulaciones con cuatro miembros y Rodillas con dos, y los cuatro miembros de Articulaciones en las primeras filas. Los conteos concretos pueden cambiar con los ajustes; lo esencial es conservar los recorridos y comprender qué modifica cada operación.
+**I want the same result as the example.** Keep 138 paths, a Cabeza zone, a manual Mano y muñeca zone, Articulaciones with four members and Rodillas with two, and the four Articulaciones members in the first rows. Exact counts can change with settings; the key is to retain the paths and understand what each operation changes.
