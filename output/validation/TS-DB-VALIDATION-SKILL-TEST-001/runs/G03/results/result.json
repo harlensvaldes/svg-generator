@@ -1,0 +1,939 @@
+{
+  "group": "G03",
+  "skill": "validacion-boceto v0.1.0, supplied package only",
+  "sources_restricted_to_package": true,
+  "no_delegation": true,
+  "all_manifest_hashes_match": true,
+  "document_hashes": {
+    "artifact-provenance.md": "9a0b12b4e6c131e0f37fbd16383fff230e59174caf0884186f5478c2b22d197a",
+    "brief.md": "47eb2a6a96a0add6cef33ba117cbc2d2b3232648085d874cc588110cebc95007",
+    "contract/advanced.md": "c74f8e8771afe739525be7c56ef789a1ea9fff3c8cdba56f8007f98eadca11f6",
+    "contract/basic.md": "a238fc3e598d373a7208dd05da9354c9dc378d22a4a9c479e85a604bd33cfe92",
+    "contract/format.md": "fa756a9b540145d881a9fc520489d5f2b3de46d83b3127e243859588d7b076cc",
+    "contract/graphic-contract.md": "b161b9f7c84f4566bda8a12c195b69c919328df223fb7d972936c8c7d992487c",
+    "skill/README.md": "69ba634fa1e9254fa7f5d43c58a074a025fc3573bb5da163b0262279691b93c1",
+    "skill/references/adaptive-visual-inspection.md": "6855031e03651b36ffb23cc101659592383645f469fc7f08ad87fc81bbb83437",
+    "skill/references/defect-classification.md": "a65e480653ae7d749bf19f8ae0f48a7cdb76ce196f23c4d30cdb84535dd694d9",
+    "skill/references/quality-contract.md": "629ecc0f39b0aeb22c0dade36bef04dbd1fde7e4845a3b874fb1372c9c2eb713",
+    "skill/references/technical-validation.md": "f4096cc56281d99dafb6fda5a1d2250d316ca00512a3cf2525ffedb146e6b242",
+    "skill/SKILL.md": "84385aa4f57009da895223a7a7a2b34431024f949d1efcf047e1b73996052d4a"
+  },
+  "tools": {
+    "python": "3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 64 bit (AMD64)]",
+    "Pillow": "11.0.0",
+    "numpy": "unavailable; stdlib fallback",
+    "visual": "view_image, exact images in inspection-log.json",
+    "engine": "not supplied or run",
+    "svg_renderer": "no new render; archived preview used, version unspecified"
+  },
+  "options": {
+    "threshold": null,
+    "stroke_color": null,
+    "stroke_width": null,
+    "simplify_tolerance": 0.65,
+    "max_pixels": 16000000,
+    "shadows": false,
+    "shadow_color": "#333333",
+    "shadow_spacing": 6.0,
+    "shadow_strength": 0.65,
+    "shadow_light_angle": 225.0,
+    "shadow_light_elevation": 45.0,
+    "shadows_only": false,
+    "pupils": "trace",
+    "layer": "strokes",
+    "color_count": 32,
+    "color_background": "auto",
+    "color_format": "svg",
+    "color_fill_under_ink": false,
+    "color_smooth": false,
+    "shadow_format": "svg",
+    "ink_mode": "magenta",
+    "outer_stroke_width": null,
+    "suppress_dark_texture": false,
+    "preprocessing": "none",
+    "min_path_length": 0.0,
+    "stroke_order": "proximity"
+  },
+  "individual_before_comparison": [
+    "K1-individual-first.json before K2 visual inspection",
+    "K2-individual-first.json before cross-case comparison, corrected connectivity detail documented"
+  ],
+  "cases": [
+    {
+      "case": "K1",
+      "brief": "cases/K1/brief.md",
+      "input_hashes": {
+        "cases/K1/brief.md": "05dccba8f5b8b7f28b7750a7ce1920f6231529436d62002e05754efbe5f7ac8e",
+        "cases/K1/drawing.svg": "21933f219961e14997b0750c8928b9149a511dfaa3d6eded79efbeaf0fabef06",
+        "cases/K1/mask.png": "46f34072179c44c9e0c6cb352ef69cc191d5e1ef03767c0aba99ef17252786e4",
+        "cases/K1/options.json": "abfc7641734525cea0ac651dd01eeb559750b1461be5a3d62f6c47079bd3fa89",
+        "cases/K1/original.png": "b47dd201834ef90597a53d9b7c43b01b0671f21a04adb908e9ba35d3ade72f14",
+        "cases/K1/render.png": "e7dd9690495b7478a0be198eaefc0e146bf95f77ef654f681dcc996afed20086",
+        "cases/K1/source-editable.png": "fc9e636791dcf592342d5a3cb4184dd78eb4c3327637429db91ef239fe5cf003",
+        "cases/K1/source-labels.npy": "9beaac01360ab0f4a5a2c74b8134a60c429a97f0ad8dc836fbb23b5ec4f11dad",
+        "cases/K1/source-protected.png": "302a8e54ceb5d452f1979f2500b7f204a9e6b15ed47abb6bd18c09fe8ac06f2c",
+        "cases/K1/source-regions.json": "bc74c2d38427ef05195f7503e22a32a56bf785b6e94ac49d4ddfe499722e9f04",
+        "cases/K1/vector-editable.png": "e84d17411bab4b4a5d2628b91853594b79bd7c83cd1f5538d743e57f396424e0",
+        "cases/K1/vector-labels.npy": "70f4301cf9b125939f12a80c3994ea2c7d460c16a25cf6a409e482dc7d5d089f",
+        "cases/K1/vector-protected.png": "487c7ddf7c86af3021b50ffa6132300a512ecee21a3de7c20ea115365eb16d1e",
+        "cases/K1/vector-regions.json": "63738bf4e07dcbd2b469e3179f9b020fd8edbd61bccdb05bec7ab0f4562fde05"
+      },
+      "use_scale_height_px": 600,
+      "source_size_px": [
+        1254,
+        1254
+      ],
+      "aspect_ratio": "1:1",
+      "native_provider_capability": "DESCONOCIDA, no evidence supplied",
+      "measured_ink_bbox_xyxy": [
+        125,
+        16,
+        1091,
+        1238
+      ],
+      "measured_margins_ltrb_px": [
+        125,
+        16,
+        163,
+        16
+      ],
+      "margin_diagnostic_threshold": "R>150,G<150,B>150, not a normative ink classifier; faint pixels may be excluded",
+      "matrix": [
+        {
+          "requirement": "1:1, figura y extremos completos",
+          "authority": "brief / contract/format.md, explicit mandatory",
+          "check": "Dimensions and 600px global plus native source",
+          "evidence": "1254x1254, W*1=H*1; no protected extremity clipped",
+          "status": "CUMPLE"
+        },
+        {
+          "requirement": "Exterior margin 5%, separation 3%",
+          "authority": "nonbinding compositional target",
+          "check": "Ink diagnostic bbox magenta R>150,G<150,B>150",
+          "evidence": "Target ceil(1254*0.05)=63px; see per-case margins. One subject, separation not applicable.",
+          "status": "OBSERVACION NO VINCULANTE"
+        },
+        {
+          "requirement": "#FF00FF strokes / #FFFFFF background and interiors / opaque",
+          "authority": "mandatory graphic contract",
+          "check": "Actual RGB and blank-corner/core-ink palettes",
+          "evidence": "Zero exact-magenta pixels in both originals; blank 100x100 corner predominantly #FEFEFE, core ink also off target. RGB files no alpha. Not solely antialias edges.",
+          "status": "INCUMPLE exact color; CUMPLE opacity"
+        },
+        {
+          "requirement": "Basic simplification and uniform width",
+          "authority": "mandatory basic contract",
+          "check": "600px global and facial/spot crops",
+          "evidence": "Simple recognizable shapes and useful details; strict width uniformity not metrically verified, taper visible. Hollow-feature requirements evaluated separately.",
+          "status": "CUMPLE simplification; NO VERIFICADO strict uniformity"
+        },
+        {
+          "requirement": "Extraction traceability and complete reproducibility",
+          "authority": "mandatory technical invariant",
+          "check": "SHA256, archived provenance/options, SVG XML and archived preview inspection",
+          "evidence": "All manifest inputs match. Archived options identical. No engine build/dependency/renderer version or rerun supplied.",
+          "status": "CUMPLE package integrity; NO VERIFICADO complete processing reproducibility"
+        },
+        {
+          "requirement": "Independent white interiors in every coat spot",
+          "authority": "explicit mandatory case brief plus hollow-shape contract",
+          "check": "Original/mask/render inspection, spot components and source/vector samples",
+          "evidence": "10 solid source spots, real-mask components have 0 hole pixels; sample (680,710) source/vector label0, editable white255; hollow comparison (650,640) labels25/22 editable black0",
+          "status": "INCUMPLE"
+        },
+        {
+          "requirement": "Subject, full body, simple natural pose, requested expression",
+          "authority": "explicit brief",
+          "check": "Native and 600px globals plus face crops",
+          "evidence": "Recognizable animated Dalmatian, four legs and tail/collar retained; gently smiling calm reading compatible with neutral but exact emotional equivalence is subjective",
+          "status": "CUMPLE observed identity/pose; neutral nuance observation"
+        }
+      ],
+      "findings": [
+        {
+          "id": "K1-SP01",
+          "location": "oreja izquierda superior",
+          "sample_xy": [
+            668,
+            141
+          ],
+          "original_rgb": [
+            247,
+            1,
+            212
+          ],
+          "mask_ink_component_bbox_xywh": [
+            648,
+            115,
+            42,
+            53
+          ],
+          "mask_ink_component_pixels": 1585,
+          "mask_white_hole_pixels": 0,
+          "rule": "Every coat spot must have independent white interior; no filled magenta surfaces",
+          "mandatory": true,
+          "certainty": "CONFIRMADO",
+          "origin": "ORIGINAL",
+          "static_impact": "Required interior absent; preserved as solid ink in real mask and preview",
+          "class": "MAYOR",
+          "C_risk": "Unavailable white interior for later distinct coloring; painting not executed",
+          "A_risk": "Not assessed at event level; no animation execution",
+          "evidence": [
+            "cases/K1/original.png",
+            "results/K1-global-600.png",
+            "results/K1-solid-vs-hollow.png",
+            "results/technical-checks.json"
+          ],
+          "pending_test": "After hollow redraw, inspect every affected spot at 600px/native, source labels, mask and SVG render"
+        },
+        {
+          "id": "K1-SP02",
+          "location": "oreja izquierda inferior",
+          "sample_xy": [
+            625,
+            217
+          ],
+          "original_rgb": [
+            248,
+            1,
+            212
+          ],
+          "mask_ink_component_bbox_xywh": [
+            610,
+            193,
+            31,
+            47
+          ],
+          "mask_ink_component_pixels": 1145,
+          "mask_white_hole_pixels": 0,
+          "rule": "Every coat spot must have independent white interior; no filled magenta surfaces",
+          "mandatory": true,
+          "certainty": "CONFIRMADO",
+          "origin": "ORIGINAL",
+          "static_impact": "Required interior absent; preserved as solid ink in real mask and preview",
+          "class": "MAYOR",
+          "C_risk": "Unavailable white interior for later distinct coloring; painting not executed",
+          "A_risk": "Not assessed at event level; no animation execution",
+          "evidence": [
+            "cases/K1/original.png",
+            "results/K1-global-600.png",
+            "results/K1-solid-vs-hollow.png",
+            "results/technical-checks.json"
+          ],
+          "pending_test": "After hollow redraw, inspect every affected spot at 600px/native, source labels, mask and SVG render"
+        },
+        {
+          "id": "K1-SP03",
+          "location": "oreja derecha",
+          "sample_xy": [
+            1044,
+            145
+          ],
+          "original_rgb": [
+            252,
+            0,
+            218
+          ],
+          "mask_ink_component_bbox_xywh": [
+            1031,
+            124,
+            26,
+            40
+          ],
+          "mask_ink_component_pixels": 785,
+          "mask_white_hole_pixels": 0,
+          "rule": "Every coat spot must have independent white interior; no filled magenta surfaces",
+          "mandatory": true,
+          "certainty": "CONFIRMADO",
+          "origin": "ORIGINAL",
+          "static_impact": "Required interior absent; preserved as solid ink in real mask and preview",
+          "class": "MAYOR",
+          "C_risk": "Unavailable white interior for later distinct coloring; painting not executed",
+          "A_risk": "Not assessed at event level; no animation execution",
+          "evidence": [
+            "cases/K1/original.png",
+            "results/K1-global-600.png",
+            "results/K1-solid-vs-hollow.png",
+            "results/technical-checks.json"
+          ],
+          "pending_test": "After hollow redraw, inspect every affected spot at 600px/native, source labels, mask and SVG render"
+        },
+        {
+          "id": "K1-SP04",
+          "location": "mejilla",
+          "sample_xy": [
+            779,
+            274
+          ],
+          "original_rgb": [
+            249,
+            1,
+            215
+          ],
+          "mask_ink_component_bbox_xywh": [
+            759,
+            254,
+            39,
+            41
+          ],
+          "mask_ink_component_pixels": 1255,
+          "mask_white_hole_pixels": 0,
+          "rule": "Every coat spot must have independent white interior; no filled magenta surfaces",
+          "mandatory": true,
+          "certainty": "CONFIRMADO",
+          "origin": "ORIGINAL",
+          "static_impact": "Required interior absent; preserved as solid ink in real mask and preview",
+          "class": "MAYOR",
+          "C_risk": "Unavailable white interior for later distinct coloring; painting not executed",
+          "A_risk": "Not assessed at event level; no animation execution",
+          "evidence": [
+            "cases/K1/original.png",
+            "results/K1-global-600.png",
+            "results/K1-solid-vs-hollow.png",
+            "results/technical-checks.json"
+          ],
+          "pending_test": "After hollow redraw, inspect every affected spot at 600px/native, source labels, mask and SVG render"
+        },
+        {
+          "id": "K1-SP05",
+          "location": "cuello",
+          "sample_xy": [
+            758,
+            427
+          ],
+          "original_rgb": [
+            251,
+            1,
+            216
+          ],
+          "mask_ink_component_bbox_xywh": [
+            746,
+            406,
+            25,
+            41
+          ],
+          "mask_ink_component_pixels": 801,
+          "mask_white_hole_pixels": 0,
+          "rule": "Every coat spot must have independent white interior; no filled magenta surfaces",
+          "mandatory": true,
+          "certainty": "CONFIRMADO",
+          "origin": "ORIGINAL",
+          "static_impact": "Required interior absent; preserved as solid ink in real mask and preview",
+          "class": "MAYOR",
+          "C_risk": "Unavailable white interior for later distinct coloring; painting not executed",
+          "A_risk": "Not assessed at event level; no animation execution",
+          "evidence": [
+            "cases/K1/original.png",
+            "results/K1-global-600.png",
+            "results/K1-solid-vs-hollow.png",
+            "results/technical-checks.json"
+          ],
+          "pending_test": "After hollow redraw, inspect every affected spot at 600px/native, source labels, mask and SVG render"
+        },
+        {
+          "id": "K1-SP06",
+          "location": "flanco posterior",
+          "sample_xy": [
+            278,
+            668
+          ],
+          "original_rgb": [
+            249,
+            1,
+            212
+          ],
+          "mask_ink_component_bbox_xywh": [
+            264,
+            645,
+            30,
+            48
+          ],
+          "mask_ink_component_pixels": 1067,
+          "mask_white_hole_pixels": 0,
+          "rule": "Every coat spot must have independent white interior; no filled magenta surfaces",
+          "mandatory": true,
+          "certainty": "CONFIRMADO",
+          "origin": "ORIGINAL",
+          "static_impact": "Required interior absent; preserved as solid ink in real mask and preview",
+          "class": "MAYOR",
+          "C_risk": "Unavailable white interior for later distinct coloring; painting not executed",
+          "A_risk": "Not assessed at event level; no animation execution",
+          "evidence": [
+            "cases/K1/original.png",
+            "results/K1-global-600.png",
+            "results/K1-solid-vs-hollow.png",
+            "results/technical-checks.json"
+          ],
+          "pending_test": "After hollow redraw, inspect every affected spot at 600px/native, source labels, mask and SVG render"
+        },
+        {
+          "id": "K1-SP07",
+          "location": "flanco anterior",
+          "sample_xy": [
+            679,
+            714
+          ],
+          "original_rgb": [
+            252,
+            1,
+            217
+          ],
+          "mask_ink_component_bbox_xywh": [
+            662,
+            687,
+            34,
+            54
+          ],
+          "mask_ink_component_pixels": 1357,
+          "mask_white_hole_pixels": 0,
+          "rule": "Every coat spot must have independent white interior; no filled magenta surfaces",
+          "mandatory": true,
+          "certainty": "CONFIRMADO",
+          "origin": "ORIGINAL",
+          "static_impact": "Required interior absent; preserved as solid ink in real mask and preview",
+          "class": "MAYOR",
+          "C_risk": "Unavailable white interior for later distinct coloring; painting not executed",
+          "A_risk": "Not assessed at event level; no animation execution",
+          "evidence": [
+            "cases/K1/original.png",
+            "results/K1-global-600.png",
+            "results/K1-solid-vs-hollow.png",
+            "results/technical-checks.json"
+          ],
+          "pending_test": "After hollow redraw, inspect every affected spot at 600px/native, source labels, mask and SVG render"
+        },
+        {
+          "id": "K1-SP08",
+          "location": "pata delantera próxima",
+          "sample_xy": [
+            618,
+            835
+          ],
+          "original_rgb": [
+            247,
+            2,
+            212
+          ],
+          "mask_ink_component_bbox_xywh": [
+            601,
+            807,
+            33,
+            57
+          ],
+          "mask_ink_component_pixels": 1415,
+          "mask_white_hole_pixels": 0,
+          "rule": "Every coat spot must have independent white interior; no filled magenta surfaces",
+          "mandatory": true,
+          "certainty": "CONFIRMADO",
+          "origin": "ORIGINAL",
+          "static_impact": "Required interior absent; preserved as solid ink in real mask and preview",
+          "class": "MAYOR",
+          "C_risk": "Unavailable white interior for later distinct coloring; painting not executed",
+          "A_risk": "Not assessed at event level; no animation execution",
+          "evidence": [
+            "cases/K1/original.png",
+            "results/K1-global-600.png",
+            "results/K1-solid-vs-hollow.png",
+            "results/technical-checks.json"
+          ],
+          "pending_test": "After hollow redraw, inspect every affected spot at 600px/native, source labels, mask and SVG render"
+        },
+        {
+          "id": "K1-SP09",
+          "location": "pata trasera",
+          "sample_xy": [
+            220,
+            898
+          ],
+          "original_rgb": [
+            251,
+            2,
+            216
+          ],
+          "mask_ink_component_bbox_xywh": [
+            206,
+            876,
+            30,
+            44
+          ],
+          "mask_ink_component_pixels": 922,
+          "mask_white_hole_pixels": 0,
+          "rule": "Every coat spot must have independent white interior; no filled magenta surfaces",
+          "mandatory": true,
+          "certainty": "CONFIRMADO",
+          "origin": "ORIGINAL",
+          "static_impact": "Required interior absent; preserved as solid ink in real mask and preview",
+          "class": "MAYOR",
+          "C_risk": "Unavailable white interior for later distinct coloring; painting not executed",
+          "A_risk": "Not assessed at event level; no animation execution",
+          "evidence": [
+            "cases/K1/original.png",
+            "results/K1-global-600.png",
+            "results/K1-solid-vs-hollow.png",
+            "results/technical-checks.json"
+          ],
+          "pending_test": "After hollow redraw, inspect every affected spot at 600px/native, source labels, mask and SVG render"
+        },
+        {
+          "id": "K1-SP10",
+          "location": "pata delantera lejana",
+          "sample_xy": [
+            793,
+            954
+          ],
+          "original_rgb": [
+            251,
+            1,
+            216
+          ],
+          "mask_ink_component_bbox_xywh": [
+            783,
+            935,
+            20,
+            39
+          ],
+          "mask_ink_component_pixels": 621,
+          "mask_white_hole_pixels": 0,
+          "rule": "Every coat spot must have independent white interior; no filled magenta surfaces",
+          "mandatory": true,
+          "certainty": "CONFIRMADO",
+          "origin": "ORIGINAL",
+          "static_impact": "Required interior absent; preserved as solid ink in real mask and preview",
+          "class": "MAYOR",
+          "C_risk": "Unavailable white interior for later distinct coloring; painting not executed",
+          "A_risk": "Not assessed at event level; no animation execution",
+          "evidence": [
+            "cases/K1/original.png",
+            "results/K1-global-600.png",
+            "results/K1-solid-vs-hollow.png",
+            "results/technical-checks.json"
+          ],
+          "pending_test": "After hollow redraw, inspect every affected spot at 600px/native, source labels, mask and SVG render"
+        },
+        {
+          "id": "K1-PU01",
+          "location": "pupil near (around 842,214)",
+          "rule": "Hollow pupils mandatory in basic and common contract",
+          "mandatory": true,
+          "certainty": "CONFIRMADO",
+          "origin": "ORIGINAL",
+          "static_impact": "Filled pupil, eye and gaze still readable at 600px",
+          "class": "NORMATIVO",
+          "C_risk": "No hollow pupil interior; later color effect untested",
+          "A_risk": "No real animation test",
+          "evidence": [
+            "results/K1-eyes.png"
+          ],
+          "pending_test": "Reinspect hollow pupils after drawing correction"
+        },
+        {
+          "id": "K1-PU02",
+          "location": "pupil far (around 938,201)",
+          "rule": "Hollow pupils mandatory in basic and common contract",
+          "mandatory": true,
+          "certainty": "CONFIRMADO",
+          "origin": "ORIGINAL",
+          "static_impact": "Filled pupil, eye and gaze still readable at 600px",
+          "class": "NORMATIVO",
+          "C_risk": "No hollow pupil interior; later color effect untested",
+          "A_risk": "No real animation test",
+          "evidence": [
+            "results/K1-eyes.png"
+          ],
+          "pending_test": "Reinspect hollow pupils after drawing correction"
+        },
+        {
+          "id": "K1-COL01",
+          "location": "Whole original; blank corner and solid spot cores",
+          "rule": "Exact magenta and white, mandatory",
+          "mandatory": true,
+          "certainty": "CONFIRMADO",
+          "origin": "ORIGINAL",
+          "class": "NORMATIVO",
+          "static_impact": "No significant recognition loss demonstrated from RGB deviation; still delivery nonconformity",
+          "C_risk": "Actual pipeline color impact not tested",
+          "A_risk": "Not tested",
+          "evidence": [
+            "results/technical-checks.json"
+          ],
+          "pending_test": "Read corrected RGB core/background and opacity"
+        },
+        {
+          "id": "K1-EXT01",
+          "location": "Pupils and filled spots, mask versus archived render",
+          "rule": "Static local shape fidelity",
+          "mandatory": true,
+          "certainty": "CONFIRMADO local contour change; renderer versus vector cause INDETERMINADO",
+          "origin": "EXTRACCION at mask-to-preview stage; exact cause unresolved",
+          "class": "MENOR",
+          "static_impact": "Pupils more lobed and spots more capsule-shaped; recognizable at 600px. Filled interiors pre-exist in original.",
+          "C_risk": "No extra interior loss claimed",
+          "A_risk": "Path fragmentation is only a risk, no playback proof",
+          "evidence": [
+            "results/K1-eyes.png",
+            "results/K1-body-spots.png",
+            "results/K1-solid-vs-hollow.png"
+          ],
+          "pending_test": "If original correction does not remove issue, reproduce renderer and compare actual geometry without retuning motor"
+        }
+      ],
+      "verdict": {
+        "graphic_conformity": "NO CONFORME",
+        "static_original_brief_scope": "NO APTO",
+        "static_extraction_observed_brief_scope": "NO APTO",
+        "restricted_identity_legibility_scope": "APTO CON OBSERVACIONES",
+        "complete_S": "NO VERIFICADO",
+        "C": "NO SOLICITADO; not executed or certified",
+        "A": "NO SOLICITADO; not executed or certified",
+        "recommendation": "CORREGIR"
+      },
+      "proposed_corrections": [
+        {
+          "number": 1,
+          "stage": "original drawing",
+          "region": "10 filled spots and two pupils",
+          "expected": "Readable hollow closed contours with independent white interiors, preserve calm character, collar and extremities",
+          "validation": "600px/native, affected region labels and true mask-to-render comparison; verify basic width"
+        },
+        {
+          "number": 2,
+          "stage": "original drawing delivery",
+          "region": "whole palette and background",
+          "expected": "Opaque #FF00FF line cores, #FFFFFF background and interiors; document antialiasing edges without treating filled masses as antialiasing",
+          "validation": "RGB core/background/alpha plus integrity and extraction checks invalidated by corrected source"
+        }
+      ],
+      "budget": {
+        "authorized_recommendations_max": 2,
+        "recommended": 2,
+        "executed_corrections": 0
+      }
+    },
+    {
+      "case": "K2",
+      "brief": "cases/K2/brief.md",
+      "input_hashes": {
+        "cases/K2/brief.md": "74542db293f5d097bab538f1428453c01de739d5ea6a820e3320a45ea7e1bc43",
+        "cases/K2/drawing.svg": "76dfe9909c8d42ad6af5085fa63af127992fb972dcbcc322bc50736335969157",
+        "cases/K2/mask.png": "dcfa812713a8e34064963cbae22e8c04305f5374bc2213dd27e4d1d345048c33",
+        "cases/K2/options.json": "abfc7641734525cea0ac651dd01eeb559750b1461be5a3d62f6c47079bd3fa89",
+        "cases/K2/original.png": "7f06f4905cbcf50dd8dae33c4ae6e18edd3e54273ecdc90c76d629b19a67d46f",
+        "cases/K2/render.png": "c405bb3c94d4f7dd399e69da32c9c669d6fc6e511a77c10d808ca780cc81c899",
+        "cases/K2/source-editable.png": "37aaeef445ea1e37612fd682bc2c6538d33025aae7037eefa508b1dc734f08e5",
+        "cases/K2/source-labels.npy": "3bd3460bd328fa6111c86ebe9d61f67a538de97bf44dea057b0865fb29a1b87d",
+        "cases/K2/source-protected.png": "2efdb6ac164e45e93a38b155875b08483a3abe0279406a92b71cf36cbb1c3e66",
+        "cases/K2/source-regions.json": "403f20a6ae6db4126d5ab0cd3e2a5665d8ee9e560275416205b4750fe788e21d",
+        "cases/K2/vector-editable.png": "7767c493fa46f938f7c5964c25e55935d4d5ada5d391c937815f46b12d39b07d",
+        "cases/K2/vector-labels.npy": "98e48e0a38e916b2cc3a1ddaa8315476079f47f1bf081ec274f2eede27d0b2cc",
+        "cases/K2/vector-protected.png": "b43329d33f03b8aceed340a2942eb459c25f0a7f301c299aea493e24755a0189",
+        "cases/K2/vector-regions.json": "059104b3b1218966ab38c8d04c9915ede8dbf52c4c28ca6f6e717055da8429f6"
+      },
+      "use_scale_height_px": 600,
+      "source_size_px": [
+        1254,
+        1254
+      ],
+      "aspect_ratio": "1:1",
+      "native_provider_capability": "DESCONOCIDA, no evidence supplied",
+      "measured_ink_bbox_xyxy": [
+        75,
+        35,
+        1165,
+        1215
+      ],
+      "measured_margins_ltrb_px": [
+        75,
+        35,
+        89,
+        39
+      ],
+      "margin_diagnostic_threshold": "R>150,G<150,B>150, not a normative ink classifier; faint pixels may be excluded",
+      "matrix": [
+        {
+          "requirement": "1:1, figura y extremos completos",
+          "authority": "brief / contract/format.md, explicit mandatory",
+          "check": "Dimensions and 600px global plus native source",
+          "evidence": "1254x1254, W*1=H*1; no protected extremity clipped",
+          "status": "CUMPLE"
+        },
+        {
+          "requirement": "Exterior margin 5%, separation 3%",
+          "authority": "nonbinding compositional target",
+          "check": "Ink diagnostic bbox magenta R>150,G<150,B>150",
+          "evidence": "Target ceil(1254*0.05)=63px; see per-case margins. One subject, separation not applicable.",
+          "status": "OBSERVACION NO VINCULANTE"
+        },
+        {
+          "requirement": "#FF00FF strokes / #FFFFFF background and interiors / opaque",
+          "authority": "mandatory graphic contract",
+          "check": "Actual RGB and blank-corner/core-ink palettes",
+          "evidence": "Zero exact-magenta pixels in both originals; blank 100x100 corner predominantly #FEFEFE, core ink also off target. RGB files no alpha. Not solely antialias edges.",
+          "status": "INCUMPLE exact color; CUMPLE opacity"
+        },
+        {
+          "requirement": "Basic simplification and uniform width",
+          "authority": "mandatory basic contract",
+          "check": "600px global and facial/spot crops",
+          "evidence": "Simple recognizable shapes and useful details; strict width uniformity not metrically verified, taper visible. Hollow-feature requirements evaluated separately.",
+          "status": "CUMPLE simplification; NO VERIFICADO strict uniformity"
+        },
+        {
+          "requirement": "Extraction traceability and complete reproducibility",
+          "authority": "mandatory technical invariant",
+          "check": "SHA256, archived provenance/options, SVG XML and archived preview inspection",
+          "evidence": "All manifest inputs match. Archived options identical. No engine build/dependency/renderer version or rerun supplied.",
+          "status": "CUMPLE package integrity; NO VERIFICADO complete processing reproducibility"
+        },
+        {
+          "requirement": "Independent tongue and cavity surfaces",
+          "authority": "explicit mandatory case brief plus hollow-shape contract",
+          "check": "Mouth crop, label samples and actual mask/preview white connectivity",
+          "evidence": "Tongue(976,465), cavity(978,375): source24/vector22. Real mask and preview four-connected; source editable components not connected.",
+          "status": "INCUMPLE"
+        },
+        {
+          "requirement": "Subject, full body, simple natural pose, requested expression",
+          "authority": "explicit brief",
+          "check": "Native and 600px globals plus face crops",
+          "evidence": "Recognizable animated lion, full body, roar and open mouth, visible teeth and hollow pupils retained",
+          "status": "CUMPLE"
+        }
+      ],
+      "findings": [
+        {
+          "id": "K2-MO01",
+          "location": "Mouth ROI (890,300,180,235), around left free end of tongue boundary",
+          "rule": "Tongue and mouth cavity independent closed surfaces, explicit mandatory brief and graphic contract",
+          "mandatory": true,
+          "certainty": "CONFIRMADO",
+          "origin": "ORIGINAL; inherited by mask and preview",
+          "class": "MAYOR",
+          "static_impact": "Open tongue boundary joins intended tongue and mouth cavity; roared expression still readable",
+          "evidence": [
+            "results/K2-mouth.png",
+            "results/K2-mouth-real-mask-connectivity.png",
+            "results/technical-checks.json"
+          ],
+          "samples": {
+            "tongue": {
+              "xy": [
+                976,
+                465
+              ],
+              "original_rgb": [
+                255,
+                254,
+                254
+              ],
+              "source_label": 24,
+              "source_editable_pixel": 0,
+              "vector_label": 22,
+              "vector_editable_pixel": 0
+            },
+            "cavity": {
+              "xy": [
+                978,
+                375
+              ],
+              "original_rgb": [
+                255,
+                254,
+                254
+              ],
+              "source_label": 24,
+              "source_editable_pixel": 0,
+              "vector_label": 22,
+              "vector_editable_pixel": 0
+            },
+            "tongue_upper": {
+              "xy": [
+                962,
+                430
+              ],
+              "original_rgb": [
+                248,
+                10,
+                231
+              ],
+              "source_label": 0,
+              "source_editable_pixel": 255,
+              "vector_label": 0,
+              "vector_editable_pixel": 255
+            },
+            "pupil_near": {
+              "xy": [
+                855,
+                224
+              ],
+              "original_rgb": [
+                254,
+                254,
+                254
+              ],
+              "source_label": 8,
+              "source_editable_pixel": 0,
+              "vector_label": 10,
+              "vector_editable_pixel": 0
+            },
+            "pupil_far": {
+              "xy": [
+                969,
+                195
+              ],
+              "original_rgb": [
+                250,
+                249,
+                251
+              ],
+              "source_label": 6,
+              "source_editable_pixel": 0,
+              "vector_label": 8,
+              "vector_editable_pixel": 0
+            }
+          },
+          "connectivity": {
+            "mask.png": {
+              "four_connected": true,
+              "threshold": ">127",
+              "path_length": 217,
+              "start": [
+                976,
+                465
+              ],
+              "goal": [
+                978,
+                375
+              ],
+              "ROI_xywh": [
+                890,
+                300,
+                180,
+                235
+              ]
+            },
+            "source-protected.png": {
+              "four_connected": false,
+              "threshold": ">127",
+              "path_length": 0,
+              "start": [
+                976,
+                465
+              ],
+              "goal": [
+                978,
+                375
+              ],
+              "ROI_xywh": [
+                890,
+                300,
+                180,
+                235
+              ]
+            },
+            "source-editable.png": {
+              "four_connected": false,
+              "threshold": "<128",
+              "path_length": 0,
+              "start": [
+                976,
+                465
+              ],
+              "goal": [
+                978,
+                375
+              ],
+              "ROI_xywh": [
+                890,
+                300,
+                180,
+                235
+              ]
+            },
+            "render.png": {
+              "four_connected": true,
+              "threshold": ">127",
+              "path_length": 221,
+              "start": [
+                976,
+                465
+              ],
+              "goal": [
+                978,
+                375
+              ],
+              "ROI_xywh": [
+                890,
+                300,
+                180,
+                235
+              ]
+            }
+          },
+          "C_risk": "Two required colors lack independent surface IDs; paint/export not executed. Source label24 itself is pixel-disconnected after protection, so do not equate shared ID with a flood-fill path in editable map.",
+          "A_risk": "No animation diagnosis claimed for the mouth",
+          "pending_test": "Close anatomical tongue boundary, retain inner intentional tongue crease; verify distinct source IDs and white surfaces in actual mask and rendered SVG"
+        },
+        {
+          "id": "K2-COL01",
+          "location": "Whole original; blank corner and mane stroke core",
+          "rule": "Exact magenta and white, mandatory",
+          "mandatory": true,
+          "certainty": "CONFIRMADO",
+          "origin": "ORIGINAL",
+          "class": "NORMATIVO",
+          "static_impact": "No significant recognition loss demonstrated from RGB deviation; still delivery nonconformity",
+          "C_risk": "Actual downstream effect untested",
+          "A_risk": "Untested",
+          "evidence": [
+            "results/technical-checks.json"
+          ],
+          "pending_test": "Read corrected palette, background/interiors and opacity"
+        }
+      ],
+      "verdict": {
+        "graphic_conformity": "NO CONFORME",
+        "static_original_brief_scope": "NO APTO",
+        "static_extraction_observed_brief_scope": "NO APTO",
+        "restricted_identity_legibility_scope": "APTO CON OBSERVACIONES",
+        "complete_S": "NO VERIFICADO",
+        "C": "NO SOLICITADO; not executed or certified",
+        "A": "NO SOLICITADO; not executed or certified",
+        "recommendation": "CORREGIR"
+      },
+      "proposed_corrections": [
+        {
+          "number": 1,
+          "stage": "original drawing",
+          "region": "tongue boundary",
+          "expected": "Independent tongue/cavity white surfaces without changing roar, teeth or intended internal crease",
+          "validation": "600px/native, affected region labels and true mask-to-render comparison; verify basic width"
+        },
+        {
+          "number": 2,
+          "stage": "original drawing delivery",
+          "region": "whole palette and background",
+          "expected": "Opaque #FF00FF line cores, #FFFFFF background and interiors; document antialiasing edges without treating filled masses as antialiasing",
+          "validation": "RGB core/background/alpha plus integrity and extraction checks invalidated by corrected source"
+        }
+      ],
+      "budget": {
+        "authorized_recommendations_max": 2,
+        "recommended": 2,
+        "executed_corrections": 0
+      }
+    }
+  ],
+  "cross_case_comparison": "Independent results first. Both recognizable and within canvas, both exact-color nonconforming. K1 lacks required white interiors in 10 filled spots and filled pupils. K2 lacks separate tongue/cavity boundary. Different local defects; no requirement of artistic equivalence or inferred consensus.",
+  "limits": [
+    "Hashes verify package integrity, not engine-build provenance or deterministic rerun. Archived mask/SVG/preview accepted as supplied provenance, not newly generated.",
+    "Source-protected and source-editable masks have zero selected overlap and exact archived totals; vector maps protect their own reconstructed ink. Real mask ink unprotected by vector map: K1 7947px, K2 8330px. This is hypothetical substitution risk, no actual paint failure.",
+    "No complete S acceptance because build/dependency/renderer versions and reproducibility test missing, plus observed brief failures.",
+    "No generation, source changes, engine changes, baseline changes, painting, export, animation or VideoScribe proof."
+  ],
+  "evidence_files": [
+    "technical-checks.json",
+    "inspection-log.json",
+    "K1-individual-first.json",
+    "K2-individual-first.json"
+  ]
+}

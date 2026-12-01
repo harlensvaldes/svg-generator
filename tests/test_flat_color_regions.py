@@ -34,9 +34,9 @@ class FlatRegionTests(unittest.TestCase):
         image = rectangles(); image.putpixel((6, 6), (10, 10, 10)); result = build_regions(encoded(image), RegionOptions())
         self.assertFalse(result.editable[6, 6]); self.assertTrue(result.editable[8, 8])
 
-    def test_open_outline_does_not_silently_close(self):
+    def test_small_gap_is_closed_for_topology(self):
         image = rectangles(); image.putpixel((2, 8), (255, 255, 255))
-        result = build_regions(encoded(image), RegionOptions()); self.assertEqual(len(result.regions), 1); self.assertEqual(result.labels[8, 5], 0)
+        result = build_regions(encoded(image), RegionOptions()); self.assertEqual(len(result.regions), 2); self.assertGreater(result.labels[8, 5], 0)
 
     def test_tiny_regions_are_retained(self):
         image = rectangles(); ImageDraw.Draw(image).rectangle((17, 3, 19, 5), outline='#ff00ff')

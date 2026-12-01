@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="512" viewBox="0 0 1024 512">
+  <rect id="background" x="0" y="0" width="1024" height="512" fill="#FFFFFF" />
+  <g id="P12-cell-1" fill="none" stroke="#FF00FF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="1" transform="translate(48 32)">
+    <circle id="P12-1-hollow-pupil" cx="144" cy="104" r="36" data-topology="closed" data-role="REGION" />
+  </g>
+  <g id="P12-cell-2" fill="none" stroke="#FF00FF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="1" transform="translate(368 32)">
+    <ellipse id="P12-2-hollow-nostril" cx="144" cy="104" rx="44" ry="28" data-topology="closed" data-role="REGION" />
+  </g>
+  <g id="P12-cell-3" fill="none" stroke="#FF00FF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="1" transform="translate(688 32)">
+    <rect id="P12-3-cavity" x="24" y="16" width="240" height="176" rx="32" data-topology="closed" data-role="REGION" />
+    <path id="P12-3-tooth-left" d="M 56 16 L 92 80 L 128 16" data-topology="shared-boundary" data-role="REGION" data-shared-with="P12-3-cavity" />
+    <path id="P12-3-tooth-right" d="M 160 16 L 196 80 L 232 16" data-topology="shared-boundary" data-role="REGION" data-shared-with="P12-3-cavity" />
+    <path id="P12-3-tongue" d="M 104 192 Q 104 144 144 144 Q 184 144 184 192" data-topology="shared-boundary" data-role="REGION" data-shared-with="P12-3-cavity" />
+  </g>
+  <g id="P12-cell-4" fill="none" stroke="#FF00FF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="1" transform="translate(48 272)">
+    <path id="P12-4-patch" d="M 64 104 C 64 72 88 48 120 48 C 144 48 152 58 176 48 C 208 48 224 76 224 104 C 224 136 208 160 176 160 C 152 160 144 146 120 160 C 88 160 64 136 64 104 Z" data-topology="closed" data-role="REGION" />
+  </g>
+  <g id="P12-cell-5" fill="none" stroke="#FF00FF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="1" transform="translate(368 272)">
+    <rect id="P12-5-outer" x="44" y="28" width="200" height="152" rx="32" data-topology="closed" data-role="REGION" />
+    <circle id="P12-5-inside" cx="164" cy="104" r="12" data-topology="closed" data-role="MARK" fill="#FF00FF" stroke="none" stroke-width="0" data-reference-width="8" />
+  </g>
+  <g id="P12-cell-6" fill="none" stroke="#FF00FF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="1" transform="translate(688 272)">
+    <rect id="P12-6-nested-outer" x="52" y="36" width="184" height="136" rx="32" data-topology="closed" data-role="REGION" />
+    <rect id="P12-6-nested-inner" x="92" y="76" width="104" height="56" rx="20" data-topology="closed" data-role="REGION" />
+  </g>
+</svg>

@@ -1,0 +1,211 @@
+{
+  "ink_definition": "diagnostic RGB predicate R-G>40 and B-G>40, not a normative threshold",
+  "mask_polarity": "ink=0, background=255",
+  "map_polarity": "protected/editable active=0, background=255",
+  "ink_pixels": 162062,
+  "source_ink_unprotected_diagnostic": 0,
+  "source_ink_exposed_if_vector_protection_were_substituted": 5815,
+  "source_ink_editable": 0,
+  "source_ink_editable_if_vector_editability_substituted": 4466,
+  "source_ink_absent_in_real_mask": 0,
+  "samples": {
+    "near-pupil-core": {
+      "xy": [
+        869,
+        215
+      ],
+      "original_rgb": [
+        254,
+        1,
+        233
+      ],
+      "source_label": 0,
+      "vector_label": 0,
+      "source_editable": false,
+      "source_protected": true,
+      "vector_editable": false,
+      "vector_protected": true
+    },
+    "near-sclera": {
+      "xy": [
+        844,
+        220
+      ],
+      "original_rgb": [
+        254,
+        254,
+        254
+      ],
+      "source_label": 12,
+      "vector_label": 7,
+      "source_editable": true,
+      "source_protected": false,
+      "vector_editable": true,
+      "vector_protected": false
+    },
+    "far-eye-area": {
+      "xy": [
+        973,
+        196
+      ],
+      "original_rgb": [
+        254,
+        254,
+        254
+      ],
+      "source_label": 11,
+      "vector_label": 6,
+      "source_editable": true,
+      "source_protected": false,
+      "vector_editable": true,
+      "vector_protected": false
+    },
+    "mouth-cavity": {
+      "xy": [
+        984,
+        367
+      ],
+      "original_rgb": [
+        254,
+        254,
+        254
+      ],
+      "source_label": 31,
+      "vector_label": 20,
+      "source_editable": true,
+      "source_protected": false,
+      "vector_editable": true,
+      "vector_protected": false
+    },
+    "tongue": {
+      "xy": [
+        949,
+        445
+      ],
+      "original_rgb": [
+        253,
+        253,
+        253
+      ],
+      "source_label": 33,
+      "vector_label": 22,
+      "source_editable": true,
+      "source_protected": false,
+      "vector_editable": true,
+      "vector_protected": false
+    },
+    "upper-tooth": {
+      "xy": [
+        946,
+        340
+      ],
+      "original_rgb": [
+        252,
+        253,
+        253
+      ],
+      "source_label": 30,
+      "vector_label": 19,
+      "source_editable": true,
+      "source_protected": false,
+      "vector_editable": true,
+      "vector_protected": false
+    },
+    "nose": {
+      "xy": [
+        1009,
+        252
+      ],
+      "original_rgb": [
+        254,
+        254,
+        254
+      ],
+      "source_label": 18,
+      "vector_label": 12,
+      "source_editable": true,
+      "source_protected": false,
+      "vector_editable": true,
+      "vector_protected": false
+    },
+    "body": {
+      "xy": [
+        350,
+        700
+      ],
+      "original_rgb": [
+        254,
+        254,
+        254
+      ],
+      "source_label": 43,
+      "vector_label": 27,
+      "source_editable": true,
+      "source_protected": false,
+      "vector_editable": true,
+      "vector_protected": false
+    },
+    "near-paw": {
+      "xy": [
+        573,
+        1183
+      ],
+      "original_rgb": [
+        254,
+        254,
+        253
+      ],
+      "source_label": 43,
+      "vector_label": 27,
+      "source_editable": true,
+      "source_protected": false,
+      "vector_editable": true,
+      "vector_protected": false
+    },
+    "tail-interior": {
+      "xy": [
+        150,
+        460
+      ],
+      "original_rgb": [
+        254,
+        254,
+        254
+      ],
+      "source_label": 32,
+      "vector_label": 21,
+      "source_editable": true,
+      "source_protected": false,
+      "vector_editable": true,
+      "vector_protected": false
+    }
+  },
+  "source_archived_summary": {
+    "count": 60,
+    "editable_pixels": 514103,
+    "protected_pixels": 227463,
+    "all_own_ink_protected": true,
+    "protected_editable_overlap": 0,
+    "segmentation_hash": "8e84b99ab44222dab50715274ea5e65d44603d098746907a77938e0ab0f6c779"
+  },
+  "vector_archived_summary": {
+    "count": 38,
+    "editable_pixels": 563133,
+    "protected_pixels": 161486,
+    "all_own_ink_protected": true,
+    "protected_editable_overlap": 0,
+    "segmentation_hash": "7c981e7abbb8456923974b2e910d81fc6fe447321d3c2bf83a7e4944dc17ffaf"
+  },
+  "real_mask_ink_bbox_xyxy": [
+    39,
+    14,
+    1153,
+    1235
+  ],
+  "real_mask_ink_margins_px": [
+    39,
+    14,
+    101,
+    19
+  ]
+}

@@ -1,0 +1,4 @@
+# K1 ? registro individual previo a inspeccionar K2
+Fuentes y contrato le?dos ?ntegramente. Vista global original/m?scara/render a 600 px; original nativo; recortes equivalentes 2? NEAREST de rostro, boca, pata anterior y cola vistos.
+Figura completa de le?n animado, pose sencilla y rugido reconocibles. Boca, lengua, dientes, nariz y garras conservan interiores claros; detalle jerarquizado. Pupila pr?xima s?lida en original; en render se deforma y desplaza hacia borde superior del ojo respecto a m?scara. La diferencia es localizada y no impide reconocer la expresi?n a escala de uso.
+Obligaciones de magenta/blanco exactos y pupila hueca incumplidas: NO CONFORME; utilidad visual est?tica original y preview APTO CON OBSERVACIONES; recomendar CORREGIR obligaciones y revalidar. Perfil S completo pendiente de trazabilidad de versi?n/renderizador y reproducibilidad del procesamiento. Sin C/A ni generaciones. No es un rechazo autom?tico por margen ni por n?mero de paths.

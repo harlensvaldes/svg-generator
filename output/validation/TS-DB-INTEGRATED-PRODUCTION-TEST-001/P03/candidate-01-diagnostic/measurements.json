@@ -1,0 +1,137 @@
+{
+  "source_sha256": "b7d02645714ed0c0ddc0c648b4bf8501d73d1719a30746f1ec63b35c39bc266c",
+  "source_file": "candidate-01-original.png",
+  "dimensions": [
+    1254,
+    1254
+  ],
+  "mode": "RGB",
+  "ratio_exact_1_1": true,
+  "bbox_mask_xyxy": [
+    22,
+    5,
+    1232,
+    1250
+  ],
+  "margins_px_LTRB": [
+    22,
+    5,
+    22,
+    4
+  ],
+  "margin_target_fraction": 0.05,
+  "margin_note": "experimental target only; mask bbox excludes any unselected very faint pixels",
+  "exact_white_pixels": 43934,
+  "exact_magenta_pixels": 0,
+  "total_pixels": 1572516,
+  "samples_rgb_xy": {
+    "(0, 0)": [
+      253,
+      253,
+      253
+    ],
+    "(627, 780)": [
+      255,
+      219,
+      252
+    ],
+    "(530, 405)": [
+      247,
+      99,
+      228
+    ],
+    "(718, 405)": [
+      243,
+      46,
+      224
+    ],
+    "(627, 460)": [
+      254,
+      254,
+      254
+    ]
+  },
+  "eroded_ink_core_top_colors": [
+    [
+      [
+        250,
+        4,
+        228
+      ],
+      43
+    ],
+    [
+      [
+        249,
+        4,
+        226
+      ],
+      40
+    ],
+    [
+      [
+        250,
+        4,
+        227
+      ],
+      34
+    ],
+    [
+      [
+        253,
+        6,
+        227
+      ],
+      30
+    ],
+    [
+      [
+        250,
+        4,
+        229
+      ],
+      27
+    ],
+    [
+      [
+        249,
+        4,
+        227
+      ],
+      24
+    ],
+    [
+      [
+        252,
+        6,
+        225
+      ],
+      23
+    ],
+    [
+      [
+        250,
+        5,
+        226
+      ],
+      23
+    ],
+    [
+      [
+        253,
+        12,
+        227
+      ],
+      22
+    ],
+    [
+      [
+        253,
+        12,
+        225
+      ],
+      21
+    ]
+  ],
+  "extraction_elapsed_ms": 2829.6315999978106
+}

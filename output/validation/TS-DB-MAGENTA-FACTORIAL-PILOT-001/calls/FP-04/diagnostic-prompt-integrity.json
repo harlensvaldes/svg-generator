@@ -1,0 +1,55 @@
+{
+  "id": "FP-04",
+  "cause": "Receipt serialization corruption: Windows PowerShell Get-Content -Raw without -Encoding UTF8 decoded the UTF-8 no-BOM receipt using Windows-1252; ConvertTo-Json and WriteAllText UTF8 persisted mojibake. The actual imagegen prompt was unmodified.",
+  "actual_call_expression": "const d=load('fp04'); const args={prompt:d.prompt,transparent_background:false}; store('fp04_args',args); store('fp04_start',new Date().toISOString()); try { const r=await tools.image_gen__imagegen(args); store('fp04_result',r); store('fp04_end',new Date().toISOString()); text({output_hint:r.output_hint,image_url_prefix:r.image_url.slice(0,80)}); } catch(e) { store('fp04_end',new Date().toISOString());store('fp04_error',String(e));text({error:String(e)}); }",
+  "frozen_sha256": "f1991249f41f240d2b604342e3dc65893c05119c898b6e5f9ecd00ddbf1ee045",
+  "actual_call_sha256": "f1991249f41f240d2b604342e3dc65893c05119c898b6e5f9ecd00ddbf1ee045",
+  "receipt_prompt_sha256": "d415e4c3005a5180cc0964a39e0de397ed1883f4680062733a52eb44cb0f239b",
+  "lf_normalized_frozen_sha256": "a84ac573674e91866d3ec704a2555371d8a1a05983d25b633f883129c8f00e43",
+  "frozen_bytes": 3406,
+  "actual_call_bytes": 3406,
+  "receipt_prompt_bytes": 3416,
+  "crlf_count_frozen": 44,
+  "crlf_count_actual": 44,
+  "crlf_count_receipt": 44,
+  "actual_call_equals_frozen": true,
+  "receipt_equals_exact_cp1252_misdecode": true,
+  "non_ascii_frozen": [
+    {
+      "index": 377,
+      "codepoint": "0x2014"
+    },
+    {
+      "index": 816,
+      "codepoint": "0x2014"
+    }
+  ],
+  "non_ascii_receipt": [
+    {
+      "index": 377,
+      "codepoint": "0xe2"
+    },
+    {
+      "index": 378,
+      "codepoint": "0x20ac"
+    },
+    {
+      "index": 379,
+      "codepoint": "0x201d"
+    },
+    {
+      "index": 818,
+      "codepoint": "0xe2"
+    },
+    {
+      "index": 819,
+      "codepoint": "0x20ac"
+    },
+    {
+      "index": 820,
+      "codepoint": "0x201d"
+    }
+  ],
+  "new_generation_calls": 0,
+  "original_receipt_modified": false
+}

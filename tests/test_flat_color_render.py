@@ -24,6 +24,21 @@ def proposal():
 
 
 class FlatRenderTests(unittest.TestCase):
+    def test_isolated_near_white_speckles_are_filled_and_ink_fringe_preserved(self):
+        sketch = Image.new('RGB',(50,50),'white'); draw = ImageDraw.Draw(sketch)
+        draw.rectangle((4,4,45,45),outline='#ff00ff',width=2)
+        sketch.putpixel((20,20),(254,253,254))
+        sketch.putpixel((6,20),(254,253,254))
+        sketch.putpixel((25,25),(255,240,255))
+        ref = Image.new('RGB',(50,50),'red')
+        p = analyze_flat_color(data(sketch),data(ref),RegionOptions(),ReferenceOptions())
+        result = render_flat_color(p,[RegionDecision('r000001','#123456','confirmed')],expected_proposal_hash=p.proposal_hash)
+        pixels = np.asarray(Image.open(io.BytesIO(result.composite_png)).convert('RGBA'))
+        self.assertEqual(tuple(pixels[20,20]),(18,52,86,255))
+        self.assertEqual(tuple(pixels[20,6]),(254,253,254,255))
+        self.assertEqual(tuple(pixels[25,25]),(255,240,255,255))
+        self.assertEqual(result.report['protected_pixels_changed'],0)
+
     def test_composition_preserves_protected_pixels_and_writes_only_allowed(self):
         p=proposal(); decisions=[RegionDecision('r000001','#123456','confirmed'),RegionDecision('r000002',None,'locked')]
         result=render_flat_color(p,decisions,expected_proposal_hash=p.proposal_hash)

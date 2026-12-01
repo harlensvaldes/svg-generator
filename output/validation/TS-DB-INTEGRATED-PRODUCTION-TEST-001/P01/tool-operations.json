@@ -1,0 +1,72 @@
+[
+  {
+    "tool": "exec_command",
+    "operation": "Read mandatory skills, versions and references; memory quick pass. Root confirmed by .agents and .codex.",
+    "status": "success"
+  },
+  {
+    "tool": "codebase-memory-mcp",
+    "operation": "list_projects → search_graph TraceOptions/convert_image → get_code_snippet both; subsequent current local source read.",
+    "status": "success"
+  },
+  {
+    "tool": "image_gen.imagegen",
+    "operation": "Initial and one targeted referenced-image correction. Exact arguments and timestamps in generations.json; exact sent prompts retained.",
+    "status": "2 successes, 0 errors/blocks"
+  },
+  {
+    "tool": "exec_command",
+    "operation": "Attempted pyproject.toml read",
+    "status": "file absent; requirements.txt and actual imports used instead"
+  },
+  {
+    "tool": "node_repl",
+    "operation": "Existing sharp, resvg, playwright imports probed",
+    "status": "unavailable through tested loaders; no package installed"
+  },
+  {
+    "tool": "exec_command",
+    "operation": "Direct Chrome headless render attempts",
+    "status": "no raster produced; explicit Start-Process exited -2147483645; stderr files preserved"
+  },
+  {
+    "tool": "exec_command",
+    "operation": "Task-related Chrome process inventory via Get-CimInstance",
+    "status": "OS Access denied; no process modified"
+  },
+  {
+    "tool": "exec_command",
+    "operation": "First comparison-view build before raster existed; view_image of missing result",
+    "status": "FileNotFound / unable to locate image; no graphic conclusion inferred"
+  },
+  {
+    "tool": "playwright.browser_run_code_unsafe",
+    "operation": "Existing browser, new isolated contexts, local unaltered SVG file rendering to 1254x1254 at DPR1. Contexts closed after capture.",
+    "status": "success; Chromium 158.0.8127.89"
+  },
+  {
+    "tool": "exec_command",
+    "operation": "diagnose.py captures real callback masks, engine report, code/config hashes and original measurements",
+    "status": "both candidates succeeded; timings in measurements.json"
+  },
+  {
+    "tool": "exec_command",
+    "operation": "Initial SVG diagnostic write used Windows text-mode newlines. Exact serialized bytes restored to new extracted-engine-exact.svg after hash verification; prior artifacts preserved. Re-rendered exact file.",
+    "status": "corrected diagnostic IO only; no engine or geometry change; artifact-correction.json and reproducibility-initial.json retained"
+  },
+  {
+    "tool": "exec_command + view_image",
+    "operation": "inspection-views.py, recheck.py; global at native and 0.5x; face, tail/glove and raised glove crops at2x NEAREST, original/mask/render aligned. Returned to global.",
+    "status": "success; exact boxes and hashes in inspection-views.json"
+  },
+  {
+    "tool": "exec_command",
+    "operation": "Repeat same extraction for selected candidate, compare real mask array, exact SVG bytes, report excluding elapsed_ms declared before comparison",
+    "status": "all stable comparisons true; reproducibility.json"
+  },
+  {
+    "tool": "exec_command",
+    "operation": "Point sampling 4-connectivity for pupils/nose/panel/glove/tail; local stroke sections",
+    "status": "success; surface-samples.json and stroke-profiles.json; not C verification"
+  }
+]

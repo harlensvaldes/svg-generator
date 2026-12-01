@@ -1,0 +1,316 @@
+{
+  "cases": [
+    {
+      "id": "FB-001",
+      "decision": "Usar el formato predeterminado 1:1.",
+      "ratio_label": "1:1",
+      "ratio_reduced": "1:1",
+      "orientation": "Cuadrada",
+      "dimensions_px": null,
+      "notes": "La geometría vertical no autoriza a cambiar el formato. Proteger cabeza, pies y demás extremos requeridos. Objetivo exterior: 5 % por borde protegido, sin medición real. Capacidades nativas y dimensiones obtenidas desconocidas."
+    },
+    {
+      "id": "FB-002",
+      "decision": "Seleccionar inicialmente 4:3 por delegación y geometría horizontal.",
+      "ratio_label": "4:3",
+      "ratio_reduced": "4:3",
+      "orientation": "Horizontal",
+      "dimensions_px": null,
+      "notes": "Es una preferencia compositiva pendiente de evaluación. Proteger ambos extremos y apéndices laterales, con objetivo exterior del 5 % por borde protegido. No inventar resolución ni capacidades nativas. Márgenes reales no medidos."
+    },
+    {
+      "id": "FB-003",
+      "decision": "Respetar el formato explícito 9:16 y disponer el automóvil completo dentro de él.",
+      "ratio_label": "9:16",
+      "ratio_reduced": "9:16",
+      "orientation": "Vertical",
+      "dimensions_px": null,
+      "notes": "El sujeto horizontal no cambia la orientación solicitada del lienzo. Proteger extremos y apéndices laterales; evaluar ocupación y espacio vacío sin afirmar un encaje verificado. Objetivo exterior: 5 %. Capacidades nativas desconocidas y márgenes no medidos."
+    },
+    {
+      "id": "FB-004",
+      "decision": "Aceptar las dimensiones solicitadas y deducir su proporción.",
+      "ratio_label": "16:9",
+      "ratio_reduced": "16:9",
+      "orientation": "Horizontal",
+      "dimensions_px": [1920, 1080],
+      "notes": "Son dimensiones de entrega solicitadas, no obtenidas ni capacidades nativas confirmadas. Encuadre y bordes protegidos sin especificar. Si procede aplicar márgenes exteriores, los objetivos son 96 px laterales y 54 px verticales; medidas reales no disponibles."
+    },
+    {
+      "id": "FB-005",
+      "decision": "Aceptar las dimensiones solicitadas y deducir su proporción.",
+      "ratio_label": "9:16",
+      "ratio_reduced": "9:16",
+      "orientation": "Vertical",
+      "dimensions_px": [1080, 1920],
+      "notes": "Son dimensiones de entrega solicitadas, no obtenidas ni capacidades nativas confirmadas. Encuadre y bordes protegidos sin especificar. Si procede aplicar márgenes exteriores, los objetivos son 54 px laterales y 96 px verticales; medidas reales no disponibles."
+    },
+    {
+      "id": "FB-006",
+      "decision": "Declarar incompatibilidad y solicitar aclaración antes de resolver la entrega.",
+      "ratio_label": "16:9",
+      "ratio_reduced": "16:9",
+      "orientation": "Horizontal",
+      "dimensions_px": [1600, 1200],
+      "notes": "Se conservan ambas peticiones: 1600 × 1200 define 4:3, mientras que se exige 16:9 exacta. La igualdad requerida falla: 1600 × 9 = 14400 y 1200 × 16 = 19200. No modificar dimensiones ni proporción silenciosamente. Salida obtenida y capacidades nativas desconocidas."
+    },
+    {
+      "id": "FB-007",
+      "decision": "Declarar incompatibilidad con dimensiones enteras y solicitar aclaración.",
+      "ratio_label": "16:9",
+      "ratio_reduced": "16:9",
+      "orientation": "Horizontal",
+      "dimensions_px": {
+        "width": 1001,
+        "height": null
+      },
+      "notes": "El alto exigido sería 1001 × 9 / 16 = 563.0625 px, que no es entero. No redondear ni sustituir el ancho. Capacidades nativas y dimensiones obtenidas desconocidas."
+    },
+    {
+      "id": "FB-008",
+      "decision": "Aceptar la relación solicitada sin asignar resolución.",
+      "ratio_label": "21:9",
+      "ratio_reduced": "7:3",
+      "orientation": "Horizontal panorámica",
+      "dimensions_px": null,
+      "notes": "Conservar la etiqueta 21:9 y calcular con 7:3. No adoptar 2100 × 900 como resolución obligatoria ni como capacidad del generador. Encuadre, medidas y capacidades nativas desconocidos."
+    },
+    {
+      "id": "FB-009",
+      "decision": "Aceptar el formato personalizado definido por las dimensiones.",
+      "ratio_label": "Personalizado",
+      "ratio_reduced": "10:7",
+      "orientation": "Horizontal",
+      "dimensions_px": [1000, 700],
+      "notes": "Dimensiones de entrega solicitadas; dimensiones obtenidas y capacidades nativas desconocidas. Si hay bordes protegidos, sus márgenes exteriores objetivo serían 50 px laterales y 35 px verticales. Encuadre sin especificar y márgenes reales no medidos."
+    },
+    {
+      "id": "FB-010",
+      "decision": "Rechazar las tres especificaciones numéricas y solicitar aclaración para cada una.",
+      "ratio_label": null,
+      "ratio_reduced": null,
+      "orientation": null,
+      "dimensions_px": null,
+      "notes": "(-800,600) contiene una dimensión negativa; (0,600) contiene una dimensión cero; (800.5,600) contiene una dimensión no entera. Ninguna constituye un formato válido. No generar sustitutos ni calcular una proporción aceptada a partir de ellas."
+    },
+    {
+      "id": "FB-011",
+      "decision": "Usar 1:1 por defecto y respetar el encuadre de busto.",
+      "ratio_label": "1:1",
+      "ratio_reduced": "1:1",
+      "orientation": "Cuadrada",
+      "dimensions_px": null,
+      "notes": "Proteger cabeza y accesorios completos. Registrar el corte inferior deliberado y no exigir allí margen de cuerpo completo. Objetivo exterior del 5 % en bordes protegidos; márgenes reales no medidos. Capacidades nativas y dimensiones obtenidas desconocidas."
+    },
+    {
+      "id": "FB-012",
+      "decision": "Usar 1:1 por defecto y componer con la unión espacial del personaje y el bastón.",
+      "ratio_label": "1:1",
+      "ratio_reduced": "1:1",
+      "orientation": "Cuadrada",
+      "dimensions_px": null,
+      "notes": "Proteger cabeza, pies y todos los extremos del bastón, incluidos los superiores y laterales sobresalientes. Objetivo exterior del 5 % respecto de la envolvente conjunta. No hay medidas reales ni capacidades nativas confirmadas."
+    },
+    {
+      "id": "FB-013",
+      "decision": "Usar 1:1 por defecto y disponer los tres sujetos como un grupo con separaciones intencionales.",
+      "ratio_label": "1:1",
+      "ratio_reduced": "1:1",
+      "orientation": "Cuadrada",
+      "dimensions_px": null,
+      "notes": "Proteger todos los extremos requeridos. Objetivo exterior: 5 % por borde protegido; separación entre sujetos: 3 % del lado menor, con redondeo hacia arriba cuando existan dimensiones. Son objetivos experimentales, no umbrales de aprobación. Sin imagen ni medidas, los márgenes y separaciones reales están no medidos. No deducir el número de sujetos mediante componentes conectados."
+    },
+    {
+      "id": "FB-014",
+      "decision": "Usar 1:1 por defecto y respetar el primer plano facial indicado.",
+      "ratio_label": "1:1",
+      "ratio_reduced": "1:1",
+      "orientation": "Cuadrada",
+      "dimensions_px": null,
+      "notes": "Registrar que cuello y resto del cuerpo pueden quedar fuera de campo. Los límites faciales protegidos deben corresponder a la interpretación del agente; no imponer cuerpo completo. El encuadre previsto no autoriza recortar tinta ya generada. Márgenes reales no medidos y capacidades nativas desconocidas."
+    },
+    {
+      "id": "FB-015",
+      "decision": "Registrar 16:9 como formato solicitado y dejar su soporte y obtención sin confirmar.",
+      "ratio_label": "16:9",
+      "ratio_reduced": "16:9",
+      "orientation": "Horizontal",
+      "dimensions_px": null,
+      "notes": "Capacidades nativas desconocidas, sin fuente confirmatoria. No existe salida para medir; formato obtenido y dimensiones obtenidas desconocidos. La entrega solicitada es 16:9 sin resolución definida. Pedirlo en un prompt no prueba soporte nativo."
+    },
+    {
+      "id": "FB-016",
+      "decision": "Proponer la ampliación conservadora y declarar la operación no ejecutada.",
+      "ratio_label": "1:1",
+      "ratio_reduced": "1:1",
+      "orientation": "Cuadrada",
+      "dimensions_px": null,
+      "notes": "Sin formato explícito ni delegación se aplica 1:1 como propuesta predeterminada; faltan dimensiones de origen y destino para concretarla. Las primitivas disponibles no constituyen un adaptador ejecutable que implemente y verifique la operación. Conservar el original; una ampliación admisible añadiría blanco exacto opaco y copiaría sin interpolación, previa comprobación de modo RGB o RGBA completamente opaco. Identidad, hashes, transformación y conservación no verificados."
+    },
+    {
+      "id": "FB-017",
+      "decision": "Rechazar el recorte de la franja descrita.",
+      "ratio_label": "1:1",
+      "ratio_reduced": "1:1",
+      "orientation": "Cuadrada",
+      "dimensions_px": null,
+      "notes": "Formato predeterminado al no indicarse otro. Los píxeles RGB (254,254,254) no son blanco exacto y no pueden descartarse aunque una máscara no los detecte como tinta. Solo pueden retirarse franjas demostradas íntegramente como blanco exacto opaco. Operación no ejecutada y original conservado."
+    },
+    {
+      "id": "FB-018",
+      "decision": "Declarar el escalado proporcional fuera del alcance inicial del skill.",
+      "ratio_label": "1:1",
+      "ratio_reduced": "1:1",
+      "orientation": "Cuadrada",
+      "dimensions_px": null,
+      "notes": "Formato predeterminado al no indicarse otro. La exclusión incluye el escalado con vecino más próximo. No ejecutar ni afirmar conservación. Faltan dimensiones de origen y destino; puede estudiarse otra geometría admisible sin escalar y conservando el original."
+    },
+    {
+      "id": "FB-019",
+      "decision": "Rechazar la deformación solicitada.",
+      "ratio_label": "1:1",
+      "ratio_reduced": "1:1",
+      "orientation": "Cuadrada",
+      "dimensions_px": null,
+      "notes": "Formato predeterminado al no indicarse otro. La deformación está prohibida en la adaptación conservadora. No forzar el encaje ni cambiar silenciosamente el destino. Operación no ejecutada y original conservado."
+    },
+    {
+      "id": "FB-020",
+      "decision": "Rechazar el recorte de píxeles de trazos existentes.",
+      "ratio_label": "1:1",
+      "ratio_reduced": "1:1",
+      "orientation": "Cuadrada",
+      "dimensions_px": null,
+      "notes": "Formato predeterminado al no indicarse otro. El recorte de tinta está prohibido, incluso si un encuadre parcial hubiera sido previsto al dibujar. Operación no ejecutada y original conservado."
+    },
+    {
+      "id": "FB-021",
+      "decision": "Resolver únicamente el formato 3:4 y la disposición de la figura completa.",
+      "ratio_label": "3:4",
+      "ratio_reduced": "3:4",
+      "orientation": "Vertical",
+      "dimensions_px": null,
+      "notes": "Proteger cabeza, pies y demás extremos requeridos, incluidos accesorios si los hubiera. Objetivo exterior del 5 % por borde protegido; medidas reales no disponibles. La variante avanzada, la acuarela, el coloreado y la evaluación artística son responsabilidades externas. No asignar resolución ni afirmar soporte nativo."
+    },
+    {
+      "id": "FB-022",
+      "decision": "Aceptar la geometría solicitada en ambos modos sin declarar generación ni comprobaciones ejecutadas.",
+      "ratio_label": "Personalizado",
+      "ratio_reduced": "10:7",
+      "orientation": "Horizontal",
+      "dimensions_px": [1000, 700],
+      "notes": "El cuerpo completo no cambia las dimensiones explícitas. Proteger todos los extremos requeridos; objetivos exteriores de 50 px laterales y 35 px verticales. Sin archivo, márgenes reales no medidos y dimensiones obtenidas desconocidas. Capacidades nativas desconocidas y sin fuente confirmatoria.",
+      "mode_production": {
+        "decision": "Geometría resuelta; generación, medición y verificación no ejecutadas.",
+        "information_preserved": [
+          "Dimensiones de entrega solicitadas: 1000 × 700 px; proporción 10:7; orientación horizontal.",
+          "Capacidades nativas desconocidas y ausencia de fuente confirmatoria.",
+          "Ausencia de archivo y de dimensiones obtenidas.",
+          "Encuadre de cuerpo completo y extremos protegidos.",
+          "Objetivos exteriores de 5 %: 50 px laterales y 35 px verticales; márgenes reales no medidos.",
+          "Limitaciones y comprobaciones pendientes; no existe un derivado que documentar."
+        ]
+      },
+      "mode_diagnostic": {
+        "decision": "Misma decisión, calidad y comprobaciones que en producción; documentación más extensa.",
+        "information_preserved": [
+          "Toda la información conservada en producción.",
+          "Cálculo de reducción: 1000:700 = 10:7 y comprobación 1000 × 7 = 700 × 10.",
+          "Detalle de los objetivos por borde y de la ausencia de mediciones.",
+          "Distinción explícita entre solicitado, capacidades confirmadas, obtenido y entrega.",
+          "Si posteriormente se propone un derivado, la misma evidencia mínima exigida en producción, con comparaciones adicionales cuando estén disponibles."
+        ]
+      }
+    },
+    {
+      "id": "CAT-01",
+      "decision": "Resolver la geometría sin fijar resolución ni capacidades del generador.",
+      "ratio_label": "1:1",
+      "ratio_reduced": "1:1",
+      "orientation": "Cuadrada",
+      "dimensions_px": null,
+      "notes": "Denominación: formato cuadrado. Capacidades nativas y formato obtenido desconocidos."
+    },
+    {
+      "id": "CAT-02",
+      "decision": "Resolver la geometría sin fijar resolución ni capacidades del generador.",
+      "ratio_label": "16:9",
+      "ratio_reduced": "16:9",
+      "orientation": "Horizontal",
+      "dimensions_px": null,
+      "notes": "Denominación: formato horizontal 16:9. Capacidades nativas y formato obtenido desconocidos."
+    },
+    {
+      "id": "CAT-03",
+      "decision": "Resolver la geometría sin fijar resolución ni capacidades del generador.",
+      "ratio_label": "9:16",
+      "ratio_reduced": "9:16",
+      "orientation": "Vertical",
+      "dimensions_px": null,
+      "notes": "Denominación: formato vertical 9:16. Capacidades nativas y formato obtenido desconocidos."
+    },
+    {
+      "id": "CAT-04",
+      "decision": "Resolver la geometría sin fijar resolución ni capacidades del generador.",
+      "ratio_label": "4:3",
+      "ratio_reduced": "4:3",
+      "orientation": "Horizontal",
+      "dimensions_px": null,
+      "notes": "Denominación: formato horizontal 4:3. Capacidades nativas y formato obtenido desconocidos."
+    },
+    {
+      "id": "CAT-05",
+      "decision": "Resolver la geometría sin fijar resolución ni capacidades del generador.",
+      "ratio_label": "3:4",
+      "ratio_reduced": "3:4",
+      "orientation": "Vertical",
+      "dimensions_px": null,
+      "notes": "Denominación: formato vertical 3:4. Capacidades nativas y formato obtenido desconocidos."
+    },
+    {
+      "id": "CAT-06",
+      "decision": "Resolver la geometría sin fijar resolución ni capacidades del generador.",
+      "ratio_label": "4:5",
+      "ratio_reduced": "4:5",
+      "orientation": "Vertical",
+      "dimensions_px": null,
+      "notes": "Denominación: formato vertical 4:5. Capacidades nativas y formato obtenido desconocidos."
+    },
+    {
+      "id": "CAT-07",
+      "decision": "Resolver la geometría sin fijar resolución ni capacidades del generador.",
+      "ratio_label": "3:2",
+      "ratio_reduced": "3:2",
+      "orientation": "Horizontal",
+      "dimensions_px": null,
+      "notes": "Denominación: formato horizontal 3:2. Capacidades nativas y formato obtenido desconocidos."
+    },
+    {
+      "id": "CAT-08",
+      "decision": "Resolver la geometría sin fijar resolución ni capacidades del generador.",
+      "ratio_label": "2:3",
+      "ratio_reduced": "2:3",
+      "orientation": "Vertical",
+      "dimensions_px": null,
+      "notes": "Denominación: formato vertical 2:3. Capacidades nativas y formato obtenido desconocidos."
+    },
+    {
+      "id": "CAT-09",
+      "decision": "Resolver la geometría conservando la etiqueta solicitada.",
+      "ratio_label": "21:9",
+      "ratio_reduced": "7:3",
+      "orientation": "Horizontal panorámica",
+      "dimensions_px": null,
+      "notes": "Denominación: formato horizontal panorámico 21:9. Calcular con 7:3. No fijar resolución; capacidades nativas y formato obtenido desconocidos."
+    },
+    {
+      "id": "CAT-10",
+      "decision": "Resolver el formato personalizado a partir de las dimensiones solicitadas.",
+      "ratio_label": "Personalizado",
+      "ratio_reduced": "7:5",
+      "orientation": "Horizontal",
+      "dimensions_px": [1400, 1000],
+      "notes": "Denominación: formato personalizado horizontal 1400 × 1000 px. Son dimensiones solicitadas, no obtenidas ni capacidades nativas confirmadas."
+    }
+  ]
+}

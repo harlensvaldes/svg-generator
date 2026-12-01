@@ -1,0 +1,30 @@
+{
+  "method": "Coordinator inspected the complete 1024x1024 canonical PNG of both positive compositions and the complete diagnostic PNG using view_image; master geometry is present unchanged in the compositions and subtree correspondence was checked separately by code.",
+  "reviewer": "implementing coordinator; not architect or Owner acceptance",
+  "positive-basic": {
+    "ink_background": "Magenta outlines over white, no large filled magenta regions or labels observed; exact colors checked separately by code.",
+    "hollow_features": "Pupil, nostril, eyebrow band, cavity, teeth, tongue, irregular patch and nested contours visibly white-centered.",
+    "widths": "External and internal lines visually uniform; no intentional hierarchy.",
+    "separation": "Arcs, ellipse, isolated lines and small loops distinguishable, without merged unrelated strokes.",
+    "crop": "All strokes and endpoints inside generous margins.",
+    "legibility": "Main motifs and small teeth readable at native size; teeth are smaller than general design minimum and need architect judgment.",
+    "composition": "Asymmetric internal arcs reduce the face-like reading seen in the initial construction layout; abstract rounded enclosure remains a geometric motif, not a character.",
+    "status": "VISUAL_PASS_WITH_DESIGN_RESERVATION"
+  },
+  "positive-advanced": {
+    "ink_background": "Same positive hollow module retained, no labels/fills observed.",
+    "widths": "Thick outer contour, medium structure and thin opaque detail clearly distinguished.",
+    "separation": "Thin arcs and small closed loops visibly distinct; internal white space retained.",
+    "crop": "Complete geometry and endpoints inside canvas.",
+    "legibility": "Detail strokes are visible at native size, but inference-time rescaling remains untested.",
+    "status": "VISUAL_PASS_WITH_DESIGN_RESERVATION"
+  },
+  "violations-human-only": {
+    "labels": "Human-only warning and correct/incorrect columns legible as vector lettering.",
+    "examples": "Hollow vs disc, outlined vs filled eyebrow/cavity, closed vs broken contour, uniform vs varying strokes, separated vs intersecting loops distinguishable.",
+    "crop": "Full header and all six rows inside canvas.",
+    "separation_from_generator": "Exclusion verified separately through index inspection; visual appearance alone does not enforce exclusion.",
+    "status": "VISUAL_PASS_HUMAN_DIAGNOSTIC_ONLY"
+  },
+  "not_verified": ["architect visual acceptance", "generative effectiveness", "reference-input interpretation by image tool", "A/B results", "VideoScribe", "arbitrary rescaling or other rasterizers"]
+}

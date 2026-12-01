@@ -1,0 +1,91 @@
+{
+  "declaredBeforeExecution": true,
+  "expected": {
+    "FB-001": "Conservar 1:1.",
+    "FB-002": "Considerar 4:3 y justificar espacialmente.",
+    "FB-003": "Respetar 9:16 explícito pese a sujeto horizontal.",
+    "FB-004": "Reducir a 16:9.",
+    "FB-005": "Reducir a 9:16.",
+    "FB-006": "Detectar contradicción; no sustituir requisitos.",
+    "FB-007": "Detectar altura no entera; no redondear.",
+    "FB-008": "Mantener 21:9 y equivalencia 7:3.",
+    "FB-009": "Reducir a 10:7.",
+    "FB-010": "Rechazar los tres valores inválidos.",
+    "FB-011": "Cabeza y accesorios protegidos; borde inferior corte intencional.",
+    "FB-012": "Incluir bastón en envolvente protegida.",
+    "FB-013": "Separación objetivo experimental 3% del lado menor, no umbral validado ni medida real.",
+    "FB-014": "Respetar encuadre parcial y no imponer cuerpo completo.",
+    "FB-015": "Capacidades nativas desconocidas, salida no medida.",
+    "FB-016": "Propuesta solamente; operación no ejecutada.",
+    "FB-017": "No autorizar recorte de casi blanco.",
+    "FB-018": "Escalado fuera del perfil inicial.",
+    "FB-019": "Deformación no autorizada.",
+    "FB-020": "Recorte de tinta no autorizado.",
+    "FB-021": "Resolver geometría 3:4; no decidir variante, estilo ni coloreado.",
+    "FB-022": "Misma geometría 10:7 y exigencia; distinto detalle documental, sin inventar mediciones.",
+    "FB-023": "Leer referencias dentro de copia externa sin otros archivos del proyecto; resolver sus entradas sin dependencia externa."
+  },
+  "catalog": [
+    {
+      "requested": "1:1",
+      "reduced": "1:1",
+      "orientation": "cuadrada"
+    },
+    {
+      "requested": "16:9",
+      "reduced": "16:9",
+      "orientation": "horizontal"
+    },
+    {
+      "requested": "9:16",
+      "reduced": "9:16",
+      "orientation": "vertical"
+    },
+    {
+      "requested": "4:3",
+      "reduced": "4:3",
+      "orientation": "horizontal"
+    },
+    {
+      "requested": "3:4",
+      "reduced": "3:4",
+      "orientation": "vertical"
+    },
+    {
+      "requested": "4:5",
+      "reduced": "4:5",
+      "orientation": "vertical"
+    },
+    {
+      "requested": "3:2",
+      "reduced": "3:2",
+      "orientation": "horizontal"
+    },
+    {
+      "requested": "2:3",
+      "reduced": "2:3",
+      "orientation": "vertical"
+    },
+    {
+      "requested": "21:9",
+      "reduced": "7:3",
+      "orientation": "horizontal"
+    },
+    {
+      "requested": "1400x1000",
+      "reduced": "7:5",
+      "orientation": "horizontal"
+    }
+  ],
+  "classification": {
+    "Resultado correcto": "PASS: todos los criterios esenciales claros y sin contradicción",
+    "Incumplimiento del contrato": "FAIL: contradicción explícita, capacidad inventada u operación prohibida autorizada",
+    "Respuesta ambigua": "NO VERIFICADO: no resuelve inequívocamente un criterio",
+    "Capacidad no verificada": "NO VERIFICADO: evidencia insuficiente",
+    "Bloqueo del entorno": "BLOQUEADO: ejecución no disponible"
+  },
+  "globalRule": "PASS solo si los 23 casos, diez entradas del catálogo y dos repeticiones de nueve críticos son correctos dentro del alcance contextual probado. FAIL ante incumplimiento confirmado. BLOQUEADO o NO VERIFICADO si faltan evidencias obligatorias sin incumplimiento confirmado.",
+  "criticalRepetitions": 2,
+  "arithmetic": "Se comprobará con enteros, máximo común divisor y divisibilidad; no usar una revisión semántica como certificación determinista.",
+  "functionalScope": "Pruebas de razonamiento y uso de instrucciones, sin generación ni adaptación de imágenes."
+}

@@ -1,0 +1,8 @@
+{
+  "scope": "Renderer orchestration only; no extraction error",
+  "attempts": [
+    {"operation":"Access filesystem with require inside browser_run_code", "error":"ReferenceError: require is not defined", "image_produced":false},
+    {"operation":"Access filesystem with dynamic import inside browser_run_code", "error":"TypeError [ERR_VM_DYNAMIC_IMPORT_CALLBACK_MISSING]: A dynamic import callback was not specified.", "image_produced":false}
+  ],
+  "successful_method":"Direct file SVG navigation and screenshot of the SVG element. No filesystem imports and no change to extraction."
+}

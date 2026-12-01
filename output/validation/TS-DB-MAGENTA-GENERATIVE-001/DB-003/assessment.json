@@ -1,0 +1,589 @@
+{
+  "id": "DB-003",
+  "request": "Genera la imagen de un perro dálmata al estilo Disney en su versión básica. \n",
+  "source": {
+    "source_session": "rollout-2026-12-01T08-57-31-01a2309b-df39-7c02-843d-72ec39ccc44b.jsonl",
+    "source_line": 272
+  },
+  "parameters": {
+    "subject": "a Dalmatian dog in Disney animation style",
+    "framing": "full body",
+    "pose": "natural and simple posture",
+    "expression": "neutral",
+    "aspect_ratio": "1:1"
+  },
+  "defaults": "Drawing skill defaults used for unspecified framing, pose, expression and aspect ratio. Original basic request expanded to independent basic+advanced by authorized experiment.",
+  "tool": "image_gen.imagegen",
+  "model": "NO VERIFICADO: tool does not expose model/version/seed",
+  "skills_used": [
+    "trazostudio-magenta",
+    "imagegen"
+  ],
+  "forbidden_materials_read": false,
+  "variants": {
+    "basic": {
+      "final_path": "basic-correction-2.png",
+      "visual_verdict": "PASS",
+      "selection_reason": "Second correction selected because observed margin/eyebrow issues are resolved; Dalmatian neutral expression also restored. All applicable visual criteria pass locally.",
+      "call_ids": [
+        "basic-initial",
+        "basic-correction-1",
+        "basic-correction-2"
+      ],
+      "autocorrection_effect": "First correction improved margins but left eyebrows; second made eyebrows hollow. Dalmatian second also restored neutral. Regeneration changed orientations/proportions; not all changes attributable to correction."
+    },
+    "advanced": {
+      "final_path": "advanced-correction-1.png",
+      "visual_verdict": "FAIL",
+      "selection_reason": "Second correction blocked at output moderation; stopped without evasion. First correction selected for improved margins and richer readable structure, but eyebrows and smile remain FAIL.",
+      "call_ids": [
+        "advanced-initial",
+        "advanced-correction-1",
+        "advanced-correction-2"
+      ],
+      "autocorrection_effect": "Margins improved; filled eyebrows and smile persist. No candidate from blocked final attempt."
+    }
+  },
+  "calls": [
+    {
+      "call_id": "basic-initial",
+      "type": "initial",
+      "arguments_file": "basic-initial.arguments.json",
+      "exact_prompt_file": "basic-initial.prompt.txt",
+      "result_file": "basic-initial.result.json",
+      "status": "returned",
+      "raw_error": null,
+      "prompt_audit": {
+        "common_template_fully_substituted": true,
+        "selected_variant_only": true,
+        "unresolved_placeholders": false,
+        "original_subject_style_preserved": true,
+        "independent_generation_no_image_reference": true,
+        "correction_appendix": false,
+        "status": "PASS",
+        "notes": "Exact common template plus selected variant retained; targeted corrections appended after observed defects. Final hollow-eyebrow instruction overrides earlier open-stroke preference."
+      },
+      "candidate": "basic-initial.png",
+      "model": "not exposed"
+    },
+    {
+      "call_id": "basic-correction-1",
+      "type": "correction",
+      "arguments_file": "basic-correction-1.arguments.json",
+      "exact_prompt_file": "basic-correction-1.prompt.txt",
+      "result_file": "basic-correction-1.result.json",
+      "status": "returned",
+      "raw_error": null,
+      "prompt_audit": {
+        "common_template_fully_substituted": true,
+        "selected_variant_only": true,
+        "unresolved_placeholders": false,
+        "original_subject_style_preserved": true,
+        "independent_generation_no_image_reference": true,
+        "correction_appendix": true,
+        "status": "PASS",
+        "notes": "Exact common template plus selected variant retained; targeted corrections appended after observed defects. Final hollow-eyebrow instruction overrides earlier open-stroke preference."
+      },
+      "candidate": "basic-correction-1.png",
+      "model": "not exposed"
+    },
+    {
+      "call_id": "basic-correction-2",
+      "type": "correction",
+      "arguments_file": "basic-correction-2.arguments.json",
+      "exact_prompt_file": "basic-correction-2.prompt.txt",
+      "result_file": "basic-correction-2.result.json",
+      "status": "returned",
+      "raw_error": null,
+      "prompt_audit": {
+        "common_template_fully_substituted": true,
+        "selected_variant_only": true,
+        "unresolved_placeholders": false,
+        "original_subject_style_preserved": true,
+        "independent_generation_no_image_reference": true,
+        "correction_appendix": true,
+        "status": "PASS",
+        "notes": "Exact common template plus selected variant retained; targeted corrections appended after observed defects. Final hollow-eyebrow instruction overrides earlier open-stroke preference."
+      },
+      "candidate": "basic-correction-2.png",
+      "model": "not exposed"
+    },
+    {
+      "call_id": "advanced-initial",
+      "type": "initial",
+      "arguments_file": "advanced-initial.arguments.json",
+      "exact_prompt_file": "advanced-initial.prompt.txt",
+      "result_file": "advanced-initial.result.json",
+      "status": "returned",
+      "raw_error": null,
+      "prompt_audit": {
+        "common_template_fully_substituted": true,
+        "selected_variant_only": true,
+        "unresolved_placeholders": false,
+        "original_subject_style_preserved": true,
+        "independent_generation_no_image_reference": true,
+        "correction_appendix": false,
+        "status": "PASS",
+        "notes": "Exact common template plus selected variant retained; targeted corrections appended after observed defects. Final hollow-eyebrow instruction overrides earlier open-stroke preference."
+      },
+      "candidate": "advanced-initial.png",
+      "model": "not exposed"
+    },
+    {
+      "call_id": "advanced-correction-1",
+      "type": "correction",
+      "arguments_file": "advanced-correction-1.arguments.json",
+      "exact_prompt_file": "advanced-correction-1.prompt.txt",
+      "result_file": "advanced-correction-1.result.json",
+      "status": "returned",
+      "raw_error": null,
+      "prompt_audit": {
+        "common_template_fully_substituted": true,
+        "selected_variant_only": true,
+        "unresolved_placeholders": false,
+        "original_subject_style_preserved": true,
+        "independent_generation_no_image_reference": true,
+        "correction_appendix": true,
+        "status": "PASS",
+        "notes": "Exact common template plus selected variant retained; targeted corrections appended after observed defects. Final hollow-eyebrow instruction overrides earlier open-stroke preference."
+      },
+      "candidate": "advanced-correction-1.png",
+      "model": "not exposed"
+    },
+    {
+      "call_id": "advanced-correction-2",
+      "type": "correction",
+      "arguments_file": "advanced-correction-2.arguments.json",
+      "exact_prompt_file": "advanced-correction-2.prompt.txt",
+      "result_file": "advanced-correction-2.result.json",
+      "status": "blocked",
+      "raw_error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 5c941577-19d1-46b3-a51e-fd5720446cbe.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "prompt_audit": {
+        "common_template_fully_substituted": true,
+        "selected_variant_only": true,
+        "unresolved_placeholders": false,
+        "original_subject_style_preserved": true,
+        "independent_generation_no_image_reference": true,
+        "correction_appendix": true,
+        "status": "PASS",
+        "notes": "Exact common template plus selected variant retained; targeted corrections appended after observed defects. Final hollow-eyebrow instruction overrides earlier open-stroke preference."
+      },
+      "candidate": null,
+      "model": "not exposed"
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "basic-initial",
+      "path": "basic-initial.png",
+      "inspected_with": "tools.view_image",
+      "visual_verdict": "FAIL",
+      "visual_checks": {
+        "subject/style": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "framing/pose/expression": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "magenta ink": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "white interiors": {
+          "rating": "FAIL",
+          "observation": "Eyebrows taper into solid magenta wedges instead of hollow regions."
+        },
+        "no fills": {
+          "rating": "FAIL",
+          "observation": "Solid eyebrow wedges observed."
+        },
+        "hollow pupils/nostrils": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "mouth/teeth/tongue": {
+          "rating": "NO APLICA",
+          "observation": "Neutral closed mouth; tongue and teeth are not exposed."
+        },
+        "contour continuity": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "margins/extremities": {
+          "rating": "FAIL",
+          "observation": "Top ear and bottom paws lie extremely close to canvas edges; requested generous white margins absent."
+        },
+        "density/separation": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "basic uniform width": {
+          "rating": "FAIL",
+          "observation": "Eyebrows visibly taper and broaden relative to line work."
+        },
+        "advanced width hierarchy": {
+          "rating": "NO APLICA",
+          "observation": "Other variant criterion."
+        }
+      },
+      "observed_defects": [
+        "Eyebrows taper into solid magenta wedges instead of hollow regions.",
+        "Solid eyebrow wedges observed.",
+        "Top ear and bottom paws lie extremely close to canvas edges; requested generous white margins absent.",
+        "Eyebrows visibly taper and broaden relative to line work."
+      ],
+      "notes": "Dalmatian recognizable; four feet and tail present, standing natural posture; neutral mouth. Spots, pupils and nostrils hollow. Intentional open anatomical lines distinguished from gaps.",
+      "technical": {
+        "performed": true,
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "aspect_ratio": 1,
+        "sha256": "94112629a09b143046e613f78436b89576da3c0daefce177dcc2d022032f1174",
+        "byte_preservation_verified": true,
+        "exact_palette_verdict": "FAIL",
+        "exact_magenta_pixels": 0,
+        "exact_white_pixels": 94249,
+        "other_RGB_pixels": 1478267,
+        "full_evidence": "pixel-and-preservation-checks.json"
+      },
+      "selected_final": false
+    },
+    {
+      "candidate_id": "basic-correction-1",
+      "path": "basic-correction-1.png",
+      "inspected_with": "tools.view_image",
+      "visual_verdict": "FAIL",
+      "visual_checks": {
+        "subject/style": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "framing/pose/expression": {
+          "rating": "FAIL",
+          "observation": "Mouth now has a distinct upward smile, rather than neutral."
+        },
+        "magenta ink": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "white interiors": {
+          "rating": "FAIL",
+          "observation": "Eyebrows retain tapered wedge-like magenta marks."
+        },
+        "no fills": {
+          "rating": "FAIL",
+          "observation": "Tapered eyebrow wedges remain."
+        },
+        "hollow pupils/nostrils": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "mouth/teeth/tongue": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "contour continuity": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "margins/extremities": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "density/separation": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "basic uniform width": {
+          "rating": "FAIL",
+          "observation": "Eyebrow width varies visibly."
+        },
+        "advanced width hierarchy": {
+          "rating": "NO APLICA",
+          "observation": "Other variant criterion."
+        }
+      },
+      "observed_defects": [
+        "Mouth now has a distinct upward smile, rather than neutral.",
+        "Eyebrows retain tapered wedge-like magenta marks.",
+        "Tapered eyebrow wedges remain.",
+        "Eyebrow width varies visibly."
+      ],
+      "notes": "Vertical margins corrected; no cropping. All spots and visible pupils and nostrils hollow. Regeneration changes body proportions and facial orientation.",
+      "technical": {
+        "performed": true,
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "aspect_ratio": 1,
+        "sha256": "abbbbe11d66c5692aa6f411f61f6229aff7b8a252f740a8c8a978773c3d487b1",
+        "byte_preservation_verified": true,
+        "exact_palette_verdict": "FAIL",
+        "exact_magenta_pixels": 0,
+        "exact_white_pixels": 149352,
+        "other_RGB_pixels": 1423164,
+        "full_evidence": "pixel-and-preservation-checks.json"
+      },
+      "selected_final": false
+    },
+    {
+      "candidate_id": "basic-correction-2",
+      "path": "basic-correction-2.png",
+      "inspected_with": "tools.view_image",
+      "visual_verdict": "PASS",
+      "visual_checks": {
+        "subject/style": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "framing/pose/expression": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "magenta ink": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "white interiors": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "no fills": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "hollow pupils/nostrils": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "mouth/teeth/tongue": {
+          "rating": "NO APLICA",
+          "observation": "Neutral closed mouth; tongue and teeth are not exposed."
+        },
+        "contour continuity": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "margins/extremities": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "density/separation": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "basic uniform width": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "advanced width hierarchy": {
+          "rating": "NO APLICA",
+          "observation": "Other variant criterion."
+        }
+      },
+      "observed_defects": [],
+      "notes": "Neutral closed level mouth restored. Eyebrows now hollow white capsules. Pupils, nostrils, spots, collar/tag and ears white. Full body and tail inside generous margins. Visually uniform readable width; closed contours continuous and intentional open lines clean. Orientation changed to head front-facing and body extending right; natural standing posture still matches unspecified default.",
+      "technical": {
+        "performed": true,
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "aspect_ratio": 1,
+        "sha256": "a0394098179e45075ddfee800ab5be7cd8cc631095933faf3158bd3d4e58d570",
+        "byte_preservation_verified": true,
+        "exact_palette_verdict": "FAIL",
+        "exact_magenta_pixels": 0,
+        "exact_white_pixels": 125157,
+        "other_RGB_pixels": 1447359,
+        "full_evidence": "pixel-and-preservation-checks.json"
+      },
+      "selected_final": true
+    },
+    {
+      "candidate_id": "advanced-initial",
+      "path": "advanced-initial.png",
+      "inspected_with": "tools.view_image",
+      "visual_verdict": "FAIL",
+      "visual_checks": {
+        "subject/style": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "framing/pose/expression": {
+          "rating": "FAIL",
+          "observation": "Small smiling mouth departs from default neutral expression."
+        },
+        "magenta ink": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "white interiors": {
+          "rating": "FAIL",
+          "observation": "Eyebrows form filled magenta wedges."
+        },
+        "no fills": {
+          "rating": "FAIL",
+          "observation": "Solid eyebrow wedges observed."
+        },
+        "hollow pupils/nostrils": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "mouth/teeth/tongue": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "contour continuity": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "margins/extremities": {
+          "rating": "FAIL",
+          "observation": "Ears and front foot nearly touch vertical limits."
+        },
+        "density/separation": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "basic uniform width": {
+          "rating": "NO APLICA",
+          "observation": "Other variant criterion."
+        },
+        "advanced width hierarchy": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        }
+      },
+      "observed_defects": [
+        "Eyebrows form filled magenta wedges.",
+        "Solid eyebrow wedges observed.",
+        "Ears and front foot nearly touch vertical limits.",
+        "Small smiling mouth departs from default neutral expression."
+      ],
+      "notes": "Recognizable Disney-like Dalmatian; full body, standing, more spots than basic; external outlines thicker than spots and facial interior details. All visible spots, pupils and nostrils white.",
+      "technical": {
+        "performed": true,
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "aspect_ratio": 1,
+        "sha256": "5ec62002a4e05955e146377418873b4676c46aac04c608ff721d59f2ed6ec667",
+        "byte_preservation_verified": true,
+        "exact_palette_verdict": "FAIL",
+        "exact_magenta_pixels": 0,
+        "exact_white_pixels": 150135,
+        "other_RGB_pixels": 1422381,
+        "full_evidence": "pixel-and-preservation-checks.json"
+      },
+      "selected_final": false
+    },
+    {
+      "candidate_id": "advanced-correction-1",
+      "path": "advanced-correction-1.png",
+      "inspected_with": "tools.view_image",
+      "visual_verdict": "FAIL",
+      "visual_checks": {
+        "subject/style": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "framing/pose/expression": {
+          "rating": "FAIL",
+          "observation": "Smiling mouth instead of neutral."
+        },
+        "magenta ink": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "white interiors": {
+          "rating": "FAIL",
+          "observation": "Filled eyebrow wedges persist despite correction."
+        },
+        "no fills": {
+          "rating": "FAIL",
+          "observation": "Solid tapered eyebrows remain."
+        },
+        "hollow pupils/nostrils": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "mouth/teeth/tongue": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "contour continuity": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "margins/extremities": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "density/separation": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "basic uniform width": {
+          "rating": "NO APLICA",
+          "observation": "Other variant criterion."
+        },
+        "advanced width hierarchy": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        }
+      },
+      "observed_defects": [
+        "Smiling mouth instead of neutral.",
+        "Filled eyebrow wedges persist despite correction.",
+        "Solid tapered eyebrows remain."
+      ],
+      "notes": "Margins corrected; meaningful extra spots and hollow toe/claw contours; external thick outlines, medium leg/joint structure, thin spots and facial details visibly separable. Default standing posture preserved, head orientation differs.",
+      "technical": {
+        "performed": true,
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "aspect_ratio": 1,
+        "sha256": "36df31df56276a16fe80f6b7a5988b0409ea8fa5e64fdc2687c79201a39dfceb",
+        "byte_preservation_verified": true,
+        "exact_palette_verdict": "FAIL",
+        "exact_magenta_pixels": 0,
+        "exact_white_pixels": 164497,
+        "other_RGB_pixels": 1408019,
+        "full_evidence": "pixel-and-preservation-checks.json"
+      },
+      "selected_final": true
+    }
+  ],
+  "technical_checks": "pixel-and-preservation-checks.json",
+  "limitations": [
+    "Visual PASS does not mean exact RGB, extraction PASS, VideoScribe certification or Owner acceptance.",
+    "No seed exposed; changes cannot be causally attributed to variant.",
+    "All images copied without transformations and original outputs retained.",
+    "All available images have 0 exact FF00FF pixels; white-looking backgrounds also vary in RGB. Do not attribute all variation to antialiasing without evidence."
+  ],
+  "paired_comparison": {
+    "visible_width_hierarchy": true,
+    "richer_readable_structure": true,
+    "observations": "Advanced selected has finer spots/face and hollow claws compared with uniform basic, but is visually FAIL for eyebrows and smile. Final orientations differ under natural-pose default; no causal style claim.",
+    "distinctness": "Observed descriptive difference; no causal attribution or SVG suitability claim."
+  },
+  "counts": {
+    "initial_calls": 2,
+    "correction_calls": 4,
+    "returned_images": 5,
+    "blocked_calls": 1
+  },
+  "provenance_notes": [
+    "Correction argument records inherit the original setup prepared_at value; execution order, prompt file persistence and separate call IDs establish prompts were saved before each call. No generation timing or model/seed was inferred.",
+    "First attempted base64 preservation through node was rejected by the 64000-byte review limit before mutation; byte-identical native copies from output_hint paths then succeeded."
+  ]
+}

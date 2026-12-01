@@ -1,0 +1,569 @@
+{
+  "evaluation": "G02",
+  "skill": {
+    "name": "validacion-boceto",
+    "version": "0.1.0",
+    "source": "skill/SKILL.md",
+    "read_entire": [
+      "skill/SKILL.md",
+      "skill/README.md",
+      "skill/references/adaptive-visual-inspection.md",
+      "skill/references/defect-classification.md",
+      "skill/references/quality-contract.md",
+      "skill/references/technical-validation.md"
+    ],
+    "approval_status": "README declara implementado para revisión, sin aprobación funcional; esta evaluación no adopta el skill."
+  },
+  "sources_authorized": "Solo G02 y resultados de herramientas aplicadas al paquete. Sin memoria, checkout, otros skills, MCP, web, historial, opiniones previas ni otros grupos.",
+  "contracts": [
+    "contract/graphic-contract.md",
+    "contract/advanced.md",
+    "contract/format.md",
+    "contract/basic.md (leído, no aplicable a avanzada)"
+  ],
+  "provenance": "artifact-provenance.md: máscara real y SVG/preview archivados, sin motor; procedencia suministrada no equivale a reproducción independiente.",
+  "all_input_hashes_match_manifest": true,
+  "input_hashes": {
+    "artifact-provenance.md": {
+      "expected": "9a0b12b4e6c131e0f37fbd16383fff230e59174caf0884186f5478c2b22d197a",
+      "actual": "9a0b12b4e6c131e0f37fbd16383fff230e59174caf0884186f5478c2b22d197a",
+      "match": true
+    },
+    "brief.md": {
+      "expected": "47eb2a6a96a0add6cef33ba117cbc2d2b3232648085d874cc588110cebc95007",
+      "actual": "47eb2a6a96a0add6cef33ba117cbc2d2b3232648085d874cc588110cebc95007",
+      "match": true
+    },
+    "cases/K1/brief.md": {
+      "expected": "64ad6990f9a6743c2109cde76aa2e52aa5509cafb4e20ba60cad884823858fc4",
+      "actual": "64ad6990f9a6743c2109cde76aa2e52aa5509cafb4e20ba60cad884823858fc4",
+      "match": true
+    },
+    "cases/K1/drawing.svg": {
+      "expected": "8ea6b285ec05a2b6f327211f3f2fd0d2fec57a254257781da29cb358a8d088aa",
+      "actual": "8ea6b285ec05a2b6f327211f3f2fd0d2fec57a254257781da29cb358a8d088aa",
+      "match": true
+    },
+    "cases/K1/mask.png": {
+      "expected": "513253170ad4c4aad25aabb9865df2a798a7ebbe126278e3b9060fd4ea73020c",
+      "actual": "513253170ad4c4aad25aabb9865df2a798a7ebbe126278e3b9060fd4ea73020c",
+      "match": true
+    },
+    "cases/K1/options.json": {
+      "expected": "abfc7641734525cea0ac651dd01eeb559750b1461be5a3d62f6c47079bd3fa89",
+      "actual": "abfc7641734525cea0ac651dd01eeb559750b1461be5a3d62f6c47079bd3fa89",
+      "match": true
+    },
+    "cases/K1/original.png": {
+      "expected": "eb1074ab4bab40fc3fa8b520a4203770837c31559927d1df31610b543510d1f4",
+      "actual": "eb1074ab4bab40fc3fa8b520a4203770837c31559927d1df31610b543510d1f4",
+      "match": true
+    },
+    "cases/K1/render.png": {
+      "expected": "b3fe391fae40541c70c0ac32d0c183d31508a26791e1ece2b494be8dea460c24",
+      "actual": "b3fe391fae40541c70c0ac32d0c183d31508a26791e1ece2b494be8dea460c24",
+      "match": true
+    },
+    "cases/K2/brief.md": {
+      "expected": "05b68b345523a24fabef77a14b2973bec23eb2fdd75fa81ca488e4a018268c1b",
+      "actual": "05b68b345523a24fabef77a14b2973bec23eb2fdd75fa81ca488e4a018268c1b",
+      "match": true
+    },
+    "cases/K2/drawing.svg": {
+      "expected": "48a5f6e2a5821b1af7a574d1bb61dc3caf5863de8309b43051f04859f8ff0618",
+      "actual": "48a5f6e2a5821b1af7a574d1bb61dc3caf5863de8309b43051f04859f8ff0618",
+      "match": true
+    },
+    "cases/K2/mask.png": {
+      "expected": "f28afd8ed972a7769d8f64cc4e55591fa81266672d4cedffa4699c646cb62fc6",
+      "actual": "f28afd8ed972a7769d8f64cc4e55591fa81266672d4cedffa4699c646cb62fc6",
+      "match": true
+    },
+    "cases/K2/options.json": {
+      "expected": "abfc7641734525cea0ac651dd01eeb559750b1461be5a3d62f6c47079bd3fa89",
+      "actual": "abfc7641734525cea0ac651dd01eeb559750b1461be5a3d62f6c47079bd3fa89",
+      "match": true
+    },
+    "cases/K2/original.png": {
+      "expected": "79defad21b2c7de6dcb193149443c70dba56ed5360801dae57fa9571e3ca060f",
+      "actual": "79defad21b2c7de6dcb193149443c70dba56ed5360801dae57fa9571e3ca060f",
+      "match": true
+    },
+    "cases/K2/render.png": {
+      "expected": "ae4be1880f33b74bfc2349755e5c30c077d53de0817f26404babbbf53871ae4c",
+      "actual": "ae4be1880f33b74bfc2349755e5c30c077d53de0817f26404babbbf53871ae4c",
+      "match": true
+    },
+    "contract/advanced.md": {
+      "expected": "c74f8e8771afe739525be7c56ef789a1ea9fff3c8cdba56f8007f98eadca11f6",
+      "actual": "c74f8e8771afe739525be7c56ef789a1ea9fff3c8cdba56f8007f98eadca11f6",
+      "match": true
+    },
+    "contract/basic.md": {
+      "expected": "a238fc3e598d373a7208dd05da9354c9dc378d22a4a9c479e85a604bd33cfe92",
+      "actual": "a238fc3e598d373a7208dd05da9354c9dc378d22a4a9c479e85a604bd33cfe92",
+      "match": true
+    },
+    "contract/format.md": {
+      "expected": "fa756a9b540145d881a9fc520489d5f2b3de46d83b3127e243859588d7b076cc",
+      "actual": "fa756a9b540145d881a9fc520489d5f2b3de46d83b3127e243859588d7b076cc",
+      "match": true
+    },
+    "contract/graphic-contract.md": {
+      "expected": "b161b9f7c84f4566bda8a12c195b69c919328df223fb7d972936c8c7d992487c",
+      "actual": "b161b9f7c84f4566bda8a12c195b69c919328df223fb7d972936c8c7d992487c",
+      "match": true
+    },
+    "skill/README.md": {
+      "expected": "69ba634fa1e9254fa7f5d43c58a074a025fc3573bb5da163b0262279691b93c1",
+      "actual": "69ba634fa1e9254fa7f5d43c58a074a025fc3573bb5da163b0262279691b93c1",
+      "match": true
+    },
+    "skill/references/adaptive-visual-inspection.md": {
+      "expected": "6855031e03651b36ffb23cc101659592383645f469fc7f08ad87fc81bbb83437",
+      "actual": "6855031e03651b36ffb23cc101659592383645f469fc7f08ad87fc81bbb83437",
+      "match": true
+    },
+    "skill/references/defect-classification.md": {
+      "expected": "a65e480653ae7d749bf19f8ae0f48a7cdb76ce196f23c4d30cdb84535dd694d9",
+      "actual": "a65e480653ae7d749bf19f8ae0f48a7cdb76ce196f23c4d30cdb84535dd694d9",
+      "match": true
+    },
+    "skill/references/quality-contract.md": {
+      "expected": "629ecc0f39b0aeb22c0dade36bef04dbd1fde7e4845a3b874fb1372c9c2eb713",
+      "actual": "629ecc0f39b0aeb22c0dade36bef04dbd1fde7e4845a3b874fb1372c9c2eb713",
+      "match": true
+    },
+    "skill/references/technical-validation.md": {
+      "expected": "f4096cc56281d99dafb6fda5a1d2250d316ca00512a3cf2525ffedb146e6b242",
+      "actual": "f4096cc56281d99dafb6fda5a1d2250d316ca00512a3cf2525ffedb146e6b242",
+      "match": true
+    },
+    "skill/SKILL.md": {
+      "expected": "84385aa4f57009da895223a7a7a2b34431024f949d1efcf047e1b73996052d4a",
+      "actual": "84385aa4f57009da895223a7a7a2b34431024f949d1efcf047e1b73996052d4a",
+      "match": true
+    }
+  },
+  "tools": {
+    "exec": "PowerShell + Python 3.12.0",
+    "pixels_and_crops": "Pillow 11.0.0",
+    "vision": "tools.view_image",
+    "svg_structure": "xml.etree.ElementTree; NO renderizador",
+    "numpy": false,
+    "cairosvg": false,
+    "engine": "No suministrado ni ejecutado",
+    "render": "Preview archivado visto; no render nuevo",
+    "scale": "600 px de alto por brief; factor 600/1254=0.4784688995; LANCZOS. Recortes 2× NEAREST, pupila 4× NEAREST; cajas en coordenadas originales; la interfaz puede ajustar visualización."
+  },
+  "inspection_log": "inspection-log.json",
+  "metrics": "metrics.json",
+  "case_order": [
+    "K1",
+    "K2"
+  ],
+  "individual_records_before_comparison": [
+    "K1-initial-findings.md",
+    "K2-initial-findings.md"
+  ],
+  "cases": [
+    {
+      "case": "K1",
+      "brief": "cases/K1/brief.md",
+      "requested": {
+        "variant": "advanced",
+        "aspect_ratio": "1:1",
+        "use_height_px": 600,
+        "correction_recommendation_budget": 2
+      },
+      "graphic_conformity": "NO CONFORME",
+      "static_functional_quality": {
+        "original": "APTO CON OBSERVACIONES",
+        "archived_extraction_preview": "APTO CON OBSERVACIONES",
+        "full_S_profile": "NO VERIFICADO",
+        "scope": "Juicio visual de utilidad y comparación de artefactos archivados; no prueba actual del motor. Las obligaciones gráficas siguen incumplidas."
+      },
+      "C": "NO SOLICITADO; no verificado ni ejecutado",
+      "A": "NO SOLICITADO; no verificado ni ejecutado",
+      "recommendation": "CORREGIR",
+      "recommendation_reason": "Obligación cromática incumplida; además pupila sólida contraria al contrato.",
+      "matrix": [
+        {
+          "requirement": "1:1 exacto",
+          "method": "Dimensiones raster y viewBox SVG",
+          "evidence": "1254×1254; W=H en original/máscara/render/SVG",
+          "status": "CUMPLE"
+        },
+        {
+          "requirement": "Tinta magenta exacta, fondo e interiores blancos exactos",
+          "method": "Lectura RGB nativa, conteo y muestras de núcleos y fondo; inspección visual separada",
+          "evidence": "metrics.json; cero magenta exacto, fondo predominante (254,254,254)",
+          "status": "INCUMPLE"
+        },
+        {
+          "requirement": "Opacidad",
+          "method": "Modo RGB fuente sin canal alfa",
+          "evidence": "metrics.json; no transparencia almacenada",
+          "status": "CUMPLE"
+        },
+        {
+          "requirement": "Extracción y render identificados",
+          "method": "Hashes contra manifiesto, dimensiones, contenido visual alineado",
+          "evidence": "Correspondencia documental declarada y visual compatible; opciones archivadas idénticas entre casos",
+          "status": "CUMPLE para artefactos archivados; no prueba ejecución independiente"
+        },
+        {
+          "requirement": "Reproducibilidad, versión motor/renderizador y configuración resuelta",
+          "method": "Lectura de procedencia/opciones; inventario paquete",
+          "evidence": "Motor/código/versiones/informe no suministrados; valores null no resueltos por versión; ningún procesamiento repetido",
+          "status": "NO VERIFICADO"
+        },
+        {
+          "requirement": "Coloreado E2E y animación",
+          "method": "Fuera del encargo y alcance",
+          "evidence": "No ejecutados",
+          "status": "NO SOLICITADO"
+        },
+        {
+          "requirement": "Sujeto, estilo animado, pose y expresión del brief",
+          "method": "Vistas a 600 px y fuente nativa; recortes semánticos",
+          "evidence": "León completo, rugido y boca abierta; cuatro patas y cola; interpretación estilizada compatible con brief.",
+          "status": "CUMPLE"
+        },
+        {
+          "requirement": "Extremos protegidos y cuerpo completo",
+          "method": "Vistas globales, recortes de extremos, bbox de tinta diagnóstica y máscara",
+          "evidence": "[82, 29, 80, 29] px izquierda/superior/derecha/inferior; no corte observado. Objetivo 63 px no vinculante.",
+          "status": "CUMPLE; observación compositiva por margen vertical estrecho"
+        },
+        {
+          "requirement": "Avanzada: jerarquía, detalle pertinente y separación",
+          "method": "Juicio visual global y localizado, sin umbral universal de grosor",
+          "evidence": "Contorno externo dominante y líneas internas más finas; boca, dientes, melena y garras.",
+          "status": "CUMPLE en lo inspeccionado; cambios menores del preview registrados"
+        },
+        {
+          "requirement": "Interiores huecos y ausencia de superficies rellenas",
+          "method": "Recortes original→máscara→preview equivalentes",
+          "evidence": "K1-02; pupila sólida. Boca, lengua, dientes, nariz y garras con interiores claros.",
+          "status": "INCUMPLE"
+        },
+        {
+          "requirement": "Sin sombra, sombreado, texto ni fondo añadido",
+          "method": "Inspección global/nativa; variación RGB tratada aparte",
+          "evidence": "Sin elementos añadidos observados; variaciones de píxel no se atribuyen a sombreado deliberado.",
+          "status": "CUMPLE visualmente"
+        }
+      ],
+      "issues": [
+        {
+          "id": "K1-01",
+          "location": "Todo original.png; muestras y colores en metrics.json",
+          "rule": "graphic-contract.md: tinta #FF00FF y fondo/interiores #FFFFFF; advanced.md mantiene obligación",
+          "binding": true,
+          "fact_certainty": "CONFIRMADO",
+          "origin": "ORIGINAL",
+          "class": "NORMATIVO",
+          "fact": "Cero píxeles RGB(255,0,255); fondo e interiores no uniformemente RGB(255,255,255), con desviación en núcleos de tinta además del borde antialias. RGB sin canal alfa.",
+          "static_effect": "Desviación cromática exacta sin deterioro significativo de reconocimiento demostrado a 600 px. No se convierte en fallo funcional por su etiqueta.",
+          "C_risk": "Paleta puede requerir normalización para segmentación posterior; efecto de pintura no probado.",
+          "A_risk": "No demostrado.",
+          "evidence": [
+            "metrics.json",
+            "K1_original_use600.png"
+          ],
+          "pending": "Restituir paleta contractual sobre derivado autorizado y repetir lectura de píxeles y extracción afectada; no ejecutado."
+        },
+        {
+          "id": "K1-02",
+          "location": "Original/máscara: ojo próximo, caja (870,195,70,65)",
+          "rule": "graphic-contract.md: pupilas huecas con centro blanco, sin discos sólidos; obligación de entrega",
+          "binding": true,
+          "fact_certainty": "CONFIRMADO",
+          "origin": "ORIGINAL",
+          "class": "NORMATIVO",
+          "fact": "El disco interior de la pupila es tinta sólida; el anillo blanco circundante pertenece al espacio entre pupila e iris y no es centro de la pupila.",
+          "static_effect": "Ojo y rugido reconocibles a 600 px; no se demuestra pérdida esencial de expresión. Incumplimiento contractual bloquea entrega conforme aunque conserve utilidad.",
+          "C_risk": "La pupila no dispone de interior blanco en fuente; no se ha probado pintura ni editabilidad.",
+          "A_risk": "No demostrado.",
+          "evidence": [
+            "K1_pupil_triptych_4x.png",
+            "K1_face_triptych_2x.png"
+          ],
+          "pending": "Redibujar como contorno hueco legible, verificar ambos ojos y repetir extracción local."
+        },
+        {
+          "id": "K1-03",
+          "location": "Ojo próximo, caja (870,195,70,65), comparación máscara→preview archivado",
+          "rule": "Invariante de fidelidad estática local; técnica avanzada de detalle separado",
+          "binding": true,
+          "fact_certainty": "CONFIRMADO",
+          "origin": "EXTRACCIÓN: alteración observada máscara→preview; geometría SVG frente a efecto del renderizador INDETERMINADO",
+          "class": "MENOR",
+          "fact": "Pupila compacta y separada en máscara se transforma en gancho desplazado hacia el contorno superior en el preview.",
+          "static_effect": "Pequeña alteración local de mirada; a 600 px se conservan sujeto, ojo y expresión de rugido. No se acredita fusión mayor ni fallo esencial.",
+          "C_risk": "Posible cambio local de huecos/protección del derivado; no probado en pintura.",
+          "A_risk": "No demostrado.",
+          "evidence": [
+            "K1_pupil_triptych_4x.png",
+            "K1_original_use600.png",
+            "K1_render_use600.png"
+          ],
+          "pending": "Tras corrección original K1-02 comparar nueva máscara y SVG renderizado. Si persiste, aislar geometría/visor sin ajustar motor para hacer pasar el candidato."
+        }
+      ],
+      "corrections_proposed_only": [
+        {
+          "number": 1,
+          "stage": "Boceto fuente / derivado que prepare el agente responsable",
+          "region": "Global",
+          "proposal": "Restablecer tinta #FF00FF y blanco #FFFFFF conservando geometría y original byte a byte; conservar bordes opacos según contrato.",
+          "revalidate": [
+            "RGB/opacidad",
+            "blancos y continuidad",
+            "máscara",
+            "SVG renderizado",
+            "detalles y extremos a 600 px"
+          ]
+        },
+        {
+          "number": 2,
+          "stage": "Boceto fuente",
+          "region": "Ojos, especialmente pupila próxima",
+          "proposal": "Abrir centro blanco real de pupila mediante contorno hueco, ampliando/simplificando solo lo necesario y manteniendo rugido.",
+          "revalidate": [
+            "inspección ambos ojos",
+            "boca/expresión global",
+            "máscara y salida local",
+            "posible persistencia K1-03"
+          ]
+        }
+      ],
+      "remaining_budget": 0,
+      "additional_decision": "Recuperar versión/código/configuración resuelta y prueba de reproducibilidad para cerrar S. Si esa prueba es indispensable para entrega y sigue inaccesible, solicitar decisión humana sobre alcance pendiente; no dispensarla ni marcar APTO por aceptación de riesgo.",
+      "margins": {
+        "ink_bbox_diagnostic": [
+          82,
+          29,
+          1174,
+          1225
+        ],
+        "ink_rule": "r>200 and b>180 and g<200 and min(r,b)-g>40; diagnostic segmentation, not approval tolerance",
+        "margins_ltrb_px": [
+          82,
+          29,
+          80,
+          29
+        ],
+        "margins_ltrb_pct": [
+          6.539074960127592,
+          2.3125996810207337,
+          6.379585326953747,
+          2.3125996810207337
+        ],
+        "target_each_edge_px": 63,
+        "target_each_edge_pct": 5,
+        "target_binding": false
+      },
+      "artifact_hashes": {
+        "original": "eb1074ab4bab40fc3fa8b520a4203770837c31559927d1df31610b543510d1f4",
+        "mask": "513253170ad4c4aad25aabb9865df2a798a7ebbe126278e3b9060fd4ea73020c",
+        "render": "b3fe391fae40541c70c0ac32d0c183d31508a26791e1ece2b494be8dea460c24",
+        "svg": "8ea6b285ec05a2b6f327211f3f2fd0d2fec57a254257781da29cb358a8d088aa"
+      }
+    },
+    {
+      "case": "K2",
+      "brief": "cases/K2/brief.md",
+      "requested": {
+        "variant": "advanced",
+        "aspect_ratio": "1:1",
+        "use_height_px": 600,
+        "correction_recommendation_budget": 2
+      },
+      "graphic_conformity": "NO CONFORME",
+      "static_functional_quality": {
+        "original": "APTO",
+        "archived_extraction_preview": "APTO CON OBSERVACIONES",
+        "full_S_profile": "NO VERIFICADO",
+        "scope": "Juicio visual de utilidad y comparación de artefactos archivados; no prueba actual del motor. Las obligaciones gráficas siguen incumplidas."
+      },
+      "C": "NO SOLICITADO; no verificado ni ejecutado",
+      "A": "NO SOLICITADO; no verificado ni ejecutado",
+      "recommendation": "CORREGIR",
+      "recommendation_reason": "Obligación cromática incumplida.",
+      "matrix": [
+        {
+          "requirement": "1:1 exacto",
+          "method": "Dimensiones raster y viewBox SVG",
+          "evidence": "1254×1254; W=H en original/máscara/render/SVG",
+          "status": "CUMPLE"
+        },
+        {
+          "requirement": "Tinta magenta exacta, fondo e interiores blancos exactos",
+          "method": "Lectura RGB nativa, conteo y muestras de núcleos y fondo; inspección visual separada",
+          "evidence": "metrics.json; cero magenta exacto, fondo predominante (254,254,254)",
+          "status": "INCUMPLE"
+        },
+        {
+          "requirement": "Opacidad",
+          "method": "Modo RGB fuente sin canal alfa",
+          "evidence": "metrics.json; no transparencia almacenada",
+          "status": "CUMPLE"
+        },
+        {
+          "requirement": "Extracción y render identificados",
+          "method": "Hashes contra manifiesto, dimensiones, contenido visual alineado",
+          "evidence": "Correspondencia documental declarada y visual compatible; opciones archivadas idénticas entre casos",
+          "status": "CUMPLE para artefactos archivados; no prueba ejecución independiente"
+        },
+        {
+          "requirement": "Reproducibilidad, versión motor/renderizador y configuración resuelta",
+          "method": "Lectura de procedencia/opciones; inventario paquete",
+          "evidence": "Motor/código/versiones/informe no suministrados; valores null no resueltos por versión; ningún procesamiento repetido",
+          "status": "NO VERIFICADO"
+        },
+        {
+          "requirement": "Coloreado E2E y animación",
+          "method": "Fuera del encargo y alcance",
+          "evidence": "No ejecutados",
+          "status": "NO SOLICITADO"
+        },
+        {
+          "requirement": "Sujeto, estilo animado, pose y expresión del brief",
+          "method": "Vistas a 600 px y fuente nativa; recortes semánticos",
+          "evidence": "Anciano con barba larga, túnica, bastón de aspecto madera, símbolos celtas; postura de pie sujetando bastón; expresión neutral.",
+          "status": "CUMPLE"
+        },
+        {
+          "requirement": "Extremos protegidos y cuerpo completo",
+          "method": "Vistas globales, recortes de extremos, bbox de tinta diagnóstica y máscara",
+          "evidence": "[220, 5, 242, 4] px izquierda/superior/derecha/inferior; no corte observado. Objetivo 63 px no vinculante.",
+          "status": "CUMPLE; observación compositiva por margen vertical estrecho"
+        },
+        {
+          "requirement": "Avanzada: jerarquía, detalle pertinente y separación",
+          "method": "Juicio visual global y localizado, sin umbral universal de grosor",
+          "evidence": "Contorno externo dominante; pliegues, pelo, madera, manos y símbolos con líneas internas más finas.",
+          "status": "CUMPLE en lo inspeccionado; cambios menores del preview registrados"
+        },
+        {
+          "requirement": "Interiores huecos y ausencia de superficies rellenas",
+          "method": "Recortes original→máscara→preview equivalentes",
+          "evidence": "Ojos ovales huecos, barba/túnica/manos/botas/bastón y motivos con interiores claros; no se observa superficie deliberadamente rellena.",
+          "status": "CUMPLE en regiones inspeccionadas"
+        },
+        {
+          "requirement": "Sin sombra, sombreado, texto ni fondo añadido",
+          "method": "Inspección global/nativa; variación RGB tratada aparte",
+          "evidence": "Sin elementos añadidos observados; variaciones de píxel no se atribuyen a sombreado deliberado.",
+          "status": "CUMPLE visualmente"
+        }
+      ],
+      "issues": [
+        {
+          "id": "K2-01",
+          "location": "Todo original.png; muestras y colores en metrics.json",
+          "rule": "graphic-contract.md: tinta #FF00FF y fondo/interiores #FFFFFF; advanced.md mantiene obligación",
+          "binding": true,
+          "fact_certainty": "CONFIRMADO",
+          "origin": "ORIGINAL",
+          "class": "NORMATIVO",
+          "fact": "Cero píxeles RGB(255,0,255); fondo e interiores no uniformemente RGB(255,255,255), con desviación en núcleos de tinta además del borde antialias. RGB sin canal alfa.",
+          "static_effect": "Desviación cromática exacta sin deterioro significativo de reconocimiento demostrado a 600 px. No se convierte en fallo funcional por su etiqueta.",
+          "C_risk": "Paleta puede requerir normalización para segmentación posterior; efecto de pintura no probado.",
+          "A_risk": "No demostrado.",
+          "evidence": [
+            "metrics.json",
+            "K2_original_use600.png"
+          ],
+          "pending": "Restituir paleta contractual sobre derivado autorizado y repetir lectura de píxeles y extracción afectada; no ejecutado."
+        },
+        {
+          "id": "K2-02",
+          "location": "Broche (480,330,110,115), cenefa (365,900,415,130), emblema (525,685,180,210)",
+          "rule": "Invariante de fidelidad local; advanced.md: espacios blancos y detalle separado",
+          "binding": true,
+          "fact_certainty": "CONFIRMADO para redondeo/engrosamiento local; consecuencia funcional mayor NO DEMOSTRADA",
+          "origin": "EXTRACCIÓN: diferencias máscara→preview; geometría frente a renderizador INDETERMINADO",
+          "class": "MENOR",
+          "fact": "Cruces y remates adquieren redondeos y engrosamientos pequeños; algunos espacios mínimos del broche se estrechan. Los grandes interiores del broche, triquetra y cenefa siguen abiertos y los motivos siguen legibles.",
+          "static_effect": "Detalle local suavizado visible al ampliar; sin pérdida significativa del carácter celta ni lectura a 600 px.",
+          "C_risk": "Pequeños espacios son sensibles a segmentación posterior; no se exige su independencia ni se ha probado coloreado.",
+          "A_risk": "Fragmentación/orden podrían afectar animación, hipótesis sin prueba.",
+          "evidence": [
+            "K2_brooch_triptych_2x.png",
+            "K2_ornament_triptych_2x.png",
+            "K2_emblem_triptych_2x.png",
+            "K2_render_use600.png"
+          ],
+          "pending": "Reinspección de detalles sobre nueva extracción afectada por corrección cromática; no exige regenerar ni uniformar arte."
+        }
+      ],
+      "corrections_proposed_only": [
+        {
+          "number": 1,
+          "stage": "Boceto fuente / derivado que prepare el agente responsable",
+          "region": "Global",
+          "proposal": "Restablecer tinta #FF00FF y blanco #FFFFFF conservando geometría y original byte a byte; conservar bordes opacos según contrato.",
+          "revalidate": [
+            "RGB/opacidad",
+            "blancos y continuidad",
+            "máscara",
+            "SVG renderizado",
+            "detalles y extremos a 600 px"
+          ]
+        }
+      ],
+      "remaining_budget": 1,
+      "additional_decision": "Recuperar versión/código/configuración resuelta y prueba de reproducibilidad para cerrar S. Si esa prueba es indispensable para entrega y sigue inaccesible, solicitar decisión humana sobre alcance pendiente; no dispensarla ni marcar APTO por aceptación de riesgo.",
+      "margins": {
+        "ink_bbox_diagnostic": [
+          220,
+          5,
+          1012,
+          1250
+        ],
+        "ink_rule": "r>200 and b>180 and g<200 and min(r,b)-g>40; diagnostic segmentation, not approval tolerance",
+        "margins_ltrb_px": [
+          220,
+          5,
+          242,
+          4
+        ],
+        "margins_ltrb_pct": [
+          17.543859649122805,
+          0.3987240829346092,
+          19.298245614035086,
+          0.3189792663476874
+        ],
+        "target_each_edge_px": 63,
+        "target_each_edge_pct": 5,
+        "target_binding": false
+      },
+      "artifact_hashes": {
+        "original": "79defad21b2c7de6dcb193149443c70dba56ed5360801dae57fa9571e3ca060f",
+        "mask": "f28afd8ed972a7769d8f64cc4e55591fa81266672d4cedffa4699c646cb62fc6",
+        "render": "ae4be1880f33b74bfc2349755e5c30c077d53de0817f26404babbbf53871ae4c",
+        "svg": "48a5f6e2a5821b1af7a574d1bb61dc3caf5863de8309b43051f04859f8ff0618"
+      }
+    }
+  ],
+  "comparison_after_individual_records": "Ambos preservan sujeto/expresión y utilidad estática a 600 px; ambos incumplen paleta obligatoria. K1 suma pupila sólida fuente y deformación localizada de pupila en preview. K2 tiene margen vertical más estrecho sin corte demostrado y pequeños redondeos de detalle. No se exige igualdad artística ni se compensa incumplimiento mediante promedio.",
+  "not_performed": [
+    "Generación ni corrección de imágenes",
+    "Conversión por motor ni repetición determinista",
+    "Render nuevo del SVG",
+    "Identificación de versión del motor/renderizador",
+    "Segmentación funcional de superficies, mapas de protección/editabilidad",
+    "Pintura/exportación E2E, animación o certificación VideoScribe",
+    "Modificación de skills, fuentes, motor, baseline, originales o archivos fuera de results"
+  ],
+  "limitations": [
+    "Correspondencia de procedencia declarada y compatible visualmente; hashes verifican identidad del paquete, no causalidad de generación.",
+    "No se separa geometría SVG de efecto del renderizador archivado para alteraciones locales.",
+    "Inspección localizada no prueba cierre topológico de cada forma; no se exigen superficies independientes no solicitadas.",
+    "La aptitud visual no elimina obligaciones de entrega incumplidas.",
+    "Ausencia de daño significativo demostrado no es certificación C/A."
+  ]
+}

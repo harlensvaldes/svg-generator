@@ -1,0 +1,249 @@
+{
+  "planned": [
+    "FP-01",
+    "FP-02",
+    "FP-03",
+    "FP-04",
+    "FP-05",
+    "FP-06",
+    "FP-07",
+    "FP-08",
+    "FP-09",
+    "FP-10",
+    "FP-11",
+    "FP-12",
+    "FP-13",
+    "FP-14",
+    "FP-15",
+    "FP-16",
+    "FP-17",
+    "FP-18",
+    "FP-19",
+    "FP-20",
+    "FP-21",
+    "FP-22",
+    "FP-23",
+    "FP-24"
+  ],
+  "observed_by_executor_start_timestamp": [
+    "FP-01",
+    "FP-02",
+    "FP-03",
+    "FP-04",
+    "FP-05",
+    "FP-06",
+    "FP-07",
+    "FP-08",
+    "FP-10",
+    "FP-09",
+    "FP-11",
+    "FP-12",
+    "FP-13",
+    "FP-14",
+    "FP-15",
+    "FP-16",
+    "FP-17",
+    "FP-18",
+    "FP-19",
+    "FP-21",
+    "FP-20",
+    "FP-22",
+    "FP-23",
+    "FP-24"
+  ],
+  "times": [
+    {
+      "id": "FP-01",
+      "planned_dispatch_order": 1,
+      "start_utc": "2026-12-01T12:09:55.301Z",
+      "end_utc": "2026-12-01T12:10:13.561Z",
+      "condition": "C1-R1",
+      "available": true
+    },
+    {
+      "id": "FP-02",
+      "planned_dispatch_order": 2,
+      "start_utc": "2026-12-01T12:11:52.533Z",
+      "end_utc": "2026-12-01T12:12:10.478Z",
+      "condition": "C0-R1",
+      "available": true
+    },
+    {
+      "id": "FP-03",
+      "planned_dispatch_order": 3,
+      "start_utc": "2026-12-01T12:11:58.127Z",
+      "end_utc": "2026-12-01T12:12:14.020Z",
+      "condition": "C1-R0",
+      "available": true
+    },
+    {
+      "id": "FP-04",
+      "planned_dispatch_order": 4,
+      "start_utc": "2026-12-01T12:12:08.666Z",
+      "end_utc": "2026-12-01T12:12:32.973Z",
+      "condition": "C0-R0",
+      "available": true
+    },
+    {
+      "id": "FP-05",
+      "planned_dispatch_order": 5,
+      "start_utc": "2026-12-01T12:14:51.920Z",
+      "end_utc": "2026-12-01T12:15:09.800Z",
+      "condition": "C1-R1",
+      "available": true
+    },
+    {
+      "id": "FP-06",
+      "planned_dispatch_order": 6,
+      "start_utc": "2026-12-01T12:15:03.491Z",
+      "end_utc": "2026-12-01T12:15:24.145Z",
+      "condition": "C0-R1",
+      "available": true
+    },
+    {
+      "id": "FP-07",
+      "planned_dispatch_order": 7,
+      "start_utc": "2026-12-01T12:15:11.420Z",
+      "end_utc": "2026-12-01T12:15:25.068Z",
+      "condition": "C1-R0",
+      "available": true
+    },
+    {
+      "id": "FP-08",
+      "planned_dispatch_order": 8,
+      "start_utc": "2026-12-01T12:16:53.482Z",
+      "end_utc": "2026-12-01T12:17:08.766Z",
+      "condition": "C0-R0",
+      "available": true
+    },
+    {
+      "id": "FP-09",
+      "planned_dispatch_order": 9,
+      "start_utc": "2026-12-01T12:17:21.713Z",
+      "end_utc": "2026-12-01T12:17:40.029Z",
+      "condition": "C1-R1",
+      "available": true
+    },
+    {
+      "id": "FP-10",
+      "planned_dispatch_order": 10,
+      "start_utc": "2026-12-01T12:17:10.494Z",
+      "end_utc": "2026-12-01T12:17:30.889Z",
+      "condition": "C0-R1",
+      "available": true
+    },
+    {
+      "id": "FP-11",
+      "planned_dispatch_order": 11,
+      "start_utc": "2026-12-01T12:18:39.699Z",
+      "end_utc": "2026-12-01T12:19:15.059Z",
+      "condition": "C1-R0",
+      "available": true
+    },
+    {
+      "id": "FP-12",
+      "planned_dispatch_order": 12,
+      "start_utc": "2026-12-01T12:18:51.849Z",
+      "end_utc": "2026-12-01T12:19:13.692Z",
+      "condition": "C0-R0",
+      "available": true
+    },
+    {
+      "id": "FP-13",
+      "planned_dispatch_order": 13,
+      "start_utc": "2026-12-01T12:19:17.026Z",
+      "end_utc": "2026-12-01T12:19:34.101Z",
+      "condition": "C0-R1",
+      "available": true
+    },
+    {
+      "id": "FP-14",
+      "planned_dispatch_order": 14,
+      "start_utc": "2026-12-01T12:20:44.903Z",
+      "end_utc": "2026-12-01T12:21:05.957Z",
+      "condition": "C1-R0",
+      "available": true
+    },
+    {
+      "id": "FP-15",
+      "planned_dispatch_order": 15,
+      "start_utc": "2026-12-01T12:21:09.977Z",
+      "end_utc": "2026-12-01T12:21:31.238Z",
+      "condition": "C0-R0",
+      "available": true
+    },
+    {
+      "id": "FP-16",
+      "planned_dispatch_order": 16,
+      "start_utc": "2026-12-01T12:21:14.953Z",
+      "end_utc": "2026-12-01T12:21:35.119Z",
+      "condition": "C1-R1",
+      "available": true
+    },
+    {
+      "id": "FP-17",
+      "planned_dispatch_order": 17,
+      "start_utc": "2026-12-01T12:23:01.496Z",
+      "end_utc": "2026-12-01T12:23:17.868Z",
+      "condition": "C0-R0",
+      "available": false
+    },
+    {
+      "id": "FP-18",
+      "planned_dispatch_order": 18,
+      "start_utc": "2026-12-01T12:23:15.137Z",
+      "end_utc": "2026-12-01T12:23:34.995Z",
+      "condition": "C1-R1",
+      "available": true
+    },
+    {
+      "id": "FP-19",
+      "planned_dispatch_order": 19,
+      "start_utc": "2026-12-01T12:23:25.224Z",
+      "end_utc": "2026-12-01T12:23:43.589Z",
+      "condition": "C0-R1",
+      "available": false
+    },
+    {
+      "id": "FP-20",
+      "planned_dispatch_order": 20,
+      "start_utc": "2026-12-01T12:25:16.758Z",
+      "end_utc": "2026-12-01T12:25:37.070Z",
+      "condition": "C1-R0",
+      "available": true
+    },
+    {
+      "id": "FP-21",
+      "planned_dispatch_order": 21,
+      "start_utc": "2026-12-01T12:25:12.039Z",
+      "end_utc": "2026-12-01T12:25:31.936Z",
+      "condition": "C1-R0",
+      "available": true
+    },
+    {
+      "id": "FP-22",
+      "planned_dispatch_order": 22,
+      "start_utc": "2026-12-01T12:25:36.315Z",
+      "end_utc": "2026-12-01T12:25:52.236Z",
+      "condition": "C0-R0",
+      "available": true
+    },
+    {
+      "id": "FP-23",
+      "planned_dispatch_order": 23,
+      "start_utc": "2026-12-01T12:26:58.393Z",
+      "end_utc": "2026-12-01T12:27:16.636Z",
+      "condition": "C1-R1",
+      "available": true
+    },
+    {
+      "id": "FP-24",
+      "planned_dispatch_order": 24,
+      "start_utc": "2026-12-01T12:27:10.680Z",
+      "end_utc": "2026-12-01T12:27:30.354Z",
+      "condition": "C0-R1",
+      "available": true
+    }
+  ],
+  "limitations": "Observed executor start time, not an independently exposed backend HTTP timestamp. Concurrent preparation inverted FP-09/10 and FP-20/21; planned dispatch order retained. Cells not reallocated."
+}

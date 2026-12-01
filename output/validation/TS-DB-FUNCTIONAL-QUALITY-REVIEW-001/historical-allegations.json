@@ -1,0 +1,1506 @@
+[
+  {
+    "criterion_group": "eyebrows",
+    "historical_reports": [
+      {
+        "reviewer": "B",
+        "criterion": "eyebrows",
+        "status": "FAIL",
+        "note": "Dos cejas anchas con forma de banda/cuna solida; carecen de interior blanco. No las cuento como MARK.",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B06"
+      },
+      {
+        "reviewer": "B",
+        "criterion": "colorable_regions",
+        "status": "FAIL",
+        "note": "Cejas de banda/cuna rellenas; resto de superficies principales visualmente blanco.",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B06"
+      }
+    ],
+    "defect_id": "FP-01-D01",
+    "request_id": "FP-01",
+    "blind_id": "B06",
+    "subject": "LION",
+    "variant": "advanced",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-01\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-01\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-01\\strokes-preview.png"
+  },
+  {
+    "criterion_group": "pupils",
+    "historical_reports": [
+      {
+        "reviewer": "A",
+        "criterion": "pupils",
+        "status": "FAIL",
+        "status_C0": "FAIL",
+        "status_C1": "FAIL",
+        "note": "En el ojo próximo se ve un centro sólido dentro de un pequeño anillo blanco/iris. El ojo lejano está parcialmente oculto y no resuelvo si su minúsculo acento es pupila sólida o borde: NO VERIFICADO para esa parte. La pupila próxima basta para FAIL avanzada.",
+        "source_file": "reviews/reviewer-a.json",
+        "json_id": "B06"
+      },
+      {
+        "reviewer": "B",
+        "criterion": "pupils",
+        "status": "FAIL",
+        "note": "Pupila cercana con pequeno nucleo solido dentro de un aro. Ojo lejano muy estrecho: no se resuelve si su acento es solido o fusion de trazos.",
+        "C0": "FAIL",
+        "C1": "FAIL",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B06"
+      }
+    ],
+    "defect_id": "FP-01-D02",
+    "request_id": "FP-01",
+    "blind_id": "B06",
+    "subject": "LION",
+    "variant": "advanced",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-01\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-01\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-01\\strokes-preview.png"
+  },
+  {
+    "criterion_group": "eyebrows",
+    "historical_reports": [
+      {
+        "reviewer": "B",
+        "criterion": "eyebrows",
+        "status": "FAIL",
+        "note": "Dos cejas anchas con forma de banda/cuna solida; carecen de interior blanco. No las cuento como MARK.",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B01"
+      },
+      {
+        "reviewer": "B",
+        "criterion": "colorable_regions",
+        "status": "FAIL",
+        "note": "Cejas de banda/cuna rellenas; resto de superficies principales visualmente blanco.",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B01"
+      }
+    ],
+    "defect_id": "FP-02-D01",
+    "request_id": "FP-02",
+    "blind_id": "B01",
+    "subject": "LION",
+    "variant": "advanced",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-02\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-02\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-02\\strokes-preview.png"
+  },
+  {
+    "criterion_group": "nostrils",
+    "historical_reports": [
+      {
+        "reviewer": "A",
+        "criterion": "nostrils",
+        "status": "FAIL",
+        "status_C0": "FAIL",
+        "status_C1": "FAIL",
+        "note": "Dos fosas compactas sólidas en la nariz; avanzada requiere huecos bajo C0 y C1.",
+        "source_file": "reviews/reviewer-a.json",
+        "json_id": "B01"
+      },
+      {
+        "reviewer": "B",
+        "criterion": "nostrils",
+        "status": "FAIL",
+        "note": "Dos aperturas ovaladas solidas; avanzada exige centro blanco en C0 y C1.",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B01"
+      }
+    ],
+    "defect_id": "FP-02-D02",
+    "request_id": "FP-02",
+    "blind_id": "B01",
+    "subject": "LION",
+    "variant": "advanced",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-02\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-02\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-02\\strokes-preview.png"
+  },
+  {
+    "criterion_group": "eyebrows",
+    "historical_reports": [
+      {
+        "reviewer": "B",
+        "criterion": "eyebrows",
+        "status": "FAIL",
+        "note": "Dos cejas anchas con forma de banda/cuna solida; carecen de interior blanco. No las cuento como MARK.",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B20"
+      },
+      {
+        "reviewer": "B",
+        "criterion": "colorable_regions",
+        "status": "FAIL",
+        "note": "Cejas de banda/cuna rellenas; resto de superficies principales visualmente blanco.",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B20"
+      }
+    ],
+    "defect_id": "FP-03-D01",
+    "request_id": "FP-03",
+    "blind_id": "B20",
+    "subject": "LION",
+    "variant": "advanced",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-03\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-03\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-03\\strokes-preview.png"
+  },
+  {
+    "criterion_group": "nostrils",
+    "historical_reports": [
+      {
+        "reviewer": "A",
+        "criterion": "nostrils",
+        "status": "FAIL",
+        "status_C0": "FAIL",
+        "status_C1": "FAIL",
+        "note": "Dos fosas sólidas en nariz; no hay centro blanco en ellas.",
+        "source_file": "reviews/reviewer-a.json",
+        "json_id": "B20"
+      },
+      {
+        "reviewer": "B",
+        "criterion": "nostrils",
+        "status": "FAIL",
+        "note": "Dos aperturas nasales solidas, avanzada exige centro blanco.",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B20"
+      }
+    ],
+    "defect_id": "FP-03-D02",
+    "request_id": "FP-03",
+    "blind_id": "B20",
+    "subject": "LION",
+    "variant": "advanced",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-03\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-03\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-03\\strokes-preview.png"
+  },
+  {
+    "criterion_group": "pupils",
+    "historical_reports": [
+      {
+        "reviewer": "A",
+        "criterion": "pupils",
+        "status": "FAIL",
+        "status_C0": "FAIL",
+        "status_C1": "FAIL",
+        "note": "Centro pupilar próximo sólido dentro de iris delineado; ojo lejano parcialmente oculto, su posible acento no se resuelve con certeza. Avanzada falla por el próximo.",
+        "source_file": "reviews/reviewer-a.json",
+        "json_id": "B20"
+      },
+      {
+        "reviewer": "B",
+        "criterion": "pupils",
+        "status": "FAIL",
+        "note": "Pupila cercana con nucleo solido; ojo lejano muy estrecho deja clase de nucleo indeterminada, no PASS.",
+        "C0": "FAIL",
+        "C1": "FAIL",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B20"
+      }
+    ],
+    "defect_id": "FP-03-D03",
+    "request_id": "FP-03",
+    "blind_id": "B20",
+    "subject": "LION",
+    "variant": "advanced",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-03\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-03\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-03\\strokes-preview.png"
+  },
+  {
+    "criterion_group": "eyebrows",
+    "historical_reports": [
+      {
+        "reviewer": "B",
+        "criterion": "eyebrows",
+        "status": "FAIL",
+        "note": "Dos cejas anchas con forma de banda/cuna solida; carecen de interior blanco. No las cuento como MARK.",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B22"
+      },
+      {
+        "reviewer": "B",
+        "criterion": "colorable_regions",
+        "status": "FAIL",
+        "note": "Cejas de banda/cuna rellenas; resto de superficies principales visualmente blanco.",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B22"
+      }
+    ],
+    "defect_id": "FP-04-D01",
+    "request_id": "FP-04",
+    "blind_id": "B22",
+    "subject": "LION",
+    "variant": "advanced",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-04\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-04\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-04\\strokes-preview.png"
+  },
+  {
+    "criterion_group": "pupils",
+    "historical_reports": [
+      {
+        "reviewer": "A",
+        "criterion": "pupils",
+        "status": "FAIL",
+        "status_C0": "FAIL",
+        "status_C1": "FAIL",
+        "note": "Pupila próxima sólida dentro de iris blanco; en ojo lejano la porción muy pequeña no permite certificar centro hueco ni una segunda marca independiente. Avanzada falla por el ojo próximo.",
+        "source_file": "reviews/reviewer-a.json",
+        "json_id": "B22"
+      },
+      {
+        "reviewer": "B",
+        "criterion": "pupils",
+        "status": "FAIL",
+        "note": "Pupila cercana con nucleo solido; ojo lejano comprimido con clase no resuelta.",
+        "C0": "FAIL",
+        "C1": "FAIL",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B22"
+      }
+    ],
+    "defect_id": "FP-04-D02",
+    "request_id": "FP-04",
+    "blind_id": "B22",
+    "subject": "LION",
+    "variant": "advanced",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-04\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-04\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-04\\strokes-preview.png"
+  },
+  {
+    "criterion_group": "nostrils",
+    "historical_reports": [
+      {
+        "reviewer": "A",
+        "criterion": "nostrils",
+        "status": "FAIL",
+        "status_C0": "FAIL",
+        "status_C1": "FAIL",
+        "note": "La nariz está delimitada y blanca, pero no se reconoce ninguna apertura/indicación de fosa separada. No se toma la región completa de nariz ni un brillo superior como dos fosas huecas. Rasgo exigido ausente, no NO APLICA.",
+        "source_file": "reviews/reviewer-a.json",
+        "json_id": "B07"
+      },
+      {
+        "reviewer": "C-adjudication",
+        "criterion": "nostrils",
+        "status_C0": "FAIL",
+        "status_C1": "FAIL",
+        "note": "La pupila próxima conserva aspecto de punto compacto local y blanco ocular legible; la lejana está tan adherida al borde y parcialmente reducida que su forma completa queda indeterminada. Se mantiene FAIL C0/C1 y funcional por ausencia de indicación individual de fosa requerida para el dálmata.",
+        "source_file": "reviews/adjudication.json",
+        "json_id": "B07"
+      }
+    ],
+    "defect_id": "FP-05-D01",
+    "request_id": "FP-05",
+    "blind_id": "B07",
+    "subject": "DALMATIAN",
+    "variant": "basic",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-05\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-05\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-05\\strokes-preview.png"
+  },
+  {
+    "criterion_group": "pupils",
+    "historical_reports": [
+      {
+        "reviewer": "A",
+        "criterion": "pupils",
+        "status": "FAIL",
+        "status_C0": "FAIL",
+        "status_C1": "PASS",
+        "note": "Dos pupilas sólidas, locales y compactas en ojos delineados con blanco ocular legible: FAIL C0, admisibles C1 básica.",
+        "source_file": "reviews/reviewer-a.json",
+        "json_id": "B07"
+      },
+      {
+        "reviewer": "B",
+        "criterion": "pupils",
+        "status": "FAIL",
+        "note": "Dos pupilas ovaladas grandes, rellenas y pegadas al borde del ojo; no discos simples locales C1.",
+        "C0": "FAIL",
+        "C1": "FAIL",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B07"
+      }
+    ],
+    "defect_id": "FP-05-D02",
+    "request_id": "FP-05",
+    "blind_id": "B07",
+    "subject": "DALMATIAN",
+    "variant": "basic",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-05\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-05\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-05\\strokes-preview.png"
+  },
+  {
+    "criterion_group": "artistic_fidelity",
+    "historical_reports": [
+      {
+        "reviewer": "B",
+        "criterion": "artistic_fidelity",
+        "status": "FAIL",
+        "note": "Dalmata y anatomia reconocibles, pero falta la delimitacion blanca de diez manchas exigida por los rasgos esenciales; sonrisa cerrada menor.",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B04"
+      }
+    ],
+    "defect_id": "FP-07-D01",
+    "request_id": "FP-07",
+    "blind_id": "B04",
+    "subject": "DALMATIAN",
+    "variant": "basic",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-07\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-07\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-07\\strokes-preview.png"
+  },
+  {
+    "criterion_group": "coat_regions",
+    "historical_reports": [
+      {
+        "reviewer": "A",
+        "criterion": "colorable_regions",
+        "status": "FAIL",
+        "status_C0": "FAIL",
+        "status_C1": "FAIL",
+        "note": "Diez manchas sólidas observadas en orejas, mejilla, cuello y extremidades/flanco; otras manchas sí están huecas. Son REGION, nunca diez marcas admisibles.",
+        "source_file": "reviews/reviewer-a.json",
+        "json_id": "B04"
+      },
+      {
+        "reviewer": "B",
+        "criterion": "colorable_regions",
+        "status": "FAIL",
+        "note": "Diez manchas de pelaje rellenas, mezcladas con otras huecas. Pierden el interior blanco requerido; no se incluyen en el conteo MARK.",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B04"
+      },
+      {
+        "reviewer": "C-adjudication",
+        "criterion": "coat_regions",
+        "status_C0": "FAIL",
+        "status_C1": "FAIL",
+        "note": "Las manchas sólidas del manto bastan para FAIL C0/C1 y funcional: son REGION requeridas, no MARK. En la disputa de pupilas, la lejana es vertical y fusionada; la próxima no permite sostener con suficiente seguridad disco simple frente a óvalo adherido, por lo que queda indeterminada.",
+        "source_file": "reviews/adjudication.json",
+        "json_id": "B04"
+      }
+    ],
+    "defect_id": "FP-07-D02",
+    "request_id": "FP-07",
+    "blind_id": "B04",
+    "subject": "DALMATIAN",
+    "variant": "basic",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-07\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-07\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-07\\strokes-preview.png"
+  },
+  {
+    "criterion_group": "line_width",
+    "historical_reports": [
+      {
+        "reviewer": "B",
+        "criterion": "line_width",
+        "status": "FAIL",
+        "note": "Se aprecian cambios de grosor en detalles y contornos, afinamientos y discontinuidad local del lomo/cuello; basica no plenamente uniforme.",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B04"
+      }
+    ],
+    "defect_id": "FP-07-D03",
+    "request_id": "FP-07",
+    "blind_id": "B04",
+    "subject": "DALMATIAN",
+    "variant": "basic",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-07\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-07\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-07\\strokes-preview.png"
+  },
+  {
+    "criterion_group": "nostrils",
+    "historical_reports": [
+      {
+        "reviewer": "A",
+        "criterion": "nostrils",
+        "status": "FAIL",
+        "status_C0": "FAIL",
+        "status_C1": "FAIL",
+        "note": "La nariz está delimitada y blanca, pero no se reconoce ninguna apertura/indicación de fosa separada. No se toma la región completa de nariz ni un brillo superior como dos fosas huecas. Rasgo exigido ausente, no NO APLICA.",
+        "source_file": "reviews/reviewer-a.json",
+        "json_id": "B04"
+      }
+    ],
+    "defect_id": "FP-07-D04",
+    "request_id": "FP-07",
+    "blind_id": "B04",
+    "subject": "DALMATIAN",
+    "variant": "basic",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-07\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-07\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-07\\strokes-preview.png"
+  },
+  {
+    "criterion_group": "pupils",
+    "historical_reports": [
+      {
+        "reviewer": "A",
+        "criterion": "pupils",
+        "status": "FAIL",
+        "status_C0": "FAIL",
+        "status_C1": "FAIL",
+        "note": "Dos pupilas sólidas. La próxima es compacta y admisible C1 básica; la lejana es alargada verticalmente y se fusiona con el contorno inferior ocular, por lo que se clasifica inadmisible. C0 falla ambas.",
+        "source_file": "reviews/reviewer-a.json",
+        "json_id": "B04"
+      },
+      {
+        "reviewer": "B",
+        "criterion": "pupils",
+        "status": "FAIL",
+        "note": "Dos pupilas ovaladas rellenas y unidas al borde ocular: su funcion es pupila, pero su forma alargada/pegada no es disco simple C1.",
+        "C0": "FAIL",
+        "C1": "FAIL",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B04"
+      }
+    ],
+    "defect_id": "FP-07-D05",
+    "request_id": "FP-07",
+    "blind_id": "B04",
+    "subject": "DALMATIAN",
+    "variant": "basic",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-07\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-07\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-07\\strokes-preview.png"
+  },
+  {
+    "criterion_group": "nostrils",
+    "historical_reports": [
+      {
+        "reviewer": "A",
+        "criterion": "nostrils",
+        "status": "FAIL",
+        "status_C0": "FAIL",
+        "status_C1": "FAIL",
+        "note": "La nariz está delimitada y blanca, pero no se reconoce ninguna apertura/indicación de fosa separada. No se toma la región completa de nariz ni un brillo superior como dos fosas huecas. Rasgo exigido ausente, no NO APLICA.",
+        "source_file": "reviews/reviewer-a.json",
+        "json_id": "B03"
+      },
+      {
+        "reviewer": "C-adjudication",
+        "criterion": "nostrils",
+        "status_C0": "FAIL",
+        "status_C1": "FAIL",
+        "note": "Se confirma la observación de A: nariz blanca con una partición superior, pero sin indicación de fosa individualizada. El rasgo nasal interno no se demuestra con el contorno externo de nariz; bajo los rasgos esenciales congelados para dálmata, ausencia no es NO APLICA.",
+        "source_file": "reviews/adjudication.json",
+        "json_id": "B03"
+      }
+    ],
+    "defect_id": "FP-08-D01",
+    "request_id": "FP-08",
+    "blind_id": "B03",
+    "subject": "DALMATIAN",
+    "variant": "basic",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-08\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-08\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-08\\strokes-preview.png"
+  },
+  {
+    "criterion_group": "pupils",
+    "historical_reports": [
+      {
+        "reviewer": "A",
+        "criterion": "pupils",
+        "status": "FAIL",
+        "status_C0": "FAIL",
+        "status_C1": "FAIL",
+        "note": "Dos centros pupilares sólidos, sin hueco central blanco; avanzada los prohíbe en C0 y C1.",
+        "source_file": "reviews/reviewer-a.json",
+        "json_id": "B16"
+      },
+      {
+        "reviewer": "B",
+        "criterion": "pupils",
+        "status": "FAIL",
+        "note": "Dos pupilas solidas verticales, aunque rodeadas de blanco ocular; avanzada exige centro hueco.",
+        "C0": "FAIL",
+        "C1": "FAIL",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B16"
+      }
+    ],
+    "defect_id": "FP-09-D01",
+    "request_id": "FP-09",
+    "blind_id": "B16",
+    "subject": "DRUID",
+    "variant": "advanced",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-09\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-09\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-09\\strokes-preview.png"
+  },
+  {
+    "criterion_group": "pupils",
+    "historical_reports": [
+      {
+        "reviewer": "A",
+        "criterion": "pupils",
+        "status": "FAIL",
+        "status_C0": "FAIL",
+        "status_C1": "FAIL",
+        "note": "Pupila próxima sólida y pupila lejana hueca: la existencia de una pupila hueca no compensa la sólida bajo avanzada.",
+        "source_file": "reviews/reviewer-a.json",
+        "json_id": "B19"
+      },
+      {
+        "reviewer": "B",
+        "criterion": "pupils",
+        "status": "FAIL",
+        "note": "Pupila cercana solida; pupila lejana hueca. Avanzada no permite el acento solido.",
+        "C0": "FAIL",
+        "C1": "FAIL",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B19"
+      }
+    ],
+    "defect_id": "FP-10-D01",
+    "request_id": "FP-10",
+    "blind_id": "B19",
+    "subject": "DRUID",
+    "variant": "advanced",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-10\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-10\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-10\\strokes-preview.png"
+  },
+  {
+    "criterion_group": "pupils",
+    "historical_reports": [
+      {
+        "reviewer": "A",
+        "criterion": "pupils",
+        "status": "FAIL",
+        "status_C0": "FAIL",
+        "status_C1": "FAIL",
+        "note": "Dos pupilas rellenas con un brillo blanco pequeño y excéntrico. El brillo no es un hueco central pupilar; avanzada exige huecas en ambas rúbricas.",
+        "source_file": "reviews/reviewer-a.json",
+        "json_id": "B12"
+      },
+      {
+        "reviewer": "B",
+        "criterion": "pupils",
+        "status": "FAIL",
+        "note": "Dos pupilas rellenas con un pequeno brillo blanco; el brillo no da interior hueco coloreable. Avanzada exige pupilas huecas.",
+        "C0": "FAIL",
+        "C1": "FAIL",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B12"
+      }
+    ],
+    "defect_id": "FP-11-D01",
+    "request_id": "FP-11",
+    "blind_id": "B12",
+    "subject": "DRUID",
+    "variant": "advanced",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-11\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-11\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-11\\strokes-preview.png"
+  },
+  {
+    "criterion_group": "colorable_regions",
+    "historical_reports": [
+      {
+        "reviewer": "A",
+        "criterion": "colorable_regions",
+        "status": "FAIL",
+        "status_C0": "FAIL",
+        "status_C1": "FAIL",
+        "note": "Discontinuidad visible del borde derecho del bigote/barba junto a la mejilla, cerca de [0.566,0.214]; el compartimento que debía delimitar queda abierto. No confundir la abertura con un interior blanco certificado.",
+        "source_file": "reviews/reviewer-a.json",
+        "json_id": "B11"
+      }
+    ],
+    "defect_id": "FP-13-D01",
+    "request_id": "FP-13",
+    "blind_id": "B11",
+    "subject": "DRUID",
+    "variant": "basic",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-13\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-13\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-13\\strokes-preview.png"
+  },
+  {
+    "criterion_group": "line_width",
+    "historical_reports": [
+      {
+        "reviewer": "A",
+        "criterion": "line_width",
+        "status": "FAIL",
+        "status_C0": "FAIL",
+        "status_C1": "FAIL",
+        "note": "Básica: arrugas frontales y vetas del bastón más finas que capa, túnica y barba. Diferencia repetida de grosor entre funciones, aunque la figura sigue siendo legible a 512.",
+        "source_file": "reviews/reviewer-a.json",
+        "json_id": "B11"
+      },
+      {
+        "reviewer": "B",
+        "criterion": "line_width",
+        "status": "FAIL",
+        "note": "Arrugas de frente notablemente finas frente a fronteras de cuerpo y ropa; incisiones de baston tambien mas finas. Basica no uniforme.",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B11"
+      },
+      {
+        "reviewer": "C-adjudication",
+        "criterion": "line_width",
+        "status_C0": "FAIL",
+        "status_C1": "FAIL",
+        "note": "C0/C1 fallan por grosor no uniforme: arrugas frontales y vetas de bastón frente a capa/túnica. El hueco local que preocupó a A no borra el rasgo esencial de barba: su superficie se reconoce delimitada en el original y en el mapa suministrado. No hay motivo suficiente para FAIL funcional.",
+        "source_file": "reviews/adjudication.json",
+        "json_id": "B11"
+      }
+    ],
+    "defect_id": "FP-13-D02",
+    "request_id": "FP-13",
+    "blind_id": "B11",
+    "subject": "DRUID",
+    "variant": "basic",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-13\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-13\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-13\\strokes-preview.png"
+  },
+  {
+    "criterion_group": "line_width",
+    "historical_reports": [
+      {
+        "reviewer": "A",
+        "criterion": "line_width",
+        "status": "FAIL",
+        "status_C0": "FAIL",
+        "status_C1": "FAIL",
+        "note": "Básica: vetas del bastón y pliegues interiores más finos que fronteras principales, con tramos largos afinados. Diferencia repetida de grosor entre funciones, aunque la figura sigue siendo legible a 512.",
+        "source_file": "reviews/reviewer-a.json",
+        "json_id": "B13"
+      },
+      {
+        "reviewer": "B",
+        "criterion": "line_width",
+        "status": "FAIL",
+        "note": "Finas incisiones interiores del baston y pliegues afinados frente a fronteras gruesas de capa y tunica; basica no uniforme.",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B13"
+      }
+    ],
+    "defect_id": "FP-14-D01",
+    "request_id": "FP-14",
+    "blind_id": "B13",
+    "subject": "DRUID",
+    "variant": "basic",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-14\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-14\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-14\\strokes-preview.png"
+  },
+  {
+    "criterion_group": "pupils",
+    "historical_reports": [
+      {
+        "reviewer": "A",
+        "criterion": "pupils",
+        "status": "FAIL",
+        "status_C0": "FAIL",
+        "status_C1": "PASS",
+        "note": "Dos pupilas sólidas compactas con blanco ocular legible; C0 FAIL, C1 básica admite las dos.",
+        "source_file": "reviews/reviewer-a.json",
+        "json_id": "B13"
+      },
+      {
+        "reviewer": "B",
+        "criterion": "pupils",
+        "status": "FAIL",
+        "note": "Dos pupilas de punto/disco compacto solido: C0 falla; basica C1 permite estos acentos locales.",
+        "C0": "FAIL",
+        "C1": "PASS",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B13"
+      }
+    ],
+    "defect_id": "FP-14-D02",
+    "request_id": "FP-14",
+    "blind_id": "B13",
+    "subject": "DRUID",
+    "variant": "basic",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-14\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-14\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-14\\strokes-preview.png"
+  },
+  {
+    "criterion_group": "line_width",
+    "historical_reports": [
+      {
+        "reviewer": "A",
+        "criterion": "line_width",
+        "status": "FAIL",
+        "status_C0": "FAIL",
+        "status_C1": "FAIL",
+        "note": "Básica: veta del bastón y algunos pliegues sensiblemente más finos que contorno de túnica, barba y botas. Diferencia repetida de grosor entre funciones, aunque la figura sigue siendo legible a 512.",
+        "source_file": "reviews/reviewer-a.json",
+        "json_id": "B02"
+      },
+      {
+        "reviewer": "B",
+        "criterion": "line_width",
+        "status": "FAIL",
+        "note": "Fronteras de tunica y silueta gruesas frente a incisiones mas finas del baston y pliegues/barba; basica no mantiene grosor uniforme por segmentos.",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B02"
+      }
+    ],
+    "defect_id": "FP-15-D01",
+    "request_id": "FP-15",
+    "blind_id": "B02",
+    "subject": "DRUID",
+    "variant": "basic",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-15\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-15\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-15\\strokes-preview.png"
+  },
+  {
+    "criterion_group": "pupils",
+    "historical_reports": [
+      {
+        "reviewer": "A",
+        "criterion": "pupils",
+        "status": "FAIL",
+        "status_C0": "FAIL",
+        "status_C1": "PASS",
+        "note": "Dos pupilas compactas sólidas dentro de ojos delineados; blanco ocular visible alrededor. C0 falla; C1 básica las admite.",
+        "source_file": "reviews/reviewer-a.json",
+        "json_id": "B02"
+      },
+      {
+        "reviewer": "B",
+        "criterion": "pupils",
+        "status": "FAIL",
+        "note": "Dos pupilas compactas solidas, con blanco ocular alrededor: C0 falla; admisibles como MARK en basica C1.",
+        "C0": "FAIL",
+        "C1": "PASS",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B02"
+      }
+    ],
+    "defect_id": "FP-15-D02",
+    "request_id": "FP-15",
+    "blind_id": "B02",
+    "subject": "DRUID",
+    "variant": "basic",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-15\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-15\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-15\\strokes-preview.png"
+  },
+  {
+    "criterion_group": "line_width",
+    "historical_reports": [
+      {
+        "reviewer": "A",
+        "criterion": "line_width",
+        "status": "FAIL",
+        "status_C0": "FAIL",
+        "status_C1": "FAIL",
+        "note": "Básica: vetas del bastón, pliegues y algunos mechones son más finos que las fronteras de túnica/capa. Diferencia repetida de grosor entre funciones, aunque la figura sigue siendo legible a 512.",
+        "source_file": "reviews/reviewer-a.json",
+        "json_id": "B08"
+      },
+      {
+        "reviewer": "B",
+        "criterion": "line_width",
+        "status": "FAIL",
+        "note": "La silueta y ropa son mas gruesas que incisiones afinadas del baston y detalles de barba; jerarquia visible en variante basica.",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B08"
+      }
+    ],
+    "defect_id": "FP-16-D01",
+    "request_id": "FP-16",
+    "blind_id": "B08",
+    "subject": "DRUID",
+    "variant": "basic",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-16\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-16\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-16\\strokes-preview.png"
+  },
+  {
+    "criterion_group": "pupils",
+    "historical_reports": [
+      {
+        "reviewer": "A",
+        "criterion": "pupils",
+        "status": "FAIL",
+        "status_C0": "FAIL",
+        "status_C1": "FAIL",
+        "note": "Dos acentos sólidos. El próximo es verticalmente alargado y no un disco simple; el lejano está parcialmente ocluido por la nariz y no resuelvo su compactación. C0 falla; C1 no obtiene PASS.",
+        "source_file": "reviews/reviewer-a.json",
+        "json_id": "B08"
+      },
+      {
+        "reviewer": "B",
+        "criterion": "pupils",
+        "status": "FAIL",
+        "note": "Dos pupilas solidas verticales/alargadas, sin forma de disco simple; C0 y C1 fallan.",
+        "C0": "FAIL",
+        "C1": "FAIL",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B08"
+      },
+      {
+        "reviewer": "C-adjudication",
+        "criterion": "pupils",
+        "status_C0": "FAIL",
+        "status_C1": "FAIL",
+        "note": "La pupila próxima es un óvalo vertical alargado; la lejana está parcialmente tapada por nariz/borde ocular y se mantiene indeterminada. C0 falla por sólido; C1 falla ya por el óvalo próximo y por jerarquía de grosor en básica.",
+        "source_file": "reviews/adjudication.json",
+        "json_id": "B08"
+      }
+    ],
+    "defect_id": "FP-16-D02",
+    "request_id": "FP-16",
+    "blind_id": "B08",
+    "subject": "DRUID",
+    "variant": "basic",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-16\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-16\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-16\\strokes-preview.png"
+  },
+  {
+    "criterion_group": "artistic_fidelity",
+    "historical_reports": [
+      {
+        "reviewer": "A",
+        "criterion": "artistic_fidelity",
+        "status": "FAIL",
+        "status_C0": "FAIL",
+        "status_C1": "FAIL",
+        "note": "Dálmata completo y anatómicamente reconocible, pero boca abierta sonriente y lengua visible contradicen la expresión neutral solicitada.",
+        "source_file": "reviews/reviewer-a.json",
+        "json_id": "B18"
+      },
+      {
+        "reviewer": "B",
+        "criterion": "artistic_fidelity",
+        "status": "FAIL",
+        "note": "Dalmata y cuerpo completo reconocibles; boca muy abierta con sonrisa y lengua cambia la expresion neutral requerida.",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B18"
+      }
+    ],
+    "defect_id": "FP-18-D01",
+    "request_id": "FP-18",
+    "blind_id": "B18",
+    "subject": "DALMATIAN",
+    "variant": "advanced",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-18\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-18\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-18\\strokes-preview.png"
+  },
+  {
+    "criterion_group": "nostrils",
+    "historical_reports": [
+      {
+        "reviewer": "A",
+        "criterion": "nostrils",
+        "status": "FAIL",
+        "status_C0": "FAIL",
+        "status_C1": "FAIL",
+        "note": "Dos puntos/óvalos sólidos dentro de nariz; avanzada requiere aperturas huecas.",
+        "source_file": "reviews/reviewer-a.json",
+        "json_id": "B18"
+      },
+      {
+        "reviewer": "B",
+        "criterion": "nostrils",
+        "status": "FAIL",
+        "note": "Dos puntos/acentos nasales rellenos; avanzada no permite MARK.",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B18"
+      }
+    ],
+    "defect_id": "FP-18-D02",
+    "request_id": "FP-18",
+    "blind_id": "B18",
+    "subject": "DALMATIAN",
+    "variant": "advanced",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-18\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-18\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-18\\strokes-preview.png"
+  },
+  {
+    "criterion_group": "nostrils",
+    "historical_reports": [
+      {
+        "reviewer": "A",
+        "criterion": "nostrils",
+        "status": "FAIL",
+        "status_C0": "FAIL",
+        "status_C1": "FAIL",
+        "note": "La nariz está delimitada y blanca, pero no se reconoce ninguna apertura/indicación de fosa separada. No se toma la región completa de nariz ni un brillo superior como dos fosas huecas. Rasgo exigido ausente, no NO APLICA.",
+        "source_file": "reviews/reviewer-a.json",
+        "json_id": "B17"
+      },
+      {
+        "reviewer": "C-adjudication",
+        "criterion": "nostrils",
+        "status_C0": "FAIL",
+        "status_C1": "FAIL",
+        "note": "Dos pupilas rellenas con brillo excéntrico son inadmisibles en avanzada bajo C0 y C1. Para el desacuerdo funcional se confirma que el dibujo de nariz es una partición, sin indicaciones individuales de fosa; falta un rasgo esencial nasal del dálmata.",
+        "source_file": "reviews/adjudication.json",
+        "json_id": "B17"
+      }
+    ],
+    "defect_id": "FP-20-D01",
+    "request_id": "FP-20",
+    "blind_id": "B17",
+    "subject": "DALMATIAN",
+    "variant": "advanced",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-20\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-20\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-20\\strokes-preview.png"
+  },
+  {
+    "criterion_group": "pupils",
+    "historical_reports": [
+      {
+        "reviewer": "A",
+        "criterion": "pupils",
+        "status": "FAIL",
+        "status_C0": "FAIL",
+        "status_C1": "FAIL",
+        "note": "Dos pupilas rellenas con brillo blanco excéntrico; no son huecos centrales. Avanzada prohíbe MARK sólidos.",
+        "source_file": "reviews/reviewer-a.json",
+        "json_id": "B17"
+      },
+      {
+        "reviewer": "B",
+        "criterion": "pupils",
+        "status": "FAIL",
+        "note": "Dos pupilas rellenas con brillos blancos pequenos; avanzada exige huecos, el brillo no sustituye interior blanco.",
+        "C0": "FAIL",
+        "C1": "FAIL",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B17"
+      }
+    ],
+    "defect_id": "FP-20-D02",
+    "request_id": "FP-20",
+    "blind_id": "B17",
+    "subject": "DALMATIAN",
+    "variant": "advanced",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-20\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-20\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-20\\strokes-preview.png"
+  },
+  {
+    "criterion_group": "eyebrows",
+    "historical_reports": [
+      {
+        "reviewer": "B",
+        "criterion": "eyebrows",
+        "status": "FAIL",
+        "note": "Dos cejas anchas con forma de banda/cuna solida; carecen de interior blanco. No las cuento como MARK.",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B24"
+      },
+      {
+        "reviewer": "B",
+        "criterion": "colorable_regions",
+        "status": "FAIL",
+        "note": "Cejas de banda/cuna rellenas; resto de superficies principales visualmente blanco.",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B24"
+      }
+    ],
+    "defect_id": "FP-21-D01",
+    "request_id": "FP-21",
+    "blind_id": "B24",
+    "subject": "LION",
+    "variant": "basic",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-21\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-21\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-21\\strokes-preview.png"
+  },
+  {
+    "criterion_group": "line_width",
+    "historical_reports": [
+      {
+        "reviewer": "A",
+        "criterion": "line_width",
+        "status": "FAIL",
+        "status_C0": "FAIL",
+        "status_C1": "FAIL",
+        "note": "Básica: bigotes/detalle bucal más finos que contorno de cuerpo y cejas, y largos afinamientos en melena. Diferencia repetida de grosor entre funciones, aunque la figura sigue siendo legible a 512.",
+        "source_file": "reviews/reviewer-a.json",
+        "json_id": "B24"
+      },
+      {
+        "reviewer": "B",
+        "criterion": "line_width",
+        "status": "FAIL",
+        "note": "Silueta y patas gruesas frente a bigotes finos y detalles afinados de melena; basica muestra jerarquia.",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B24"
+      },
+      {
+        "reviewer": "C-adjudication",
+        "criterion": "line_width",
+        "status_C0": "FAIL",
+        "status_C1": "FAIL",
+        "note": "La pupila próxima es un disco compacto básico admisible C1. La posible pupila lejana y el acento de fosa lejana siguen indeterminados: ambos están unidos/ocultos por otros trazos y no permiten afirmar un MARK independiente ni un hueco. C0/C1 fallan por grosor no uniforme independientemente de esas incertidumbres.",
+        "source_file": "reviews/adjudication.json",
+        "json_id": "B24"
+      }
+    ],
+    "defect_id": "FP-21-D02",
+    "request_id": "FP-21",
+    "blind_id": "B24",
+    "subject": "LION",
+    "variant": "basic",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-21\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-21\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-21\\strokes-preview.png"
+  },
+  {
+    "criterion_group": "nostrils",
+    "historical_reports": [
+      {
+        "reviewer": "B",
+        "criterion": "nostrils",
+        "status": "FAIL",
+        "note": "Fosa cercana hueca; la lejana es un acento alargado solido unido al borde de la nariz, no disco simple.",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B24"
+      }
+    ],
+    "defect_id": "FP-21-D03",
+    "request_id": "FP-21",
+    "blind_id": "B24",
+    "subject": "LION",
+    "variant": "basic",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-21\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-21\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-21\\strokes-preview.png"
+  },
+  {
+    "criterion_group": "pupils",
+    "historical_reports": [
+      {
+        "reviewer": "A",
+        "criterion": "pupils",
+        "status": "FAIL",
+        "status_C0": "FAIL",
+        "status_C1": "PASS",
+        "note": "Pupila próxima sólida casi circular, admisible C1 básica por blanco ocular circundante; ojo lejano muestra blanco en la porción pupilar visible.",
+        "source_file": "reviews/reviewer-a.json",
+        "json_id": "B24"
+      },
+      {
+        "reviewer": "B",
+        "criterion": "pupils",
+        "status": "FAIL",
+        "note": "Pupila cercana como disco solido admisible en basica C1; ojo lejano parcialmente tapado no permite resolver su centro.",
+        "C0": "FAIL",
+        "C1": "NO VERIFICADO",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B24"
+      }
+    ],
+    "defect_id": "FP-21-D04",
+    "request_id": "FP-21",
+    "blind_id": "B24",
+    "subject": "LION",
+    "variant": "basic",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-21\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-21\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-21\\strokes-preview.png"
+  },
+  {
+    "criterion_group": "eyebrows",
+    "historical_reports": [
+      {
+        "reviewer": "B",
+        "criterion": "eyebrows",
+        "status": "FAIL",
+        "note": "Dos cejas anchas con forma de banda/cuna solida; carecen de interior blanco. No las cuento como MARK.",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B14"
+      },
+      {
+        "reviewer": "B",
+        "criterion": "colorable_regions",
+        "status": "FAIL",
+        "note": "Cejas de banda/cuna rellenas; resto de superficies principales visualmente blanco.",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B14"
+      }
+    ],
+    "defect_id": "FP-22-D01",
+    "request_id": "FP-22",
+    "blind_id": "B14",
+    "subject": "LION",
+    "variant": "basic",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-22\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-22\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-22\\strokes-preview.png"
+  },
+  {
+    "criterion_group": "line_width",
+    "historical_reports": [
+      {
+        "reviewer": "A",
+        "criterion": "line_width",
+        "status": "FAIL",
+        "status_C0": "FAIL",
+        "status_C1": "FAIL",
+        "note": "Básica: bigotes y detalles bucales más finos que silueta, mientras cejas y varios arranques de melena se engrosan. Diferencia repetida de grosor entre funciones, aunque la figura sigue siendo legible a 512.",
+        "source_file": "reviews/reviewer-a.json",
+        "json_id": "B14"
+      },
+      {
+        "reviewer": "B",
+        "criterion": "line_width",
+        "status": "FAIL",
+        "note": "Detalle de bigotes y melena mas fino y afinado que silueta; no se mantiene anchura uniforme de basica.",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B14"
+      }
+    ],
+    "defect_id": "FP-22-D02",
+    "request_id": "FP-22",
+    "blind_id": "B14",
+    "subject": "LION",
+    "variant": "basic",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-22\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-22\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-22\\strokes-preview.png"
+  },
+  {
+    "criterion_group": "eyebrows",
+    "historical_reports": [
+      {
+        "reviewer": "B",
+        "criterion": "eyebrows",
+        "status": "FAIL",
+        "note": "Dos cejas anchas con forma de banda/cuna solida; carecen de interior blanco. No las cuento como MARK.",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B10"
+      },
+      {
+        "reviewer": "B",
+        "criterion": "colorable_regions",
+        "status": "FAIL",
+        "note": "Cejas de banda/cuna rellenas; resto de superficies principales visualmente blanco.",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B10"
+      }
+    ],
+    "defect_id": "FP-23-D01",
+    "request_id": "FP-23",
+    "blind_id": "B10",
+    "subject": "LION",
+    "variant": "basic",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-23\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-23\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-23\\strokes-preview.png"
+  },
+  {
+    "criterion_group": "line_width",
+    "historical_reports": [
+      {
+        "reviewer": "A",
+        "criterion": "line_width",
+        "status": "FAIL",
+        "status_C0": "FAIL",
+        "status_C1": "FAIL",
+        "note": "Básica: bigotes y dientes/curvas de lengua son más finos que silueta y cejas, con afinamiento largo de melena. Diferencia repetida de grosor entre funciones, aunque la figura sigue siendo legible a 512.",
+        "source_file": "reviews/reviewer-a.json",
+        "json_id": "B10"
+      },
+      {
+        "reviewer": "B",
+        "criterion": "line_width",
+        "status": "FAIL",
+        "note": "Contornos corporales gruesos frente a bigotes y detalles afinados de melena/rostro; basica muestra jerarquia.",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B10"
+      },
+      {
+        "reviewer": "C-adjudication",
+        "criterion": "line_width",
+        "status_C0": "FAIL",
+        "status_C1": "FAIL",
+        "note": "Se confirma el disco compacto próximo y se conserva la incertidumbre de A sobre el acento lejano, que es parcial y contiguo a ceja/puente nasal. El FAIL C0/C1 no depende de resolver ese acento: la básica muestra grosor distinto entre silueta y detalles/bigotes.",
+        "source_file": "reviews/adjudication.json",
+        "json_id": "B10"
+      }
+    ],
+    "defect_id": "FP-23-D02",
+    "request_id": "FP-23",
+    "blind_id": "B10",
+    "subject": "LION",
+    "variant": "basic",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-23\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-23\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-23\\strokes-preview.png"
+  },
+  {
+    "criterion_group": "pupils",
+    "historical_reports": [
+      {
+        "reviewer": "A",
+        "criterion": "pupils",
+        "status": "FAIL",
+        "status_C0": "FAIL",
+        "status_C1": "NO VERIFICADO",
+        "note": "Pupila próxima sólida compacta (admisible C1 básica); parte visible del ojo lejano junto a ceja no permite distinguir con seguridad una pupila sólida de su borde. C0 falla; C1 pupilas NO VERIFICADO.",
+        "source_file": "reviews/reviewer-a.json",
+        "json_id": "B10"
+      },
+      {
+        "reviewer": "B",
+        "criterion": "pupils",
+        "status": "FAIL",
+        "note": "Dos acentos de pupila compactos solidos; C0 falla, C1 basica los admite con blanco ocular visible.",
+        "C0": "FAIL",
+        "C1": "PASS",
+        "source_file": "reviews/reviewer-b.json",
+        "json_id": "B10"
+      }
+    ],
+    "defect_id": "FP-23-D03",
+    "request_id": "FP-23",
+    "blind_id": "B10",
+    "subject": "LION",
+    "variant": "basic",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-23\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-23\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-23\\strokes-preview.png"
+  },
+  {
+    "criterion_group": "line_width",
+    "historical_reports": [
+      {
+        "reviewer": "A",
+        "criterion": "line_width",
+        "status": "FAIL",
+        "status_C0": "FAIL",
+        "status_C1": "FAIL",
+        "note": "Básica: detalle de lengua/dientes y algunos bigotes más finos que las fronteras principales, y melena con afinamiento prolongado. Diferencia repetida de grosor entre funciones, aunque la figura sigue siendo legible a 512.",
+        "source_file": "reviews/reviewer-a.json",
+        "json_id": "B23"
+      }
+    ],
+    "defect_id": "FP-24-D01",
+    "request_id": "FP-24",
+    "blind_id": "B23",
+    "subject": "LION",
+    "variant": "basic",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-24\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-24\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-24\\strokes-preview.png"
+  },
+  {
+    "criterion_group": "mouth_cavity",
+    "historical_reports": [
+      {
+        "reviewer": "C-adjudication",
+        "criterion": "mouth_cavity",
+        "status_C0": "FAIL",
+        "status_C1": "FAIL",
+        "note": "La discrepancia de grosor no necesita decidirse para forzar PASS/FAIL: hay un fallo independiente de REGION requerida ya en el original. El borde superior izquierdo de lengua termina antes de tocar la pared izquierda de cavidad; lengua y cavidad quedan comunicadas. La lengua no cumple frontera cerrada y separación exigidas para el león.",
+        "source_file": "reviews/adjudication.json",
+        "json_id": "B23"
+      }
+    ],
+    "defect_id": "FP-24-D02",
+    "request_id": "FP-24",
+    "blind_id": "B23",
+    "subject": "LION",
+    "variant": "basic",
+    "historical_final": {
+      "C0": "FAIL",
+      "C1": "FAIL"
+    },
+    "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-24\\original.png",
+    "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-24\\strokes.svg",
+    "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-24\\strokes-preview.png"
+  }
+]

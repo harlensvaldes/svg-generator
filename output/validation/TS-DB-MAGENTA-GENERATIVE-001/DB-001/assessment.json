@@ -1,0 +1,451 @@
+{
+  "id": "DB-001",
+  "role": "generic independent worker; no specialist instructions used",
+  "tool": "built-in tools.image_gen__imagegen",
+  "observable_model": "not exposed",
+  "seed": "not exposed",
+  "scope": "Drawing generation and per-candidate visual assessment only",
+  "source_request": "genera la imagen de un pistolero al estilo disney en su version basica.",
+  "experiment_override": "Both basic and advanced generated independently as authorized; coloring excluded.",
+  "variants": {
+    "basic": {
+      "prompt_compliance": {
+        "common_template_fully_substituted": true,
+        "only_selected_variant": true,
+        "subject_preserved": true,
+        "style": "Disney animation style preserved in SUBJECT",
+        "framing": "full body default",
+        "pose": "natural simple standing default",
+        "expression": "neutral default",
+        "aspect_ratio": "1:1",
+        "correction_suffixes": "Added only for observed defects; invariants retained; each call is independent regeneration",
+        "prompt_omissions_observed": []
+      },
+      "calls": [
+        {
+          "number": 1,
+          "kind": "initial",
+          "arguments_path": "basic/call-01-arguments.json",
+          "prompt_path": "basic/call-01-prompt.txt",
+          "result_path": "basic/call-01-result.json",
+          "status": "success",
+          "raw_error": null,
+          "candidate_path": "basic/candidate-01.png"
+        },
+        {
+          "number": 2,
+          "kind": "correction regeneration",
+          "arguments_path": "basic/call-02-arguments.json",
+          "prompt_path": "basic/call-02-prompt.txt",
+          "result_path": "basic/call-02-result.json",
+          "status": "success",
+          "raw_error": null,
+          "candidate_path": "basic/candidate-02.png"
+        }
+      ],
+      "candidates": [
+        {
+          "id": "DB-001",
+          "variant": "basic",
+          "number": 1,
+          "path": "basic/candidate-01.png",
+          "visual_verdict": "FAIL",
+          "inspection": "tools.view_image; full displayed candidate; no pixel-based semantic fill classifier",
+          "rubric": {
+            "subject/style": {
+              "rating": "PASS",
+              "evidence": "Recognizable animated-style western gunslinger with hat, boots and holstered revolver(s)."
+            },
+            "framing/pose/expression": {
+              "rating": "PASS",
+              "evidence": "Full body, natural simple standing pose, neutral to mildly pleasant face; no explicit pose/expression was supplied."
+            },
+            "magenta ink": {
+              "rating": "PASS",
+              "evidence": "All visible drawing lines appear magenta in the displayed candidate; exact RGB is a separate check."
+            },
+            "white interiors": {
+              "rating": "FAIL",
+              "evidence": "Small specified enclosed features contain solid magenta, although most larger regions remain white."
+            },
+            "no fills": {
+              "rating": "FAIL",
+              "evidence": "Top of hat and boot soles nearly touch canvas edges despite full subject remaining inside. Eyebrow areas and visible nostril mark appear solid magenta."
+            },
+            "hollow pupils/nostrils": {
+              "rating": "FAIL",
+              "evidence": "Top of hat and boot soles nearly touch canvas edges despite full subject remaining inside. Eyebrow areas and visible nostril mark appear solid magenta."
+            },
+            "mouth/teeth/tongue": {
+              "rating": "NO APLICA",
+              "evidence": "Mouth is closed; no cavity, teeth or tongue exposed."
+            },
+            "contour continuity": {
+              "rating": "PASS",
+              "evidence": "No accidental contour gaps, duplicate scribbles, shadows or texture observed; intentional fold marks remain open."
+            },
+            "margins/extremities": {
+              "rating": "FAIL",
+              "evidence": "Top of hat and boot soles nearly touch canvas edges despite full subject remaining inside. Eyebrow areas and visible nostril mark appear solid magenta."
+            },
+            "density/separation": {
+              "rating": "PASS",
+              "evidence": "Details separated by visible white space and readable at available resolution."
+            },
+            "basic uniform width": {
+              "rating": "PASS",
+              "evidence": "Top of hat and boot soles nearly touch canvas edges despite full subject remaining inside. Eyebrow areas and visible nostril mark appear solid magenta."
+            },
+            "advanced width hierarchy": {
+              "rating": "NO APLICA",
+              "evidence": "Basic variant."
+            }
+          },
+          "observed_defects": [
+            "Top of hat and boot soles nearly touch canvas edges despite full subject remaining inside.",
+            "Eyebrow areas and visible nostril mark appear solid magenta."
+          ],
+          "technical": {
+            "rgb_exact": "NO VERIFICADO by this agent; no regeneration for antialiasing",
+            "dimensions": "Delegated to root technical processing",
+            "svg_certification": "Not performed by this drawing assessment"
+          }
+        },
+        {
+          "id": "DB-001",
+          "variant": "basic",
+          "number": 2,
+          "path": "basic/candidate-02.png",
+          "visual_verdict": "PASS",
+          "inspection": "tools.view_image; full displayed candidate; no pixel-based semantic fill classifier",
+          "rubric": {
+            "subject/style": {
+              "rating": "PASS",
+              "evidence": "Recognizable animated-style western gunslinger with hat, boots and holstered revolver(s)."
+            },
+            "framing/pose/expression": {
+              "rating": "PASS",
+              "evidence": "Full body, natural simple standing pose, neutral to mildly pleasant face; no explicit pose/expression was supplied."
+            },
+            "magenta ink": {
+              "rating": "PASS",
+              "evidence": "All visible drawing lines appear magenta in the displayed candidate; exact RGB is a separate check."
+            },
+            "white interiors": {
+              "rating": "PASS",
+              "evidence": "Background and visible enclosed regions appear white."
+            },
+            "no fills": {
+              "rating": "PASS",
+              "evidence": "No solid filled surfaces observed at available visual resolution."
+            },
+            "hollow pupils/nostrils": {
+              "rating": "PASS",
+              "evidence": "Visible eye/pupil and nostril contours have readable white centers at available resolution."
+            },
+            "mouth/teeth/tongue": {
+              "rating": "NO APLICA",
+              "evidence": "Mouth is closed; no cavity, teeth or tongue exposed."
+            },
+            "contour continuity": {
+              "rating": "PASS",
+              "evidence": "No accidental contour gaps, duplicate scribbles, shadows or texture observed; intentional fold marks remain open."
+            },
+            "margins/extremities": {
+              "rating": "PASS",
+              "evidence": "Subject and extremities remain inside canvas with generous visible white space."
+            },
+            "density/separation": {
+              "rating": "PASS",
+              "evidence": "Details separated by visible white space and readable at available resolution."
+            },
+            "basic uniform width": {
+              "rating": "PASS",
+              "evidence": "Approximately uniform, clearly readable width; no clear multi-level hierarchy observed."
+            },
+            "advanced width hierarchy": {
+              "rating": "NO APLICA",
+              "evidence": "Basic variant."
+            }
+          },
+          "observed_defects": [],
+          "technical": {
+            "rgb_exact": "NO VERIFICADO by this agent; no regeneration for antialiasing",
+            "dimensions": "Delegated to root technical processing",
+            "svg_certification": "Not performed by this drawing assessment"
+          }
+        }
+      ],
+      "final_path": "basic/candidate-02.png",
+      "final_visual_verdict": "PASS",
+      "selection_reason": "Latest correction resolves observed initial defects at available visual inspection; selected without image modification."
+    },
+    "advanced": {
+      "prompt_compliance": {
+        "common_template_fully_substituted": true,
+        "only_selected_variant": true,
+        "subject_preserved": true,
+        "style": "Disney animation style preserved in SUBJECT",
+        "framing": "full body default",
+        "pose": "natural simple standing default",
+        "expression": "neutral default",
+        "aspect_ratio": "1:1",
+        "correction_suffixes": "Added only for observed defects; invariants retained; each call is independent regeneration",
+        "prompt_omissions_observed": []
+      },
+      "calls": [
+        {
+          "number": 1,
+          "kind": "initial",
+          "arguments_path": "advanced/call-01-arguments.json",
+          "prompt_path": "advanced/call-01-prompt.txt",
+          "result_path": "advanced/call-01-result.json",
+          "status": "success",
+          "raw_error": null,
+          "candidate_path": "advanced/candidate-01.png"
+        },
+        {
+          "number": 2,
+          "kind": "correction regeneration",
+          "arguments_path": "advanced/call-02-arguments.json",
+          "prompt_path": "advanced/call-02-prompt.txt",
+          "result_path": "advanced/call-02-result.json",
+          "status": "success",
+          "raw_error": null,
+          "candidate_path": "advanced/candidate-02.png"
+        },
+        {
+          "number": 3,
+          "kind": "correction regeneration",
+          "arguments_path": "advanced/call-03-arguments.json",
+          "prompt_path": "advanced/call-03-prompt.txt",
+          "result_path": "advanced/call-03-result.json",
+          "status": "success",
+          "raw_error": null,
+          "candidate_path": "advanced/candidate-03.png"
+        }
+      ],
+      "candidates": [
+        {
+          "id": "DB-001",
+          "variant": "advanced",
+          "number": 1,
+          "path": "advanced/candidate-01.png",
+          "visual_verdict": "FAIL",
+          "inspection": "tools.view_image; full displayed candidate; no pixel-based semantic fill classifier",
+          "rubric": {
+            "subject/style": {
+              "rating": "PASS",
+              "evidence": "Recognizable animated-style western gunslinger with hat, boots and holstered revolver(s)."
+            },
+            "framing/pose/expression": {
+              "rating": "PASS",
+              "evidence": "Full body, natural simple standing pose, neutral to mildly pleasant face; no explicit pose/expression was supplied."
+            },
+            "magenta ink": {
+              "rating": "PASS",
+              "evidence": "All visible drawing lines appear magenta in the displayed candidate; exact RGB is a separate check."
+            },
+            "white interiors": {
+              "rating": "FAIL",
+              "evidence": "Small specified enclosed features contain solid magenta, although most larger regions remain white."
+            },
+            "no fills": {
+              "rating": "FAIL",
+              "evidence": "Top of hat and boot soles have very little white margin. Solid eyebrow areas and a non-hollow nostril mark."
+            },
+            "hollow pupils/nostrils": {
+              "rating": "FAIL",
+              "evidence": "Top of hat and boot soles have very little white margin. Solid eyebrow areas and a non-hollow nostril mark."
+            },
+            "mouth/teeth/tongue": {
+              "rating": "NO APLICA",
+              "evidence": "Mouth is closed; no cavity, teeth or tongue exposed."
+            },
+            "contour continuity": {
+              "rating": "PASS",
+              "evidence": "No accidental contour gaps, duplicate scribbles, shadows or texture observed; intentional fold marks remain open."
+            },
+            "margins/extremities": {
+              "rating": "FAIL",
+              "evidence": "Top of hat and boot soles have very little white margin. Solid eyebrow areas and a non-hollow nostril mark."
+            },
+            "density/separation": {
+              "rating": "PASS",
+              "evidence": "Details separated by visible white space and readable at available resolution."
+            },
+            "basic uniform width": {
+              "rating": "NO APLICA",
+              "evidence": "Advanced variant."
+            },
+            "advanced width hierarchy": {
+              "rating": "PASS",
+              "evidence": "Thicker exterior, medium structural lines and finer clothing/armor/facial details are visibly distinct."
+            }
+          },
+          "observed_defects": [
+            "Top of hat and boot soles have very little white margin.",
+            "Solid eyebrow areas and a non-hollow nostril mark."
+          ],
+          "technical": {
+            "rgb_exact": "NO VERIFICADO by this agent; no regeneration for antialiasing",
+            "dimensions": "Delegated to root technical processing",
+            "svg_certification": "Not performed by this drawing assessment"
+          }
+        },
+        {
+          "id": "DB-001",
+          "variant": "advanced",
+          "number": 2,
+          "path": "advanced/candidate-02.png",
+          "visual_verdict": "FAIL",
+          "inspection": "tools.view_image; full displayed candidate; no pixel-based semantic fill classifier",
+          "rubric": {
+            "subject/style": {
+              "rating": "PASS",
+              "evidence": "Recognizable animated-style western gunslinger with hat, boots and holstered revolver(s)."
+            },
+            "framing/pose/expression": {
+              "rating": "PASS",
+              "evidence": "Full body, natural simple standing pose, neutral to mildly pleasant face; no explicit pose/expression was supplied."
+            },
+            "magenta ink": {
+              "rating": "FAIL",
+              "evidence": "Black/dark-gray lines visibly outline eyes and nose while the rest is magenta."
+            },
+            "white interiors": {
+              "rating": "PASS",
+              "evidence": "Background and visible enclosed regions appear white."
+            },
+            "no fills": {
+              "rating": "PASS",
+              "evidence": "No solid filled surfaces observed at available visual resolution."
+            },
+            "hollow pupils/nostrils": {
+              "rating": "PASS",
+              "evidence": "Visible eye/pupil and nostril contours have readable white centers at available resolution."
+            },
+            "mouth/teeth/tongue": {
+              "rating": "NO APLICA",
+              "evidence": "Mouth is closed; no cavity, teeth or tongue exposed."
+            },
+            "contour continuity": {
+              "rating": "PASS",
+              "evidence": "No accidental contour gaps, duplicate scribbles, shadows or texture observed; intentional fold marks remain open."
+            },
+            "margins/extremities": {
+              "rating": "PASS",
+              "evidence": "Subject and extremities remain inside canvas with generous visible white space."
+            },
+            "density/separation": {
+              "rating": "PASS",
+              "evidence": "Details separated by visible white space and readable at available resolution."
+            },
+            "basic uniform width": {
+              "rating": "NO APLICA",
+              "evidence": "Advanced variant."
+            },
+            "advanced width hierarchy": {
+              "rating": "PASS",
+              "evidence": "Thicker exterior, medium structural lines and finer clothing/armor/facial details are visibly distinct."
+            }
+          },
+          "observed_defects": [
+            "Black/dark-gray lines visibly outline eyes and nose while the rest is magenta."
+          ],
+          "technical": {
+            "rgb_exact": "NO VERIFICADO by this agent; no regeneration for antialiasing",
+            "dimensions": "Delegated to root technical processing",
+            "svg_certification": "Not performed by this drawing assessment"
+          }
+        },
+        {
+          "id": "DB-001",
+          "variant": "advanced",
+          "number": 3,
+          "path": "advanced/candidate-03.png",
+          "visual_verdict": "FAIL",
+          "inspection": "tools.view_image; full displayed candidate; no pixel-based semantic fill classifier",
+          "rubric": {
+            "subject/style": {
+              "rating": "PASS",
+              "evidence": "Recognizable animated-style western gunslinger with hat, boots and holstered revolver(s)."
+            },
+            "framing/pose/expression": {
+              "rating": "PASS",
+              "evidence": "Full body, natural simple standing pose, neutral to mildly pleasant face; no explicit pose/expression was supplied."
+            },
+            "magenta ink": {
+              "rating": "PASS",
+              "evidence": "All visible drawing lines appear magenta in the displayed candidate; exact RGB is a separate check."
+            },
+            "white interiors": {
+              "rating": "FAIL",
+              "evidence": "Small specified enclosed features contain solid magenta, although most larger regions remain white."
+            },
+            "no fills": {
+              "rating": "FAIL",
+              "evidence": "Top of hat and boot soles again nearly touch canvas edges. Pupils, tiny nostril marks and small belt rivets appear solid magenta."
+            },
+            "hollow pupils/nostrils": {
+              "rating": "FAIL",
+              "evidence": "Top of hat and boot soles again nearly touch canvas edges. Pupils, tiny nostril marks and small belt rivets appear solid magenta."
+            },
+            "mouth/teeth/tongue": {
+              "rating": "NO APLICA",
+              "evidence": "Mouth is closed; no cavity, teeth or tongue exposed."
+            },
+            "contour continuity": {
+              "rating": "PASS",
+              "evidence": "No accidental contour gaps, duplicate scribbles, shadows or texture observed; intentional fold marks remain open."
+            },
+            "margins/extremities": {
+              "rating": "FAIL",
+              "evidence": "Top of hat and boot soles again nearly touch canvas edges. Pupils, tiny nostril marks and small belt rivets appear solid magenta."
+            },
+            "density/separation": {
+              "rating": "FAIL",
+              "evidence": "Top of hat and boot soles again nearly touch canvas edges. Pupils, tiny nostril marks and small belt rivets appear solid magenta."
+            },
+            "basic uniform width": {
+              "rating": "NO APLICA",
+              "evidence": "Advanced variant."
+            },
+            "advanced width hierarchy": {
+              "rating": "PASS",
+              "evidence": "Thicker exterior, medium structural lines and finer clothing/armor/facial details are visibly distinct."
+            }
+          },
+          "observed_defects": [
+            "Top of hat and boot soles again nearly touch canvas edges.",
+            "Pupils, tiny nostril marks and small belt rivets appear solid magenta."
+          ],
+          "technical": {
+            "rgb_exact": "NO VERIFICADO by this agent; no regeneration for antialiasing",
+            "dimensions": "Delegated to root technical processing",
+            "svg_certification": "Not performed by this drawing assessment"
+          }
+        }
+      ],
+      "final_path": "advanced/candidate-03.png",
+      "final_visual_verdict": "FAIL",
+      "selection_reason": "All three candidates fail. Candidate 03 selected only as available diagnostic input because drawing ink is visually magenta again and meaningful advanced structure is readable; it retains solid small features and inadequate margins. Candidate 02 had better margins and hollow features but introduced black ink. Not a validated delivery."
+    }
+  },
+  "paired_distinctness": {
+    "visible_width_hierarchy": true,
+    "richer_readable_structure": true,
+    "notes": "Advanced includes more folds, waistcoat buttons, holster details and boot seams; final advanced still FAIL on other invariants."
+  },
+  "autocorrection": {
+    "basic": "Initial margin and solid facial-feature defects improved in candidate 02.",
+    "advanced": "Candidate 02 improved margins and hollow features but regressed to black eye/nose ink. Candidate 03 restored magenta ink but regressed margins and solid pupils/nostrils/rivets. No overall PASS."
+  },
+  "limitations": [
+    "Visual PASS does not certify exact RGB or SVG extraction.",
+    "Model/version/seed unobservable.",
+    "Generative comparison is descriptive, not causal.",
+    "No VideoScribe certification."
+  ],
+  "preservation": "All candidates copied byte for byte from the generator's output_hint source paths; source originals retained."
+}

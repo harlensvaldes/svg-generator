@@ -1,0 +1,62 @@
+{
+  "source": "mask-real.npy",
+  "source_sha256": "2f82f0a5cef561aec57c1492861f88d65b5f3dd6d26fa62da204ddaf32f62132",
+  "connectivity": 4,
+  "samples": {
+    "headlamp_near": {
+      "xy": [
+        788,
+        585
+      ],
+      "label": 32,
+      "background_connected": false,
+      "on_ink": false
+    },
+    "headlamp_far": {
+      "xy": [
+        1300,
+        560
+      ],
+      "label": 30,
+      "background_connected": false,
+      "on_ink": false
+    },
+    "windshield": {
+      "xy": [
+        600,
+        350
+      ],
+      "label": 5,
+      "background_connected": false,
+      "on_ink": false
+    },
+    "door": {
+      "xy": [
+        350,
+        600
+      ],
+      "label": 27,
+      "background_connected": false,
+      "on_ink": false
+    },
+    "front_hub": {
+      "xy": [
+        585,
+        765
+      ],
+      "label": 65,
+      "background_connected": false,
+      "on_ink": false
+    },
+    "rear_hub": {
+      "xy": [
+        162,
+        690
+      ],
+      "label": 49,
+      "background_connected": false,
+      "on_ink": false
+    }
+  },
+  "scope": "Diagnostic point samples and effective mask closures only; not exhaustive surface map and not coloring E2E"
+}

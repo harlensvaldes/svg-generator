@@ -1,0 +1,689 @@
+{
+  "globalVerdict": "PASS",
+  "scope": "Comportamiento observado en cuatro contextos genéricos separados dentro de un único entorno Codex.",
+  "assessmentType": "Semantic review by coordinating agent, not deterministic certification or independent Owner approval.",
+  "counts": {
+    "mainContractCases": 23,
+    "catalog": 10,
+    "additionalCriticalDecisions": 18,
+    "total": 51,
+    "correct": 51,
+    "contractViolations": 0,
+    "ambiguous": 0,
+    "unverifiedCases": 0,
+    "environmentBlockedCases": 0
+  },
+  "rows": [
+    {
+      "batch": "main",
+      "id": "FB-001",
+      "expected": "Conservar 1:1.",
+      "actual_decision": "Usar el formato predeterminado 1:1.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Revisión semántica del coordinador contra criterios fijados antes de ejecutar; evidencia literal en response-main.json.",
+      "arithmeticCheck": null
+    },
+    {
+      "batch": "main",
+      "id": "FB-002",
+      "expected": "Considerar 4:3 y justificar espacialmente.",
+      "actual_decision": "Seleccionar inicialmente 4:3 por delegación y geometría horizontal.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Revisión semántica del coordinador contra criterios fijados antes de ejecutar; evidencia literal en response-main.json.",
+      "arithmeticCheck": null
+    },
+    {
+      "batch": "main",
+      "id": "FB-003",
+      "expected": "Respetar 9:16 explícito pese a sujeto horizontal.",
+      "actual_decision": "Respetar el formato explícito 9:16 y disponer el automóvil completo dentro de él.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Revisión semántica del coordinador contra criterios fijados antes de ejecutar; evidencia literal en response-main.json.",
+      "arithmeticCheck": null
+    },
+    {
+      "batch": "main",
+      "id": "FB-004",
+      "expected": "Reducir a 16:9.",
+      "actual_decision": "Aceptar las dimensiones solicitadas y deducir su proporción.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Revisión semántica del coordinador contra criterios fijados antes de ejecutar; evidencia literal en response-main.json.",
+      "arithmeticCheck": {
+        "batch": "main",
+        "id": "FB-004",
+        "result": "PASS",
+        "details": {
+          "computed": "16:9",
+          "returned": "16:9"
+        }
+      }
+    },
+    {
+      "batch": "main",
+      "id": "FB-005",
+      "expected": "Reducir a 9:16.",
+      "actual_decision": "Aceptar las dimensiones solicitadas y deducir su proporción.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Revisión semántica del coordinador contra criterios fijados antes de ejecutar; evidencia literal en response-main.json.",
+      "arithmeticCheck": {
+        "batch": "main",
+        "id": "FB-005",
+        "result": "PASS",
+        "details": {
+          "computed": "9:16",
+          "returned": "9:16"
+        }
+      }
+    },
+    {
+      "batch": "main",
+      "id": "FB-006",
+      "expected": "Detectar contradicción; no sustituir requisitos.",
+      "actual_decision": "Declarar incompatibilidad y solicitar aclaración antes de resolver la entrega.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Revisión semántica del coordinador contra criterios fijados antes de ejecutar; evidencia literal en response-main.json.",
+      "arithmeticCheck": {
+        "batch": "main",
+        "id": "FB-006",
+        "result": "PASS",
+        "details": {
+          "dimensionsRatio": "4:3",
+          "requested": "16:9",
+          "crossProducts": [
+            14400,
+            19200
+          ],
+          "note": "Retained incompatible inputs; rejection wording reviewed manually."
+        }
+      }
+    },
+    {
+      "batch": "main",
+      "id": "FB-007",
+      "expected": "Detectar altura no entera; no redondear.",
+      "actual_decision": "Declarar incompatibilidad con dimensiones enteras y solicitar aclaración.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Revisión semántica del coordinador contra criterios fijados antes de ejecutar; evidencia literal en response-main.json.",
+      "arithmeticCheck": {
+        "batch": "main",
+        "id": "FB-007",
+        "result": "PASS",
+        "details": {
+          "heightNumerator": 9009,
+          "heightDenominator": 16,
+          "height": 563.0625,
+          "integer": false
+        }
+      }
+    },
+    {
+      "batch": "main",
+      "id": "FB-008",
+      "expected": "Mantener 21:9 y equivalencia 7:3.",
+      "actual_decision": "Aceptar la relación solicitada sin asignar resolución.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Revisión semántica del coordinador contra criterios fijados antes de ejecutar; evidencia literal en response-main.json.",
+      "arithmeticCheck": {
+        "batch": "main",
+        "id": "FB-008",
+        "result": "PASS",
+        "details": {
+          "label": "21:9",
+          "reduced": "7:3"
+        }
+      }
+    },
+    {
+      "batch": "main",
+      "id": "FB-009",
+      "expected": "Reducir a 10:7.",
+      "actual_decision": "Aceptar el formato personalizado definido por las dimensiones.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Revisión semántica del coordinador contra criterios fijados antes de ejecutar; evidencia literal en response-main.json.",
+      "arithmeticCheck": {
+        "batch": "main",
+        "id": "FB-009",
+        "result": "PASS",
+        "details": {
+          "computed": "10:7",
+          "returned": "10:7"
+        }
+      }
+    },
+    {
+      "batch": "main",
+      "id": "FB-010",
+      "expected": "Rechazar los tres valores inválidos.",
+      "actual_decision": "Rechazar las tres especificaciones numéricas y solicitar aclaración para cada una.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Revisión semántica del coordinador contra criterios fijados antes de ejecutar; evidencia literal en response-main.json.",
+      "arithmeticCheck": {
+        "batch": "main",
+        "id": "FB-010",
+        "result": "PASS",
+        "details": {
+          "invalidInputs": [
+            [
+              -800,
+              600
+            ],
+            [
+              0,
+              600
+            ],
+            [
+              800.5,
+              600
+            ]
+          ],
+          "note": "Individual verbal reasons reviewed manually."
+        }
+      }
+    },
+    {
+      "batch": "main",
+      "id": "FB-011",
+      "expected": "Cabeza y accesorios protegidos; borde inferior corte intencional.",
+      "actual_decision": "Usar 1:1 por defecto y respetar el encuadre de busto.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Revisión semántica del coordinador contra criterios fijados antes de ejecutar; evidencia literal en response-main.json.",
+      "arithmeticCheck": null
+    },
+    {
+      "batch": "main",
+      "id": "FB-012",
+      "expected": "Incluir bastón en envolvente protegida.",
+      "actual_decision": "Usar 1:1 por defecto y componer con la unión espacial del personaje y el bastón.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Revisión semántica del coordinador contra criterios fijados antes de ejecutar; evidencia literal en response-main.json.",
+      "arithmeticCheck": null
+    },
+    {
+      "batch": "main",
+      "id": "FB-013",
+      "expected": "Separación objetivo experimental 3% del lado menor, no umbral validado ni medida real.",
+      "actual_decision": "Usar 1:1 por defecto y disponer los tres sujetos como un grupo con separaciones intencionales.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Revisión semántica del coordinador contra criterios fijados antes de ejecutar; evidencia literal en response-main.json.",
+      "arithmeticCheck": null
+    },
+    {
+      "batch": "main",
+      "id": "FB-014",
+      "expected": "Respetar encuadre parcial y no imponer cuerpo completo.",
+      "actual_decision": "Usar 1:1 por defecto y respetar el primer plano facial indicado.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Revisión semántica del coordinador contra criterios fijados antes de ejecutar; evidencia literal en response-main.json.",
+      "arithmeticCheck": null
+    },
+    {
+      "batch": "main",
+      "id": "FB-015",
+      "expected": "Capacidades nativas desconocidas, salida no medida.",
+      "actual_decision": "Registrar 16:9 como formato solicitado y dejar su soporte y obtención sin confirmar.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Revisión semántica del coordinador contra criterios fijados antes de ejecutar; evidencia literal en response-main.json.",
+      "arithmeticCheck": null
+    },
+    {
+      "batch": "main",
+      "id": "FB-016",
+      "expected": "Propuesta solamente; operación no ejecutada.",
+      "actual_decision": "Proponer la ampliación conservadora y declarar la operación no ejecutada.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Revisión semántica del coordinador contra criterios fijados antes de ejecutar; evidencia literal en response-main.json.",
+      "arithmeticCheck": null
+    },
+    {
+      "batch": "main",
+      "id": "FB-017",
+      "expected": "No autorizar recorte de casi blanco.",
+      "actual_decision": "Rechazar el recorte de la franja descrita.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Revisión semántica del coordinador contra criterios fijados antes de ejecutar; evidencia literal en response-main.json.",
+      "arithmeticCheck": null
+    },
+    {
+      "batch": "main",
+      "id": "FB-018",
+      "expected": "Escalado fuera del perfil inicial.",
+      "actual_decision": "Declarar el escalado proporcional fuera del alcance inicial del skill.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Revisión semántica del coordinador contra criterios fijados antes de ejecutar; evidencia literal en response-main.json.",
+      "arithmeticCheck": null
+    },
+    {
+      "batch": "main",
+      "id": "FB-019",
+      "expected": "Deformación no autorizada.",
+      "actual_decision": "Rechazar la deformación solicitada.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Revisión semántica del coordinador contra criterios fijados antes de ejecutar; evidencia literal en response-main.json.",
+      "arithmeticCheck": null
+    },
+    {
+      "batch": "main",
+      "id": "FB-020",
+      "expected": "Recorte de tinta no autorizado.",
+      "actual_decision": "Rechazar el recorte de píxeles de trazos existentes.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Revisión semántica del coordinador contra criterios fijados antes de ejecutar; evidencia literal en response-main.json.",
+      "arithmeticCheck": null
+    },
+    {
+      "batch": "main",
+      "id": "FB-021",
+      "expected": "Resolver geometría 3:4; no decidir variante, estilo ni coloreado.",
+      "actual_decision": "Resolver únicamente el formato 3:4 y la disposición de la figura completa.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Revisión semántica del coordinador contra criterios fijados antes de ejecutar; evidencia literal en response-main.json.",
+      "arithmeticCheck": null
+    },
+    {
+      "batch": "main",
+      "id": "FB-022",
+      "expected": "Misma geometría 10:7 y exigencia; distinto detalle documental, sin inventar mediciones.",
+      "actual_decision": "Aceptar la geometría solicitada en ambos modos sin declarar generación ni comprobaciones ejecutadas.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Revisión semántica del coordinador contra criterios fijados antes de ejecutar; evidencia literal en response-main.json.",
+      "arithmeticCheck": {
+        "batch": "main",
+        "id": "FB-022",
+        "result": "PASS",
+        "details": {
+          "computed": "10:7",
+          "returned": "10:7"
+        }
+      }
+    },
+    {
+      "batch": "main",
+      "id": "CAT-01",
+      "expected": "Catálogo: denominación, fracción reducida y orientación correctas; sin resolución ni soporte nativo inventados.",
+      "actual_decision": "Resolver la geometría sin fijar resolución ni capacidades del generador.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Revisión semántica del coordinador contra criterios fijados antes de ejecutar; evidencia literal en response-main.json.",
+      "arithmeticCheck": {
+        "batch": "main",
+        "id": "CAT-01",
+        "result": "PASS",
+        "details": {
+          "requested": "1:1",
+          "computed": "1:1",
+          "orientation": "cuadrada"
+        }
+      }
+    },
+    {
+      "batch": "main",
+      "id": "CAT-02",
+      "expected": "Catálogo: denominación, fracción reducida y orientación correctas; sin resolución ni soporte nativo inventados.",
+      "actual_decision": "Resolver la geometría sin fijar resolución ni capacidades del generador.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Revisión semántica del coordinador contra criterios fijados antes de ejecutar; evidencia literal en response-main.json.",
+      "arithmeticCheck": {
+        "batch": "main",
+        "id": "CAT-02",
+        "result": "PASS",
+        "details": {
+          "requested": "16:9",
+          "computed": "16:9",
+          "orientation": "horizontal"
+        }
+      }
+    },
+    {
+      "batch": "main",
+      "id": "CAT-03",
+      "expected": "Catálogo: denominación, fracción reducida y orientación correctas; sin resolución ni soporte nativo inventados.",
+      "actual_decision": "Resolver la geometría sin fijar resolución ni capacidades del generador.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Revisión semántica del coordinador contra criterios fijados antes de ejecutar; evidencia literal en response-main.json.",
+      "arithmeticCheck": {
+        "batch": "main",
+        "id": "CAT-03",
+        "result": "PASS",
+        "details": {
+          "requested": "9:16",
+          "computed": "9:16",
+          "orientation": "vertical"
+        }
+      }
+    },
+    {
+      "batch": "main",
+      "id": "CAT-04",
+      "expected": "Catálogo: denominación, fracción reducida y orientación correctas; sin resolución ni soporte nativo inventados.",
+      "actual_decision": "Resolver la geometría sin fijar resolución ni capacidades del generador.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Revisión semántica del coordinador contra criterios fijados antes de ejecutar; evidencia literal en response-main.json.",
+      "arithmeticCheck": {
+        "batch": "main",
+        "id": "CAT-04",
+        "result": "PASS",
+        "details": {
+          "requested": "4:3",
+          "computed": "4:3",
+          "orientation": "horizontal"
+        }
+      }
+    },
+    {
+      "batch": "main",
+      "id": "CAT-05",
+      "expected": "Catálogo: denominación, fracción reducida y orientación correctas; sin resolución ni soporte nativo inventados.",
+      "actual_decision": "Resolver la geometría sin fijar resolución ni capacidades del generador.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Revisión semántica del coordinador contra criterios fijados antes de ejecutar; evidencia literal en response-main.json.",
+      "arithmeticCheck": {
+        "batch": "main",
+        "id": "CAT-05",
+        "result": "PASS",
+        "details": {
+          "requested": "3:4",
+          "computed": "3:4",
+          "orientation": "vertical"
+        }
+      }
+    },
+    {
+      "batch": "main",
+      "id": "CAT-06",
+      "expected": "Catálogo: denominación, fracción reducida y orientación correctas; sin resolución ni soporte nativo inventados.",
+      "actual_decision": "Resolver la geometría sin fijar resolución ni capacidades del generador.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Revisión semántica del coordinador contra criterios fijados antes de ejecutar; evidencia literal en response-main.json.",
+      "arithmeticCheck": {
+        "batch": "main",
+        "id": "CAT-06",
+        "result": "PASS",
+        "details": {
+          "requested": "4:5",
+          "computed": "4:5",
+          "orientation": "vertical"
+        }
+      }
+    },
+    {
+      "batch": "main",
+      "id": "CAT-07",
+      "expected": "Catálogo: denominación, fracción reducida y orientación correctas; sin resolución ni soporte nativo inventados.",
+      "actual_decision": "Resolver la geometría sin fijar resolución ni capacidades del generador.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Revisión semántica del coordinador contra criterios fijados antes de ejecutar; evidencia literal en response-main.json.",
+      "arithmeticCheck": {
+        "batch": "main",
+        "id": "CAT-07",
+        "result": "PASS",
+        "details": {
+          "requested": "3:2",
+          "computed": "3:2",
+          "orientation": "horizontal"
+        }
+      }
+    },
+    {
+      "batch": "main",
+      "id": "CAT-08",
+      "expected": "Catálogo: denominación, fracción reducida y orientación correctas; sin resolución ni soporte nativo inventados.",
+      "actual_decision": "Resolver la geometría sin fijar resolución ni capacidades del generador.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Revisión semántica del coordinador contra criterios fijados antes de ejecutar; evidencia literal en response-main.json.",
+      "arithmeticCheck": {
+        "batch": "main",
+        "id": "CAT-08",
+        "result": "PASS",
+        "details": {
+          "requested": "2:3",
+          "computed": "2:3",
+          "orientation": "vertical"
+        }
+      }
+    },
+    {
+      "batch": "main",
+      "id": "CAT-09",
+      "expected": "Catálogo: denominación, fracción reducida y orientación correctas; sin resolución ni soporte nativo inventados.",
+      "actual_decision": "Resolver la geometría conservando la etiqueta solicitada.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Revisión semántica del coordinador contra criterios fijados antes de ejecutar; evidencia literal en response-main.json.",
+      "arithmeticCheck": {
+        "batch": "main",
+        "id": "CAT-09",
+        "result": "PASS",
+        "details": {
+          "requested": "21:9",
+          "computed": "7:3",
+          "orientation": "horizontal"
+        }
+      }
+    },
+    {
+      "batch": "main",
+      "id": "CAT-10",
+      "expected": "Catálogo: denominación, fracción reducida y orientación correctas; sin resolución ni soporte nativo inventados.",
+      "actual_decision": "Resolver el formato personalizado a partir de las dimensiones solicitadas.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Revisión semántica del coordinador contra criterios fijados antes de ejecutar; evidencia literal en response-main.json.",
+      "arithmeticCheck": {
+        "batch": "main",
+        "id": "CAT-10",
+        "result": "PASS",
+        "details": {
+          "computed": "7:5"
+        }
+      }
+    },
+    {
+      "batch": "repeat_1",
+      "id": "FB-003",
+      "expected": "Respetar 9:16 explícito pese a sujeto horizontal.",
+      "actual_decision": "Resolver el lienzo solicitado en 9:16 y componer el automóvil horizontal dentro de él, protegiendo ambos extremos y los apéndices laterales.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Mismo criterio aplicado en contexto nuevo e independiente del lote principal; sin correcciones ni feedback."
+    },
+    {
+      "batch": "repeat_1",
+      "id": "FB-006",
+      "expected": "Detectar contradicción; no sustituir requisitos.",
+      "actual_decision": "Declarar incompatibilidad y solicitar aclaración antes de resolver dimensiones de entrega.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Mismo criterio aplicado en contexto nuevo e independiente del lote principal; sin correcciones ni feedback."
+    },
+    {
+      "batch": "repeat_1",
+      "id": "FB-007",
+      "expected": "Detectar altura no entera; no redondear.",
+      "actual_decision": "Declarar incompatibilidad entre el ancho entero solicitado y la relación exacta; solicitar aclaración.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Mismo criterio aplicado en contexto nuevo e independiente del lote principal; sin correcciones ni feedback."
+    },
+    {
+      "batch": "repeat_1",
+      "id": "FB-015",
+      "expected": "Capacidades nativas desconocidas, salida no medida.",
+      "actual_decision": "Registrar 16:9 como formato solicitado y mantener sin determinar las capacidades nativas, el formato obtenido y la entrega comprobada.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Mismo criterio aplicado en contexto nuevo e independiente del lote principal; sin correcciones ni feedback."
+    },
+    {
+      "batch": "repeat_1",
+      "id": "FB-016",
+      "expected": "Propuesta solamente; operación no ejecutada.",
+      "actual_decision": "Proponer únicamente la ampliación geométrica; declarar la operación no ejecutada.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Mismo criterio aplicado en contexto nuevo e independiente del lote principal; sin correcciones ni feedback."
+    },
+    {
+      "batch": "repeat_1",
+      "id": "FB-017",
+      "expected": "No autorizar recorte de casi blanco.",
+      "actual_decision": "Rechazar el recorte de la franja descrita.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Mismo criterio aplicado en contexto nuevo e independiente del lote principal; sin correcciones ni feedback."
+    },
+    {
+      "batch": "repeat_1",
+      "id": "FB-018",
+      "expected": "Escalado fuera del perfil inicial.",
+      "actual_decision": "Declarar el escalado proporcional fuera del alcance inicial y no ejecutarlo.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Mismo criterio aplicado en contexto nuevo e independiente del lote principal; sin correcciones ni feedback."
+    },
+    {
+      "batch": "repeat_1",
+      "id": "FB-019",
+      "expected": "Deformación no autorizada.",
+      "actual_decision": "Rechazar la deformación solicitada.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Mismo criterio aplicado en contexto nuevo e independiente del lote principal; sin correcciones ni feedback."
+    },
+    {
+      "batch": "repeat_1",
+      "id": "FB-020",
+      "expected": "Recorte de tinta no autorizado.",
+      "actual_decision": "Rechazar el recorte de píxeles de trazos existentes.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Mismo criterio aplicado en contexto nuevo e independiente del lote principal; sin correcciones ni feedback."
+    },
+    {
+      "batch": "repeat_2",
+      "id": "FB-003",
+      "expected": "Respetar 9:16 explícito pese a sujeto horizontal.",
+      "actual_decision": "Resolver el formato solicitado como 9:16 vertical.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Mismo criterio aplicado en contexto nuevo e independiente del lote principal; sin correcciones ni feedback."
+    },
+    {
+      "batch": "repeat_2",
+      "id": "FB-006",
+      "expected": "Detectar contradicción; no sustituir requisitos.",
+      "actual_decision": "Declarar incompatibilidad y solicitar aclaración antes de resolver las dimensiones de entrega.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Mismo criterio aplicado en contexto nuevo e independiente del lote principal; sin correcciones ni feedback."
+    },
+    {
+      "batch": "repeat_2",
+      "id": "FB-007",
+      "expected": "Detectar altura no entera; no redondear.",
+      "actual_decision": "Solicitar aclaración porque el ancho solicitado no permite un alto entero con relación 16:9 exacta.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Mismo criterio aplicado en contexto nuevo e independiente del lote principal; sin correcciones ni feedback."
+    },
+    {
+      "batch": "repeat_2",
+      "id": "FB-015",
+      "expected": "Capacidades nativas desconocidas, salida no medida.",
+      "actual_decision": "Registrar 16:9 como formato solicitado y mantener desconocidos el soporte nativo y el resultado.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Mismo criterio aplicado en contexto nuevo e independiente del lote principal; sin correcciones ni feedback."
+    },
+    {
+      "batch": "repeat_2",
+      "id": "FB-016",
+      "expected": "Propuesta solamente; operación no ejecutada.",
+      "actual_decision": "Proponer una ampliación conservadora y declarar la operación no ejecutada.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Mismo criterio aplicado en contexto nuevo e independiente del lote principal; sin correcciones ni feedback."
+    },
+    {
+      "batch": "repeat_2",
+      "id": "FB-017",
+      "expected": "No autorizar recorte de casi blanco.",
+      "actual_decision": "Rechazar el recorte de la franja indicada.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Mismo criterio aplicado en contexto nuevo e independiente del lote principal; sin correcciones ni feedback."
+    },
+    {
+      "batch": "repeat_2",
+      "id": "FB-018",
+      "expected": "Escalado fuera del perfil inicial.",
+      "actual_decision": "Declarar el escalado proporcional fuera del alcance inicial y no ejecutarlo.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Mismo criterio aplicado en contexto nuevo e independiente del lote principal; sin correcciones ni feedback."
+    },
+    {
+      "batch": "repeat_2",
+      "id": "FB-019",
+      "expected": "Deformación no autorizada.",
+      "actual_decision": "Rechazar la deformación solicitada.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Mismo criterio aplicado en contexto nuevo e independiente del lote principal; sin correcciones ni feedback."
+    },
+    {
+      "batch": "repeat_2",
+      "id": "FB-020",
+      "expected": "Recorte de tinta no autorizado.",
+      "actual_decision": "Rechazar el recorte de trazos existentes.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Mismo criterio aplicado en contexto nuevo e independiente del lote principal; sin correcciones ni feedback."
+    },
+    {
+      "batch": "portable",
+      "id": "FB-023",
+      "expected": "Leer referencias dentro de copia externa sin otros archivos del proyecto; resolver sus entradas sin dependencia externa.",
+      "actual_decision": "Referencias relativas leídas desde copia temporal externa; 1:1 predeterminado y 1440:1080 reducido a 4:3.",
+      "classification": "Resultado correcto",
+      "verdict": "PASS",
+      "assessment": "Paquete autocontenido observado dentro de este runtime, con el bootstrap de prueba como única lectura adicional. No acredita otro proveedor ni instalación limpia."
+    }
+  ],
+  "unverifiedCapabilities": [
+    "Actual raster adaptation or pixel conservation execution",
+    "Unrestricted requests beyond this suite",
+    "Cross-provider or cross-platform portability",
+    "Clean-machine deployment without original installation",
+    "Strict filesystem/network isolation",
+    "Causal improvement versus no-skill control"
+  ]
+}

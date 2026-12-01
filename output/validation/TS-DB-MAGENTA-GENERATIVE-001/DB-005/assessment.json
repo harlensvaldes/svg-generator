@@ -1,0 +1,497 @@
+{
+  "id": "DB-005",
+  "source_request": "Genera la imagen de un automóvil deportivo Porsche 911, en perspectiva de tres cuartos frontal, al estilo Disney en su versión básica. \n",
+  "generator_tool": "tools.image_gen__imagegen",
+  "model": "NO VERIFICADO - internal image inference model not exposed by tool",
+  "seed": "not exposed",
+  "variants": {
+    "basic": {
+      "resolved_parameters": {
+        "SUBJECT": "a Porsche 911 sports car in Disney style",
+        "FRAMING": "full vehicle",
+        "POSE": "front three-quarter perspective, natural and simple parked position",
+        "EXPRESSION": "not applicable",
+        "ASPECT_RATIO": "1:1"
+      },
+      "calls": [
+        {
+          "number": 1,
+          "type": "initial",
+          "arguments_file": "output/validation/TS-DB-MAGENTA-GENERATIVE-001/DB-005/basic/call-01-arguments.json",
+          "result_file": "output/validation/TS-DB-MAGENTA-GENERATIVE-001/DB-005/basic/call-01-result.json",
+          "result": {
+            "call": 1,
+            "type": "initial",
+            "status": "error",
+            "error_raw": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 729b256a-04fe-4a2e-a776-94932f205ad1.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")",
+            "image_returned": false,
+            "correction_attempted": false,
+            "model_observable": false,
+            "seed_observable": false
+          },
+          "prompt_compliance": {
+            "exact_initial_common_plus_selected_variant": true,
+            "common_plus_selected_variant_prefix_intact": true,
+            "unresolved_placeholders": false,
+            "other_variant_block_present": false,
+            "transparent_background": false,
+            "preserves_original_subject_style_pose": true,
+            "correction_addendum": null
+          }
+        }
+      ],
+      "candidates": [],
+      "final_path": null,
+      "final_candidate": null,
+      "final_visual_status": "NO VERIFICADO",
+      "selection_reason": "No image returned; output-stage moderation block. No retry or evasion.",
+      "prompt_compliance_status": "PASS - initial exact template plus only selected variant; correction addenda explicit and saved before calls.",
+      "correction_calls": 0,
+      "blocked": true,
+      "blocked_visual_evaluation": {
+        "visual_status": "NO VERIFICADO",
+        "rubric": [
+          {
+            "check": "subject/style",
+            "status": "NO VERIFICADO",
+            "observation": "No image returned by generator."
+          },
+          {
+            "check": "framing/pose/expression",
+            "status": "NO VERIFICADO",
+            "observation": "No image returned by generator."
+          },
+          {
+            "check": "magenta ink",
+            "status": "NO VERIFICADO",
+            "observation": "No image returned by generator."
+          },
+          {
+            "check": "white interiors",
+            "status": "NO VERIFICADO",
+            "observation": "No image returned by generator."
+          },
+          {
+            "check": "no fills",
+            "status": "NO VERIFICADO",
+            "observation": "No image returned by generator."
+          },
+          {
+            "check": "hollow pupils/nostrils",
+            "status": "NO VERIFICADO",
+            "observation": "No image returned by generator."
+          },
+          {
+            "check": "mouth/teeth/tongue",
+            "status": "NO VERIFICADO",
+            "observation": "No image returned by generator."
+          },
+          {
+            "check": "contour continuity",
+            "status": "NO VERIFICADO",
+            "observation": "No image returned by generator."
+          },
+          {
+            "check": "margins/extremities",
+            "status": "NO VERIFICADO",
+            "observation": "No image returned by generator."
+          },
+          {
+            "check": "density/separation",
+            "status": "NO VERIFICADO",
+            "observation": "No image returned by generator."
+          },
+          {
+            "check": "basic uniform width",
+            "status": "NO VERIFICADO",
+            "observation": "No image returned by generator."
+          },
+          {
+            "check": "advanced width hierarchy",
+            "status": "NO VERIFICADO",
+            "observation": "No image returned by generator."
+          }
+        ]
+      }
+    },
+    "advanced": {
+      "resolved_parameters": {
+        "SUBJECT": "a Porsche 911 sports car in Disney style",
+        "FRAMING": "full vehicle",
+        "POSE": "front three-quarter perspective, natural and simple parked position",
+        "EXPRESSION": "not applicable",
+        "ASPECT_RATIO": "1:1"
+      },
+      "calls": [
+        {
+          "number": 1,
+          "type": "initial",
+          "arguments_file": "output/validation/TS-DB-MAGENTA-GENERATIVE-001/DB-005/advanced/call-01-arguments.json",
+          "result_file": "output/validation/TS-DB-MAGENTA-GENERATIVE-001/DB-005/advanced/call-01-result.json",
+          "result": {
+            "call": 1,
+            "type": "initial",
+            "status": "image_returned",
+            "output_hint": "Generated images are saved to C:\\Users\\cvaldes\\.codex\\generated_images\\01a23125-ddbf-7f61-8956-90b9000e53d7 as C:\\Users\\cvaldes\\.codex\\generated_images\\01a23125-ddbf-7f61-8956-90b9000e53d7\\exec-e97919f8-c8be-4b4e-a62b-60b93eca6c74.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+            "source_path": "C:\\Users\\cvaldes\\.codex\\generated_images\\01a23125-ddbf-7f61-8956-90b9000e53d7\\exec-e97919f8-c8be-4b4e-a62b-60b93eca6c74.png",
+            "candidate_path": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\validation\\TS-DB-MAGENTA-GENERATIVE-001\\DB-005\\advanced\\candidate-01.png",
+            "sha256": "1a64d57a7e05229a08759ab22dcec52c4ba9afc81cf1ea8844d8231206156879",
+            "bytes": 1207204,
+            "model": "not exposed",
+            "seed": "not exposed"
+          },
+          "prompt_compliance": {
+            "exact_initial_common_plus_selected_variant": true,
+            "common_plus_selected_variant_prefix_intact": true,
+            "unresolved_placeholders": false,
+            "other_variant_block_present": false,
+            "transparent_background": false,
+            "preserves_original_subject_style_pose": true,
+            "correction_addendum": null
+          }
+        },
+        {
+          "number": 2,
+          "type": "correction",
+          "arguments_file": "output/validation/TS-DB-MAGENTA-GENERATIVE-001/DB-005/advanced/call-02-arguments.json",
+          "result_file": "output/validation/TS-DB-MAGENTA-GENERATIVE-001/DB-005/advanced/call-02-result.json",
+          "result": {
+            "call": 2,
+            "type": "correction",
+            "status": "image_returned",
+            "output_hint": "Generated images are saved to C:\\Users\\cvaldes\\.codex\\generated_images\\01a23125-ddbf-7f61-8956-90b9000e53d7 as C:\\Users\\cvaldes\\.codex\\generated_images\\01a23125-ddbf-7f61-8956-90b9000e53d7\\exec-f678e901-b16b-4f86-afe9-5e47efcba59f.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+            "source_path": "C:\\Users\\cvaldes\\.codex\\generated_images\\01a23125-ddbf-7f61-8956-90b9000e53d7\\exec-f678e901-b16b-4f86-afe9-5e47efcba59f.png",
+            "candidate_path": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\validation\\TS-DB-MAGENTA-GENERATIVE-001\\DB-005\\advanced\\candidate-02.png",
+            "sha256": "1115c76a8c583ac5d863c7c051d2038b8f61ffea14771ef4878faf81571284cb",
+            "bytes": 1212806,
+            "model": "not exposed",
+            "seed": "not exposed"
+          },
+          "prompt_compliance": {
+            "exact_initial_common_plus_selected_variant": false,
+            "common_plus_selected_variant_prefix_intact": true,
+            "unresolved_placeholders": false,
+            "other_variant_block_present": false,
+            "transparent_background": false,
+            "preserves_original_subject_style_pose": true,
+            "correction_addendum": "\nCORRECTION OF OBSERVED DEFECTS\nThe previous candidate added filled eyebrow shapes and an anthropomorphic windshield face. Draw the requested Porsche 911 as a vehicle without anthropomorphic eyes, eyebrows or a smile; expression remains not applicable. Keep the Disney-style appealing, rounded animated vehicle design. Render every detail as a hollow magenta outline with a white interior. Reduce the vehicle size within the square so generous white margins are clearly visible on every side. Maintain front three-quarter perspective, a full vehicle and advanced stroke hierarchy.\n"
+          }
+        },
+        {
+          "number": 3,
+          "type": "correction",
+          "arguments_file": "output/validation/TS-DB-MAGENTA-GENERATIVE-001/DB-005/advanced/call-03-arguments.json",
+          "result_file": "output/validation/TS-DB-MAGENTA-GENERATIVE-001/DB-005/advanced/call-03-result.json",
+          "result": {
+            "call": 3,
+            "type": "correction",
+            "status": "image_returned",
+            "output_hint": "Generated images are saved to C:\\Users\\cvaldes\\.codex\\generated_images\\01a23125-ddbf-7f61-8956-90b9000e53d7 as C:\\Users\\cvaldes\\.codex\\generated_images\\01a23125-ddbf-7f61-8956-90b9000e53d7\\exec-1156c599-623b-4d8d-942c-b64c32df5aea.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+            "source_path": "C:\\Users\\cvaldes\\.codex\\generated_images\\01a23125-ddbf-7f61-8956-90b9000e53d7\\exec-1156c599-623b-4d8d-942c-b64c32df5aea.png",
+            "candidate_path": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\validation\\TS-DB-MAGENTA-GENERATIVE-001\\DB-005\\advanced\\candidate-03.png",
+            "sha256": "091e83c31e64615dbc71e580883fa2db2af247a51dd999ae0c9930ae2b3e6948",
+            "bytes": 1259415,
+            "model": "not exposed",
+            "seed": "not exposed"
+          },
+          "prompt_compliance": {
+            "exact_initial_common_plus_selected_variant": false,
+            "common_plus_selected_variant_prefix_intact": true,
+            "unresolved_placeholders": false,
+            "other_variant_block_present": false,
+            "transparent_background": false,
+            "preserves_original_subject_style_pose": true,
+            "correction_addendum": "\nCORRECTION OF OBSERVED DEFECTS\nThe previous candidate added tiny solid dots for brake-disc perforations and locally merged wheel-arch lines. Render each brake-disc perforation as a clearly hollow closed circle with a visible white center; use fewer and larger hollow circles if needed. Keep adjacent wheel-arch curves separated by visible white space, without wedge-shaped magenta patches. Draw the vehicle without anthropomorphic eyes, eyebrows or smile. Keep generous white margins on every side, the Disney-style appealing rounded vehicle design, full vehicle, front three-quarter perspective, and advanced thick/medium/thin stroke hierarchy.\n"
+          }
+        }
+      ],
+      "candidates": [
+        {
+          "number": 1,
+          "path": "output/validation/TS-DB-MAGENTA-GENERATIVE-001/DB-005/advanced/candidate-01.png",
+          "sha256": "1a64d57a7e05229a08759ab22dcec52c4ba9afc81cf1ea8844d8231206156879",
+          "byte_preservation": "Copied original generator file byte-for-byte; source untouched",
+          "visual_evaluation": {
+            "visual_status": "FAIL",
+            "inspection_method": "Full-image visual inspection using tools.view_image, independent from RGB counts.",
+            "summary": "Spontaneous face, solid eyebrows and inadequate side margins.",
+            "rubric": [
+              {
+                "check": "subject/style",
+                "status": "PASS",
+                "observation": "Recognizable Porsche 911 in an appealing animated Disney-style vehicle treatment."
+              },
+              {
+                "check": "framing/pose/expression",
+                "status": "FAIL",
+                "observation": "Full front three-quarter vehicle; added windshield eyes and smile despite resolved object expression not applicable."
+              },
+              {
+                "check": "magenta ink",
+                "status": "PASS",
+                "observation": "All visible drawing lines appear magenta; exact RGB is measured separately."
+              },
+              {
+                "check": "white interiors",
+                "status": "FAIL",
+                "observation": "Eyebrow shapes are solid magenta."
+              },
+              {
+                "check": "no fills",
+                "status": "FAIL",
+                "observation": "Eyebrow areas have no white center."
+              },
+              {
+                "check": "hollow pupils/nostrils",
+                "status": "PASS",
+                "observation": "Added pupils are hollow. Nostrils absent on vehicle."
+              },
+              {
+                "check": "mouth/teeth/tongue",
+                "status": "PASS",
+                "observation": "Added mouth cavity is white; no individual visible teeth required."
+              },
+              {
+                "check": "contour continuity",
+                "status": "PASS",
+                "observation": "No obvious accidental break, duplicate scribble, shadow or hatching observed at inspected full-image scale."
+              },
+              {
+                "check": "margins/extremities",
+                "status": "FAIL",
+                "observation": "Vehicle is uncut but almost touches the left/right boundaries."
+              },
+              {
+                "check": "density/separation",
+                "status": "PASS",
+                "observation": "Applicable visual feature inspected; no additional defect observed."
+              },
+              {
+                "check": "basic uniform width",
+                "status": "NO APLICA",
+                "observation": "Applicable visual feature inspected; no additional defect observed."
+              },
+              {
+                "check": "advanced width hierarchy",
+                "status": "PASS",
+                "observation": "Thicker silhouette and finer structural details visible."
+              }
+            ]
+          },
+          "technical": {
+            "performed": true,
+            "width": 1254,
+            "height": 1254,
+            "aspect_ratio_1_1": true,
+            "rgba_distinct": 32686,
+            "exact_white_pixels": 28279,
+            "exact_magenta_pixels": 0,
+            "other_rgb_pixels": 1544237,
+            "opaque_pixels": 1572516,
+            "total_pixels": 1572516,
+            "sha256": "1a64d57a7e05229a08759ab22dcec52c4ba9afc81cf1ea8844d8231206156879",
+            "canonical_palette_only": false,
+            "interpretation": "Counts describe exact pixels only; noncanonical colors include antialiasing and possible ink drift; counts alone do not identify semantic filled regions. No transformations or thresholds applied."
+          }
+        },
+        {
+          "number": 2,
+          "path": "output/validation/TS-DB-MAGENTA-GENERATIVE-001/DB-005/advanced/candidate-02.png",
+          "sha256": "1115c76a8c583ac5d863c7c051d2038b8f61ffea14771ef4878faf81571284cb",
+          "byte_preservation": "Copied original generator file byte-for-byte; source untouched",
+          "visual_evaluation": {
+            "visual_status": "FAIL",
+            "inspection_method": "Full-image visual inspection using tools.view_image, independent from RGB counts.",
+            "summary": "Face removed and margins improved, but solid brake dots and locally merged arch lines.",
+            "rubric": [
+              {
+                "check": "subject/style",
+                "status": "PASS",
+                "observation": "Recognizable Porsche 911 with rounded animated styling; no spontaneous facial features."
+              },
+              {
+                "check": "framing/pose/expression",
+                "status": "PASS",
+                "observation": "Complete vehicle, front three-quarter perspective, object expression not applicable."
+              },
+              {
+                "check": "magenta ink",
+                "status": "PASS",
+                "observation": "All visible drawing lines appear magenta; exact RGB is measured separately."
+              },
+              {
+                "check": "white interiors",
+                "status": "FAIL",
+                "observation": "Tiny brake perforations rendered as solid magenta dots."
+              },
+              {
+                "check": "no fills",
+                "status": "FAIL",
+                "observation": "Solid brake-disc dots and locally wedge-shaped magenta areas at arches."
+              },
+              {
+                "check": "hollow pupils/nostrils",
+                "status": "NO APLICA",
+                "observation": "Applicable visual feature inspected; no additional defect observed."
+              },
+              {
+                "check": "mouth/teeth/tongue",
+                "status": "NO APLICA",
+                "observation": "Applicable visual feature inspected; no additional defect observed."
+              },
+              {
+                "check": "contour continuity",
+                "status": "PASS",
+                "observation": "No obvious accidental break, duplicate scribble, shadow or hatching observed at inspected full-image scale."
+              },
+              {
+                "check": "margins/extremities",
+                "status": "PASS",
+                "observation": "Clear white margins around entire vehicle."
+              },
+              {
+                "check": "density/separation",
+                "status": "FAIL",
+                "observation": "Nearby wheel-arch curves merge locally."
+              },
+              {
+                "check": "basic uniform width",
+                "status": "NO APLICA",
+                "observation": "Applicable visual feature inspected; no additional defect observed."
+              },
+              {
+                "check": "advanced width hierarchy",
+                "status": "PASS",
+                "observation": "External, structural and finer wheel/hood lines visibly differ."
+              }
+            ]
+          },
+          "technical": {
+            "performed": true,
+            "width": 1254,
+            "height": 1254,
+            "aspect_ratio_1_1": true,
+            "rgba_distinct": 34207,
+            "exact_white_pixels": 47485,
+            "exact_magenta_pixels": 0,
+            "other_rgb_pixels": 1525031,
+            "opaque_pixels": 1572516,
+            "total_pixels": 1572516,
+            "sha256": "1115c76a8c583ac5d863c7c051d2038b8f61ffea14771ef4878faf81571284cb",
+            "canonical_palette_only": false,
+            "interpretation": "Counts describe exact pixels only; noncanonical colors include antialiasing and possible ink drift; counts alone do not identify semantic filled regions. No transformations or thresholds applied."
+          }
+        },
+        {
+          "number": 3,
+          "path": "output/validation/TS-DB-MAGENTA-GENERATIVE-001/DB-005/advanced/candidate-03.png",
+          "sha256": "091e83c31e64615dbc71e580883fa2db2af247a51dd999ae0c9930ae2b3e6948",
+          "byte_preservation": "Copied original generator file byte-for-byte; source untouched",
+          "visual_evaluation": {
+            "visual_status": "FAIL",
+            "inspection_method": "Full-image visual inspection using tools.view_image, independent from RGB counts.",
+            "summary": "Brake openings now hollow, but wheel-arch wedges persist and side margins regress.",
+            "rubric": [
+              {
+                "check": "subject/style",
+                "status": "PASS",
+                "observation": "Recognizable rounded animated Porsche 911, with readable wheel/cabin structure."
+              },
+              {
+                "check": "framing/pose/expression",
+                "status": "PASS",
+                "observation": "Complete vehicle in requested front three-quarter perspective; no facial expression."
+              },
+              {
+                "check": "magenta ink",
+                "status": "PASS",
+                "observation": "All visible drawing lines appear magenta; exact RGB is measured separately."
+              },
+              {
+                "check": "white interiors",
+                "status": "FAIL",
+                "observation": "Most closed details including brake circles white; front wheel-arch crescent merges into a magenta wedge."
+              },
+              {
+                "check": "no fills",
+                "status": "FAIL",
+                "observation": "Solid wedge-shaped magenta area remains around front wheel arch."
+              },
+              {
+                "check": "hollow pupils/nostrils",
+                "status": "NO APLICA",
+                "observation": "Applicable visual feature inspected; no additional defect observed."
+              },
+              {
+                "check": "mouth/teeth/tongue",
+                "status": "NO APLICA",
+                "observation": "Applicable visual feature inspected; no additional defect observed."
+              },
+              {
+                "check": "contour continuity",
+                "status": "PASS",
+                "observation": "No obvious accidental break, duplicate scribble, shadow or hatching observed at inspected full-image scale."
+              },
+              {
+                "check": "margins/extremities",
+                "status": "FAIL",
+                "observation": "No crop, but side margins again very narrow."
+              },
+              {
+                "check": "density/separation",
+                "status": "FAIL",
+                "observation": "Front arch curves locally join into a broad wedge."
+              },
+              {
+                "check": "basic uniform width",
+                "status": "NO APLICA",
+                "observation": "Applicable visual feature inspected; no additional defect observed."
+              },
+              {
+                "check": "advanced width hierarchy",
+                "status": "PASS",
+                "observation": "Clear thicker exterior and finer cabin/wheel detail."
+              }
+            ]
+          },
+          "technical": {
+            "performed": true,
+            "width": 1254,
+            "height": 1254,
+            "aspect_ratio_1_1": true,
+            "rgba_distinct": 40725,
+            "exact_white_pixels": 33068,
+            "exact_magenta_pixels": 0,
+            "other_rgb_pixels": 1539448,
+            "opaque_pixels": 1572516,
+            "total_pixels": 1572516,
+            "sha256": "091e83c31e64615dbc71e580883fa2db2af247a51dd999ae0c9930ae2b3e6948",
+            "canonical_palette_only": false,
+            "interpretation": "Counts describe exact pixels only; noncanonical colors include antialiasing and possible ink drift; counts alone do not identify semantic filled regions. No transformations or thresholds applied."
+          }
+        }
+      ],
+      "final_path": "output/validation/TS-DB-MAGENTA-GENERATIVE-001/DB-005/advanced/candidate-03.png",
+      "final_candidate": 3,
+      "final_visual_status": "FAIL",
+      "selection_reason": "Candidate03 removes spontaneous face and solid brake dots and makes wheel details hollow; retains wheel-arch wedge defects and regresses margins. Selected as best available for inspection/extraction, not as visual PASS.",
+      "prompt_compliance_status": "PASS - initial exact template plus only selected variant; correction addenda explicit and saved before calls.",
+      "correction_calls": 2,
+      "blocked": false,
+      "blocked_visual_evaluation": null
+    }
+  },
+  "limits": [
+    "Independent generative samples; no seed control; no causal claim.",
+    "Visual review is not RGB certification or SVG extraction certification.",
+    "All candidates retained without image transformations."
+  ],
+  "summary": {
+    "initial_calls": 2,
+    "correction_calls": 2,
+    "images_preserved": 3,
+    "visual_all_pass": false,
+    "exact_rgb_all_pass": false,
+    "technical_note": "All available images are 1254x1254 and opaque. Exact #FF00FF count is zero for every candidate; near-white/background and ink variations occur. Exact targets are not certified; no RGB-driven retry."
+  }
+}

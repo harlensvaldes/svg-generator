@@ -1,0 +1,372 @@
+{
+  "id": "DB-002",
+  "role": "generic independent worker; no specialist instructions used",
+  "tool": "built-in tools.image_gen__imagegen",
+  "observable_model": "not exposed",
+  "seed": "not exposed",
+  "scope": "Drawing generation and per-candidate visual assessment only",
+  "source_request": "Genera la imagen de una rana soldado romano al estilo Disney en su versión básica.",
+  "experiment_override": "Both basic and advanced generated independently as authorized; coloring excluded.",
+  "variants": {
+    "basic": {
+      "prompt_compliance": {
+        "common_template_fully_substituted": true,
+        "only_selected_variant": true,
+        "subject_preserved": true,
+        "style": "Disney animation style preserved in SUBJECT",
+        "framing": "full body default",
+        "pose": "natural simple standing default",
+        "expression": "neutral default",
+        "aspect_ratio": "1:1",
+        "correction_suffixes": "Added only for observed defects; invariants retained; each call is independent regeneration",
+        "prompt_omissions_observed": []
+      },
+      "calls": [
+        {
+          "number": 1,
+          "kind": "initial",
+          "arguments_path": "basic/call-01-arguments.json",
+          "prompt_path": "basic/call-01-prompt.txt",
+          "result_path": "basic/call-01-result.json",
+          "status": "success",
+          "raw_error": null,
+          "candidate_path": "basic/candidate-01.png"
+        },
+        {
+          "number": 2,
+          "kind": "correction regeneration",
+          "arguments_path": "basic/call-02-arguments.json",
+          "prompt_path": "basic/call-02-prompt.txt",
+          "result_path": "basic/call-02-result.json",
+          "status": "success",
+          "raw_error": null,
+          "candidate_path": "basic/candidate-02.png"
+        }
+      ],
+      "candidates": [
+        {
+          "id": "DB-002",
+          "variant": "basic",
+          "number": 1,
+          "path": "basic/candidate-01.png",
+          "visual_verdict": "FAIL",
+          "inspection": "tools.view_image; full displayed candidate; no pixel-based semantic fill classifier",
+          "rubric": {
+            "subject/style": {
+              "rating": "PASS",
+              "evidence": "Recognizable animated frog dressed as a Roman soldier with crested helmet, armor, cape and sandals."
+            },
+            "framing/pose/expression": {
+              "rating": "PASS",
+              "evidence": "Full body, natural simple standing pose, neutral to mildly pleasant face; no explicit pose/expression was supplied."
+            },
+            "magenta ink": {
+              "rating": "PASS",
+              "evidence": "All visible drawing lines appear magenta in the displayed candidate; exact RGB is a separate check."
+            },
+            "white interiors": {
+              "rating": "PASS",
+              "evidence": "Background and visible enclosed regions appear white."
+            },
+            "no fills": {
+              "rating": "PASS",
+              "evidence": "No solid filled surfaces observed at available visual resolution."
+            },
+            "hollow pupils/nostrils": {
+              "rating": "PASS",
+              "evidence": "Visible eye/pupil and nostril contours have readable white centers at available resolution."
+            },
+            "mouth/teeth/tongue": {
+              "rating": "NO APLICA",
+              "evidence": "Mouth is closed; no cavity, teeth or tongue exposed."
+            },
+            "contour continuity": {
+              "rating": "PASS",
+              "evidence": "No accidental contour gaps, duplicate scribbles, shadows or texture observed; intentional fold marks remain open."
+            },
+            "margins/extremities": {
+              "rating": "FAIL",
+              "evidence": "Helmet crest and soles have very little white margin. Helmet crest divisions and several facial/internal lines taper to hairlines instead of maintaining uniform width."
+            },
+            "density/separation": {
+              "rating": "PASS",
+              "evidence": "Details separated by visible white space and readable at available resolution."
+            },
+            "basic uniform width": {
+              "rating": "FAIL",
+              "evidence": "Helmet crest and soles have very little white margin. Helmet crest divisions and several facial/internal lines taper to hairlines instead of maintaining uniform width."
+            },
+            "advanced width hierarchy": {
+              "rating": "NO APLICA",
+              "evidence": "Basic variant."
+            }
+          },
+          "observed_defects": [
+            "Helmet crest and soles have very little white margin.",
+            "Helmet crest divisions and several facial/internal lines taper to hairlines instead of maintaining uniform width."
+          ],
+          "technical": {
+            "rgb_exact": "NO VERIFICADO by this agent; no regeneration for antialiasing",
+            "dimensions": "Delegated to root technical processing",
+            "svg_certification": "Not performed by this drawing assessment"
+          }
+        },
+        {
+          "id": "DB-002",
+          "variant": "basic",
+          "number": 2,
+          "path": "basic/candidate-02.png",
+          "visual_verdict": "PASS",
+          "inspection": "tools.view_image; full displayed candidate; no pixel-based semantic fill classifier",
+          "rubric": {
+            "subject/style": {
+              "rating": "PASS",
+              "evidence": "Recognizable animated frog dressed as a Roman soldier with crested helmet, armor, cape and sandals."
+            },
+            "framing/pose/expression": {
+              "rating": "PASS",
+              "evidence": "Full body, natural simple standing pose, neutral to mildly pleasant face; no explicit pose/expression was supplied."
+            },
+            "magenta ink": {
+              "rating": "PASS",
+              "evidence": "All visible drawing lines appear magenta in the displayed candidate; exact RGB is a separate check."
+            },
+            "white interiors": {
+              "rating": "PASS",
+              "evidence": "Background and visible enclosed regions appear white."
+            },
+            "no fills": {
+              "rating": "PASS",
+              "evidence": "No solid filled surfaces observed at available visual resolution."
+            },
+            "hollow pupils/nostrils": {
+              "rating": "PASS",
+              "evidence": "Visible eye/pupil and nostril contours have readable white centers at available resolution."
+            },
+            "mouth/teeth/tongue": {
+              "rating": "NO APLICA",
+              "evidence": "Mouth is closed; no cavity, teeth or tongue exposed."
+            },
+            "contour continuity": {
+              "rating": "PASS",
+              "evidence": "No accidental contour gaps, duplicate scribbles, shadows or texture observed; intentional fold marks remain open."
+            },
+            "margins/extremities": {
+              "rating": "PASS",
+              "evidence": "Subject and extremities remain inside canvas with generous visible white space."
+            },
+            "density/separation": {
+              "rating": "PASS",
+              "evidence": "Details separated by visible white space and readable at available resolution."
+            },
+            "basic uniform width": {
+              "rating": "PASS",
+              "evidence": "Approximately uniform, clearly readable width; no clear multi-level hierarchy observed."
+            },
+            "advanced width hierarchy": {
+              "rating": "NO APLICA",
+              "evidence": "Basic variant."
+            }
+          },
+          "observed_defects": [],
+          "technical": {
+            "rgb_exact": "NO VERIFICADO by this agent; no regeneration for antialiasing",
+            "dimensions": "Delegated to root technical processing",
+            "svg_certification": "Not performed by this drawing assessment"
+          }
+        }
+      ],
+      "final_path": "basic/candidate-02.png",
+      "final_visual_verdict": "PASS",
+      "selection_reason": "Latest correction resolves observed initial defects at available visual inspection; selected without image modification."
+    },
+    "advanced": {
+      "prompt_compliance": {
+        "common_template_fully_substituted": true,
+        "only_selected_variant": true,
+        "subject_preserved": true,
+        "style": "Disney animation style preserved in SUBJECT",
+        "framing": "full body default",
+        "pose": "natural simple standing default",
+        "expression": "neutral default",
+        "aspect_ratio": "1:1",
+        "correction_suffixes": "Added only for observed defects; invariants retained; each call is independent regeneration",
+        "prompt_omissions_observed": []
+      },
+      "calls": [
+        {
+          "number": 1,
+          "kind": "initial",
+          "arguments_path": "advanced/call-01-arguments.json",
+          "prompt_path": "advanced/call-01-prompt.txt",
+          "result_path": "advanced/call-01-result.json",
+          "status": "success",
+          "raw_error": null,
+          "candidate_path": "advanced/candidate-01.png"
+        },
+        {
+          "number": 2,
+          "kind": "correction regeneration",
+          "arguments_path": "advanced/call-02-arguments.json",
+          "prompt_path": "advanced/call-02-prompt.txt",
+          "result_path": "advanced/call-02-result.json",
+          "status": "success",
+          "raw_error": null,
+          "candidate_path": "advanced/candidate-02.png"
+        }
+      ],
+      "candidates": [
+        {
+          "id": "DB-002",
+          "variant": "advanced",
+          "number": 1,
+          "path": "advanced/candidate-01.png",
+          "visual_verdict": "FAIL",
+          "inspection": "tools.view_image; full displayed candidate; no pixel-based semantic fill classifier",
+          "rubric": {
+            "subject/style": {
+              "rating": "PASS",
+              "evidence": "Recognizable animated frog dressed as a Roman soldier with crested helmet, armor, cape and sandals."
+            },
+            "framing/pose/expression": {
+              "rating": "PASS",
+              "evidence": "Full body, natural simple standing pose, neutral to mildly pleasant face; no explicit pose/expression was supplied."
+            },
+            "magenta ink": {
+              "rating": "PASS",
+              "evidence": "All visible drawing lines appear magenta in the displayed candidate; exact RGB is a separate check."
+            },
+            "white interiors": {
+              "rating": "PASS",
+              "evidence": "Background and visible enclosed regions appear white."
+            },
+            "no fills": {
+              "rating": "PASS",
+              "evidence": "No solid filled surfaces observed at available visual resolution."
+            },
+            "hollow pupils/nostrils": {
+              "rating": "PASS",
+              "evidence": "Visible eye/pupil and nostril contours have readable white centers at available resolution."
+            },
+            "mouth/teeth/tongue": {
+              "rating": "NO APLICA",
+              "evidence": "Mouth is closed; no cavity, teeth or tongue exposed."
+            },
+            "contour continuity": {
+              "rating": "PASS",
+              "evidence": "No accidental contour gaps, duplicate scribbles, shadows or texture observed; intentional fold marks remain open."
+            },
+            "margins/extremities": {
+              "rating": "FAIL",
+              "evidence": "Crest and soles lie very close to canvas edges. Richer armor detail is present but clear three-level line hierarchy is not established visually."
+            },
+            "density/separation": {
+              "rating": "PASS",
+              "evidence": "Details separated by visible white space and readable at available resolution."
+            },
+            "basic uniform width": {
+              "rating": "NO APLICA",
+              "evidence": "Advanced variant."
+            },
+            "advanced width hierarchy": {
+              "rating": "FAIL",
+              "evidence": "Crest and soles lie very close to canvas edges. Richer armor detail is present but clear three-level line hierarchy is not established visually."
+            }
+          },
+          "observed_defects": [
+            "Crest and soles lie very close to canvas edges.",
+            "Richer armor detail is present but clear three-level line hierarchy is not established visually."
+          ],
+          "technical": {
+            "rgb_exact": "NO VERIFICADO by this agent; no regeneration for antialiasing",
+            "dimensions": "Delegated to root technical processing",
+            "svg_certification": "Not performed by this drawing assessment"
+          }
+        },
+        {
+          "id": "DB-002",
+          "variant": "advanced",
+          "number": 2,
+          "path": "advanced/candidate-02.png",
+          "visual_verdict": "PASS",
+          "inspection": "tools.view_image; full displayed candidate; no pixel-based semantic fill classifier",
+          "rubric": {
+            "subject/style": {
+              "rating": "PASS",
+              "evidence": "Recognizable animated frog dressed as a Roman soldier with crested helmet, armor, cape and sandals."
+            },
+            "framing/pose/expression": {
+              "rating": "PASS",
+              "evidence": "Full body, natural simple standing pose, neutral to mildly pleasant face; no explicit pose/expression was supplied."
+            },
+            "magenta ink": {
+              "rating": "PASS",
+              "evidence": "All visible drawing lines appear magenta in the displayed candidate; exact RGB is a separate check."
+            },
+            "white interiors": {
+              "rating": "PASS",
+              "evidence": "Background and visible enclosed regions appear white."
+            },
+            "no fills": {
+              "rating": "PASS",
+              "evidence": "No solid filled surfaces observed at available visual resolution."
+            },
+            "hollow pupils/nostrils": {
+              "rating": "PASS",
+              "evidence": "Visible eye/pupil and nostril contours have readable white centers at available resolution."
+            },
+            "mouth/teeth/tongue": {
+              "rating": "NO APLICA",
+              "evidence": "Mouth is closed; no cavity, teeth or tongue exposed."
+            },
+            "contour continuity": {
+              "rating": "PASS",
+              "evidence": "No accidental contour gaps, duplicate scribbles, shadows or texture observed; intentional fold marks remain open."
+            },
+            "margins/extremities": {
+              "rating": "PASS",
+              "evidence": "Subject and extremities remain inside canvas with generous visible white space."
+            },
+            "density/separation": {
+              "rating": "PASS",
+              "evidence": "Details separated by visible white space and readable at available resolution."
+            },
+            "basic uniform width": {
+              "rating": "NO APLICA",
+              "evidence": "Advanced variant."
+            },
+            "advanced width hierarchy": {
+              "rating": "PASS",
+              "evidence": "Thicker exterior, medium structural lines and finer clothing/armor/facial details are visibly distinct."
+            }
+          },
+          "observed_defects": [],
+          "technical": {
+            "rgb_exact": "NO VERIFICADO by this agent; no regeneration for antialiasing",
+            "dimensions": "Delegated to root technical processing",
+            "svg_certification": "Not performed by this drawing assessment"
+          }
+        }
+      ],
+      "final_path": "advanced/candidate-02.png",
+      "final_visual_verdict": "PASS",
+      "selection_reason": "Latest correction resolves observed initial defects at available visual inspection; selected without image modification."
+    }
+  },
+  "paired_distinctness": {
+    "visible_width_hierarchy": true,
+    "richer_readable_structure": true,
+    "notes": "Advanced includes armor plates, rivets, skirt seams and cape folds, with visibly thicker exterior and thinner internal detail."
+  },
+  "autocorrection": {
+    "basic": "Candidate 02 improves margins and uniformity of crest/internal lines.",
+    "advanced": "Candidate 02 improves margins and visible line hierarchy while retaining readable hollow facial features."
+  },
+  "limitations": [
+    "Visual PASS does not certify exact RGB or SVG extraction.",
+    "Model/version/seed unobservable.",
+    "Generative comparison is descriptive, not causal.",
+    "No VideoScribe certification."
+  ],
+  "preservation": "All candidates copied byte for byte from the generator's output_hint source paths; source originals retained."
+}

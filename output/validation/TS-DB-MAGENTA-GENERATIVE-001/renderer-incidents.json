@@ -1,0 +1,5 @@
+[
+ {"operation":"Playwright browser launch","result":"blocked","error":"Browser is already in use for C:\\Users\\cvaldes\\AppData\\Local\\ms-playwright-mcp\\mcp-chrome-8d51af8, use --isolated to run multiple instances of the same browser","extraction_affected":false},
+ {"operation":"Native Chrome in sandbox; DB-001 basic and DB-005 advanced","result":"failed, no previews","exit_code":2147483651,"error_summary":"GPU process exited unexpectedly exit_code=-1073741790; GPU process isn't usable; access denied to system capability","raw_log_status":"initial observer log overwritten by successful retry; session tool output retains initial diagnostic output (truncated)","extraction_affected":false},
+ {"operation":"Same native Chrome command with sandbox escalation","result":"successful; approved automatic review","extraction_affected":false}
+]

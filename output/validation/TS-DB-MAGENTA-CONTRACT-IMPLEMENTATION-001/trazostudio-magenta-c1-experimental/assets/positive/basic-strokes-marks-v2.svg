@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="512" viewBox="0 0 1024 512">
+  <rect id="background" x="0" y="0" width="1024" height="512" fill="#FFFFFF" />
+  <g id="P11-cell-1" fill="none" stroke="#FF00FF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="1" transform="translate(48 32)">
+    <path id="P11-1-line-0" d="M 64 48 L 224 48" data-topology="intentional-open" data-role="STROKE" />
+    <path id="P11-1-line-1" d="M 64 104 Q 144 64 224 104" data-topology="intentional-open" data-role="STROKE" />
+    <path id="P11-1-line-2" d="M 64 148 L 224 172" data-topology="intentional-open" data-role="STROKE" />
+  </g>
+  <g id="P11-cell-2" fill="none" stroke="#FF00FF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="1" transform="translate(368 32)">
+    <circle id="P11-2-point-0" cx="80" cy="104" r="8" data-topology="closed" data-role="MARK" fill="#FF00FF" stroke="none" stroke-width="0" data-reference-width="8" />
+    <circle id="P11-2-point-1" cx="144" cy="104" r="12" data-topology="closed" data-role="MARK" fill="#FF00FF" stroke="none" stroke-width="0" data-reference-width="8" />
+    <circle id="P11-2-point-2" cx="216" cy="104" r="16" data-topology="closed" data-role="MARK" fill="#FF00FF" stroke="none" stroke-width="0" data-reference-width="8" />
+  </g>
+  <g id="P11-cell-3" fill="none" stroke="#FF00FF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="1" transform="translate(688 32)">
+    <ellipse id="P11-3-eye" cx="144" cy="104" rx="60" ry="44" data-topology="closed" data-role="REGION" />
+    <circle id="P11-3-pupil" cx="144" cy="104" r="12" data-topology="closed" data-role="MARK" fill="#FF00FF" stroke="none" stroke-width="0" data-reference-width="8" />
+  </g>
+  <g id="P11-cell-4" fill="none" stroke="#FF00FF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="1" transform="translate(48 272)">
+    <circle id="P11-4-nostril" cx="80" cy="104" r="8" data-topology="closed" data-role="MARK" fill="#FF00FF" stroke="none" stroke-width="0" data-reference-width="8" />
+    <path id="P11-4-nostril-line" d="M 156 108 Q 180 84 204 108" data-topology="intentional-open" data-role="STROKE" />
+  </g>
+  <g id="P11-cell-5" fill="none" stroke="#FF00FF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="1" transform="translate(368 272)">
+    <path id="P11-5-eyebrow" d="M 84 124 Q 144 84 204 124" data-topology="intentional-open" data-role="STROKE" />
+  </g>
+  <g id="P11-cell-6" fill="none" stroke="#FF00FF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="1" transform="translate(688 272)">
+    <path id="P11-6-closed-mouth" d="M 84 104 Q 144 144 204 104" data-topology="intentional-open" data-role="STROKE" />
+  </g>
+</svg>

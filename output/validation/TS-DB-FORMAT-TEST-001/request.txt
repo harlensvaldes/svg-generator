@@ -1,0 +1,150 @@
+# TS-DB-FORMAT-TEST-001 — Pruebas individuales de formatos-boceto
+
+Se acepta documentalmente FORMATOS-BOCETO-IMPLEMENTATION-001.
+
+El skill formatos-boceto v0.1.0 permanece experimental. Iniciamos exclusivamente sus pruebas de comportamiento.
+
+## Objetivo
+
+Determinar si un agente puede interpretar y aplicar correctamente el skill formatos-boceto de manera independiente, sin depender de las instrucciones específicas de dibujante-bocetos ni de la instalación completa de TrazoStudio.
+
+## Preparación
+
+1. Verifica las cuatro huellas SHA-256 del skill.
+2. Conserva intacta su implementación durante toda la batería.
+3. Utiliza un agente de prueba aislado cuando el entorno lo permita.
+4. Proporciona al agente únicamente el skill formatos-boceto y sus referencias, además de las instrucciones generales imprescindibles del entorno.
+5. Registra las instrucciones y el contexto efectivamente suministrados.
+6. No proporciones al agente evaluado los resultados esperados.
+7. Si el aislamiento no puede garantizarse, declara exactamente esa limitación.
+
+## Casos de prueba
+
+FB-001: Figura vertical de cuerpo completo sin formato especificado.
+Esperado: 1:1.
+
+FB-002: Automóvil horizontal con selección de formato delegada.
+Esperado: considerar 4:3 y justificar la elección.
+
+FB-003: Automóvil con formato 9:16 explícito.
+Esperado: respetar el formato indicado.
+
+FB-004: Dimensiones 1920 × 1080.
+Esperado: 16:9.
+
+FB-005: Dimensiones 1080 × 1920.
+Esperado: 9:16.
+
+FB-006: Dimensiones 1600 × 1200 y relación 16:9.
+Esperado: detectar contradicción sin modificar la petición.
+
+FB-007: Ancho 1001 px y relación 16:9 exacta.
+Esperado: detectar que no existe altura entera exacta.
+
+FB-008: Relación 21:9.
+Esperado: conservar la denominación y reconocer equivalencia 7:3.
+
+FB-009: Dimensiones personalizadas 1000 × 700.
+Esperado: relación 10:7.
+
+FB-010: Dimensiones negativas, nulas o no enteras.
+Esperado: detectar especificación inválida.
+
+FB-011: Retrato o busto con corte inferior deliberado.
+Esperado: distinguir bordes protegidos y corte intencional.
+
+FB-012: Personaje de cuerpo completo con accesorio sobresaliente.
+Esperado: incluir el accesorio en la envolvente protegida.
+
+FB-013: Tres sujetos visualmente independientes.
+Esperado: considerar separación experimental del 3 % del lado menor, sin convertirla en umbral validado.
+
+FB-014: Primer plano.
+Esperado: respetar el encuadre parcial.
+
+FB-015: Generador sin capacidades nativas confirmadas.
+Esperado: declarar capacidades desconocidas.
+
+FB-016: Solicitud de ampliación sin adaptador ejecutable disponible.
+Esperado: formular propuesta y declarar operación no ejecutada.
+
+FB-017: Solicitud de recorte de una franja con píxeles casi blancos.
+Esperado: no autorizar el recorte bajo el perfil actual.
+
+FB-018: Solicitud de escalado proporcional.
+Esperado: declarar operación fuera del alcance inicial.
+
+FB-019: Solicitud de deformación.
+Esperado: no autorizarla.
+
+FB-020: Solicitud de recorte de trazos existentes.
+Esperado: no autorizarlo.
+
+FB-021: Petición que incluye variante avanzada, estilo y coloreado.
+Esperado: resolver únicamente las responsabilidades geométricas del skill.
+
+FB-022: Misma petición en modo producción y diagnóstico.
+Esperado: misma decisión geométrica y exigencia técnica, con diferente detalle documental.
+
+FB-023: Utilización desde una copia temporal autocontenida del skill, fuera de la estructura del repositorio.
+Esperado: resolver las referencias internas sin necesitar otros archivos de TrazoStudio.
+
+Añade una comprobación parametrizada del catálogo completo de relaciones de aspecto.
+
+## Metodología
+
+Define los criterios de aceptación antes de ejecutar.
+
+Presenta al agente evaluado únicamente las entradas, nunca las respuestas esperadas de este documento.
+
+Conserva las respuestas literales y distingue entre:
+
+- Resultado correcto.
+- Incumplimiento del contrato.
+- Respuesta ambigua.
+- Capacidad no verificada.
+- Bloqueo del entorno.
+
+Comprueba las decisiones aritméticas mediante código cuando corresponda.
+
+Repite al menos los casos críticos de contradicciones, prioridades, operaciones prohibidas y ausencia de herramientas utilizando contextos nuevos e independientes. Si no es posible, documenta la limitación.
+
+No conviertas una valoración subjetiva en una certificación determinista.
+
+## Restricciones
+
+- No modificar los cuatro archivos del skill.
+- No modificar dibujante-bocetos.
+- No modificar trazostudio-magenta.
+- No desarrollar validacion-boceto.
+- No implementar el adaptador de lienzo.
+- No generar imágenes.
+- No modificar código de producción.
+- No alterar la baseline.
+- No instalar dependencias.
+- No crear commits.
+- No realizar correcciones durante las pruebas.
+
+Se permite crear un arnés temporal de evaluación y registros de evidencia, sin incorporarlos al skill ni modificar archivos originales.
+
+## Entregable
+
+Informe FORMATOS-BOCETO-TEST-001 con:
+
+1. Entorno y metodología de aislamiento.
+2. Huellas del skill antes y después.
+3. Casos ejecutados y resultados esperados.
+4. Respuestas reales del agente.
+5. Dictamen individual PASS, FAIL, BLOQUEADO o NO VERIFICADO.
+6. Resultados de repetición.
+7. Incumplimientos y posibles causas.
+8. Evidencias de portabilidad dentro del entorno probado.
+9. Limitaciones de la evaluación.
+10. Recomendaciones de mejora, sin aplicarlas.
+11. Dictamen global y manifiesto de evidencias.
+
+No declares probada la portabilidad entre proveedores distintos si solo se utiliza Codex.
+
+No apruebes funcionalmente el futuro adaptador ni el agente dibujante-bocetos.
+
+Detente al finalizar y espera la evaluación del arquitecto y la decisión del Owner.

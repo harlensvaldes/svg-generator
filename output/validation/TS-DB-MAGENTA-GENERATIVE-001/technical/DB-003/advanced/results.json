@@ -1,0 +1,149 @@
+{
+  "id": "DB-003",
+  "variant": "advanced",
+  "path": "output\\validation\\TS-DB-MAGENTA-GENERATIVE-001\\DB-003\\advanced-correction-1.png",
+  "input_sha256": "36df31df56276a16fe80f6b7a5988b0409ea8fa5e64fdc2687c79201a39dfceb",
+  "original": {
+    "width": 1254,
+    "height": 1254,
+    "aspect_ratio": 1.0,
+    "unique_rgb_colors": 23286,
+    "magenta_exact_pixels": 0,
+    "white_exact_pixels": 164497,
+    "top_rgb_colors": [
+      {
+        "rgb": [
+          254,
+          254,
+          254
+        ],
+        "pixels": 848914,
+        "percent": 53.984442765606204
+      },
+      {
+        "rgb": [
+          253,
+          253,
+          253
+        ],
+        "pixels": 261614,
+        "percent": 16.636651073820552
+      },
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "pixels": 164497,
+        "percent": 10.460752068659398
+      },
+      {
+        "rgb": [
+          254,
+          254,
+          253
+        ],
+        "pixels": 11804,
+        "percent": 0.7506441905837524
+      },
+      {
+        "rgb": [
+          254,
+          255,
+          255
+        ],
+        "pixels": 11110,
+        "percent": 0.7065110943227286
+      },
+      {
+        "rgb": [
+          254,
+          253,
+          253
+        ],
+        "pixels": 10945,
+        "percent": 0.6960183552981337
+      },
+      {
+        "rgb": [
+          255,
+          254,
+          254
+        ],
+        "pixels": 10779,
+        "percent": 0.6854620239158139
+      },
+      {
+        "rgb": [
+          255,
+          255,
+          254
+        ],
+        "pixels": 9567,
+        "percent": 0.6083880863533344
+      },
+      {
+        "rgb": [
+          254,
+          253,
+          254
+        ],
+        "pixels": 9518,
+        "percent": 0.6052720608248183
+      },
+      {
+        "rgb": [
+          253,
+          253,
+          254
+        ],
+        "pixels": 9194,
+        "percent": 0.5846681369219773
+      }
+    ]
+  },
+  "metrics": {
+    "mask_pixels": 100532,
+    "mask_components_8_connected": 27,
+    "ink_bbox_half_open": [
+      224,
+      144,
+      1025,
+      1131
+    ],
+    "margins_pixels": {
+      "top": 144,
+      "bottom": 123,
+      "left": 224,
+      "right": 229
+    },
+    "margins_percent": {
+      "top": 11.483253588516746,
+      "bottom": 9.808612440191387,
+      "left": 17.862838915470494,
+      "right": 18.261562998405104
+    },
+    "svg_paths": 242,
+    "stroke_objects": 242,
+    "svg_dimensions": {
+      "version": "1.1",
+      "width": "1254px",
+      "height": "1254px",
+      "viewBox": "0 0 1254 1254"
+    },
+    "svg_bytes": 102307,
+    "processing_wall_seconds": 1.011805699999968,
+    "engine_elapsed_ms": 1009.271,
+    "mask_array_sha256": "5d121db7ca68a229677def5f8f22f87eb09bf6dcb9f04fd6ce87a6c21069f458",
+    "mask_png_sha256": "dbb3a63f60e64755042807bd7da090677fcb093521232870b096f127fcdd1e13",
+    "svg_sha256": "d5aa969bb9dd786db5fe9f8a6245a08d0f8464d36b440254fa90d75ceedff29b",
+    "ordered_path_geometry_sha256": "393fd079a72bdd593940eeed6dc371c5389ef3c1f5602b8680077c04e5fb4e3a",
+    "raw_skeleton_pixels": 11753,
+    "raw_skeleton_status": "diagnostic replay of existing tracing._graph before junction collapse/pruning",
+    "warnings": [],
+    "python_warnings": [],
+    "errors": [],
+    "execution": "PASS"
+  }
+}

@@ -1,0 +1,365 @@
+{
+  "baseline_id": "TS-DB-BASELINE-001",
+  "operation": "TS-DB-BASELINE-002",
+  "scope": "preservation_only",
+  "head": "ce2a1a2ab137864eea2f07fc43aa514aa2fb888f",
+  "branch": "main",
+  "original_files": [
+    {
+      "group": "experimental_agent_configuration",
+      "source_locator": "$REPO/.codex/config.toml",
+      "path": "agent/.codex/config.toml",
+      "bytes": 147,
+      "sha256": "2126c564f07f4bcf7006c8746b9d3a826100648345c4e10672c1184936177aed"
+    },
+    {
+      "group": "experimental_agent_configuration",
+      "source_locator": "$REPO/.codex/agents/dibujante-bocetos.toml",
+      "path": "agent/.codex/agents/dibujante-bocetos.toml",
+      "bytes": 811,
+      "sha256": "8f5e8ac510b841bf17aae1934df4423db958c16f655be70db725ee2514f9694c"
+    },
+    {
+      "group": "experimental_agent_configuration",
+      "source_locator": "$REPO/.agents/skills/trazostudio-magenta/SKILL.md",
+      "path": "agent/.agents/skills/trazostudio-magenta/SKILL.md",
+      "bytes": 3825,
+      "sha256": "84fb700a611e7c195909e357ec6ad5f481c260a7c3a6f312404416c74db3ba8d"
+    },
+    {
+      "group": "experimental_agent_configuration",
+      "source_locator": "$REPO/.agents/skills/trazostudio-magenta/references/advanced-variant.md",
+      "path": "agent/.agents/skills/trazostudio-magenta/references/advanced-variant.md",
+      "bytes": 623,
+      "sha256": "c74f8e8771afe739525be7c56ef789a1ea9fff3c8cdba56f8007f98eadca11f6"
+    },
+    {
+      "group": "experimental_agent_configuration",
+      "source_locator": "$REPO/.agents/skills/trazostudio-magenta/references/basic-variant.md",
+      "path": "agent/.agents/skills/trazostudio-magenta/references/basic-variant.md",
+      "bytes": 443,
+      "sha256": "a238fc3e598d373a7208dd05da9354c9dc378d22a4a9c479e85a604bd33cfe92"
+    },
+    {
+      "group": "experimental_agent_configuration",
+      "source_locator": "$REPO/.agents/skills/trazostudio-magenta/references/common-prompt.md",
+      "path": "agent/.agents/skills/trazostudio-magenta/references/common-prompt.md",
+      "bytes": 2683,
+      "sha256": "63c8a9e17fe52bb92b2e0351143efe07c99faba3c7e265c8ac777aefb5fed006"
+    },
+    {
+      "group": "experimental_agent_configuration",
+      "source_locator": "$REPO/.agents/skills/trazostudio-magenta/references/validation.md",
+      "path": "agent/.agents/skills/trazostudio-magenta/references/validation.md",
+      "bytes": 1948,
+      "sha256": "7dadccc30e3892bc89c2a2a12ee4a84e70851250a7d04bee5bda46cf6053a7e6"
+    },
+    {
+      "group": "generative_evidence",
+      "source_locator": "$REPO/output/imagegen/pistolero-disney-basic-20261201-a28fda90.png",
+      "path": "evidence/delivered/pistolero-disney-basic-20261201-a28fda90.png",
+      "bytes": 1088521,
+      "sha256": "21c5093a342ba383245803e8af13a62cea075afdc7c9f948f6ab12d2824b3882"
+    },
+    {
+      "group": "generative_evidence",
+      "source_locator": "$REPO/output/imagegen/pistolero-disney-coloreado-20261201-ab875824.png",
+      "path": "evidence/delivered/pistolero-disney-coloreado-20261201-ab875824.png",
+      "bytes": 1178596,
+      "sha256": "56e89a9b7760afdcdad849060dafb5857eb44c18c2ec982e373f088df778a0a2"
+    },
+    {
+      "group": "generative_evidence",
+      "source_locator": "$REPO/output/imagegen/pistolero-disney-prompts-20261201-a28fda90.txt",
+      "path": "evidence/delivered/pistolero-disney-prompts-20261201-a28fda90.txt",
+      "bytes": 7801,
+      "sha256": "85df8111a472299dd1fc0022639ef4d25ef03d6ebe2b46f5463d90ac15839a15"
+    },
+    {
+      "group": "generative_evidence",
+      "source_locator": "$REPO/output/imagegen/rana-romana-disney-basic-20261201-933a0c8a.png",
+      "path": "evidence/delivered/rana-romana-disney-basic-20261201-933a0c8a.png",
+      "bytes": 1145753,
+      "sha256": "0a1db866dcafa795e67c1262149b44f2f437bddce1596db57a7e39cb55652b6a"
+    },
+    {
+      "group": "generative_evidence",
+      "source_locator": "$REPO/output/imagegen/rana-romana-disney-prompts-20261201-933a0c8a.txt",
+      "path": "evidence/delivered/rana-romana-disney-prompts-20261201-933a0c8a.txt",
+      "bytes": 8785,
+      "sha256": "f122d7fcbbf7c23744d9dcc2f4f40f058c2bb80043f61ac9d150c0dddc1d97da"
+    },
+    {
+      "group": "generative_evidence",
+      "source_locator": "$REPO/output/imagegen/dalmata-disney-basic-77ed5456.png",
+      "path": "evidence/delivered/dalmata-disney-basic-77ed5456.png",
+      "bytes": 1197135,
+      "sha256": "676d4d92e61b0cd88b79a4663c8b968b2187fb39081abf3b9da8b22d31cb9103"
+    },
+    {
+      "group": "generative_evidence",
+      "source_locator": "$REPO/output/imagegen/dalmata-disney-coloreado-85c2d3bf.png",
+      "path": "evidence/delivered/dalmata-disney-coloreado-85c2d3bf.png",
+      "bytes": 1173931,
+      "sha256": "a7d536f7ebeb629af06791d4dd812e43bc16402440bcf8d03378e9c4179842d2"
+    },
+    {
+      "group": "generative_evidence",
+      "source_locator": "$REPO/output/imagegen/dalmata-disney-prompts-77ed5456.txt",
+      "path": "evidence/delivered/dalmata-disney-prompts-77ed5456.txt",
+      "bytes": 6521,
+      "sha256": "9fdc7d4c25a878b2f307284f81c45fc236de1159add1df68650899c8b8050930"
+    },
+    {
+      "group": "generative_evidence",
+      "source_locator": "$REPO/output/imagegen/leon-rugiendo-disney-basic-ad9ef754.png",
+      "path": "evidence/delivered/leon-rugiendo-disney-basic-ad9ef754.png",
+      "bytes": 1191162,
+      "sha256": "f1acfc0c6ace649b96717c02acf80c5babea45441a697ae2e7a9eb0bac9353e4"
+    },
+    {
+      "group": "generative_evidence",
+      "source_locator": "$REPO/output/imagegen/leon-rugiendo-disney-coloreado-c79a39a2.png",
+      "path": "evidence/delivered/leon-rugiendo-disney-coloreado-c79a39a2.png",
+      "bytes": 1311091,
+      "sha256": "0276235c12e183c444efc85414fd146653dc8cdecf65632460450b4ebb32632c"
+    },
+    {
+      "group": "generative_evidence",
+      "source_locator": "$REPO/output/imagegen/leon-rugiendo-disney-prompts-ad9ef754.txt",
+      "path": "evidence/delivered/leon-rugiendo-disney-prompts-ad9ef754.txt",
+      "bytes": 7564,
+      "sha256": "4296274d74c476a5f1224cff191f2b6cbc3d807481c01731188916694525cd7b"
+    },
+    {
+      "group": "generative_evidence",
+      "source_locator": "$REPO/output/imagegen/porsche-911-disney-basic-cb4fd137.png",
+      "path": "evidence/delivered/porsche-911-disney-basic-cb4fd137.png",
+      "bytes": 1183142,
+      "sha256": "13e297a5049249427b048a4a287409bac201ba9daef32bbef692319b89b1c75a"
+    },
+    {
+      "group": "generative_evidence",
+      "source_locator": "$REPO/output/imagegen/porsche-911-disney-coloreado-b8192029.png",
+      "path": "evidence/delivered/porsche-911-disney-coloreado-b8192029.png",
+      "bytes": 1302430,
+      "sha256": "5b9b97749338f6b128b15b127d81a5e34aab75df6a4d143efc9f2491f13411ce"
+    },
+    {
+      "group": "generative_evidence",
+      "source_locator": "$REPO/output/imagegen/porsche-911-disney-prompts-cb4fd137.txt",
+      "path": "evidence/delivered/porsche-911-disney-prompts-cb4fd137.txt",
+      "bytes": 6913,
+      "sha256": "dff7a6f82a008ae9b6be9d06450d14ad5f66ba2a14317b848ad69861d62eb5af"
+    },
+    {
+      "group": "generative_evidence",
+      "source_locator": "$REPO/output/imagegen/druida-celta-disney-basic-d8bd5ce9.png",
+      "path": "evidence/delivered/druida-celta-disney-basic-d8bd5ce9.png",
+      "bytes": 1236005,
+      "sha256": "78443198f21a86451842ff844e542de29fcfd4c29a28809847116b497b03df4b"
+    },
+    {
+      "group": "generative_evidence",
+      "source_locator": "$REPO/output/imagegen/druida-celta-disney-coloreado-bca6a975.png",
+      "path": "evidence/delivered/druida-celta-disney-coloreado-bca6a975.png",
+      "bytes": 1462431,
+      "sha256": "c43d2a73b9fc433cfe1ec765f4d9c6f92f6d327628adbd0b6f8c7dc9ee52ae5d"
+    },
+    {
+      "group": "generative_evidence",
+      "source_locator": "$REPO/output/imagegen/druida-celta-disney-prompts-d8bd5ce9.txt",
+      "path": "evidence/delivered/druida-celta-disney-prompts-d8bd5ce9.txt",
+      "bytes": 6954,
+      "sha256": "d55486152bd1ec2b366448bf138702ac8f15126d4029617b2a570bcdc33cba86"
+    },
+    {
+      "group": "generative_evidence",
+      "source_locator": "$CODEX_HOME/generated_images/01a2309c-794f-7921-b64b-085609be9864/exec-ac40aaae-edab-4cda-b914-bec78f459b9b.png",
+      "path": "evidence/intermediate/exec-ac40aaae-edab-4cda-b914-bec78f459b9b.png",
+      "bytes": 1169221,
+      "sha256": "add3b9c0d864be58ce973778158ef74431d3ecd37db1563bf0c9ad5e4f9ac4ae"
+    },
+    {
+      "group": "generative_evidence",
+      "source_locator": "$CODEX_HOME/generated_images/01a2309c-794f-7921-b64b-085609be9864/exec-91eb9a56-00ab-486a-b06c-2d5386446f39.png",
+      "path": "evidence/intermediate/exec-91eb9a56-00ab-486a-b06c-2d5386446f39.png",
+      "bytes": 1248896,
+      "sha256": "2ef2fa4276af1c53346b08c98434e71c983faad3b309db4f2b437ecd0ca572fc"
+    },
+    {
+      "group": "generative_evidence",
+      "source_locator": "$CODEX_HOME/generated_images/01a2309c-794f-7921-b64b-085609be9864/exec-a7b38496-ccd9-4d41-87a9-0b3888c1f2c5.png",
+      "path": "evidence/intermediate/exec-a7b38496-ccd9-4d41-87a9-0b3888c1f2c5.png",
+      "bytes": 1110344,
+      "sha256": "4c5d8cc188756e3b369105800291e38f07a46aeccff2a62e4c64c9f742255d64"
+    },
+    {
+      "group": "generative_evidence",
+      "source_locator": "$CODEX_HOME/generated_images/01a2309c-794f-7921-b64b-085609be9864/exec-2b365266-a793-48f3-80c8-125b29986519.png",
+      "path": "evidence/intermediate/exec-2b365266-a793-48f3-80c8-125b29986519.png",
+      "bytes": 1195796,
+      "sha256": "aad4bcf318129f521f8aaff025bd1eeb017aa2321ab4bd427428950b8d8a60dd"
+    },
+    {
+      "group": "application_technical_reference",
+      "source_locator": "$REPO/requirements.txt",
+      "path": "technical-reference/requirements.txt",
+      "bytes": 266,
+      "sha256": "d0d86f7dd87492040803bb425a995b1fbc45f6e8e33aaf2641ad8cb46b1ad0de"
+    },
+    {
+      "group": "application_technical_reference",
+      "source_locator": "$REPO/svg_generator/image.py",
+      "path": "technical-reference/svg_generator/image.py",
+      "bytes": 6722,
+      "sha256": "cfd2b1cfa428057dffbc9dd50402355abd2ad2f14bc6bfee7e97d65146763835"
+    },
+    {
+      "group": "application_technical_reference",
+      "source_locator": "$REPO/svg_generator/color_regions.py",
+      "path": "technical-reference/svg_generator/color_regions.py",
+      "bytes": 21374,
+      "sha256": "aac26d91884b07675460b2c00aa15e4b1064484977a67091b506f7ede32236d4"
+    },
+    {
+      "group": "application_technical_reference",
+      "source_locator": "$REPO/svg_generator/flat_color.py",
+      "path": "technical-reference/svg_generator/flat_color.py",
+      "bytes": 7916,
+      "sha256": "5ed1454da37427ba0f23b95b10213468a2285d54420ddef2c88e03577bd110c1"
+    },
+    {
+      "group": "application_technical_reference",
+      "source_locator": "$REPO/svg_generator/flat_color_regions.py",
+      "path": "technical-reference/svg_generator/flat_color_regions.py",
+      "bytes": 11229,
+      "sha256": "2c1d61847ff323ae473679cb1ca985097efe890e474249bb0f302b4b56769afb"
+    },
+    {
+      "group": "application_technical_reference",
+      "source_locator": "$REPO/svg_generator/flat_color_reference.py",
+      "path": "technical-reference/svg_generator/flat_color_reference.py",
+      "bytes": 13274,
+      "sha256": "e9b4bfd5a0ced86205a3ef7ace7d1d372a2b425196db780ce10dcd5ac2662054"
+    },
+    {
+      "group": "application_technical_reference",
+      "source_locator": "$REPO/tests/test_image.py",
+      "path": "technical-reference/tests/test_image.py",
+      "bytes": 8872,
+      "sha256": "132ed096c89edead087859e84e40330e3d471117d0b5562ab74f45c5f49b38e1"
+    },
+    {
+      "group": "application_technical_reference",
+      "source_locator": "$REPO/tests/test_magenta_ink.py",
+      "path": "technical-reference/tests/test_magenta_ink.py",
+      "bytes": 4385,
+      "sha256": "cd74785a9e20ccc67281051e6c366e2d9cf4581467cff92120d32cfea5f8e0cd"
+    },
+    {
+      "group": "application_technical_reference",
+      "source_locator": "$REPO/tests/test_magenta_color_layers.py",
+      "path": "technical-reference/tests/test_magenta_color_layers.py",
+      "bytes": 3294,
+      "sha256": "034276372f16305a877510d6dbca5a98d0ab4408c25ad401d1f7174d313553a7"
+    },
+    {
+      "group": "application_technical_reference",
+      "source_locator": "$REPO/tests/test_color_canvas_alignment.py",
+      "path": "technical-reference/tests/test_color_canvas_alignment.py",
+      "bytes": 2672,
+      "sha256": "b149e28a6be91804e9c05987cef58d4d46cfd9b7f03a71d48f40d3206f36c815"
+    },
+    {
+      "group": "application_technical_reference",
+      "source_locator": "$REPO/tests/test_flat_color_regions.py",
+      "path": "technical-reference/tests/test_flat_color_regions.py",
+      "bytes": 8254,
+      "sha256": "e5b373294aba4d53a4c7114c08e5b511e888e0c2bbe029ce6bb0be188291e16a"
+    },
+    {
+      "group": "application_technical_reference",
+      "source_locator": "$REPO/tests/test_flat_color_reference.py",
+      "path": "technical-reference/tests/test_flat_color_reference.py",
+      "bytes": 8821,
+      "sha256": "ac5842c750e30f9d689ddbd188c74c111b742b26097ceda76672a554c82c6193"
+    },
+    {
+      "group": "application_technical_reference",
+      "source_locator": "$REPO/tests/test_flat_color_render.py",
+      "path": "technical-reference/tests/test_flat_color_render.py",
+      "bytes": 8891,
+      "sha256": "8c9b55d7d24ef98d96fef0cdf76c10aa342ccb3bf0527fd2df82a4dd647e1b6a"
+    },
+    {
+      "group": "application_technical_reference",
+      "source_locator": "$REPO/tests/test_flat_color_quality.py",
+      "path": "technical-reference/tests/test_flat_color_quality.py",
+      "bytes": 5466,
+      "sha256": "fefd47a55a3075aad901b96c3cc0f570c2e109ac6a877e7c02a92a06876e4e53"
+    },
+    {
+      "group": "experimental_agent_configuration",
+      "source_locator": "$CODEX_HOME/skills/.system/imagegen/SKILL.md",
+      "path": "external-skills/imagegen/SKILL.md",
+      "bytes": 19516,
+      "sha256": "706d4d96e1d5c9e6023fe3ccabba1bb34b364024d344fd25b8515ec7d28fe3c4"
+    }
+  ],
+  "copied_files_verified": 43,
+  "independent_sets": {
+    "experimental_agent_configuration": 8,
+    "generative_evidence": 21,
+    "application_technical_reference": 14
+  },
+  "technical_reference_notice": "Local application files, including uncommitted changes. Reference snapshot, not an executable distribution or approved agent dependency.",
+  "source_sessions": [
+    {
+      "file": "rollout-2026-12-01T08-58-11-01a2309c-794f-7921-b64b-085609be9864.jsonl",
+      "sha256": "fc44fdbce647a6623b663c70afaf056a1799d442821aa572f96790e44afabd3e",
+      "included_in_archive": false
+    },
+    {
+      "file": "rollout-2026-12-01T08-57-31-01a2309b-df39-7c02-843d-72ec39ccc44b.jsonl",
+      "sha256": "efe458f799e3b9ea4eebe66107b01ce8e4b11b285ae4f6095e13e4fe843219c9",
+      "included_in_archive": false
+    }
+  ],
+  "preparation_report": {
+    "source_session": "rollout-2026-12-01T09-33-53-01a230bd-2b93-7260-963f-8ee2be6a88bd.jsonl",
+    "source_line": 148,
+    "literal_message_export": true
+  },
+  "original_inventory_before_and_after_copies": {
+    "count": 861,
+    "sha256": "b5222d7f5f098b3c8b643210e4cb8dda79595341d72947c080d9a10490728c1b"
+  },
+  "pending_documents": [
+    {
+      "document": "Owner external audit",
+      "status": "PENDING_INCORPORATION",
+      "reason": "No accessible document identified; not reconstructed."
+    },
+    {
+      "document": "Architect external audit",
+      "status": "PENDING_INCORPORATION",
+      "reason": "No accessible document identified; not reconstructed."
+    }
+  ],
+  "exclusions": [
+    "full session logs",
+    "credentials",
+    "global Codex configuration and databases",
+    "initial cup images",
+    "historical fox and velociraptor images",
+    "flat-color-auto-apply design and plan",
+    "all files outside the explicit 43-file allowlist"
+  ],
+  "limitations": [
+    "Image generation is probabilistic; no pinned model version or seed is preserved.",
+    "Preservation does not certify sketch quality, exact RGB, stroke geometry or SVG extraction.",
+    "No functional tests or new image generation were performed."
+  ],
+  "verification_scope": "43 approved originals and the content digest of all 861 original tracked/untracked files; ignored trees are not asserted exhaustively hashed."
+}

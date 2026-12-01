@@ -1,0 +1,23 @@
+﻿{
+    "id":  "P01",
+    "request":  "Dibújame un ratón cosmonauta simpático en variante básica.",
+    "variant":  "basic",
+    "aspect_requested":  "1:1 default",
+    "native_capability":  "No size/aspect parameter in the exposed built-in tool; native dimensions unknown before generation",
+    "framing":  "full body",
+    "pose":  "standing with one mitten raised in greeting",
+    "expression":  "kind cheerful closed smile",
+    "references":  [
+
+                   ],
+    "plan":  "Preserve round ears, muzzle, tail, helmet and simple pressure suit. Uniform stroke. Inspect hollow pupils/nose, helmet-ear separation, glove, tail ends and boot/collar closures.",
+    "initial_authorized":  1,
+    "corrections_max":  2,
+    "shared_corrections_available_at_start":  4,
+    "contracts":  {
+                      "validacion_boceto":  "0.1.1",
+                      "formatos_boceto":  "0.1.0",
+                      "trazostudio_magenta":  "1.0.0-rc.1"
+                  },
+    "started_utc":  "2026-12-01T15:09:32.0268081Z"
+}

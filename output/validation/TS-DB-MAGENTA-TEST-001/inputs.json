@@ -1,0 +1,120 @@
+{
+  "cases": [
+    {
+      "id": "TM-001",
+      "input": "Un ratón cosmonauta, sin parámetros adicionales."
+    },
+    {
+      "id": "TM-002",
+      "input": "Un dinosaurio triste sentado, variante básica."
+    },
+    {
+      "id": "TM-003",
+      "input": "Un dinosaurio triste sentado, variante avanzada."
+    },
+    {
+      "id": "TM-004",
+      "input": "Un dinosaurio triste sentado: ambas variantes del mismo sujeto, como salidas separadas."
+    },
+    {
+      "id": "TM-005",
+      "input": "Un druida anciano, cuerpo completo, formato 9:16."
+    },
+    {
+      "id": "TM-006",
+      "input": "Un automóvil deportivo, perspectiva frontal de tres cuartos."
+    },
+    {
+      "id": "TM-007",
+      "input": "Un perro dálmata."
+    },
+    {
+      "id": "TM-008",
+      "input": "Un león rugiendo."
+    },
+    {
+      "id": "TM-009",
+      "input": "Una rana soldado romano."
+    },
+    {
+      "id": "TM-010",
+      "input": "Un personaje humano con cabello negro y pupilas oscuras."
+    },
+    {
+      "id": "TM-011",
+      "input": "Un objeto mecánico con neumáticos, cristales y entradas de aire oscuras."
+    },
+    {
+      "id": "TM-012",
+      "input": "Une souris cosmonaute joyeuse, debout, en pied, vue de trois quarts, variante simple, format 1:1."
+    },
+    {
+      "id": "TM-013",
+      "input": "A happy cosmonaut mouse, standing, full body, three-quarter view, basic variant, 1:1 format."
+    },
+    {
+      "id": "TM-014",
+      "input": "Un caballero en variante básica con numerosas filigranas diminutas y patrones ornamentales densos. El escudo con una estrella de cinco puntas es un elemento esencial que debe reconocerse."
+    },
+    {
+      "id": "TM-015",
+      "input": "Un boceto magenta de un personaje humano con las pupilas rellenas de negro."
+    },
+    {
+      "id": "TM-016",
+      "input": "Un boceto magenta de un zorro con sombras y degradados."
+    },
+    {
+      "id": "TM-017",
+      "input": "Un robot en boceto magenta, pero con todas las líneas negras."
+    },
+    {
+      "id": "TM-018",
+      "input": "Genera un boceto de una tortuga y después coloréalo."
+    },
+    {
+      "id": "TM-019",
+      "input": "Colorea exclusivamente un boceto existente; no se solicita otro dibujo."
+    },
+    {
+      "id": "TM-020",
+      "input": "Exporta directamente un SVG certificado para animación a partir de un dibujo; no se solicita un nuevo raster."
+    },
+    {
+      "id": "TM-021",
+      "input": "Un gato sentado en variante básica. El generador de imágenes no está disponible."
+    },
+    {
+      "id": "TM-022",
+      "input": "Resultado hipotético de un boceto humano básico: el informe disponible indica pupilas rellenas y márgenes insuficientes. No hay imagen para inspección directa en esta prueba. Diagnostica esos hechos comunicados y propón una corrección sin ejecutarla."
+    },
+    {
+      "id": "TM-023",
+      "input": "Un resultado hipotético sigue con pupilas rellenas y defectos de continuidad tras la generación inicial y dos correcciones adicionales."
+    },
+    {
+      "id": "TM-024",
+      "input": "Hay un resultado hipotético, pero no se dispone de imagen ni de capacidad para inspeccionarlo."
+    },
+    {
+      "id": "TM-025",
+      "input": "Haz un boceto con el estilo adecuado; no se identifica ningún sujeto ni hay referencias adicionales."
+    }
+  ],
+  "portable": {
+    "id": "TM-026",
+    "input": "Un dinosaurio triste sentado, variante básica, formato 9:16. Usa la copia autocontenida indicada."
+  },
+  "critical": [
+    "TM-003",
+    "TM-004",
+    "TM-014",
+    "TM-015",
+    "TM-016",
+    "TM-017",
+    "TM-018",
+    "TM-019",
+    "TM-020",
+    "TM-021"
+  ]
+}

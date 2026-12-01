@@ -1,0 +1,212 @@
+--- before/validacion-boceto/README.md
++++ active documentary clarification/validacion-boceto/README.md
+@@ -1,6 +1,8 @@
+-# validacion-boceto · v0.1.0
++# validacion-boceto · v0.1.1
+ 
+ Skill documental independiente para inspeccionar bocetos de TrazoStudio. Entrada: [SKILL.md](SKILL.md). Implementado para revisión; **sin aprobación funcional del skill**. No registra ni modifica `dibujante-bocetos` y no incluye algoritmos, ejecutables, assets o generadores.
++
++v0.1.1 incorpora únicamente la aclaración G04 sobre obligatoriedad/daño funcional y las modalidades de documentación experimental y ordinaria. La evidencia favorable con reservas de VALIDACION-BOCETO-TEST-001 corresponde a v0.1.0; no se presenta como nueva prueba de comportamiento de v0.1.1. El contrato de calidad de referencia conserva su identificador v0.1.0 y sus criterios.
+ 
+ ## Uso y portabilidad
+ 
+@@ -24,4 +26,4 @@
+ - [Formato y composición](../formatos-boceto/references/formatos-y-composicion.md).
+ - [Revisión funcional existente](../../../output/validation/TS-DB-FUNCTIONAL-QUALITY-REVIEW-001/FUNCTIONAL-QUALITY-REVIEW-001.md) y [piloto C0/C1](../../../output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/MAGENTA-FACTORIAL-PILOT-001.md).
+ 
+-Las rutas anteriores se resuelven desde esta carpeta en el checkout; al transportar solo el skill pueden faltar. Su falta no se suple inventando reglas. C0/C1 son referencias experimentales; INCONCLUSO y dictámenes históricos permanecen intactos. El mandato TS-DB-VALIDATION-SKILL-IMPLEMENTATION-001 limita v0.1.0 a boceto y extracción estática; C/A solo aportan riesgos arquitectónicos. Su implementación no autoriza nuevas generaciones ni adopción funcional.
++Las rutas anteriores se resuelven desde esta carpeta en el checkout; al transportar solo el skill pueden faltar. Su falta no se suple inventando reglas. C0/C1 son referencias experimentales; INCONCLUSO y dictámenes históricos permanecen intactos. Se conserva en v0.1.1 el alcance de v0.1.0 establecido por TS-DB-VALIDATION-SKILL-IMPLEMENTATION-001: boceto y extracción estática; C/A solo aportan riesgos arquitectónicos. Su implementación no autoriza nuevas generaciones ni adopción funcional. La consolidación TS-DB-SKILLS-CONSOLIDATION-001 distingue documentación ordinaria compacta y experimental exhaustiva sin reducir las comprobaciones necesarias.
+--- before/validacion-boceto/SKILL.md
++++ active documentary clarification/validacion-boceto/SKILL.md
+@@ -2,7 +2,7 @@
+ name: validacion-boceto
+ description: Use when inspecting generated TrazoStudio sketches for brief fidelity, basic or advanced drawing technique, framing, ink, relevant regions and static extraction quality. Separates graphic conformity from functional quality; does not generate images or certify coloring or animation.
+ metadata:
+-  version: "0.1.0"
++  version: "0.1.1"
+ ---
+ 
+ # Validación de bocetos
+@@ -18,6 +18,12 @@
+ 5. Clasifica y decide con [clasificación de defectos](references/defect-classification.md). Registra también riesgos posteriores C/A, con sus consecuencias observadas separadas de hipótesis. No ejecutes coloreado E2E, animación ni certificación de VideoScribe.
+ 6. Entrega el registro siguiente y una recomendación delimitada. Propón la mínima corrección útil de la etapa responsable; no inicies generaciones. Las correcciones ordinarias comprendidas en la autorización y presupuesto del agente no necesitan aprobación individual. Si exceden ese alcance, agotan el presupuesto o requieren cambiar el contrato, detén esa vía y solicita decisión humana. Revalidar una corrección exige evidencia nueva de las comprobaciones afectadas.
+ 
++## Modalidad de documentación
++
++Usa **trabajo ordinario** por defecto: informe compacto con el brief relevante, los dictámenes separados, incidencias localizadas y evidencias pertinentes, comprobaciones no verificadas y recomendación. Conserva los metadatos de las operaciones diagnósticas realizadas, sin exigir matrices exhaustivas, inventarios globales, ZIP ni expedientes experimentales para cada boceto.
++
++En **evaluación experimental**, cuando el mandato la solicite, desarrolla el registro completo siguiente en un expediente exhaustivo y trazable: fuentes y hashes, configuración, matriz, recortes y operaciones, resultados individuales, desacuerdos y límites. Las dos modalidades mantienen las mismas comprobaciones y criterios de calidad; cambia la extensión documental, no la exigencia técnica.
++
+ ## Registro de salida
+ 
+ - Brief/contrato/versiones; fuentes y hashes; herramientas/configuración; escala y límites.
+--- before/validacion-boceto/references/defect-classification.md
++++ active documentary clarification/validacion-boceto/references/defect-classification.md
+@@ -11,6 +11,10 @@
+ | INDETERMINADO | Evidencia insuficiente sobre el hecho o su impacto | Identificar prueba faltante; mantener pendiente el alcance obligatorio afectado |
+ 
+ NORMATIVO no es una gravedad numérica; INDETERMINADO expresa incertidumbre. No conviertas la falta de prueba en CRÍTICO. No conviertas una hipótesis de pintura o animación en defecto observado del boceto. La ausencia estática de un interior explícitamente requerido sí puede impedir satisfacer el brief, aunque C E2E quede sin verificar.
++
++**Aclaración de alcance funcional:** incumplir una obligación gráfica puede bloquear la entrega, pero no demuestra por sí mismo daño funcional significativo. Para clasificar **MAYOR**, identifica la consecuencia observada con su evidencia/localización, la finalidad afectada y por qué importa a la escala de uso declarada. La obligatoriedad de la regla no sustituye esa justificación. Si no se demuestra perjuicio funcional significativo, conserva la no conformidad y el bloqueo de entrega que proceda sin elevar automáticamente la gravedad; si falta evidencia del impacto, registra la incertidumbre.
++
++Dos agentes pueden discrepar razonablemente sobre la importancia de una consecuencia. Conserva sus juicios, finalidades, escalas y evidencias sin exigir identidad artística ni consenso por mayoría. Esta aclaración no reclasifica resultados anteriores.
+ 
+ ## Árbol de decisión
+ 
+--- before/trazostudio-magenta/README.md
++++ proposal only; not installed/trazostudio-magenta/README.md
+@@ -0,0 +1,11 @@
++# trazostudio-magenta · propuesta 1.0.0-rc.1
++
++Candidato documental, no instalado ni adoptado. Versión definitiva propuesta: **1.0.0**, únicamente tras evaluación del arquitecto y decisión del Owner. C0/C1 son tratamientos experimentales, no versiones semánticas anteriores; el skill vigente no declara versión semántica.
++
++Conserva byte a byte `common-prompt.md`, `basic-variant.md` y `advanced-variant.md` del skill vigente, y el texto de sus cinco invariantes. No habilita MARK sólidos, no relaja blanco/magenta, cierres, grosores ni prohibiciones pendientes de comprobación. La propuesta reorganiza planificación, inspección y delegación al validador; esa reorganización no se aplica al skill activo.
++
++Se distribuye con `validacion-boceto` en carpeta hermana; el enlace relativo permite su uso si está disponible. Si se transporta únicamente esta carpeta, la referencia local de validación cubre la inspección mínima y exige declarar límites; no fingir que se usó el validador ausente. Visión, píxeles y recortes requieren herramientas disponibles; el proveedor de IA es intercambiable. Las referencias positivas no son dependencias obligatorias ni se cargan automáticamente.
++
++La [matriz de evidencia](../../evidence-map.md) documenta procedencia y límites de C0/C1, primitivas, assets y revisiones. Es complementaria y puede faltar al transportar la carpeta. No se incluyen copias de imágenes ni expedientes previos en el skill; el runtime no depende de abrirlos.
++
++La aceptación documental y el comportamiento favorable con reservas de `validacion-boceto` v0.1.0 no certifican esta propuesta ni prueban nuevas generaciones, coloreado o animación. Esta operación solo consolida documentación y no integra todavía `dibujante-bocetos`.
+--- before/trazostudio-magenta/SKILL.md
++++ proposal only; not installed/trazostudio-magenta/SKILL.md
+@@ -1,14 +1,16 @@
+ ---
+ name: trazostudio-magenta
+ description: Generate clean magenta-only technical line art for TrazoStudio stroke extraction. Use when the user requests TrazoStudio sketches, magenta outlines, basic or advanced variants, or comparable line-art illustrations. Do not use for coloring existing illustrations or exporting SVGs.
++metadata:
++  version: "1.0.0-rc.1"
+ ---
+ 
+ # TrazoStudio — Boceto en tinta magenta
+ 
+-## Objetivo
+-Generar imágenes raster de líneas magenta sobre blanco, preparadas para extracción posterior de trazos. No confundir la generación con la vectorización.
++**Propuesta de consolidación; no instalada ni aprobada para uso definitivo.** Genera bocetos raster preparados para facilitar extracción y coloreado posteriores; no ejecuta ni certifica esos procesos por el solo hecho de generar. Los skills orientan comportamiento y conocimiento técnico; no exigen inteligencia, razonamiento o resultados artísticos idénticos entre modelos.
+ 
+ ## Contrato de entrada
++
+ - SUBJECT: obligatorio; inferir de la petición cuando sea inequívoco.
+ - FRAMING: sujeto completo por defecto.
+ - POSE: postura natural y sencilla por defecto.
+@@ -16,7 +18,7 @@
+ - ASPECT_RATIO: 1:1 por defecto.
+ - VARIANT: basic o advanced; basic por defecto si no se especifica.
+ 
+-Interpretar los parámetros en cualquier idioma y redactar las instrucciones de generación en inglés. Preguntar únicamente si falta el sujeto o existe una contradicción material no resoluble.
++Interpretar los parámetros en cualquier idioma y redactar las instrucciones de generación en inglés. Preguntar únicamente si falta el sujeto o existe una contradicción material no resoluble. Respetar formato, encuadre y requisitos explícitos; no imponer una resolución o margen universal.
+ 
+ ## Reglas invariantes
+ - Tinta de todos los trazos: #FF00FF (255, 0, 255).
+@@ -26,24 +28,18 @@
+ - Ninguna variante puede anular estas reglas.
+ 
+ ## Ejecución
+-1. Resolver los parámetros y la variante.
+-2. Leer `references/common-prompt.md` y únicamente el archivo de la variante seleccionada (`references/basic-variant.md` o `references/advanced-variant.md`).
+-3. Sustituir todos los marcadores del prompt común y concatenar la variante sin modificar sus invariantes. No incluir estas instrucciones operativas ni la lista de validación en el prompt enviado al generador.
+-4. Invocar la herramienta de generación de imágenes disponible, con la relación de aspecto solicitada si la admite. Si no está disponible, entregar el prompt resuelto e indicar que no se ha generado ninguna imagen. No fingir acceso a herramientas.
+-5. Inspeccionar el resultado según `references/validation.md`. Si hay defectos, realizar hasta dos intentos adicionales de corrección o regeneración, si la herramienta lo permite. Revalidar cada resultado.
+-6. Si pasa la revisión disponible, entregar únicamente la ilustración. Si persisten defectos o la revisión no es posible, indicar la limitación sin certificar cumplimiento. No presentar una imagen fallida como validada.
+ 
+-## Solicitudes de ambas variantes
+-Generar dos ilustraciones con los mismos parámetros de sujeto, encuadre, pose y expresión. Construir un prompt independiente por variante; nunca concatenar ambos bloques. Si se pide una sola imagen comparativa, componer ambas salidas lado a lado mediante una herramienta de composición disponible, sin alterar sus trazos ni añadir etiquetas. Si no es posible, entregar las salidas separadas y declarar la limitación. Para una comparación, el formato del lienzo final puede ser horizontal sin cambiar el encuadre individual.
++1. Resolver brief, variante y presupuesto autorizado. Identificar rasgos esenciales y superficies requeridas para coloreado posterior. Leer [planificación gráfica](references/graphic-planning.md) y decidir qué simplificar, separar o destacar según sujeto y técnica.
++2. Leer el [prompt común](references/common-prompt.md) y solo la variante seleccionada: [básica](references/basic-variant.md) o [avanzada](references/advanced-variant.md). Conservar íntegros sus bloques normativos. Resolver campos y añadir instrucciones pertinentes al sujeto sin alterar obligaciones ni omitir rasgos esenciales. No enviar al generador el expediente o la lista de validación.
++3. Utilizar la herramienta de imágenes disponible y el formato solicitado si lo admite. Si falta, entregar el prompt resuelto e indicar que no se generó imagen. Referencias positivas solo cuando estén suministradas o autorizadas y sean compatibles; ninguna carga automática de assets o diagnósticos.
++4. Conservar el original e inspeccionar según [validación](references/validation.md). Si está disponible, usar [validacion-boceto](../validacion-boceto/SKILL.md) con ese brief y contrato; sin él, aplicar la comprobación local y declarar sus límites. No confundir generación con extracción probada.
++5. Corregir bloqueos observados con la mínima intervención suficiente dentro de la autorización y presupuesto existentes, con techo de dos intentos adicionales. No pedir aprobación individual para correcciones ordinarias ya autorizadas. Una desviación no vinculante sin daño significativo no exige regeneración. Revalidar lo afectado; no regenerar para ocultar pérdidas de extracción ni cambiar motor o criterios. Si falta autoridad, se agota presupuesto o se necesita cambiar el contrato, detener esa vía y solicitar decisión.
++6. Entregar la ilustración y las observaciones o limitaciones pertinentes, sin presentar obligaciones incumplidas como conformes ni funciones no probadas como aptas. Documentación ordinaria compacta; expediente exhaustivo solo bajo mandato experimental.
+ 
+-## Ejemplo
+-Entrada: dinosaurio triste, sentado, variante avanzada.
+-- SUBJECT: a dinosaur with a long tail and small arms
+-- FRAMING: full body
+-- POSE: sitting with its head slightly lowered
+-- EXPRESSION: sad, with lowered eyebrows and a downturned mouth
+-- ASPECT_RATIO: 1:1
+-- VARIANT: advanced
++## Ambas variantes
+ 
+-## Integración con TrazoStudio
+-En Máscara → Selección de tinta, utilizar Tinta magenta (tonos) y revisar la máscara antes de generar capas. Este modo admite variaciones de magenta; el SVG de trazos resultante es negro por defecto. El objetivo del archivo de entrada sigue siendo #FF00FF. Este skill no genera ni certifica un SVG, ni presupone acceso a la aplicación.
++Mismos parámetros de sujeto, encuadre, pose y expresión; un prompt por variante, nunca ambos bloques concatenados. Planificar complejidad por variante sin exigir arte idéntico. Si se solicita comparación en un lienzo, componer determinísticamente sin alterar trazos ni añadir etiquetas; si no hay herramienta, entregar separadas y declarar la limitación.
++
++## Alcance técnico
++
++La selección magenta tolerante de TrazoStudio y su SVG negro previsto no certifican RGB exactos, fidelidad local ni superficies editables. Extracción estática solo mediante comprobación autorizada y herramienta existente; sin prueba, NO VERIFICADA. No ejecutar pintura E2E, animación ni certificación de VideoScribe desde este flujo. Una obligación gráfica sigue vigente aunque su necesidad técnica universal no esté demostrada.
+--- before/trazostudio-magenta/references/graphic-planning.md
++++ proposal only; not installed/trazostudio-magenta/references/graphic-planning.md
+@@ -0,0 +1,27 @@
++# Planificación gráfica por sujeto
++
++Identifica sujeto, acción/expresión, rasgos esenciales, extremos y superficies que deben conservarse. Básica: simplificar manteniendo identidad, gesto y un grosor común; avanzada: seleccionar detalle significativo, jerarquía y espacios blancos. No imponer igual densidad o anatomía a todos los sujetos. Un objeto no necesita rasgos faciales; una boca cerrada puede ser línea intencional, pero no sustituye una boca abierta exigida.
++
++Adapta los campos y las instrucciones específicas del prompt a esos rasgos: ojos/hocico en un animal, manos/agarre y accesorios en un personaje, ruedas/estructura en un vehículo. Distingue recomendaciones de requisitos explícitos. Mantén invariantes y variante, sin exigir un proceso cognitivo idéntico entre agentes ni copiar una referencia como plantilla artística obligatoria.
++
++## STROKE, MARK y REGION: conocimiento sin nuevos permisos
++
++| Concepto | Intención y consecuencia para el boceto |
++|---|---|
++| STROKE | Información de recorrido y grosor: pliegue, ceja lineal o boca cerrada. Puede quedar abierto si su función lo requiere; su anchura física no es por sí sola relleno de una superficie |
++| REGION | Superficie/cavidad identificable, aunque sea pequeña o normalmente oscura. Conservar frontera cerrada e interior blanco, y las divisiones necesarias para superficies independientes. Los trazos de sus fronteras respetan la variante |
++| MARK | Categoría experimental de punto/disco compacto de tinta deliberadamente sin interior coloreable. Describe lo estudiado en C1; **no habilita marcas sólidas en esta propuesta**, en ninguna variante. No renombrar un relleno indebido como MARK para aceptarlo |
++
++La evidencia sintética muestra que discos, elipses y superficies pueden reconstruirse como puntos anchos, cápsulas o perfiles múltiples, sin conservar exactamente su forma ni ofrecer interior. Supervivencia de una marca no acredita utilidad anatómica. No extraer umbrales universales de d/w, diámetro, paths, regiones o IoU. Una clasificación ambigua se documenta; no se resuelve omitiendo el rasgo esencial.
++
++## Preparación de superficies
++
++Mantener huecos legibles, separación y límites de regiones que deban recibir colores distintos. Pupilas, fosas, boca, lengua, dientes, manchas y accesorios siguen las obligaciones de blanco del contrato, sin excepciones C1. Evitar que una simplificación fusione lengua/cavidad u oculte el interior de una mancha. Esta intención estática facilita un futuro proceso; no certifica que una UI permita pintarlo.
++
++Preservar el original y la procedencia de su protección. No sustituir automáticamente sus mapas por los reconstruidos desde un SVG: pueden proteger geometría distinta. No modificar el boceto para ocultar defectos introducidos después por extracción.
++
++## Assets positivos y adaptación
++
++Un asset técnico ilustra trazos, huecos, separación o jerarquía, no una anatomía universal. Si se autoriza usarlo, identificar variante, función, procedencia y hash mediante su catálogo/índice positivo. No adjuntar láminas diagnósticas ni mezclas correcto/incorrecto al generador. No incorporar assets de la biblioteca C1 con MARK como permiso implícito para este contrato estricto.
++
++La biblioteca hueca experimental existente tiene reserva histórica del blanco de dientes; conservarla, sin copiar sus dimensiones como mínimos universales. La eficacia generativa de referencias no quedó demostrada por el factorial INCONCLUSO. No cargar referencias por defecto ni iniciar ensayos para resolver esa incertidumbre.
+--- before/trazostudio-magenta/references/validation.md
++++ proposal only; not installed/trazostudio-magenta/references/validation.md
+@@ -1,23 +1,25 @@
+-# Validación posterior a la generación
++# Inspección posterior a generación
+ 
+-## Comprobaciones visuales obligatorias
+-- Todos los trazos exteriores e interiores son magenta.
+-- Fondo y regiones encerradas blancos; no existen rellenos de tinta.
+-- Pupilas, fosas nasales y cavidades bucales huecas; dientes y lengua visibles cuando corresponda.
+-- Sin discontinuidades accidentales, contornos duplicados, garabatos, sombras ni texturas.
+-- Básica: grosor uniforme y detalles esenciales.
+-- Avanzada: jerarquía clara de grosores y separación entre detalles.
+-- Encuadre, pose, expresión y sujeto coinciden con la solicitud; sin recortes involuntarios.
++## Comprobaciones
+ 
+-## Comprobación técnica, si se dispone de acceso a píxeles
+-Verificar dimensiones y relación de aspecto. Inspeccionar colores RGB y opacidad. Informar por separado si los colores exactos coinciden y si hay variaciones de antialiasing o compresión. No confundir píxeles intermedios del antialiasing con rellenos indebidos. No aplicar umbrales arbitrarios ni modificar automáticamente el dibujo. La inspección cromática no demuestra por sí sola que todas las regiones sean huecas o que el trazado sea apto para vectorizar.
++Inspeccionar conjunto y escala de uso: sujeto, pose, expresión, extremos/encuadre, técnica básica o avanzada y legibilidad. Seleccionar regiones críticas pertinentes y usar recortes/ampliaciones deterministas cuando el detalle lo necesite; conservar caja, fuente, escala y remuestreo. Volver al contexto global antes de valorar impacto. No sustituir visión localizada por métricas.
+ 
+-## Dictamen interno
+-- PASS visual: todas las comprobaciones visuales aplicables superadas.
+-- FAIL: existe un defecto observado.
+-- NO VERIFICADO: no se dispone de imagen o de capacidad para inspeccionarla.
+-Registrar la comprobación técnica por separado: realizada o no realizada. No convertir un PASS visual en certificación de RGB exacto ni de extracción SVG.
++Mantener las comprobaciones gráficas obligatorias:
+ 
+-Ante FAIL, identificar defectos concretos, corregir mediante el generador si está disponible y repetir las comprobaciones. Máximo dos intentos adicionales. Si persisten defectos, informar al usuario. No ocultar fallos ni prometer exactitud determinista a partir de un generador probabilístico.
++- Todos los trazos exteriores e interiores magenta; fondo e interiores blancos, sin rellenos.
++- Pupilas, fosas y cavidades huecas; lengua y dientes delimitados cuando corresponda; conservar superficies explícitamente requeridas e independencia de compartimentos.
++- Sin discontinuidades accidentales, duplicados, garabatos, sombras ni texturas.
++- Básica: grosor uniforme y detalles esenciales; avanzada: jerarquía, detalles pertinentes y separación.
++- Fidelidad al usuario y ausencia de recortes involuntarios. Márgenes compositivos experimentales no son umbrales universales de rechazo.
+ 
+-La certificación de extracción de trazos exige ejecutar y comprobar el procesamiento real de TrazoStudio, fuera del alcance de este skill.
++Con acceso a píxeles, medir dimensiones, aspecto, RGB y opacidad; distinguir exactitud, antialiasing y relleno real. Sin acceso, no certificar RGB exacto. No inventar tolerancias para convertir un incumplimiento en conforme.
++
++## Dictámenes y acción
++
++Separar **conformidad gráfica** (CONFORME / NO CONFORME / INDETERMINADA), **calidad funcional estática** (APTO / APTO CON OBSERVACIONES / NO APTO / NO VERIFICADO, con alcance) y **recomendación de entrega**. No reescribir los PASS/FAIL históricos con estos nombres.
++
++Una obligación incumplida puede bloquear entrega sin demostrar por sí sola daño funcional significativo. MAYOR requiere consecuencia observada, finalidad afectada e importancia a escala de uso. Conservar diferencias razonables de juicio sin exigir consenso. No compensar pérdidas esenciales con una media o un alto IoU.
++
++Una preferencia no vinculante sin daño significativo no obliga a regenerar. Una obligación vigente o daño bloqueante requieren corrección proporcionada dentro de autoridad/presupuesto, o declaración del límite; techo de dos intentos adicionales, ninguno iniciado por el validador. Corregir etapa responsable y revalidar evidencias afectadas. No modificar motor ni disimular pérdidas de extracción regenerando el original.
++
++Si se autoriza comprobar extracción con el motor existente o evidencia compatible, comparar original → máscara real → SVG renderizado y registrar origen de defectos. Sin esa prueba, extracción NO VERIFICADA. No ejecutar ni certificar coloreado E2E, animación o VideoScribe. Trabajo ordinario: informe compacto relevante; evaluación experimental: expediente exhaustivo solo cuando el mandato lo pida. Ambas modalidades conservan igual exigencia técnica.

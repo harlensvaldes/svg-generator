@@ -1,0 +1,12 @@
+test_cli_accepts_magenta_and_outputs_black (test_magenta_ink.MagentaInkTests.test_cli_accepts_magenta_and_outputs_black) ... ok
+test_dark_texture_filter_is_explicitly_skipped (test_magenta_ink.MagentaInkTests.test_dark_texture_filter_is_explicitly_skipped) ... ok
+test_explicit_color_remains_available (test_magenta_ink.MagentaInkTests.test_explicit_color_remains_available) ... ok
+test_hue_mask_includes_variants_and_antialias_not_dark_fills (test_magenta_ink.MagentaInkTests.test_hue_mask_includes_variants_and_antialias_not_dark_fills) ... ok
+test_ignores_brightness_threshold_and_exports_black (test_magenta_ink.MagentaInkTests.test_ignores_brightness_threshold_and_exports_black) ... ok
+test_missing_magenta_has_specific_error (test_magenta_ink.MagentaInkTests.test_missing_magenta_has_specific_error) ... ok
+test_preprocessing_does_not_replace_ink_with_dark_fills (test_magenta_ink.MagentaInkTests.test_preprocessing_does_not_replace_ink_with_dark_fills) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.279s
+
+OK

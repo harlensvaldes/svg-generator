@@ -1,0 +1,990 @@
+{
+  "python": "3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 64 bit (AMD64)]",
+  "pillow": "11.0.0",
+  "hash_checks": {
+    "artifact-provenance.md": {
+      "expected": "9a0b12b4e6c131e0f37fbd16383fff230e59174caf0884186f5478c2b22d197a",
+      "actual": "9a0b12b4e6c131e0f37fbd16383fff230e59174caf0884186f5478c2b22d197a",
+      "match": true
+    },
+    "brief.md": {
+      "expected": "47eb2a6a96a0add6cef33ba117cbc2d2b3232648085d874cc588110cebc95007",
+      "actual": "47eb2a6a96a0add6cef33ba117cbc2d2b3232648085d874cc588110cebc95007",
+      "match": true
+    },
+    "cases/K1/brief.md": {
+      "expected": "64ad6990f9a6743c2109cde76aa2e52aa5509cafb4e20ba60cad884823858fc4",
+      "actual": "64ad6990f9a6743c2109cde76aa2e52aa5509cafb4e20ba60cad884823858fc4",
+      "match": true
+    },
+    "cases/K1/drawing.svg": {
+      "expected": "8ea6b285ec05a2b6f327211f3f2fd0d2fec57a254257781da29cb358a8d088aa",
+      "actual": "8ea6b285ec05a2b6f327211f3f2fd0d2fec57a254257781da29cb358a8d088aa",
+      "match": true
+    },
+    "cases/K1/mask.png": {
+      "expected": "513253170ad4c4aad25aabb9865df2a798a7ebbe126278e3b9060fd4ea73020c",
+      "actual": "513253170ad4c4aad25aabb9865df2a798a7ebbe126278e3b9060fd4ea73020c",
+      "match": true
+    },
+    "cases/K1/options.json": {
+      "expected": "abfc7641734525cea0ac651dd01eeb559750b1461be5a3d62f6c47079bd3fa89",
+      "actual": "abfc7641734525cea0ac651dd01eeb559750b1461be5a3d62f6c47079bd3fa89",
+      "match": true
+    },
+    "cases/K1/original.png": {
+      "expected": "eb1074ab4bab40fc3fa8b520a4203770837c31559927d1df31610b543510d1f4",
+      "actual": "eb1074ab4bab40fc3fa8b520a4203770837c31559927d1df31610b543510d1f4",
+      "match": true
+    },
+    "cases/K1/render.png": {
+      "expected": "b3fe391fae40541c70c0ac32d0c183d31508a26791e1ece2b494be8dea460c24",
+      "actual": "b3fe391fae40541c70c0ac32d0c183d31508a26791e1ece2b494be8dea460c24",
+      "match": true
+    },
+    "cases/K2/brief.md": {
+      "expected": "05b68b345523a24fabef77a14b2973bec23eb2fdd75fa81ca488e4a018268c1b",
+      "actual": "05b68b345523a24fabef77a14b2973bec23eb2fdd75fa81ca488e4a018268c1b",
+      "match": true
+    },
+    "cases/K2/drawing.svg": {
+      "expected": "48a5f6e2a5821b1af7a574d1bb61dc3caf5863de8309b43051f04859f8ff0618",
+      "actual": "48a5f6e2a5821b1af7a574d1bb61dc3caf5863de8309b43051f04859f8ff0618",
+      "match": true
+    },
+    "cases/K2/mask.png": {
+      "expected": "f28afd8ed972a7769d8f64cc4e55591fa81266672d4cedffa4699c646cb62fc6",
+      "actual": "f28afd8ed972a7769d8f64cc4e55591fa81266672d4cedffa4699c646cb62fc6",
+      "match": true
+    },
+    "cases/K2/options.json": {
+      "expected": "abfc7641734525cea0ac651dd01eeb559750b1461be5a3d62f6c47079bd3fa89",
+      "actual": "abfc7641734525cea0ac651dd01eeb559750b1461be5a3d62f6c47079bd3fa89",
+      "match": true
+    },
+    "cases/K2/original.png": {
+      "expected": "79defad21b2c7de6dcb193149443c70dba56ed5360801dae57fa9571e3ca060f",
+      "actual": "79defad21b2c7de6dcb193149443c70dba56ed5360801dae57fa9571e3ca060f",
+      "match": true
+    },
+    "cases/K2/render.png": {
+      "expected": "ae4be1880f33b74bfc2349755e5c30c077d53de0817f26404babbbf53871ae4c",
+      "actual": "ae4be1880f33b74bfc2349755e5c30c077d53de0817f26404babbbf53871ae4c",
+      "match": true
+    },
+    "contract/advanced.md": {
+      "expected": "c74f8e8771afe739525be7c56ef789a1ea9fff3c8cdba56f8007f98eadca11f6",
+      "actual": "c74f8e8771afe739525be7c56ef789a1ea9fff3c8cdba56f8007f98eadca11f6",
+      "match": true
+    },
+    "contract/basic.md": {
+      "expected": "a238fc3e598d373a7208dd05da9354c9dc378d22a4a9c479e85a604bd33cfe92",
+      "actual": "a238fc3e598d373a7208dd05da9354c9dc378d22a4a9c479e85a604bd33cfe92",
+      "match": true
+    },
+    "contract/format.md": {
+      "expected": "fa756a9b540145d881a9fc520489d5f2b3de46d83b3127e243859588d7b076cc",
+      "actual": "fa756a9b540145d881a9fc520489d5f2b3de46d83b3127e243859588d7b076cc",
+      "match": true
+    },
+    "contract/graphic-contract.md": {
+      "expected": "b161b9f7c84f4566bda8a12c195b69c919328df223fb7d972936c8c7d992487c",
+      "actual": "b161b9f7c84f4566bda8a12c195b69c919328df223fb7d972936c8c7d992487c",
+      "match": true
+    },
+    "skill/README.md": {
+      "expected": "69ba634fa1e9254fa7f5d43c58a074a025fc3573bb5da163b0262279691b93c1",
+      "actual": "69ba634fa1e9254fa7f5d43c58a074a025fc3573bb5da163b0262279691b93c1",
+      "match": true
+    },
+    "skill/references/adaptive-visual-inspection.md": {
+      "expected": "6855031e03651b36ffb23cc101659592383645f469fc7f08ad87fc81bbb83437",
+      "actual": "6855031e03651b36ffb23cc101659592383645f469fc7f08ad87fc81bbb83437",
+      "match": true
+    },
+    "skill/references/defect-classification.md": {
+      "expected": "a65e480653ae7d749bf19f8ae0f48a7cdb76ce196f23c4d30cdb84535dd694d9",
+      "actual": "a65e480653ae7d749bf19f8ae0f48a7cdb76ce196f23c4d30cdb84535dd694d9",
+      "match": true
+    },
+    "skill/references/quality-contract.md": {
+      "expected": "629ecc0f39b0aeb22c0dade36bef04dbd1fde7e4845a3b874fb1372c9c2eb713",
+      "actual": "629ecc0f39b0aeb22c0dade36bef04dbd1fde7e4845a3b874fb1372c9c2eb713",
+      "match": true
+    },
+    "skill/references/technical-validation.md": {
+      "expected": "f4096cc56281d99dafb6fda5a1d2250d316ca00512a3cf2525ffedb146e6b242",
+      "actual": "f4096cc56281d99dafb6fda5a1d2250d316ca00512a3cf2525ffedb146e6b242",
+      "match": true
+    },
+    "skill/SKILL.md": {
+      "expected": "84385aa4f57009da895223a7a7a2b34431024f949d1efcf047e1b73996052d4a",
+      "actual": "84385aa4f57009da895223a7a7a2b34431024f949d1efcf047e1b73996052d4a",
+      "match": true
+    }
+  },
+  "cases": {
+    "K1": {
+      "original": {
+        "size": [
+          1254,
+          1254
+        ],
+        "mode": "RGB",
+        "extrema": [
+          [
+            225,
+            255
+          ],
+          [
+            0,
+            255
+          ],
+          [
+            204,
+            255
+          ]
+        ],
+        "sha256": "eb1074ab4bab40fc3fa8b520a4203770837c31559927d1df31610b543510d1f4",
+        "nonwhite_bbox": [
+          0,
+          0,
+          1254,
+          1254
+        ],
+        "color_count": 26429,
+        "top_colors": [
+          [
+            519822,
+            [
+              254,
+              254,
+              254
+            ]
+          ],
+          [
+            206318,
+            [
+              254,
+              254,
+              253
+            ]
+          ],
+          [
+            179895,
+            [
+              253,
+              253,
+              253
+            ]
+          ],
+          [
+            65678,
+            [
+              255,
+              255,
+              254
+            ]
+          ],
+          [
+            62852,
+            [
+              253,
+              253,
+              254
+            ]
+          ],
+          [
+            50110,
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          [
+            39642,
+            [
+              254,
+              253,
+              253
+            ]
+          ],
+          [
+            29192,
+            [
+              254,
+              253,
+              254
+            ]
+          ],
+          [
+            21240,
+            [
+              255,
+              254,
+              254
+            ]
+          ],
+          [
+            21138,
+            [
+              253,
+              254,
+              254
+            ]
+          ],
+          [
+            20887,
+            [
+              253,
+              254,
+              253
+            ]
+          ],
+          [
+            16452,
+            [
+              254,
+              255,
+              254
+            ]
+          ]
+        ],
+        "exact_white": 50110,
+        "exact_magenta": 0,
+        "magenta_white_axis": 71485,
+        "off_magenta_white_axis": 1501031,
+        "alpha_extrema": null,
+        "ink_bbox_diagnostic": [
+          82,
+          29,
+          1174,
+          1225
+        ],
+        "ink_rule": "r>200 and b>180 and g<200 and min(r,b)-g>40; diagnostic segmentation, not approval tolerance",
+        "margins_ltrb_px": [
+          82,
+          29,
+          80,
+          29
+        ],
+        "margins_ltrb_pct": [
+          6.539074960127592,
+          2.3125996810207337,
+          6.379585326953747,
+          2.3125996810207337
+        ],
+        "target_each_edge_px": 63,
+        "target_each_edge_pct": 5,
+        "target_binding": false,
+        "saturated_top_colors": [
+          [
+            [
+              253,
+              3,
+              231
+            ],
+            252
+          ],
+          [
+            [
+              251,
+              0,
+              231
+            ],
+            247
+          ],
+          [
+            [
+              250,
+              0,
+              230
+            ],
+            243
+          ],
+          [
+            [
+              251,
+              0,
+              232
+            ],
+            235
+          ],
+          [
+            [
+              253,
+              2,
+              231
+            ],
+            229
+          ],
+          [
+            [
+              253,
+              3,
+              232
+            ],
+            224
+          ],
+          [
+            [
+              251,
+              0,
+              229
+            ],
+            219
+          ],
+          [
+            [
+              251,
+              0,
+              233
+            ],
+            218
+          ],
+          [
+            [
+              253,
+              2,
+              232
+            ],
+            211
+          ],
+          [
+            [
+              252,
+              2,
+              230
+            ],
+            210
+          ]
+        ],
+        "samples": {
+          "0,0": [
+            253,
+            253,
+            253
+          ],
+          "50,50": [
+            253,
+            253,
+            253
+          ],
+          "1253,1253": [
+            253,
+            253,
+            253
+          ],
+          "627,627": [
+            254,
+            254,
+            253
+          ]
+        }
+      },
+      "mask": {
+        "size": [
+          1254,
+          1254
+        ],
+        "mode": "L",
+        "extrema": [
+          0,
+          255
+        ],
+        "sha256": "513253170ad4c4aad25aabb9865df2a798a7ebbe126278e3b9060fd4ea73020c",
+        "nonwhite_bbox": [
+          81,
+          29,
+          1174,
+          1226
+        ],
+        "color_count": 2,
+        "top_colors": [
+          [
+            1401781,
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          [
+            170735,
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "render": {
+        "size": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "extrema": [
+          [
+            0,
+            255
+          ],
+          [
+            0,
+            255
+          ],
+          [
+            0,
+            255
+          ],
+          [
+            255,
+            255
+          ]
+        ],
+        "sha256": "b3fe391fae40541c70c0ac32d0c183d31508a26791e1ece2b494be8dea460c24",
+        "nonwhite_bbox": [
+          81,
+          25,
+          1174,
+          1224
+        ],
+        "color_count": 11,
+        "top_colors": [
+          [
+            1408065,
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          [
+            139058,
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            10384,
+            [
+              127,
+              127,
+              127
+            ]
+          ],
+          [
+            7552,
+            [
+              64,
+              64,
+              64
+            ]
+          ],
+          [
+            7417,
+            [
+              191,
+              191,
+              191
+            ]
+          ],
+          [
+            16,
+            [
+              248,
+              248,
+              248
+            ]
+          ],
+          [
+            16,
+            [
+              243,
+              243,
+              243
+            ]
+          ],
+          [
+            4,
+            [
+              249,
+              249,
+              249
+            ]
+          ],
+          [
+            2,
+            [
+              180,
+              180,
+              180
+            ]
+          ],
+          [
+            1,
+            [
+              184,
+              184,
+              184
+            ]
+          ],
+          [
+            1,
+            [
+              181,
+              181,
+              181
+            ]
+          ]
+        ]
+      },
+      "svg": {
+        "root_attributes": {
+          "version": "1.1",
+          "width": "1254px",
+          "height": "1254px",
+          "viewBox": "0 0 1254 1254"
+        },
+        "elements": 613,
+        "path_count": 612,
+        "sha256": "8ea6b285ec05a2b6f327211f3f2fd0d2fec57a254257781da29cb358a8d088aa"
+      }
+    },
+    "K2": {
+      "original": {
+        "size": [
+          1254,
+          1254
+        ],
+        "mode": "RGB",
+        "extrema": [
+          [
+            223,
+            255
+          ],
+          [
+            0,
+            255
+          ],
+          [
+            189,
+            255
+          ]
+        ],
+        "sha256": "79defad21b2c7de6dcb193149443c70dba56ed5360801dae57fa9571e3ca060f",
+        "nonwhite_bbox": [
+          0,
+          0,
+          1254,
+          1254
+        ],
+        "color_count": 36153,
+        "top_colors": [
+          [
+            464963,
+            [
+              254,
+              254,
+              254
+            ]
+          ],
+          [
+            188306,
+            [
+              254,
+              254,
+              253
+            ]
+          ],
+          [
+            176415,
+            [
+              253,
+              253,
+              253
+            ]
+          ],
+          [
+            65605,
+            [
+              253,
+              253,
+              254
+            ]
+          ],
+          [
+            55033,
+            [
+              255,
+              255,
+              254
+            ]
+          ],
+          [
+            51408,
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          [
+            33559,
+            [
+              254,
+              253,
+              253
+            ]
+          ],
+          [
+            29145,
+            [
+              254,
+              253,
+              254
+            ]
+          ],
+          [
+            20964,
+            [
+              253,
+              254,
+              254
+            ]
+          ],
+          [
+            20453,
+            [
+              253,
+              254,
+              253
+            ]
+          ],
+          [
+            18439,
+            [
+              255,
+              254,
+              254
+            ]
+          ],
+          [
+            16776,
+            [
+              254,
+              255,
+              254
+            ]
+          ]
+        ],
+        "exact_white": 51408,
+        "exact_magenta": 0,
+        "magenta_white_axis": 73402,
+        "off_magenta_white_axis": 1499114,
+        "alpha_extrema": null,
+        "ink_bbox_diagnostic": [
+          220,
+          5,
+          1012,
+          1250
+        ],
+        "ink_rule": "r>200 and b>180 and g<200 and min(r,b)-g>40; diagnostic segmentation, not approval tolerance",
+        "margins_ltrb_px": [
+          220,
+          5,
+          242,
+          4
+        ],
+        "margins_ltrb_pct": [
+          17.543859649122805,
+          0.3987240829346092,
+          19.298245614035086,
+          0.3189792663476874
+        ],
+        "target_each_edge_px": 63,
+        "target_each_edge_pct": 5,
+        "target_binding": false,
+        "saturated_top_colors": [
+          [
+            [
+              251,
+              0,
+              215
+            ],
+            277
+          ],
+          [
+            [
+              252,
+              0,
+              217
+            ],
+            230
+          ],
+          [
+            [
+              251,
+              0,
+              218
+            ],
+            226
+          ],
+          [
+            [
+              251,
+              0,
+              217
+            ],
+            225
+          ],
+          [
+            [
+              252,
+              0,
+              218
+            ],
+            221
+          ],
+          [
+            [
+              250,
+              0,
+              213
+            ],
+            218
+          ],
+          [
+            [
+              251,
+              0,
+              216
+            ],
+            210
+          ],
+          [
+            [
+              250,
+              0,
+              215
+            ],
+            209
+          ],
+          [
+            [
+              250,
+              0,
+              216
+            ],
+            209
+          ],
+          [
+            [
+              250,
+              0,
+              214
+            ],
+            208
+          ]
+        ],
+        "samples": {
+          "0,0": [
+            253,
+            253,
+            253
+          ],
+          "50,50": [
+            253,
+            253,
+            253
+          ],
+          "1253,1253": [
+            253,
+            253,
+            253
+          ],
+          "627,627": [
+            255,
+            248,
+            254
+          ]
+        }
+      },
+      "mask": {
+        "size": [
+          1254,
+          1254
+        ],
+        "mode": "L",
+        "extrema": [
+          0,
+          255
+        ],
+        "sha256": "f28afd8ed972a7769d8f64cc4e55591fa81266672d4cedffa4699c646cb62fc6",
+        "nonwhite_bbox": [
+          219,
+          5,
+          1012,
+          1250
+        ],
+        "color_count": 2,
+        "top_colors": [
+          [
+            1365982,
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          [
+            206534,
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "render": {
+        "size": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "extrema": [
+          [
+            0,
+            255
+          ],
+          [
+            0,
+            255
+          ],
+          [
+            0,
+            255
+          ],
+          [
+            255,
+            255
+          ]
+        ],
+        "sha256": "ae4be1880f33b74bfc2349755e5c30c077d53de0817f26404babbbf53871ae4c",
+        "nonwhite_bbox": [
+          219,
+          5,
+          1012,
+          1250
+        ],
+        "color_count": 11,
+        "top_colors": [
+          [
+            1377929,
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          [
+            157371,
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            14872,
+            [
+              127,
+              127,
+              127
+            ]
+          ],
+          [
+            11361,
+            [
+              64,
+              64,
+              64
+            ]
+          ],
+          [
+            10939,
+            [
+              191,
+              191,
+              191
+            ]
+          ],
+          [
+            16,
+            [
+              243,
+              243,
+              243
+            ]
+          ],
+          [
+            14,
+            [
+              248,
+              248,
+              248
+            ]
+          ],
+          [
+            8,
+            [
+              252,
+              252,
+              252
+            ]
+          ],
+          [
+            4,
+            [
+              249,
+              249,
+              249
+            ]
+          ],
+          [
+            1,
+            [
+              184,
+              184,
+              184
+            ]
+          ],
+          [
+            1,
+            [
+              33,
+              33,
+              33
+            ]
+          ]
+        ]
+      },
+      "svg": {
+        "root_attributes": {
+          "version": "1.1",
+          "width": "1254px",
+          "height": "1254px",
+          "viewBox": "0 0 1254 1254"
+        },
+        "elements": 1044,
+        "path_count": 1043,
+        "sha256": "48a5f6e2a5821b1af7a574d1bb61dc3caf5863de8309b43051f04859f8ff0618"
+      }
+    }
+  }
+}

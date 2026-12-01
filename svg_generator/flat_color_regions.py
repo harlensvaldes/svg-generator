@@ -15,7 +15,7 @@ MAX_BYTES = 12 * 1024 * 1024
 MAX_PIXELS = 4_000_000
 MAX_REGIONS = 65_535
 STRUCTURE = ndimage.generate_binary_structure(2, 1)
-REGION_VERSION = 'flat-regions-v2'
+REGION_VERSION = 'flat-regions-v4'
 
 
 @dataclass(frozen=True)
@@ -155,19 +155,35 @@ def _allocate_barriers(components, fillable, exterior):
         seeds = mapping[seeds]; components = seeds.copy()
 
 
+def pixel_permissions(rgba):
+    """Preserve ink and its fringe while permitting isolated near-white noise."""
+    rgb = rgba[:,:,:3]
+    ink = magenta_ink_mask(rgb, rgba[:,:,3])
+    signed = rgb.astype(np.int16)
+    chroma = np.maximum(signed[:,:,0]-signed[:,:,1], signed[:,:,2]-signed[:,:,1])
+    magenta = (signed[:,:,0] > signed[:,:,1]) & (signed[:,:,2] > signed[:,:,1])
+    close_to_ink = ndimage.binary_dilation(ink, structure=np.ones((5,5), dtype=bool))
+    noise = magenta & (rgb.min(axis=2) >= 240) & (chroma <= 8) & ~close_to_ink
+    protected = magenta & ~noise
+    editable = (rgba[:,:,3] == 255) & (rgb.min(axis=2) >= 240) & ((signed.max(axis=2)-signed.min(axis=2)) <= 8) & ~protected
+    return ink, protected, editable
+
+
 def build_regions(sketch_bytes: bytes, options: RegionOptions) -> RegionMap:
     if not isinstance(sketch_bytes, bytes) or len(sketch_bytes) > MAX_BYTES or not isinstance(options, RegionOptions):
         raise ValueError('Invalid sketch or options')
     try: rgba = np.array(decode_rgba(sketch_bytes, MAX_PIXELS), copy=True)
     except Exception as error: raise ValueError('Invalid sketch image') from error
     if np.any(rgba[:,:,3] != 255): raise ValueError('The sketch must be opaque')
-    rgb = rgba[:,:,:3]; protected = (rgb[:,:,0] > rgb[:,:,1]) & (rgb[:,:,2] > rgb[:,:,1])
-    ink = magenta_ink_mask(rgb, rgba[:,:,3])
+    ink, protected, editable = pixel_permissions(rgba)
     if not ink.any(): raise ValueError('The sketch must contain magenta ink')
-    editable = (rgb.min(axis=2) >= 240) & ((rgb.max(axis=2).astype(np.int16)-rgb.min(axis=2)) <= 8) & ~protected
     height, width = ink.shape; barriers, normalized, unique = _barrier_mask(options.barriers, width, height)
-    original = _interior_labels(~ink) if normalized else None
-    components, _ = ndimage.label(~ink & ~barriers, structure=STRUCTURE)
+    # Close small gaps for topology only; preserve the original ink and pixels.
+    existing_interiors = _interior_labels(~ink)
+    closed = ndimage.binary_closing(ink, structure=np.ones((3, 3), dtype=bool), border_value=0)
+    topology_ink = ink | (closed & (existing_interiors == 0) & ~barriers)
+    original = _interior_labels(~topology_ink) if normalized else None
+    components, _ = ndimage.label(~topology_ink & ~barriers, structure=STRUCTURE)
     edge = np.unique(np.concatenate((components[0], components[-1], components[:, 0], components[:, -1])))
     exterior = np.isin(components, edge) & (components > 0)
     interior = np.unique(components[(components > 0) & ~exterior])
@@ -178,13 +194,13 @@ def build_regions(sketch_bytes: bytes, options: RegionOptions) -> RegionMap:
     mapping[interior] = np.arange(1, len(interior) + 1)
     mapping[edge[edge > 0]] = len(interior) + 1
     components = mapping[components]
-    if unique is not None: unique[ink] = 0
+    if unique is not None: unique[topology_ink] = 0
     ineffective = _ineffective_barriers(unique, components, len(normalized))
     if original is not None and np.any(original > 0):
         surviving = np.unique(original[~barriers & (original > 0)])
         expected = np.unique(original[original > 0])
         if len(surviving) != len(expected): raise ValueError('A barrier covers an entire color region')
-    components = _allocate_barriers(components, barriers & ~ink, len(interior) + 1)
+    components = _allocate_barriers(components, (barriers | (topology_ink & ~ink)) & ~ink, len(interior) + 1)
     components[components == len(interior) + 1] = 0
     flat = components.ravel(); occupied = np.flatnonzero(flat)
     first = np.full(int(components.max())+1, flat.size, dtype=np.int64)

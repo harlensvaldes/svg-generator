@@ -1,0 +1,456 @@
+{
+  "campaign": "TS-DB-INTEGRATED-PRODUCTION-TEST-001",
+  "task": "P03",
+  "request": "Dibújame un espectacular castillo de fantasía, variante avanzada.",
+  "status": "SOLICITAR DECISIÓN HUMANA",
+  "delivery_accepted": false,
+  "gallery_preview_candidate": "P03-C01",
+  "preview_reason": "Original preserved as experimental candidate; visually closer to magenta than C02, never presented as compliant delivery",
+  "consumption": {
+    "initial_generations": 1,
+    "corrections": 1,
+    "total_imagegen_calls": 2,
+    "blocked_imagegen_calls": 0,
+    "remaining_reserved_corrections": 0
+  },
+  "variants": [
+    "advanced"
+  ],
+  "candidates": [
+    {
+      "id": "P03-C01",
+      "original": "candidate-01-original.png",
+      "sha256": "b7d02645714ed0c0ddc0c648b4bf8501d73d1719a30746f1ec63b35c39bc266c",
+      "variant": "advanced",
+      "requested_aspect_ratio": "1:1 (default)",
+      "obtained_dimensions": [
+        1254,
+        1254
+      ],
+      "delivered_dimensions": [
+        1254,
+        1254
+      ],
+      "native_capability": "unconfirmed; tool has no geometry argument; square obtained by measurement",
+      "graphic_conformity": "NO CONFORME",
+      "static_original": "APTO CON OBSERVACIONES",
+      "static_extraction": "APTO CON OBSERVACIONES",
+      "static_S_scope": "Original, actual mask and exact-engine SVG render inspected; deterministic processing reproduced; color contract remains failed",
+      "recommendation": "CORREGIR",
+      "recommendation_reason": "Mandatory exact ink/white palette failed; no significant functional harm demonstrated from this norm violation",
+      "extraction_elapsed_ms": 2829.6315999978106,
+      "engine_elapsed_ms": 2825.946,
+      "margins_px_LTRB": [
+        22,
+        5,
+        22,
+        4
+      ],
+      "margins_percent_LTRB": [
+        1.7544,
+        0.3987,
+        1.7544,
+        0.319
+      ],
+      "findings": [
+        "P03-E01",
+        "P03-E02"
+      ],
+      "mask": "candidate-01-diagnostic/mask-real.png",
+      "svg_diagnostic": "candidate-01-diagnostic/extracted-engine-exact.svg",
+      "render": "candidate-01-diagnostic/svg-render-chrome-exact.png",
+      "comparison": "candidate-01-diagnostic/global-comparison-exact.png",
+      "reproducibility": {
+        "excluded_report_fields": [
+          "elapsed_ms"
+        ],
+        "mask_array_equal": true,
+        "svg_exact_hash_matches_first_engine_report": true,
+        "exported_crlf_equivalent_to_engine_exact": true,
+        "report_equal_except_declared_runtime": true,
+        "repeat_elapsed_ms": 3679.624,
+        "svg_exact_sha256": "fb79da03ae297d0ab770396da754702888a794305096cddf34c5efc50a94fc4c",
+        "note": "Initial extracted.svg is a Windows CRLF text export; exact engine bytes retained separately. Geometry is unchanged."
+      },
+      "color_evidence": [
+        [
+          [
+            250,
+            4,
+            228
+          ],
+          43
+        ],
+        [
+          [
+            249,
+            4,
+            226
+          ],
+          40
+        ],
+        [
+          [
+            250,
+            4,
+            227
+          ],
+          34
+        ],
+        [
+          [
+            253,
+            6,
+            227
+          ],
+          30
+        ],
+        [
+          [
+            250,
+            4,
+            229
+          ],
+          27
+        ],
+        [
+          [
+            249,
+            4,
+            227
+          ],
+          24
+        ],
+        [
+          [
+            252,
+            6,
+            225
+          ],
+          23
+        ],
+        [
+          [
+            250,
+            5,
+            226
+          ],
+          23
+        ],
+        [
+          [
+            253,
+            12,
+            227
+          ],
+          22
+        ],
+        [
+          [
+            253,
+            12,
+            225
+          ],
+          21
+        ]
+      ],
+      "C": "NO SOLICITADO / NO VERIFICADO",
+      "A": "NO SOLICITADO / NO VERIFICADO"
+    },
+    {
+      "id": "P03-C02",
+      "original": "candidate-02-original.png",
+      "sha256": "20e35c04cc05e77af1bda01586f292097b804fca782ddb1bb7f22185e3bf5a49",
+      "variant": "advanced",
+      "requested_aspect_ratio": "1:1 (default)",
+      "obtained_dimensions": [
+        1254,
+        1254
+      ],
+      "delivered_dimensions": [
+        1254,
+        1254
+      ],
+      "native_capability": "unconfirmed; tool has no geometry argument; square obtained by measurement",
+      "graphic_conformity": "NO CONFORME",
+      "static_original": "APTO CON OBSERVACIONES",
+      "static_extraction": "APTO CON OBSERVACIONES",
+      "static_S_scope": "Original, actual mask and exact-engine SVG render inspected; deterministic processing reproduced; color contract remains failed",
+      "recommendation": "CORREGIR",
+      "recommendation_reason": "Mandatory exact ink/white palette failed; no significant functional harm demonstrated from this norm violation",
+      "extraction_elapsed_ms": 3175.0879999999597,
+      "engine_elapsed_ms": 3170.829,
+      "margins_px_LTRB": [
+        22,
+        4,
+        22,
+        4
+      ],
+      "margins_percent_LTRB": [
+        1.7544,
+        0.319,
+        1.7544,
+        0.319
+      ],
+      "findings": [
+        "P03-E01",
+        "P03-E02"
+      ],
+      "mask": "candidate-02-diagnostic/mask-real.png",
+      "svg_diagnostic": "candidate-02-diagnostic/extracted-engine-exact.svg",
+      "render": "candidate-02-diagnostic/svg-render-chrome-exact.png",
+      "comparison": "candidate-02-diagnostic/global-comparison-exact.png",
+      "reproducibility": {
+        "excluded_report_fields": [
+          "elapsed_ms"
+        ],
+        "mask_array_equal": true,
+        "svg_exact_hash_matches_first_engine_report": true,
+        "exported_crlf_equivalent_to_engine_exact": true,
+        "report_equal_except_declared_runtime": true,
+        "repeat_elapsed_ms": 5820.877,
+        "svg_exact_sha256": "96cc8158d43153e55a0a352b0590269372363e277da0fb27bf7751e9f3e8b12d",
+        "note": "Initial extracted.svg is a Windows CRLF text export; exact engine bytes retained separately. Geometry is unchanged."
+      },
+      "color_evidence": [
+        [
+          [
+            253,
+            11,
+            205
+          ],
+          48
+        ],
+        [
+          [
+            250,
+            6,
+            204
+          ],
+          43
+        ],
+        [
+          [
+            251,
+            6,
+            206
+          ],
+          41
+        ],
+        [
+          [
+            254,
+            11,
+            206
+          ],
+          40
+        ],
+        [
+          [
+            254,
+            13,
+            210
+          ],
+          39
+        ],
+        [
+          [
+            254,
+            12,
+            207
+          ],
+          39
+        ],
+        [
+          [
+            250,
+            6,
+            203
+          ],
+          39
+        ],
+        [
+          [
+            254,
+            13,
+            207
+          ],
+          38
+        ],
+        [
+          [
+            254,
+            11,
+            208
+          ],
+          38
+        ],
+        [
+          [
+            254,
+            13,
+            208
+          ],
+          37
+        ]
+      ],
+      "C": "NO SOLICITADO / NO VERIFICADO",
+      "A": "NO SOLICITADO / NO VERIFICADO"
+    }
+  ],
+  "findings": [
+    {
+      "id": "P03-E01",
+      "class": "NORMATIVO",
+      "certainty": "CONFIRMADO",
+      "origin": "ORIGINAL",
+      "location": "Whole image, opaque stroke cores and white unmarked surfaces",
+      "rule": "Mandatory #FF00FF ink and #FFFFFF background/interiors",
+      "evidence": "Measurements in both diagnostic folders: zero exact magenta pixels, off-palette eroded cores, sampled off-white background; not merely edge antialiasing",
+      "effect": "Blocks compliant delivery. No significant static usability harm demonstrated at inspected 627px overview / 1254px source. Not elevated to MAYOR."
+    },
+    {
+      "id": "P03-E02",
+      "class": "MENOR",
+      "certainty": "CONFIRMADO",
+      "origin": "EXTRACCIÓN: mask → vector/render",
+      "location": "upper-spires crop box (450,0,380,355), lower central gallery arches; gallery crop (140,630,220,295)",
+      "rule": "Preserve local contours and readable separation",
+      "evidence": "Aligned 2x nearest-neighbor comparisons: vector arcs locally bow or kink, some thin adjacent boundaries narrow and join; actual mask retains cleaner source profiles",
+      "effect": "Small architectural accents less precise; castle silhouette, central entrance and major window interiors remain legible at 627px overview. No essential loss or significant static harm demonstrated. Future coloring/animation risks remain hypotheses."
+    }
+  ],
+  "requirements": [
+    {
+      "requirement": "Fantasy castle, advanced detail and hierarchy",
+      "result": "CUMPLE visual",
+      "evidence": "Global originals and comparisons; thick external edges, thinner roof/window structural detail"
+    },
+    {
+      "requirement": "Complete subject 1:1",
+      "result": "CUMPLE",
+      "evidence": "1254×1254; protected tips/base inside canvas; no crop observed"
+    },
+    {
+      "requirement": "Exact magenta and white",
+      "result": "INCUMPLE",
+      "evidence": "P03-E01 pixel measurements"
+    },
+    {
+      "requirement": "Unfilled windows, door panels, roof and tower surfaces",
+      "result": "CUMPLE visual in inspected relevant regions",
+      "evidence": "2x crops; hollow openings; no solid surface fills observed; not exhaustive topological or colorist certification"
+    },
+    {
+      "requirement": "No texture, shading, scenery or text",
+      "result": "CUMPLE visual",
+      "evidence": "Original full image"
+    },
+    {
+      "requirement": "Actual mask + exact SVG + render",
+      "result": "VERIFICADO, APTO CON OBSERVACIONES",
+      "evidence": "Each diagnostic folder, P03-E02"
+    },
+    {
+      "requirement": "Deterministic processing reproducibility",
+      "result": "CUMPLE",
+      "evidence": "reproducibility.json: mask equality, exact SVG hash and report excluding elapsed_ms agree"
+    }
+  ],
+  "inspection": {
+    "usage_scale": "No user destination scale specified. Judgement limited to full 1254×1254 source and 627×627 overview; no universal standard assumed",
+    "regions": [
+      {
+        "name": "upper spires and upper gallery",
+        "box_xywh": [
+          450,
+          0,
+          380,
+          355
+        ]
+      },
+      {
+        "name": "left elevated gallery",
+        "box_xywh": [
+          140,
+          630,
+          220,
+          295
+        ]
+      },
+      {
+        "name": "entrance and handles",
+        "box_xywh": [
+          640,
+          970,
+          270,
+          284
+        ]
+      },
+      {
+        "name": "central lancet windows",
+        "box_xywh": [
+          540,
+          330,
+          205,
+          245
+        ]
+      }
+    ],
+    "crop_scale": 2,
+    "resampling": "NEAREST",
+    "global_after_crops": "Revisited exact-render global comparison for both; CRLF and exact engine renders proven pixel-equal"
+  },
+  "limits": [
+    "No native exact geometry selection claimed",
+    "RGB originals fully opaque; no raster palette postprocessing performed",
+    "5% exterior margin is an experimental goal, not a blocking threshold; actual margins are narrow but no crop observed",
+    "C/A and VideoScribe not executed or certified",
+    "No agent, skill, engine or baseline changed; no commits; RC status unchanged",
+    "No further correction authorized after reserved correction consumed"
+  ],
+  "tools": [
+    {
+      "tool": "image_gen.imagegen",
+      "mode": "built-in",
+      "calls": 2,
+      "prompts": [
+        "generation-01.json:args.prompt",
+        "generation-02.json:args.prompt"
+      ],
+      "references": "Only C01 used as edit target for color correction; no external visual references"
+    },
+    {
+      "tool": "svg_generator.engine.convert_image",
+      "options": "TraceOptions(layer=strokes, ink_mode=magenta), all other installed defaults, recorded fully in extraction.json",
+      "runs": 4,
+      "diagnostic": "Actual callback mask captured, original bytes unchanged"
+    },
+    {
+      "tool": "Pillow/numpy/scipy",
+      "use": "Pixel measurement, deterministic crop, composition, equality comparisons; versions/hashes in extraction.json"
+    },
+    {
+      "tool": "Google Chrome local headless",
+      "use": "SVG rendering only; installed executable version and launch flags in diagnostics",
+      "initial_failure": "exit 2147483651; GPU process unusable; preserved here and in observable native session log",
+      "resolution": "--no-sandbox --disable-gpu --disable-software-rasterizer, trusted local SVG, independent P03 profile; return 0"
+    },
+    {
+      "tool": "Playwright MCP browser_evaluate",
+      "result": "Failed: Browser is already in use for ms-playwright-mcp profile; no browser mutation/render occurred"
+    },
+    {
+      "tool": "MCP graph",
+      "result": "trazoStudio not indexed under that name; svg-generator graph points to older Auto-trace-svg checkout. Current implementation verified read-only from workspace files before execution."
+    },
+    {
+      "tool": "PowerShell/Python",
+      "incidental_errors": [
+        "find_spec one-liner quoting caused NameError PIL; reran as Python here-string successfully",
+        "Initial SVG text export uses CRLF on Windows; exact engine bytes recovered by identical rerun with SHA matching first engine report; old export retained and exact render pixel equality proven"
+      ]
+    }
+  ],
+  "next_action": "Owner/controller decision needed for any additional budget or explicit contract exception. Do not silently normalize raster or regenerate original to hide extraction changes."
+}

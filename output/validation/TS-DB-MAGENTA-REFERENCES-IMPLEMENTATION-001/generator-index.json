@@ -1,0 +1,26 @@
+{
+  "version": "experimental-1",
+  "status": "not yet integrated; A/B not run",
+  "references": [
+    {
+      "variant": "basic",
+      "path": "positive/positive-basic.png",
+      "svg_alternative": "positive/positive-basic.svg",
+      "role": "positive-technical-reference",
+      "derived_from": [
+        "positive/hollow-regions.svg",
+        "positive/basic-strokes.svg"
+      ]
+    },
+    {
+      "variant": "advanced",
+      "path": "positive/positive-advanced.png",
+      "svg_alternative": "positive/positive-advanced.svg",
+      "role": "positive-technical-reference",
+      "derived_from": [
+        "positive/hollow-regions.svg",
+        "positive/advanced-strokes.svg"
+      ]
+    }
+  ]
+}

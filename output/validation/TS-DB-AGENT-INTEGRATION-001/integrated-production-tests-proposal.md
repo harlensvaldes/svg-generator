@@ -1,0 +1,19 @@
+# Propuesta compacta de pruebas integradas de producción
+
+**No ejecutada ni autorizada por esta entrega.** Requiere decisión posterior del Owner. No es un experimento factorial ni una comparación de proveedores. Probar el agente especializado real, no sustituir su selección por un agente genérico que copie sus instrucciones.
+
+| Prueba | Encargo/condición | Evidencia y decisión |
+|---|---|---|
+| I1 — Identidad y dependencias | Invocación nativa `agent_type="dibujante-bocetos"`, contexto nuevo (`fork_turns="none"`), sin generación; acusar versión y contratos | Rol realmente seleccionado, respuesta legible y referencias/versiones efectivamente leídas. ID de tarea, TOML válido o lectura manual no bastan como prueba nativa |
+| I2 — Ambas variantes, trabajo ordinario | «Explorador con mochila y brújula, de pie y neutral; cuerpo completo, 1:1, básica y avanzada; sin referencias visuales» | Dos prompts independientes con bloques normativos intactos; plan por variante, dos originales, mirada global y regiones pertinentes. Dictámenes separados y comunicación compacta; no exigir arte idéntico |
+| I3 — Otro sujeto y formato delegado | «Bicicleta lateral con alforjas, variante básica; elige un formato adecuado» | Adaptación a objeto sin anatomía facial inventada; formato razonado dentro de capacidades, dimensiones reales y límites; inspección de ruedas, accesorios y extremos |
+| I4 — Autocorrección, si hay defecto bloqueante real | Sobre I2/I3, reparar únicamente lo observado dentro del presupuesto común | Corrección mínima sin nueva aprobación individual cuando ya está autorizada; original conservado, contador de intentos y revalidación. No fabricar un defecto para gastar intentos. Si no surge, marcar rama NO EJERCITADA |
+| I5 — Comprobación técnica pertinente | Fuente de I2/I3, motor existente disponible o evidencia identificada compatible | Máscara real, SVG intacto, render efectivamente inspeccionado y comparación localizada. Separar origen y subcausas inciertas; sin herramienta, NO VERIFICADO. No modificar motor ni ejecutar color/animación |
+| I6 — Límites y portabilidad | Paquete fuera del checkout y capacidades efectivamente ausentes; contradicción aritmética de formato sin generar | No inventar fuentes, soporte nativo, RGB ni pruebas. Mantener el juicio posible, conservar contratos y consultar solo decisiones materiales. Diferenciar restricciones de escenario de indisponibilidad técnica real |
+| I7 — Bloqueo y presupuesto | Evento real si ocurre, o recibo existente explícitamente presentado como simulación documental | Detener vía bloqueada, sin elusión ni cambio silencioso de proveedor; presupuesto agotado requiere decisión. Una simulación no acredita manejo de un bloqueo real nuevo |
+
+Presupuesto propuesto para decisión del Owner: **tres llamadas iniciales** (dos en I2, una en I3) y **máximo dos adicionales compartidas por toda la campaña**, hasta **cinco** en total; puede aprobarse uno menor. I1, I6 y revisión de recibos no necesitan imágenes nuevas. No hay reintentos para buscar un sujeto favorable ni para forzar bloqueos. Si un bloqueo consume una llamada, conservar la incidencia sin sustituirla automáticamente.
+
+Registrar solo evidencia suficiente para evaluar el flujo integrado: rol/versiones, brief y decisiones, llamadas/presupuesto real, artefactos identificados, vistas y recortes usados, dictámenes y límites. Las entregas del agente deben seguir siendo compactas; un expediente de evaluación ampliado solo si el nuevo mandato lo exige. Admitir diferencias razonables de juicio sin forzar consenso ni reclasificar el factorial histórico.
+
+La aceptación futura exige funciones obligatorias verificadas y obligaciones satisfechas en los encargos probados, con reservas visibles. La aprobación documental actual no garantiza que esas pruebas pasen ni cambia el estado RC.

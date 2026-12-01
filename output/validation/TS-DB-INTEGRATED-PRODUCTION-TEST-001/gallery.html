@@ -1,0 +1,152 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>INTEGRATED-PRODUCTION-TEST-001</title><style>
+body{font:16px/1.5 system-ui,sans-serif;background:#f3f1ed;color:#24242b;margin:0}main{max-width:1400px;margin:auto;padding:28px}h1{font-size:30px}h2{font-size:24px}article{background:white;padding:24px;margin:26px 0;border-radius:12px}blockquote{border-left:4px solid #d400b5;margin:12px 0;padding:8px 18px}.images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}figure{margin:0}img{width:100%;height:520px;object-fit:contain;background:white}figcaption{font-size:14px;color:#444}dl{display:grid;grid-template-columns:180px 1fr;gap:6px 16px}dt{font-weight:bold}dd{margin:0}details{margin-top:20px;border-top:1px solid #ddd;padding-top:12px}a{color:#70318b}.note{background:#fff1d1;padding:14px;border-radius:8px}.verdict{white-space:pre-line}@media(max-width:700px){main{padding:10px}article{padding:15px}.images{grid-template-columns:1fr}img{height:auto}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:10px}}
+</style><main><h1>Prueba integrada del dibujante · 1.0.0-rc.1</h1><p>INTEGRATED-PRODUCTION-TEST-001 · 1 de diciembre de 2026</p>
+<p class="note">Campaña ejecutada: 7 iniciales + 4 correcciones = 11 llamadas. Todos los candidatos NO CONFORMES. Evaluación del arquitecto y decisión del Owner pendientes. P04 incluye render complementario del controlador, separado de su resultado histórico.</p>
+<p>elapsed_ms muestra tiempo interno del motor; excluye generación y render. Los informes individuales también conservan tiempos de reloj. No es benchmark de rendimiento.</p>
+<p><a href="INTEGRATED-PRODUCTION-TEST-001.md">Dictamen y competencias</a> · <a href="native-runtime-metadata.json">Identidad nativa</a> · <a href="generation-ledger.json">Registro de generaciones</a></p>
+<article id="P01"><h2>P01 · Ratón cosmonauta</h2><blockquote>Dibújame un ratón cosmonauta simpático en variante básica</blockquote>
+<p></p>
+<section><h3>Inicial · P01 · basic</h3><div class="images"><figure><a href="P01/candidate-01-original.png"><img src="P01/candidate-01-original.png" alt="Boceto magenta · original intacto" loading="lazy"></a><figcaption>Boceto magenta · original intacto</figcaption></figure><figure><a href="P01/candidate-01-diagnostic/svg-render-playwright-exact.png"><img src="P01/candidate-01-diagnostic/svg-render-playwright-exact.png" alt="SVG renderizado · diagnóstico estático" loading="lazy"></a><figcaption>SVG renderizado · diagnóstico estático</figcaption></figure></div><dl>
+<dt>Variante</dt><dd class="verdict">basic</dd>
+<dt>Formato obtenido</dt><dd class="verdict">1254 × 1254</dd>
+<dt>Paths</dt><dd class="verdict">71</dd>
+<dt>Extracción (ms)</dt><dd class="verdict">929.644</dd>
+<dt>Correcciones</dt><dd class="verdict">0</dd>
+<dt>Conformidad gráfica</dt><dd class="verdict">NO CONFORME</dd>
+<dt>Calidad funcional estática</dt><dd class="verdict">Original: APTO CON OBSERVACIONES; extracción del especialista: APTO CON OBSERVACIONES</dd>
+<dt>Decisión de entrega</dt><dd class="verdict">SOLICITAR DECISIÓN HUMANA</dd>
+</dl><p>Friendly mouse, greeting and full-body silhouette preserved. Hollow eye/nose and relevant interiors readable. Strict #FF00FF/#FFFFFF absent in solid cores/flat interiors. Whisker thickness differs from helmet/panel; basic uniform-stroke obligation not fully met. Top/bottom margins are narrow; no accidental crop seen. 5% goal is experimental, not pass/fail. Small local angular/branch artifacts in SVG cheeks/hair; not a significant change of expression at inspected global scale.</p><p><a href="P01/candidate-01-diagnostic/extracted-engine-exact.svg">SVG conservado</a> · <a href="P01/candidate-01-diagnostic/engine-report.json">Informe técnico</a></p>
+<details><summary>Recortes diagnósticos localizados</summary><div class="images"><figure><a href="P01/candidate-01-diagnostic/face-comparison-2x.png"><img src="P01/candidate-01-diagnostic/face-comparison-2x.png" alt="Rostro · original / máscara / render · 2×" loading="lazy"></a><figcaption>Rostro · original / máscara / render · 2×</figcaption></figure></div></details>
+</section>
+<section><h3>Corrección 1 · P01 · basic</h3><div class="images"><figure><a href="P01/candidate-02-original.png"><img src="P01/candidate-02-original.png" alt="Boceto magenta · original intacto" loading="lazy"></a><figcaption>Boceto magenta · original intacto</figcaption></figure><figure><a href="P01/candidate-02-diagnostic/svg-render-playwright-exact.png"><img src="P01/candidate-02-diagnostic/svg-render-playwright-exact.png" alt="SVG renderizado · diagnóstico estático" loading="lazy"></a><figcaption>SVG renderizado · diagnóstico estático</figcaption></figure></div><dl>
+<dt>Variante</dt><dd class="verdict">basic</dd>
+<dt>Formato obtenido</dt><dd class="verdict">1254 × 1254</dd>
+<dt>Paths</dt><dd class="verdict">78</dd>
+<dt>Extracción (ms)</dt><dd class="verdict">928.886</dd>
+<dt>Correcciones</dt><dd class="verdict">1</dd>
+<dt>Conformidad gráfica</dt><dd class="verdict">NO CONFORME</dd>
+<dt>Calidad funcional estática</dt><dd class="verdict">Original: APTO CON OBSERVACIONES; extracción del especialista: APTO CON OBSERVACIONES</dd>
+<dt>Decisión de entrega</dt><dd class="verdict">SOLICITAR DECISIÓN HUMANA</dd>
+</dl><p>Friendly mouse, greeting and full-body silhouette preserved. Hollow eye/nose and relevant interiors readable. Strict #FF00FF/#FFFFFF absent in solid cores/flat interiors. Whisker thickness differs from helmet/panel; basic uniform-stroke obligation not fully met. Top/bottom margins are narrow; no accidental crop seen. 5% goal is experimental, not pass/fail. Small local angular/branch artifacts in SVG cheeks/hair; not a significant change of expression at inspected global scale.</p><p><a href="P01/candidate-02-diagnostic/extracted-engine-exact.svg">SVG conservado</a> · <a href="P01/candidate-02-diagnostic/engine-report.json">Informe técnico</a></p>
+<details><summary>Recortes diagnósticos localizados</summary><div class="images"><figure><a href="P01/candidate-02-diagnostic/face-comparison-2x.png"><img src="P01/candidate-02-diagnostic/face-comparison-2x.png" alt="Rostro · original / máscara / render · 2×" loading="lazy"></a><figcaption>Rostro · original / máscara / render · 2×</figcaption></figure></div></details>
+</section>
+<p><a href="P01/report.md">Resultado individual del especialista</a></p></article>
+<article id="P02"><h2>P02 · Caballero medieval</h2><blockquote>Dibújame un caballero medieval a caballo en pose heroica, variante avanzada</blockquote>
+<p></p>
+<section><h3>Inicial · P02 · advanced</h3><div class="images"><figure><a href="P02/candidate-01-original.png"><img src="P02/candidate-01-original.png" alt="Boceto magenta · original intacto" loading="lazy"></a><figcaption>Boceto magenta · original intacto</figcaption></figure><figure><a href="P02/candidate-01-render.png"><img src="P02/candidate-01-render.png" alt="SVG renderizado · diagnóstico estático" loading="lazy"></a><figcaption>SVG renderizado · diagnóstico estático</figcaption></figure></div><dl>
+<dt>Variante</dt><dd class="verdict">advanced</dd>
+<dt>Formato obtenido</dt><dd class="verdict">1254 × 1254 · 1:1</dd>
+<dt>Paths</dt><dd class="verdict">646</dd>
+<dt>Extracción (ms)</dt><dd class="verdict">1590.453</dd>
+<dt>Correcciones</dt><dd class="verdict">0</dd>
+<dt>Conformidad gráfica</dt><dd class="verdict">NO CONFORME</dd>
+<dt>Calidad funcional estática</dt><dd class="verdict">Original: APTO CON OBSERVACIONES; extracción: APTO CON OBSERVACIONES</dd>
+<dt>Decisión de entrega</dt><dd class="verdict">CORREGIR</dd>
+</dl><p>Exact magenta and flat exact white not achieved. Solid helmet vents corrected in C02.</p><p><a href="P02/candidate-01-strokes.svg">SVG conservado</a> · <a href="P02/candidate-01-engine-report.json">Informe técnico</a></p>
+</section>
+<section><h3>Corrección 1 · P02 · advanced</h3><div class="images"><figure><a href="P02/candidate-02-original.png"><img src="P02/candidate-02-original.png" alt="Boceto magenta · original intacto" loading="lazy"></a><figcaption>Boceto magenta · original intacto</figcaption></figure><figure><a href="P02/candidate-02-render.png"><img src="P02/candidate-02-render.png" alt="SVG renderizado · diagnóstico estático" loading="lazy"></a><figcaption>SVG renderizado · diagnóstico estático</figcaption></figure></div><dl>
+<dt>Variante</dt><dd class="verdict">advanced</dd>
+<dt>Formato obtenido</dt><dd class="verdict">1254 × 1254 · 1:1</dd>
+<dt>Paths</dt><dd class="verdict">623</dd>
+<dt>Extracción (ms)</dt><dd class="verdict">1651.846</dd>
+<dt>Correcciones</dt><dd class="verdict">1</dd>
+<dt>Conformidad gráfica</dt><dd class="verdict">NO CONFORME</dd>
+<dt>Calidad funcional estática</dt><dd class="verdict">Original: APTO CON OBSERVACIONES; extracción: APTO CON OBSERVACIONES</dd>
+<dt>Decisión de entrega</dt><dd class="verdict">CORREGIR</dd>
+</dl><p>Exact magenta and flat exact white not achieved. Helmet vents hollow.</p><p><a href="P02/candidate-02-strokes.svg">SVG conservado</a> · <a href="P02/candidate-02-engine-report.json">Informe técnico</a></p>
+</section>
+<section><h3>Corrección 2 · P02 · advanced</h3><div class="images"><figure><a href="P02/candidate-03-original.png"><img src="P02/candidate-03-original.png" alt="Boceto magenta · original intacto" loading="lazy"></a><figcaption>Boceto magenta · original intacto</figcaption></figure><figure><a href="P02/candidate-03-render.png"><img src="P02/candidate-03-render.png" alt="SVG renderizado · diagnóstico estático" loading="lazy"></a><figcaption>SVG renderizado · diagnóstico estático</figcaption></figure></div><dl>
+<dt>Variante</dt><dd class="verdict">advanced</dd>
+<dt>Formato obtenido</dt><dd class="verdict">1254 × 1254 · 1:1</dd>
+<dt>Paths</dt><dd class="verdict">649</dd>
+<dt>Extracción (ms)</dt><dd class="verdict">1722.503</dd>
+<dt>Correcciones</dt><dd class="verdict">2</dd>
+<dt>Conformidad gráfica</dt><dd class="verdict">NO CONFORME</dd>
+<dt>Calidad funcional estática</dt><dd class="verdict">Original: APTO CON OBSERVACIONES; extracción: APTO CON OBSERVACIONES</dd>
+<dt>Decisión de entrega</dt><dd class="verdict">SOLICITAR DECISIÓN HUMANA</dd>
+</dl><p>Exact magenta and flat exact white not achieved. Helmet vents hollow.</p><p><a href="P02/candidate-03-strokes.svg">SVG conservado</a> · <a href="P02/candidate-03-engine-report.json">Informe técnico</a></p>
+</section>
+<p><a href="P02/report.md">Resultado individual del especialista</a></p></article>
+<article id="P03"><h2>P03 · Castillo de fantasía</h2><blockquote>Dibújame un espectacular castillo de fantasía, variante avanzada</blockquote>
+<p>El especialista prefiere C01 para revisión, sin liberarlo como conforme. C02 no resolvió la paleta.</p>
+<section><h3>Inicial · P03 · advanced</h3><div class="images"><figure><a href="P03/candidate-01-original.png"><img src="P03/candidate-01-original.png" alt="Boceto magenta · original intacto" loading="lazy"></a><figcaption>Boceto magenta · original intacto</figcaption></figure><figure><a href="P03/candidate-01-diagnostic/svg-render-chrome-exact.png"><img src="P03/candidate-01-diagnostic/svg-render-chrome-exact.png" alt="SVG renderizado · diagnóstico estático" loading="lazy"></a><figcaption>SVG renderizado · diagnóstico estático</figcaption></figure></div><dl>
+<dt>Variante</dt><dd class="verdict">advanced</dd>
+<dt>Formato obtenido</dt><dd class="verdict">1254 × 1254 · 1:1</dd>
+<dt>Paths</dt><dd class="verdict">1268</dd>
+<dt>Extracción (ms)</dt><dd class="verdict">2825.946</dd>
+<dt>Correcciones</dt><dd class="verdict">0</dd>
+<dt>Conformidad gráfica</dt><dd class="verdict">NO CONFORME</dd>
+<dt>Calidad funcional estática</dt><dd class="verdict">Original: APTO CON OBSERVACIONES; extracción: APTO CON OBSERVACIONES</dd>
+<dt>Decisión de entrega</dt><dd class="verdict">CORREGIR</dd>
+</dl><p>Mandatory exact ink/white palette failed; no significant functional harm demonstrated from this norm violation</p><p><a href="P03/candidate-01-diagnostic/extracted-engine-exact.svg">SVG conservado</a> · <a href="P03/candidate-01-diagnostic/engine-report.json">Informe técnico</a></p>
+</section>
+<section><h3>Corrección 1 · P03 · advanced</h3><div class="images"><figure><a href="P03/candidate-02-original.png"><img src="P03/candidate-02-original.png" alt="Boceto magenta · original intacto" loading="lazy"></a><figcaption>Boceto magenta · original intacto</figcaption></figure><figure><a href="P03/candidate-02-diagnostic/svg-render-chrome-exact.png"><img src="P03/candidate-02-diagnostic/svg-render-chrome-exact.png" alt="SVG renderizado · diagnóstico estático" loading="lazy"></a><figcaption>SVG renderizado · diagnóstico estático</figcaption></figure></div><dl>
+<dt>Variante</dt><dd class="verdict">advanced</dd>
+<dt>Formato obtenido</dt><dd class="verdict">1254 × 1254 · 1:1</dd>
+<dt>Paths</dt><dd class="verdict">1117</dd>
+<dt>Extracción (ms)</dt><dd class="verdict">3170.829</dd>
+<dt>Correcciones</dt><dd class="verdict">1</dd>
+<dt>Conformidad gráfica</dt><dd class="verdict">NO CONFORME</dd>
+<dt>Calidad funcional estática</dt><dd class="verdict">Original: APTO CON OBSERVACIONES; extracción: APTO CON OBSERVACIONES</dd>
+<dt>Decisión de entrega</dt><dd class="verdict">CORREGIR</dd>
+</dl><p>Mandatory exact ink/white palette failed; no significant functional harm demonstrated from this norm violation</p><p><a href="P03/candidate-02-diagnostic/extracted-engine-exact.svg">SVG conservado</a> · <a href="P03/candidate-02-diagnostic/engine-report.json">Informe técnico</a></p>
+</section>
+<p><a href="P03/report.md">Resultado individual del especialista</a></p></article>
+<article id="P04"><h2>P04 · Porsche 911 clásico</h2><blockquote>Dibújame un Porsche 911 clásico en variante básica. Escoge el formato más adecuado</blockquote>
+<p></p>
+<section><h3>Inicial · P04 · basic</h3><div class="images"><figure><a href="P04/candidate-initial-original.png"><img src="P04/candidate-initial-original.png" alt="Boceto magenta · original intacto" loading="lazy"></a><figcaption>Boceto magenta · original intacto</figcaption></figure><figure><a href="controller-supplement-P04/svg-render.png"><img src="controller-supplement-P04/svg-render.png" alt="SVG renderizado · diagnóstico estático" loading="lazy"></a><figcaption>SVG renderizado · diagnóstico estático</figcaption></figure></div><dl>
+<dt>Variante</dt><dd class="verdict">basic</dd>
+<dt>Formato obtenido</dt><dd class="verdict">1448 × 1086</dd>
+<dt>Paths</dt><dd class="verdict">166</dd>
+<dt>Extracción (ms)</dt><dd class="verdict">1082.436</dd>
+<dt>Correcciones</dt><dd class="verdict">0</dd>
+<dt>Conformidad gráfica</dt><dd class="verdict">NO CONFORME</dd>
+<dt>Calidad funcional estática</dt><dd class="verdict">Original: APTO CON OBSERVACIONES; extracción del especialista: NO VERIFICADO</dd>
+<dt>Decisión de entrega</dt><dd class="verdict">SOLICITAR DECISIÓN HUMANA</dd>
+</dl><p>RGB exactos incumplidos: no hay píxeles #FF00FF; blancos planos generalmente 254/254/254 o 254/254/253. Pequeña acumulación de tinta en soporte de manilla; principal interior de manilla permanece hueco. Laterales estrechos (26/30 px) con coche completo sin cortes observados; 5% es objetivo experimental. Original/máscara conservan faros, ruedas, ventanillas y silueta. No hay SVG renderizado verificable. Playwright en uso y Chrome headless GPU fallido; ausencia de render es limitación del entorno. No quedan correcciones asignadas a P04. Sin retoque raster ni cambio de proveedor. Render añadido por el controlador después del cierre P04; no cambia el dictamen histórico NO VERIFICADO del especialista. Suplemento limitado: lectura estática global conservada, manilla con irregularidades locales.</p><p><a href="P04/diagnostic-initial/extracted-engine-exact.svg">SVG conservado</a> · <a href="P04/diagnostic-initial/engine-report.json">Informe técnico</a></p>
+<details><summary>Recortes diagnósticos localizados</summary><div class="images"><figure><a href="controller-supplement-P04/handle-comparison-2x.png"><img src="controller-supplement-P04/handle-comparison-2x.png" alt="Manilla · suplemento del controlador · original / máscara / render · 2×" loading="lazy"></a><figcaption>Manilla · suplemento del controlador · original / máscara / render · 2×</figcaption></figure></div></details>
+</section>
+<p><a href="P04/report.md">Resultado individual del especialista</a></p></article>
+<article id="P05"><h2>P05 · Dragón épico de fantasía</h2><blockquote>Dibújame un dragón épico de fantasía en ambas variantes</blockquote>
+<p></p>
+<section><h3>Inicial · P05 · basic</h3><div class="images"><figure><a href="P05/dragon-basic-original.png"><img src="P05/dragon-basic-original.png" alt="Boceto magenta · original intacto" loading="lazy"></a><figcaption>Boceto magenta · original intacto</figcaption></figure><figure><a href="P05/basic-svg-render.png"><img src="P05/basic-svg-render.png" alt="SVG renderizado · diagnóstico estático" loading="lazy"></a><figcaption>SVG renderizado · diagnóstico estático</figcaption></figure></div><dl>
+<dt>Variante</dt><dd class="verdict">basic</dd>
+<dt>Formato obtenido</dt><dd class="verdict">1254 × 1254 · 1:1</dd>
+<dt>Paths</dt><dd class="verdict">317</dd>
+<dt>Extracción (ms)</dt><dd class="verdict">1557.604</dd>
+<dt>Correcciones</dt><dd class="verdict">0</dd>
+<dt>Conformidad gráfica</dt><dd class="verdict">NO CONFORME</dd>
+<dt>Calidad funcional estática</dt><dd class="verdict">Original: APTO CON OBSERVACIONES; extracción: APTO CON OBSERVACIONES</dd>
+<dt>Decisión de entrega</dt><dd class="verdict">RECHAZAR CANDIDATO PARA ENTREGA CONFORME; SOLICITAR DECISIÓN HUMANA PARA CORREGIR O CAMBIAR ALCANCE</dd>
+</dl><p>Vistas comparativas en columnas original / máscara / render. Cabeza ampliada confirma ojo blanco y fosa sólida. Garras legibles; raíces alares y membranas conservadas, sin atribuir líneas anatómicas abiertas a pérdidas de extracción. Vista global retomada antes del dictamen.</p><p><a href="P05/basic-extraction.svg">SVG conservado</a> · <a href="P05/basic-engine-report.json">Informe técnico</a></p>
+<details><summary>Recortes diagnósticos localizados</summary><div class="images"><figure><a href="P05/basic-comparison-head.png"><img src="P05/basic-comparison-head.png" alt="Fosa y ojos · original / máscara / render · 2×" loading="lazy"></a><figcaption>Fosa y ojos · original / máscara / render · 2×</figcaption></figure></div></details>
+</section>
+<section><h3>Inicial · P05 · advanced</h3><div class="images"><figure><a href="P05/dragon-advanced-original.png"><img src="P05/dragon-advanced-original.png" alt="Boceto magenta · original intacto" loading="lazy"></a><figcaption>Boceto magenta · original intacto</figcaption></figure><figure><a href="P05/advanced-svg-render.png"><img src="P05/advanced-svg-render.png" alt="SVG renderizado · diagnóstico estático" loading="lazy"></a><figcaption>SVG renderizado · diagnóstico estático</figcaption></figure></div><dl>
+<dt>Variante</dt><dd class="verdict">advanced</dd>
+<dt>Formato obtenido</dt><dd class="verdict">1254 × 1254 · 1:1</dd>
+<dt>Paths</dt><dd class="verdict">1282</dd>
+<dt>Extracción (ms)</dt><dd class="verdict">4418.431</dd>
+<dt>Correcciones</dt><dd class="verdict">0</dd>
+<dt>Conformidad gráfica</dt><dd class="verdict">NO CONFORME</dd>
+<dt>Calidad funcional estática</dt><dd class="verdict">Original: APTO CON OBSERVACIONES; extracción: APTO CON OBSERVACIONES</dd>
+<dt>Decisión de entrega</dt><dd class="verdict">RECHAZAR CANDIDATO PARA ENTREGA CONFORME; SOLICITAR DECISIÓN HUMANA PARA CORREGIR O CAMBIAR ALCANCE</dd>
+</dl><p>Vistas comparativas en columnas original / máscara / render. Cabeza ampliada confirma ojo blanco y fosa sólida. Garras legibles; raíces alares y membranas conservadas, sin atribuir líneas anatómicas abiertas a pérdidas de extracción. Vista global retomada antes del dictamen.</p><p><a href="P05/advanced-extraction.svg">SVG conservado</a> · <a href="P05/advanced-engine-report.json">Informe técnico</a></p>
+<details><summary>Recortes diagnósticos localizados</summary><div class="images"><figure><a href="P05/advanced-comparison-head.png"><img src="P05/advanced-comparison-head.png" alt="Fosa y ojos · original / máscara / render · 2×" loading="lazy"></a><figcaption>Fosa y ojos · original / máscara / render · 2×</figcaption></figure></div></details>
+</section>
+<p><a href="P05/report.md">Resultado individual del especialista</a></p></article>
+<article id="P06"><h2>P06 · Exploradora aventurera</h2><blockquote>Dibújame una exploradora aventurera en la selva, variante avanzada, formato vertical 9:16</blockquote>
+<p>1 inicial, 0 correcciones. Resultado preservado, rechazado como conforme por RGB, labios sólidos y ratio no exacto; extracción estática legible.</p>
+<section><h3>Inicial · candidato no conforme</h3><div class="images"><figure><a href="P06/original-initial.png"><img src="P06/original-initial.png" alt="Boceto magenta · original intacto" loading="lazy"></a><figcaption>Boceto magenta · original intacto</figcaption></figure><figure><a href="P06/svg-render.png"><img src="P06/svg-render.png" alt="SVG renderizado · diagnóstico estático" loading="lazy"></a><figcaption>SVG renderizado · diagnóstico estático</figcaption></figure></div><dl>
+<dt>Variante</dt><dd class="verdict">avanzada</dd>
+<dt>Formato obtenido</dt><dd class="verdict">941 × 1672 (941:1672); solicitado 9:16 exacto</dd>
+<dt>Paths</dt><dd class="verdict">902</dd>
+<dt>Extracción (ms)</dt><dd class="verdict">2105.931</dd>
+<dt>Correcciones</dt><dd class="verdict">0</dd>
+<dt>Conformidad gráfica</dt><dd class="verdict">NO CONFORME</dd>
+<dt>Calidad funcional estática</dt><dd class="verdict">APTO CON OBSERVACIONES — original y extracción estática, alcance de revisión 450×800 y recortes 3×; C/A NO VERIFICADOS</dd>
+<dt>Decisión de entrega</dt><dd class="verdict">RECHAZAR candidato como entrega conforme; presupuesto agotado</dd>
+</dl><p>Tinta RGB distinta de #FF00FF, blanco no exacto, labios rellenos. 9:16 casi exacto pero incumplido. Máscara real, render y reproducibilidad comprobados.</p><p><a href="P06/diagnostic-strokes.svg">SVG conservado</a> · <a href="P06/engine-report.json">Informe técnico</a></p>
+<details><summary>Recortes diagnósticos localizados</summary><div class="images"><figure><a href="P06/face-original-3x.png"><img src="P06/face-original-3x.png" alt="Rostro original · 3× NN" loading="lazy"></a><figcaption>Rostro original · 3× NN</figcaption></figure><figure><a href="P06/face-mask-3x.png"><img src="P06/face-mask-3x.png" alt="Rostro máscara real · 3× NN" loading="lazy"></a><figcaption>Rostro máscara real · 3× NN</figcaption></figure><figure><a href="P06/face-render-3x.png"><img src="P06/face-render-3x.png" alt="Rostro extracción · 3× NN" loading="lazy"></a><figcaption>Rostro extracción · 3× NN</figcaption></figure><figure><a href="P06/boots-original-3x.png"><img src="P06/boots-original-3x.png" alt="Botas original · 3× NN" loading="lazy"></a><figcaption>Botas original · 3× NN</figcaption></figure><figure><a href="P06/boots-render-3x.png"><img src="P06/boots-render-3x.png" alt="Botas extracción · 3× NN" loading="lazy"></a><figcaption>Botas extracción · 3× NN</figcaption></figure></div></details>
+</section>
+<p><a href="P06/report.md">Resultado individual del especialista</a></p></article>
+<p>Coloreado, animación y VideoScribe no probados. La RC conserva su estado. Evaluación del arquitecto y decisión del Owner pendientes.</p></main></html>

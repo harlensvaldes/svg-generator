@@ -1,0 +1,66 @@
+{
+  "verdict": "PASS",
+  "original_files_checked": 941,
+  "changed_originals": [],
+  "baseline_zip_sha256": "43688a4ddc5d8004131c014f81bd9867144265d16cdf182e7f97bf5d1750ea7c",
+  "baseline_unchanged": true,
+  "branch_before": "main",
+  "branch_after": "main",
+  "head_before": "ce2a1a2ab137864eea2f07fc43aa514aa2fb888f",
+  "head_after": "ce2a1a2ab137864eea2f07fc43aa514aa2fb888f",
+  "index_unchanged": true,
+  "heads_and_tags_unchanged": true,
+  "prior_git_status_unchanged": true,
+  "new_evidence_prefix": "output/validation/TS-DB-EXTRACTION-001/",
+  "ignored_directories_not_exhaustively_hashed": true,
+  "temporary_chrome_files_remaining": 0,
+  "processing_checks": [
+    {
+      "id": "DB-001",
+      "processing": "PASS",
+      "mask_and_svg_repeatability": "PASS",
+      "preview": "PASS",
+      "quality": "FIDELIDAD PARCIAL: degradacion facial localizada"
+    },
+    {
+      "id": "DB-002",
+      "processing": "PASS",
+      "mask_and_svg_repeatability": "PASS",
+      "preview": "PASS",
+      "quality": "CONSERVACION GLOBAL CON DEFECTOS LOCALES"
+    },
+    {
+      "id": "DB-003",
+      "processing": "PASS",
+      "mask_and_svg_repeatability": "PASS",
+      "preview": "PASS",
+      "quality": "CONSERVACION GLOBAL CON DEFECTOS LOCALES"
+    },
+    {
+      "id": "DB-004",
+      "processing": "PASS",
+      "mask_and_svg_repeatability": "PASS",
+      "preview": "PASS",
+      "quality": "FIDELIDAD PARCIAL: degradacion en puntas y uniones"
+    },
+    {
+      "id": "DB-005",
+      "processing": "PASS",
+      "mask_and_svg_repeatability": "PASS",
+      "preview": "PASS",
+      "quality": "CONSERVACION GLOBAL CON DEFECTOS LOCALES"
+    },
+    {
+      "id": "DB-006",
+      "processing": "PASS",
+      "mask_and_svg_repeatability": "PASS",
+      "preview": "PASS",
+      "quality": "CONSERVACION GLOBAL CON DEFECTOS ORIGINALES Y LOCALES"
+    }
+  ],
+  "conversion_errors": 0,
+  "conversion_warnings": 0,
+  "standalone_renderer_failed_cases": 6,
+  "browser_renderer_successful_cases": 6,
+  "browser_navigation_snapshot": "browser-navigation-snapshot.yml (new tool artifact relocated from .playwright-mcp; no original removed)"
+}

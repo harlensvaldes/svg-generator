@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "python_flags": [
+    "-S",
+    "-B"
+  ],
+  "third_party_packages_required": false,
+  "TrazoStudio_imported": false,
+  "archive_member_sha256_equal": 33,
+  "before": {
+    "links_resolved": 20,
+    "resolved_prompts": 2,
+    "catalog_assets": 12,
+    "new_assets": 10,
+    "legacy_assets": 2,
+    "index_references": 2,
+    "diagnostics_in_index": 0,
+    "manifest_files_checked": 33,
+    "scope": "Structural/assembly checks; semantic coherence requires human review"
+  },
+  "after_stdlib_rebuild": {
+    "links_resolved": 20,
+    "resolved_prompts": 2,
+    "catalog_assets": 12,
+    "new_assets": 10,
+    "legacy_assets": 2,
+    "index_references": 2,
+    "diagnostics_in_index": 0,
+    "manifest_files_checked": 33,
+    "scope": "Structural/assembly checks; semantic coherence requires human review"
+  },
+  "png_rerender_in_smoke": false,
+  "raster_repeat_evidence": "reproducibility.json"
+}

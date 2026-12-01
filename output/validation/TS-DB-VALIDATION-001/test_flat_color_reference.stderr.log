@@ -1,0 +1,21 @@
+test_automatic_registration_handles_small_translation (test_flat_color_reference.ReferenceTests.test_automatic_registration_handles_small_translation) ... ok
+test_changing_reference_preserves_region_ids (test_flat_color_reference.ReferenceTests.test_changing_reference_preserves_region_ids) ... ok
+test_equal_candidates_use_rgb_lexicographic_tie (test_flat_color_reference.ReferenceTests.test_equal_candidates_use_rgb_lexicographic_tie) ... ok
+test_equal_color_support_requires_review (test_flat_color_reference.ReferenceTests.test_equal_color_support_requires_review) ... ok
+test_exact_colors_and_deterministic_proposals (test_flat_color_reference.ReferenceTests.test_exact_colors_and_deterministic_proposals) ... ok
+test_invalid_palette_or_reference_are_rejected (test_flat_color_reference.ReferenceTests.test_invalid_palette_or_reference_are_rejected) ... ok
+test_manual_transform_rejects_rotation_and_invalid_scale (test_flat_color_reference.ReferenceTests.test_manual_transform_rejects_rotation_and_invalid_scale) ... ok
+test_manual_translation_aligns_reference (test_flat_color_reference.ReferenceTests.test_manual_translation_aligns_reference) ... ok
+test_noneditable_region_has_explicit_review_reason (test_flat_color_reference.ReferenceTests.test_noneditable_region_has_explicit_review_reason) ... ok
+test_partial_coverage_requires_review (test_flat_color_reference.ReferenceTests.test_partial_coverage_requires_review) ... ok
+test_same_textured_reference_is_repeatable (test_flat_color_reference.ReferenceTests.test_same_textured_reference_is_repeatable) ... ok
+test_sparse_protected_noise_does_not_erode_sampling_topology (test_flat_color_reference.ReferenceTests.test_sparse_protected_noise_does_not_erode_sampling_topology) ... ok
+test_strict_manual_transform_numbers_and_exact_limits (test_flat_color_reference.ReferenceTests.test_strict_manual_transform_numbers_and_exact_limits) ... ok
+test_thin_dark_reference_samples_are_excluded_but_reported (test_flat_color_reference.ReferenceTests.test_thin_dark_reference_samples_are_excluded_but_reported) ... ok
+test_transparent_reference_is_composited_over_white (test_flat_color_reference.ReferenceTests.test_transparent_reference_is_composited_over_white) ... ok
+test_white_and_large_black_fill_are_preserved (test_flat_color_reference.ReferenceTests.test_white_and_large_black_fill_are_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.233s
+
+OK

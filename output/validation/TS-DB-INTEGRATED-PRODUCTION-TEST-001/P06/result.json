@@ -1,0 +1,52 @@
+{
+  "id": "P06",
+  "subject": "Exploradora aventurera en la selva",
+  "request": "Dibújame una exploradora aventurera en la selva, variante avanzada, formato vertical 9:16.",
+  "notes": "1 inicial, 0 correcciones. Resultado preservado, rechazado como conforme por RGB, labios sólidos y ratio no exacto; extracción estática legible.",
+  "report": "P06/report.md",
+  "candidates": [
+    {
+      "label": "Inicial · candidato no conforme",
+      "variant": "avanzada",
+      "format": "941 × 1672 (941:1672); solicitado 9:16 exacto",
+      "paths": 902,
+      "elapsed_ms": 2105.931,
+      "corrections": 0,
+      "graphic": "NO CONFORME",
+      "functional": "APTO CON OBSERVACIONES — original y extracción estática, alcance de revisión 450×800 y recortes 3×; C/A NO VERIFICADOS",
+      "delivery": "RECHAZAR candidato como entrega conforme; presupuesto agotado",
+      "original": "P06/original-initial.png",
+      "render": "P06/svg-render.png",
+      "svg": "P06/diagnostic-strokes.svg",
+      "report": "P06/engine-report.json",
+      "notes": "Tinta RGB distinta de #FF00FF, blanco no exacto, labios rellenos. 9:16 casi exacto pero incumplido. Máscara real, render y reproducibilidad comprobados.",
+      "crops": [
+        [
+          "P06/face-original-3x.png",
+          "Rostro original · 3× NN"
+        ],
+        [
+          "P06/face-mask-3x.png",
+          "Rostro máscara real · 3× NN"
+        ],
+        [
+          "P06/face-render-3x.png",
+          "Rostro extracción · 3× NN"
+        ],
+        [
+          "P06/boots-original-3x.png",
+          "Botas original · 3× NN"
+        ],
+        [
+          "P06/boots-render-3x.png",
+          "Botas extracción · 3× NN"
+        ]
+      ]
+    }
+  ],
+  "consumption": {
+    "initial": 1,
+    "correction": 0,
+    "total_imagegen_calls": 1
+  }
+}

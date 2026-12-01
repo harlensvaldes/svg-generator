@@ -1,0 +1,65 @@
+{
+  "original.png": {
+    "seed": [
+      869,
+      215
+    ],
+    "predicate": "R-G>40 and B-G>40",
+    "window_xywh": [
+      820,
+      180,
+      90,
+      70
+    ],
+    "4_connected_seed_area_in_window": 2726,
+    "touches_window_edge": true,
+    "bbox_xyxy": [
+      820,
+      180,
+      910,
+      250
+    ]
+  },
+  "mask.png": {
+    "seed": [
+      869,
+      215
+    ],
+    "predicate": "RGB each <128",
+    "window_xywh": [
+      820,
+      180,
+      90,
+      70
+    ],
+    "4_connected_seed_area_in_window": 2824,
+    "touches_window_edge": true,
+    "bbox_xyxy": [
+      820,
+      180,
+      910,
+      250
+    ]
+  },
+  "render.png": {
+    "seed": [
+      869,
+      215
+    ],
+    "predicate": "RGB each <128",
+    "window_xywh": [
+      820,
+      180,
+      90,
+      70
+    ],
+    "4_connected_seed_area_in_window": 2538,
+    "touches_window_edge": true,
+    "bbox_xyxy": [
+      820,
+      180,
+      910,
+      250
+    ]
+  }
+}

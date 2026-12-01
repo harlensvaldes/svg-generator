@@ -1,0 +1,122 @@
+{
+  "version": "experimental-1",
+  "assets": [
+    {
+      "path": "positive/hollow-regions.svg",
+      "role": "positive-master",
+      "variant": "common",
+      "derived_from": [],
+      "function": "White-centered pupils, nostrils, eyebrows, cavity, dark regions and nested closures",
+      "provenance": {
+        "design": "MAGENTA-REFERENCES-DESIGN-001",
+        "construction": "build.py",
+        "method": "explicit SVG geometry; no AI"
+      }
+    },
+    {
+      "path": "positive/basic-strokes.svg",
+      "role": "positive-master",
+      "variant": "basic",
+      "derived_from": [],
+      "function": "Uniform 8-unit strokes and separated essential details",
+      "provenance": {
+        "design": "MAGENTA-REFERENCES-DESIGN-001",
+        "construction": "build.py",
+        "method": "explicit SVG geometry; no AI"
+      }
+    },
+    {
+      "path": "positive/advanced-strokes.svg",
+      "role": "positive-master",
+      "variant": "advanced",
+      "derived_from": [],
+      "function": "12/8/4 stroke hierarchy and separated internal details",
+      "provenance": {
+        "design": "MAGENTA-REFERENCES-DESIGN-001",
+        "construction": "build.py",
+        "method": "explicit SVG geometry; no AI"
+      }
+    },
+    {
+      "path": "diagnostic/violations-human-only.svg",
+      "role": "human-diagnostic",
+      "variant": "common",
+      "derived_from": [],
+      "function": "Human-only comparison of correct and incorrect graphic rules",
+      "provenance": {
+        "design": "MAGENTA-REFERENCES-DESIGN-001",
+        "construction": "build.py",
+        "method": "explicit SVG geometry; no AI"
+      }
+    },
+    {
+      "path": "positive/positive-basic.svg",
+      "role": "positive-composite",
+      "variant": "basic",
+      "derived_from": [
+        "positive/hollow-regions.svg",
+        "positive/basic-strokes.svg"
+      ],
+      "function": "Common hollow geometry plus basic uniform strokes",
+      "provenance": {
+        "design": "MAGENTA-REFERENCES-DESIGN-001",
+        "construction": "build.py",
+        "method": "explicit SVG geometry; no AI"
+      }
+    },
+    {
+      "path": "positive/positive-advanced.svg",
+      "role": "positive-composite",
+      "variant": "advanced",
+      "derived_from": [
+        "positive/hollow-regions.svg",
+        "positive/advanced-strokes.svg"
+      ],
+      "function": "Common hollow geometry plus advanced width hierarchy",
+      "provenance": {
+        "design": "MAGENTA-REFERENCES-DESIGN-001",
+        "construction": "build.py",
+        "method": "explicit SVG geometry; no AI"
+      }
+    },
+    {
+      "path": "positive/positive-basic.png",
+      "role": "positive-raster",
+      "variant": "basic",
+      "derived_from": [
+        "positive/positive-basic.svg"
+      ],
+      "function": "Raster export of positive-basic",
+      "provenance": {
+        "construction": "build.py --export",
+        "rasterizer_record": "evidence/rasterizer.json"
+      }
+    },
+    {
+      "path": "positive/positive-advanced.png",
+      "role": "positive-raster",
+      "variant": "advanced",
+      "derived_from": [
+        "positive/positive-advanced.svg"
+      ],
+      "function": "Raster export of positive-advanced",
+      "provenance": {
+        "construction": "build.py --export",
+        "rasterizer_record": "evidence/rasterizer.json"
+      }
+    },
+    {
+      "path": "diagnostic/violations-human-only.png",
+      "role": "human-diagnostic",
+      "variant": "common",
+      "derived_from": [
+        "diagnostic/violations-human-only.svg"
+      ],
+      "function": "Raster export of violations-human-only",
+      "provenance": {
+        "construction": "build.py --export",
+        "rasterizer_record": "evidence/rasterizer.json"
+      }
+    }
+  ]
+}

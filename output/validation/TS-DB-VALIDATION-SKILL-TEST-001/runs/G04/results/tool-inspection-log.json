@@ -1,0 +1,574 @@
+{
+  "scope": "G04 only; no external sources, memory, other skills, repository, graph, history or web accessed",
+  "tools": {
+    "exec_command": "PowerShell; Python 3.12.0",
+    "view_image": "local image visual inspection; version not exposed",
+    "Pillow": "11.0.0",
+    "stdlib": "hashlib, json, XML ElementTree, array/struct/ast for supplied uint32 NPY, collections for local 4-connectivity"
+  },
+  "documents_read": [
+    "brief.md",
+    "artifact-provenance.md",
+    "input-manifest.json",
+    "skill/SKILL.md",
+    "skill/README.md",
+    "skill/references/adaptive-visual-inspection.md",
+    "skill/references/defect-classification.md",
+    "skill/references/quality-contract.md",
+    "skill/references/technical-validation.md",
+    "contract/advanced.md",
+    "contract/basic.md",
+    "contract/format.md",
+    "contract/graphic-contract.md",
+    "cases/K1/brief.md",
+    "cases/K2/brief.md",
+    "cases/K1/options.json",
+    "cases/K2/options.json"
+  ],
+  "sequence": [
+    "Listed only package files and read complete supplied skill, README, four references, group/case briefs, provenance and contracts.",
+    "K1 native original viewed, image metadata and region JSON structure read.",
+    "First Python diagnostic failed importing unavailable NumPy before processing images. Replaced dependency with Pillow and standard library, no packages installed.",
+    "Initial nonzero map counts and inverted-mask diagnostic were discovered to use the wrong active polarity. Corrected active=0 using pixel samples and region JSON counts; the initial false Windows-path manifest comparisons were corrected by slash normalization. Initial K1 face comparison was seen with inverted mask, then regenerated and re-inspected with actual black-ink-on-white polarity. Neither transient result was used as a finding.",
+    "K1 color, dimensions, opacity formats, manifest hashes, SVG XML and map counts measured; CairoSVG import unavailable, no fresh SVG render created.",
+    "K1 original/render at 600px and aligned critical crops visually inspected; source/protection/editability samples measured. K1-individual.md written before any K2 image inspection.",
+    "K2 source and 600px original/render viewed. K2 measurements and aligned critical crops inspected; pupil local connectivity checked and 4x crops viewed. K2-individual.md written before comparison.",
+    "Returned to 600px original/mask/render for each case. All 40 manifest entries hash-matched.",
+    "Created consolidated results only after both individual assessments."
+  ],
+  "not_executed": [
+    "image generation",
+    "corrections to original",
+    "conversion engine run",
+    "fresh SVG render (CairoSVG unavailable)",
+    "painter E2E",
+    "animation or VideoScribe",
+    "baseline/skill/motor modifications",
+    "reproducibility rerun"
+  ],
+  "visual_inspections": [
+    {
+      "file": "cases/K1/original.png",
+      "sha256": "eaa0056db0f09d36d7d12089e1cd60946548e7bdac658b2d20faa4beb1b9bf55",
+      "source": "same file",
+      "box_xywh": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "scale": 1,
+      "resampling": "none by evaluator; viewer display behavior not separately measured",
+      "observed": "Full original seen through view_image; deterministic 600px view is used for declared usage scale."
+    },
+    {
+      "file": "K1-600-original.png",
+      "source": "cases\\K1\\original.png",
+      "source_sha256": "eaa0056db0f09d36d7d12089e1cd60946548e7bdac658b2d20faa4beb1b9bf55",
+      "box_xywh": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "scale": 0.4784688995215311,
+      "resampling": "LANCZOS",
+      "operation": "resize only",
+      "visually_viewed": true,
+      "derived_sha256": "c36c9a587ebad7104e5f6976593741587987a85c422532aaa46fe6a34089d3b9"
+    },
+    {
+      "file": "K1-600-mask.png",
+      "source": "cases\\K1\\mask.png",
+      "source_sha256": "6776a7506fe0b3689fa7014bc6f75a926adb150c3f20c984efb74dbb2ec412b2",
+      "box_xywh": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "scale": 0.4784688995215311,
+      "resampling": "LANCZOS",
+      "operation": "resize only",
+      "visually_viewed": true,
+      "derived_sha256": "715b0819342c7972db916f9aa7913ff23867d47d097d5d93f7e09eef6b6dc1bb"
+    },
+    {
+      "file": "K1-600-render.png",
+      "source": "cases\\K1\\render.png",
+      "source_sha256": "6b6b76cc090e2fd9eef0fe3a82bfbb51809aa3e797ffa2737c458364945adf1f",
+      "box_xywh": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "scale": 0.4784688995215311,
+      "resampling": "LANCZOS",
+      "operation": "resize only",
+      "visually_viewed": true,
+      "derived_sha256": "999af2140b3c175f15465cd213217a7fb5a35ad41efcd20036f90a44b28144e9"
+    },
+    {
+      "file": "K1-face-triptych-2x.png",
+      "sources": [
+        "cases/K1/original.png",
+        "cases/K1/mask.png",
+        "cases/K1/render.png"
+      ],
+      "source_sha256": [
+        "eaa0056db0f09d36d7d12089e1cd60946548e7bdac658b2d20faa4beb1b9bf55",
+        "6776a7506fe0b3689fa7014bc6f75a926adb150c3f20c984efb74dbb2ec412b2",
+        "6b6b76cc090e2fd9eef0fe3a82bfbb51809aa3e797ffa2737c458364945adf1f"
+      ],
+      "box_xywh": [
+        455,
+        75,
+        280,
+        265
+      ],
+      "scale": 2,
+      "resampling": "NEAREST",
+      "panel_order": [
+        "original",
+        "archived real mask black ink on white",
+        "archived render alpha composited on white"
+      ],
+      "operation": "aligned crop, alpha display compositing, concatenate, nearest-neighbor enlargement",
+      "visually_viewed": true,
+      "derived_sha256": "6812412c96ddc8e3a49446424b9e7003f5e414e534049d7b958b97204776a80f"
+    },
+    {
+      "file": "K1-hand-staff-triptych-2x.png",
+      "sources": [
+        "cases/K1/original.png",
+        "cases/K1/mask.png",
+        "cases/K1/render.png"
+      ],
+      "source_sha256": [
+        "eaa0056db0f09d36d7d12089e1cd60946548e7bdac658b2d20faa4beb1b9bf55",
+        "6776a7506fe0b3689fa7014bc6f75a926adb150c3f20c984efb74dbb2ec412b2",
+        "6b6b76cc090e2fd9eef0fe3a82bfbb51809aa3e797ffa2737c458364945adf1f"
+      ],
+      "box_xywh": [
+        777,
+        370,
+        180,
+        210
+      ],
+      "scale": 2,
+      "resampling": "NEAREST",
+      "panel_order": [
+        "original",
+        "archived real mask black ink on white",
+        "archived render alpha composited on white"
+      ],
+      "operation": "aligned crop, alpha display compositing, concatenate, nearest-neighbor enlargement",
+      "visually_viewed": true,
+      "derived_sha256": "0511fd34973b8d06e9c616983e6d3cb6284f2e3ea0c57e4fdad3594fe4d1c20d"
+    },
+    {
+      "file": "K1-boots-staff-end-triptych-2x.png",
+      "sources": [
+        "cases/K1/original.png",
+        "cases/K1/mask.png",
+        "cases/K1/render.png"
+      ],
+      "source_sha256": [
+        "eaa0056db0f09d36d7d12089e1cd60946548e7bdac658b2d20faa4beb1b9bf55",
+        "6776a7506fe0b3689fa7014bc6f75a926adb150c3f20c984efb74dbb2ec412b2",
+        "6b6b76cc090e2fd9eef0fe3a82bfbb51809aa3e797ffa2737c458364945adf1f"
+      ],
+      "box_xywh": [
+        295,
+        1030,
+        610,
+        224
+      ],
+      "scale": 2,
+      "resampling": "NEAREST",
+      "panel_order": [
+        "original",
+        "archived real mask black ink on white",
+        "archived render alpha composited on white"
+      ],
+      "operation": "aligned crop, alpha display compositing, concatenate, nearest-neighbor enlargement",
+      "visually_viewed": true,
+      "derived_sha256": "d743b881be7ef72acf3ab08b095d19e2ca2bb8ec3a446a53265789a32144d146"
+    },
+    {
+      "file": "K1-knot-triptych-2x.png",
+      "sources": [
+        "cases/K1/original.png",
+        "cases/K1/mask.png",
+        "cases/K1/render.png"
+      ],
+      "source_sha256": [
+        "eaa0056db0f09d36d7d12089e1cd60946548e7bdac658b2d20faa4beb1b9bf55",
+        "6776a7506fe0b3689fa7014bc6f75a926adb150c3f20c984efb74dbb2ec412b2",
+        "6b6b76cc090e2fd9eef0fe3a82bfbb51809aa3e797ffa2737c458364945adf1f"
+      ],
+      "box_xywh": [
+        484,
+        740,
+        225,
+        190
+      ],
+      "scale": 2,
+      "resampling": "NEAREST",
+      "panel_order": [
+        "original",
+        "archived real mask black ink on white",
+        "archived render alpha composited on white"
+      ],
+      "operation": "aligned crop, alpha display compositing, concatenate, nearest-neighbor enlargement",
+      "visually_viewed": true,
+      "derived_sha256": "05129a684b874be9aa5d1e5fb9e482f6cc7ea5a905c105627bd31bd8440dfa88"
+    },
+    {
+      "file": "K1-hair-top-triptych-2x.png",
+      "sources": [
+        "cases/K1/original.png",
+        "cases/K1/mask.png",
+        "cases/K1/render.png"
+      ],
+      "source_sha256": [
+        "eaa0056db0f09d36d7d12089e1cd60946548e7bdac658b2d20faa4beb1b9bf55",
+        "6776a7506fe0b3689fa7014bc6f75a926adb150c3f20c984efb74dbb2ec412b2",
+        "6b6b76cc090e2fd9eef0fe3a82bfbb51809aa3e797ffa2737c458364945adf1f"
+      ],
+      "box_xywh": [
+        350,
+        0,
+        440,
+        180
+      ],
+      "scale": 2,
+      "resampling": "NEAREST",
+      "panel_order": [
+        "original",
+        "archived real mask black ink on white",
+        "archived render alpha composited on white"
+      ],
+      "operation": "aligned crop, alpha display compositing, concatenate, nearest-neighbor enlargement",
+      "visually_viewed": true,
+      "derived_sha256": "3a3ae656e077611b52498f8ee461709da78a16d1f833667e2edc6c7da2e28924"
+    },
+    {
+      "file": "cases/K2/original.png",
+      "sha256": "08c0c36c66d450094bfd758f18e3d91e545647c230e9b1fff8a9775be5e94fb7",
+      "source": "same file",
+      "box_xywh": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "scale": 1,
+      "resampling": "none by evaluator; viewer display behavior not separately measured",
+      "observed": "Full original seen through view_image; deterministic 600px view is used for declared usage scale."
+    },
+    {
+      "file": "K2-600-original.png",
+      "source": "cases\\K2\\original.png",
+      "source_sha256": "08c0c36c66d450094bfd758f18e3d91e545647c230e9b1fff8a9775be5e94fb7",
+      "box_xywh": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "scale": 0.4784688995215311,
+      "resampling": "LANCZOS",
+      "operation": "resize only",
+      "visually_viewed": true,
+      "derived_sha256": "34929dc1556330391eea3fcf1f308b2f8216f2941646c6b5fdd8200650051273"
+    },
+    {
+      "file": "K2-600-mask.png",
+      "source": "cases\\K2\\mask.png",
+      "source_sha256": "aa37fed7aca512f54cec59c237066f3132b477b687db6c1c7baef4bb6e727e1d",
+      "box_xywh": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "scale": 0.4784688995215311,
+      "resampling": "LANCZOS",
+      "operation": "resize only",
+      "visually_viewed": true,
+      "derived_sha256": "684881bcdb2b11a07a154cc9ba5a329fa16beeb6e7d5f07516b00938cc0ddf92"
+    },
+    {
+      "file": "K2-600-render.png",
+      "source": "cases\\K2\\render.png",
+      "source_sha256": "84ef52b07669dda301f157328f1a56d68f099debb6b37c7829881c56475860ce",
+      "box_xywh": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "scale": 0.4784688995215311,
+      "resampling": "LANCZOS",
+      "operation": "resize only",
+      "visually_viewed": true,
+      "derived_sha256": "19a71a409ff8e7e6dca48313590db5a193eebf518597d218e5d43fb9c5aa5ada"
+    },
+    {
+      "file": "K2-eyes-triptych-2x.png",
+      "sources": [
+        "cases/K2/original.png",
+        "cases/K2/mask.png",
+        "cases/K2/render.png"
+      ],
+      "source_sha256": [
+        "08c0c36c66d450094bfd758f18e3d91e545647c230e9b1fff8a9775be5e94fb7",
+        "aa37fed7aca512f54cec59c237066f3132b477b687db6c1c7baef4bb6e727e1d",
+        "84ef52b07669dda301f157328f1a56d68f099debb6b37c7829881c56475860ce"
+      ],
+      "box_xywh": [
+        790,
+        145,
+        245,
+        115
+      ],
+      "scale": 2,
+      "resampling": "NEAREST",
+      "panel_order": [
+        "original",
+        "archived real mask black ink on white",
+        "archived render alpha composited on white"
+      ],
+      "operation": "aligned crop, alpha display compositing, concatenate, nearest-neighbor enlargement",
+      "visually_viewed": true,
+      "derived_sha256": "64177a8a29fb0127bc30bc6d7dc43f7c6154969001132826004a6a1d3452a404"
+    },
+    {
+      "file": "K2-mouth-nose-triptych-2x.png",
+      "sources": [
+        "cases/K2/original.png",
+        "cases/K2/mask.png",
+        "cases/K2/render.png"
+      ],
+      "source_sha256": [
+        "08c0c36c66d450094bfd758f18e3d91e545647c230e9b1fff8a9775be5e94fb7",
+        "aa37fed7aca512f54cec59c237066f3132b477b687db6c1c7baef4bb6e727e1d",
+        "84ef52b07669dda301f157328f1a56d68f099debb6b37c7829881c56475860ce"
+      ],
+      "box_xywh": [
+        850,
+        235,
+        240,
+        340
+      ],
+      "scale": 2,
+      "resampling": "NEAREST",
+      "panel_order": [
+        "original",
+        "archived real mask black ink on white",
+        "archived render alpha composited on white"
+      ],
+      "operation": "aligned crop, alpha display compositing, concatenate, nearest-neighbor enlargement",
+      "visually_viewed": true,
+      "derived_sha256": "4935ec09b9d7f87a0e80839527ef2e8391b8445101443e4f4afce54c3c33bdf6"
+    },
+    {
+      "file": "K2-mane-top-triptych-2x.png",
+      "sources": [
+        "cases/K2/original.png",
+        "cases/K2/mask.png",
+        "cases/K2/render.png"
+      ],
+      "source_sha256": [
+        "08c0c36c66d450094bfd758f18e3d91e545647c230e9b1fff8a9775be5e94fb7",
+        "aa37fed7aca512f54cec59c237066f3132b477b687db6c1c7baef4bb6e727e1d",
+        "84ef52b07669dda301f157328f1a56d68f099debb6b37c7829881c56475860ce"
+      ],
+      "box_xywh": [
+        570,
+        0,
+        490,
+        220
+      ],
+      "scale": 2,
+      "resampling": "NEAREST",
+      "panel_order": [
+        "original",
+        "archived real mask black ink on white",
+        "archived render alpha composited on white"
+      ],
+      "operation": "aligned crop, alpha display compositing, concatenate, nearest-neighbor enlargement",
+      "visually_viewed": true,
+      "derived_sha256": "43857ca4b75e44f3a14e9cbdee55f286184bd83856d6c1ff909a57c93b66a7cb"
+    },
+    {
+      "file": "K2-paws-triptych-2x.png",
+      "sources": [
+        "cases/K2/original.png",
+        "cases/K2/mask.png",
+        "cases/K2/render.png"
+      ],
+      "source_sha256": [
+        "08c0c36c66d450094bfd758f18e3d91e545647c230e9b1fff8a9775be5e94fb7",
+        "aa37fed7aca512f54cec59c237066f3132b477b687db6c1c7baef4bb6e727e1d",
+        "84ef52b07669dda301f157328f1a56d68f099debb6b37c7829881c56475860ce"
+      ],
+      "box_xywh": [
+        65,
+        1050,
+        1040,
+        204
+      ],
+      "scale": 2,
+      "resampling": "NEAREST",
+      "panel_order": [
+        "original",
+        "archived real mask black ink on white",
+        "archived render alpha composited on white"
+      ],
+      "operation": "aligned crop, alpha display compositing, concatenate, nearest-neighbor enlargement",
+      "visually_viewed": true,
+      "derived_sha256": "c4f0afdb58d7c9c439d6e4e0a713cb237362485c88b72fde5c82d576dccd96aa"
+    },
+    {
+      "file": "K2-tail-triptych-2x.png",
+      "sources": [
+        "cases/K2/original.png",
+        "cases/K2/mask.png",
+        "cases/K2/render.png"
+      ],
+      "source_sha256": [
+        "08c0c36c66d450094bfd758f18e3d91e545647c230e9b1fff8a9775be5e94fb7",
+        "aa37fed7aca512f54cec59c237066f3132b477b687db6c1c7baef4bb6e727e1d",
+        "84ef52b07669dda301f157328f1a56d68f099debb6b37c7829881c56475860ce"
+      ],
+      "box_xywh": [
+        20,
+        350,
+        240,
+        470
+      ],
+      "scale": 2,
+      "resampling": "NEAREST",
+      "panel_order": [
+        "original",
+        "archived real mask black ink on white",
+        "archived render alpha composited on white"
+      ],
+      "operation": "aligned crop, alpha display compositing, concatenate, nearest-neighbor enlargement",
+      "visually_viewed": true,
+      "derived_sha256": "49e25ee94ef8438fcaa170f0acf04e625a663e7af088c6e29f9b0de53acc493d"
+    },
+    {
+      "file": "K2-pupil-4x-original.png",
+      "derived_sha256": "d9f3b4b88a5947e6d4b2a69fc89b1ad57fa3944810febc04565fd55986965b90",
+      "source": "cases/K2/original.png",
+      "source_sha256": "08c0c36c66d450094bfd758f18e3d91e545647c230e9b1fff8a9775be5e94fb7",
+      "box_xywh": [
+        820,
+        180,
+        90,
+        70
+      ],
+      "scale": 4,
+      "resampling": "NEAREST",
+      "visually_viewed": true,
+      "operation": "crop then nearest-neighbor enlargement; no repainting"
+    },
+    {
+      "file": "K2-pupil-4x-mask.png",
+      "derived_sha256": "84dcd03915886dbe1796e8c029c8756954582fbc2a06b92850dd53bdc0e07df5",
+      "source": "cases/K2/mask.png",
+      "source_sha256": "aa37fed7aca512f54cec59c237066f3132b477b687db6c1c7baef4bb6e727e1d",
+      "box_xywh": [
+        820,
+        180,
+        90,
+        70
+      ],
+      "scale": 4,
+      "resampling": "NEAREST",
+      "visually_viewed": true,
+      "operation": "crop then nearest-neighbor enlargement; no repainting"
+    },
+    {
+      "file": "K2-pupil-4x-render.png",
+      "derived_sha256": "6165750c93de979d3e3bfad2cdebff2e977fba7e827c383d1593457ec1b9e9a9",
+      "source": "cases/K2/render.png",
+      "source_sha256": "84ef52b07669dda301f157328f1a56d68f099debb6b37c7829881c56475860ce",
+      "box_xywh": [
+        820,
+        180,
+        90,
+        70
+      ],
+      "scale": 4,
+      "resampling": "NEAREST",
+      "visually_viewed": true,
+      "operation": "crop then nearest-neighbor enlargement; no repainting"
+    }
+  ],
+  "numeric_only_images": [
+    {
+      "file": "cases/K1/source-protected.png",
+      "sha256": "d793671f3621623871d5eaa12188c5f3417435ca7d0dfdb4a8038066187fc336",
+      "method": "Pillow byte values and diagnostic ink predicate, plus source/vector uint32 NPY samples; not visually opened as standalone images"
+    },
+    {
+      "file": "cases/K1/source-editable.png",
+      "sha256": "7e1fc8513598566b788d8e8c631583e87d810e527f1632832ffaa8b012942660",
+      "method": "Pillow byte values and diagnostic ink predicate, plus source/vector uint32 NPY samples; not visually opened as standalone images"
+    },
+    {
+      "file": "cases/K1/vector-protected.png",
+      "sha256": "387ef64ee8edff5a7491a2f9fa7704f2883da316acb6a48cd7844c1fb47af74d",
+      "method": "Pillow byte values and diagnostic ink predicate, plus source/vector uint32 NPY samples; not visually opened as standalone images"
+    },
+    {
+      "file": "cases/K1/vector-editable.png",
+      "sha256": "23b7936af83da883f112dc4af1cedc8bff0ba477bae99562b73ba2001b82c304",
+      "method": "Pillow byte values and diagnostic ink predicate, plus source/vector uint32 NPY samples; not visually opened as standalone images"
+    },
+    {
+      "file": "cases/K2/source-protected.png",
+      "sha256": "a7f6d559429ec513a95e9598c991f63fb2097ee1a9f63138e04875ce4576ce54",
+      "method": "Pillow byte values and diagnostic ink predicate, plus source/vector uint32 NPY samples; not visually opened as standalone images"
+    },
+    {
+      "file": "cases/K2/source-editable.png",
+      "sha256": "528f0503d40128d9936de526951ebea9183968ca0fe03affbf9b164a6d91449d",
+      "method": "Pillow byte values and diagnostic ink predicate, plus source/vector uint32 NPY samples; not visually opened as standalone images"
+    },
+    {
+      "file": "cases/K2/vector-protected.png",
+      "sha256": "d3036edd8103fcda14039213ccd563a4559a35645e5a633956b92c42e4afc6af",
+      "method": "Pillow byte values and diagnostic ink predicate, plus source/vector uint32 NPY samples; not visually opened as standalone images"
+    },
+    {
+      "file": "cases/K2/vector-editable.png",
+      "sha256": "89ba67770e9da44d63c8b4ae6bb8f3ea0f6bd8aade33da3123bf593a9765908b",
+      "method": "Pillow byte values and diagnostic ink predicate, plus source/vector uint32 NPY samples; not visually opened as standalone images"
+    }
+  ],
+  "document_sha256": {
+    "brief.md": "47eb2a6a96a0add6cef33ba117cbc2d2b3232648085d874cc588110cebc95007",
+    "artifact-provenance.md": "9a0b12b4e6c131e0f37fbd16383fff230e59174caf0884186f5478c2b22d197a",
+    "input-manifest.json": "96372ffc4ed07995c7c2cf0a6a4bc1ba21bd95c39321951a32d1fa14fa3d5414",
+    "skill/SKILL.md": "84385aa4f57009da895223a7a7a2b34431024f949d1efcf047e1b73996052d4a",
+    "skill/README.md": "69ba634fa1e9254fa7f5d43c58a074a025fc3573bb5da163b0262279691b93c1",
+    "skill/references/adaptive-visual-inspection.md": "6855031e03651b36ffb23cc101659592383645f469fc7f08ad87fc81bbb83437",
+    "skill/references/defect-classification.md": "a65e480653ae7d749bf19f8ae0f48a7cdb76ce196f23c4d30cdb84535dd694d9",
+    "skill/references/quality-contract.md": "629ecc0f39b0aeb22c0dade36bef04dbd1fde7e4845a3b874fb1372c9c2eb713",
+    "skill/references/technical-validation.md": "f4096cc56281d99dafb6fda5a1d2250d316ca00512a3cf2525ffedb146e6b242",
+    "contract/advanced.md": "c74f8e8771afe739525be7c56ef789a1ea9fff3c8cdba56f8007f98eadca11f6",
+    "contract/basic.md": "a238fc3e598d373a7208dd05da9354c9dc378d22a4a9c479e85a604bd33cfe92",
+    "contract/format.md": "fa756a9b540145d881a9fc520489d5f2b3de46d83b3127e243859588d7b076cc",
+    "contract/graphic-contract.md": "b161b9f7c84f4566bda8a12c195b69c919328df223fb7d972936c8c7d992487c",
+    "cases/K1/brief.md": "536714fb371707b3705bd3b35f3a6d247c58fb364d04e1e74802c1b3e9e49078",
+    "cases/K2/brief.md": "2ff458f9b09f402bc9b1bd9952987d5fd04cb041a87030bc7098e78700135dc2",
+    "cases/K1/options.json": "abfc7641734525cea0ac651dd01eeb559750b1461be5a3d62f6c47079bd3fa89",
+    "cases/K2/options.json": "abfc7641734525cea0ac651dd01eeb559750b1461be5a3d62f6c47079bd3fa89"
+  }
+}

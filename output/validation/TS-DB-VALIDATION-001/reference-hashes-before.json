@@ -1,0 +1,100 @@
+[
+  {
+    "path": "requirements.txt",
+    "expected": "d0d86f7dd87492040803bb425a995b1fbc45f6e8e33aaf2641ad8cb46b1ad0de",
+    "current": "d0d86f7dd87492040803bb425a995b1fbc45f6e8e33aaf2641ad8cb46b1ad0de",
+    "frozen": "d0d86f7dd87492040803bb425a995b1fbc45f6e8e33aaf2641ad8cb46b1ad0de",
+    "match": true
+  },
+  {
+    "path": "svg_generator/image.py",
+    "expected": "cfd2b1cfa428057dffbc9dd50402355abd2ad2f14bc6bfee7e97d65146763835",
+    "current": "cfd2b1cfa428057dffbc9dd50402355abd2ad2f14bc6bfee7e97d65146763835",
+    "frozen": "cfd2b1cfa428057dffbc9dd50402355abd2ad2f14bc6bfee7e97d65146763835",
+    "match": true
+  },
+  {
+    "path": "svg_generator/color_regions.py",
+    "expected": "aac26d91884b07675460b2c00aa15e4b1064484977a67091b506f7ede32236d4",
+    "current": "aac26d91884b07675460b2c00aa15e4b1064484977a67091b506f7ede32236d4",
+    "frozen": "aac26d91884b07675460b2c00aa15e4b1064484977a67091b506f7ede32236d4",
+    "match": true
+  },
+  {
+    "path": "svg_generator/flat_color.py",
+    "expected": "5ed1454da37427ba0f23b95b10213468a2285d54420ddef2c88e03577bd110c1",
+    "current": "5ed1454da37427ba0f23b95b10213468a2285d54420ddef2c88e03577bd110c1",
+    "frozen": "5ed1454da37427ba0f23b95b10213468a2285d54420ddef2c88e03577bd110c1",
+    "match": true
+  },
+  {
+    "path": "svg_generator/flat_color_regions.py",
+    "expected": "2c1d61847ff323ae473679cb1ca985097efe890e474249bb0f302b4b56769afb",
+    "current": "2c1d61847ff323ae473679cb1ca985097efe890e474249bb0f302b4b56769afb",
+    "frozen": "2c1d61847ff323ae473679cb1ca985097efe890e474249bb0f302b4b56769afb",
+    "match": true
+  },
+  {
+    "path": "svg_generator/flat_color_reference.py",
+    "expected": "e9b4bfd5a0ced86205a3ef7ace7d1d372a2b425196db780ce10dcd5ac2662054",
+    "current": "e9b4bfd5a0ced86205a3ef7ace7d1d372a2b425196db780ce10dcd5ac2662054",
+    "frozen": "e9b4bfd5a0ced86205a3ef7ace7d1d372a2b425196db780ce10dcd5ac2662054",
+    "match": true
+  },
+  {
+    "path": "tests/test_image.py",
+    "expected": "132ed096c89edead087859e84e40330e3d471117d0b5562ab74f45c5f49b38e1",
+    "current": "132ed096c89edead087859e84e40330e3d471117d0b5562ab74f45c5f49b38e1",
+    "frozen": "132ed096c89edead087859e84e40330e3d471117d0b5562ab74f45c5f49b38e1",
+    "match": true
+  },
+  {
+    "path": "tests/test_magenta_ink.py",
+    "expected": "cd74785a9e20ccc67281051e6c366e2d9cf4581467cff92120d32cfea5f8e0cd",
+    "current": "cd74785a9e20ccc67281051e6c366e2d9cf4581467cff92120d32cfea5f8e0cd",
+    "frozen": "cd74785a9e20ccc67281051e6c366e2d9cf4581467cff92120d32cfea5f8e0cd",
+    "match": true
+  },
+  {
+    "path": "tests/test_magenta_color_layers.py",
+    "expected": "034276372f16305a877510d6dbca5a98d0ab4408c25ad401d1f7174d313553a7",
+    "current": "034276372f16305a877510d6dbca5a98d0ab4408c25ad401d1f7174d313553a7",
+    "frozen": "034276372f16305a877510d6dbca5a98d0ab4408c25ad401d1f7174d313553a7",
+    "match": true
+  },
+  {
+    "path": "tests/test_color_canvas_alignment.py",
+    "expected": "b149e28a6be91804e9c05987cef58d4d46cfd9b7f03a71d48f40d3206f36c815",
+    "current": "b149e28a6be91804e9c05987cef58d4d46cfd9b7f03a71d48f40d3206f36c815",
+    "frozen": "b149e28a6be91804e9c05987cef58d4d46cfd9b7f03a71d48f40d3206f36c815",
+    "match": true
+  },
+  {
+    "path": "tests/test_flat_color_regions.py",
+    "expected": "e5b373294aba4d53a4c7114c08e5b511e888e0c2bbe029ce6bb0be188291e16a",
+    "current": "e5b373294aba4d53a4c7114c08e5b511e888e0c2bbe029ce6bb0be188291e16a",
+    "frozen": "e5b373294aba4d53a4c7114c08e5b511e888e0c2bbe029ce6bb0be188291e16a",
+    "match": true
+  },
+  {
+    "path": "tests/test_flat_color_reference.py",
+    "expected": "ac5842c750e30f9d689ddbd188c74c111b742b26097ceda76672a554c82c6193",
+    "current": "ac5842c750e30f9d689ddbd188c74c111b742b26097ceda76672a554c82c6193",
+    "frozen": "ac5842c750e30f9d689ddbd188c74c111b742b26097ceda76672a554c82c6193",
+    "match": true
+  },
+  {
+    "path": "tests/test_flat_color_render.py",
+    "expected": "8c9b55d7d24ef98d96fef0cdf76c10aa342ccb3bf0527fd2df82a4dd647e1b6a",
+    "current": "8c9b55d7d24ef98d96fef0cdf76c10aa342ccb3bf0527fd2df82a4dd647e1b6a",
+    "frozen": "8c9b55d7d24ef98d96fef0cdf76c10aa342ccb3bf0527fd2df82a4dd647e1b6a",
+    "match": true
+  },
+  {
+    "path": "tests/test_flat_color_quality.py",
+    "expected": "fefd47a55a3075aad901b96c3cc0f570c2e109ac6a877e7c02a92a06876e4e53",
+    "current": "fefd47a55a3075aad901b96c3cc0f570c2e109ac6a877e7c02a92a06876e4e53",
+    "frozen": "fefd47a55a3075aad901b96c3cc0f570c2e109ac6a877e7c02a92a06876e4e53",
+    "match": true
+  }
+]

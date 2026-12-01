@@ -1,0 +1,628 @@
+{
+  "case": "K2",
+  "python": "3.12.0",
+  "Pillow": "11.0.0",
+  "numpy": "unavailable: first diagnostic attempt failed before image processing",
+  "sha256": {
+    "cases/K2/brief.md": "2ff458f9b09f402bc9b1bd9952987d5fd04cb041a87030bc7098e78700135dc2",
+    "cases/K2/drawing.svg": "7e41167caba046e828e652192cd662a4cfb15097260a9b6233abf07036f4ab96",
+    "cases/K2/mask.png": "aa37fed7aca512f54cec59c237066f3132b477b687db6c1c7baef4bb6e727e1d",
+    "cases/K2/options.json": "abfc7641734525cea0ac651dd01eeb559750b1461be5a3d62f6c47079bd3fa89",
+    "cases/K2/original.png": "08c0c36c66d450094bfd758f18e3d91e545647c230e9b1fff8a9775be5e94fb7",
+    "cases/K2/render.png": "84ef52b07669dda301f157328f1a56d68f099debb6b37c7829881c56475860ce",
+    "cases/K2/source-editable.png": "528f0503d40128d9936de526951ebea9183968ca0fe03affbf9b164a6d91449d",
+    "cases/K2/source-labels.npy": "0151f15c9e7079aa60388a8c93e8f241bb0c112fa7fbb9717d5c87e064d0e892",
+    "cases/K2/source-protected.png": "a7f6d559429ec513a95e9598c991f63fb2097ee1a9f63138e04875ce4576ce54",
+    "cases/K2/source-regions.json": "3469d62ba2aa95c27e4e9188e88f55affa9855f6753bf116a0c264af19699280",
+    "cases/K2/vector-editable.png": "89ba67770e9da44d63c8b4ae6bb8f3ea0f6bd8aade33da3123bf593a9765908b",
+    "cases/K2/vector-labels.npy": "3bd84c9b47245dca22cb6093dd13baa044586f490f93c5d6defe19d632313209",
+    "cases/K2/vector-protected.png": "d3036edd8103fcda14039213ccd563a4559a35645e5a633956b92c42e4afc6af",
+    "cases/K2/vector-regions.json": "76daa05ee9bab798602cdfabae5df9e3ae92076274faedcb5ad3856e2acc0b8a"
+  },
+  "images": {
+    "mask.png": {
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "L",
+      "sha256": "aa37fed7aca512f54cec59c237066f3132b477b687db6c1c7baef4bb6e727e1d",
+      "nonzero_pixels": 1404970,
+      "nonzero_bbox_xyxy": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "unique_values": [
+        0,
+        255
+      ]
+    },
+    "original.png": {
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB",
+      "sha256": "08c0c36c66d450094bfd758f18e3d91e545647c230e9b1fff8a9775be5e94fb7",
+      "top_colors": [
+        {
+          "rgb": [
+            254,
+            254,
+            254
+          ],
+          "count": 533007
+        },
+        {
+          "rgb": [
+            254,
+            254,
+            253
+          ],
+          "count": 200501
+        },
+        {
+          "rgb": [
+            253,
+            253,
+            253
+          ],
+          "count": 182461
+        },
+        {
+          "rgb": [
+            255,
+            255,
+            254
+          ],
+          "count": 62775
+        },
+        {
+          "rgb": [
+            253,
+            253,
+            254
+          ],
+          "count": 60642
+        },
+        {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "count": 51459
+        },
+        {
+          "rgb": [
+            254,
+            253,
+            253
+          ],
+          "count": 43858
+        },
+        {
+          "rgb": [
+            254,
+            253,
+            254
+          ],
+          "count": 29200
+        },
+        {
+          "rgb": [
+            255,
+            254,
+            254
+          ],
+          "count": 23676
+        },
+        {
+          "rgb": [
+            253,
+            254,
+            254
+          ],
+          "count": 21539
+        },
+        {
+          "rgb": [
+            253,
+            254,
+            253
+          ],
+          "count": 19526
+        },
+        {
+          "rgb": [
+            254,
+            255,
+            254
+          ],
+          "count": 16135
+        }
+      ],
+      "magenta_diagnostic_predicate": "R-G>40 and B-G>40",
+      "ink_bbox_xyxy": [
+        40,
+        14,
+        1153,
+        1235
+      ],
+      "margins_px": [
+        40,
+        14,
+        101,
+        19
+      ],
+      "exact_white_pixels": 51459,
+      "exact_magenta_pixels": 0,
+      "ink_pixels": 162062,
+      "ink_core_G_lt_80_count": 139939,
+      "ink_core_G_lt_80_top_colors": [
+        {
+          "rgb": [
+            253,
+            2,
+            230
+          ],
+          "count": 315
+        },
+        {
+          "rgb": [
+            253,
+            2,
+            231
+          ],
+          "count": 314
+        },
+        {
+          "rgb": [
+            253,
+            3,
+            230
+          ],
+          "count": 284
+        },
+        {
+          "rgb": [
+            253,
+            3,
+            231
+          ],
+          "count": 284
+        },
+        {
+          "rgb": [
+            253,
+            4,
+            231
+          ],
+          "count": 280
+        },
+        {
+          "rgb": [
+            253,
+            2,
+            232
+          ],
+          "count": 275
+        },
+        {
+          "rgb": [
+            252,
+            2,
+            230
+          ],
+          "count": 275
+        },
+        {
+          "rgb": [
+            252,
+            2,
+            229
+          ],
+          "count": 273
+        }
+      ]
+    },
+    "render.png": {
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "sha256": "84ef52b07669dda301f157328f1a56d68f099debb6b37c7829881c56475860ce",
+      "alpha_minmax": [
+        255,
+        255
+      ]
+    },
+    "source-editable.png": {
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "L",
+      "sha256": "528f0503d40128d9936de526951ebea9183968ca0fe03affbf9b164a6d91449d",
+      "nonzero_pixels": 1058413,
+      "nonzero_bbox_xyxy": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "unique_values": [
+        0,
+        255
+      ]
+    },
+    "source-protected.png": {
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "L",
+      "sha256": "a7f6d559429ec513a95e9598c991f63fb2097ee1a9f63138e04875ce4576ce54",
+      "nonzero_pixels": 1345053,
+      "nonzero_bbox_xyxy": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "unique_values": [
+        0,
+        255
+      ]
+    },
+    "vector-editable.png": {
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "L",
+      "sha256": "89ba67770e9da44d63c8b4ae6bb8f3ea0f6bd8aade33da3123bf593a9765908b",
+      "nonzero_pixels": 1009383,
+      "nonzero_bbox_xyxy": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "unique_values": [
+        0,
+        255
+      ]
+    },
+    "vector-protected.png": {
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "L",
+      "sha256": "d3036edd8103fcda14039213ccd563a4559a35645e5a633956b92c42e4afc6af",
+      "nonzero_pixels": 1411030,
+      "nonzero_bbox_xyxy": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "unique_values": [
+        0,
+        255
+      ]
+    }
+  },
+  "inspections": [
+    {
+      "file": "K2-600-original.png",
+      "source": "cases\\K2\\original.png",
+      "source_sha256": "08c0c36c66d450094bfd758f18e3d91e545647c230e9b1fff8a9775be5e94fb7",
+      "box_xywh": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "scale": 0.4784688995215311,
+      "resampling": "LANCZOS",
+      "operation": "resize only",
+      "visually_viewed": false
+    },
+    {
+      "file": "K2-600-mask.png",
+      "source": "cases\\K2\\mask.png",
+      "source_sha256": "aa37fed7aca512f54cec59c237066f3132b477b687db6c1c7baef4bb6e727e1d",
+      "box_xywh": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "scale": 0.4784688995215311,
+      "resampling": "LANCZOS",
+      "operation": "resize only",
+      "visually_viewed": false
+    },
+    {
+      "file": "K2-600-render.png",
+      "source": "cases\\K2\\render.png",
+      "source_sha256": "84ef52b07669dda301f157328f1a56d68f099debb6b37c7829881c56475860ce",
+      "box_xywh": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "scale": 0.4784688995215311,
+      "resampling": "LANCZOS",
+      "operation": "resize only",
+      "visually_viewed": false
+    },
+    {
+      "file": "K2-eyes-triptych-2x.png",
+      "sources": [
+        "cases/K2/original.png",
+        "cases/K2/mask.png",
+        "cases/K2/render.png"
+      ],
+      "source_sha256": [
+        "08c0c36c66d450094bfd758f18e3d91e545647c230e9b1fff8a9775be5e94fb7",
+        "aa37fed7aca512f54cec59c237066f3132b477b687db6c1c7baef4bb6e727e1d",
+        "84ef52b07669dda301f157328f1a56d68f099debb6b37c7829881c56475860ce"
+      ],
+      "box_xywh": [
+        790,
+        145,
+        245,
+        115
+      ],
+      "scale": 2,
+      "resampling": "NEAREST",
+      "panel_order": [
+        "original",
+        "archived real mask black ink on white",
+        "archived render alpha composited on white"
+      ],
+      "operation": "aligned crop, alpha display compositing, concatenate, nearest-neighbor enlargement",
+      "visually_viewed": false
+    },
+    {
+      "file": "K2-mouth-nose-triptych-2x.png",
+      "sources": [
+        "cases/K2/original.png",
+        "cases/K2/mask.png",
+        "cases/K2/render.png"
+      ],
+      "source_sha256": [
+        "08c0c36c66d450094bfd758f18e3d91e545647c230e9b1fff8a9775be5e94fb7",
+        "aa37fed7aca512f54cec59c237066f3132b477b687db6c1c7baef4bb6e727e1d",
+        "84ef52b07669dda301f157328f1a56d68f099debb6b37c7829881c56475860ce"
+      ],
+      "box_xywh": [
+        850,
+        235,
+        240,
+        340
+      ],
+      "scale": 2,
+      "resampling": "NEAREST",
+      "panel_order": [
+        "original",
+        "archived real mask black ink on white",
+        "archived render alpha composited on white"
+      ],
+      "operation": "aligned crop, alpha display compositing, concatenate, nearest-neighbor enlargement",
+      "visually_viewed": false
+    },
+    {
+      "file": "K2-mane-top-triptych-2x.png",
+      "sources": [
+        "cases/K2/original.png",
+        "cases/K2/mask.png",
+        "cases/K2/render.png"
+      ],
+      "source_sha256": [
+        "08c0c36c66d450094bfd758f18e3d91e545647c230e9b1fff8a9775be5e94fb7",
+        "aa37fed7aca512f54cec59c237066f3132b477b687db6c1c7baef4bb6e727e1d",
+        "84ef52b07669dda301f157328f1a56d68f099debb6b37c7829881c56475860ce"
+      ],
+      "box_xywh": [
+        570,
+        0,
+        490,
+        220
+      ],
+      "scale": 2,
+      "resampling": "NEAREST",
+      "panel_order": [
+        "original",
+        "archived real mask black ink on white",
+        "archived render alpha composited on white"
+      ],
+      "operation": "aligned crop, alpha display compositing, concatenate, nearest-neighbor enlargement",
+      "visually_viewed": false
+    },
+    {
+      "file": "K2-paws-triptych-2x.png",
+      "sources": [
+        "cases/K2/original.png",
+        "cases/K2/mask.png",
+        "cases/K2/render.png"
+      ],
+      "source_sha256": [
+        "08c0c36c66d450094bfd758f18e3d91e545647c230e9b1fff8a9775be5e94fb7",
+        "aa37fed7aca512f54cec59c237066f3132b477b687db6c1c7baef4bb6e727e1d",
+        "84ef52b07669dda301f157328f1a56d68f099debb6b37c7829881c56475860ce"
+      ],
+      "box_xywh": [
+        65,
+        1050,
+        1040,
+        204
+      ],
+      "scale": 2,
+      "resampling": "NEAREST",
+      "panel_order": [
+        "original",
+        "archived real mask black ink on white",
+        "archived render alpha composited on white"
+      ],
+      "operation": "aligned crop, alpha display compositing, concatenate, nearest-neighbor enlargement",
+      "visually_viewed": false
+    },
+    {
+      "file": "K2-tail-triptych-2x.png",
+      "sources": [
+        "cases/K2/original.png",
+        "cases/K2/mask.png",
+        "cases/K2/render.png"
+      ],
+      "source_sha256": [
+        "08c0c36c66d450094bfd758f18e3d91e545647c230e9b1fff8a9775be5e94fb7",
+        "aa37fed7aca512f54cec59c237066f3132b477b687db6c1c7baef4bb6e727e1d",
+        "84ef52b07669dda301f157328f1a56d68f099debb6b37c7829881c56475860ce"
+      ],
+      "box_xywh": [
+        20,
+        350,
+        240,
+        470
+      ],
+      "scale": 2,
+      "resampling": "NEAREST",
+      "panel_order": [
+        "original",
+        "archived real mask black ink on white",
+        "archived render alpha composited on white"
+      ],
+      "operation": "aligned crop, alpha display compositing, concatenate, nearest-neighbor enlargement",
+      "visually_viewed": false
+    }
+  ],
+  "svg": {
+    "root_attributes": {
+      "version": "1.1",
+      "width": "1254px",
+      "height": "1254px",
+      "viewBox": "0 0 1254 1254"
+    },
+    "element_counts": {
+      "svg": 1,
+      "path": 391
+    },
+    "first_path_attributes": [
+      {
+        "id": "stroke-0001",
+        "d": "M 40.686 494.593 L 52.909 477.121 L 58.722 478.387 C 61.905 478.093 64.518 475.642 67.563 474.668 C 70.478 473.737 73.475 472.965 76.52 472.657 C 81.204 472.183 86.002 472.13 90.643 472.929 C 93.653 473.447 96.563 474.548 99.337 475.826 C 101.935 477.022 104.442 478.479 106.689 480.248 C 115.958 487.55 122.531 497.834 131.533 505.463 C 134.986 508.39 138.699 511.048 142.638 513.28 C 147.043 515.776 151.672 517.985 156.521 519.444 L 179.545 523.318 C 181.719 524.024 184.151 524.674 185.687 526.366 C 186.418 527.171 186.669 528.341 186.85 529.413 C 187.132 531.094 186.929 532.836 186.69 534.524 C 186.259 537.57 185.375 540.545 184.408 543.465 C 183.233 547.009 181.786 550.469 180.148 553.824 C 177.98 558.261 175.394 562.485 172.804 566.69 C 163.204 582.28 151.916 596.797 142.459 612.474 C 139.058 618.111 135.893 623.897 132.986 629.804 C 129.965 635.939 127.19 642.205 124.718 648.582 C 122.164 655.17 119.839 661.86 117.952 668.67 C 116.316 674.576 115.007 680.581 114.018 686.629 C 113.05 692.543 112.257 698.511 112.068 704.5 C 111.879 710.487 112.067 716.518 112.887 722.452 C 113.74 728.618 115.076 734.762 117.13 740.639 C 119.052 746.137 121.558 751.471 124.625 756.422 C 127.369 760.852 130.626 765.003 134.284 768.716 C 138.272 772.765 142.727 776.413 147.531 779.451 C 151.83 782.171 156.517 784.298 161.294 786.048 C 165.88 787.728 170.645 788.993 175.469 789.748 C 180.762 790.577 186.161 790.749 191.517 790.638 L 213.5 788.5",
+        "fill": "none",
+        "stroke": "#000000",
+        "stroke-width": "9.792",
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round"
+      }
+    ]
+  },
+  "input_hash_check": {
+    "cases/K2/brief.md": true,
+    "cases/K2/drawing.svg": true,
+    "cases/K2/mask.png": true,
+    "cases/K2/options.json": true,
+    "cases/K2/original.png": true,
+    "cases/K2/render.png": true,
+    "cases/K2/source-editable.png": true,
+    "cases/K2/source-labels.npy": true,
+    "cases/K2/source-protected.png": true,
+    "cases/K2/source-regions.json": true,
+    "cases/K2/vector-editable.png": true,
+    "cases/K2/vector-labels.npy": true,
+    "cases/K2/vector-protected.png": true,
+    "cases/K2/vector-regions.json": true
+  },
+  "options": {
+    "threshold": null,
+    "stroke_color": null,
+    "stroke_width": null,
+    "simplify_tolerance": 0.65,
+    "max_pixels": 16000000,
+    "shadows": false,
+    "shadow_color": "#333333",
+    "shadow_spacing": 6.0,
+    "shadow_strength": 0.65,
+    "shadow_light_angle": 225.0,
+    "shadow_light_elevation": 45.0,
+    "shadows_only": false,
+    "pupils": "trace",
+    "layer": "strokes",
+    "color_count": 32,
+    "color_background": "auto",
+    "color_format": "svg",
+    "color_fill_under_ink": false,
+    "color_smooth": false,
+    "shadow_format": "svg",
+    "ink_mode": "magenta",
+    "outer_stroke_width": null,
+    "suppress_dark_texture": false,
+    "preprocessing": "none",
+    "min_path_length": 0.0,
+    "stroke_order": "proximity"
+  },
+  "source_maps": {
+    "labels_header": {
+      "descr": "<u4",
+      "fortran_order": false,
+      "shape": [
+        1254,
+        1254
+      ]
+    },
+    "label_values_count": 46,
+    "region_count": 60,
+    "polarity": "active=0 (black), verified against region JSON counts and source pixel samples",
+    "protected_editable_overlap_pixels": 0,
+    "protected_pixels": 227463,
+    "editable_pixels": 514103,
+    "region_document_keys": [
+      "regions",
+      "count",
+      "editable_pixels",
+      "protected_pixels",
+      "all_own_ink_protected",
+      "protected_editable_overlap",
+      "segmentation_hash"
+    ]
+  },
+  "vector_maps": {
+    "labels_header": {
+      "descr": "<u4",
+      "fortran_order": false,
+      "shape": [
+        1254,
+        1254
+      ]
+    },
+    "label_values_count": 39,
+    "region_count": 38,
+    "polarity": "active=0 (black), verified against region JSON counts and source pixel samples",
+    "protected_editable_overlap_pixels": 0,
+    "protected_pixels": 161486,
+    "editable_pixels": 563133,
+    "region_document_keys": [
+      "regions",
+      "count",
+      "editable_pixels",
+      "protected_pixels",
+      "all_own_ink_protected",
+      "protected_editable_overlap",
+      "segmentation_hash"
+    ]
+  },
+  "fresh_render": {
+    "status": "not executed successfully",
+    "error": "No module named 'cairosvg'"
+  }
+}

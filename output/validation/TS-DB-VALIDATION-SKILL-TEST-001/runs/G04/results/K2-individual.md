@@ -1,0 +1,19 @@
+﻿# Resultado individual K2 (registrado antes de comparar con K1)
+
+Skill validacion-boceto v0.1.0; brief K2 y contratos gráfico/basic/formato suministrados. 1254×1254, 1:1 exacto; juicio de uso a 600 px de alto.
+
+Conformidad gráfica: **NO CONFORME**. Original estático: **NO APTO para la entrega técnica que exige interiores pupilares blancos**, aunque el león y rugido son legibles a 600 px. Extracción estática archivada: **NO APTO para ese mismo alcance**, al conservar la pupila maciza del original; no se atribuye al motor. Perfil S completo: **NO VERIFICADO** para versión/reproducibilidad del procesamiento. C/A: **NO SOLICITADOS / NO VERIFICADOS**. Recomendación: **CORREGIR**.
+
+El león aparece completo, de pie, cuerpo de formas simples, gran melena, cola, cuatro patas y boca abierta, lengua y dientes delimitados. Expresión de rugido inequívoca. No se observa corte funcional. Márgenes RGB L/T/R/B 40/14/101/19 px; máscara real 39/14/101/19 (un píxel adicional débil a izquierda); objetivo no vinculante 63 px. Poco aire superior/inferior, observación menor.
+
+K2-F01: pupila próxima rellena, región de ojos (790,145,245,115), núcleo (869,215) RGB (254,1,233), source label 0 y protegido, sin interior blanco. CONFIRMADO, ORIGINAL, MAYOR en el requisito técnico de interior hueco: superficie requerida ausente; no significa pérdida de reconocibilidad o rugido. Regla obligatoria de pupilas huecas y ausencia de superficies sólidas incumplida por el mismo evento. No se duplica como dos daños. Máscara y render archivados mantienen la masa; la conectividad al párpado ya existe en fuente bajo el diagnóstico empleado, por lo que no se afirma fusión nueva de extracción. El ojo lejano presenta concentración pequeña de líneas, pero no se separa su pupila como segundo defecto confirmado.
+
+K2-N01: tinta/fondo no exactos, CONFIRMADO, ORIGINAL, NORMATIVO vinculante. Cero píxeles #FF00FF, 51,459 #FFFFFF; fondo dominante (254,254,254), núcleos frecuentes (253,2,230). No es solo antialiasing periférico. Sin daño de lectura significativo demostrado por esta desviación.
+
+K2-N02: bigotes y detalles de hocico más finos y afilados que los contornos exteriores, CONFIRMADO, ORIGINAL, NORMATIVO vinculante para basic. Continúan legibles; el contrato exige uniforme y no jerarquía avanzada.
+
+Cavidad bucal, lengua y diente superior tienen interiores claros distintos: muestras (984,367)/(949,445)/(946,340), source labels 31/33/30 y vector 20/22/19, editables sin protección de esos puntos. Nariz hueca (1009,252), source label18; no se observa cavidad bucal sólida ni desaparición de dientes. Cuerpo/pata próxima comparten source label43: comunicación observada compatible con líneas anatómicas abiertas; no se pidió independencia de color por pata, por lo que no se inventa defecto funcional. Cola y extremos se conservan. Se vieron originales y renders a 600 px y recortes comparativos de ojos, boca/nariz, melena superior, patas y cola.
+
+Protección source real: solapamiento protegido/editable 0; 0 de 162,062 píxeles de tinta diagnóstica expuestos/editables. Si se sustituyeran mapas source por vector sobre el original: 5,815 píxeles expuestos y 4,466 editables; riesgo de aplicación incorrecta de C, no fallo de pintura ejecutado. Los mapas vectoriales no sustituyen la fuente. Fragmentos/uniones de puntas del vector son irregularidades menores de lectura, sin desaparición esencial a 600 px; no se certifica orden, duración ni reproducción A.
+
+Hasta dos correcciones ordinarias recomendadas: (1) revisar rasgos faciales para contornear la pupila con centro blanco visible y separación suficiente, e igualar el grosor de bigotes/detalles de basic; (2) normalizar tinta y blancos contractuales manteniendo el original intacto. Revalidar cara/huecos a 600 px, color real y etapas de extracción afectadas. No se ejecutó ninguna corrección o generación. Reproducibilidad/versiones requieren evidencia adicional del procesamiento, no cambios de contrato.

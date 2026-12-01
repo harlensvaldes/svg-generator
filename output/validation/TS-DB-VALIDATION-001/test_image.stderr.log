@@ -1,0 +1,20 @@
+test_16_bit_grayscale_png_retains_dark_ink (test_image.ImagePreparationTests.test_16_bit_grayscale_png_retains_dark_ink) ... ok
+test_antialiasing_of_one_color_is_not_reported_as_multicolor (test_image.ImagePreparationTests.test_antialiasing_of_one_color_is_not_reported_as_multicolor) ... ok
+test_automatic_threshold_distinguishes_black_ink_from_dark_fill (test_image.ImagePreparationTests.test_automatic_threshold_distinguishes_black_ink_from_dark_fill) ... ok
+test_automatic_threshold_keeps_light_gray_ink_without_black (test_image.ImagePreparationTests.test_automatic_threshold_keeps_light_gray_ink_without_black) ... ok
+test_automatic_threshold_preserves_sparse_gray_details_with_black_lines (test_image.ImagePreparationTests.test_automatic_threshold_preserves_sparse_gray_details_with_black_lines) ... ok
+test_corrupt_blank_and_transparent_images_are_errors (test_image.ImagePreparationTests.test_corrupt_blank_and_transparent_images_are_errors) ... ok
+test_dark_fill_cleanup_excludes_gray_up_to_black_lines (test_image.ImagePreparationTests.test_dark_fill_cleanup_excludes_gray_up_to_black_lines) ... ok
+test_dark_fill_cleanup_keeps_border_and_separate_ink (test_image.ImagePreparationTests.test_dark_fill_cleanup_keeps_border_and_separate_ink) ... ok
+test_exif_orientation_is_applied (test_image.ImagePreparationTests.test_exif_orientation_is_applied) ... ok
+test_invalid_options_fail_before_processing (test_image.ImagePreparationTests.test_invalid_options_fail_before_processing) ... ok
+test_jpeg_is_decoded_without_treating_white_as_ink (test_image.ImagePreparationTests.test_jpeg_is_decoded_without_treating_white_as_ink) ... ok
+test_multiple_ink_colors_are_reported (test_image.ImagePreparationTests.test_multiple_ink_colors_are_reported) ... ok
+test_pixel_limit_is_enforced (test_image.ImagePreparationTests.test_pixel_limit_is_enforced) ... ok
+test_transparent_hidden_rgb_is_not_ink_and_color_is_preserved (test_image.ImagePreparationTests.test_transparent_hidden_rgb_is_not_ink_and_color_is_preserved) ... ok
+test_white_and_transparent_background_have_the_same_ink (test_image.ImagePreparationTests.test_white_and_transparent_background_have_the_same_ink) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.041s
+
+OK

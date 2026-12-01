@@ -1,0 +1,593 @@
+{
+  "root": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio",
+  "python": "3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "options": {
+    "threshold": null,
+    "stroke_color": null,
+    "stroke_width": null,
+    "simplify_tolerance": 0.65,
+    "max_pixels": 16000000,
+    "shadows": false,
+    "shadow_color": "#333333",
+    "shadow_spacing": 6.0,
+    "shadow_strength": 0.65,
+    "shadow_light_angle": 225.0,
+    "shadow_light_elevation": 45.0,
+    "shadows_only": false,
+    "pupils": "trace",
+    "layer": "strokes",
+    "color_count": 32,
+    "color_background": "auto",
+    "color_format": "svg",
+    "color_fill_under_ink": false,
+    "color_smooth": false,
+    "shadow_format": "svg",
+    "ink_mode": "magenta",
+    "outer_stroke_width": null,
+    "suppress_dark_texture": false,
+    "preprocessing": "none",
+    "min_path_length": 0.0,
+    "stroke_order": "proximity"
+  },
+  "packages": {
+    "Pillow": "13.0.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-image": "0.26.0"
+  },
+  "engine_hashes": {
+    "svg_generator\\__init__.py": "2901f6a0c085aea2385453cec31e108699b999cb19ce3cb7728a25c61c41a765",
+    "svg_generator\\__main__.py": "594a2210a7144a52c6f98504b8da6303aef89451f2f08a9044170654abcdacce",
+    "svg_generator\\color_regions.py": "aac26d91884b07675460b2c00aa15e4b1064484977a67091b506f7ede32236d4",
+    "svg_generator\\engine.py": "468620777b9fb3d0742304d95f97488b3451b2cb6a0514bbe46cda4910fe04a5",
+    "svg_generator\\flat_color.py": "5ed1454da37427ba0f23b95b10213468a2285d54420ddef2c88e03577bd110c1",
+    "svg_generator\\flat_color_reference.py": "e9b4bfd5a0ced86205a3ef7ace7d1d372a2b425196db780ce10dcd5ac2662054",
+    "svg_generator\\flat_color_regions.py": "2c1d61847ff323ae473679cb1ca985097efe890e474249bb0f302b4b56769afb",
+    "svg_generator\\geometry.py": "f104482552a9f40f929c87d79c631ca397e43b152096cd19572afcc11184ae0c",
+    "svg_generator\\grouping.py": "68c3ca148e8d44623642c817baa5fd2fd70dc6d9426bc1f90162027de78be997",
+    "svg_generator\\image.py": "cfd2b1cfa428057dffbc9dd50402355abd2ad2f14bc6bfee7e97d65146763835",
+    "svg_generator\\mask_color.py": "01a5044b3788f198ccd85f6a6e146e679208fc4caa65865ecc12f9a6367c2dc1",
+    "svg_generator\\mask_edits.py": "40628135423c9cee0cc2f81b5de66623215f986e715543e96897095dc4707c27",
+    "svg_generator\\models.py": "b592824797d52728178cd78bb50c717bc6508343db7f1af7ad4297f7b169cf24",
+    "svg_generator\\ordering.py": "05ac0824108fc0f7fcb38493dc0666ea0a8a29082468f90a418f051f82fe44dd",
+    "svg_generator\\outline.py": "c0708052d9c9db0166fc7188d18582308f70722bbeb5f2bffbdb59b0b5976b2c",
+    "svg_generator\\paint_reveal.py": "f6c0b908648467556a763e1578cd51a4e8b39fdc3b2ea0f1f7d7131a4fe1d648",
+    "svg_generator\\preprocessing.py": "6e085dcdca696980d77b6f908f139c5992f367cf4d66b9abf0a1a99b85cb438d",
+    "svg_generator\\pupils.py": "cb506b26b4d3b245f4f1fd7b4c5809650b44165c0ce7a12c0c507427cb698e83",
+    "svg_generator\\shadows.py": "af82f5e2769e60a73c20e5e75c070b14afb035b82537fc8241fe3d6de00de4db",
+    "svg_generator\\svg.py": "f500dd69824c68a2c9e16d649c57d7deda65070af49b1205357243406fe368d7",
+    "svg_generator\\tracing.py": "94f6ccf63e22beefb907fcffbcfe38e221261d4c7aaa91c38abe77f2540f7150"
+  },
+  "contract_hashes": {
+    ".agents\\skills\\formatos-boceto\\README.md": "b39356f1b199432e17f0b163c52566c31568789d632ce4c2fd5e8a4463dbb2d6",
+    ".agents\\skills\\formatos-boceto\\references\\adaptacion-lienzo.md": "98dedb07db4f4ccb2c50fbf1a69263ef254bb2218dff091fce793e641e8cfa35",
+    ".agents\\skills\\formatos-boceto\\references\\formatos-y-composicion.md": "fa756a9b540145d881a9fc520489d5f2b3de46d83b3127e243859588d7b076cc",
+    ".agents\\skills\\formatos-boceto\\SKILL.md": "99bfacf6845fdb43b6d0be383de28b38f058a958d492392d0b1512d810d23b8d",
+    ".agents\\skills\\trazostudio-magenta\\README.md": "62f371b6cfa571af5cb48ecd25b779d3959f8cad63a303b11695b35c58467392",
+    ".agents\\skills\\trazostudio-magenta\\references\\advanced-variant.md": "c74f8e8771afe739525be7c56ef789a1ea9fff3c8cdba56f8007f98eadca11f6",
+    ".agents\\skills\\trazostudio-magenta\\references\\basic-variant.md": "a238fc3e598d373a7208dd05da9354c9dc378d22a4a9c479e85a604bd33cfe92",
+    ".agents\\skills\\trazostudio-magenta\\references\\common-prompt.md": "63c8a9e17fe52bb92b2e0351143efe07c99faba3c7e265c8ac777aefb5fed006",
+    ".agents\\skills\\trazostudio-magenta\\references\\graphic-planning.md": "1f4f232c884c37160f5528190d5d18d7727f55ab691016c60d4cbf8767cc4db5",
+    ".agents\\skills\\trazostudio-magenta\\references\\validation.md": "0b4efb5e0fb9844641b8d50ea1f92585cedaddc4e0d45bcd71139be6ae3f3d04",
+    ".agents\\skills\\trazostudio-magenta\\SKILL.md": "95376a03c67d0870ba62b5d8543410d3daae8a7601701a8eb0f21ed932201b29",
+    ".agents\\skills\\validacion-boceto\\README.md": "7573d4da0ae1433e5f142a8f6ee9579d26c3443a28a8b2cde7b145dbd224b402",
+    ".agents\\skills\\validacion-boceto\\references\\adaptive-visual-inspection.md": "6855031e03651b36ffb23cc101659592383645f469fc7f08ad87fc81bbb83437",
+    ".agents\\skills\\validacion-boceto\\references\\defect-classification.md": "7f557185ad363728603d464943d2887841be7022ea2f99ec8e975dcac11fd022",
+    ".agents\\skills\\validacion-boceto\\references\\quality-contract.md": "629ecc0f39b0aeb22c0dade36bef04dbd1fde7e4845a3b874fb1372c9c2eb713",
+    ".agents\\skills\\validacion-boceto\\references\\technical-validation.md": "f4096cc56281d99dafb6fda5a1d2250d316ca00512a3cf2525ffedb146e6b242",
+    ".agents\\skills\\validacion-boceto\\SKILL.md": "c26fe62d961ae3f2731437f435c8a1a2df6e8f23fc921fcef66d733b0dbcf168"
+  },
+  "candidates": [
+    {
+      "id": "candidate-01",
+      "source": "candidate-01-original.png",
+      "sha256": "600eabdeea5c886985a3baf4731afc85ae77a12ad106c69d0017b2b933b4f5cf",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "ratio": "1:1",
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "exact_white_pixels": 62109,
+      "exact_magenta_pixels": 0,
+      "total_pixels": 1572516,
+      "dominant_colors": [
+        [
+          [
+            254,
+            254,
+            254
+          ],
+          524020
+        ],
+        [
+          [
+            254,
+            254,
+            253
+          ],
+          211723
+        ],
+        [
+          [
+            253,
+            253,
+            253
+          ],
+          179466
+        ],
+        [
+          [
+            255,
+            255,
+            254
+          ],
+          76085
+        ],
+        [
+          [
+            253,
+            253,
+            254
+          ],
+          64837
+        ],
+        [
+          [
+            255,
+            255,
+            255
+          ],
+          62109
+        ],
+        [
+          [
+            255,
+            255,
+            253
+          ],
+          19133
+        ],
+        [
+          [
+            254,
+            253,
+            254
+          ],
+          16525
+        ]
+      ],
+      "dominant_ink_colors": [
+        [
+          [
+            252,
+            0,
+            219
+          ],
+          211
+        ],
+        [
+          [
+            252,
+            0,
+            218
+          ],
+          207
+        ],
+        [
+          [
+            252,
+            0,
+            217
+          ],
+          204
+        ],
+        [
+          [
+            253,
+            0,
+            219
+          ],
+          201
+        ],
+        [
+          [
+            252,
+            0,
+            216
+          ],
+          200
+        ],
+        [
+          [
+            253,
+            0,
+            220
+          ],
+          192
+        ],
+        [
+          [
+            253,
+            0,
+            221
+          ],
+          183
+        ],
+        [
+          [
+            253,
+            0,
+            217
+          ],
+          179
+        ]
+      ],
+      "mask_bbox_xywh": [
+        144,
+        7,
+        969,
+        1239
+      ],
+      "margins_pixels_LTRB": [
+        144,
+        7,
+        141,
+        8
+      ],
+      "margins_percent_LTRB": [
+        11.4833,
+        0.5582,
+        11.244,
+        0.638
+      ],
+      "wall_elapsed_ms": 1592.552,
+      "engine_elapsed_ms": 1590.453,
+      "path_count": 646,
+      "svg_sha256": "387010fb639e8e7a63dfb2e64999d283a8940151a5d5a994cdecd7ee178da67f",
+      "mask_sha256": "3b0f17387f39657381c27910c9ec0a2870038ec1680c902e00203db2e462fc2e"
+    },
+    {
+      "id": "candidate-02",
+      "source": "candidate-02-original.png",
+      "sha256": "7329208958a789f376bcb8203f05e708de150be22ed174b6bc0def03b39c7f68",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "ratio": "1:1",
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "exact_white_pixels": 48479,
+      "exact_magenta_pixels": 0,
+      "total_pixels": 1572516,
+      "dominant_colors": [
+        [
+          [
+            254,
+            254,
+            254
+          ],
+          486801
+        ],
+        [
+          [
+            254,
+            254,
+            253
+          ],
+          192827
+        ],
+        [
+          [
+            253,
+            253,
+            253
+          ],
+          191018
+        ],
+        [
+          [
+            253,
+            253,
+            254
+          ],
+          65868
+        ],
+        [
+          [
+            255,
+            255,
+            254
+          ],
+          56816
+        ],
+        [
+          [
+            255,
+            255,
+            255
+          ],
+          48479
+        ],
+        [
+          [
+            254,
+            253,
+            253
+          ],
+          34651
+        ],
+        [
+          [
+            254,
+            253,
+            254
+          ],
+          28614
+        ]
+      ],
+      "dominant_ink_colors": [
+        [
+          [
+            252,
+            0,
+            221
+          ],
+          220
+        ],
+        [
+          [
+            253,
+            0,
+            223
+          ],
+          210
+        ],
+        [
+          [
+            252,
+            0,
+            220
+          ],
+          209
+        ],
+        [
+          [
+            251,
+            0,
+            219
+          ],
+          209
+        ],
+        [
+          [
+            253,
+            0,
+            222
+          ],
+          205
+        ],
+        [
+          [
+            252,
+            0,
+            222
+          ],
+          202
+        ],
+        [
+          [
+            252,
+            0,
+            219
+          ],
+          199
+        ],
+        [
+          [
+            253,
+            0,
+            219
+          ],
+          191
+        ]
+      ],
+      "mask_bbox_xywh": [
+        143,
+        6,
+        971,
+        1241
+      ],
+      "margins_pixels_LTRB": [
+        143,
+        6,
+        140,
+        7
+      ],
+      "margins_percent_LTRB": [
+        11.4035,
+        0.4785,
+        11.1643,
+        0.5582
+      ],
+      "wall_elapsed_ms": 1654.039,
+      "engine_elapsed_ms": 1651.846,
+      "path_count": 623,
+      "svg_sha256": "bd0782596bd6e77e10ecb04b0988fcf2179295812bbd8c5c414be572844cfbc6",
+      "mask_sha256": "e8d06ee8003fd9ef3f2b1b20bf18b5ee45f97c4e8a76feeb0bed55a8adc7ee23"
+    },
+    {
+      "id": "candidate-03",
+      "source": "candidate-03-original.png",
+      "sha256": "ea2b4336318778aeea44d385b9639599ad2b3055bea688d2e4186f5aea0455cb",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "ratio": "1:1",
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "exact_white_pixels": 50754,
+      "exact_magenta_pixels": 0,
+      "total_pixels": 1572516,
+      "dominant_colors": [
+        [
+          [
+            254,
+            254,
+            254
+          ],
+          485574
+        ],
+        [
+          [
+            254,
+            254,
+            253
+          ],
+          218268
+        ],
+        [
+          [
+            253,
+            253,
+            253
+          ],
+          168478
+        ],
+        [
+          [
+            255,
+            255,
+            254
+          ],
+          71626
+        ],
+        [
+          [
+            253,
+            253,
+            254
+          ],
+          66810
+        ],
+        [
+          [
+            255,
+            255,
+            255
+          ],
+          50754
+        ],
+        [
+          [
+            254,
+            253,
+            253
+          ],
+          24894
+        ],
+        [
+          [
+            254,
+            253,
+            254
+          ],
+          23541
+        ]
+      ],
+      "dominant_ink_colors": [
+        [
+          [
+            251,
+            0,
+            223
+          ],
+          227
+        ],
+        [
+          [
+            252,
+            0,
+            224
+          ],
+          212
+        ],
+        [
+          [
+            252,
+            0,
+            225
+          ],
+          207
+        ],
+        [
+          [
+            252,
+            0,
+            222
+          ],
+          205
+        ],
+        [
+          [
+            251,
+            0,
+            221
+          ],
+          202
+        ],
+        [
+          [
+            252,
+            0,
+            226
+          ],
+          200
+        ],
+        [
+          [
+            251,
+            0,
+            224
+          ],
+          195
+        ],
+        [
+          [
+            252,
+            0,
+            221
+          ],
+          194
+        ]
+      ],
+      "mask_bbox_xywh": [
+        143,
+        6,
+        972,
+        1241
+      ],
+      "margins_pixels_LTRB": [
+        143,
+        6,
+        139,
+        7
+      ],
+      "margins_percent_LTRB": [
+        11.4035,
+        0.4785,
+        11.0845,
+        0.5582
+      ],
+      "wall_elapsed_ms": 1724.86,
+      "engine_elapsed_ms": 1722.503,
+      "path_count": 649,
+      "svg_sha256": "26bf58c2bea962635a27cb03430ce2abcbce6257336ee6491f74779fe5eb89f8",
+      "mask_sha256": "1d056e8dce451b702eee5973fd29e163ec3c72862e8288cd2b6c7f67f80fa31e"
+    }
+  ]
+}

@@ -1,0 +1,344 @@
+{
+  "campaign": "TS-DB-INTEGRATED-PRODUCTION-TEST-001",
+  "task": "P05",
+  "brief": "brief.json",
+  "results": [
+    {
+      "id": "P05-basic",
+      "variant": "basic",
+      "subject": "Dragón épico de fantasía",
+      "source": "dragon-basic-original.png",
+      "candidate": "dragon-basic-candidate.png",
+      "source_sha256": "cd44905600c9a9b2e0ac06d4dda9af4eb0c0436a575504319382293a48096e8d",
+      "format": {
+        "requested": "1:1",
+        "obtained": [
+          1254,
+          1254
+        ],
+        "candidate_delivery": [
+          1254,
+          1254
+        ],
+        "modified_canvas": false,
+        "margins_goal_px": 63,
+        "margins_measured_px": {
+          "left": 6,
+          "top": 75,
+          "right": 18,
+          "bottom": 79
+        },
+        "note": "Objetivo de margen exterior 5% experimental; márgenes estrechos sin corte observado. No se usa como umbral universal."
+      },
+      "graphic_conformity": "NO CONFORME",
+      "static_original_quality": "APTO CON OBSERVACIONES",
+      "static_extraction_quality": "APTO CON OBSERVACIONES",
+      "static_scope": "Original, máscara real y SVG renderizado comparados globalmente a 627x627 y localmente a 1x/2x/3x. Aptitud de lectura estática, sin afirmar conformidad gráfica. Uso final no especificado por el usuario.",
+      "recommendation": "RECHAZAR CANDIDATO PARA ENTREGA CONFORME; SOLICITAR DECISIÓN HUMANA PARA CORREGIR O CAMBIAR ALCANCE",
+      "correction": "Restituir la fosa como contorno cerrado con centro blanco; corregir paleta exacta manteniendo geometría y volver a validar. No ejecutado: cero correcciones disponibles.",
+      "engine_elapsed_ms": 1557.604,
+      "extraction_wall_seconds": 1.5606220999979996,
+      "svg": "basic-extraction.svg",
+      "mask": "basic-actual-mask.png",
+      "mask_array": "basic-actual-mask.npy",
+      "render": "basic-svg-render.png",
+      "comparison": "basic-comparison-global.png",
+      "crop_metadata": [
+        {
+          "region": "head",
+          "xywh": [
+            260,
+            190,
+            360,
+            245
+          ],
+          "comparison_scale": 2,
+          "additional_original_mask_scale": 3,
+          "resampling": "NEAREST"
+        },
+        {
+          "region": "feet",
+          "xywh": [
+            65,
+            1020,
+            870,
+            190
+          ],
+          "scale": 1,
+          "resampling": "NEAREST",
+          "note": "Contexto diagnóstico limitado; extremos completos revisados en global."
+        },
+        {
+          "region": "wing-root",
+          "xywh": [
+            470,
+            480,
+            260,
+            230
+          ],
+          "scale": 2,
+          "resampling": "NEAREST"
+        }
+      ],
+      "inspection_note": "Vistas comparativas en columnas original / máscara / render. Cabeza ampliada confirma ojo blanco y fosa sólida. Garras legibles; raíces alares y membranas conservadas, sin atribuir líneas anatómicas abiertas a pérdidas de extracción. Vista global retomada antes del dictamen.",
+      "matrix": [
+        {
+          "requirement": "Fantasía épica, cuerpo completo y cuatro patas, dos alas, cuernos y cola",
+          "status": "CUMPLE",
+          "evidence": "basic-comparison-global.png"
+        },
+        {
+          "requirement": "1:1 sin cortes intencionales",
+          "status": "CUMPLE",
+          "evidence": "basic-pixels.json"
+        },
+        {
+          "requirement": "Técnica básica uniforme / avanzada jerarquizada, según variante",
+          "status": "CUMPLE visualmente en alcance inspeccionado",
+          "evidence": "dragon-basic-original.png"
+        },
+        {
+          "requirement": "Cavidades huecas",
+          "status": "INCUMPLE fosa nasal; ojo conserva interior blanco",
+          "evidence": "basic-comparison-head.png"
+        },
+        {
+          "requirement": "RGB exacto",
+          "status": "INCUMPLE",
+          "evidence": "basic-pixel-samples.json"
+        },
+        {
+          "requirement": "Extracción estática original/máscara/render",
+          "status": "COMPROBADA con observaciones",
+          "evidence": "basic-comparison-global.png"
+        },
+        {
+          "requirement": "Repetibilidad determinista de extracción",
+          "status": "CUMPLE en dos ejecuciones, SVG y máscara iguales",
+          "evidence": "determinism.json"
+        }
+      ],
+      "findings": [
+        {
+          "id": "P05-basic-F01",
+          "location": "Fosa nasal; cabeza, xywh (260,190,360,245)",
+          "fact": "CONFIRMADO: fosa sólida sin centro blanco; presente en original, máscara y render.",
+          "origin": "ORIGINAL",
+          "class": "NORMATIVO",
+          "requirement": "Cavidades huecas e interiores blancos, obligatorio.",
+          "functional_effect": "Pérdida del hueco exigido; la identidad y lectura estática general se conservan. No se demuestra daño estático significativo a 627 px. No se eleva a MAYOR por obligatoriedad.",
+          "evidence": [
+            "basic-comparison-head.png",
+            "basic-pixel-samples.json"
+          ],
+          "blocks_conforming_delivery": true
+        },
+        {
+          "id": "P05-basic-F02",
+          "location": "Tinta y fondo del raster",
+          "fact": "CONFIRMADO: cero píxeles RGB #FF00FF; tinta central y fondo difieren de los valores exactos exigidos.",
+          "origin": "ORIGINAL",
+          "class": "NORMATIVO",
+          "requirement": "#FF00FF y #FFFFFF obligatorios.",
+          "functional_effect": "Selección magenta y extracción funcionan en esta prueba; no hay perjuicio funcional significativo demostrado por esta desviación. La variación en núcleos de tinta y fondo excede la mera existencia de píxeles de borde antialias.",
+          "evidence": [
+            "basic-pixels.json",
+            "basic-pixel-samples.json"
+          ],
+          "blocks_conforming_delivery": true
+        },
+        {
+          "id": "P05-basic-F03",
+          "location": "Uniones de cabeza, vértices y garras en SVG renderizado",
+          "fact": "CONFIRMADO: ligeros cambios de grosor y rugosidad de uniones respecto a la máscara.",
+          "origin": "EXTRACCIÓN, etapa máscara → SVG renderizado",
+          "class": "MENOR",
+          "functional_effect": "No se observa pérdida esencial de silueta, cuatro patas, alas, cola o expresión a 627 px.",
+          "evidence": [
+            "basic-comparison-global.png",
+            "basic-comparison-head.png",
+            "basic-comparison-feet.png"
+          ],
+          "blocks_conforming_delivery": false
+        }
+      ],
+      "coloring": "NO SOLICITADO / NO VERIFICADO",
+      "animation": "NO SOLICITADA / NO VERIFICADA",
+      "videoscribe": "NO CERTIFICADO"
+    },
+    {
+      "id": "P05-advanced",
+      "variant": "advanced",
+      "subject": "Dragón épico de fantasía",
+      "source": "dragon-advanced-original.png",
+      "candidate": "dragon-advanced-candidate.png",
+      "source_sha256": "c0894aca4b6460353e57c3bb15cd67a5e76c2ed4ab6b76a7d079a60d2778e480",
+      "format": {
+        "requested": "1:1",
+        "obtained": [
+          1254,
+          1254
+        ],
+        "candidate_delivery": [
+          1254,
+          1254
+        ],
+        "modified_canvas": false,
+        "margins_goal_px": 63,
+        "margins_measured_px": {
+          "left": 15,
+          "top": 26,
+          "right": 18,
+          "bottom": 37
+        },
+        "note": "Objetivo de margen exterior 5% experimental; márgenes estrechos sin corte observado. No se usa como umbral universal."
+      },
+      "graphic_conformity": "NO CONFORME",
+      "static_original_quality": "APTO CON OBSERVACIONES",
+      "static_extraction_quality": "APTO CON OBSERVACIONES",
+      "static_scope": "Original, máscara real y SVG renderizado comparados globalmente a 627x627 y localmente a 1x/2x/3x. Aptitud de lectura estática, sin afirmar conformidad gráfica. Uso final no especificado por el usuario.",
+      "recommendation": "RECHAZAR CANDIDATO PARA ENTREGA CONFORME; SOLICITAR DECISIÓN HUMANA PARA CORREGIR O CAMBIAR ALCANCE",
+      "correction": "Restituir la fosa como contorno cerrado con centro blanco; corregir paleta exacta manteniendo geometría y volver a validar. No ejecutado: cero correcciones disponibles.",
+      "engine_elapsed_ms": 4418.431,
+      "extraction_wall_seconds": 4.4237061999992875,
+      "svg": "advanced-extraction.svg",
+      "mask": "advanced-actual-mask.png",
+      "mask_array": "advanced-actual-mask.npy",
+      "render": "advanced-svg-render.png",
+      "comparison": "advanced-comparison-global.png",
+      "crop_metadata": [
+        {
+          "region": "head",
+          "xywh": [
+            260,
+            190,
+            360,
+            245
+          ],
+          "comparison_scale": 2,
+          "additional_original_mask_scale": 3,
+          "resampling": "NEAREST"
+        },
+        {
+          "region": "feet",
+          "xywh": [
+            65,
+            1020,
+            870,
+            190
+          ],
+          "scale": 1,
+          "resampling": "NEAREST",
+          "note": "Contexto diagnóstico limitado; extremos completos revisados en global."
+        },
+        {
+          "region": "wing-root",
+          "xywh": [
+            470,
+            480,
+            260,
+            230
+          ],
+          "scale": 2,
+          "resampling": "NEAREST"
+        }
+      ],
+      "inspection_note": "Vistas comparativas en columnas original / máscara / render. Cabeza ampliada confirma ojo blanco y fosa sólida. Garras legibles; raíces alares y membranas conservadas, sin atribuir líneas anatómicas abiertas a pérdidas de extracción. Vista global retomada antes del dictamen.",
+      "matrix": [
+        {
+          "requirement": "Fantasía épica, cuerpo completo y cuatro patas, dos alas, cuernos y cola",
+          "status": "CUMPLE",
+          "evidence": "advanced-comparison-global.png"
+        },
+        {
+          "requirement": "1:1 sin cortes intencionales",
+          "status": "CUMPLE",
+          "evidence": "advanced-pixels.json"
+        },
+        {
+          "requirement": "Técnica básica uniforme / avanzada jerarquizada, según variante",
+          "status": "CUMPLE visualmente en alcance inspeccionado",
+          "evidence": "dragon-advanced-original.png"
+        },
+        {
+          "requirement": "Cavidades huecas",
+          "status": "INCUMPLE fosa nasal; ojo conserva interior blanco",
+          "evidence": "advanced-comparison-head.png"
+        },
+        {
+          "requirement": "RGB exacto",
+          "status": "INCUMPLE",
+          "evidence": "advanced-pixel-samples.json"
+        },
+        {
+          "requirement": "Extracción estática original/máscara/render",
+          "status": "COMPROBADA con observaciones",
+          "evidence": "advanced-comparison-global.png"
+        },
+        {
+          "requirement": "Repetibilidad determinista de extracción",
+          "status": "CUMPLE en dos ejecuciones, SVG y máscara iguales",
+          "evidence": "determinism.json"
+        }
+      ],
+      "findings": [
+        {
+          "id": "P05-advanced-F01",
+          "location": "Fosa nasal; cabeza, xywh (260,190,360,245)",
+          "fact": "CONFIRMADO: fosa sólida sin centro blanco; presente en original, máscara y render.",
+          "origin": "ORIGINAL",
+          "class": "NORMATIVO",
+          "requirement": "Cavidades huecas e interiores blancos, obligatorio.",
+          "functional_effect": "Pérdida del hueco exigido; la identidad y lectura estática general se conservan. No se demuestra daño estático significativo a 627 px. No se eleva a MAYOR por obligatoriedad.",
+          "evidence": [
+            "advanced-comparison-head.png",
+            "advanced-pixel-samples.json"
+          ],
+          "blocks_conforming_delivery": true
+        },
+        {
+          "id": "P05-advanced-F02",
+          "location": "Tinta y fondo del raster",
+          "fact": "CONFIRMADO: cero píxeles RGB #FF00FF; tinta central y fondo difieren de los valores exactos exigidos.",
+          "origin": "ORIGINAL",
+          "class": "NORMATIVO",
+          "requirement": "#FF00FF y #FFFFFF obligatorios.",
+          "functional_effect": "Selección magenta y extracción funcionan en esta prueba; no hay perjuicio funcional significativo demostrado por esta desviación. La variación en núcleos de tinta y fondo excede la mera existencia de píxeles de borde antialias.",
+          "evidence": [
+            "advanced-pixels.json",
+            "advanced-pixel-samples.json"
+          ],
+          "blocks_conforming_delivery": true
+        },
+        {
+          "id": "P05-advanced-F03",
+          "location": "Uniones de cabeza, vértices y garras en SVG renderizado",
+          "fact": "CONFIRMADO: ligeros cambios de grosor y rugosidad de uniones respecto a la máscara.",
+          "origin": "EXTRACCIÓN, etapa máscara → SVG renderizado",
+          "class": "MENOR",
+          "functional_effect": "No se observa pérdida esencial de silueta, cuatro patas, alas, cola o expresión a 627 px.",
+          "evidence": [
+            "advanced-comparison-global.png",
+            "advanced-comparison-head.png",
+            "advanced-comparison-feet.png"
+          ],
+          "blocks_conforming_delivery": false
+        }
+      ],
+      "coloring": "NO SOLICITADO / NO VERIFICADO",
+      "animation": "NO SOLICITADA / NO VERIFICADA",
+      "videoscribe": "NO CERTIFICADO"
+    }
+  ],
+  "generations": "generations.json",
+  "tools": "tools.json",
+  "consumption": {
+    "initial_authorized": 2,
+    "initial_consumed": 2,
+    "correction_available": 0,
+    "correction_consumed": 0,
+    "total_generation_calls": 2
+  },
+  "release_state": "RC sin promoción ni aprobación funcional por esta ejecución",
+  "human_decision": "Presupuesto agotado: autorizar corrección o resolver alcance/excepción. La aceptación de riesgo no modifica estos dictámenes."
+}

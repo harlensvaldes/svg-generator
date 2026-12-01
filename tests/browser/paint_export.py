@@ -7,7 +7,7 @@ import zipfile
 from xml.etree import ElementTree as ET
 from PIL import Image
 from playwright.sync_api import sync_playwright, expect
-from flat_color import confirm_regions, ensure_inspector, open_project, snapshot
+from flat_color import ensure_inspector, open_project, snapshot
 
 ROOT=Path(__file__).resolve().parents[2]
 parser=argparse.ArgumentParser(description=__doc__)
@@ -27,10 +27,9 @@ with sync_playwright() as p:
         ensure_inspector(page)
         saved=snapshot(page)
         assert saved['record']['appliedId'] is None
-        pending=sum(d['status'] not in ('confirmed','locked') for d in saved['record']['state']['decisions'].values())
         expect(page.locator('#download-paint-package')).to_be_disabled()
-        expect(page.locator('#paint-export-status')).to_contain_text(f'{pending} regiones por revisar')
-        print('UNAPPLIED_BLOCKED',pending,flush=True)
+        expect(page.locator('#paint-export-status')).to_contain_text('La propuesta está lista para aplicarse')
+        print('UNAPPLIED_BLOCKED',flush=True)
         page.locator('[data-fc="open"]').click()
     else:
         page.locator('#file-input').set_input_files(str(ROOT/'experiments/boceto-a-color/boceto.png'))
@@ -42,11 +41,17 @@ with sync_playwright() as p:
         ensure_inspector(page)
         page.locator('[data-fc="reference-file"]').set_input_files(str(ROOT/'experiments/boceto-a-color/boceto-color.png'))
         expect(page.locator('[data-fc="analyze"]')).to_be_enabled()
-        page.locator('[data-fc="analyze"]').click()
-        expect(page.locator('[data-fc="count"]')).to_contain_text('regiones por revisar')
+        with page.expect_response(lambda response: '/api/flat-color/analyze' in response.url) as analyzed, \
+             page.expect_response(lambda response: '/api/flat-color/render' in response.url) as rendered:
+            page.locator('[data-fc="analyze"]').click()
+        assert analyzed.value.ok
+        assert rendered.value.ok
+        expect(page.locator('[data-fc="count"]')).to_contain_text('regiones con señales de baja confianza')
         expect(page.locator('#download-paint-package')).to_be_disabled()
-    confirm_regions(page)
-    page.locator('[data-fc="apply"]').click()
+    if args.project:
+        with page.expect_response(lambda response: '/api/flat-color/render' in response.url) as rendered:
+            page.locator('[data-fc="apply"]').click()
+        assert rendered.value.ok
     expect(page.locator('#editor-pending')).to_contain_text('Color aplicado',timeout=60000)
     expect(page.locator('#download-paint-package')).to_be_disabled()
     page.locator('[data-fc="close"]').click()

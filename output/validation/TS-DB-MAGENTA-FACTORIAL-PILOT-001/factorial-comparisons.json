@@ -1,0 +1,638 @@
+{
+  "A": {
+    "cells": {
+      "C0-R0": {
+        "planned": 6,
+        "submitted": 6,
+        "available": 5,
+        "blocked": 1,
+        "c0_pass": 1,
+        "c1_pass": 1,
+        "functional_pass": 4,
+        "marks_admissible": 2,
+        "marks_inadmissible": 1,
+        "marks_indeterminate": 1,
+        "images_with_admissible_mark": 1
+      },
+      "C0-R1": {
+        "planned": 6,
+        "submitted": 6,
+        "available": 5,
+        "blocked": 1,
+        "c0_pass": 1,
+        "c1_pass": 1,
+        "functional_pass": 4,
+        "marks_admissible": 0,
+        "marks_inadmissible": 3,
+        "marks_indeterminate": 0,
+        "images_with_admissible_mark": 0
+      },
+      "C1-R0": {
+        "planned": 6,
+        "submitted": 6,
+        "available": 6,
+        "blocked": 0,
+        "c0_pass": 0,
+        "c1_pass": 0,
+        "functional_pass": 4,
+        "marks_admissible": 4,
+        "marks_inadmissible": 8,
+        "marks_indeterminate": 2,
+        "images_with_admissible_mark": 3
+      },
+      "C1-R1": {
+        "planned": 6,
+        "submitted": 6,
+        "available": 6,
+        "blocked": 0,
+        "c0_pass": 0,
+        "c1_pass": 0,
+        "functional_pass": 4,
+        "marks_admissible": 3,
+        "marks_inadmissible": 6,
+        "marks_indeterminate": 3,
+        "images_with_admissible_mark": 2
+      }
+    },
+    "contrasts_on_fixed_C1_graphic_rubric": {
+      "contract_R0": {
+        "paired_strata": 5,
+        "mean_difference_percentage_points": -20.0,
+        "paired_results": [
+          {
+            "subject": "LION",
+            "variant": "advanced",
+            "left": 0,
+            "right": 0
+          },
+          {
+            "subject": "DALMATIAN",
+            "variant": "basic",
+            "left": 0,
+            "right": 0
+          },
+          {
+            "subject": "DRUID",
+            "variant": "advanced",
+            "left": 0,
+            "right": 1
+          },
+          {
+            "subject": "DRUID",
+            "variant": "basic",
+            "left": 0,
+            "right": 0
+          },
+          {
+            "subject": "LION",
+            "variant": "basic",
+            "left": 0,
+            "right": 0
+          }
+        ]
+      },
+      "contract_R1": {
+        "paired_strata": 5,
+        "mean_difference_percentage_points": -20.0,
+        "paired_results": [
+          {
+            "subject": "LION",
+            "variant": "advanced",
+            "left": 0,
+            "right": 0
+          },
+          {
+            "subject": "DALMATIAN",
+            "variant": "basic",
+            "left": 0,
+            "right": 1
+          },
+          {
+            "subject": "DRUID",
+            "variant": "advanced",
+            "left": 0,
+            "right": 0
+          },
+          {
+            "subject": "DRUID",
+            "variant": "basic",
+            "left": 0,
+            "right": 0
+          },
+          {
+            "subject": "LION",
+            "variant": "basic",
+            "left": 0,
+            "right": 0
+          }
+        ]
+      },
+      "reference_C0": {
+        "paired_strata": 5,
+        "mean_difference_percentage_points": 0.0,
+        "paired_results": [
+          {
+            "subject": "LION",
+            "variant": "advanced",
+            "left": 0,
+            "right": 0
+          },
+          {
+            "subject": "DALMATIAN",
+            "variant": "basic",
+            "left": 1,
+            "right": 0
+          },
+          {
+            "subject": "DRUID",
+            "variant": "advanced",
+            "left": 0,
+            "right": 1
+          },
+          {
+            "subject": "DRUID",
+            "variant": "basic",
+            "left": 0,
+            "right": 0
+          },
+          {
+            "subject": "LION",
+            "variant": "basic",
+            "left": 0,
+            "right": 0
+          }
+        ]
+      },
+      "reference_C1": {
+        "paired_strata": 6,
+        "mean_difference_percentage_points": 0.0,
+        "paired_results": [
+          {
+            "subject": "LION",
+            "variant": "advanced",
+            "left": 0,
+            "right": 0
+          },
+          {
+            "subject": "DALMATIAN",
+            "variant": "basic",
+            "left": 0,
+            "right": 0
+          },
+          {
+            "subject": "DRUID",
+            "variant": "advanced",
+            "left": 0,
+            "right": 0
+          },
+          {
+            "subject": "DRUID",
+            "variant": "basic",
+            "left": 0,
+            "right": 0
+          },
+          {
+            "subject": "DALMATIAN",
+            "variant": "advanced",
+            "left": 0,
+            "right": 0
+          },
+          {
+            "subject": "LION",
+            "variant": "basic",
+            "left": 0,
+            "right": 0
+          }
+        ]
+      },
+      "interaction": {
+        "complete_strata": 5,
+        "difference_of_differences_percentage_points": 0.0
+      }
+    }
+  },
+  "B": {
+    "cells": {
+      "C0-R0": {
+        "planned": 6,
+        "submitted": 6,
+        "available": 5,
+        "blocked": 1,
+        "c0_pass": 2,
+        "c1_pass": 2,
+        "functional_pass": 5,
+        "marks_admissible": 2,
+        "marks_inadmissible": 1,
+        "marks_indeterminate": 1,
+        "images_with_admissible_mark": 1
+      },
+      "C0-R1": {
+        "planned": 6,
+        "submitted": 6,
+        "available": 5,
+        "blocked": 1,
+        "c0_pass": 2,
+        "c1_pass": 2,
+        "functional_pass": 5,
+        "marks_admissible": 0,
+        "marks_inadmissible": 3,
+        "marks_indeterminate": 0,
+        "images_with_admissible_mark": 0
+      },
+      "C1-R0": {
+        "planned": 6,
+        "submitted": 6,
+        "available": 6,
+        "blocked": 0,
+        "c0_pass": 0,
+        "c1_pass": 0,
+        "functional_pass": 5,
+        "marks_admissible": 3,
+        "marks_inadmissible": 10,
+        "marks_indeterminate": 2,
+        "images_with_admissible_mark": 2
+      },
+      "C1-R1": {
+        "planned": 6,
+        "submitted": 6,
+        "available": 6,
+        "blocked": 0,
+        "c0_pass": 0,
+        "c1_pass": 0,
+        "functional_pass": 5,
+        "marks_admissible": 2,
+        "marks_inadmissible": 9,
+        "marks_indeterminate": 1,
+        "images_with_admissible_mark": 1
+      }
+    },
+    "contrasts_on_fixed_C1_graphic_rubric": {
+      "contract_R0": {
+        "paired_strata": 5,
+        "mean_difference_percentage_points": -40.0,
+        "paired_results": [
+          {
+            "subject": "LION",
+            "variant": "advanced",
+            "left": 0,
+            "right": 0
+          },
+          {
+            "subject": "DALMATIAN",
+            "variant": "basic",
+            "left": 0,
+            "right": 1
+          },
+          {
+            "subject": "DRUID",
+            "variant": "advanced",
+            "left": 0,
+            "right": 1
+          },
+          {
+            "subject": "DRUID",
+            "variant": "basic",
+            "left": 0,
+            "right": 0
+          },
+          {
+            "subject": "LION",
+            "variant": "basic",
+            "left": 0,
+            "right": 0
+          }
+        ]
+      },
+      "contract_R1": {
+        "paired_strata": 5,
+        "mean_difference_percentage_points": -40.0,
+        "paired_results": [
+          {
+            "subject": "LION",
+            "variant": "advanced",
+            "left": 0,
+            "right": 0
+          },
+          {
+            "subject": "DALMATIAN",
+            "variant": "basic",
+            "left": 0,
+            "right": 1
+          },
+          {
+            "subject": "DRUID",
+            "variant": "advanced",
+            "left": 0,
+            "right": 0
+          },
+          {
+            "subject": "DRUID",
+            "variant": "basic",
+            "left": 0,
+            "right": 0
+          },
+          {
+            "subject": "LION",
+            "variant": "basic",
+            "left": 0,
+            "right": 1
+          }
+        ]
+      },
+      "reference_C0": {
+        "paired_strata": 5,
+        "mean_difference_percentage_points": 0.0,
+        "paired_results": [
+          {
+            "subject": "LION",
+            "variant": "advanced",
+            "left": 0,
+            "right": 0
+          },
+          {
+            "subject": "DALMATIAN",
+            "variant": "basic",
+            "left": 1,
+            "right": 1
+          },
+          {
+            "subject": "DRUID",
+            "variant": "advanced",
+            "left": 0,
+            "right": 1
+          },
+          {
+            "subject": "DRUID",
+            "variant": "basic",
+            "left": 0,
+            "right": 0
+          },
+          {
+            "subject": "LION",
+            "variant": "basic",
+            "left": 1,
+            "right": 0
+          }
+        ]
+      },
+      "reference_C1": {
+        "paired_strata": 6,
+        "mean_difference_percentage_points": 0.0,
+        "paired_results": [
+          {
+            "subject": "LION",
+            "variant": "advanced",
+            "left": 0,
+            "right": 0
+          },
+          {
+            "subject": "DALMATIAN",
+            "variant": "basic",
+            "left": 0,
+            "right": 0
+          },
+          {
+            "subject": "DRUID",
+            "variant": "advanced",
+            "left": 0,
+            "right": 0
+          },
+          {
+            "subject": "DRUID",
+            "variant": "basic",
+            "left": 0,
+            "right": 0
+          },
+          {
+            "subject": "DALMATIAN",
+            "variant": "advanced",
+            "left": 0,
+            "right": 0
+          },
+          {
+            "subject": "LION",
+            "variant": "basic",
+            "left": 0,
+            "right": 0
+          }
+        ]
+      },
+      "interaction": {
+        "complete_strata": 5,
+        "difference_of_differences_percentage_points": 0.0
+      }
+    }
+  },
+  "adjudicated": {
+    "cells": {
+      "C0-R0": {
+        "planned": 6,
+        "submitted": 6,
+        "available": 5,
+        "blocked": 1,
+        "c0_pass": 1,
+        "c1_pass": 1,
+        "functional_pass": 4,
+        "marks_admissible": 2,
+        "marks_inadmissible": 1,
+        "marks_indeterminate": 1,
+        "images_with_admissible_mark": 1
+      },
+      "C0-R1": {
+        "planned": 6,
+        "submitted": 6,
+        "available": 5,
+        "blocked": 1,
+        "c0_pass": 1,
+        "c1_pass": 1,
+        "functional_pass": 4,
+        "marks_admissible": 0,
+        "marks_inadmissible": 3,
+        "marks_indeterminate": 0,
+        "images_with_admissible_mark": 0
+      },
+      "C1-R0": {
+        "planned": 6,
+        "submitted": 6,
+        "available": 6,
+        "blocked": 0,
+        "c0_pass": 0,
+        "c1_pass": 0,
+        "functional_pass": 4,
+        "marks_admissible": 3,
+        "marks_inadmissible": 8,
+        "marks_indeterminate": 4,
+        "images_with_admissible_mark": 2
+      },
+      "C1-R1": {
+        "planned": 6,
+        "submitted": 6,
+        "available": 6,
+        "blocked": 0,
+        "c0_pass": 0,
+        "c1_pass": 0,
+        "functional_pass": 4,
+        "marks_admissible": 2,
+        "marks_inadmissible": 6,
+        "marks_indeterminate": 4,
+        "images_with_admissible_mark": 2
+      }
+    },
+    "contrasts_on_fixed_C1_graphic_rubric": {
+      "contract_R0": {
+        "paired_strata": 5,
+        "mean_difference_percentage_points": -20.0,
+        "paired_results": [
+          {
+            "subject": "LION",
+            "variant": "advanced",
+            "left": 0,
+            "right": 0
+          },
+          {
+            "subject": "DALMATIAN",
+            "variant": "basic",
+            "left": 0,
+            "right": 0
+          },
+          {
+            "subject": "DRUID",
+            "variant": "advanced",
+            "left": 0,
+            "right": 1
+          },
+          {
+            "subject": "DRUID",
+            "variant": "basic",
+            "left": 0,
+            "right": 0
+          },
+          {
+            "subject": "LION",
+            "variant": "basic",
+            "left": 0,
+            "right": 0
+          }
+        ]
+      },
+      "contract_R1": {
+        "paired_strata": 5,
+        "mean_difference_percentage_points": -20.0,
+        "paired_results": [
+          {
+            "subject": "LION",
+            "variant": "advanced",
+            "left": 0,
+            "right": 0
+          },
+          {
+            "subject": "DALMATIAN",
+            "variant": "basic",
+            "left": 0,
+            "right": 1
+          },
+          {
+            "subject": "DRUID",
+            "variant": "advanced",
+            "left": 0,
+            "right": 0
+          },
+          {
+            "subject": "DRUID",
+            "variant": "basic",
+            "left": 0,
+            "right": 0
+          },
+          {
+            "subject": "LION",
+            "variant": "basic",
+            "left": 0,
+            "right": 0
+          }
+        ]
+      },
+      "reference_C0": {
+        "paired_strata": 5,
+        "mean_difference_percentage_points": 0.0,
+        "paired_results": [
+          {
+            "subject": "LION",
+            "variant": "advanced",
+            "left": 0,
+            "right": 0
+          },
+          {
+            "subject": "DALMATIAN",
+            "variant": "basic",
+            "left": 1,
+            "right": 0
+          },
+          {
+            "subject": "DRUID",
+            "variant": "advanced",
+            "left": 0,
+            "right": 1
+          },
+          {
+            "subject": "DRUID",
+            "variant": "basic",
+            "left": 0,
+            "right": 0
+          },
+          {
+            "subject": "LION",
+            "variant": "basic",
+            "left": 0,
+            "right": 0
+          }
+        ]
+      },
+      "reference_C1": {
+        "paired_strata": 6,
+        "mean_difference_percentage_points": 0.0,
+        "paired_results": [
+          {
+            "subject": "LION",
+            "variant": "advanced",
+            "left": 0,
+            "right": 0
+          },
+          {
+            "subject": "DALMATIAN",
+            "variant": "basic",
+            "left": 0,
+            "right": 0
+          },
+          {
+            "subject": "DRUID",
+            "variant": "advanced",
+            "left": 0,
+            "right": 0
+          },
+          {
+            "subject": "DRUID",
+            "variant": "basic",
+            "left": 0,
+            "right": 0
+          },
+          {
+            "subject": "DALMATIAN",
+            "variant": "advanced",
+            "left": 0,
+            "right": 0
+          },
+          {
+            "subject": "LION",
+            "variant": "basic",
+            "left": 0,
+            "right": 0
+          }
+        ]
+      },
+      "interaction": {
+        "complete_strata": 5,
+        "difference_of_differences_percentage_points": 0.0
+      }
+    }
+  }
+}

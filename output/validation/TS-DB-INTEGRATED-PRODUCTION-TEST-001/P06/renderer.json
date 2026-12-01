@@ -1,0 +1,24 @@
+{
+  "args": [
+    "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "--headless=new",
+    "--disable-gpu",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--disable-background-networking",
+    "--hide-scrollbars",
+    "--force-device-scale-factor=1",
+    "--user-data-dir=C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\validation\\TS-DB-INTEGRATED-PRODUCTION-TEST-001\\P06\\renderer-profile",
+    "--window-size=941,1672",
+    "--run-all-compositor-stages-before-draw",
+    "--virtual-time-budget=2000",
+    "--screenshot=C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\validation\\TS-DB-INTEGRATED-PRODUCTION-TEST-001\\P06\\svg-render.png",
+    "file:///C:/0.-REPOSITORIOS-DESARROLLO/0003.%20EN%20DESARROLLO/trazoStudio/output/validation/TS-DB-INTEGRATED-PRODUCTION-TEST-001/P06/render.html"
+  ],
+  "returncode": 2147483651,
+  "stdout": "",
+  "stderr": "[36352:57024:1201/162804.487:ERROR:chrome\\installer\\util\\google_update_settings_win.cc:272] Failed opening key Software\\Google\\Update\\ClientStateMedium\\{8A69D345-D564-463c-AFF1-A69D9E530F96} to set usagestats; result: 5\n[36352:16380:1201/162804.602:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\n[36352:57024:1201/162804.602:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\validation\\TS-DB-INTEGRATED-PRODUCTION-TEST-001\\P06\\renderer-profile\\GPUPersistentCache\\DawnGraphiteCache\\NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX\", error: 0: Le processus ne peut pas acc\u00c3\u00a9der au fichier car ce fichier est utilis\u00c3\u00a9 par un autre processus. (0x20)\n[36352:16380:1201/162804.627:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\n[36352:16380:1201/162804.640:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\n[36352:57024:1201/162804.640:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\validation\\TS-DB-INTEGRATED-PRODUCTION-TEST-001\\P06\\renderer-profile\\GPUPersistentCache\\DawnGraphiteCache\\NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX\", error: 0: Le processus ne peut pas acc\u00c3\u00a9der au fichier car ce fichier est utilis\u00c3\u00a9 par un autre processus. (0x20)\n[36352:16380:1201/162804.653:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\n[36352:32912:1201/162804.662:ERROR:services\\device\\public\\cpp\\geolocation\\system_geolocation_source_win.cc:124] Failed to create IAppCapability: Acc\u00c3\u00a8s refus\u00c3\u00a9. (0x80070005)\n[36352:16380:1201/162804.664:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\n[36352:50304:1201/162804.665:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\validation\\TS-DB-INTEGRATED-PRODUCTION-TEST-001\\P06\\renderer-profile\\GPUPersistentCache\\DawnGraphiteCache\\NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX\", error: 0: Le processus ne peut pas acc\u00c3\u00a9der au fichier car ce fichier est utilis\u00c3\u00a9 par un autre processus. (0x20)\n[36352:16380:1201/162804.676:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\n[36352:16380:1201/162804.676:FATAL:content\\browser\\gpu\\gpu_data_manager_impl_private.cc:385] GPU process isn't usable. Goodbye.\n",
+  "elapsed_seconds": 1.095642800002679,
+  "version": "installed Chrome; binary hash recorded",
+  "binary_sha256": "7438b8758a49df9e4c414a252e100069cc9ef8571eff92741d38425e44ea31f8"
+}

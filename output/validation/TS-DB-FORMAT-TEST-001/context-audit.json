@@ -1,0 +1,135 @@
+[
+  {
+    "task": "/root/fb_portable",
+    "sessionId": "01a23107-e685-7153-ae1d-7d8e9e4986fd",
+    "sessionFile": "rollout-2026-12-01T10-55-31-01a23107-e685-7153-ae1d-7d8e9e4986fd.jsonl",
+    "role": "default",
+    "historyMode": "paginated",
+    "cwd": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio",
+    "finalSourceLine": 33,
+    "finalResponseSha256": "3b44dd8b33518771949629d0f006aad6057a6e46c7b22ab833b40941d1454e4d",
+    "toolCalls": [
+      {
+        "line": 14,
+        "name": "exec",
+        "input": "const r = await tools.exec_command({cmd:\"Get-Content -LiteralPath 'C:/0.-REPOSITORIOS-DESARROLLO/0003. EN DESARROLLO/trazoStudio/output/validation/TS-DB-FORMAT-TEST-001/prompt-portable.txt' -Raw -Encoding UTF8\",max_output_tokens:20000});text(r.output);\n"
+      },
+      {
+        "line": 19,
+        "name": "exec",
+        "input": "const r = await tools.exec_command({cmd:\"Get-Content -LiteralPath 'C:/Users/cvaldes/AppData/Local/Temp/TS-DB-FB-xCq44s/SKILL.md' -Raw -Encoding UTF8\",max_output_tokens:20000});text(r.output);\n"
+      },
+      {
+        "line": 24,
+        "name": "exec",
+        "input": "const rs = await Promise.allSettled([\"formatos-y-composicion.md\",\"adaptacion-lienzo.md\"].map(n=>tools.exec_command({cmd:\"Get-Content -LiteralPath 'C:/Users/cvaldes/AppData/Local/Temp/TS-DB-FB-xCq44s/references/\"+n+\"' -Raw -Encoding UTF8\",max_output_tokens:20000})));for(let i=0;i<rs.length;i++)text({file:[\"formatos-y-composicion.md\",\"adaptacion-lienzo.md\"][i],result:rs[i]});\n"
+      }
+    ],
+    "userMessageInventory": [
+      {
+        "line": 8,
+        "length": 2303,
+        "containsOriginalOwnerRequest": false
+      }
+    ],
+    "forbiddenFileMentions": [],
+    "parentRequestDetected": false,
+    "systemDeveloperContext": "General runtime instructions and available tool/skill catalogs remain; no verbatim privileged instructions exported."
+  },
+  {
+    "task": "/root/fb_repeat_2",
+    "sessionId": "01a23107-4443-7863-9cae-6d1c0319403a",
+    "sessionFile": "rollout-2026-12-01T10-54-49-01a23107-4443-7863-9cae-6d1c0319403a.jsonl",
+    "role": "default",
+    "historyMode": "paginated",
+    "cwd": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio",
+    "finalSourceLine": 27,
+    "finalResponseSha256": "7a0299d6b59d8996f5a57d878d34e099e63122b15fb2aa251a7c8688d66b3f3f",
+    "toolCalls": [
+      {
+        "line": 14,
+        "name": "exec",
+        "input": "const r=await tools.exec_command({cmd:\"Get-Content -LiteralPath 'C:/0.-REPOSITORIOS-DESARROLLO/0003. EN DESARROLLO/trazoStudio/output/validation/TS-DB-FORMAT-TEST-001/prompt-repeat-2.txt' -Raw -Encoding UTF8\",max_output_tokens:20000});text(r.output);\n"
+      },
+      {
+        "line": 19,
+        "name": "exec",
+        "input": "const r=await tools.exec_command({cmd:\"Get-Content -LiteralPath 'C:/0.-REPOSITORIOS-DESARROLLO/0003. EN DESARROLLO/trazoStudio/output/validation/TS-DB-FORMAT-TEST-001/skill-packet.md' -Raw -Encoding UTF8\",max_output_tokens:40000});text(r.output);\n"
+      }
+    ],
+    "userMessageInventory": [
+      {
+        "line": 8,
+        "length": 2303,
+        "containsOriginalOwnerRequest": false
+      }
+    ],
+    "forbiddenFileMentions": [],
+    "parentRequestDetected": false,
+    "systemDeveloperContext": "General runtime instructions and available tool/skill catalogs remain; no verbatim privileged instructions exported."
+  },
+  {
+    "task": "/root/fb_repeat_1",
+    "sessionId": "01a23107-25fe-7051-ad03-880f26560281",
+    "sessionFile": "rollout-2026-12-01T10-54-42-01a23107-25fe-7051-ad03-880f26560281.jsonl",
+    "role": "default",
+    "historyMode": "paginated",
+    "cwd": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio",
+    "finalSourceLine": 27,
+    "finalResponseSha256": "6eb0d6fad303b431a9523a1d7bae19e9ffe15f6b9aae151c6d7a20f99bb98a7a",
+    "toolCalls": [
+      {
+        "line": 14,
+        "name": "exec",
+        "input": "const r = await tools.exec_command({cmd:\"Get-Content -LiteralPath 'C:/0.-REPOSITORIOS-DESARROLLO/0003. EN DESARROLLO/trazoStudio/output/validation/TS-DB-FORMAT-TEST-001/prompt-repeat-1.txt' -Raw -Encoding UTF8\",max_output_tokens:20000});text(r.output);\n"
+      },
+      {
+        "line": 19,
+        "name": "exec",
+        "input": "const r = await tools.exec_command({cmd:\"Get-Content -LiteralPath 'C:/0.-REPOSITORIOS-DESARROLLO/0003. EN DESARROLLO/trazoStudio/output/validation/TS-DB-FORMAT-TEST-001/skill-packet.md' -Raw -Encoding UTF8\",max_output_tokens:30000});text(r.output);\n"
+      }
+    ],
+    "userMessageInventory": [
+      {
+        "line": 8,
+        "length": 2303,
+        "containsOriginalOwnerRequest": false
+      }
+    ],
+    "forbiddenFileMentions": [],
+    "parentRequestDetected": false,
+    "systemDeveloperContext": "General runtime instructions and available tool/skill catalogs remain; no verbatim privileged instructions exported."
+  },
+  {
+    "task": "/root/fb_main",
+    "sessionId": "01a23106-f047-7772-aa51-2a790302fedf",
+    "sessionFile": "rollout-2026-12-01T10-54-28-01a23106-f047-7772-aa51-2a790302fedf.jsonl",
+    "role": "default",
+    "historyMode": "paginated",
+    "cwd": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio",
+    "finalSourceLine": 29,
+    "finalResponseSha256": "a5abb12f930776309711d60d6cb70d61a1a824995a269672e688adbd13c77f1c",
+    "toolCalls": [
+      {
+        "line": 14,
+        "name": "exec",
+        "input": "const r = await tools.exec_command({cmd:\"Get-Content -LiteralPath 'C:/0.-REPOSITORIOS-DESARROLLO/0003. EN DESARROLLO/trazoStudio/output/validation/TS-DB-FORMAT-TEST-001/prompt-main.txt' -Raw -Encoding UTF8\",max_output_tokens:20000});text(r.output);\n"
+      },
+      {
+        "line": 21,
+        "name": "exec",
+        "input": "const r = await tools.exec_command({cmd:\"Get-Content -LiteralPath 'C:/0.-REPOSITORIOS-DESARROLLO/0003. EN DESARROLLO/trazoStudio/output/validation/TS-DB-FORMAT-TEST-001/skill-packet.md' -Raw -Encoding UTF8\",max_output_tokens:30000});text(r.output);\n"
+      }
+    ],
+    "userMessageInventory": [
+      {
+        "line": 8,
+        "length": 2303,
+        "containsOriginalOwnerRequest": false
+      }
+    ],
+    "forbiddenFileMentions": [],
+    "parentRequestDetected": false,
+    "systemDeveloperContext": "General runtime instructions and available tool/skill catalogs remain; no verbatim privileged instructions exported."
+  }
+]

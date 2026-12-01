@@ -8,22 +8,26 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 from skimage.registration import phase_cross_correlation
+from skimage.registration import optical_flow_tvl1
+from skimage.color import rgb2lab
+from skimage.transform import resize
 
 from .flat_color_regions import MAX_BYTES, MAX_PIXELS, RegionMap
 from .image import decode_rgba, magenta_ink_mask
 
-ALGORITHM_VERSION = 'flat-reference-v2'
+ALGORITHM_VERSION = 'flat-reference-v3'
 ALGORITHM_CONFIG = {
     'connectivity': 4, 'white_minimum': 240, 'white_channel_range': 8,
-    'protection': 'R > G and B > G', 'interior_distance': 3,
+    'protection': 'magenta except isolated near-white low-chroma noise beyond two pixels from ink', 'interior_distance': 3,
     'minimum_samples': 16, 'minimum_coverage': .80, 'minimum_dominance': .65,
     'minimum_margin': .20, 'minimum_edge_support': .70, 'edge_distance': 8,
     'dark_luminance': 48, 'dark_boundary_distance': 4,
     'dark_exclusion': 'heuristic; extensive black interiors are retained',
-    'palette_method': 'median-cut; no dithering; row-major reference pixels',
+    'palette_method': 'median filter; 64-color median-cut; deterministic Lab merging, bounded by palette size',
     'palette_tie': 'RGB lexicographic', 'barrier_distance': 'four-connected shortest path; region ID tie',
     'registration_tie': 'least abs(log(scale)) + abs(tx)/width + abs(ty)/height, then lexicographic',
     'sampling': 'nearest neighbor; sketch topology is unchanged',
+    'local_registration': 'bounded TV-L1 on downsampled distance maps; retain only if symmetric distance improves',
 }
 
 
@@ -110,6 +114,11 @@ def _registration(sketch_ink, reference_edges, manual):
     if abs((rw/rh)/(width/height)-1) <= .02:
         scale = min(width/rw,height/rh)
         if .25 <= scale <= 4: candidates.append((scale,(width-rw*scale)/2,(height-rh*scale)/2))
+    seeds = list(candidates)
+    for scale,tx,ty in seeds:
+        for factor in (.9, 1.1):
+            s = scale * factor
+            if .25 <= s <= 4: candidates.append((s, tx + (width-rw*s)/2 - (width-rw*scale)/2, ty + (height-rh*s)/2 - (height-rh*scale)/2))
     for scale,tx,ty in list(candidates):
         warped = _warp(reference_edges.astype(np.uint8),scale,tx,ty,(height,width)).astype(bool)
         if warped.any() and sketch_ink.any():
@@ -121,21 +130,79 @@ def _registration(sketch_ink, reference_edges, manual):
     return transform, score
 
 
+def _local_coordinates(ink, edges):
+    """Estimate a small inverse warp; reject it unless edge distances improve."""
+    if not ink.any() or not edges.any(): return None
+    h, w = ink.shape
+    factor = min(1., 384 / max(h, w))
+    shape = (max(8, round(h*factor)), max(8, round(w*factor)))
+    def field(mask):
+        distance = np.minimum(ndimage.distance_transform_edt(~mask), 16).astype(np.float32) / 16
+        return resize(distance, shape, preserve_range=True, anti_aliasing=True).astype(np.float32)
+    fixed, moving = field(ink), field(edges)
+    flow = optical_flow_tvl1(fixed, moving, num_warp=3, num_iter=5, prefilter=True)
+    limit = max(1., 8 * factor)
+    flow = np.clip(flow, -limit, limit)
+    yy, xx = np.meshgrid(np.arange(shape[0]), np.arange(shape[1]), indexing='ij')
+    moved = ndimage.map_coordinates(moving, (yy+flow[0], xx+flow[1]), order=1, mode='nearest')
+    if np.mean(np.abs(fixed-moved)) >= np.mean(np.abs(fixed-moving)) * .97: return None
+    dy = resize(flow[0], (h,w), preserve_range=True, anti_aliasing=False) * h / shape[0]
+    dx = resize(flow[1], (h,w), preserve_range=True, anti_aliasing=False) * w / shape[1]
+    y, x = np.ogrid[:h, :w]
+    return (y + dy, x + dx)
+
+
+def _merge_palette(palette, indices, limit):
+    used = np.unique(indices)
+    lab = rgb2lab(palette[used].reshape(1,-1,3)).reshape(-1,3)
+    counts = np.bincount(indices.ravel(), minlength=len(palette))
+    mapping = np.arange(len(palette))
+    representatives = []
+    for i in sorted(range(len(used)), key=lambda j: (-int(counts[used[j]]), tuple(palette[used[j]]))):
+        matches = [j for j in representatives if np.linalg.norm(lab[i]-lab[j]) < 4]
+        if matches:
+            best = min(matches, key=lambda j: (np.linalg.norm(lab[i]-lab[j]), tuple(palette[used[j]])))
+            mapping[used[i]] = used[best]
+        else: representatives.append(i)
+    # Respect the palette control even when distinct colors exceed the limit.
+    active = {int(mapping[i]) for i in used}
+    weights = np.bincount(mapping[indices].ravel(), minlength=len(palette)).astype(np.int64)
+    while len(active) > limit:
+        order = sorted(active)
+        labs = rgb2lab(palette[order].reshape(1,-1,3)).reshape(-1,3)
+        choices = [(float(np.linalg.norm(labs[i]-labs[j])), order[i], order[j])
+                   for i in range(len(order)) for j in range(i+1, len(order))]
+        _, a, b = min(choices)
+        total = weights[a]+weights[b]
+        palette[a] = np.rint((palette[a].astype(float)*weights[a]+palette[b].astype(float)*weights[b])/total).astype(np.uint8)
+        weights[a] = total; mapping[mapping == b] = a; active.remove(b)
+    return mapping[indices]
+
+
 def propose_colors(regions: RegionMap, reference_bytes: bytes, options: ReferenceOptions) -> ColorProposal:
     if not isinstance(regions, RegionMap) or not isinstance(options, ReferenceOptions) or isinstance(options.palette_size, bool) or not isinstance(options.palette_size, int) or not 2 <= options.palette_size <= 32:
         raise ValueError('Invalid reference options')
     rgb = _reference_rgb(reference_bytes); shape = regions.labels.shape
     ink = magenta_ink_mask(regions.source_rgba[:,:,:3], regions.source_rgba[:,:,3])
-    transform, support = _registration(ink, _edges(rgb), options.reference_to_sketch)
+    reference_edges = _edges(rgb)
+    transform, support = _registration(ink, reference_edges, options.reference_to_sketch)
     scale, tx, ty = transform
-    quantized = Image.fromarray(rgb).quantize(colors=options.palette_size, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+    filtered = ndimage.median_filter(rgb, size=(3,3,1), mode='nearest')
+    quantized = Image.fromarray(filtered).quantize(colors=max(64, options.palette_size), method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
     palette = np.asarray(quantized.getpalette(), dtype=np.uint8).reshape(-1,3)
-    indices = _warp(np.asarray(quantized), scale, tx, ty, shape)
+    indices = _warp(_merge_palette(palette, np.asarray(quantized), options.palette_size), scale, tx, ty, shape)
     valid = _warp(np.ones(rgb.shape[:2], dtype=np.uint8),scale,tx,ty,shape).astype(bool)
     luminance = np.dot(rgb.astype(np.float32),np.array([.299,.587,.114],dtype=np.float32))
     dark = luminance < 48
     dark_border_distance = ndimage.distance_transform_edt(np.pad(dark, 1, constant_values=False))[1:-1,1:-1]
     excluded = _warp((dark & (dark_border_distance <= 4)).astype(np.uint8),scale,tx,ty,shape).astype(bool)
+    if options.reference_to_sketch is None:
+        warped_edges = _warp(reference_edges.astype(np.uint8), scale, tx, ty, shape).astype(bool)
+        coords = _local_coordinates(ink, warped_edges)
+        if coords is not None:
+            indices = ndimage.map_coordinates(indices, coords, order=0, mode='constant', cval=0)
+            valid = ndimage.map_coordinates(valid.astype(np.uint8), coords, order=0, mode='constant', cval=0).astype(bool)
+            excluded = ndimage.map_coordinates(excluded.astype(np.uint8), coords, order=0, mode='constant', cval=0).astype(bool)
     assignments=[]
     for n,region in enumerate(regions.regions,1):
         x0,y0,x1,y1=region.bbox

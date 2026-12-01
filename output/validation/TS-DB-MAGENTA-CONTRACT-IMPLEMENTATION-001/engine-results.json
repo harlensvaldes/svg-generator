@@ -1,0 +1,381 @@
+[
+  {
+    "id": "P11",
+    "repeat_svg": true,
+    "repeat_mask": true,
+    "runs": [
+      {
+        "run": 1,
+        "seconds": 0.1335609999987355,
+        "paths": 12
+      },
+      {
+        "run": 2,
+        "seconds": 0.14730360000248766,
+        "paths": 12
+      }
+    ],
+    "mask_pixels": 12266,
+    "regions_original": 1,
+    "regions_extracted": 1,
+    "iou": 0.9725072138505931,
+    "recall": 0.9891570194032284,
+    "source_protected_pixels": 12306,
+    "extracted_protected_pixels": 12359,
+    "source_ink_covered_by_reconstructed_protection": 12137,
+    "original_ink_becoming_editable_if_reconstruction_used": 20,
+    "source_ink_lost": 133,
+    "own_ink_protected_original": true,
+    "own_ink_protected_extracted": true,
+    "raw_bounded_white_components_original": 1,
+    "raw_bounded_white_components_extracted": 1,
+    "mark_probes": [
+      {
+        "center": [
+          448,
+          136
+        ],
+        "source_ink": true,
+        "extracted_ink": true,
+        "extracted_protected": true,
+        "extracted_editable": false
+      },
+      {
+        "center": [
+          512,
+          136
+        ],
+        "source_ink": true,
+        "extracted_ink": true,
+        "extracted_protected": true,
+        "extracted_editable": false
+      },
+      {
+        "center": [
+          584,
+          136
+        ],
+        "source_ink": true,
+        "extracted_ink": true,
+        "extracted_protected": true,
+        "extracted_editable": false
+      },
+      {
+        "center": [
+          832,
+          136
+        ],
+        "source_ink": true,
+        "extracted_ink": true,
+        "extracted_protected": true,
+        "extracted_editable": false
+      },
+      {
+        "center": [
+          128,
+          376
+        ],
+        "source_ink": true,
+        "extracted_ink": true,
+        "extracted_protected": true,
+        "extracted_editable": false
+      }
+    ]
+  },
+  {
+    "id": "P12",
+    "repeat_svg": true,
+    "repeat_mask": true,
+    "runs": [
+      {
+        "run": 1,
+        "seconds": 0.24810100000104285,
+        "paths": 11
+      },
+      {
+        "run": 2,
+        "seconds": 0.2942012999992585,
+        "paths": 11
+      }
+    ],
+    "mask_pixels": 30913,
+    "regions_original": 10,
+    "regions_extracted": 10,
+    "iou": 0.9719644053200651,
+    "recall": 0.9857988548507101,
+    "source_protected_pixels": 31075,
+    "extracted_protected_pixels": 30918,
+    "source_ink_covered_by_reconstructed_protection": 30478,
+    "original_ink_becoming_editable_if_reconstruction_used": 326,
+    "source_ink_lost": 439,
+    "own_ink_protected_original": true,
+    "own_ink_protected_extracted": true,
+    "raw_bounded_white_components_original": 10,
+    "raw_bounded_white_components_extracted": 10,
+    "region_probes": [
+      {
+        "point": [
+          192,
+          136
+        ],
+        "region_id": 4,
+        "editable": true
+      },
+      {
+        "point": [
+          512,
+          136
+        ],
+        "region_id": 5,
+        "editable": true
+      },
+      {
+        "point": [
+          780,
+          72
+        ],
+        "region_id": 2,
+        "editable": true
+      },
+      {
+        "point": [
+          884,
+          72
+        ],
+        "region_id": 3,
+        "editable": true
+      },
+      {
+        "point": [
+          832,
+          128
+        ],
+        "region_id": 1,
+        "editable": true
+      },
+      {
+        "point": [
+          832,
+          200
+        ],
+        "region_id": 6,
+        "editable": true
+      },
+      {
+        "point": [
+          192,
+          376
+        ],
+        "region_id": 9,
+        "editable": true
+      },
+      {
+        "point": [
+          480,
+          376
+        ],
+        "region_id": 7,
+        "editable": true
+      },
+      {
+        "point": [
+          758,
+          376
+        ],
+        "region_id": 8,
+        "editable": true
+      },
+      {
+        "point": [
+          832,
+          376
+        ],
+        "region_id": 10,
+        "editable": true
+      }
+    ],
+    "inside_mark": {
+      "center": [
+        532,
+        376
+      ],
+      "ink": true,
+      "protected": true,
+      "editable": false
+    }
+  },
+  {
+    "id": "P13",
+    "repeat_svg": true,
+    "repeat_mask": true,
+    "runs": [
+      {
+        "run": 1,
+        "seconds": 0.4420639000018127,
+        "paths": 23
+      },
+      {
+        "run": 2,
+        "seconds": 0.39427470000009635,
+        "paths": 23
+      }
+    ],
+    "mask_pixels": 43179,
+    "regions_original": 11,
+    "regions_extracted": 11,
+    "iou": 0.969170607493634,
+    "recall": 0.9872391671877533,
+    "source_protected_pixels": 43381,
+    "extracted_protected_pixels": 43453,
+    "source_ink_covered_by_reconstructed_protection": 42636,
+    "original_ink_becoming_editable_if_reconstruction_used": 329,
+    "source_ink_lost": 551,
+    "own_ink_protected_original": true,
+    "own_ink_protected_extracted": true,
+    "raw_bounded_white_components_original": 11,
+    "raw_bounded_white_components_extracted": 11,
+    "mark_probes": [
+      {
+        "center": [
+          448,
+          136
+        ],
+        "source_ink": true,
+        "extracted_ink": true,
+        "extracted_protected": true,
+        "extracted_editable": false
+      },
+      {
+        "center": [
+          512,
+          136
+        ],
+        "source_ink": true,
+        "extracted_ink": true,
+        "extracted_protected": true,
+        "extracted_editable": false
+      },
+      {
+        "center": [
+          584,
+          136
+        ],
+        "source_ink": true,
+        "extracted_ink": true,
+        "extracted_protected": true,
+        "extracted_editable": false
+      },
+      {
+        "center": [
+          832,
+          136
+        ],
+        "source_ink": true,
+        "extracted_ink": true,
+        "extracted_protected": true,
+        "extracted_editable": false
+      },
+      {
+        "center": [
+          128,
+          376
+        ],
+        "source_ink": true,
+        "extracted_ink": true,
+        "extracted_protected": true,
+        "extracted_editable": false
+      }
+    ],
+    "region_probes": [
+      {
+        "point": [
+          192,
+          648
+        ],
+        "region_id": 5,
+        "editable": true
+      },
+      {
+        "point": [
+          512,
+          648
+        ],
+        "region_id": 6,
+        "editable": true
+      },
+      {
+        "point": [
+          780,
+          584
+        ],
+        "region_id": 3,
+        "editable": true
+      },
+      {
+        "point": [
+          884,
+          584
+        ],
+        "region_id": 4,
+        "editable": true
+      },
+      {
+        "point": [
+          832,
+          640
+        ],
+        "region_id": 2,
+        "editable": true
+      },
+      {
+        "point": [
+          832,
+          712
+        ],
+        "region_id": 7,
+        "editable": true
+      },
+      {
+        "point": [
+          192,
+          888
+        ],
+        "region_id": 10,
+        "editable": true
+      },
+      {
+        "point": [
+          480,
+          888
+        ],
+        "region_id": 8,
+        "editable": true
+      },
+      {
+        "point": [
+          758,
+          888
+        ],
+        "region_id": 9,
+        "editable": true
+      },
+      {
+        "point": [
+          832,
+          888
+        ],
+        "region_id": 11,
+        "editable": true
+      }
+    ],
+    "inside_mark": {
+      "center": [
+        532,
+        888
+      ],
+      "ink": true,
+      "protected": true,
+      "editable": false
+    }
+  }
+]

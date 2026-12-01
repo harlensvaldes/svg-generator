@@ -1,0 +1,196 @@
+{
+  "source_sha256": "decfa930024b41e02371799b7ecb1807c884e127c32630bfacde830bb80f43f7",
+  "dimensions": [
+    1448,
+    1086
+  ],
+  "mode": "RGB",
+  "aspect_ratio": "1448:1086",
+  "ratio_exact_4_3": true,
+  "bbox_mask_xyxy": [
+    26,
+    207,
+    1418,
+    953
+  ],
+  "margins_px_LTRB": [
+    26,
+    207,
+    30,
+    133
+  ],
+  "margins_fraction_LTRB": [
+    0.017955801104972375,
+    0.19060773480662985,
+    0.020718232044198894,
+    0.12246777163904236
+  ],
+  "experimental_margin_target_fraction": 0.05,
+  "margin_note": "Diagnostic real-magenta mask bbox, may omit faint unselected pixels; target is not pass/fail",
+  "exact_white_pixels": 24958,
+  "exact_magenta_pixels": 0,
+  "total_pixels": 1572528,
+  "samples_rgb_xy": {
+    "background": {
+      "xy": [
+        20,
+        20
+      ],
+      "rgb": [
+        254,
+        254,
+        254
+      ]
+    },
+    "hood": {
+      "xy": [
+        1000,
+        600
+      ],
+      "rgb": [
+        254,
+        254,
+        254
+      ]
+    },
+    "headlamp_near": {
+      "xy": [
+        788,
+        585
+      ],
+      "rgb": [
+        254,
+        254,
+        254
+      ]
+    },
+    "headlamp_far": {
+      "xy": [
+        1300,
+        560
+      ],
+      "rgb": [
+        254,
+        254,
+        253
+      ]
+    },
+    "windshield": {
+      "xy": [
+        600,
+        350
+      ],
+      "rgb": [
+        254,
+        254,
+        253
+      ]
+    },
+    "door": {
+      "xy": [
+        350,
+        600
+      ],
+      "rgb": [
+        254,
+        254,
+        254
+      ]
+    },
+    "front_tire": {
+      "xy": [
+        540,
+        795
+      ],
+      "rgb": [
+        248,
+        11,
+        229
+      ]
+    }
+  },
+  "eroded_ink_core_top_colors": [
+    [
+      [
+        253,
+        4,
+        237
+      ],
+      198
+    ],
+    [
+      [
+        253,
+        4,
+        238
+      ],
+      189
+    ],
+    [
+      [
+        253,
+        5,
+        238
+      ],
+      175
+    ],
+    [
+      [
+        252,
+        3,
+        235
+      ],
+      173
+    ],
+    [
+      [
+        253,
+        6,
+        238
+      ],
+      170
+    ],
+    [
+      [
+        253,
+        6,
+        237
+      ],
+      167
+    ],
+    [
+      [
+        253,
+        5,
+        239
+      ],
+      165
+    ],
+    [
+      [
+        252,
+        4,
+        235
+      ],
+      164
+    ],
+    [
+      [
+        253,
+        5,
+        236
+      ],
+      164
+    ],
+    [
+      [
+        253,
+        4,
+        236
+      ],
+      160
+    ]
+  ],
+  "mask_pixels": 184128,
+  "extraction_elapsed_ms": 1084.6345999998448
+}

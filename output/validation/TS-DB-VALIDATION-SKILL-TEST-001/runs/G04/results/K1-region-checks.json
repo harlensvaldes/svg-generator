@@ -1,0 +1,160 @@
+{
+  "ink_definition": "diagnostic RGB predicate R-G>40 and B-G>40, not a normative threshold",
+  "mask_polarity": "ink=0, background=255",
+  "map_polarity": "protected/editable active=0, background=255",
+  "ink_pixels": 184869,
+  "source_ink_unprotected_diagnostic": 0,
+  "source_ink_exposed_if_vector_protection_were_substituted": 6101,
+  "source_ink_editable": 0,
+  "source_ink_editable_if_vector_editability_substituted": 5163,
+  "source_ink_absent_in_real_mask": 0,
+  "samples": {
+    "left-eye-center": {
+      "xy": [
+        582,
+        169
+      ],
+      "original_rgb": [
+        254,
+        254,
+        254
+      ],
+      "source_label": 9,
+      "vector_label": 7,
+      "source_editable": true,
+      "source_protected": false,
+      "vector_editable": true,
+      "vector_protected": false
+    },
+    "right-eye-center": {
+      "xy": [
+        654,
+        169
+      ],
+      "original_rgb": [
+        252,
+        252,
+        252
+      ],
+      "source_label": 10,
+      "vector_label": 8,
+      "source_editable": true,
+      "source_protected": false,
+      "vector_editable": true,
+      "vector_protected": false
+    },
+    "buckle": {
+      "xy": [
+        600,
+        634
+      ],
+      "original_rgb": [
+        253,
+        253,
+        253
+      ],
+      "source_label": 40,
+      "vector_label": 34,
+      "source_editable": true,
+      "source_protected": false,
+      "vector_editable": true,
+      "vector_protected": false
+    },
+    "tunic": {
+      "xy": [
+        600,
+        710
+      ],
+      "original_rgb": [
+        253,
+        253,
+        253
+      ],
+      "source_label": 44,
+      "vector_label": 38,
+      "source_editable": true,
+      "source_protected": false,
+      "vector_editable": true,
+      "vector_protected": false
+    },
+    "left-boot": {
+      "xy": [
+        420,
+        1180
+      ],
+      "original_rgb": [
+        254,
+        254,
+        254
+      ],
+      "source_label": 70,
+      "vector_label": 59,
+      "source_editable": true,
+      "source_protected": false,
+      "vector_editable": true,
+      "vector_protected": false
+    },
+    "staff": {
+      "xy": [
+        849,
+        900
+      ],
+      "original_rgb": [
+        253,
+        253,
+        253
+      ],
+      "source_label": 36,
+      "vector_label": 30,
+      "source_editable": true,
+      "source_protected": false,
+      "vector_editable": true,
+      "vector_protected": false
+    },
+    "knot-center": {
+      "xy": [
+        603,
+        838
+      ],
+      "original_rgb": [
+        255,
+        254,
+        255
+      ],
+      "source_label": 55,
+      "vector_label": 46,
+      "source_editable": true,
+      "source_protected": false,
+      "vector_editable": true,
+      "vector_protected": false
+    }
+  },
+  "source_archived_summary": {
+    "count": 73,
+    "editable_pixels": 370287,
+    "protected_pixels": 258151,
+    "all_own_ink_protected": true,
+    "protected_editable_overlap": 0,
+    "segmentation_hash": "53d05dd3a5a60859833a2ca8a67a26d218592eda0dacc5643b65a933e2ab8a36"
+  },
+  "vector_archived_summary": {
+    "count": 63,
+    "editable_pixels": 432754,
+    "protected_pixels": 182149,
+    "all_own_ink_protected": true,
+    "protected_editable_overlap": 0,
+    "segmentation_hash": "7c78feb17fc42ad29ca4cbf41c667c5afec71502874c6edbc1ab47a7a3c1a95c"
+  },
+  "real_mask_ink_bbox_xyxy": [
+    217,
+    12,
+    1014,
+    1250
+  ],
+  "real_mask_ink_margins_px": [
+    217,
+    12,
+    240,
+    4
+  ]
+}

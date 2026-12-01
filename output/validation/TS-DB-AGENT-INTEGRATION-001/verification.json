@@ -1,0 +1,105 @@
+{
+  "documentary_result": "PASS",
+  "agent_version": "1.0.0-rc.1",
+  "frontmatter": {
+    "formatos-boceto": {
+      "version": "0.1.0",
+      "exit": 0,
+      "output": "Skill is valid!\n"
+    },
+    "trazostudio-magenta": {
+      "version": "1.0.0-rc.1",
+      "exit": 0,
+      "output": "Skill is valid!\n"
+    },
+    "validacion-boceto": {
+      "version": "0.1.1",
+      "exit": 0,
+      "output": "Skill is valid!\n"
+    }
+  },
+  "registration_unchanged": true,
+  "model_or_provider_pin_added": false,
+  "preexisting_files": 10379,
+  "unchanged_preexisting_files": 10376,
+  "authorized_changes": [
+    ".agents/skills/trazostudio-magenta/SKILL.md",
+    ".agents/skills/trazostudio-magenta/references/validation.md",
+    ".codex/agents/dibujante-bocetos.toml"
+  ],
+  "authorized_additions": [
+    ".agents/skills/trazostudio-magenta/README.md",
+    ".agents/skills/trazostudio-magenta/references/graphic-planning.md"
+  ],
+  "unexpected_changes_or_additions": [],
+  "baseline_files_unchanged": 52,
+  "normative_prompt_files_identical": {
+    "common-prompt.md": true,
+    "basic-variant.md": true,
+    "advanced-variant.md": true
+  },
+  "five_invariants_text_identical": true,
+  "candidate_deployment_snapshots_match": {
+    "formatos-boceto": true,
+    "trazostudio-magenta": true,
+    "validacion-boceto": true
+  },
+  "profile_snapshot_matches": true,
+  "candidate_file_count": 22,
+  "candidate_zip_sha256": "2365f876abf26359ebc3dcff8864e67986a48cd9cea1e8ca9342103c6d3f2765",
+  "candidate_zip_crc_and_member_hashes": "PASS",
+  "local_package": {
+    "registration_profile_toml": "PASS",
+    "relative_links_checked": 30,
+    "broken_operational_links": [],
+    "optional_complementary_links_absent": [
+      {
+        "file": ".agents/skills/trazostudio-magenta/README.md",
+        "link": "../../../output/validation/TS-DB-SKILLS-CONSOLIDATION-001/evidence-map.md"
+      },
+      {
+        "file": ".agents/skills/validacion-boceto/README.md",
+        "link": "../../../output/validation/TS-DB-QUALITY-CONTRACT-001/QUALITY-CONTRACT-DESIGN-001.md"
+      },
+      {
+        "file": ".agents/skills/validacion-boceto/README.md",
+        "link": "../../../output/validation/TS-DB-FUNCTIONAL-QUALITY-REVIEW-001/FUNCTIONAL-QUALITY-REVIEW-001.md"
+      },
+      {
+        "file": ".agents/skills/validacion-boceto/README.md",
+        "link": "../../../output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/MAGENTA-FACTORIAL-PILOT-001.md"
+      }
+    ],
+    "absolute_path_literals": [],
+    "manifest_members_verified": 21
+  },
+  "portable_documentary_check": "PASS",
+  "head_before": "ce2a1a2ab137864eea2f07fc43aa514aa2fb888f",
+  "head_after": "ce2a1a2ab137864eea2f07fc43aa514aa2fb888f",
+  "git_diff_check_exit": 0,
+  "native_agent_invocation": "NOT RUN",
+  "image_generation_calls": 0,
+  "integrated_production_tests": "NOT RUN; proposal only",
+  "motor_or_render_execution": "NOT RUN",
+  "functional_agent_approval": "NOT DECLARED",
+  "semantic_review": "documentary contract review by implementer; not independent behavior proof",
+  "preservation_scope": [
+    ".agents",
+    ".codex",
+    "docs",
+    "output",
+    "svg_generator",
+    "studio",
+    "tests",
+    "experiments",
+    "examples",
+    "Diseno-landing",
+    "root-level files"
+  ],
+  "limits": [
+    "No native reload/selection or inference proof",
+    "No generation, engine, coloring or animation proof",
+    "Optional historical README links may not resolve outside checkout",
+    "Static archive check is not a production experiment"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "case": "K2",
+  "recorded_before_cross_case_comparison": true,
+  "graphic": "NO CONFORME",
+  "original_static": "APTO CON OBSERVACIONES",
+  "archived_extraction_static": "APTO CON OBSERVACIONES",
+  "S_complete": "NO VERIFICADO",
+  "recommendation": "CORREGIR",
+  "findings": [
+    "Filled pupils present in original, real mask and archived render; mandatory white-center rule violated.",
+    "Exact magenta absent and near-white background rather than exact white.",
+    "Interior tapered strokes differ from heavier contours despite binding basic uniform-width rule.",
+    "Gap introduced at cape/sleeve outer junction near (265,710) in archived render, not original or real mask; local minor static effect, continuous-outline obligation affected.",
+    "Face/gaze, grip, emblem, feet and staff remain readable in archived output at 600px; boot and staff outlines contained."
+  ],
+  "limits": [
+    "Engine/render implementation and deterministic repeatability not verified.",
+    "Pupil editability and VideoScribe compatibility not demonstrated; no C/A execution."
+  ]
+}

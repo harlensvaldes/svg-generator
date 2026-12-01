@@ -8,7 +8,7 @@ import re
 import numpy as np
 from PIL import Image
 
-from .flat_color_regions import MAX_BYTES, MAX_PIXELS, MAX_REGIONS, REGION_VERSION, RegionMap, RegionOptions, build_regions
+from .flat_color_regions import MAX_BYTES, MAX_PIXELS, MAX_REGIONS, REGION_VERSION, RegionMap, RegionOptions, build_regions, pixel_permissions
 from .flat_color_reference import ALGORITHM_CONFIG, ColorProposal, ReferenceOptions, propose_colors
 
 
@@ -52,9 +52,8 @@ def validate_flat_color(regions: RegionMap, decisions, composite_rgba, fills_rgb
     found=_decisions(regions,decisions); source=regions.source_rgba
     if not isinstance(composite_rgba,np.ndarray) or not isinstance(fills_rgba,np.ndarray) or composite_rgba.shape != source.shape or fills_rgba.shape != source.shape or composite_rgba.dtype != np.uint8 or fills_rgba.dtype != np.uint8:
         raise ValueError('Invalid result dimensions or type')
-    rgb = source[:, :, :3]
-    protected = (rgb[:, :, 0] > rgb[:, :, 1]) & (rgb[:, :, 2] > rgb[:, :, 1])
-    permission = (source[:, :, 3] == 255) & (rgb.min(axis=2) >= 240) & (np.ptp(rgb, axis=2) <= 8) & ~protected & regions.editable
+    _, protected, white_permission = pixel_permissions(source)
+    permission = white_permission & regions.editable
     allowed=np.zeros(regions.labels.shape,dtype=bool)
     for index,region in enumerate(regions.regions,1):
         decision=found[region.id]; x0,y0,x1,y1=region.bbox; mask=regions.labels[y0:y1,x0:x1] == index

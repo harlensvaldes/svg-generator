@@ -1,0 +1,44 @@
+{
+  "browser_family": "Chrome/Chromium",
+  "version": "158.0.8127.89",
+  "flags": [
+    "--headless=new",
+    "--disable-gpu",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--disable-background-networking",
+    "--disable-extensions",
+    "--disable-crash-reporter",
+    "--hide-scrollbars",
+    "--force-device-scale-factor=1",
+    "--default-background-color=ffffffff",
+    "--window-size=1024,1024"
+  ],
+  "scale": 1,
+  "viewport": [
+    1024,
+    1024
+  ],
+  "network_resources": "none; local SVG only",
+  "font_resources": "none; diagnostic labels are vector strokes",
+  "runs": [
+    {
+      "source": "positive/positive-basic.svg",
+      "target": "positive/positive-basic.png",
+      "returncode": 0,
+      "stderr": "32291 bytes written to file <package>\\positive\\positive-basic.png\r\n"
+    },
+    {
+      "source": "positive/positive-advanced.svg",
+      "target": "positive/positive-advanced.png",
+      "returncode": 0,
+      "stderr": "33166 bytes written to file <package>\\positive\\positive-advanced.png\r\n"
+    },
+    {
+      "source": "diagnostic/violations-human-only.svg",
+      "target": "diagnostic/violations-human-only.png",
+      "returncode": 0,
+      "stderr": "21081 bytes written to file <package>\\diagnostic\\violations-human-only.png\r\n"
+    }
+  ]
+}

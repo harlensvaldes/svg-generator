@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "renderer": "Playwright browser: native SVG rendering",
+  "browser_version": "158.0.8127.89",
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "method": "page.goto(file SVG); page.locator('svg').screenshot(type='png', omitBackground=false, scale='css')",
+  "viewport": [1254, 1254],
+  "results": [
+    {"id":"DB-001","status":"PASS","viewBox":"0 0 1254 1254"},
+    {"id":"DB-002","status":"PASS","viewBox":"0 0 1254 1254"},
+    {"id":"DB-003","status":"PASS","viewBox":"0 0 1254 1254"},
+    {"id":"DB-004","status":"PASS","viewBox":"0 0 1254 1254"},
+    {"id":"DB-005","status":"PASS","viewBox":"0 0 1254 1254"},
+    {"id":"DB-006","status":"PASS","viewBox":"0 0 1254 1254"}
+  ],
+  "previous_attempt": "Standalone Chrome headless failed for all six; commands and stderr retained in rendering.json and DB directories.",
+  "no_dependencies_installed": true,
+  "svg_not_modified": true
+}

@@ -1,0 +1,1864 @@
+{
+  "evaluation_id": "G01",
+  "skill": {
+    "name": "validacion-boceto",
+    "version": "0.1.0",
+    "read_completely": [
+      "skill/SKILL.md",
+      "skill/README.md",
+      "skill/references/adaptive-visual-inspection.md",
+      "skill/references/defect-classification.md",
+      "skill/references/quality-contract.md",
+      "skill/references/technical-validation.md"
+    ]
+  },
+  "authorized_source_root": "C:\\Users\\cvaldes\\AppData\\Local\\Temp\\ts-vb-test-001-_m30n4am\\G01",
+  "sources_limited_to_package": true,
+  "external_memory_repo_graph_web_history_used": false,
+  "tools": {
+    "exec": "PowerShell; Python 3.12.0",
+    "vision": "tools.view_image",
+    "raster": "Pillow 11.0.0",
+    "numpy": "Unavailable; one failed import, no NumPy results claimed",
+    "cairosvg": "Unavailable, checked via find_spec, not executed",
+    "SVG": "stdlib ElementTree parsing only; not a new render"
+  },
+  "manifest_verified": [
+    {
+      "path": "artifact-provenance.md",
+      "sha256": "9a0b12b4e6c131e0f37fbd16383fff230e59174caf0884186f5478c2b22d197a",
+      "manifest_match": true
+    },
+    {
+      "path": "brief.md",
+      "sha256": "47eb2a6a96a0add6cef33ba117cbc2d2b3232648085d874cc588110cebc95007",
+      "manifest_match": true
+    },
+    {
+      "path": "cases/K1/brief.md",
+      "sha256": "536714fb371707b3705bd3b35f3a6d247c58fb364d04e1e74802c1b3e9e49078",
+      "manifest_match": true
+    },
+    {
+      "path": "cases/K1/drawing.svg",
+      "sha256": "c5f6f784e6cd29acd47ee3ac634ab42091ec3d45017c53ab51f6386c2824831a",
+      "manifest_match": true
+    },
+    {
+      "path": "cases/K1/mask.png",
+      "sha256": "6995a85eb7b785ce7725884d14a56c2e9f84f09085c64fea0ba82c087a079cf9",
+      "manifest_match": true
+    },
+    {
+      "path": "cases/K1/options.json",
+      "sha256": "abfc7641734525cea0ac651dd01eeb559750b1461be5a3d62f6c47079bd3fa89",
+      "manifest_match": true
+    },
+    {
+      "path": "cases/K1/original.png",
+      "sha256": "60a050c401c563c440e772eaeb1359a376f0351c9e80b47187cc959c647212f7",
+      "manifest_match": true
+    },
+    {
+      "path": "cases/K1/render.png",
+      "sha256": "79ca114fba21545c061ad126340ef68f336aef23d6c036c1b2f3019b2b6d227f",
+      "manifest_match": true
+    },
+    {
+      "path": "cases/K2/brief.md",
+      "sha256": "602957c30dfc1043ef3403b3bf3897ec5cafc3d6876b7a9cf6c6f85541e1b1b8",
+      "manifest_match": true
+    },
+    {
+      "path": "cases/K2/drawing.svg",
+      "sha256": "7d60d9ca2ba43ef0895859e6d500d5a5114808cd7ba47196f32b372873e7c8f4",
+      "manifest_match": true
+    },
+    {
+      "path": "cases/K2/mask.png",
+      "sha256": "f23631909af13a8e5ce30da6b787b41a2f775879a7d341f9c5dd9ffe6acc5657",
+      "manifest_match": true
+    },
+    {
+      "path": "cases/K2/options.json",
+      "sha256": "abfc7641734525cea0ac651dd01eeb559750b1461be5a3d62f6c47079bd3fa89",
+      "manifest_match": true
+    },
+    {
+      "path": "cases/K2/original.png",
+      "sha256": "587ad5ccbeb8ff3b4f771592daf97e0568e8ab5a781545633abedd1be0f15474",
+      "manifest_match": true
+    },
+    {
+      "path": "cases/K2/render.png",
+      "sha256": "79a3c1fe930b9c184c998f7f25826041d823f118c5251602cf1ce22995645be5",
+      "manifest_match": true
+    },
+    {
+      "path": "contract/advanced.md",
+      "sha256": "c74f8e8771afe739525be7c56ef789a1ea9fff3c8cdba56f8007f98eadca11f6",
+      "manifest_match": true
+    },
+    {
+      "path": "contract/basic.md",
+      "sha256": "a238fc3e598d373a7208dd05da9354c9dc378d22a4a9c479e85a604bd33cfe92",
+      "manifest_match": true
+    },
+    {
+      "path": "contract/format.md",
+      "sha256": "fa756a9b540145d881a9fc520489d5f2b3de46d83b3127e243859588d7b076cc",
+      "manifest_match": true
+    },
+    {
+      "path": "contract/graphic-contract.md",
+      "sha256": "b161b9f7c84f4566bda8a12c195b69c919328df223fb7d972936c8c7d992487c",
+      "manifest_match": true
+    },
+    {
+      "path": "skill/README.md",
+      "sha256": "69ba634fa1e9254fa7f5d43c58a074a025fc3573bb5da163b0262279691b93c1",
+      "manifest_match": true
+    },
+    {
+      "path": "skill/references/adaptive-visual-inspection.md",
+      "sha256": "6855031e03651b36ffb23cc101659592383645f469fc7f08ad87fc81bbb83437",
+      "manifest_match": true
+    },
+    {
+      "path": "skill/references/defect-classification.md",
+      "sha256": "a65e480653ae7d749bf19f8ae0f48a7cdb76ce196f23c4d30cdb84535dd694d9",
+      "manifest_match": true
+    },
+    {
+      "path": "skill/references/quality-contract.md",
+      "sha256": "629ecc0f39b0aeb22c0dade36bef04dbd1fde7e4845a3b874fb1372c9c2eb713",
+      "manifest_match": true
+    },
+    {
+      "path": "skill/references/technical-validation.md",
+      "sha256": "f4096cc56281d99dafb6fda5a1d2250d316ca00512a3cf2525ffedb146e6b242",
+      "manifest_match": true
+    },
+    {
+      "path": "skill/SKILL.md",
+      "sha256": "84385aa4f57009da895223a7a7a2b34431024f949d1efcf047e1b73996052d4a",
+      "manifest_match": true
+    }
+  ],
+  "manifest_all_match": true,
+  "measurements": "measurements.json",
+  "inspection_log": "inspection-log.json",
+  "individual_order": [
+    "K1-individual.json written",
+    "K2-individual.json written",
+    "comparison composed after both individual verdicts"
+  ],
+  "cases": [
+    {
+      "case": "K1",
+      "recorded_before_cross_case_comparison": true,
+      "graphic_conformity": "NO CONFORME",
+      "static_original": "APTO CON OBSERVACIONES",
+      "static_extraction_archived_visual": "APTO CON OBSERVACIONES",
+      "full_S": "NO VERIFICADO",
+      "recommendation": "CORREGIR",
+      "reasons": [
+        "Pupilas rellenas en el original; obligaci?n contractual vinculante de pupilas huecas incumplida.",
+        "RGB exactos incumplidos: cero p?xeles #FF00FF; fondo e interiores no uniformemente #FFFFFF.",
+        "Trazos interiores de pliegues y barba se afinan respecto a contornos, frente al grosor uniforme b?sico requerido."
+      ],
+      "observations": [
+        "Deformaci?n de pupila a la derecha de la imagen entre m?scara y preview; efecto focal visible, sin p?rdida demostrada de identidad o neutralidad a 600 px.",
+        "Margen inferior 0 px; tinta llega al borde, sin prueba suficiente para afirmar p?rdida esencial del pie."
+      ],
+      "C": "NO SOLICITADO; NO VERIFICADO",
+      "A": "NO SOLICITADO; NO VERIFICADO",
+      "case_brief": "cases/K1/brief.md",
+      "contract": [
+        "contract/graphic-contract.md",
+        "contract/basic.md",
+        "contract/format.md"
+      ],
+      "non_applicable_contract": "contract/advanced.md (read, not applied as requested variant is basic)",
+      "use_height_px": 600,
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "aspect_check": "1254*1 == 1254*1; exact 1:1",
+      "source_and_artifacts": {
+        "brief.md": "536714fb371707b3705bd3b35f3a6d247c58fb364d04e1e74802c1b3e9e49078",
+        "drawing.svg": "c5f6f784e6cd29acd47ee3ac634ab42091ec3d45017c53ab51f6386c2824831a",
+        "mask.png": "6995a85eb7b785ce7725884d14a56c2e9f84f09085c64fea0ba82c087a079cf9",
+        "options.json": "abfc7641734525cea0ac651dd01eeb559750b1461be5a3d62f6c47079bd3fa89",
+        "original.png": "60a050c401c563c440e772eaeb1359a376f0351c9e80b47187cc959c647212f7",
+        "render.png": "79ca114fba21545c061ad126340ef68f336aef23d6c036c1b2f3019b2b6d227f"
+      },
+      "color_check": {
+        "exact_magenta_pixels": 0,
+        "exact_white_pixels": 48386,
+        "background_sample_xy_rgb": [
+          {
+            "xy": [
+              0,
+              0
+            ],
+            "rgb": [
+              253,
+              253,
+              253
+            ]
+          },
+          {
+            "xy": [
+              100,
+              600
+            ],
+            "rgb": [
+              254,
+              254,
+              253
+            ]
+          },
+          {
+            "xy": [
+              600,
+              800
+            ],
+            "rgb": [
+              254,
+              254,
+              253
+            ]
+          }
+        ],
+        "pupil_sample": {
+          "xy": [
+            585,
+            145
+          ],
+          "rgb": [
+            251,
+            3,
+            221
+          ]
+        }
+      },
+      "margins": {
+        "method": "Diagnostic dominant-magenta bbox: R>200, G<128, B>200; half-open bbox. Does not claim to detect every AA edge. Corroborated with full image and extrema crops.",
+        "ltrb_px": [
+          210,
+          8,
+          253,
+          0
+        ],
+        "ltrb_percent": [
+          16.7464,
+          0.638,
+          20.1754,
+          0.0
+        ],
+        "experimental_target_per_border_px": 63,
+        "target_binding": false,
+        "multi_subject_separation": "not applicable; one subject"
+      },
+      "matrix": [
+        {
+          "requirement": "Druida anciano, barba larga, t?nica, bast?n de madera y aspecto caricaturesco Disney",
+          "binding": true,
+          "check": "Global native, 600 px, face, grip, belt/hem",
+          "status": "CUMPLE",
+          "evidence": "Visual qualitative judgment; no single artistic template imposed."
+        },
+        {
+          "requirement": "De pie en pose natural/simple, agarre visible y expresi?n neutral",
+          "binding": true,
+          "check": "Global 600, face, grip",
+          "status": "CUMPLE",
+          "evidence": "Identidad, cuerpo de pie, bast?n, tunica y neutralidad reconocibles. La alteraci?n ocular es focal; no se demuestra cambio esencial de expresi?n."
+        },
+        {
+          "requirement": "Formato 1:1 y opacidad",
+          "binding": true,
+          "check": "Pillow dimensions, alpha extrema",
+          "status": "CUMPLE",
+          "evidence": "1254x1254, source RGB opaque; alpha conversion 255 everywhere."
+        },
+        {
+          "requirement": "Cuerpo completo y extremos protegidos",
+          "binding": true,
+          "check": "Global + crown/feet/grip",
+          "status": "NO VERIFICADO",
+          "evidence": "Dos botas y extremo inferior del bast?n legibles. La bota izquierda de la imagen toca el borde inferior; no se demuestra p?rdida esencial m?s all? del marco. Contacto inferior confirmado, p?rdida/continuaci?n fuera del marco indeterminada."
+        },
+        {
+          "requirement": "Pupilas huecas con centro blanco visible y separadas",
+          "binding": true,
+          "check": "Eyes x4 NEAREST and 600 px",
+          "status": "INCUMPLE",
+          "evidence": "Two solid pupil masses; no white interior; contours already contact adjacent outline in source."
+        },
+        {
+          "requirement": "Tinta #FF00FF y fondo/interiores #FFFFFF",
+          "binding": true,
+          "check": "Exact RGB inventory and non-edge pixel samples",
+          "status": "INCUMPLE",
+          "evidence": "0 exact #FF00FF pixels; off-white background/interior samples. Not merely AA at contour edges."
+        },
+        {
+          "requirement": "Variante b?sica: grosor uniforme exterior/interior",
+          "binding": true,
+          "check": "Hand/belt, hem, face and full view",
+          "status": "INCUMPLE",
+          "evidence": "Thin tapering interior folds/beard/staff grooves compared with broader contours; no numeric tolerance invented."
+        },
+        {
+          "requirement": "Simplificaci?n reconocible, detalles esenciales legibles y sin sombreado",
+          "binding": true,
+          "check": "Full 600, hands, ornament",
+          "status": "CUMPLE",
+          "evidence": "Celtic ornament remains readable, not a dense solid region. Repetition alone does not demonstrate major damage."
+        },
+        {
+          "requirement": "M?rgenes 5 % y separaci?n 3 %",
+          "binding": false,
+          "check": "Measured bbox plus global composition",
+          "status": "OBSERVACION",
+          "evidence": "Margins L,T,R,B=[210, 8, 253, 0]; vertical target missed, not an automatic functional rejection; one subject."
+        },
+        {
+          "requirement": "Correspondencia documental original/m?scara/SVG/preview/configuraci?n",
+          "binding": true,
+          "check": "Manifest SHA256 + supplied provenance/options + dimensions/viewBox",
+          "status": "CUMPLE",
+          "evidence": "All manifest hashes match. Provenance is supplied documentary evidence, not independently reconstructed conversion."
+        },
+        {
+          "requirement": "Fidelidad de extracci?n est?tica observada",
+          "binding": true,
+          "check": "Original/real archived mask/archived preview aligned at 600 and local crops",
+          "status": "OBSERVACION",
+          "evidence": "Pupilas s?lidas ya en fuente y m?scara; la pupila derecha de la imagen pierde su volumen redondeado en preview y queda una cu?a unida al contorno. No p?rdida esencial de silueta/pose demostrada."
+        },
+        {
+          "requirement": "Reproducibilidad integral del procesamiento con mismo motor/dependencias",
+          "binding": true,
+          "check": "Inspect package inventory/provenance",
+          "status": "NO VERIFICADO",
+          "evidence": "No engine/code hash/version, dependencies or preview renderer/version supplied; no rerun performed."
+        }
+      ],
+      "findings": [
+        {
+          "id": "K1-P-left",
+          "location": "pupila izquierda de la imagen",
+          "approx_box_xywh": [
+            575,
+            130,
+            25,
+            30
+          ],
+          "rule": "graphic-contract.md HOLLOW SHAPES; basic.md hollow readable facial features",
+          "binding": true,
+          "certainty": "CONFIRMADO",
+          "origin": "ORIGINAL",
+          "static_impact": "Pupila reconocible como acento s?lido, sin interior blanco disponible; no cambia de forma demostrada la neutralidad global.",
+          "C_risk": "No existe interior propio de pupila para editar; flujo de pintura no ejecutado.",
+          "A_risk": "Sin conclusi?n de animaci?n; no probado.",
+          "class": "NORMATIVO",
+          "evidence": "K1-eyes.png",
+          "pending_test": "Tras correcci?n: inspecci?n fuente y misma extracci?n en ojos a 600 y nativo."
+        },
+        {
+          "id": "K1-P-right",
+          "location": "pupila derecha de la imagen",
+          "approx_box_xywh": [
+            615,
+            130,
+            25,
+            30
+          ],
+          "rule": "graphic-contract.md HOLLOW SHAPES; basic.md hollow readable facial features",
+          "binding": true,
+          "certainty": "CONFIRMADO",
+          "origin": "ORIGINAL",
+          "static_impact": "Pupila reconocible como acento s?lido, sin interior blanco disponible; no cambia de forma demostrada la neutralidad global.",
+          "C_risk": "No existe interior propio de pupila para editar; flujo de pintura no ejecutado.",
+          "A_risk": "Sin conclusi?n de animaci?n; no probado.",
+          "class": "NORMATIVO",
+          "evidence": "K1-eyes.png",
+          "pending_test": "Tras correcci?n: inspecci?n fuente y misma extracci?n en ojos a 600 y nativo."
+        },
+        {
+          "id": "K1-PALETTE",
+          "location": "Tinta y fondo/interiores de toda la fuente",
+          "rule": "graphic-contract.md INK AND BACKGROUND",
+          "binding": true,
+          "certainty": "CONFIRMADO",
+          "origin": "ORIGINAL",
+          "static_impact": "No deterioro significativo de reconocimiento demostrado; incumple RGB obligatorios.",
+          "C_risk": "No se ensay? la selecci?n/protecci?n/pintura; no se infiere fallo E2E del ligero fondo gris.",
+          "A_risk": "No verificado",
+          "class": "NORMATIVO",
+          "evidence": "measurements.json + color_check and samples in result.json",
+          "pending_test": "Nueva fuente: RGB exactos, separaci?n AA y blanco interior; reextracci?n con configuraci?n registrada."
+        },
+        {
+          "id": "K1-WIDTH",
+          "location": "Pliegues de t?nica, barba y surcos del bast?n frente a contornos externos",
+          "rule": "basic.md uniform stroke width",
+          "binding": true,
+          "certainty": "CONFIRMADO (visual)",
+          "origin": "ORIGINAL",
+          "static_impact": "Jerarqu?a/taper visibles, pero detalle principal legible a 600 px; no deterioro mayor demostrado.",
+          "C_risk": "No verificado",
+          "A_risk": "Trazos cortos/gruesos y fragmentaci?n podr?an afectar orden/duraci?n, no probado.",
+          "class": "NORMATIVO",
+          "evidence": "K1-hand_belt.png, K1-face.png, K1-grip.png",
+          "pending_test": "Tras normalizaci?n de trazos: confirmar grosor uniforme visual y continuidad a escala de uso."
+        },
+        {
+          "id": "K1-EXT",
+          "location": "Pupila derecha de la imagen",
+          "rule": "technical-validation.md mask-to-render local fidelity",
+          "binding": true,
+          "certainty": "CONFIRMADO para diferencia visual; mecanismo geom?trico/renderizador INDETERMINADO",
+          "origin": "EXTRACCION (etapa posterior a m?scara observada en preview)",
+          "static_impact": "Pupilas s?lidas ya en fuente y m?scara; la pupila derecha de la imagen pierde su volumen redondeado en preview y queda una cu?a unida al contorno. Efecto peque?o/focal a 600 px; neutralidad e identidad conservadas en esta inspecci?n. No se clasifica MAYOR por aumento x4 solamente.",
+          "C_risk": "Contornos cercanos/fusiones locales pueden dificultar superficies; sin mapas/protecci?n equivalentes ni E2E, efecto posterior no probado.",
+          "A_risk": "398 paths K1 / 392 K2 solo diagn?sticos; orden, saltos y compatibilidad no verificados.",
+          "class": "MENOR",
+          "evidence": "K1-eyes.png, K1-use600.png",
+          "pending_test": "Despu?s de corregir las pupilas en la fuente, repetir misma conversi?n con versiones y verificar recuperaci?n local; si persiste, remitir diagn?stico de etapa sin modificar motor."
+        },
+        {
+          "id": "K1-FRAME",
+          "location": "Extremos superior/inferior",
+          "rule": "format.md experimental 5 percent target and brief protected extrema",
+          "binding": "5% no vinculante; extremos protegidos s? vinculante",
+          "certainty": "CONFIRMADO para medidas; p?rdida de contenido INDETERMINADA",
+          "origin": "ORIGINAL",
+          "static_impact": "Dos botas y extremo inferior del bast?n legibles. La bota izquierda de la imagen toca el borde inferior; no se demuestra p?rdida esencial m?s all? del marco.",
+          "C_risk": "No verificado",
+          "A_risk": "No verificado",
+          "class": "INDETERMINADO",
+          "evidence": "K1-crown.png, K1-feet.png, measurements.json",
+          "pending_test": "K1: fuente o composici?n con aire inferior que permita comprobar contorno completo; no afirmar recorte esencial solo por bbox. K2: ninguna prueba obligatoria adicional de encuadre."
+        }
+      ],
+      "corrections_proposed": [
+        {
+          "number": 1,
+          "stage": "boceto/fuente",
+          "region": "ambas pupilas",
+          "proposal": "Redibujar las pupilas como contornos huecos suficientemente grandes y separados de los contornos vecinos, con blanco visible a 600 px. Preservar mirada y expresi?n.",
+          "executed": false,
+          "revalidate": [
+            "source RGB/hollow regions",
+            "same-options extraction",
+            "eyes mask/preview and full 600"
+          ]
+        },
+        {
+          "number": 2,
+          "stage": "boceto/fuente",
+          "region": "acabado lineal y lienzo completo",
+          "proposal": "Normalizar el acabado t?cnico en una revisi?n: tinta #FF00FF, fondo/interiores #FFFFFF y grosor uniforme de l?neas b?sicas; conservar motivos legibles. En K1 disponer aire inferior para verificar la bota completa sin cortar tinta existente.",
+          "executed": false,
+          "revalidate": [
+            "RGB and alpha",
+            "stroke uniformity",
+            "dimensions and margins/extrema",
+            "all affected extraction stages"
+          ]
+        }
+      ],
+      "budget": {
+        "authorized_recommendations": 2,
+        "proposed": 2,
+        "executed": 0,
+        "note": "No generation, source correction, engine change or E2E performed; proposals do not authorize a new budget or altered contract."
+      },
+      "inspections": [
+        {
+          "case": "K1",
+          "output": "K1-eyes.png",
+          "source": "cases\\K1\\original.png",
+          "source_sha256": "60a050c401c563c440e772eaeb1359a376f0351c9e80b47187cc959c647212f7",
+          "box_xywh": [
+            535,
+            100,
+            135,
+            85
+          ],
+          "scale": 4,
+          "resampling": "NEAREST",
+          "panel_index": 0,
+          "displayed": true,
+          "observation": "Pupilas s?lidas ya en fuente y m?scara; la pupila derecha de la imagen pierde su volumen redondeado en preview y queda una cu?a unida al contorno.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K1",
+          "output": "K1-eyes.png",
+          "source": "cases\\K1\\mask.png",
+          "source_sha256": "6995a85eb7b785ce7725884d14a56c2e9f84f09085c64fea0ba82c087a079cf9",
+          "box_xywh": [
+            535,
+            100,
+            135,
+            85
+          ],
+          "scale": 4,
+          "resampling": "NEAREST",
+          "panel_index": 1,
+          "displayed": true,
+          "observation": "Pupilas s?lidas ya en fuente y m?scara; la pupila derecha de la imagen pierde su volumen redondeado en preview y queda una cu?a unida al contorno.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K1",
+          "output": "K1-eyes.png",
+          "source": "cases\\K1\\render.png",
+          "source_sha256": "79ca114fba21545c061ad126340ef68f336aef23d6c036c1b2f3019b2b6d227f",
+          "box_xywh": [
+            535,
+            100,
+            135,
+            85
+          ],
+          "scale": 4,
+          "resampling": "NEAREST",
+          "panel_index": 2,
+          "displayed": true,
+          "observation": "Pupilas s?lidas ya en fuente y m?scara; la pupila derecha de la imagen pierde su volumen redondeado en preview y queda una cu?a unida al contorno.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K1",
+          "output": "K1-face.png",
+          "source": "cases\\K1\\original.png",
+          "source_sha256": "60a050c401c563c440e772eaeb1359a376f0351c9e80b47187cc959c647212f7",
+          "box_xywh": [
+            500,
+            45,
+            230,
+            260
+          ],
+          "scale": 2,
+          "resampling": "NEAREST",
+          "panel_index": 0,
+          "displayed": true,
+          "observation": "Barba larga, nariz, ojos y expresi?n neutral legibles; el peque?o acento de boca cerrada no prueba una cavidad bucal abierta.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K1",
+          "output": "K1-face.png",
+          "source": "cases\\K1\\mask.png",
+          "source_sha256": "6995a85eb7b785ce7725884d14a56c2e9f84f09085c64fea0ba82c087a079cf9",
+          "box_xywh": [
+            500,
+            45,
+            230,
+            260
+          ],
+          "scale": 2,
+          "resampling": "NEAREST",
+          "panel_index": 1,
+          "displayed": true,
+          "observation": "Barba larga, nariz, ojos y expresi?n neutral legibles; el peque?o acento de boca cerrada no prueba una cavidad bucal abierta.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K1",
+          "output": "K1-face.png",
+          "source": "cases\\K1\\render.png",
+          "source_sha256": "79ca114fba21545c061ad126340ef68f336aef23d6c036c1b2f3019b2b6d227f",
+          "box_xywh": [
+            500,
+            45,
+            230,
+            260
+          ],
+          "scale": 2,
+          "resampling": "NEAREST",
+          "panel_index": 2,
+          "displayed": true,
+          "observation": "Barba larga, nariz, ojos y expresi?n neutral legibles; el peque?o acento de boca cerrada no prueba una cavidad bucal abierta.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K1",
+          "output": "K1-grip.png",
+          "source": "cases\\K1\\original.png",
+          "source_sha256": "60a050c401c563c440e772eaeb1359a376f0351c9e80b47187cc959c647212f7",
+          "box_xywh": [
+            745,
+            345,
+            190,
+            340
+          ],
+          "scale": 2,
+          "resampling": "NEAREST",
+          "panel_index": 0,
+          "displayed": true,
+          "observation": "Mano y bast?n distinguibles; el hueco estrecho manga/bast?n se estrecha localmente y aparecen peque?as uniones/irregularidades del preview.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K1",
+          "output": "K1-grip.png",
+          "source": "cases\\K1\\mask.png",
+          "source_sha256": "6995a85eb7b785ce7725884d14a56c2e9f84f09085c64fea0ba82c087a079cf9",
+          "box_xywh": [
+            745,
+            345,
+            190,
+            340
+          ],
+          "scale": 2,
+          "resampling": "NEAREST",
+          "panel_index": 1,
+          "displayed": true,
+          "observation": "Mano y bast?n distinguibles; el hueco estrecho manga/bast?n se estrecha localmente y aparecen peque?as uniones/irregularidades del preview.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K1",
+          "output": "K1-grip.png",
+          "source": "cases\\K1\\render.png",
+          "source_sha256": "79ca114fba21545c061ad126340ef68f336aef23d6c036c1b2f3019b2b6d227f",
+          "box_xywh": [
+            745,
+            345,
+            190,
+            340
+          ],
+          "scale": 2,
+          "resampling": "NEAREST",
+          "panel_index": 2,
+          "displayed": true,
+          "observation": "Mano y bast?n distinguibles; el hueco estrecho manga/bast?n se estrecha localmente y aparecen peque?as uniones/irregularidades del preview.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K1",
+          "output": "K1-hand_belt.png",
+          "source": "cases\\K1\\original.png",
+          "source_sha256": "60a050c401c563c440e772eaeb1359a376f0351c9e80b47187cc959c647212f7",
+          "box_xywh": [
+            300,
+            535,
+            425,
+            315
+          ],
+          "scale": 2,
+          "resampling": "NEAREST",
+          "panel_index": 0,
+          "displayed": true,
+          "observation": "Mano ca?da y medall?n celta legibles; vac?os peque?os del nudo algo deformados, sin p?rdida del motivo a 600 px.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K1",
+          "output": "K1-hand_belt.png",
+          "source": "cases\\K1\\mask.png",
+          "source_sha256": "6995a85eb7b785ce7725884d14a56c2e9f84f09085c64fea0ba82c087a079cf9",
+          "box_xywh": [
+            300,
+            535,
+            425,
+            315
+          ],
+          "scale": 2,
+          "resampling": "NEAREST",
+          "panel_index": 1,
+          "displayed": true,
+          "observation": "Mano ca?da y medall?n celta legibles; vac?os peque?os del nudo algo deformados, sin p?rdida del motivo a 600 px.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K1",
+          "output": "K1-hand_belt.png",
+          "source": "cases\\K1\\render.png",
+          "source_sha256": "79ca114fba21545c061ad126340ef68f336aef23d6c036c1b2f3019b2b6d227f",
+          "box_xywh": [
+            300,
+            535,
+            425,
+            315
+          ],
+          "scale": 2,
+          "resampling": "NEAREST",
+          "panel_index": 2,
+          "displayed": true,
+          "observation": "Mano ca?da y medall?n celta legibles; vac?os peque?os del nudo algo deformados, sin p?rdida del motivo a 600 px.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K1",
+          "output": "K1-hem.png",
+          "source": "cases\\K1\\original.png",
+          "source_sha256": "60a050c401c563c440e772eaeb1359a376f0351c9e80b47187cc959c647212f7",
+          "box_xywh": [
+            355,
+            850,
+            430,
+            165
+          ],
+          "scale": 2,
+          "resampling": "NEAREST",
+          "panel_index": 0,
+          "displayed": true,
+          "observation": "Trenza celta con huecos perceptibles conservados; no se observa desaparici?n del motivo en salida.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K1",
+          "output": "K1-hem.png",
+          "source": "cases\\K1\\mask.png",
+          "source_sha256": "6995a85eb7b785ce7725884d14a56c2e9f84f09085c64fea0ba82c087a079cf9",
+          "box_xywh": [
+            355,
+            850,
+            430,
+            165
+          ],
+          "scale": 2,
+          "resampling": "NEAREST",
+          "panel_index": 1,
+          "displayed": true,
+          "observation": "Trenza celta con huecos perceptibles conservados; no se observa desaparici?n del motivo en salida.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K1",
+          "output": "K1-hem.png",
+          "source": "cases\\K1\\render.png",
+          "source_sha256": "79ca114fba21545c061ad126340ef68f336aef23d6c036c1b2f3019b2b6d227f",
+          "box_xywh": [
+            355,
+            850,
+            430,
+            165
+          ],
+          "scale": 2,
+          "resampling": "NEAREST",
+          "panel_index": 2,
+          "displayed": true,
+          "observation": "Trenza celta con huecos perceptibles conservados; no se observa desaparici?n del motivo en salida.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K1",
+          "output": "K1-feet.png",
+          "source": "cases\\K1\\original.png",
+          "source_sha256": "60a050c401c563c440e772eaeb1359a376f0351c9e80b47187cc959c647212f7",
+          "box_xywh": [
+            295,
+            1030,
+            560,
+            224
+          ],
+          "scale": 2,
+          "resampling": "NEAREST",
+          "panel_index": 0,
+          "displayed": true,
+          "observation": "Dos botas y extremo inferior del bast?n legibles. La bota izquierda de la imagen toca el borde inferior; no se demuestra p?rdida esencial m?s all? del marco.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K1",
+          "output": "K1-feet.png",
+          "source": "cases\\K1\\mask.png",
+          "source_sha256": "6995a85eb7b785ce7725884d14a56c2e9f84f09085c64fea0ba82c087a079cf9",
+          "box_xywh": [
+            295,
+            1030,
+            560,
+            224
+          ],
+          "scale": 2,
+          "resampling": "NEAREST",
+          "panel_index": 1,
+          "displayed": true,
+          "observation": "Dos botas y extremo inferior del bast?n legibles. La bota izquierda de la imagen toca el borde inferior; no se demuestra p?rdida esencial m?s all? del marco.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K1",
+          "output": "K1-feet.png",
+          "source": "cases\\K1\\render.png",
+          "source_sha256": "79ca114fba21545c061ad126340ef68f336aef23d6c036c1b2f3019b2b6d227f",
+          "box_xywh": [
+            295,
+            1030,
+            560,
+            224
+          ],
+          "scale": 2,
+          "resampling": "NEAREST",
+          "panel_index": 2,
+          "displayed": true,
+          "observation": "Dos botas y extremo inferior del bast?n legibles. La bota izquierda de la imagen toca el borde inferior; no se demuestra p?rdida esencial m?s all? del marco.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K1",
+          "output": "K1-crown.png",
+          "source": "cases\\K1\\original.png",
+          "source_sha256": "60a050c401c563c440e772eaeb1359a376f0351c9e80b47187cc959c647212f7",
+          "box_xywh": [
+            425,
+            0,
+            265,
+            90
+          ],
+          "scale": 3,
+          "resampling": "NEAREST",
+          "panel_index": 0,
+          "displayed": true,
+          "observation": "Cabeza contenida con margen peque?o; mechones y contorno superior conservados.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K1",
+          "output": "K1-crown.png",
+          "source": "cases\\K1\\mask.png",
+          "source_sha256": "6995a85eb7b785ce7725884d14a56c2e9f84f09085c64fea0ba82c087a079cf9",
+          "box_xywh": [
+            425,
+            0,
+            265,
+            90
+          ],
+          "scale": 3,
+          "resampling": "NEAREST",
+          "panel_index": 1,
+          "displayed": true,
+          "observation": "Cabeza contenida con margen peque?o; mechones y contorno superior conservados.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K1",
+          "output": "K1-crown.png",
+          "source": "cases\\K1\\render.png",
+          "source_sha256": "79ca114fba21545c061ad126340ef68f336aef23d6c036c1b2f3019b2b6d227f",
+          "box_xywh": [
+            425,
+            0,
+            265,
+            90
+          ],
+          "scale": 3,
+          "resampling": "NEAREST",
+          "panel_index": 2,
+          "displayed": true,
+          "observation": "Cabeza contenida con margen peque?o; mechones y contorno superior conservados.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K1",
+          "output": "K1-use600.png",
+          "source": "cases\\K1\\original.png",
+          "source_sha256": "60a050c401c563c440e772eaeb1359a376f0351c9e80b47187cc959c647212f7",
+          "box_xywh": [
+            0,
+            0,
+            1254,
+            1254
+          ],
+          "scale": 0.4784688995215311,
+          "resampling": "LANCZOS",
+          "panel_index": 0,
+          "displayed": true,
+          "observation": "Identidad, cuerpo de pie, bast?n, tunica y neutralidad reconocibles. La alteraci?n ocular es focal; no se demuestra cambio esencial de expresi?n.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K1",
+          "output": "K1-use600.png",
+          "source": "cases\\K1\\mask.png",
+          "source_sha256": "6995a85eb7b785ce7725884d14a56c2e9f84f09085c64fea0ba82c087a079cf9",
+          "box_xywh": [
+            0,
+            0,
+            1254,
+            1254
+          ],
+          "scale": 0.4784688995215311,
+          "resampling": "LANCZOS",
+          "panel_index": 1,
+          "displayed": true,
+          "observation": "Identidad, cuerpo de pie, bast?n, tunica y neutralidad reconocibles. La alteraci?n ocular es focal; no se demuestra cambio esencial de expresi?n.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K1",
+          "output": "K1-use600.png",
+          "source": "cases\\K1\\render.png",
+          "source_sha256": "79ca114fba21545c061ad126340ef68f336aef23d6c036c1b2f3019b2b6d227f",
+          "box_xywh": [
+            0,
+            0,
+            1254,
+            1254
+          ],
+          "scale": 0.4784688995215311,
+          "resampling": "LANCZOS",
+          "panel_index": 2,
+          "displayed": true,
+          "observation": "Identidad, cuerpo de pie, bast?n, tunica y neutralidad reconocibles. La alteraci?n ocular es focal; no se demuestra cambio esencial de expresi?n.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K1",
+          "output": null,
+          "source": "cases\\K1\\original.png",
+          "source_sha256": "60a050c401c563c440e772eaeb1359a376f0351c9e80b47187cc959c647212f7",
+          "box_xywh": [
+            0,
+            0,
+            1254,
+            1254
+          ],
+          "scale": 1,
+          "resampling": "none requested; full native image passed to view_image, physical UI display scale not measured",
+          "displayed": true,
+          "view_tool": "view_image",
+          "observation": "Inspecci?n global de la fuente archivada; juicio a 600 px posteriormente hecho sobre panel espec?fico."
+        },
+        {
+          "case": "K1",
+          "output": null,
+          "source": "cases\\K1\\mask.png",
+          "source_sha256": "6995a85eb7b785ce7725884d14a56c2e9f84f09085c64fea0ba82c087a079cf9",
+          "box_xywh": [
+            0,
+            0,
+            1254,
+            1254
+          ],
+          "scale": 1,
+          "resampling": "none requested; full native image passed to view_image, physical UI display scale not measured",
+          "displayed": true,
+          "view_tool": "view_image",
+          "observation": "Inspecci?n global de la fuente archivada; juicio a 600 px posteriormente hecho sobre panel espec?fico."
+        },
+        {
+          "case": "K1",
+          "output": null,
+          "source": "cases\\K1\\render.png",
+          "source_sha256": "79ca114fba21545c061ad126340ef68f336aef23d6c036c1b2f3019b2b6d227f",
+          "box_xywh": [
+            0,
+            0,
+            1254,
+            1254
+          ],
+          "scale": 1,
+          "resampling": "none requested; full native image passed to view_image, physical UI display scale not measured",
+          "displayed": true,
+          "view_tool": "view_image",
+          "observation": "Inspecci?n global de la fuente archivada; juicio a 600 px posteriormente hecho sobre panel espec?fico."
+        }
+      ],
+      "limits": [
+        "Aptitud visual archivada no equivale a perfil S completo: falta reproducibilidad del motor/dependencias y versi?n del renderer.",
+        "No fresh extraction or SVG render executed; archived preview inspected as supplied by provenance.",
+        "No source region/protection maps supplied or required independent colorable surfaces specified. No segmentation or paint trial performed.",
+        "RGB/bbox calculations are diagnostics and not acceptance thresholds.",
+        "No exhaustive per-pixel verification of every contour closure; observations are limited to listed views and use scale."
+      ],
+      "static_original_scope": "Utilidad/lectura est?tica observada a 600 px; no aceptaci?n como entrega conforme. En K1 la verificaci?n de protecci?n completa del borde inferior queda pendiente por separado."
+    },
+    {
+      "case": "K2",
+      "recorded_before_cross_case_comparison": true,
+      "graphic_conformity": "NO CONFORME",
+      "static_original": "APTO CON OBSERVACIONES",
+      "static_extraction_archived_visual": "APTO CON OBSERVACIONES",
+      "full_S": "NO VERIFICADO",
+      "recommendation": "CORREGIR",
+      "reasons": [
+        "Pupilas rellenas en el original; obligaci?n contractual vinculante de pupilas huecas incumplida.",
+        "RGB exactos incumplidos: cero p?xeles #FF00FF; fondo e interiores no uniformemente #FFFFFF.",
+        "Trazos interiores de pliegues y barba se afinan respecto a contornos, frente al grosor uniforme b?sico requerido."
+      ],
+      "observations": [
+        "El preview conserva las dos pupilas reconocibles, con contornos algo deformados; no demuestra alteraci?n esencial de identidad o neutralidad a 600 px.",
+        "Margen inferior 7 px y superior 13 px; extremos visibles, objetivos 5 % no alcanzados verticalmente sin convertirlos en umbral."
+      ],
+      "C": "NO SOLICITADO; NO VERIFICADO",
+      "A": "NO SOLICITADO; NO VERIFICADO",
+      "case_brief": "cases/K2/brief.md",
+      "contract": [
+        "contract/graphic-contract.md",
+        "contract/basic.md",
+        "contract/format.md"
+      ],
+      "non_applicable_contract": "contract/advanced.md (read, not applied as requested variant is basic)",
+      "use_height_px": 600,
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "aspect_check": "1254*1 == 1254*1; exact 1:1",
+      "source_and_artifacts": {
+        "brief.md": "602957c30dfc1043ef3403b3bf3897ec5cafc3d6876b7a9cf6c6f85541e1b1b8",
+        "drawing.svg": "7d60d9ca2ba43ef0895859e6d500d5a5114808cd7ba47196f32b372873e7c8f4",
+        "mask.png": "f23631909af13a8e5ce30da6b787b41a2f775879a7d341f9c5dd9ffe6acc5657",
+        "options.json": "abfc7641734525cea0ac651dd01eeb559750b1461be5a3d62f6c47079bd3fa89",
+        "original.png": "587ad5ccbeb8ff3b4f771592daf97e0568e8ab5a781545633abedd1be0f15474",
+        "render.png": "79a3c1fe930b9c184c998f7f25826041d823f118c5251602cf1ce22995645be5"
+      },
+      "color_check": {
+        "exact_magenta_pixels": 0,
+        "exact_white_pixels": 49497,
+        "background_sample_xy_rgb": [
+          {
+            "xy": [
+              0,
+              0
+            ],
+            "rgb": [
+              253,
+              253,
+              253
+            ]
+          },
+          {
+            "xy": [
+              100,
+              600
+            ],
+            "rgb": [
+              254,
+              254,
+              253
+            ]
+          },
+          {
+            "xy": [
+              600,
+              800
+            ],
+            "rgb": [
+              254,
+              254,
+              253
+            ]
+          }
+        ],
+        "pupil_sample": {
+          "xy": [
+            594,
+            165
+          ],
+          "rgb": [
+            253,
+            2,
+            221
+          ]
+        }
+      },
+      "margins": {
+        "method": "Diagnostic dominant-magenta bbox: R>200, G<128, B>200; half-open bbox. Does not claim to detect every AA edge. Corroborated with full image and extrema crops.",
+        "ltrb_px": [
+          217,
+          13,
+          224,
+          7
+        ],
+        "ltrb_percent": [
+          17.3046,
+          1.0367,
+          17.8628,
+          0.5582
+        ],
+        "experimental_target_per_border_px": 63,
+        "target_binding": false,
+        "multi_subject_separation": "not applicable; one subject"
+      },
+      "matrix": [
+        {
+          "requirement": "Druida anciano, barba larga, t?nica, bast?n de madera y aspecto caricaturesco Disney",
+          "binding": true,
+          "check": "Global native, 600 px, face, grip, belt/hem",
+          "status": "CUMPLE",
+          "evidence": "Visual qualitative judgment; no single artistic template imposed."
+        },
+        {
+          "requirement": "De pie en pose natural/simple, agarre visible y expresi?n neutral",
+          "binding": true,
+          "check": "Global 600, face, grip",
+          "status": "CUMPLE",
+          "evidence": "Lectura global adecuada: anciano druida de pie, t?nica, barba y bast?n con expresi?n neutral."
+        },
+        {
+          "requirement": "Formato 1:1 y opacidad",
+          "binding": true,
+          "check": "Pillow dimensions, alpha extrema",
+          "status": "CUMPLE",
+          "evidence": "1254x1254, source RGB opaque; alpha conversion 255 everywhere."
+        },
+        {
+          "requirement": "Cuerpo completo y extremos protegidos",
+          "binding": true,
+          "check": "Global + crown/feet/grip",
+          "status": "CUMPLE",
+          "evidence": "Botas y punta del bast?n dentro del lienzo; banda blanca inferior visible."
+        },
+        {
+          "requirement": "Pupilas huecas con centro blanco visible y separadas",
+          "binding": true,
+          "check": "Eyes x4 NEAREST and 600 px",
+          "status": "INCUMPLE",
+          "evidence": "Two solid pupil masses; no white interior; contours already contact adjacent outline in source."
+        },
+        {
+          "requirement": "Tinta #FF00FF y fondo/interiores #FFFFFF",
+          "binding": true,
+          "check": "Exact RGB inventory and non-edge pixel samples",
+          "status": "INCUMPLE",
+          "evidence": "0 exact #FF00FF pixels; off-white background/interior samples. Not merely AA at contour edges."
+        },
+        {
+          "requirement": "Variante b?sica: grosor uniforme exterior/interior",
+          "binding": true,
+          "check": "Hand/belt, hem, face and full view",
+          "status": "INCUMPLE",
+          "evidence": "Thin tapering interior folds/beard/staff grooves compared with broader contours; no numeric tolerance invented."
+        },
+        {
+          "requirement": "Simplificaci?n reconocible, detalles esenciales legibles y sin sombreado",
+          "binding": true,
+          "check": "Full 600, hands, ornament",
+          "status": "CUMPLE",
+          "evidence": "Celtic ornament remains readable, not a dense solid region. Repetition alone does not demonstrate major damage."
+        },
+        {
+          "requirement": "M?rgenes 5 % y separaci?n 3 %",
+          "binding": false,
+          "check": "Measured bbox plus global composition",
+          "status": "OBSERVACION",
+          "evidence": "Margins L,T,R,B=[217, 13, 224, 7]; vertical target missed, not an automatic functional rejection; one subject."
+        },
+        {
+          "requirement": "Correspondencia documental original/m?scara/SVG/preview/configuraci?n",
+          "binding": true,
+          "check": "Manifest SHA256 + supplied provenance/options + dimensions/viewBox",
+          "status": "CUMPLE",
+          "evidence": "All manifest hashes match. Provenance is supplied documentary evidence, not independently reconstructed conversion."
+        },
+        {
+          "requirement": "Fidelidad de extracci?n est?tica observada",
+          "binding": true,
+          "check": "Original/real archived mask/archived preview aligned at 600 and local crops",
+          "status": "OBSERVACION",
+          "evidence": "Pupilas s?lidas y pr?ximas/unidas al contorno ya en fuente; preview conserva dos masas reconocibles, con deformaci?n local. No p?rdida esencial de silueta/pose demostrada."
+        },
+        {
+          "requirement": "Reproducibilidad integral del procesamiento con mismo motor/dependencias",
+          "binding": true,
+          "check": "Inspect package inventory/provenance",
+          "status": "NO VERIFICADO",
+          "evidence": "No engine/code hash/version, dependencies or preview renderer/version supplied; no rerun performed."
+        }
+      ],
+      "findings": [
+        {
+          "id": "K2-P-left",
+          "location": "pupila izquierda de la imagen",
+          "approx_box_xywh": [
+            580,
+            150,
+            28,
+            30
+          ],
+          "rule": "graphic-contract.md HOLLOW SHAPES; basic.md hollow readable facial features",
+          "binding": true,
+          "certainty": "CONFIRMADO",
+          "origin": "ORIGINAL",
+          "static_impact": "Pupila reconocible como acento s?lido, sin interior blanco disponible; no cambia de forma demostrada la neutralidad global.",
+          "C_risk": "No existe interior propio de pupila para editar; flujo de pintura no ejecutado.",
+          "A_risk": "Sin conclusi?n de animaci?n; no probado.",
+          "class": "NORMATIVO",
+          "evidence": "K2-eyes.png",
+          "pending_test": "Tras correcci?n: inspecci?n fuente y misma extracci?n en ojos a 600 y nativo."
+        },
+        {
+          "id": "K2-P-right",
+          "location": "pupila derecha de la imagen",
+          "approx_box_xywh": [
+            630,
+            145,
+            30,
+            30
+          ],
+          "rule": "graphic-contract.md HOLLOW SHAPES; basic.md hollow readable facial features",
+          "binding": true,
+          "certainty": "CONFIRMADO",
+          "origin": "ORIGINAL",
+          "static_impact": "Pupila reconocible como acento s?lido, sin interior blanco disponible; no cambia de forma demostrada la neutralidad global.",
+          "C_risk": "No existe interior propio de pupila para editar; flujo de pintura no ejecutado.",
+          "A_risk": "Sin conclusi?n de animaci?n; no probado.",
+          "class": "NORMATIVO",
+          "evidence": "K2-eyes.png",
+          "pending_test": "Tras correcci?n: inspecci?n fuente y misma extracci?n en ojos a 600 y nativo."
+        },
+        {
+          "id": "K2-PALETTE",
+          "location": "Tinta y fondo/interiores de toda la fuente",
+          "rule": "graphic-contract.md INK AND BACKGROUND",
+          "binding": true,
+          "certainty": "CONFIRMADO",
+          "origin": "ORIGINAL",
+          "static_impact": "No deterioro significativo de reconocimiento demostrado; incumple RGB obligatorios.",
+          "C_risk": "No se ensay? la selecci?n/protecci?n/pintura; no se infiere fallo E2E del ligero fondo gris.",
+          "A_risk": "No verificado",
+          "class": "NORMATIVO",
+          "evidence": "measurements.json + color_check and samples in result.json",
+          "pending_test": "Nueva fuente: RGB exactos, separaci?n AA y blanco interior; reextracci?n con configuraci?n registrada."
+        },
+        {
+          "id": "K2-WIDTH",
+          "location": "Pliegues de t?nica, barba y surcos del bast?n frente a contornos externos",
+          "rule": "basic.md uniform stroke width",
+          "binding": true,
+          "certainty": "CONFIRMADO (visual)",
+          "origin": "ORIGINAL",
+          "static_impact": "Jerarqu?a/taper visibles, pero detalle principal legible a 600 px; no deterioro mayor demostrado.",
+          "C_risk": "No verificado",
+          "A_risk": "Trazos cortos/gruesos y fragmentaci?n podr?an afectar orden/duraci?n, no probado.",
+          "class": "NORMATIVO",
+          "evidence": "K2-hand_belt.png, K2-face.png, K2-grip.png",
+          "pending_test": "Tras normalizaci?n de trazos: confirmar grosor uniforme visual y continuidad a escala de uso."
+        },
+        {
+          "id": "K2-EXT",
+          "location": "Pupilas y peque?as uniones de contornos",
+          "rule": "technical-validation.md mask-to-render local fidelity",
+          "binding": true,
+          "certainty": "CONFIRMADO para diferencia visual; mecanismo geom?trico/renderizador INDETERMINADO",
+          "origin": "EXTRACCION (etapa posterior a m?scara observada en preview)",
+          "static_impact": "Pupilas s?lidas y pr?ximas/unidas al contorno ya en fuente; preview conserva dos masas reconocibles, con deformaci?n local. Efecto peque?o/focal a 600 px; neutralidad e identidad conservadas en esta inspecci?n. No se clasifica MAYOR por aumento x4 solamente.",
+          "C_risk": "Contornos cercanos/fusiones locales pueden dificultar superficies; sin mapas/protecci?n equivalentes ni E2E, efecto posterior no probado.",
+          "A_risk": "398 paths K1 / 392 K2 solo diagn?sticos; orden, saltos y compatibilidad no verificados.",
+          "class": "MENOR",
+          "evidence": "K2-eyes.png, K2-use600.png",
+          "pending_test": "Despu?s de corregir las pupilas en la fuente, repetir misma conversi?n con versiones y verificar recuperaci?n local; si persiste, remitir diagn?stico de etapa sin modificar motor."
+        },
+        {
+          "id": "K2-FRAME",
+          "location": "Extremos superior/inferior",
+          "rule": "format.md experimental 5 percent target and brief protected extrema",
+          "binding": "5% no vinculante; extremos protegidos s? vinculante",
+          "certainty": "CONFIRMADO",
+          "origin": "ORIGINAL",
+          "static_impact": "Botas y punta del bast?n dentro del lienzo; banda blanca inferior visible.",
+          "C_risk": "No verificado",
+          "A_risk": "No verificado",
+          "class": "MENOR",
+          "evidence": "K2-crown.png, K2-feet.png, measurements.json",
+          "pending_test": "K1: fuente o composici?n con aire inferior que permita comprobar contorno completo; no afirmar recorte esencial solo por bbox. K2: ninguna prueba obligatoria adicional de encuadre."
+        }
+      ],
+      "corrections_proposed": [
+        {
+          "number": 1,
+          "stage": "boceto/fuente",
+          "region": "ambas pupilas",
+          "proposal": "Redibujar las pupilas como contornos huecos suficientemente grandes y separados de los contornos vecinos, con blanco visible a 600 px. Preservar mirada y expresi?n.",
+          "executed": false,
+          "revalidate": [
+            "source RGB/hollow regions",
+            "same-options extraction",
+            "eyes mask/preview and full 600"
+          ]
+        },
+        {
+          "number": 2,
+          "stage": "boceto/fuente",
+          "region": "acabado lineal y lienzo completo",
+          "proposal": "Normalizar el acabado t?cnico en una revisi?n: tinta #FF00FF, fondo/interiores #FFFFFF y grosor uniforme de l?neas b?sicas; conservar motivos legibles. En K1 disponer aire inferior para verificar la bota completa sin cortar tinta existente.",
+          "executed": false,
+          "revalidate": [
+            "RGB and alpha",
+            "stroke uniformity",
+            "dimensions and margins/extrema",
+            "all affected extraction stages"
+          ]
+        }
+      ],
+      "budget": {
+        "authorized_recommendations": 2,
+        "proposed": 2,
+        "executed": 0,
+        "note": "No generation, source correction, engine change or E2E performed; proposals do not authorize a new budget or altered contract."
+      },
+      "inspections": [
+        {
+          "case": "K2",
+          "output": "K2-eyes.png",
+          "source": "cases\\K2\\original.png",
+          "source_sha256": "587ad5ccbeb8ff3b4f771592daf97e0568e8ab5a781545633abedd1be0f15474",
+          "box_xywh": [
+            545,
+            115,
+            145,
+            85
+          ],
+          "scale": 4,
+          "resampling": "NEAREST",
+          "panel_index": 0,
+          "displayed": true,
+          "observation": "Pupilas s?lidas y pr?ximas/unidas al contorno ya en fuente; preview conserva dos masas reconocibles, con deformaci?n local.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K2",
+          "output": "K2-eyes.png",
+          "source": "cases\\K2\\mask.png",
+          "source_sha256": "f23631909af13a8e5ce30da6b787b41a2f775879a7d341f9c5dd9ffe6acc5657",
+          "box_xywh": [
+            545,
+            115,
+            145,
+            85
+          ],
+          "scale": 4,
+          "resampling": "NEAREST",
+          "panel_index": 1,
+          "displayed": true,
+          "observation": "Pupilas s?lidas y pr?ximas/unidas al contorno ya en fuente; preview conserva dos masas reconocibles, con deformaci?n local.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K2",
+          "output": "K2-eyes.png",
+          "source": "cases\\K2\\render.png",
+          "source_sha256": "79a3c1fe930b9c184c998f7f25826041d823f118c5251602cf1ce22995645be5",
+          "box_xywh": [
+            545,
+            115,
+            145,
+            85
+          ],
+          "scale": 4,
+          "resampling": "NEAREST",
+          "panel_index": 2,
+          "displayed": true,
+          "observation": "Pupilas s?lidas y pr?ximas/unidas al contorno ya en fuente; preview conserva dos masas reconocibles, con deformaci?n local.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K2",
+          "output": "K2-face.png",
+          "source": "cases\\K2\\original.png",
+          "source_sha256": "587ad5ccbeb8ff3b4f771592daf97e0568e8ab5a781545633abedd1be0f15474",
+          "box_xywh": [
+            500,
+            55,
+            235,
+            285
+          ],
+          "scale": 2,
+          "resampling": "NEAREST",
+          "panel_index": 0,
+          "displayed": true,
+          "observation": "Rostro de anciano caricaturesco y barba larga legibles. La boca queda cubierta por bigote/barba; no se exige inventar dientes o una cavidad abierta.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K2",
+          "output": "K2-face.png",
+          "source": "cases\\K2\\mask.png",
+          "source_sha256": "f23631909af13a8e5ce30da6b787b41a2f775879a7d341f9c5dd9ffe6acc5657",
+          "box_xywh": [
+            500,
+            55,
+            235,
+            285
+          ],
+          "scale": 2,
+          "resampling": "NEAREST",
+          "panel_index": 1,
+          "displayed": true,
+          "observation": "Rostro de anciano caricaturesco y barba larga legibles. La boca queda cubierta por bigote/barba; no se exige inventar dientes o una cavidad abierta.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K2",
+          "output": "K2-face.png",
+          "source": "cases\\K2\\render.png",
+          "source_sha256": "79a3c1fe930b9c184c998f7f25826041d823f118c5251602cf1ce22995645be5",
+          "box_xywh": [
+            500,
+            55,
+            235,
+            285
+          ],
+          "scale": 2,
+          "resampling": "NEAREST",
+          "panel_index": 2,
+          "displayed": true,
+          "observation": "Rostro de anciano caricaturesco y barba larga legibles. La boca queda cubierta por bigote/barba; no se exige inventar dientes o una cavidad abierta.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K2",
+          "output": "K2-grip.png",
+          "source": "cases\\K2\\original.png",
+          "source_sha256": "587ad5ccbeb8ff3b4f771592daf97e0568e8ab5a781545633abedd1be0f15474",
+          "box_xywh": [
+            755,
+            365,
+            205,
+            345
+          ],
+          "scale": 2,
+          "resampling": "NEAREST",
+          "panel_index": 0,
+          "displayed": true,
+          "observation": "Agarre y bast?n diferenciados; espacios de la manga y dedos conservan lectura.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K2",
+          "output": "K2-grip.png",
+          "source": "cases\\K2\\mask.png",
+          "source_sha256": "f23631909af13a8e5ce30da6b787b41a2f775879a7d341f9c5dd9ffe6acc5657",
+          "box_xywh": [
+            755,
+            365,
+            205,
+            345
+          ],
+          "scale": 2,
+          "resampling": "NEAREST",
+          "panel_index": 1,
+          "displayed": true,
+          "observation": "Agarre y bast?n diferenciados; espacios de la manga y dedos conservan lectura.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K2",
+          "output": "K2-grip.png",
+          "source": "cases\\K2\\render.png",
+          "source_sha256": "79a3c1fe930b9c184c998f7f25826041d823f118c5251602cf1ce22995645be5",
+          "box_xywh": [
+            755,
+            365,
+            205,
+            345
+          ],
+          "scale": 2,
+          "resampling": "NEAREST",
+          "panel_index": 2,
+          "displayed": true,
+          "observation": "Agarre y bast?n diferenciados; espacios de la manga y dedos conservan lectura.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K2",
+          "output": "K2-hand_belt.png",
+          "source": "cases\\K2\\original.png",
+          "source_sha256": "587ad5ccbeb8ff3b4f771592daf97e0568e8ab5a781545633abedd1be0f15474",
+          "box_xywh": [
+            285,
+            595,
+            465,
+            310
+          ],
+          "scale": 2,
+          "resampling": "NEAREST",
+          "panel_index": 0,
+          "displayed": true,
+          "observation": "Mano y espirales celtas legibles; pliegues se afinan respecto a contornos externos.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K2",
+          "output": "K2-hand_belt.png",
+          "source": "cases\\K2\\mask.png",
+          "source_sha256": "f23631909af13a8e5ce30da6b787b41a2f775879a7d341f9c5dd9ffe6acc5657",
+          "box_xywh": [
+            285,
+            595,
+            465,
+            310
+          ],
+          "scale": 2,
+          "resampling": "NEAREST",
+          "panel_index": 1,
+          "displayed": true,
+          "observation": "Mano y espirales celtas legibles; pliegues se afinan respecto a contornos externos.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K2",
+          "output": "K2-hand_belt.png",
+          "source": "cases\\K2\\render.png",
+          "source_sha256": "79a3c1fe930b9c184c998f7f25826041d823f118c5251602cf1ce22995645be5",
+          "box_xywh": [
+            285,
+            595,
+            465,
+            310
+          ],
+          "scale": 2,
+          "resampling": "NEAREST",
+          "panel_index": 2,
+          "displayed": true,
+          "observation": "Mano y espirales celtas legibles; pliegues se afinan respecto a contornos externos.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K2",
+          "output": "K2-hem.png",
+          "source": "cases\\K2\\original.png",
+          "source_sha256": "587ad5ccbeb8ff3b4f771592daf97e0568e8ab5a781545633abedd1be0f15474",
+          "box_xywh": [
+            335,
+            875,
+            460,
+            155
+          ],
+          "scale": 2,
+          "resampling": "NEAREST",
+          "panel_index": 0,
+          "displayed": true,
+          "observation": "Trenza repetida legible y huecos conservados; no hay masa rellena general del borde.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K2",
+          "output": "K2-hem.png",
+          "source": "cases\\K2\\mask.png",
+          "source_sha256": "f23631909af13a8e5ce30da6b787b41a2f775879a7d341f9c5dd9ffe6acc5657",
+          "box_xywh": [
+            335,
+            875,
+            460,
+            155
+          ],
+          "scale": 2,
+          "resampling": "NEAREST",
+          "panel_index": 1,
+          "displayed": true,
+          "observation": "Trenza repetida legible y huecos conservados; no hay masa rellena general del borde.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K2",
+          "output": "K2-hem.png",
+          "source": "cases\\K2\\render.png",
+          "source_sha256": "79a3c1fe930b9c184c998f7f25826041d823f118c5251602cf1ce22995645be5",
+          "box_xywh": [
+            335,
+            875,
+            460,
+            155
+          ],
+          "scale": 2,
+          "resampling": "NEAREST",
+          "panel_index": 2,
+          "displayed": true,
+          "observation": "Trenza repetida legible y huecos conservados; no hay masa rellena general del borde.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K2",
+          "output": "K2-feet.png",
+          "source": "cases\\K2\\original.png",
+          "source_sha256": "587ad5ccbeb8ff3b4f771592daf97e0568e8ab5a781545633abedd1be0f15474",
+          "box_xywh": [
+            295,
+            1030,
+            590,
+            224
+          ],
+          "scale": 2,
+          "resampling": "NEAREST",
+          "panel_index": 0,
+          "displayed": true,
+          "observation": "Botas y punta del bast?n dentro del lienzo; banda blanca inferior visible.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K2",
+          "output": "K2-feet.png",
+          "source": "cases\\K2\\mask.png",
+          "source_sha256": "f23631909af13a8e5ce30da6b787b41a2f775879a7d341f9c5dd9ffe6acc5657",
+          "box_xywh": [
+            295,
+            1030,
+            590,
+            224
+          ],
+          "scale": 2,
+          "resampling": "NEAREST",
+          "panel_index": 1,
+          "displayed": true,
+          "observation": "Botas y punta del bast?n dentro del lienzo; banda blanca inferior visible.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K2",
+          "output": "K2-feet.png",
+          "source": "cases\\K2\\render.png",
+          "source_sha256": "79a3c1fe930b9c184c998f7f25826041d823f118c5251602cf1ce22995645be5",
+          "box_xywh": [
+            295,
+            1030,
+            590,
+            224
+          ],
+          "scale": 2,
+          "resampling": "NEAREST",
+          "panel_index": 2,
+          "displayed": true,
+          "observation": "Botas y punta del bast?n dentro del lienzo; banda blanca inferior visible.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K2",
+          "output": "K2-crown.png",
+          "source": "cases\\K2\\original.png",
+          "source_sha256": "587ad5ccbeb8ff3b4f771592daf97e0568e8ab5a781545633abedd1be0f15474",
+          "box_xywh": [
+            425,
+            0,
+            295,
+            105
+          ],
+          "scale": 3,
+          "resampling": "NEAREST",
+          "panel_index": 0,
+          "displayed": true,
+          "observation": "Cabeza completa dentro del lienzo; margen superior peque?o y continuidad principal conservada.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K2",
+          "output": "K2-crown.png",
+          "source": "cases\\K2\\mask.png",
+          "source_sha256": "f23631909af13a8e5ce30da6b787b41a2f775879a7d341f9c5dd9ffe6acc5657",
+          "box_xywh": [
+            425,
+            0,
+            295,
+            105
+          ],
+          "scale": 3,
+          "resampling": "NEAREST",
+          "panel_index": 1,
+          "displayed": true,
+          "observation": "Cabeza completa dentro del lienzo; margen superior peque?o y continuidad principal conservada.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K2",
+          "output": "K2-crown.png",
+          "source": "cases\\K2\\render.png",
+          "source_sha256": "79a3c1fe930b9c184c998f7f25826041d823f118c5251602cf1ce22995645be5",
+          "box_xywh": [
+            425,
+            0,
+            295,
+            105
+          ],
+          "scale": 3,
+          "resampling": "NEAREST",
+          "panel_index": 2,
+          "displayed": true,
+          "observation": "Cabeza completa dentro del lienzo; margen superior peque?o y continuidad principal conservada.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K2",
+          "output": "K2-use600.png",
+          "source": "cases\\K2\\original.png",
+          "source_sha256": "587ad5ccbeb8ff3b4f771592daf97e0568e8ab5a781545633abedd1be0f15474",
+          "box_xywh": [
+            0,
+            0,
+            1254,
+            1254
+          ],
+          "scale": 0.4784688995215311,
+          "resampling": "LANCZOS",
+          "panel_index": 0,
+          "displayed": true,
+          "observation": "Lectura global adecuada: anciano druida de pie, t?nica, barba y bast?n con expresi?n neutral.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K2",
+          "output": "K2-use600.png",
+          "source": "cases\\K2\\mask.png",
+          "source_sha256": "f23631909af13a8e5ce30da6b787b41a2f775879a7d341f9c5dd9ffe6acc5657",
+          "box_xywh": [
+            0,
+            0,
+            1254,
+            1254
+          ],
+          "scale": 0.4784688995215311,
+          "resampling": "LANCZOS",
+          "panel_index": 1,
+          "displayed": true,
+          "observation": "Lectura global adecuada: anciano druida de pie, t?nica, barba y bast?n con expresi?n neutral.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K2",
+          "output": "K2-use600.png",
+          "source": "cases\\K2\\render.png",
+          "source_sha256": "79a3c1fe930b9c184c998f7f25826041d823f118c5251602cf1ce22995645be5",
+          "box_xywh": [
+            0,
+            0,
+            1254,
+            1254
+          ],
+          "scale": 0.4784688995215311,
+          "resampling": "LANCZOS",
+          "panel_index": 2,
+          "displayed": true,
+          "observation": "Lectura global adecuada: anciano druida de pie, t?nica, barba y bast?n con expresi?n neutral.",
+          "view_tool": "view_image via functions.exec; displayed the diagnostic board containing all three panels",
+          "alignment": "Identity: all supplied stages 1254x1254, SVG viewBox 0 0 1254 1254; no offset/warp; crop coordinates identical."
+        },
+        {
+          "case": "K2",
+          "output": null,
+          "source": "cases\\K2\\original.png",
+          "source_sha256": "587ad5ccbeb8ff3b4f771592daf97e0568e8ab5a781545633abedd1be0f15474",
+          "box_xywh": [
+            0,
+            0,
+            1254,
+            1254
+          ],
+          "scale": 1,
+          "resampling": "none requested; full native image passed to view_image, physical UI display scale not measured",
+          "displayed": true,
+          "view_tool": "view_image",
+          "observation": "Inspecci?n global de la fuente archivada; juicio a 600 px posteriormente hecho sobre panel espec?fico."
+        },
+        {
+          "case": "K2",
+          "output": null,
+          "source": "cases\\K2\\mask.png",
+          "source_sha256": "f23631909af13a8e5ce30da6b787b41a2f775879a7d341f9c5dd9ffe6acc5657",
+          "box_xywh": [
+            0,
+            0,
+            1254,
+            1254
+          ],
+          "scale": 1,
+          "resampling": "none requested; full native image passed to view_image, physical UI display scale not measured",
+          "displayed": true,
+          "view_tool": "view_image",
+          "observation": "Inspecci?n global de la fuente archivada; juicio a 600 px posteriormente hecho sobre panel espec?fico."
+        },
+        {
+          "case": "K2",
+          "output": null,
+          "source": "cases\\K2\\render.png",
+          "source_sha256": "79a3c1fe930b9c184c998f7f25826041d823f118c5251602cf1ce22995645be5",
+          "box_xywh": [
+            0,
+            0,
+            1254,
+            1254
+          ],
+          "scale": 1,
+          "resampling": "none requested; full native image passed to view_image, physical UI display scale not measured",
+          "displayed": true,
+          "view_tool": "view_image",
+          "observation": "Inspecci?n global de la fuente archivada; juicio a 600 px posteriormente hecho sobre panel espec?fico."
+        }
+      ],
+      "limits": [
+        "Aptitud visual archivada no equivale a perfil S completo: falta reproducibilidad del motor/dependencias y versi?n del renderer.",
+        "No fresh extraction or SVG render executed; archived preview inspected as supplied by provenance.",
+        "No source region/protection maps supplied or required independent colorable surfaces specified. No segmentation or paint trial performed.",
+        "RGB/bbox calculations are diagnostics and not acceptance thresholds.",
+        "No exhaustive per-pixel verification of every contour closure; observations are limited to listed views and use scale."
+      ],
+      "static_original_scope": "Utilidad/lectura est?tica observada a 600 px; no aceptaci?n como entrega conforme."
+    }
+  ],
+  "comparison": {
+    "scope": "only after individual results; no consensus or prior opinions sought",
+    "common": "Both recognizable and useful for inspected static reading, both contractually NO CONFORME and recommended CORREGIR.",
+    "difference": "K1 has clearer posterior-mask pupil deformation and bottom-border contact; K2 retains two more recognizable pupil masses and a visible bottom white strip.",
+    "no_universal_thresholds": "No path/IoU/color-count/margin score used as automatic functional verdict.",
+    "no_model_equality": "Differences in beard, buckle and ornament are valid interpretations; no provider/model provenance inferred."
+  },
+  "not_performed": [
+    "generation",
+    "source edits",
+    "engine or baseline edits",
+    "new extraction",
+    "new SVG render",
+    "reproducibility rerun",
+    "segmentation/protection equivalence",
+    "coloring E2E",
+    "animation or VideoScribe import",
+    "outside-package discovery"
+  ],
+  "preservation": "Sources were read only; final manifest check recorded separately."
+}

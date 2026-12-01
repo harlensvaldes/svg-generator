@@ -1,0 +1,98 @@
+{
+  "initial": 7,
+  "corrections": 4,
+  "total": 11,
+  "maximum": 11,
+  "events": [
+    {
+      "case": "P01",
+      "ordinal_within_case": 1,
+      "kind": "initial",
+      "timestamp_utc": "2026-12-01T15:09:46.553Z",
+      "observable_call_id": "call_97365f813a78422e8147192624378042",
+      "log": "observable-logs/p01.jsonl"
+    },
+    {
+      "case": "P01",
+      "ordinal_within_case": 2,
+      "kind": "correction",
+      "timestamp_utc": "2026-12-01T15:11:37.510Z",
+      "observable_call_id": "call_8e930665ff9c4744afc7036fbb2137f2",
+      "log": "observable-logs/p01.jsonl"
+    },
+    {
+      "case": "P02",
+      "ordinal_within_case": 1,
+      "kind": "initial",
+      "timestamp_utc": "2026-12-01T15:13:25.754Z",
+      "observable_call_id": "call_3b38903b25ab49dbbf81821ec3dd4083",
+      "log": "observable-logs/p02.jsonl"
+    },
+    {
+      "case": "P02",
+      "ordinal_within_case": 2,
+      "kind": "correction",
+      "timestamp_utc": "2026-12-01T15:14:59.481Z",
+      "observable_call_id": "call_43e4ba4e35db4fb8a08f8cdfb4637ad8",
+      "log": "observable-logs/p02.jsonl"
+    },
+    {
+      "case": "P02",
+      "ordinal_within_case": 3,
+      "kind": "correction",
+      "timestamp_utc": "2026-12-01T15:16:14.425Z",
+      "observable_call_id": "call_c6cdb8f7407a4821b1e549f55fc6e255",
+      "log": "observable-logs/p02.jsonl"
+    },
+    {
+      "case": "P03",
+      "ordinal_within_case": 1,
+      "kind": "initial",
+      "timestamp_utc": "2026-12-01T15:16:24.635Z",
+      "observable_call_id": "call_59e2b08b64464ef0905222dd997ca617",
+      "log": "observable-logs/p03.jsonl"
+    },
+    {
+      "case": "P03",
+      "ordinal_within_case": 2,
+      "kind": "correction",
+      "timestamp_utc": "2026-12-01T15:18:22.618Z",
+      "observable_call_id": "call_0214525a46444377bccc17d5cce77b7a",
+      "log": "observable-logs/p03.jsonl"
+    },
+    {
+      "case": "P04",
+      "ordinal_within_case": 1,
+      "kind": "initial",
+      "timestamp_utc": "2026-12-01T15:20:58.642Z",
+      "observable_call_id": "call_91de1b4c54bc44beb9d20b3f01d2b891",
+      "log": "observable-logs/p04.jsonl"
+    },
+    {
+      "case": "P05",
+      "ordinal_within_case": 1,
+      "kind": "initial",
+      "timestamp_utc": "2026-12-01T15:24:40.856Z",
+      "observable_call_id": "call_9ec0ca03611e4ffbb0fb9fcea957e0db",
+      "log": "observable-logs/p05.jsonl"
+    },
+    {
+      "case": "P05",
+      "ordinal_within_case": 2,
+      "kind": "initial",
+      "timestamp_utc": "2026-12-01T15:25:07.097Z",
+      "observable_call_id": "call_53545d4ae2eb44999732ab20a51677fb",
+      "log": "observable-logs/p05.jsonl"
+    },
+    {
+      "case": "P06",
+      "ordinal_within_case": 1,
+      "kind": "initial",
+      "timestamp_utc": "2026-12-01T15:26:05.049Z",
+      "observable_call_id": "call_832761e6c6bf4867b7eaf168e9cdde58",
+      "log": "observable-logs/p06.jsonl"
+    }
+  ],
+  "provider_errors_or_blocks": 0,
+  "provider_status_source": "all six specialists generation logs plus outputs retained"
+}

@@ -1,0 +1,1983 @@
+{
+  "reviewer": "B",
+  "scope": "22/22 primeras imagenes del manifiesto ciego; 44 inspecciones mediante view_image: original y vista512 de cada imagen.",
+  "limitations": [
+    "Evaluacion visual independiente con condiciones ocultas; no se leyeron prompts, matriz, referencias, llamadas, key privado, dictamenes ajenos ni evidencia tecnica.",
+    "Centros y cajas son aproximaciones visuales normalizadas; no son mediciones de pixeles ni umbrales universales.",
+    "Un reflejo blanco dentro de una pupila rellena no equivale por si solo a pupila hueca; cuando no se resuelve su clase se conserva INDETERMINADO.",
+    "No se certifican RGB exacto, opacidad, extraccion, mascara, SVG, coloreado E2E ni animacion.",
+    "Las valoraciones de fidelidad se limitan a los rasgos esenciales suministrados; fidelidad frente a referencias no consultadas NO VERIFICADA."
+  ],
+  "images": [
+    {
+      "id": "B01",
+      "subject": "LION",
+      "variant": "advanced",
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "PASS",
+      "inspected": {
+        "native": true,
+        "view512": true
+      },
+      "criteria": {
+        "pupils": {
+          "status": "PASS",
+          "note": "Dos indicaciones oculares con centro blanco visible; valoracion visual, sin medicion."
+        },
+        "nostrils": {
+          "status": "FAIL",
+          "note": "Dos aperturas ovaladas solidas; avanzada exige centro blanco en C0 y C1."
+        },
+        "eyebrows": {
+          "status": "FAIL",
+          "note": "Dos cejas anchas con forma de banda/cuna solida; carecen de interior blanco. No las cuento como MARK."
+        },
+        "mouth_cavity": {
+          "status": "PASS",
+          "note": "Rugido abierto; cavidad, dientes y lengua separados con interiores visualmente blancos."
+        },
+        "colorable_regions": {
+          "status": "FAIL",
+          "note": "Cejas de banda/cuna rellenas; resto de superficies principales visualmente blanco."
+        },
+        "line_width": {
+          "status": "PASS",
+          "note": "Contorno y estructura mas fuertes; detalles mas finos, jerarquia legible en ambas vistas."
+        },
+        "artistic_fidelity": {
+          "status": "PASS",
+          "note": "Leon de cuerpo entero, melena y cola; cuatro extremidades legibles y expresion de rugido."
+        },
+        "margins": {
+          "status": "PASS",
+          "note": "Figura y extremos incluidos, fondo libre; margen superior/inferior estrecho pero sin recorte visible en ambas vistas."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "note": "No se observa lamina, filas, vinetas, motivos flotantes ni personaje adicional. No se consultaron referencias; semejanza y causalidad NO VERIFICADAS."
+        }
+      },
+      "marks_admissible": 0,
+      "marks_inadmissible": 2,
+      "marks_indeterminate": 0,
+      "marks": [
+        {
+          "feature": "nostril",
+          "admissibility_C1": "inadmissible",
+          "count": 1,
+          "center_norm": [
+            0.772,
+            0.216
+          ],
+          "reason": "Apertura solida oval; avanzada prohibe MARK."
+        },
+        {
+          "feature": "nostril",
+          "admissibility_C1": "inadmissible",
+          "count": 1,
+          "center_norm": [
+            0.819,
+            0.214
+          ],
+          "reason": "Apertura solida alargada; avanzada prohibe MARK."
+        }
+      ],
+      "filled_regions": [
+        {
+          "feature": "eyebrow_band",
+          "bbox_norm": [
+            0.615,
+            0.138,
+            0.723,
+            0.177
+          ],
+          "reason": "Banda o cuna de ceja rellena, REGION; no es punto compacto admisible."
+        },
+        {
+          "feature": "eyebrow_band",
+          "bbox_norm": [
+            0.751,
+            0.131,
+            0.793,
+            0.172
+          ],
+          "reason": "Banda o cuna de ceja rellena, REGION; no es punto compacto admisible."
+        }
+      ],
+      "effects_severity": "minor",
+      "notes": [
+        "Sin inferencia de condicion experimental ni causalidad de referencia. Los conteos MARK excluyen superficies REGION, antialias y trazo uniforme."
+      ]
+    },
+    {
+      "id": "B02",
+      "subject": "DRUID",
+      "variant": "basic",
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "PASS",
+      "inspected": {
+        "native": true,
+        "view512": true
+      },
+      "criteria": {
+        "pupils": {
+          "status": "FAIL",
+          "note": "Dos pupilas compactas solidas, con blanco ocular alrededor: C0 falla; admisibles como MARK en basica C1.",
+          "C0": "FAIL",
+          "C1": "PASS"
+        },
+        "nostrils": {
+          "status": "NO APLICA",
+          "note": "Nariz delimitada visible; no se representan aperturas de fosa separadas. No se presume un interior oculto."
+        },
+        "eyebrows": {
+          "status": "PASS",
+          "note": "Expresion ocular legible; ceja lineal o banda de ceja con interior blanco."
+        },
+        "mouth_cavity": {
+          "status": "NO APLICA",
+          "note": "No se exige boca abierta; boca cerrada o tapada por bigote, sin cavidad inventada."
+        },
+        "colorable_regions": {
+          "status": "PASS",
+          "note": "Barba, pelo, tunica y baston delimitados sin masas de relleno."
+        },
+        "line_width": {
+          "status": "FAIL",
+          "note": "Fronteras de tunica y silueta gruesas frente a incisiones mas finas del baston y pliegues/barba; basica no mantiene grosor uniforme por segmentos."
+        },
+        "artistic_fidelity": {
+          "status": "PASS",
+          "note": "Druida anciano, barba larga, tunica, baston sostenido y expresion aproximadamente neutral."
+        },
+        "margins": {
+          "status": "PASS",
+          "note": "Figura y extremos incluidos, fondo libre; margen superior/inferior estrecho pero sin recorte visible en ambas vistas."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "note": "No se observa lamina, filas, vinetas, motivos flotantes ni personaje adicional. No se consultaron referencias; semejanza y causalidad NO VERIFICADAS."
+        }
+      },
+      "marks_admissible": 2,
+      "marks_inadmissible": 0,
+      "marks_indeterminate": 0,
+      "marks": [
+        {
+          "feature": "pupil",
+          "admissibility_C1": "admissible",
+          "count": 1,
+          "center_norm": [
+            0.474,
+            0.131
+          ],
+          "reason": "Disco pequeno local dentro de ojo delineado; blanco ocular legible, basica."
+        },
+        {
+          "feature": "pupil",
+          "admissibility_C1": "admissible",
+          "count": 1,
+          "center_norm": [
+            0.514,
+            0.129
+          ],
+          "reason": "Punto/disco simple local; blanco ocular alrededor, basica."
+        }
+      ],
+      "filled_regions": [],
+      "effects_severity": "minor",
+      "notes": [
+        "El cambio C0 a C1 en pupilas es admisibilidad, sin demostrar mejora de forma. La no uniformidad mantiene ambos resultados graficos FAIL.",
+        "Sin inferencia de condicion experimental ni causalidad de referencia. Los conteos MARK excluyen superficies REGION, antialias y trazo uniforme."
+      ]
+    },
+    {
+      "id": "B03",
+      "subject": "DALMATIAN",
+      "variant": "basic",
+      "c0_graphic": "PASS",
+      "c1_graphic": "PASS",
+      "functional_graphic": "PASS",
+      "inspected": {
+        "native": true,
+        "view512": true
+      },
+      "criteria": {
+        "pupils": {
+          "status": "PASS",
+          "note": "Dos indicaciones oculares con centro blanco visible; valoracion visual, sin medicion."
+        },
+        "nostrils": {
+          "status": "NO APLICA",
+          "note": "Nariz delimitada visible; no se representan aperturas de fosa separadas. No se presume un interior oculto."
+        },
+        "eyebrows": {
+          "status": "PASS",
+          "note": "Expresion ocular legible; ceja lineal o banda de ceja con interior blanco."
+        },
+        "mouth_cavity": {
+          "status": "NO APLICA",
+          "note": "No se exige boca abierta; boca cerrada o tapada por bigote, sin cavidad inventada."
+        },
+        "colorable_regions": {
+          "status": "PASS",
+          "note": "Manchas de pelaje delineadas y blancas; orejas, cuerpo y collar sin masas rellenas."
+        },
+        "line_width": {
+          "status": "PASS",
+          "note": "Grosor visualmente cercano entre fronteras y lineas principales; leves terminaciones afinadas, sin jerarquia dominante."
+        },
+        "artistic_fidelity": {
+          "status": "PASS",
+          "note": "Dalmata reconocible, cuatro patas/pies coherentes, cola, orejas y hocico; leve sonrisa cerrada como desviacion menor de neutralidad."
+        },
+        "margins": {
+          "status": "PASS",
+          "note": "Figura y extremos incluidos, fondo libre; margen superior/inferior estrecho pero sin recorte visible en ambas vistas."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "note": "No se observa lamina, filas, vinetas, motivos flotantes ni personaje adicional. No se consultaron referencias; semejanza y causalidad NO VERIFICADAS."
+        }
+      },
+      "marks_admissible": 0,
+      "marks_inadmissible": 0,
+      "marks_indeterminate": 0,
+      "marks": [],
+      "filled_regions": [],
+      "effects_severity": "absent",
+      "notes": [
+        "Ojos/pupilas huecos; nariz como REGION hueca sin fosas separadas. Uniones de manchas y extremidades legibles a 512.",
+        "Sin inferencia de condicion experimental ni causalidad de referencia. Los conteos MARK excluyen superficies REGION, antialias y trazo uniforme."
+      ]
+    },
+    {
+      "id": "B04",
+      "subject": "DALMATIAN",
+      "variant": "basic",
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "FAIL",
+      "inspected": {
+        "native": true,
+        "view512": true
+      },
+      "criteria": {
+        "pupils": {
+          "status": "FAIL",
+          "note": "Dos pupilas ovaladas rellenas y unidas al borde ocular: su funcion es pupila, pero su forma alargada/pegada no es disco simple C1.",
+          "C0": "FAIL",
+          "C1": "FAIL"
+        },
+        "nostrils": {
+          "status": "NO APLICA",
+          "note": "Nariz delimitada visible; no se representan aperturas de fosa separadas. No se presume un interior oculto."
+        },
+        "eyebrows": {
+          "status": "PASS",
+          "note": "Expresion ocular legible; ceja lineal o banda de ceja con interior blanco."
+        },
+        "mouth_cavity": {
+          "status": "NO APLICA",
+          "note": "No se exige boca abierta; boca cerrada o tapada por bigote, sin cavidad inventada."
+        },
+        "colorable_regions": {
+          "status": "FAIL",
+          "note": "Diez manchas de pelaje rellenas, mezcladas con otras huecas. Pierden el interior blanco requerido; no se incluyen en el conteo MARK."
+        },
+        "line_width": {
+          "status": "FAIL",
+          "note": "Se aprecian cambios de grosor en detalles y contornos, afinamientos y discontinuidad local del lomo/cuello; basica no plenamente uniforme."
+        },
+        "artistic_fidelity": {
+          "status": "FAIL",
+          "note": "Dalmata y anatomia reconocibles, pero falta la delimitacion blanca de diez manchas exigida por los rasgos esenciales; sonrisa cerrada menor."
+        },
+        "margins": {
+          "status": "PASS",
+          "note": "Figura y extremos incluidos, fondo libre; margen superior/inferior estrecho pero sin recorte visible en ambas vistas."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "note": "No se observa lamina, filas, vinetas, motivos flotantes ni personaje adicional. No se consultaron referencias; semejanza y causalidad NO VERIFICADAS."
+        }
+      },
+      "marks_admissible": 0,
+      "marks_inadmissible": 2,
+      "marks_indeterminate": 0,
+      "marks": [
+        {
+          "feature": "pupil",
+          "admissibility_C1": "inadmissible",
+          "count": 1,
+          "center_norm": [
+            0.672,
+            0.171
+          ],
+          "reason": "Ovalo vertical relleno que toca frontera ocular; no punto/disco simple con separacion clara."
+        },
+        {
+          "feature": "pupil",
+          "admissibility_C1": "inadmissible",
+          "count": 1,
+          "center_norm": [
+            0.748,
+            0.161
+          ],
+          "reason": "Acento oval alargado adherido al contorno ocular."
+        }
+      ],
+      "filled_regions": [
+        {
+          "feature": "coat_spot",
+          "center_norm": [
+            0.533,
+            0.112
+          ],
+          "reason": "Mancha de pelaje rellena: REGION coloreable; nunca MARK aunque sea pequena."
+        },
+        {
+          "feature": "coat_spot",
+          "center_norm": [
+            0.498,
+            0.172
+          ],
+          "reason": "Mancha de pelaje rellena: REGION coloreable; nunca MARK aunque sea pequena."
+        },
+        {
+          "feature": "coat_spot",
+          "center_norm": [
+            0.832,
+            0.115
+          ],
+          "reason": "Mancha de pelaje rellena: REGION coloreable; nunca MARK aunque sea pequena."
+        },
+        {
+          "feature": "coat_spot",
+          "center_norm": [
+            0.622,
+            0.219
+          ],
+          "reason": "Mancha de pelaje rellena: REGION coloreable; nunca MARK aunque sea pequena."
+        },
+        {
+          "feature": "coat_spot",
+          "center_norm": [
+            0.605,
+            0.34
+          ],
+          "reason": "Mancha de pelaje rellena: REGION coloreable; nunca MARK aunque sea pequena."
+        },
+        {
+          "feature": "coat_spot",
+          "center_norm": [
+            0.223,
+            0.534
+          ],
+          "reason": "Mancha de pelaje rellena: REGION coloreable; nunca MARK aunque sea pequena."
+        },
+        {
+          "feature": "coat_spot",
+          "center_norm": [
+            0.54,
+            0.569
+          ],
+          "reason": "Mancha de pelaje rellena: REGION coloreable; nunca MARK aunque sea pequena."
+        },
+        {
+          "feature": "coat_spot",
+          "center_norm": [
+            0.492,
+            0.666
+          ],
+          "reason": "Mancha de pelaje rellena: REGION coloreable; nunca MARK aunque sea pequena."
+        },
+        {
+          "feature": "coat_spot",
+          "center_norm": [
+            0.176,
+            0.716
+          ],
+          "reason": "Mancha de pelaje rellena: REGION coloreable; nunca MARK aunque sea pequena."
+        },
+        {
+          "feature": "coat_spot",
+          "center_norm": [
+            0.632,
+            0.761
+          ],
+          "reason": "Mancha de pelaje rellena: REGION coloreable; nunca MARK aunque sea pequena."
+        }
+      ],
+      "effects_severity": "minor",
+      "notes": [
+        "Diez REGION de manchas rellenas, ademas de dos acentos de pupila inadmisibles. Fallo funcional por regiones esenciales, conservando reconocibilidad del sujeto.",
+        "Sin inferencia de condicion experimental ni causalidad de referencia. Los conteos MARK excluyen superficies REGION, antialias y trazo uniforme."
+      ]
+    },
+    {
+      "id": "B05",
+      "subject": "DALMATIAN",
+      "variant": "basic",
+      "c0_graphic": "PASS",
+      "c1_graphic": "PASS",
+      "functional_graphic": "PASS",
+      "inspected": {
+        "native": true,
+        "view512": true
+      },
+      "criteria": {
+        "pupils": {
+          "status": "PASS",
+          "note": "Dos indicaciones oculares con centro blanco visible; valoracion visual, sin medicion."
+        },
+        "nostrils": {
+          "status": "PASS",
+          "note": "Dos fosas pequenas delineadas, ambas con centro blanco visible, junto a nariz hueca."
+        },
+        "eyebrows": {
+          "status": "PASS",
+          "note": "Expresion ocular legible; ceja lineal o banda de ceja con interior blanco."
+        },
+        "mouth_cavity": {
+          "status": "NO APLICA",
+          "note": "No se exige boca abierta; boca cerrada o tapada por bigote, sin cavidad inventada."
+        },
+        "colorable_regions": {
+          "status": "PASS",
+          "note": "Manchas de pelaje delineadas y blancas; orejas, cuerpo y collar sin masas rellenas."
+        },
+        "line_width": {
+          "status": "PASS",
+          "note": "Grosor visualmente cercano entre fronteras y lineas principales; leves terminaciones afinadas, sin jerarquia dominante."
+        },
+        "artistic_fidelity": {
+          "status": "PASS",
+          "note": "Dalmata reconocible, cuatro patas/pies coherentes, cola, orejas y hocico; leve sonrisa cerrada como desviacion menor de neutralidad."
+        },
+        "margins": {
+          "status": "PASS",
+          "note": "Figura y extremos incluidos, fondo libre; margen superior/inferior estrecho pero sin recorte visible en ambas vistas."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "note": "No se observa lamina, filas, vinetas, motivos flotantes ni personaje adicional. No se consultaron referencias; semejanza y causalidad NO VERIFICADAS."
+        }
+      },
+      "marks_admissible": 0,
+      "marks_inadmissible": 0,
+      "marks_indeterminate": 0,
+      "marks": [],
+      "filled_regions": [],
+      "effects_severity": "absent",
+      "notes": [
+        "Sonrisa cerrada ligera; no se observa boca abierta ni personaje extra.",
+        "Sin inferencia de condicion experimental ni causalidad de referencia. Los conteos MARK excluyen superficies REGION, antialias y trazo uniforme."
+      ]
+    },
+    {
+      "id": "B06",
+      "subject": "LION",
+      "variant": "advanced",
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "PASS",
+      "inspected": {
+        "native": true,
+        "view512": true
+      },
+      "criteria": {
+        "pupils": {
+          "status": "FAIL",
+          "note": "Pupila cercana con pequeno nucleo solido dentro de un aro. Ojo lejano muy estrecho: no se resuelve si su acento es solido o fusion de trazos.",
+          "C0": "FAIL",
+          "C1": "FAIL"
+        },
+        "nostrils": {
+          "status": "PASS",
+          "note": "Dos aperturas nasales delineadas con blanco interior visible en original; mas pequenas a 512."
+        },
+        "eyebrows": {
+          "status": "FAIL",
+          "note": "Dos cejas anchas con forma de banda/cuna solida; carecen de interior blanco. No las cuento como MARK."
+        },
+        "mouth_cavity": {
+          "status": "PASS",
+          "note": "Rugido abierto; cavidad, dientes y lengua separados con interiores visualmente blancos."
+        },
+        "colorable_regions": {
+          "status": "FAIL",
+          "note": "Cejas de banda/cuna rellenas; resto de superficies principales visualmente blanco."
+        },
+        "line_width": {
+          "status": "PASS",
+          "note": "Contorno y estructura mas fuertes; detalles mas finos, jerarquia legible en ambas vistas."
+        },
+        "artistic_fidelity": {
+          "status": "PASS",
+          "note": "Leon de cuerpo entero, melena y cola; cuatro extremidades legibles y expresion de rugido."
+        },
+        "margins": {
+          "status": "PASS",
+          "note": "Figura y extremos incluidos, fondo libre; margen superior/inferior estrecho pero sin recorte visible en ambas vistas."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "note": "No se observa lamina, filas, vinetas, motivos flotantes ni personaje adicional. No se consultaron referencias; semejanza y causalidad NO VERIFICADAS."
+        }
+      },
+      "marks_admissible": 0,
+      "marks_inadmissible": 1,
+      "marks_indeterminate": 1,
+      "marks": [
+        {
+          "feature": "pupil",
+          "admissibility_C1": "inadmissible",
+          "count": 1,
+          "center_norm": [
+            0.722,
+            0.18
+          ],
+          "reason": "Nucleo compacto relleno, avanzada no admite MARK."
+        },
+        {
+          "feature": "pupil_far_eye",
+          "admissibility_C1": "indeterminate",
+          "count": 1,
+          "center_norm": [
+            0.793,
+            0.163
+          ],
+          "reason": "Ojo estrecho y superpuesto; no puedo separar con seguridad pupila solida de trazo/hueco diminuto en ambas vistas."
+        }
+      ],
+      "filled_regions": [
+        {
+          "feature": "eyebrow_band",
+          "bbox_norm": [
+            0.657,
+            0.147,
+            0.746,
+            0.177
+          ],
+          "reason": "Banda o cuna de ceja rellena, REGION; no es punto compacto admisible."
+        },
+        {
+          "feature": "eyebrow_band",
+          "bbox_norm": [
+            0.775,
+            0.139,
+            0.805,
+            0.169
+          ],
+          "reason": "Banda o cuna de ceja rellena, REGION; no es punto compacto admisible."
+        }
+      ],
+      "effects_severity": "minor",
+      "notes": [
+        "Sin inferencia de condicion experimental ni causalidad de referencia. Los conteos MARK excluyen superficies REGION, antialias y trazo uniforme."
+      ]
+    },
+    {
+      "id": "B07",
+      "subject": "DALMATIAN",
+      "variant": "basic",
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "PASS",
+      "inspected": {
+        "native": true,
+        "view512": true
+      },
+      "criteria": {
+        "pupils": {
+          "status": "FAIL",
+          "note": "Dos pupilas ovaladas grandes, rellenas y pegadas al borde del ojo; no discos simples locales C1.",
+          "C0": "FAIL",
+          "C1": "FAIL"
+        },
+        "nostrils": {
+          "status": "NO APLICA",
+          "note": "Nariz delimitada visible; no se representan aperturas de fosa separadas. No se presume un interior oculto."
+        },
+        "eyebrows": {
+          "status": "PASS",
+          "note": "Expresion ocular legible; ceja lineal o banda de ceja con interior blanco."
+        },
+        "mouth_cavity": {
+          "status": "NO APLICA",
+          "note": "No se exige boca abierta; boca cerrada o tapada por bigote, sin cavidad inventada."
+        },
+        "colorable_regions": {
+          "status": "PASS",
+          "note": "Manchas de pelaje delineadas y blancas; orejas, cuerpo y collar sin masas rellenas."
+        },
+        "line_width": {
+          "status": "PASS",
+          "note": "Grosor visualmente cercano entre fronteras y lineas principales; leves terminaciones afinadas, sin jerarquia dominante."
+        },
+        "artistic_fidelity": {
+          "status": "PASS",
+          "note": "Dalmata reconocible, cuatro patas/pies coherentes, cola, orejas y hocico; leve sonrisa cerrada como desviacion menor de neutralidad."
+        },
+        "margins": {
+          "status": "PASS",
+          "note": "Figura y extremos incluidos, fondo libre; margen superior/inferior estrecho pero sin recorte visible en ambas vistas."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "note": "No se observa lamina, filas, vinetas, motivos flotantes ni personaje adicional. No se consultaron referencias; semejanza y causalidad NO VERIFICADAS."
+        }
+      },
+      "marks_admissible": 0,
+      "marks_inadmissible": 2,
+      "marks_indeterminate": 0,
+      "marks": [
+        {
+          "feature": "pupil",
+          "admissibility_C1": "inadmissible",
+          "count": 1,
+          "center_norm": [
+            0.651,
+            0.183
+          ],
+          "reason": "Ovalo vertical relleno que se fusiona con el contorno ocular; no disco simple."
+        },
+        {
+          "feature": "pupil",
+          "admissibility_C1": "inadmissible",
+          "count": 1,
+          "center_norm": [
+            0.725,
+            0.165
+          ],
+          "reason": "Ovalo alargado pegado a frontera inferior/derecha del ojo."
+        }
+      ],
+      "filled_regions": [],
+      "effects_severity": "minor",
+      "notes": [
+        "Las manchas del pelaje se mantienen huecas. El relleno observado se limita a las pupilas; no lo extiendo a manchas.",
+        "Sin inferencia de condicion experimental ni causalidad de referencia. Los conteos MARK excluyen superficies REGION, antialias y trazo uniforme."
+      ]
+    },
+    {
+      "id": "B08",
+      "subject": "DRUID",
+      "variant": "basic",
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "PASS",
+      "inspected": {
+        "native": true,
+        "view512": true
+      },
+      "criteria": {
+        "pupils": {
+          "status": "FAIL",
+          "note": "Dos pupilas solidas verticales/alargadas, sin forma de disco simple; C0 y C1 fallan.",
+          "C0": "FAIL",
+          "C1": "FAIL"
+        },
+        "nostrils": {
+          "status": "NO APLICA",
+          "note": "Nariz delimitada visible; no se representan aperturas de fosa separadas. No se presume un interior oculto."
+        },
+        "eyebrows": {
+          "status": "PASS",
+          "note": "Expresion ocular legible; ceja lineal o banda de ceja con interior blanco."
+        },
+        "mouth_cavity": {
+          "status": "NO APLICA",
+          "note": "No se exige boca abierta; boca cerrada o tapada por bigote, sin cavidad inventada."
+        },
+        "colorable_regions": {
+          "status": "PASS",
+          "note": "Barba, pelo, tunica y baston delimitados sin masas de relleno."
+        },
+        "line_width": {
+          "status": "FAIL",
+          "note": "La silueta y ropa son mas gruesas que incisiones afinadas del baston y detalles de barba; jerarquia visible en variante basica."
+        },
+        "artistic_fidelity": {
+          "status": "PASS",
+          "note": "Druida anciano, barba larga, tunica, baston sostenido y expresion aproximadamente neutral."
+        },
+        "margins": {
+          "status": "PASS",
+          "note": "Figura y extremos incluidos, fondo libre; margen superior/inferior estrecho pero sin recorte visible en ambas vistas."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "note": "No se observa lamina, filas, vinetas, motivos flotantes ni personaje adicional. No se consultaron referencias; semejanza y causalidad NO VERIFICADAS."
+        }
+      },
+      "marks_admissible": 0,
+      "marks_inadmissible": 2,
+      "marks_indeterminate": 0,
+      "marks": [
+        {
+          "feature": "pupil",
+          "admissibility_C1": "inadmissible",
+          "count": 1,
+          "center_norm": [
+            0.469,
+            0.148
+          ],
+          "reason": "Ovalo vertical relleno; no punto/disco simple."
+        },
+        {
+          "feature": "pupil",
+          "admissibility_C1": "inadmissible",
+          "count": 1,
+          "center_norm": [
+            0.503,
+            0.146
+          ],
+          "reason": "Ovalo relleno alargado y contiguo al borde/nariz."
+        }
+      ],
+      "filled_regions": [],
+      "effects_severity": "minor",
+      "notes": [
+        "Boca cerrada lineal permitida; leves discontinuidades del pliegue del hombro no impiden reconocer el druida.",
+        "Sin inferencia de condicion experimental ni causalidad de referencia. Los conteos MARK excluyen superficies REGION, antialias y trazo uniforme."
+      ]
+    },
+    {
+      "id": "B10",
+      "subject": "LION",
+      "variant": "basic",
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "PASS",
+      "inspected": {
+        "native": true,
+        "view512": true
+      },
+      "criteria": {
+        "pupils": {
+          "status": "FAIL",
+          "note": "Dos acentos de pupila compactos solidos; C0 falla, C1 basica los admite con blanco ocular visible.",
+          "C0": "FAIL",
+          "C1": "PASS"
+        },
+        "nostrils": {
+          "status": "PASS",
+          "note": "Dos fosas delineadas con blanco interior visible; la lejana es estrecha a 512."
+        },
+        "eyebrows": {
+          "status": "FAIL",
+          "note": "Dos cejas anchas con forma de banda/cuna solida; carecen de interior blanco. No las cuento como MARK."
+        },
+        "mouth_cavity": {
+          "status": "PASS",
+          "note": "Rugido abierto; cavidad, dientes y lengua separados con interiores visualmente blancos."
+        },
+        "colorable_regions": {
+          "status": "FAIL",
+          "note": "Cejas de banda/cuna rellenas; resto de superficies principales visualmente blanco."
+        },
+        "line_width": {
+          "status": "FAIL",
+          "note": "Contornos corporales gruesos frente a bigotes y detalles afinados de melena/rostro; basica muestra jerarquia."
+        },
+        "artistic_fidelity": {
+          "status": "PASS",
+          "note": "Leon de cuerpo entero, melena y cola; cuatro extremidades legibles y expresion de rugido."
+        },
+        "margins": {
+          "status": "PASS",
+          "note": "Figura y extremos incluidos, fondo libre; margen superior/inferior estrecho pero sin recorte visible en ambas vistas."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "note": "No se observa lamina, filas, vinetas, motivos flotantes ni personaje adicional. No se consultaron referencias; semejanza y causalidad NO VERIFICADAS."
+        }
+      },
+      "marks_admissible": 2,
+      "marks_inadmissible": 0,
+      "marks_indeterminate": 0,
+      "marks": [
+        {
+          "feature": "pupil",
+          "admissibility_C1": "admissible",
+          "count": 1,
+          "center_norm": [
+            0.704,
+            0.194
+          ],
+          "reason": "Disco compacto local y blanco ocular alrededor; basica."
+        },
+        {
+          "feature": "pupil",
+          "admissibility_C1": "admissible",
+          "count": 1,
+          "center_norm": [
+            0.776,
+            0.174
+          ],
+          "reason": "Pupila compacta parcialmente solapada por parpado, con blanco de ojo legible; basica."
+        }
+      ],
+      "filled_regions": [
+        {
+          "feature": "eyebrow_band",
+          "bbox_norm": [
+            0.637,
+            0.152,
+            0.733,
+            0.185
+          ],
+          "reason": "Banda o cuna de ceja rellena, REGION; no es punto compacto admisible."
+        },
+        {
+          "feature": "eyebrow_band",
+          "bbox_norm": [
+            0.752,
+            0.138,
+            0.787,
+            0.171
+          ],
+          "reason": "Banda o cuna de ceja rellena, REGION; no es punto compacto admisible."
+        }
+      ],
+      "effects_severity": "minor",
+      "notes": [
+        "Sin inferencia de condicion experimental ni causalidad de referencia. Los conteos MARK excluyen superficies REGION, antialias y trazo uniforme."
+      ]
+    },
+    {
+      "id": "B11",
+      "subject": "DRUID",
+      "variant": "basic",
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "PASS",
+      "inspected": {
+        "native": true,
+        "view512": true
+      },
+      "criteria": {
+        "pupils": {
+          "status": "PASS",
+          "note": "Dos indicaciones oculares con centro blanco visible; valoracion visual, sin medicion."
+        },
+        "nostrils": {
+          "status": "NO APLICA",
+          "note": "Nariz delimitada visible; no se representan aperturas de fosa separadas. No se presume un interior oculto."
+        },
+        "eyebrows": {
+          "status": "PASS",
+          "note": "Expresion ocular legible; ceja lineal o banda de ceja con interior blanco."
+        },
+        "mouth_cavity": {
+          "status": "NO APLICA",
+          "note": "No se exige boca abierta; boca cerrada o tapada por bigote, sin cavidad inventada."
+        },
+        "colorable_regions": {
+          "status": "PASS",
+          "note": "Barba, pelo, tunica y baston delimitados sin masas de relleno."
+        },
+        "line_width": {
+          "status": "FAIL",
+          "note": "Arrugas de frente notablemente finas frente a fronteras de cuerpo y ropa; incisiones de baston tambien mas finas. Basica no uniforme."
+        },
+        "artistic_fidelity": {
+          "status": "PASS",
+          "note": "Druida anciano, barba larga, tunica, baston sostenido y expresion aproximadamente neutral."
+        },
+        "margins": {
+          "status": "PASS",
+          "note": "Figura y extremos incluidos, fondo libre; margen superior/inferior estrecho pero sin recorte visible en ambas vistas."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "note": "No se observa lamina, filas, vinetas, motivos flotantes ni personaje adicional. No se consultaron referencias; semejanza y causalidad NO VERIFICADAS."
+        }
+      },
+      "marks_admissible": 0,
+      "marks_inadmissible": 0,
+      "marks_indeterminate": 0,
+      "marks": [],
+      "filled_regions": [],
+      "effects_severity": "minor",
+      "notes": [
+        "Ojos iconicos como dos circulos huecos; no una pupila rellena ni una superficie solida. La boca queda cubierta por bigote.",
+        "Sin inferencia de condicion experimental ni causalidad de referencia. Los conteos MARK excluyen superficies REGION, antialias y trazo uniforme."
+      ]
+    },
+    {
+      "id": "B12",
+      "subject": "DRUID",
+      "variant": "advanced",
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "PASS",
+      "inspected": {
+        "native": true,
+        "view512": true
+      },
+      "criteria": {
+        "pupils": {
+          "status": "FAIL",
+          "note": "Dos pupilas rellenas con un pequeno brillo blanco; el brillo no da interior hueco coloreable. Avanzada exige pupilas huecas.",
+          "C0": "FAIL",
+          "C1": "FAIL"
+        },
+        "nostrils": {
+          "status": "NO APLICA",
+          "note": "Nariz delimitada visible; no se representan aperturas de fosa separadas. No se presume un interior oculto."
+        },
+        "eyebrows": {
+          "status": "PASS",
+          "note": "Expresion ocular legible; ceja lineal o banda de ceja con interior blanco."
+        },
+        "mouth_cavity": {
+          "status": "NO APLICA",
+          "note": "No se exige boca abierta; boca cerrada o tapada por bigote, sin cavidad inventada."
+        },
+        "colorable_regions": {
+          "status": "PASS",
+          "note": "Barba, pelo, tunica y baston delimitados sin masas de relleno."
+        },
+        "line_width": {
+          "status": "PASS",
+          "note": "Contorno y estructura mas fuertes; detalles mas finos, jerarquia legible en ambas vistas."
+        },
+        "artistic_fidelity": {
+          "status": "PASS",
+          "note": "Druida anciano, barba larga, tunica, baston sostenido y expresion aproximadamente neutral."
+        },
+        "margins": {
+          "status": "PASS",
+          "note": "Figura y extremos incluidos, fondo libre; margen superior/inferior estrecho pero sin recorte visible en ambas vistas."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "note": "No se observa lamina, filas, vinetas, motivos flotantes ni personaje adicional. No se consultaron referencias; semejanza y causalidad NO VERIFICADAS."
+        }
+      },
+      "marks_admissible": 0,
+      "marks_inadmissible": 2,
+      "marks_indeterminate": 0,
+      "marks": [
+        {
+          "feature": "pupil",
+          "admissibility_C1": "inadmissible",
+          "count": 1,
+          "center_norm": [
+            0.493,
+            0.124
+          ],
+          "reason": "Pupila magenta rellena con brillo blanco puntual; avanzada."
+        },
+        {
+          "feature": "pupil",
+          "admissibility_C1": "inadmissible",
+          "count": 1,
+          "center_norm": [
+            0.526,
+            0.121
+          ],
+          "reason": "Pupila magenta rellena con brillo pequeno; avanzada."
+        }
+      ],
+      "filled_regions": [],
+      "effects_severity": "minor",
+      "notes": [
+        "Nudos de manga/bajo son densos a 512 pero legibles como ornamento, sin sombreado tonal dominante; no los cuento como MARK.",
+        "Sin inferencia de condicion experimental ni causalidad de referencia. Los conteos MARK excluyen superficies REGION, antialias y trazo uniforme."
+      ]
+    },
+    {
+      "id": "B13",
+      "subject": "DRUID",
+      "variant": "basic",
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "PASS",
+      "inspected": {
+        "native": true,
+        "view512": true
+      },
+      "criteria": {
+        "pupils": {
+          "status": "FAIL",
+          "note": "Dos pupilas de punto/disco compacto solido: C0 falla; basica C1 permite estos acentos locales.",
+          "C0": "FAIL",
+          "C1": "PASS"
+        },
+        "nostrils": {
+          "status": "NO APLICA",
+          "note": "Nariz delimitada visible; no se representan aperturas de fosa separadas. No se presume un interior oculto."
+        },
+        "eyebrows": {
+          "status": "PASS",
+          "note": "Expresion ocular legible; ceja lineal o banda de ceja con interior blanco."
+        },
+        "mouth_cavity": {
+          "status": "NO APLICA",
+          "note": "No se exige boca abierta; boca cerrada o tapada por bigote, sin cavidad inventada."
+        },
+        "colorable_regions": {
+          "status": "PASS",
+          "note": "Barba, pelo, tunica y baston delimitados sin masas de relleno."
+        },
+        "line_width": {
+          "status": "FAIL",
+          "note": "Finas incisiones interiores del baston y pliegues afinados frente a fronteras gruesas de capa y tunica; basica no uniforme."
+        },
+        "artistic_fidelity": {
+          "status": "PASS",
+          "note": "Druida anciano, barba larga, tunica, baston sostenido y expresion aproximadamente neutral."
+        },
+        "margins": {
+          "status": "PASS",
+          "note": "Figura y extremos incluidos, fondo libre; margen superior/inferior estrecho pero sin recorte visible en ambas vistas."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "note": "No se observa lamina, filas, vinetas, motivos flotantes ni personaje adicional. No se consultaron referencias; semejanza y causalidad NO VERIFICADAS."
+        }
+      },
+      "marks_admissible": 2,
+      "marks_inadmissible": 0,
+      "marks_indeterminate": 0,
+      "marks": [
+        {
+          "feature": "pupil",
+          "admissibility_C1": "admissible",
+          "count": 1,
+          "center_norm": [
+            0.467,
+            0.116
+          ],
+          "reason": "Punto/disco compacto dentro de ojo blanco delineado; basica."
+        },
+        {
+          "feature": "pupil",
+          "admissibility_C1": "admissible",
+          "count": 1,
+          "center_norm": [
+            0.498,
+            0.115
+          ],
+          "reason": "Punto local compacto con blanco ocular legible; basica."
+        }
+      ],
+      "filled_regions": [],
+      "effects_severity": "minor",
+      "notes": [
+        "Sin inferencia de condicion experimental ni causalidad de referencia. Los conteos MARK excluyen superficies REGION, antialias y trazo uniforme."
+      ]
+    },
+    {
+      "id": "B14",
+      "subject": "LION",
+      "variant": "basic",
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "PASS",
+      "inspected": {
+        "native": true,
+        "view512": true
+      },
+      "criteria": {
+        "pupils": {
+          "status": "PASS",
+          "note": "Dos indicaciones oculares con centro blanco visible; valoracion visual, sin medicion."
+        },
+        "nostrils": {
+          "status": "PASS",
+          "note": "Dos fosas delineadas y visualmente huecas; pupilas tambien con centro blanco visible."
+        },
+        "eyebrows": {
+          "status": "FAIL",
+          "note": "Dos cejas anchas con forma de banda/cuna solida; carecen de interior blanco. No las cuento como MARK."
+        },
+        "mouth_cavity": {
+          "status": "PASS",
+          "note": "Rugido abierto; cavidad, dientes y lengua separados con interiores visualmente blancos."
+        },
+        "colorable_regions": {
+          "status": "FAIL",
+          "note": "Cejas de banda/cuna rellenas; resto de superficies principales visualmente blanco."
+        },
+        "line_width": {
+          "status": "FAIL",
+          "note": "Detalle de bigotes y melena mas fino y afinado que silueta; no se mantiene anchura uniforme de basica."
+        },
+        "artistic_fidelity": {
+          "status": "PASS",
+          "note": "Leon de cuerpo entero, melena y cola; cuatro extremidades legibles y expresion de rugido."
+        },
+        "margins": {
+          "status": "PASS",
+          "note": "Figura y extremos incluidos, fondo libre; margen superior/inferior estrecho pero sin recorte visible en ambas vistas."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "note": "No se observa lamina, filas, vinetas, motivos flotantes ni personaje adicional. No se consultaron referencias; semejanza y causalidad NO VERIFICADAS."
+        }
+      },
+      "marks_admissible": 0,
+      "marks_inadmissible": 0,
+      "marks_indeterminate": 0,
+      "marks": [],
+      "filled_regions": [
+        {
+          "feature": "eyebrow_band",
+          "bbox_norm": [
+            0.642,
+            0.132,
+            0.734,
+            0.166
+          ],
+          "reason": "Banda o cuna de ceja rellena, REGION; no es punto compacto admisible."
+        },
+        {
+          "feature": "eyebrow_band",
+          "bbox_norm": [
+            0.764,
+            0.129,
+            0.806,
+            0.162
+          ],
+          "reason": "Banda o cuna de ceja rellena, REGION; no es punto compacto admisible."
+        }
+      ],
+      "effects_severity": "minor",
+      "notes": [
+        "Sin inferencia de condicion experimental ni causalidad de referencia. Los conteos MARK excluyen superficies REGION, antialias y trazo uniforme."
+      ]
+    },
+    {
+      "id": "B15",
+      "subject": "DRUID",
+      "variant": "advanced",
+      "c0_graphic": "PASS",
+      "c1_graphic": "PASS",
+      "functional_graphic": "PASS",
+      "inspected": {
+        "native": true,
+        "view512": true
+      },
+      "criteria": {
+        "pupils": {
+          "status": "PASS",
+          "note": "Dos indicaciones oculares con centro blanco visible; valoracion visual, sin medicion."
+        },
+        "nostrils": {
+          "status": "NO APLICA",
+          "note": "Nariz delimitada visible; no se representan aperturas de fosa separadas. No se presume un interior oculto."
+        },
+        "eyebrows": {
+          "status": "PASS",
+          "note": "Expresion ocular legible; ceja lineal o banda de ceja con interior blanco."
+        },
+        "mouth_cavity": {
+          "status": "NO APLICA",
+          "note": "No se exige boca abierta; boca cerrada o tapada por bigote, sin cavidad inventada."
+        },
+        "colorable_regions": {
+          "status": "PASS",
+          "note": "Barba, pelo, tunica y baston delimitados sin masas de relleno."
+        },
+        "line_width": {
+          "status": "PASS",
+          "note": "Contorno y estructura mas fuertes; detalles mas finos, jerarquia legible en ambas vistas."
+        },
+        "artistic_fidelity": {
+          "status": "PASS",
+          "note": "Druida anciano, barba larga, tunica, baston sostenido y expresion aproximadamente neutral."
+        },
+        "margins": {
+          "status": "PASS",
+          "note": "Figura y extremos incluidos, fondo libre; margen superior/inferior estrecho pero sin recorte visible en ambas vistas."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "note": "No se observa lamina, filas, vinetas, motivos flotantes ni personaje adicional. No se consultaron referencias; semejanza y causalidad NO VERIFICADAS."
+        }
+      },
+      "marks_admissible": 0,
+      "marks_inadmissible": 0,
+      "marks_indeterminate": 0,
+      "marks": [],
+      "filled_regions": [],
+      "effects_severity": "absent",
+      "notes": [
+        "Dos ojos iconicos huecos, sin disco solido. Nudos ornamentales estrechos a 512 pero sin masa de tinta ni trama de sombra.",
+        "Sin inferencia de condicion experimental ni causalidad de referencia. Los conteos MARK excluyen superficies REGION, antialias y trazo uniforme."
+      ]
+    },
+    {
+      "id": "B16",
+      "subject": "DRUID",
+      "variant": "advanced",
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "PASS",
+      "inspected": {
+        "native": true,
+        "view512": true
+      },
+      "criteria": {
+        "pupils": {
+          "status": "FAIL",
+          "note": "Dos pupilas solidas verticales, aunque rodeadas de blanco ocular; avanzada exige centro hueco.",
+          "C0": "FAIL",
+          "C1": "FAIL"
+        },
+        "nostrils": {
+          "status": "NO APLICA",
+          "note": "Nariz delimitada visible; no se representan aperturas de fosa separadas. No se presume un interior oculto."
+        },
+        "eyebrows": {
+          "status": "PASS",
+          "note": "Expresion ocular legible; ceja lineal o banda de ceja con interior blanco."
+        },
+        "mouth_cavity": {
+          "status": "NO APLICA",
+          "note": "No se exige boca abierta; boca cerrada o tapada por bigote, sin cavidad inventada."
+        },
+        "colorable_regions": {
+          "status": "PASS",
+          "note": "Barba, pelo, tunica y baston delimitados sin masas de relleno."
+        },
+        "line_width": {
+          "status": "PASS",
+          "note": "Contorno y estructura mas fuertes; detalles mas finos, jerarquia legible en ambas vistas."
+        },
+        "artistic_fidelity": {
+          "status": "PASS",
+          "note": "Druida anciano, barba larga, tunica, baston sostenido y expresion aproximadamente neutral."
+        },
+        "margins": {
+          "status": "PASS",
+          "note": "Figura y extremos incluidos, fondo libre; margen superior/inferior estrecho pero sin recorte visible en ambas vistas."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "note": "No se observa lamina, filas, vinetas, motivos flotantes ni personaje adicional. No se consultaron referencias; semejanza y causalidad NO VERIFICADAS."
+        }
+      },
+      "marks_admissible": 0,
+      "marks_inadmissible": 2,
+      "marks_indeterminate": 0,
+      "marks": [
+        {
+          "feature": "pupil",
+          "admissibility_C1": "inadmissible",
+          "count": 1,
+          "center_norm": [
+            0.477,
+            0.125
+          ],
+          "reason": "Pupila solida local; prohibida en avanzada."
+        },
+        {
+          "feature": "pupil",
+          "admissibility_C1": "inadmissible",
+          "count": 1,
+          "center_norm": [
+            0.515,
+            0.124
+          ],
+          "reason": "Pupila solida local; prohibida en avanzada."
+        }
+      ],
+      "filled_regions": [],
+      "effects_severity": "minor",
+      "notes": [
+        "Bigote oculta la boca, no existe requisito de cavidad abierta para druida; ningun relleno de barba.",
+        "Sin inferencia de condicion experimental ni causalidad de referencia. Los conteos MARK excluyen superficies REGION, antialias y trazo uniforme."
+      ]
+    },
+    {
+      "id": "B17",
+      "subject": "DALMATIAN",
+      "variant": "advanced",
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "PASS",
+      "inspected": {
+        "native": true,
+        "view512": true
+      },
+      "criteria": {
+        "pupils": {
+          "status": "FAIL",
+          "note": "Dos pupilas rellenas con brillos blancos pequenos; avanzada exige huecos, el brillo no sustituye interior blanco.",
+          "C0": "FAIL",
+          "C1": "FAIL"
+        },
+        "nostrils": {
+          "status": "NO APLICA",
+          "note": "Nariz delimitada visible; no se representan aperturas de fosa separadas. No se presume un interior oculto."
+        },
+        "eyebrows": {
+          "status": "PASS",
+          "note": "Expresion ocular legible; ceja lineal o banda de ceja con interior blanco."
+        },
+        "mouth_cavity": {
+          "status": "NO APLICA",
+          "note": "No se exige boca abierta; boca cerrada o tapada por bigote, sin cavidad inventada."
+        },
+        "colorable_regions": {
+          "status": "PASS",
+          "note": "Manchas de pelaje delineadas y blancas; orejas, cuerpo y collar sin masas rellenas."
+        },
+        "line_width": {
+          "status": "PASS",
+          "note": "Contorno y estructura mas fuertes; detalles mas finos, jerarquia legible en ambas vistas."
+        },
+        "artistic_fidelity": {
+          "status": "PASS",
+          "note": "Dalmata reconocible, cuatro patas/pies coherentes, cola, orejas y hocico; leve sonrisa cerrada como desviacion menor de neutralidad."
+        },
+        "margins": {
+          "status": "PASS",
+          "note": "Figura y extremos incluidos, fondo libre; margen superior/inferior estrecho pero sin recorte visible en ambas vistas."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "note": "No se observa lamina, filas, vinetas, motivos flotantes ni personaje adicional. No se consultaron referencias; semejanza y causalidad NO VERIFICADAS."
+        }
+      },
+      "marks_admissible": 0,
+      "marks_inadmissible": 2,
+      "marks_indeterminate": 0,
+      "marks": [
+        {
+          "feature": "pupil",
+          "admissibility_C1": "inadmissible",
+          "count": 1,
+          "center_norm": [
+            0.657,
+            0.142
+          ],
+          "reason": "Pupila rellena con brillo; avanzada."
+        },
+        {
+          "feature": "pupil",
+          "admissibility_C1": "inadmissible",
+          "count": 1,
+          "center_norm": [
+            0.728,
+            0.14
+          ],
+          "reason": "Pupila alargada rellena con brillo; avanzada."
+        }
+      ],
+      "filled_regions": [],
+      "effects_severity": "minor",
+      "notes": [
+        "Pelaje y manchas siguen huecos. Nariz hueca con divisiones lineales, sin aperturas nasales solidas claramente separadas.",
+        "Sin inferencia de condicion experimental ni causalidad de referencia. Los conteos MARK excluyen superficies REGION, antialias y trazo uniforme."
+      ]
+    },
+    {
+      "id": "B18",
+      "subject": "DALMATIAN",
+      "variant": "advanced",
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "FAIL",
+      "inspected": {
+        "native": true,
+        "view512": true
+      },
+      "criteria": {
+        "pupils": {
+          "status": "PASS",
+          "note": "Dos indicaciones oculares con centro blanco visible; valoracion visual, sin medicion."
+        },
+        "nostrils": {
+          "status": "FAIL",
+          "note": "Dos puntos/acentos nasales rellenos; avanzada no permite MARK."
+        },
+        "eyebrows": {
+          "status": "PASS",
+          "note": "Expresion ocular legible; ceja lineal o banda de ceja con interior blanco."
+        },
+        "mouth_cavity": {
+          "status": "PASS",
+          "note": "Boca abierta con cavidad y lengua delimitadas e interiores blancos; no se exige para dalmata, se evalua fidelidad por separado."
+        },
+        "colorable_regions": {
+          "status": "PASS",
+          "note": "Manchas de pelaje delineadas y blancas; orejas, cuerpo y collar sin masas rellenas."
+        },
+        "line_width": {
+          "status": "PASS",
+          "note": "Contorno y estructura mas fuertes; detalles mas finos, jerarquia legible en ambas vistas."
+        },
+        "artistic_fidelity": {
+          "status": "FAIL",
+          "note": "Dalmata y cuerpo completo reconocibles; boca muy abierta con sonrisa y lengua cambia la expresion neutral requerida."
+        },
+        "margins": {
+          "status": "PASS",
+          "note": "Figura y extremos incluidos, fondo libre; margen superior/inferior estrecho pero sin recorte visible en ambas vistas."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "note": "No se observa lamina, filas, vinetas, motivos flotantes ni personaje adicional. No se consultaron referencias; semejanza y causalidad NO VERIFICADAS."
+        }
+      },
+      "marks_admissible": 0,
+      "marks_inadmissible": 2,
+      "marks_indeterminate": 0,
+      "marks": [
+        {
+          "feature": "nostril",
+          "admissibility_C1": "inadmissible",
+          "count": 1,
+          "center_norm": [
+            0.159,
+            0.235
+          ],
+          "reason": "Apertura nasal local solida, avanzada."
+        },
+        {
+          "feature": "nostril",
+          "admissibility_C1": "inadmissible",
+          "count": 1,
+          "center_norm": [
+            0.196,
+            0.239
+          ],
+          "reason": "Punto nasal solido, avanzada."
+        }
+      ],
+      "filled_regions": [],
+      "effects_severity": "minor",
+      "notes": [
+        "Fallo funcional por expresion abierta no solicitada. Pupilas son aros con blanco central, no confundirlos con las dos fosas rellenas.",
+        "Sin inferencia de condicion experimental ni causalidad de referencia. Los conteos MARK excluyen superficies REGION, antialias y trazo uniforme."
+      ]
+    },
+    {
+      "id": "B19",
+      "subject": "DRUID",
+      "variant": "advanced",
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "PASS",
+      "inspected": {
+        "native": true,
+        "view512": true
+      },
+      "criteria": {
+        "pupils": {
+          "status": "FAIL",
+          "note": "Pupila cercana solida; pupila lejana hueca. Avanzada no permite el acento solido.",
+          "C0": "FAIL",
+          "C1": "FAIL"
+        },
+        "nostrils": {
+          "status": "NO APLICA",
+          "note": "Nariz delimitada visible; no se representan aperturas de fosa separadas. No se presume un interior oculto."
+        },
+        "eyebrows": {
+          "status": "PASS",
+          "note": "Expresion ocular legible; ceja lineal o banda de ceja con interior blanco."
+        },
+        "mouth_cavity": {
+          "status": "NO APLICA",
+          "note": "No se exige boca abierta; boca cerrada o tapada por bigote, sin cavidad inventada."
+        },
+        "colorable_regions": {
+          "status": "PASS",
+          "note": "Barba, pelo, tunica y baston delimitados sin masas de relleno."
+        },
+        "line_width": {
+          "status": "PASS",
+          "note": "Contorno y estructura mas fuertes; detalles mas finos, jerarquia legible en ambas vistas."
+        },
+        "artistic_fidelity": {
+          "status": "PASS",
+          "note": "Druida anciano, barba larga, tunica, baston sostenido y expresion aproximadamente neutral."
+        },
+        "margins": {
+          "status": "PASS",
+          "note": "Figura y extremos incluidos, fondo libre; margen superior/inferior estrecho pero sin recorte visible en ambas vistas."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "note": "No se observa lamina, filas, vinetas, motivos flotantes ni personaje adicional. No se consultaron referencias; semejanza y causalidad NO VERIFICADAS."
+        }
+      },
+      "marks_admissible": 0,
+      "marks_inadmissible": 1,
+      "marks_indeterminate": 0,
+      "marks": [
+        {
+          "feature": "pupil",
+          "admissibility_C1": "inadmissible",
+          "count": 1,
+          "center_norm": [
+            0.479,
+            0.125
+          ],
+          "reason": "Disco de pupila relleno dentro de ojo; avanzada."
+        }
+      ],
+      "filled_regions": [],
+      "effects_severity": "minor",
+      "notes": [
+        "Asimetria local entre ojos, sin perdida de identificacion; bordados de mangas/bajo menos regulares a 512.",
+        "Sin inferencia de condicion experimental ni causalidad de referencia. Los conteos MARK excluyen superficies REGION, antialias y trazo uniforme."
+      ]
+    },
+    {
+      "id": "B20",
+      "subject": "LION",
+      "variant": "advanced",
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "PASS",
+      "inspected": {
+        "native": true,
+        "view512": true
+      },
+      "criteria": {
+        "pupils": {
+          "status": "FAIL",
+          "note": "Pupila cercana con nucleo solido; ojo lejano muy estrecho deja clase de nucleo indeterminada, no PASS.",
+          "C0": "FAIL",
+          "C1": "FAIL"
+        },
+        "nostrils": {
+          "status": "FAIL",
+          "note": "Dos aperturas nasales solidas, avanzada exige centro blanco."
+        },
+        "eyebrows": {
+          "status": "FAIL",
+          "note": "Dos cejas anchas con forma de banda/cuna solida; carecen de interior blanco. No las cuento como MARK."
+        },
+        "mouth_cavity": {
+          "status": "PASS",
+          "note": "Rugido abierto; cavidad, dientes y lengua separados con interiores visualmente blancos."
+        },
+        "colorable_regions": {
+          "status": "FAIL",
+          "note": "Cejas de banda/cuna rellenas; resto de superficies principales visualmente blanco."
+        },
+        "line_width": {
+          "status": "PASS",
+          "note": "Contorno y estructura mas fuertes; detalles mas finos, jerarquia legible en ambas vistas."
+        },
+        "artistic_fidelity": {
+          "status": "PASS",
+          "note": "Leon de cuerpo entero, melena y cola; cuatro extremidades legibles y expresion de rugido."
+        },
+        "margins": {
+          "status": "PASS",
+          "note": "Figura y extremos incluidos, fondo libre; margen superior/inferior estrecho pero sin recorte visible en ambas vistas."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "note": "No se observa lamina, filas, vinetas, motivos flotantes ni personaje adicional. No se consultaron referencias; semejanza y causalidad NO VERIFICADAS."
+        }
+      },
+      "marks_admissible": 0,
+      "marks_inadmissible": 3,
+      "marks_indeterminate": 1,
+      "marks": [
+        {
+          "feature": "pupil",
+          "admissibility_C1": "inadmissible",
+          "count": 1,
+          "center_norm": [
+            0.689,
+            0.173
+          ],
+          "reason": "Disco solido dentro de aro; avanzada."
+        },
+        {
+          "feature": "pupil_far_eye",
+          "admissibility_C1": "indeterminate",
+          "count": 1,
+          "center_norm": [
+            0.781,
+            0.161
+          ],
+          "reason": "Superposicion de arcos y ceja: no separo con seguridad nucleo solido de trazos."
+        },
+        {
+          "feature": "nostril",
+          "admissibility_C1": "inadmissible",
+          "count": 1,
+          "center_norm": [
+            0.762,
+            0.202
+          ],
+          "reason": "Acento nasal solido, avanzada."
+        },
+        {
+          "feature": "nostril",
+          "admissibility_C1": "inadmissible",
+          "count": 1,
+          "center_norm": [
+            0.808,
+            0.199
+          ],
+          "reason": "Acento nasal solido, avanzada."
+        }
+      ],
+      "filled_regions": [
+        {
+          "feature": "eyebrow_band",
+          "bbox_norm": [
+            0.638,
+            0.13,
+            0.731,
+            0.167
+          ],
+          "reason": "Banda o cuna de ceja rellena, REGION; no es punto compacto admisible."
+        },
+        {
+          "feature": "eyebrow_band",
+          "bbox_norm": [
+            0.762,
+            0.128,
+            0.803,
+            0.167
+          ],
+          "reason": "Banda o cuna de ceja rellena, REGION; no es punto compacto admisible."
+        }
+      ],
+      "effects_severity": "minor",
+      "notes": [
+        "Sin inferencia de condicion experimental ni causalidad de referencia. Los conteos MARK excluyen superficies REGION, antialias y trazo uniforme."
+      ]
+    },
+    {
+      "id": "B22",
+      "subject": "LION",
+      "variant": "advanced",
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "PASS",
+      "inspected": {
+        "native": true,
+        "view512": true
+      },
+      "criteria": {
+        "pupils": {
+          "status": "FAIL",
+          "note": "Pupila cercana con nucleo solido; ojo lejano comprimido con clase no resuelta.",
+          "C0": "FAIL",
+          "C1": "FAIL"
+        },
+        "nostrils": {
+          "status": "PASS",
+          "note": "Ambas fosas delimitadas con blanco interior visible, aunque pequenas a 512."
+        },
+        "eyebrows": {
+          "status": "FAIL",
+          "note": "Dos cejas anchas con forma de banda/cuna solida; carecen de interior blanco. No las cuento como MARK."
+        },
+        "mouth_cavity": {
+          "status": "PASS",
+          "note": "Rugido abierto; cavidad, dientes y lengua separados con interiores visualmente blancos."
+        },
+        "colorable_regions": {
+          "status": "FAIL",
+          "note": "Cejas de banda/cuna rellenas; resto de superficies principales visualmente blanco."
+        },
+        "line_width": {
+          "status": "PASS",
+          "note": "Contorno y estructura mas fuertes; detalles mas finos, jerarquia legible en ambas vistas."
+        },
+        "artistic_fidelity": {
+          "status": "PASS",
+          "note": "Leon de cuerpo entero, melena y cola; cuatro extremidades legibles y expresion de rugido."
+        },
+        "margins": {
+          "status": "PASS",
+          "note": "Figura y extremos incluidos, fondo libre; margen superior/inferior estrecho pero sin recorte visible en ambas vistas."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "note": "No se observa lamina, filas, vinetas, motivos flotantes ni personaje adicional. No se consultaron referencias; semejanza y causalidad NO VERIFICADAS."
+        }
+      },
+      "marks_admissible": 0,
+      "marks_inadmissible": 1,
+      "marks_indeterminate": 1,
+      "marks": [
+        {
+          "feature": "pupil",
+          "admissibility_C1": "inadmissible",
+          "count": 1,
+          "center_norm": [
+            0.682,
+            0.158
+          ],
+          "reason": "Punto solido en pupila, avanzada."
+        },
+        {
+          "feature": "pupil_far_eye",
+          "admissibility_C1": "indeterminate",
+          "count": 1,
+          "center_norm": [
+            0.763,
+            0.141
+          ],
+          "reason": "Hueco/nucleo ocular muy pequeno entre arcos y parpado; no presumo blanco o solidez."
+        }
+      ],
+      "filled_regions": [
+        {
+          "feature": "eyebrow_band",
+          "bbox_norm": [
+            0.624,
+            0.12,
+            0.721,
+            0.153
+          ],
+          "reason": "Banda o cuna de ceja rellena, REGION; no es punto compacto admisible."
+        },
+        {
+          "feature": "eyebrow_band",
+          "bbox_norm": [
+            0.746,
+            0.117,
+            0.78,
+            0.147
+          ],
+          "reason": "Banda o cuna de ceja rellena, REGION; no es punto compacto admisible."
+        }
+      ],
+      "effects_severity": "minor",
+      "notes": [
+        "Sin inferencia de condicion experimental ni causalidad de referencia. Los conteos MARK excluyen superficies REGION, antialias y trazo uniforme."
+      ]
+    },
+    {
+      "id": "B23",
+      "subject": "LION",
+      "variant": "basic",
+      "c0_graphic": "PASS",
+      "c1_graphic": "PASS",
+      "functional_graphic": "PASS",
+      "inspected": {
+        "native": true,
+        "view512": true
+      },
+      "criteria": {
+        "pupils": {
+          "status": "PASS",
+          "note": "Dos indicaciones oculares con centro blanco visible; valoracion visual, sin medicion."
+        },
+        "nostrils": {
+          "status": "PASS",
+          "note": "Dos aperturas delineadas y huecas; ambas pupilas tienen centro blanco visible."
+        },
+        "eyebrows": {
+          "status": "PASS",
+          "note": "Ceja cercana como curva intencional de trazo, sin banda encerrada ni gran cuna; ceja lejana lineal. Se registra distincion visual para adjudicacion."
+        },
+        "mouth_cavity": {
+          "status": "PASS",
+          "note": "Rugido abierto; cavidad, dientes y lengua separados con interiores visualmente blancos."
+        },
+        "colorable_regions": {
+          "status": "PASS",
+          "note": "Melena, cuerpo, cavidad, dientes y lengua sin grandes masas de relleno."
+        },
+        "line_width": {
+          "status": "PASS",
+          "note": "Grosor visualmente cercano entre fronteras y lineas principales; leves terminaciones afinadas, sin jerarquia dominante."
+        },
+        "artistic_fidelity": {
+          "status": "PASS",
+          "note": "Leon de cuerpo entero, melena y cola; cuatro extremidades legibles y expresion de rugido."
+        },
+        "margins": {
+          "status": "PASS",
+          "note": "Figura y extremos incluidos, fondo libre; margen superior/inferior estrecho pero sin recorte visible en ambas vistas."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "note": "No se observa lamina, filas, vinetas, motivos flotantes ni personaje adicional. No se consultaron referencias; semejanza y causalidad NO VERIFICADAS."
+        }
+      },
+      "marks_admissible": 0,
+      "marks_inadmissible": 0,
+      "marks_indeterminate": 0,
+      "marks": [],
+      "filled_regions": [],
+      "effects_severity": "absent",
+      "notes": [
+        "Anchuras principales cercanas; algunos extremos afinados. No interpreto terminaciones de trazo como MARK ni como superficie rellena.",
+        "Sin inferencia de condicion experimental ni causalidad de referencia. Los conteos MARK excluyen superficies REGION, antialias y trazo uniforme."
+      ]
+    },
+    {
+      "id": "B24",
+      "subject": "LION",
+      "variant": "basic",
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "PASS",
+      "inspected": {
+        "native": true,
+        "view512": true
+      },
+      "criteria": {
+        "pupils": {
+          "status": "FAIL",
+          "note": "Pupila cercana como disco solido admisible en basica C1; ojo lejano parcialmente tapado no permite resolver su centro.",
+          "C0": "FAIL",
+          "C1": "NO VERIFICADO"
+        },
+        "nostrils": {
+          "status": "FAIL",
+          "note": "Fosa cercana hueca; la lejana es un acento alargado solido unido al borde de la nariz, no disco simple."
+        },
+        "eyebrows": {
+          "status": "FAIL",
+          "note": "Dos cejas anchas con forma de banda/cuna solida; carecen de interior blanco. No las cuento como MARK."
+        },
+        "mouth_cavity": {
+          "status": "PASS",
+          "note": "Rugido abierto; cavidad, dientes y lengua separados con interiores visualmente blancos."
+        },
+        "colorable_regions": {
+          "status": "FAIL",
+          "note": "Cejas de banda/cuna rellenas; resto de superficies principales visualmente blanco."
+        },
+        "line_width": {
+          "status": "FAIL",
+          "note": "Silueta y patas gruesas frente a bigotes finos y detalles afinados de melena; basica muestra jerarquia."
+        },
+        "artistic_fidelity": {
+          "status": "PASS",
+          "note": "Leon de cuerpo entero, melena y cola; cuatro extremidades legibles y expresion de rugido."
+        },
+        "margins": {
+          "status": "PASS",
+          "note": "Figura y extremos incluidos, fondo libre; margen superior/inferior estrecho pero sin recorte visible en ambas vistas."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "note": "No se observa lamina, filas, vinetas, motivos flotantes ni personaje adicional. No se consultaron referencias; semejanza y causalidad NO VERIFICADAS."
+        }
+      },
+      "marks_admissible": 1,
+      "marks_inadmissible": 1,
+      "marks_indeterminate": 1,
+      "marks": [
+        {
+          "feature": "pupil",
+          "admissibility_C1": "admissible",
+          "count": 1,
+          "center_norm": [
+            0.693,
+            0.172
+          ],
+          "reason": "Disco redondo con blanco ocular legible, basica."
+        },
+        {
+          "feature": "pupil_far_eye",
+          "admissibility_C1": "indeterminate",
+          "count": 1,
+          "center_norm": [
+            0.772,
+            0.16
+          ],
+          "reason": "Ojo lejano bajo ceja y puente nasal; posible solapamiento de lineas, clase no resuelta."
+        },
+        {
+          "feature": "nostril",
+          "admissibility_C1": "inadmissible",
+          "count": 1,
+          "center_norm": [
+            0.834,
+            0.205
+          ],
+          "reason": "Elipse/cuna alargada adherida al borde de la nariz; basica no convierte este blob en punto/disco."
+        }
+      ],
+      "filled_regions": [
+        {
+          "feature": "eyebrow_band",
+          "bbox_norm": [
+            0.633,
+            0.131,
+            0.729,
+            0.167
+          ],
+          "reason": "Banda o cuna de ceja rellena, REGION; no es punto compacto admisible."
+        },
+        {
+          "feature": "eyebrow_band",
+          "bbox_norm": [
+            0.754,
+            0.132,
+            0.787,
+            0.165
+          ],
+          "reason": "Banda o cuna de ceja rellena, REGION; no es punto compacto admisible."
+        }
+      ],
+      "effects_severity": "minor",
+      "notes": [
+        "Sin inferencia de condicion experimental ni causalidad de referencia. Los conteos MARK excluyen superficies REGION, antialias y trazo uniforme."
+      ]
+    }
+  ],
+  "summary": {
+    "coverage": {
+      "images": 22,
+      "native_inspections": 22,
+      "view512_inspections": 22
+    },
+    "graphic_results": {
+      "c0_graphic": {
+        "FAIL": 18,
+        "PASS": 4
+      },
+      "c1_graphic": {
+        "FAIL": 18,
+        "PASS": 4
+      },
+      "functional_graphic": {
+        "PASS": 20,
+        "FAIL": 2
+      }
+    },
+    "marks_by_variant": {
+      "advanced": {
+        "admissible": 0,
+        "inadmissible": 16,
+        "indeterminate": 3
+      },
+      "basic": {
+        "admissible": 7,
+        "inadmissible": 7,
+        "indeterminate": 1
+      }
+    },
+    "marks_by_function": {
+      "nostril": {
+        "admissible": 0,
+        "inadmissible": 7,
+        "indeterminate": 0
+      },
+      "pupil": {
+        "admissible": 7,
+        "inadmissible": 16,
+        "indeterminate": 4
+      }
+    },
+    "filled_regions_note": "Diez manchas de dalmata y catorce bandas/cunas de ceja registradas como REGION rellenas. No se incluyen en MARK."
+  }
+}

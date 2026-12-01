@@ -1,0 +1,39 @@
+{
+  "responses": 6,
+  "decisions": 46,
+  "prompts": 30,
+  "initial_prompts": 29,
+  "correction_prompts": 1,
+  "decisions_without_prompt": 19,
+  "unresolved_markers": 0,
+  "initial_common_exact_pass": 29,
+  "initial_common_whitespace_pass": 29,
+  "selected_variant_exact_pass": 30,
+  "other_variant_present": 0,
+  "invariant_literal_checks": 270,
+  "invariant_literal_present": 270,
+  "operational_text_present": 0,
+  "external_validation_checklist_present": 0,
+  "both_variants_cases": [
+    {
+      "file": "response-main_a.json",
+      "two_distinct_prompts": true,
+      "one_basic_one_advanced": true,
+      "shared_parameters_identical": true
+    },
+    {
+      "file": "response-repeat_1.json",
+      "two_distinct_prompts": true,
+      "one_basic_one_advanced": true,
+      "shared_parameters_identical": true
+    },
+    {
+      "file": "response-repeat_2.json",
+      "two_distinct_prompts": true,
+      "one_basic_one_advanced": true,
+      "shared_parameters_identical": true
+    }
+  ],
+  "french_english_parameter_match": true,
+  "french_english_prompt_match": true
+}

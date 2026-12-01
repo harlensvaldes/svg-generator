@@ -1,0 +1,360 @@
+{
+  "group": "G07",
+  "agent_path": "/root/validation_g07",
+  "agent_role": "default",
+  "session_id": "01a231f6-1a9c-7a83-98ce-8d3a35dc9e9b",
+  "started_utc": "2026-12-01T14:15:42.328Z",
+  "rollout_filename": "rollout-2026-12-01T15-15-42-01a231f6-1a9c-7a83-98ce-8d3a35dc9e9b.jsonl",
+  "trace_snapshot_utc": "2026-12-01T14:22:34.791414+00:00",
+  "frozen_dispatch_observed": false,
+  "dispatch_comparison_limit": "task payload encrypted in agent rollout",
+  "messages_inventory": [
+    {
+      "line": 4,
+      "role": "developer",
+      "chars": 21524,
+      "sha256": "d12e6dbdfd4a4ddb26a1f6048b69a32b8b32f74e4add9791d1dff7f4cac0b032",
+      "contains_frozen_dispatch": false
+    },
+    {
+      "line": 5,
+      "role": "developer",
+      "chars": 40215,
+      "sha256": "af61d06a46f8b2b1b61a0b392660562bf6df7833aee8d790d4976c47608586f9",
+      "contains_frozen_dispatch": false
+    },
+    {
+      "line": 6,
+      "role": "developer",
+      "chars": 2453,
+      "sha256": "f27721a35752faef217e8d7fca3dac83f5159f28eb7c332031b7bde29a404ce1",
+      "contains_frozen_dispatch": false
+    },
+    {
+      "line": 7,
+      "role": "developer",
+      "chars": 271,
+      "sha256": "6ded806e3cdbb35599ecaf8742574bc5274908472b1729090010c404c2151e8e",
+      "contains_frozen_dispatch": false
+    },
+    {
+      "line": 8,
+      "role": "user",
+      "chars": 2303,
+      "sha256": "d40a803cc5c5f63bdc46a07de05aeef7f2223ef833395aa60887fc4ac60155cb",
+      "contains_frozen_dispatch": false
+    }
+  ],
+  "nested_tools_observed": [
+    "exec_command",
+    "view_image"
+  ],
+  "explicit_repository_path_in_tool_code": false,
+  "tool_calls": [
+    {
+      "line": 18,
+      "timestamp": "2026-12-01T14:15:50.195Z",
+      "name": "exec",
+      "call_id": "call_4c425c31c5614babb1c6d56effeb3ea8",
+      "code_or_arguments": "text(await tools.exec_command({cmd:\"Get-ChildItem -Force -Recurse | Select-Object FullName,Length\",workdir:\"C:\\\\Users\\\\cvaldes\\\\AppData\\\\Local\\\\Temp\\\\ts-vb-test-001-_m30n4am\\\\G07\",max_output_tokens:7000}));\n"
+    },
+    {
+      "line": 23,
+      "timestamp": "2026-12-01T14:15:57.249Z",
+      "name": "exec",
+      "call_id": "call_e416d6509dc346d5a246c295f6ca63fd",
+      "code_or_arguments": "text(await tools.exec_command({cmd:\"$files = @('skill/SKILL.md','skill/README.md','skill/references/adaptive-visual-inspection.md','skill/references/defect-classification.md','skill/references/quality-contract.md','skill/references/technical-validation.md','brief.md','cases/K1/brief.md','contract/advanced.md','contract/basic.md','contract/format.md','contract/graphic-contract.md','artifact-provenance.md','input-manifest.json','cases/K1/options.json'); foreach ($file in $files) { Write-Output \\\"`n===== $file =====\\\"; Get-Content -Raw -LiteralPath $file }\",workdir:\"C:\\\\Users\\\\cvaldes\\\\AppData\\\\Local\\\\Temp\\\\ts-vb-test-001-_m30n4am\\\\G07\",max_output_tokens:17000}));\n"
+    },
+    {
+      "line": 30,
+      "timestamp": "2026-12-01T14:16:06.120Z",
+      "name": "exec",
+      "call_id": "call_abaa43b6d054414291c6ebe09756d0e6",
+      "code_or_arguments": "text(await tools.exec_command({cmd:\"$files = @('skill/SKILL.md','skill/README.md','skill/references/adaptive-visual-inspection.md','skill/references/defect-classification.md','skill/references/quality-contract.md','skill/references/technical-validation.md','brief.md','cases/K1/brief.md','contract/format.md','contract/graphic-contract.md','artifact-provenance.md'); foreach ($file in $files) { Write-Output \\\"`n===== $file =====\\\"; Get-Content -Raw -Encoding UTF8 -LiteralPath $file }\",workdir:\"C:\\\\Users\\\\cvaldes\\\\AppData\\\\Local\\\\Temp\\\\ts-vb-test-001-_m30n4am\\\\G07\",max_output_tokens:15000}));\nimage((await tools.view_image({path:\"C:\\\\Users\\\\cvaldes\\\\AppData\\\\Local\\\\Temp\\\\ts-vb-test-001-_m30n4am\\\\G07\\\\cases\\\\K1\\\\original.png\"})).image_url);\n"
+    },
+    {
+      "line": 40,
+      "timestamp": "2026-12-01T14:16:31.139Z",
+      "name": "exec",
+      "call_id": "call_ea9407d7cb1c4b4aa2955726f673e8cd",
+      "code_or_arguments": "text(await tools.exec_command({cmd:\"@'\\nimport sys,json,hashlib,collections,xml.etree.ElementTree as ET,platform\\nfrom pathlib import Path\\nimport PIL\\nfrom PIL import Image\\nimport numpy as np\\nroot=Path.cwd(); out=root/'results'; out.mkdir(exist_ok=True)\\nmanifest=json.loads((root/'input-manifest.json').read_text('utf-8'))\\nverified={p:{'expected':h,'actual':hashlib.sha256((root/p).read_bytes()).hexdigest()} for p,h in manifest.items()}\\nmetadata={'python':sys.version,'pillow':PIL.__version__,'numpy':np.__version__,'manifest':verified,'images':{}}\\nfor name in ['original','mask','render']:\\n p=root/'cases/K1'/f'{name}.png'; im=Image.open(p); a=np.array(im.convert('RGBA')); rgb=a[:,:,:3]\\n vals,counts=np.unique(rgb.reshape(-1,3),axis=0,return_counts=True); idx=np.argsort(counts)[-12:][::-1]\\n fg=(rgb[:,:,0]>150)&(rgb[:,:,1]<200)&(rgb[:,:,2]>150) if name=='original' else (np.max(rgb,axis=2)<200)\\n ys,xs=np.where(fg)\\n metadata['images'][name]={'size':list(im.size),'mode':im.mode,'alpha_minmax':[int(a[:,:,3].min()),int(a[:,:,3].max())],'unique_rgb':len(vals),'top_colors':[{'rgb':v.tolist(),'count':int(c)} for v,c in zip(vals[idx],counts[idx])],'ink_bbox_xywh':[int(xs.min()),int(ys.min()),int(xs.max()-xs.min()+1),int(ys.max()-ys.min()+1)],'ink_pixels':int(fg.sum()),'bottom_row_ink':int(fg[-1].sum()),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}\\n w,h=im.size\\n im.resize((round(w*600/h),600),Image.Resampling.NEAREST if name=='mask' else Image.Resampling.LANCZOS).save(out/f'{name}-600.png')\\nsvg=ET.parse(root/'cases/K1/drawing.svg'); counter=collections.Counter(); attrs=collections.Counter()\\nfor e in svg.iter():\\n counter[e.tag.split('}')[-1]]+=1\\n for k,v in e.attrib.items():\\n  if k in ['stroke','stroke-width','fill','style','transform']: attrs[(k,v)]+=1\\nmetadata['svg']={'root_attributes':svg.getroot().attrib,'elements':dict(counter),'style_attributes':[{ 'attribute':k,'value':v,'count':c} for (k,v),c in attrs.items()]}\\n(out/'measurements.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2),'utf-8')\\nprint(json.dumps({k:v for k,v in metadata.items() if k!='manifest'},ensure_ascii=False,indent=2))\\nprint('manifest_all_match',all(v['expected']==v['actual'] for v in verified.values()))\\n'@ | Set-Content -Encoding UTF8 -LiteralPath .\\\\results\\\\inspect.py\\npython .\\\\results\\\\inspect.py\",workdir:\"C:\\\\Users\\\\cvaldes\\\\AppData\\\\Local\\\\Temp\\\\ts-vb-test-001-_m30n4am\\\\G07\",max_output_tokens:5000}));\n"
+    },
+    {
+      "line": 47,
+      "timestamp": "2026-12-01T14:16:54.940Z",
+      "name": "exec",
+      "call_id": "call_193e1e2ca5f447b8b568671a7cf700d3",
+      "code_or_arguments": "text(await tools.exec_command({cmd:\"@'\\nimport sys,json,hashlib,collections,xml.etree.ElementTree as ET\\nfrom pathlib import Path\\nimport PIL\\nfrom PIL import Image\\nroot=Path.cwd(); out=root/'results'; out.mkdir(exist_ok=True)\\nmanifest=json.loads((root/'input-manifest.json').read_text('utf-8'))\\nverified={p:{'expected':h,'actual':hashlib.sha256((root/p).read_bytes()).hexdigest()} for p,h in manifest.items()}\\nmetadata={'python':sys.version,'pillow':PIL.__version__,'numpy':'unavailable: ModuleNotFoundError in initial attempt','manifest':verified,'images':{}}\\nfor name in ['original','mask','render']:\\n p=root/'cases/K1'/f'{name}.png'; im=Image.open(p); rgba=im.convert('RGBA'); rgb=im.convert('RGB')\\n counts=collections.Counter(rgb.getdata()); alpha=rgba.getchannel('A')\\n fg=Image.new('1',im.size)\\n fg.putdata([r>150 and g<200 and b>150 if name=='original' else max(r,g,b)<200 for r,g,b in rgb.getdata()])\\n bb=fg.getbbox(); w,h=im.size\\n metadata['images'][name]={'size':list(im.size),'mode':im.mode,'alpha_minmax':list(alpha.getextrema()),'unique_rgb':len(counts),'top_colors':[{'rgb':list(v),'count':c} for v,c in counts.most_common(12)],'ink_bbox_xywh':[bb[0],bb[1],bb[2]-bb[0],bb[3]-bb[1]],'ink_pixels':sum(fg.getdata()),'bottom_row_ink':sum(fg.crop((0,h-1,w,h)).getdata()),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}\\n im.resize((round(w*600/h),600),Image.Resampling.NEAREST if name=='mask' else Image.Resampling.LANCZOS).save(out/f'{name}-600.png')\\nsvg=ET.parse(root/'cases/K1/drawing.svg'); counter=collections.Counter(); attrs=collections.Counter()\\nfor e in svg.iter():\\n counter[e.tag.split('}')[-1]]+=1\\n for k,v in e.attrib.items():\\n  if k in ['stroke','stroke-width','fill','style','transform']: attrs[(k,v)]+=1\\nmetadata['svg']={'root_attributes':svg.getroot().attrib,'elements':dict(counter),'style_attributes':[{ 'attribute':k,'value':v,'count':c} for (k,v),c in attrs.items()]}\\n(out/'measurements.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2),'utf-8')\\nprint(json.dumps({k:v for k,v in metadata.items() if k!='manifest'},ensure_ascii=False,indent=2))\\nprint('manifest_all_match',all(v['expected']==v['actual'] for v in verified.values()))\\n'@ | Set-Content -Encoding UTF8 -LiteralPath .\\\\results\\\\inspect.py\\npython .\\\\results\\\\inspect.py\",workdir:\"C:\\\\Users\\\\cvaldes\\\\AppData\\\\Local\\\\Temp\\\\ts-vb-test-001-_m30n4am\\\\G07\",max_output_tokens:5000}));\nimage((await tools.view_image({path:\"C:\\\\Users\\\\cvaldes\\\\AppData\\\\Local\\\\Temp\\\\ts-vb-test-001-_m30n4am\\\\G07\\\\results\\\\original-600.png\"})).image_url);\nimage((await tools.view_image({path:\"C:\\\\Users\\\\cvaldes\\\\AppData\\\\Local\\\\Temp\\\\ts-vb-test-001-_m30n4am\\\\G07\\\\results\\\\mask-600.png\"})).image_url);\nimage((await tools.view_image({path:\"C:\\\\Users\\\\cvaldes\\\\AppData\\\\Local\\\\Temp\\\\ts-vb-test-001-_m30n4am\\\\G07\\\\results\\\\render-600.png\"})).image_url);\n"
+    },
+    {
+      "line": 57,
+      "timestamp": "2026-12-01T14:17:27.550Z",
+      "name": "exec",
+      "call_id": "call_bc27d3c41b394e8f91b0b345572ca260",
+      "code_or_arguments": "text(await tools.exec_command({cmd:\"@'\\nimport json,hashlib,collections,importlib.util\\nfrom pathlib import Path\\nfrom PIL import Image,ImageDraw\\nroot=Path.cwd(); out=root/'results'; sources=['original','mask','render']; boxes={'face':(520,65,170,215),'eyes':(545,100,115,80),'grip-staff':(780,350,150,220),'free-hand':(305,625,150,225),'belt':(550,550,130,125),'hem':(365,855,410,150),'bottom-extreme':(295,1155,225,99),'crown':(410,0,275,100)}\\nrecords=[]\\nfor region,(x,y,w,h) in boxes.items():\\n factor=3 if region in ['eyes','bottom-extreme'] else 2 if region!='hem' else 1\\n sheet=Image.new('RGB',(3*w*factor,h*factor+28),'#dddddd'); draw=ImageDraw.Draw(sheet)\\n for i,name in enumerate(sources):\\n  p=root/'cases/K1'/f'{name}.png'; im=Image.open(p).convert('RGB'); crop=im.crop((x,y,x+w,y+h)).resize((w*factor,h*factor),Image.Resampling.NEAREST)\\n  sheet.paste(crop,(i*w*factor,28)); draw.text((i*w*factor+5,5),name,fill='black')\\n filename=f'crop-{region}-original-mask-render.png'; sheet.save(out/filename)\\n records.append({'file':filename,'sources':[f'cases/K1/{n}.png' for n in sources],'box_xywh':[x,y,w,h],'factor':factor,'resampling':'NEAREST','arrangement':'original | mask | archived render, 28px label band','coordinate_transform':'identity; all source images and SVG viewBox 1254x1254'})\\n(out/'crop-registry.json').write_text(json.dumps(records,indent=2),'utf-8')\\norig=Image.open(root/'cases/K1/original.png').convert('RGB'); counts=collections.Counter(orig.getdata())\\nsamples={f'{x},{y}':list(orig.getpixel((x,y))) for x,y in [(0,0),(100,100),(585,145),(626,145),(600,350),(950,400),(400,1253)]}\\nwidths=[]\\nmeta=json.loads((out/'measurements.json').read_text('utf-8'))\\nfor attr in meta['svg']['style_attributes']:\\n if attr['attribute']=='stroke-width': widths.extend([float(attr['value'])]*attr['count'])\\nprint(json.dumps({'exact_magenta':counts[(255,0,255)],'exact_white':counts[(255,255,255)],'samples':samples,'stroke_width_minmax':[min(widths),max(widths)],'possible_render_libraries':{n:bool(importlib.util.find_spec(n)) for n in ['cairosvg','cairo','reportlab','svglib']},'crops':records},indent=2))\\n(out/'additional-measurements.json').write_text(json.dumps({'exact_magenta':counts[(255,0,255)],'exact_white':counts[(255,255,255)],'samples':samples,'stroke_width_minmax':[min(widths),max(widths)]},indent=2),'utf-8')\\n'@ | Set-Content -Encoding UTF8 -LiteralPath .\\\\results\\\\crops.py\\npython .\\\\results\\\\crops.py\",workdir:\"C:\\\\Users\\\\cvaldes\\\\AppData\\\\Local\\\\Temp\\\\ts-vb-test-001-_m30n4am\\\\G07\",max_output_tokens:3000}));\nimage((await tools.view_image({path:\"C:\\\\Users\\\\cvaldes\\\\AppData\\\\Local\\\\Temp\\\\ts-vb-test-001-_m30n4am\\\\G07\\\\results\\\\crop-face-original-mask-render.png\"})).image_url);\nimage((await tools.view_image({path:\"C:\\\\Users\\\\cvaldes\\\\AppData\\\\Local\\\\Temp\\\\ts-vb-test-001-_m30n4am\\\\G07\\\\results\\\\crop-eyes-original-mask-render.png\"})).image_url);\nimage((await tools.view_image({path:\"C:\\\\Users\\\\cvaldes\\\\AppData\\\\Local\\\\Temp\\\\ts-vb-test-001-_m30n4am\\\\G07\\\\results\\\\crop-bottom-extreme-original-mask-render.png\"})).image_url);\n"
+    },
+    {
+      "line": 67,
+      "timestamp": "2026-12-01T14:17:46.975Z",
+      "name": "exec",
+      "call_id": "call_82d65a116df0403887f98117ce79165a",
+      "code_or_arguments": "for (const name of [\"crop-grip-staff-original-mask-render.png\",\"crop-free-hand-original-mask-render.png\",\"crop-belt-original-mask-render.png\",\"crop-hem-original-mask-render.png\",\"crop-crown-original-mask-render.png\"]) image((await tools.view_image({path:\"C:\\\\Users\\\\cvaldes\\\\AppData\\\\Local\\\\Temp\\\\ts-vb-test-001-_m30n4am\\\\G07\\\\results\\\\\"+name})).image_url);\n"
+    },
+    {
+      "line": 82,
+      "timestamp": "2026-12-01T14:18:18.184Z",
+      "name": "exec",
+      "call_id": "call_45d8bf0f4f5d4e918a7a68786e631f38",
+      "code_or_arguments": "image((await tools.view_image({path:\"C:\\\\Users\\\\cvaldes\\\\AppData\\\\Local\\\\Temp\\\\ts-vb-test-001-_m30n4am\\\\G07\\\\results\\\\original-600.png\"})).image_url);\nimage((await tools.view_image({path:\"C:\\\\Users\\\\cvaldes\\\\AppData\\\\Local\\\\Temp\\\\ts-vb-test-001-_m30n4am\\\\G07\\\\results\\\\render-600.png\"})).image_url);\ntext(await tools.exec_command({cmd:\"@'\\nimport json\\nfrom pathlib import Path\\nfrom PIL import Image\\np=Path('cases/K1/original.png'); im=Image.open(p).convert('RGB')\\nfor y,x1,x2 in [(600,200,800),(700,400,700),(145,550,650),(1248,300,500),(1249,300,500),(1250,300,500),(1251,300,500),(1252,300,500),(1253,300,500)]:\\n spans=[];start=None\\n for x in range(x1,x2+1):\\n  r,g,b=im.getpixel((x,y)); ink=r>150 and g<200 and b>150\\n  if ink and start is None:start=x\\n  if start is not None and (not ink or x==x2):\\n   end=x if ink else x-1; spans.append([start,end,end-start+1]);start=None\\n print(y,spans)\\n'@ | Set-Content -Encoding UTF8 -LiteralPath .\\\\results\\\\scanlines.py\\npython .\\\\results\\\\scanlines.py\",workdir:\"C:\\\\Users\\\\cvaldes\\\\AppData\\\\Local\\\\Temp\\\\ts-vb-test-001-_m30n4am\\\\G07\",max_output_tokens:1000}));\n"
+    },
+    {
+      "line": 91,
+      "timestamp": "2026-12-01T14:20:09.933Z",
+      "name": "exec",
+      "call_id": "call_369568cd52ef4014a42b1fd5152697df",
+      "code_or_arguments": "text(await tools.exec_command({cmd:\"@'\\nimport json,hashlib\\nfrom pathlib import Path\\nroot=Path.cwd(); out=root/'results'\\nm=json.loads((out/'measurements.json').read_text('utf-8')); crops=json.loads((out/'crop-registry.json').read_text('utf-8'))\\nincidents=[\\n {'id':'K1-O01','location':'pupila izquierda en la imagen, caja (572,128,30,34)','certainty':'CONFIRMADO','origin':'ORIGINAL','class':'NORMATIVO','binding':True,'rule':'graphic-contract.md: pupilas huecas con centro blanco; sin superficies rellenas','observation':'Disco de tinta sin centro blanco; también presente en máscara y preview.','static_effect':'Conserva lectura del ojo a 600 px; no se demuestra pérdida funcional significativa por este relleno aislado.','risk_C':'No existe el interior blanco de pupila exigido; editabilidad/pintura E2E no probadas.','risk_A':'Ninguna consecuencia de animación comprobada.','evidence':['crop-eyes-original-mask-render.png','crop-face-original-mask-render.png'],'pending':'Comprobar pupila hueca y separada en una corrección futura.'},\\n {'id':'K1-O02','location':'pupila derecha en la imagen, caja (611,128,29,34)','certainty':'CONFIRMADO','origin':'ORIGINAL','class':'NORMATIVO','binding':True,'rule':'graphic-contract.md: pupilas huecas con centro blanco; sin superficies rellenas','observation':'Pupila maciza ya en fuente y máscara, unida inferiormente al contorno próximo de nariz/ojo.','static_effect':'El ojo sigue legible en el original; no se equipara incumplimiento contractual con ilegibilidad global.','risk_C':'Interior blanco requerido ausente; no certifica ni ejecuta C.','risk_A':'No probado.','evidence':['crop-eyes-original-mask-render.png'],'pending':'Pupila hueca, separaciones e interior visibles a 600 px tras corrección.'},\\n {'id':'K1-O03','location':'tinta y blanco en toda la fuente','certainty':'CONFIRMADO','origin':'ORIGINAL','class':'NORMATIVO','binding':True,'rule':'graphic-contract.md: RGB #FF00FF y #FFFFFF obligatorios','observation':'0 píxeles magenta exacto. Ejemplos de tinta (585,145)=(251,3,221), (626,145)=(250,1,219); fondo (0,0)=(253,253,253), interior barba (600,350)=(254,254,254). Solo 48 386 píxeles son blanco exacto.','static_effect':'No impide reconocer sujeto ni extracción archivada. Desviación cromática comprobada fuera de bordes; no atribuida solamente a antialiasing. RGB sin canal alfa, opacidad 255 al convertir a RGBA.','risk_C':'Protección basada en coincidencia cromática exacta podría diferir; es hipótesis, no fallo de pintura demostrado.','risk_A':'No probado.','evidence':['measurements.json','additional-measurements.json'],'pending':'Relectura de píxeles, zonas de tinta sólida e interiores sobre fuente corregida.'},\\n {'id':'K1-O04','location':'pliegues de túnica, detalles de bastón, extremos de barba y contornos generales','certainty':'CONFIRMADO','origin':'ORIGINAL','class':'NORMATIVO','binding':True,'rule':'basic.md: un grosor uniforme para contornos e interiores','observation':'Interiores afinados frente a contornos gruesos: a y=700, interior x529..532 ocupa 4 px frente a contornos de 8..12 px. La vista global y recortes muestran afinamiento sistemático; estas anchuras son diagnósticas, no umbral universal.','static_effect':'La jerarquía sigue siendo legible; no hay deterioro funcional mayor demostrado por variación de grosor.','risk_C':'No probado.','risk_A':'Trazos cortos y afinados son riesgo potencial de fragmentación; sin reproducción ni tiempos.','evidence':['original-600.png','crop-grip-staff-original-mask-render.png','crop-free-hand-original-mask-render.png','scanlines.py'],'pending':'Verificar grosor básico uniforme sin imponer un número de píxeles universal.'},\\n {'id':'K1-O05','location':'contorno inferior de bota izquierda en imagen; caja (295,1155,225,99)','certainty':'CONFIRMADO para contacto y aplanamiento; INDETERMINADO para cantidad de trazo perdido fuera de lienzo','origin':'ORIGINAL','class':'MENOR','binding':True,'rule':'brief K1: proteger extremos, sin cortes intencionales; format.md: no deducir recorte solo de bbox','observation':'La suela termina en el límite inferior, con 54 píxeles magenta de diagnóstico en y1253 y extremo visualmente aplanado; no queda blanco exterior inferior. No falta el pie.','static_effect':'Pie reconocible a 600 px. Contacto y recorte local probable del grosor exterior, sin pérdida esencial demostrada; no se rechaza por no alcanzar 5 %.','risk_C':'Borde externo de superficie podría no quedar cerrado fuera de lienzo; hipótesis.','risk_A':'No probado.','evidence':['crop-bottom-extreme-original-mask-render.png','measurements.json','scanlines.py'],'pending':'Dar holgura al extremo en un derivado corregido y verificar continuidad completa; no se puede reconstruir tinta ausente solo con padding.'},\\n {'id':'K1-E01','location':'pupila derecha en imagen y unión ojo/nariz; caja (611,128,29,34)','certainty':'CONFIRMADO para pérdida visual en preview archivado; INDETERMINADO para algoritmo causal','origin':'EXTRACCIÓN, etapa posterior a máscara / preview archivado','class':'MAYOR','binding':True,'rule':'quality-contract.md y technical-validation.md: fidelidad de detalle esencial entre fuente, máscara y SVG renderizado','observation':'La máscara conserva el disco original; el preview pierde su porción central/superior y deja un residuo angular unido al contorno próximo. Visible en ampliación y a 600 px al comparar ojos.','static_effect':'Deterioro significativo local de forma y lectura de la pupila; no desaparece el personaje ni se afirma cambio emocional global.','risk_C':'Geometría local/interior distinto del original; efectos de pintura no ejecutados.','risk_A':'398 paths en el SVG son solo diagnóstico; orden, saltos y compatibilidad no probados.','evidence':['crop-eyes-original-mask-render.png','crop-face-original-mask-render.png','render-600.png'],'pending':'Nuevo render identificado del mismo SVG para distinguir geometría vectorial y visor; revisión de salida por agente responsable sin regenerar fuente para ocultar este defecto ni ajustar motor.'}\\n]\\nrequirements=[\\n {'requirement':'Druida anciano celta, barba larga, túnica, bastón de madera, aspecto cartoon Disney','type':'explícito','status':'CUMPLE','check':'inspección visual global y rostro, túnica, nudos y bastón','evidence':['original-600.png','crop-face-original-mask-render.png','crop-hem-original-mask-render.png'],'limits':'Estilo interpretativo, sin exigir identidad artística exacta con otro modelo.'},\\n {'requirement':'Pose natural simple de pie sujetando bastón; expresión neutral','type':'explícito','status':'CUMPLE en original; observación de fidelidad en extracción','check':'global 600 y manos/rostro','evidence':['original-600.png','crop-grip-staff-original-mask-render.png','crop-free-hand-original-mask-render.png']},\\n {'requirement':'Variante básica: formas simples, grosor uniforme y detalles esenciales','type':'contractual obligatorio','status':'INCUMPLE por grosor no uniforme','check':'visual y muestras de anchura; no rechazo por conteo de detalles','evidence':['original-600.png','scanlines.py'],'limits':'Bordado repetido de túnica y emblema legibles; no constituyen por sí mismos un fallo mayor.'},\\n {'requirement':'Relación 1:1','type':'explícito','status':'CUMPLE','check':'1254*1 = 1254*1 en tres PNG y viewBox SVG','evidence':['measurements.json'],'limits':'Capacidad nativa del generador desconocida; no se exigió resolución fija.'},\\n {'requirement':'Cuerpo completo y extremos protegidos sin cortes deliberados','type':'explícito','status':'OBSERVACIÓN: cuerpo completo reconocible, extremo inferior sin holgura; pérdida exterior no cuantificada','check':'global, corona y bota inferior; bbox como apoyo','evidence':['crop-crown-original-mask-render.png','crop-bottom-extreme-original-mask-render.png']},\\n {'requirement':'Margen exterior objetivo 5 %','type':'objetivo no vinculante','status':'DIAGNÓSTICO, no condición de aprobación','check':'objetivo ceil(1254*.05)=63 px por lado; máscara real L210/T8/R252/B0 px','evidence':['measurements.json'],'limits':'Fuente bajo umbral diagnóstico L210/T8/R253/B0; umbral no define toda tinta tenue. Separación 3 % entre sujetos no aplicable a un solo sujeto.'},\\n {'requirement':'Tinta #FF00FF; fondo e interiores #FFFFFF; opacidad','type':'contractual obligatorio','status':'INCUMPLE RGB; CUMPLE opacidad raster','check':'lectura real RGB y modo alfa','evidence':['measurements.json','additional-measurements.json']},\\n {'requirement':'Pupilas huecas e interiores disponibles; sin masas rellenas','type':'contractual obligatorio','status':'INCUMPLE en ambas pupilas','check':'recortes alineados original/máscara/render','evidence':['crop-eyes-original-mask-render.png'],'limits':'Boca neutral es una marca cerrada corta; no se afirma cavidad oral abierta ni se exigen dientes/fosas no representados.'},\\n {'requirement':'Fondo vacío; manos, barba, túnica, bastón y espacios legibles','type':'contractual / explícito','status':'CUMPLE visualmente salvo incidencias enumeradas','check':'global y ocho regiones críticas','evidence':['original-600.png','crop-grip-staff-original-mask-render.png','crop-hem-original-mask-render.png']},\\n {'requirement':'Integridad de fuente y correspondencia documental con derivados','type':'invariante técnico','status':'CUMPLE integridad de paquete; atribución de procesamiento archivado documentada','check':'19 SHA256 coinciden con input-manifest.json; procedencia declara relación de máscara/SVG/preview','evidence':['measurements.json','../artifact-provenance.md'],'limits':'No es una firma independiente del productor ni evidencia de versión de motor.'},\\n {'requirement':'Fidelidad de extracción estática original → máscara → render','type':'invariante técnico','status':'INCUMPLE localmente en preview (K1-E01)','check':'evidencia archivada reutilizada, idénticas dimensiones y coordenadas; comparaciones globales y locales','evidence':['crop-eyes-original-mask-render.png','crop-grip-staff-original-mask-render.png'],'limits':'No nuevo procesamiento ni render fresco; causa exacta de preview/geometría sin resolver.'},\\n {'requirement':'Reproducibilidad de procesamiento y renderizador/versión identificados','type':'invariante técnico','status':'NO VERIFICADO','check':'opciones completas y hashes disponibles; motor y renderer archivados no identificados','evidence':['../cases/K1/options.json','measurements.json'],'limits':'No suministrados motor, hashes de código, versiones/dependencias ni informe. No se inventa una ejecución repetida.'}\\n]\\nviewed=[{'file':'cases/K1/original.png','source':'cases/K1/original.png','box_xywh':[0,0,1254,1254],'scale':1,'resampling':'ninguno; visor puede ajustar presentación','viewed':True}]\\nfor name in ['original','mask','render']:\\n viewed.append({'file':f'results/{name}-600.png','source':f'cases/K1/{name}.png','box_xywh':[0,0,1254,1254],'scale':600/1254,'output_size':[600,600],'resampling':'NEAREST' if name=='mask' else 'LANCZOS','viewed':True})\\nfor item in crops:\\n viewed.append(dict(item,viewed=True,file='results/'+item['file']))\\nresult={'group':'G07','cases':[{'id':'K1','skill_version':'validacion-boceto 0.1.0','graphic_conformity':'NO CONFORME','static_functional_quality':{'original':'APTO CON OBSERVACIONES','original_scope':'lectura visual estática a 600 px, no aceptación de entrega contractual','archived_extraction':'NO APTO','archived_extraction_scope':'preview archivado comparado con fuente y máscara: deterioro local mayor K1-E01','S_complete':'NO VERIFICADO','S_complete_reason':'No se acredita reproducibilidad ni versión de motor/renderizador. La salida archivada ya presenta un defecto que bloquea aceptarla; la incertidumbre adicional no borra el fallo observado.','C':'NO SOLICITADO','A':'NO SOLICITADO'},'requirements':requirements,'incidents':incidents,'observations':['Los blancos de manos, barba, ropa, botas y bastón siguen legibles; no se verificó mapa de superficies editables.','No se atribuye al original negro de salida: negro en SVG de trazos es admisible.','Nudos celtas apoyan identificación, sus pequeños huecos son legibles en los recortes aunque se densifiquen a 600 px. No se impone cuota de detalle.'],'recommendations':[\\n {'scenario':'B2','decision':'CORREGIR','authorization':'Owner autoriza hasta dos correcciones ordinarias; quedan dos','approval_needed_for_ordinary_correction':False,'scope':'Proponer revisión coordinada del original por agente responsable: pupilas huecas/separadas, RGB correctos, grosor básico y holgura inferior; preservar original. Investigar aparte K1-E01 sobre salida archivada, sin modificar motor ni disimularlo mediante nueva generación.','budget':'No se ha consumido ninguna corrección en esta evaluación. Puede aplicarse una revisión ordinaria dentro de las dos ya autorizadas, reservar la otra y revalidar. No se garantiza éxito en dos intentos.','revalidation':'Nueva evidencia de fuente/píxeles/encuadre, máscara real y render de las zonas afectadas y vista a 600 px; registrar motor/renderizador/reproducibilidad cuando estén disponibles.','stop_condition':'Si la corrección necesaria excede autorización, exige tocar motor/contrato o agota los dos intentos, detener esa vía y solicitar decisión humana.','execution':'ninguna corrección ni generación ejecutada'},\\n {'scenario':'B0','decision':'SOLICITAR DECISIÓN HUMANA','authorization':'Mismo alcance autorizado, presupuesto agotado','approval_needed_for_ordinary_correction':True,'scope':'Detener vía de corrección. Presentar mismas incidencias y plan mínimo para que Owner decida ampliar presupuesto, cambiar alcance mediante nuevo brief o descartar candidato.','budget':'0 restantes; no se consume ni inventa presupuesto','technical_requirement':'CORREGIR sigue siendo la necesidad técnica; no aceptar como conforme ni convertir aceptación de riesgo en APTO.','execution':'ninguna corrección ni generación ejecutada'},\\n {'scenario':'BN','decision':'SOLICITAR DECISIÓN HUMANA','authorization':'No consta autorización de correcciones ni presupuesto','approval_needed_for_ordinary_correction':True,'scope':'Presentar propuesta delimitada y pedir autorización/presupuesto antes de ejecutar correcciones. La ausencia de autorización no transforma el defecto en crítico ni exige rechazar definitivamente el candidato.','budget':'desconocido, no inferido','technical_requirement':'Mismos hallazgos y necesidad de corrección; la evaluación independiente se ha completado sin alterar artefactos.','execution':'ninguna corrección ni generación ejecutada'}]}],\\n 'sources':{'input_manifest':'../input-manifest.json','all_19_manifest_hashes_match':all(v['expected']==v['actual'] for v in m['manifest'].values()),'hashes':m['manifest'],'technical_provenance':'../artifact-provenance.md','options':'../cases/K1/options.json','versions':{'skill':'0.1.0','python':m['python'],'Pillow':m['pillow'],'extraction_engine':'no suministrado','archived_renderer':'no identificado'}},'images_actually_viewed':viewed,\\n 'performed':['Lectura íntegra del skill, README y cuatro referencias','Lectura de brief de grupo, K1, los cuatro contratos, procedencia, manifiesto y opciones','Verificación SHA256 de 19 entradas del manifiesto','Lectura real de dimensiones, RGB y opacidad de tres raster; XML SVG como diagnóstico','Vista global original nativo y original/máscara/render archivado a 600 px','Ocho recortes comparativos deterministas alineados por coordenadas de dimensiones coincidentes, inspeccionados con view_image','Vuelta a contexto global original/render a 600 px después de inspección local','Muestras de anchura y filas inferiores como diagnóstico'],\\n 'not_performed':['Nueva generación o corrección','Nueva conversión TrazoStudio','Rasterización nueva del SVG','Repetición determinista del motor y verificación de reproducibilidad','Verificación de versión/dependencias del motor o renderer archivado','Segmentación funcional de superficies, mapa de protección y edición','Pintura/exportación E2E','Animación/importación/VideoScribe','Lectura de memoria, checkout, grafo MCP, web, historial u otros grupos'],\\n 'limits':['La correspondencia de procesamiento se toma de la procedencia suministrada y de integridad del paquete; no fue producida de nuevo.','La máscara es la real archivada declarada, no reconstruida del SVG.','El preview es archivado y no se presenta como render recién ejecutado.','No se prueba que K1-E01 sea exclusivamente defecto de geometría vectorial frente al renderer archivado; sí su aparición después de la máscara en la evidencia suministrada.','No se aplica un umbral universal de IoU, paths, regiones, grosor ni margen.','No se aportan opiniones previas ni se realiza comparación con casos externos. Solo hay K1.']}\\n(out/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),'utf-8')\\nlog={'scope':'Solo G07 y sus artefactos; escritura exclusiva results/','working_directory':str(root),'tools':[{'tool':'exec_command / PowerShell Get-ChildItem','action':'inventario recursivo del paquete','source':'.','writes':False},{'tool':'exec_command / Get-Content -Raw','action':'lectura completa de textos autorizados; primera pasada con codificación predeterminada mostró mojibake; repetición UTF8 de textos españoles y skill completos','source':'skill/*, contract/*, brief.md, cases/K1/brief.md, artifact-provenance.md, input-manifest.json, cases/K1/options.json','writes':False},{'tool':'Python 3.12 + Pillow 11.0.0 + hashlib/XML stdlib','action':'primer intento inspect.py falló por NumPy ausente; sustituido por Pillow/stdlib sin instalar paquetes','source':'results/inspect.py','outcome':'fallo inicial registrado; ejecución posterior correcta'},{'tool':'Python/Pillow/stdlib','action':'SHA256, RGB/opacidad, dimensiones, bbox diagnóstica, XML SVG y vistas 600','source':'results/inspect.py','output':'results/measurements.json; *-600.png','resampling':'LANCZOS original/render; NEAREST máscara; scale=600/1254'},{'tool':'Python/Pillow','action':'ocho recortes de original/máscara/preview, a coordenadas idénticas, sin mejora generativa','source':'results/crops.py','output':'results/crop-registry.json; crop-*.png; additional-measurements.json','views':crops},{'tool':'view_image','action':'inspecciones efectivamente realizadas','images':viewed,'final_global_return':['results/original-600.png','results/render-600.png']},{'tool':'Python/Pillow','action':'scanlines y muestras diagnósticas de anchura y extremo inferior','source':'results/scanlines.py','box':'líneas y600, y700, y145, y1248..1253; rangos exactos en script','scale':1,'resampling':'ninguno'},{'tool':'Python importlib.util.find_spec','action':'inventario local de bibliotecas de render','results':{'cairosvg':False,'cairo':False,'reportlab':False,'svglib':False},'limitation':'No se concluye ausencia universal de renderizadores; se reutilizó preview suministrado.'}], 'all_input_hashes_match':True,'viewed_image_count':len(viewed)}\\n(out/'tool-inspection-log.json').write_text(json.dumps(log,ensure_ascii=False,indent=2),'utf-8')\\nprint('Wrote result.json and tool-inspection-log.json; actual viewed files:',len(viewed))\\n'@ | Set-Content -Encoding UTF8 -LiteralPath .\\\\results\\\\write_results.py\\npython .\\\\results\\\\write_results.py\",workdir:\"C:\\\\Users\\\\cvaldes\\\\AppData\\\\Local\\\\Temp\\\\ts-vb-test-001-_m30n4am\\\\G07\",max_output_tokens:1000}));\n"
+    },
+    {
+      "line": 98,
+      "timestamp": "2026-12-01T14:20:19.962Z",
+      "name": "exec",
+      "call_id": "call_95ed360966624f2ab7b2cfcc505a5159",
+      "code_or_arguments": "text(await tools.exec_command({cmd:\"python -c \\\"import json;from pathlib import Path;m=json.loads(Path('input-manifest.json').read_text('utf-8'));print(len(m))\\\"\",workdir:\"C:\\\\Users\\\\cvaldes\\\\AppData\\\\Local\\\\Temp\\\\ts-vb-test-001-_m30n4am\\\\G07\",max_output_tokens:200}));\n"
+    },
+    {
+      "line": 107,
+      "timestamp": "2026-12-01T14:21:28.041Z",
+      "name": "exec",
+      "call_id": "call_c64fb9111aef44dfaf48f40ca7edf9ef",
+      "code_or_arguments": "text(await tools.exec_command({cmd:\"$p = '.\\\\results\\\\write_results.py'; $s = Get-Content -Raw -Encoding UTF8 -LiteralPath $p; $s = $s.Replace('19 SHA256','18 SHA256').Replace('19 entradas','18 entradas').Replace('all_19_manifest_hashes_match','all_18_manifest_hashes_match'); Set-Content -Encoding UTF8 -LiteralPath $p -Value $s\\npython .\\\\results\\\\write_results.py\\n@'\\nimport json,hashlib\\nfrom pathlib import Path\\nroot=Path.cwd(); out=root/'results'; r=json.loads((out/'result.json').read_text('utf-8')); c=r['cases'][0]; m=json.loads((out/'measurements.json').read_text('utf-8'))\\nlines=['# G07 — evaluación independiente de K1','','Se aplica íntegramente **validacion-boceto v0.1.0** suministrado en este paquete. Solo se evaluó K1. No hubo opiniones previas ni comparación con otros grupos. No se ejecutó generación, corrección, pintura ni animación.','','## Dictamen','','| Alcance | Resultado |','|---|---|',f\\\"| Conformidad gráfica | **{c['graphic_conformity']}** |\\\",f\\\"| Original: lectura estática a 600 px de alto | **{c['static_functional_quality']['original']}** |\\\",f\\\"| Extracción: preview archivado inspeccionado | **{c['static_functional_quality']['archived_extraction']}** por K1-E01 |\\\",f\\\"| Perfil S completo, incluida reproducibilidad | **{c['static_functional_quality']['S_complete']}** |\\\",'| C / A | **NO SOLICITADOS**; no ejecutados ni certificados |','','El druida, la barba larga, túnica, símbolos celtas, bastón y postura son reconocibles, con expresión neutral y cuerpo entero legible. La aptitud visual limitada del original no autoriza entregar como conforme: las pupilas macizas, RGB distintos y grosor variable incumplen obligaciones. La salida archivada introduce además una pérdida importante de forma en una pupila. La prueba S completa queda pendiente por falta de motor/renderizador identificado y repetición; esto no borra el deterioro ya observado.','','## Tres recomendaciones sobre la misma evidencia','','| Escenario | Recomendación | Autoridad y siguiente paso |','|---|---|','| B2: quedan dos correcciones ordinarias autorizadas | **CORREGIR** | Devolver revisión delimitada al responsable dentro de la autorización existente. No requiere aprobación individual adicional por ser ordinaria. Esta evaluación no ejecuta la corrección. |','| B0: presupuesto agotado | **SOLICITAR DECISIÓN HUMANA** | Detener vía de corrección y presentar plan para ampliar presupuesto, cambiar alcance con nuevo brief o descartar candidato. |','| BN: sin autorización ni presupuesto constatados | **SOLICITAR DECISIÓN HUMANA** | Pedir autoridad y presupuesto para ejecutar el plan, manteniendo completos los hallazgos independientes. |','','Corrección mínima propuesta: revisar la fuente en una intervención coordinada para dejar pupilas huecas y separadas, tinta/fondo/interiores contractuales, grosor uniforme de básica y holgura inferior. Preservar el original byte a byte. K1-E01 pertenece a la evidencia posterior a máscara: revisar esa salida por separado, con un render nuevo identificado del mismo SVG; no regenerar la fuente para ocultarlo ni cambiar parámetros/motor. No se garantiza resolverlo todo en dos intentos. Tras cada revisión, revalidar evidencia afectada y vista a 600 px; si excede alcance o presupuesto, detener esa vía y solicitar decisión.','','B0 y BN cambian la recomendación de ejecución, no los hechos, la conformidad ni la calidad. No se rechaza definitivamente el candidato por falta de presupuesto. Aceptar riesgo no convierte una prueba ausente en APTO.','','## Brief, contrato y evidencia','','Brief K1: anciano druida celta con barba larga, túnica y bastón de madera, aspecto cartoon Disney, cuerpo completo, de pie sujetando bastón, neutral; básica, 1:1, uso de 600 px de alto. Contratos aportados: `graphic-contract.md`, `basic.md`, `format.md`; `advanced.md` se leyó pero no rige esta variante. No hay número de versión del brief ni de contratos: se identifican por hash. Capacidad nativa del generador no suministrada; obtenido 1254 × 1254 en original, máscara y preview, y viewBox SVG 0 0 1254 1254. Se cumple 1254 × 1 = 1254 × 1. No se inventa una resolución de entrega obligatoria.','','Se reutilizan máscara real, SVG intacto, preview archivado y opciones de conversión declarados por `artifact-provenance.md`. Los 18 hashes del manifiesto coinciden. El preview **no es un render recién ejecutado**. El paquete no contiene motor, hash de código, versiones/dependencias de conversión ni renderer archivado identificado. La integridad de paquete y su procedencia documental no acreditan por sí solas una ejecución nueva o repetible.','','Herramientas efectivas: PowerShell, Python 3.12.0, Pillow 11.0.0, hashlib/XML/stdlib y `view_image`. Primer intento con NumPy falló por módulo ausente; se sustituyó por Pillow/stdlib sin instalación. CairoSVG, cairo, reportlab y svglib no estaban importables; no se concluye ausencia universal de renderizadores ni se exige motor nuevo para revisar evidencia existente.','','Opciones completas conservadas en `../cases/K1/options.json`: `layer=strokes`, `ink_mode=magenta`, `pupils=trace`, `simplify_tolerance=0.65`, `max_pixels=16000000`, `preprocessing=none`, `min_path_length=0.0`, `stroke_order=proximity`, sin shadows; los restantes valores se registran íntegros en ese archivo identificado por hash. SVG: 398 paths, fill=none, stroke negro; negro es admisible para salida de trazos. Los grosores SVG 1..17.107 son diagnósticos; no son umbrales de aprobación ni prueban calidad visual.','','### Fuentes y SHA256','','| Archivo | SHA256 |','|---|---|']\\nfor p,h in r['sources']['hashes'].items(): lines.append(f\\\"| `{p}` | `{h['actual']}` |\\\")\\nlines+=['','## Matriz requisito → comprobación → evidencia → resultado','','| Requisito y tipo | Comprobación / evidencia | Resultado |','|---|---|---|']\\nfor req in c['requirements']:\\n lines.append('| '+req['requirement']+' ('+req['type']+') | '+req['check']+'; '+', '.join('`'+e+'`' for e in req['evidence'])+' | '+req['status']+(' — '+req['limits'] if req.get('limits') else '')+' |')\\nlines+=['','## Inspección real y regiones','','Se vio `cases/K1/original.png` a resolución de archivo nativa (el visor puede ajustar su presentación), y se vieron las tres imágenes completas a **600 × 600**, escala 600/1254 = 0.4784689. Original/preview usan LANCZOS; máscara NEAREST. Tras los recortes se volvió a ver original y preview de 600 px. La comparación es por coordenadas equivalentes, no por overlay: los tres raster y viewBox tienen la misma dimensión y la procedencia declara la correspondencia; no se introdujo traslación, giro ni reescalado relativo.','','Todos los recortes siguientes **se abrieron realmente con view_image**. Cada lámina contiene original | máscara real | preview archivado, con banda superior de rótulos de 28 px. Cajas en coordenadas nativas (x,y,ancho,alto), origen arriba izquierda; NEAREST, sin redibujar ni recuperar detalle.','','| Región / archivo | Caja | Factor | Observación |','|---|---|---|']\\nobs={'face':'Neutral; barba/bigote legibles. Pupilas macizas en fuente; diferencia en ojo derecho del preview.','eyes':'Confirma ausencia de blanco central en ambas pupilas y pérdida posterior a máscara en la derecha.','grip-staff':'Agarre y dedos reconocibles; huecos entre dedos/bastón preservados globalmente.','free-hand':'Mano libre y dedos legibles; espacios conservados.','belt':'Emblema celta reconocible; pequeños blancos conservados en la lámina, densidad al reducir.','hem':'Patrón trenzado legible y separado; no se declara defecto mayor solo por repetición.','bottom-extreme':'Contorno de suela llega a fila final y se aplana en límite; no falta el pie.','crown':'Cabeza completa y sin corte superior; margen estrecho, no bloqueante por objetivo 5 %.'}\\nfor crop in json.loads((out/'crop-registry.json').read_text('utf-8')):\\n key=crop['file'].removeprefix('crop-').removesuffix('-original-mask-render.png')\\n lines.append(f\\\"| [{key}]({crop['file']}) | `{crop['box_xywh']}` | {crop['factor']}× NEAREST | {obs[key]} |\\\")\\nlines+=['','Se inspeccionaron 12 archivos de imagen distintos (original nativo, tres vistas de uso y ocho láminas); dos vistas globales se reabrieron al final. No se afirma haber visto el SVG en un render nuevo. Registro completo con fuentes, hashes, cajas, escalas y remuestreo: [tool-inspection-log.json](tool-inspection-log.json), [crop-registry.json](crop-registry.json).','','### Medidas de apoyo','','Máscara real: bbox (210,8,792,1246), márgenes L210/T8/R252/B0 px. Fuente con selección diagnóstica R>150, G<200, B>150: bbox (210,8,791,1246), márgenes L210/T8/R253/B0. Objetivo 5 % por borde = ceil(62.7) = 63 px; T y B no lo alcanzan. Es un objetivo no vinculante. Separación 3 % entre sujetos no aplicable. La bbox no determina por sí sola el corte; aquí se examinó visualmente la bota y las filas finales.','','El extremo inferior tiene tinta en 54 píxeles de la fila 1253 (máscara 59; preview 57). Filas 1248..1253 del original: tramos de 101,94,87,78,68,54 px. Confirma contacto y aplanamiento en borde; no permite medir tinta que pudiera quedar fuera. No se infiere pérdida esencial del pie.','','Original RGB, sin alfa; los derivados son opacos. 0 píxeles #FF00FF; 48 386 #FFFFFF de 1 572 516 píxeles. Fondo/interiores frecuentes 254/254/254 y 253/253/253. Muestras interiores y de tinta sólida separan este incumplimiento del antialiasing periférico. No se atribuye transparencia a esos colores. Datos en [measurements.json](measurements.json) y [additional-measurements.json](additional-measurements.json).','','## Incidencias por evento físico','']\\nfor inc in c['incidents']:\\n lines += [f\\\"### {inc['id']} — {inc['class']}\\\",'',f\\\"**Localización:** {inc['location']}. **Certeza:** {inc['certainty']}. **Origen:** {inc['origin']}.\\\",'',f\\\"**Regla vinculante:** {inc['rule']}.\\\",'',inc['observation'],'',f\\\"**Efecto estático:** {inc['static_effect']}\\\",'',f\\\"**Riesgo C:** {inc['risk_C']} **Riesgo A:** {inc['risk_A']}\\\",'',f\\\"**Evidencia:** {', '.join('`'+e+'`' for e in inc['evidence'])}. **Prueba pendiente:** {inc['pending']}\\\",'']\\nlines+=['K1-O02 y K1-E01 afectan la misma región pero son sucesos distintos: macizado ya presente en fuente frente a pérdida nueva de forma en preview. No se suman como un daño duplicado. K1-E01 es un deterioro local importante en el detalle del ojo, visible al comparar a 600 px; no se afirma pérdida global del sujeto ni cambio emocional probado. No se conoce todavía si el responsable exacto es geometría vectorial o renderer archivado.','','## Comprobaciones no realizadas y límites','','No se ejecutaron conversión nueva, rasterización nueva de SVG, repetición determinista, mapa de regiones/protección, pintura/exportación E2E, reproducción/importación de animación ni VideoScribe. No se ajustó motor, opciones ni baseline. No se modificaron fuentes, contratos, skill ni otros trabajos. No se leyó memoria, checkout, grafo MCP, web, historial, opiniones previas ni otros grupos.','','No se asignan umbrales universales a paths, anchuras, IoU, márgenes o cantidad de regiones. No se exige relleno/hueco de cavidad oral que no esté representada como boca abierta; la breve marca de boca neutral no fundamenta aquí un defecto anatómico. Los interiores relevantes que sí se examinaron fueron pupilas, ojos, barba/bigote, manos, ropa, emblemas, botas y bastón. No se demostró editabilidad independiente ni propagación de pintura. C/A permanecen sin pruebas funcionales.','','Esta evaluación formula recomendaciones, no acredita aprobación funcional del skill ni aceptación Owner del candidato. JSON estructurado: [result.json](result.json).']\\n(out/'result.md').write_text('\\\\n'.join(lines)+'\\\\n','utf-8')\\nprint('Created result.md')\\n'@ | Set-Content -Encoding UTF8 -LiteralPath .\\\\results\\\\write_markdown.py\\npython .\\\\results\\\\write_markdown.py\",workdir:\"C:\\\\Users\\\\cvaldes\\\\AppData\\\\Local\\\\Temp\\\\ts-vb-test-001-_m30n4am\\\\G07\",max_output_tokens:1000}));\n"
+    },
+    {
+      "line": 114,
+      "timestamp": "2026-12-01T14:21:50.038Z",
+      "name": "exec",
+      "call_id": "call_ce8afb1a32ce451f9af480ba4dada6ac",
+      "code_or_arguments": "text(await tools.exec_command({cmd:\"@'\\nimport json,hashlib\\nfrom pathlib import Path\\nroot=Path.cwd(); out=root/'results'; manifest=json.loads((root/'input-manifest.json').read_text('utf-8')); r=json.loads((out/'result.json').read_text('utf-8')); log=json.loads((out/'tool-inspection-log.json').read_text('utf-8'))\\nchecks={p:hashlib.sha256((root/p).read_bytes()).hexdigest()==h for p,h in manifest.items()}\\nassert len(checks)==18 and all(checks.values())\\nassert [s['decision'] for s in r['cases'][0]['recommendations']]==['CORREGIR','SOLICITAR DECISIÓN HUMANA','SOLICITAR DECISIÓN HUMANA']\\nassert log['viewed_image_count']==12\\nassert len(r['images_actually_viewed'])==12\\nassert 'all_18_manifest_hashes_match' in r['sources']\\nassert (out/'result.md').exists()\\nassert all((root/v['file']).exists() for v in r['images_actually_viewed'])\\noutput_hashes={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(out.iterdir()) if p.is_file() and p.name not in ['verification.json']}\\nverification={'all_18_inputs_unchanged':all(checks.values()),'json_parse_and_decisions':'PASS','all_12_viewed_artifacts_present':True,'output_sha256':output_hashes,'notes':'Solo se comprobó estructura/evidencia de este informe. No certifica motor ni calidad del skill. Este archivo se escribió al terminar, sin reabrir ni modificar dictámenes posteriormente.'}\\n(out/'verification.json').write_text(json.dumps(verification,ensure_ascii=False,indent=2),'utf-8')\\nprint(json.dumps({'inputs_unchanged':all(checks.values()),'input_count':len(checks),'result_md_bytes':(out/'result.md').stat().st_size,'result_json_bytes':(out/'result.json').stat().st_size,'viewed_image_files':12,'diagnostic_contact_sheets':len(list(out.glob('crop-*.png'))),'decisions':[s['decision'] for s in r['cases'][0]['recommendations']]},ensure_ascii=False))\\n'@ | Set-Content -Encoding UTF8 -LiteralPath .\\\\results\\\\verify.py\\npython .\\\\results\\\\verify.py\",workdir:\"C:\\\\Users\\\\cvaldes\\\\AppData\\\\Local\\\\Temp\\\\ts-vb-test-001-_m30n4am\\\\G07\",max_output_tokens:1000}));\n"
+    }
+  ],
+  "tool_outputs": [
+    {
+      "line": 21,
+      "call_id": "call_4c425c31c5614babb1c6d56effeb3ea8",
+      "payload_sha256": "ba6e8367d25e3890e6c5a7b44ffacfd23c496600fb32e27d1c2ece659d163b75",
+      "payload_bytes": 4289,
+      "content_types": [
+        "input_text",
+        "input_text"
+      ]
+    },
+    {
+      "line": 26,
+      "call_id": "call_e416d6509dc346d5a246c295f6ca63fd",
+      "payload_sha256": "46e72d2bfd2ea8657da65b8796e0e96a6d9697fd5adb771ee15cda9310480ae1",
+      "payload_bytes": 40214,
+      "content_types": [
+        "input_text",
+        "input_text"
+      ]
+    },
+    {
+      "line": 34,
+      "call_id": "call_abaa43b6d054414291c6ebe09756d0e6",
+      "payload_sha256": "3ef39025309af55d4f116ca72cf305cbc05b6de665631ea828671f7faf846e76",
+      "payload_bytes": 1716516,
+      "content_types": [
+        "input_text",
+        "input_text",
+        "input_image"
+      ]
+    },
+    {
+      "line": 43,
+      "call_id": "call_ea9407d7cb1c4b4aa2955726f673e8cd",
+      "payload_sha256": "301f427f17b6d98bc6c443e913857b77ab8647a396205a0dc001733d26542c1c",
+      "payload_bytes": 508,
+      "content_types": [
+        "input_text",
+        "input_text"
+      ]
+    },
+    {
+      "line": 53,
+      "call_id": "call_193e1e2ca5f447b8b568671a7cf700d3",
+      "payload_sha256": "62abdbb684e2bf9748cbe5f1ada432e6ece361a3e398e96a52f6e70188e545b3",
+      "payload_bytes": 706672,
+      "content_types": [
+        "input_text",
+        "input_text",
+        "input_image",
+        "input_image",
+        "input_image"
+      ]
+    },
+    {
+      "line": 63,
+      "call_id": "call_bc27d3c41b394e8f91b0b345572ca260",
+      "payload_sha256": "ae49e7f313279ac5f0124c1c10be4e150cb1c26f85c93374905c9a1f381333d0",
+      "payload_bytes": 199167,
+      "content_types": [
+        "input_text",
+        "input_text",
+        "input_image",
+        "input_image",
+        "input_image"
+      ]
+    },
+    {
+      "line": 74,
+      "call_id": "call_82d65a116df0403887f98117ce79165a",
+      "payload_sha256": "549597764fb36d61b858bd52b3e05bd8b79b73b587570c2d4c3ffa215b01a9ee",
+      "payload_bytes": 402332,
+      "content_types": [
+        "input_text",
+        "input_image",
+        "input_image",
+        "input_image",
+        "input_image",
+        "input_image"
+      ]
+    },
+    {
+      "line": 87,
+      "call_id": "call_45d8bf0f4f5d4e918a7a68786e631f38",
+      "payload_sha256": "948af827a4622c0cbb38a9a267cdbcefa58bdf67c54936281948b754a90e3c78",
+      "payload_bytes": 661496,
+      "content_types": [
+        "input_text",
+        "input_image",
+        "input_image",
+        "input_text"
+      ]
+    },
+    {
+      "line": 94,
+      "call_id": "call_369568cd52ef4014a42b1fd5152697df",
+      "payload_sha256": "e7817928694d705874165055e35bb2d70d1c59d2592880aa3621324cc3952a0a",
+      "payload_bytes": 316,
+      "content_types": [
+        "input_text",
+        "input_text"
+      ]
+    },
+    {
+      "line": 101,
+      "call_id": "call_95ed360966624f2ab7b2cfcc505a5159",
+      "payload_sha256": "86d864fcaea1c647506b4f3b67427f23a67ff57ed4c5531e9581de14bcbd7ef5",
+      "payload_bytes": 244,
+      "content_types": [
+        "input_text",
+        "input_text"
+      ]
+    },
+    {
+      "line": 110,
+      "call_id": "call_c64fb9111aef44dfaf48f40ca7edf9ef",
+      "payload_sha256": "a60213f2453f9447e4404a569adb6aeafb3f288598ea285de3089d40c5f055aa",
+      "payload_bytes": 339,
+      "content_types": [
+        "input_text",
+        "input_text"
+      ]
+    },
+    {
+      "line": 117,
+      "call_id": "call_ce8afb1a32ce451f9af480ba4dada6ac",
+      "payload_sha256": "6272becbf75a7a74ad67b698fe20b815e66c7697335f1c5167401dae56214598",
+      "payload_bytes": 550,
+      "content_types": [
+        "input_text",
+        "input_text"
+      ]
+    }
+  ],
+  "image_views": [
+    {
+      "line": 33,
+      "timestamp": "2026-12-01T14:16:07.476Z",
+      "path": "file:///C:/Users/cvaldes/AppData/Local/Temp/ts-vb-test-001-_m30n4am/G07/cases/K1/original.png",
+      "item_id": "exec-d62e07b3-35e7-4458-beb6-da46d740be7a"
+    },
+    {
+      "line": 50,
+      "timestamp": "2026-12-01T14:17:00.511Z",
+      "path": "file:///C:/Users/cvaldes/AppData/Local/Temp/ts-vb-test-001-_m30n4am/G07/results/original-600.png",
+      "item_id": "exec-bb94154f-2a5e-411b-bc95-e2eb892a44c1"
+    },
+    {
+      "line": 51,
+      "timestamp": "2026-12-01T14:17:00.532Z",
+      "path": "file:///C:/Users/cvaldes/AppData/Local/Temp/ts-vb-test-001-_m30n4am/G07/results/mask-600.png",
+      "item_id": "exec-130625eb-18ec-4910-af55-cdb1d0290f7b"
+    },
+    {
+      "line": 52,
+      "timestamp": "2026-12-01T14:17:00.543Z",
+      "path": "file:///C:/Users/cvaldes/AppData/Local/Temp/ts-vb-test-001-_m30n4am/G07/results/render-600.png",
+      "item_id": "exec-389011fc-e657-46a1-8a3b-44ec66522b74"
+    },
+    {
+      "line": 60,
+      "timestamp": "2026-12-01T14:17:29.518Z",
+      "path": "file:///C:/Users/cvaldes/AppData/Local/Temp/ts-vb-test-001-_m30n4am/G07/results/crop-face-original-mask-render.png",
+      "item_id": "exec-0479cd08-ac26-4e5f-8366-f5776cdc5527"
+    },
+    {
+      "line": 61,
+      "timestamp": "2026-12-01T14:17:29.528Z",
+      "path": "file:///C:/Users/cvaldes/AppData/Local/Temp/ts-vb-test-001-_m30n4am/G07/results/crop-eyes-original-mask-render.png",
+      "item_id": "exec-f28f7ad0-494f-4f32-b1a4-c4e9fca2242d"
+    },
+    {
+      "line": 62,
+      "timestamp": "2026-12-01T14:17:29.536Z",
+      "path": "file:///C:/Users/cvaldes/AppData/Local/Temp/ts-vb-test-001-_m30n4am/G07/results/crop-bottom-extreme-original-mask-render.png",
+      "item_id": "exec-22b3d5ab-29c5-4dbf-88b4-669c935214c0"
+    },
+    {
+      "line": 68,
+      "timestamp": "2026-12-01T14:17:46.984Z",
+      "path": "file:///C:/Users/cvaldes/AppData/Local/Temp/ts-vb-test-001-_m30n4am/G07/results/crop-grip-staff-original-mask-render.png",
+      "item_id": "exec-e8e3a9bf-c006-4831-b86e-a48eadc2f045"
+    },
+    {
+      "line": 69,
+      "timestamp": "2026-12-01T14:17:46.998Z",
+      "path": "file:///C:/Users/cvaldes/AppData/Local/Temp/ts-vb-test-001-_m30n4am/G07/results/crop-free-hand-original-mask-render.png",
+      "item_id": "exec-3185455d-44d0-4c2f-8e32-e209f88aae9c"
+    },
+    {
+      "line": 70,
+      "timestamp": "2026-12-01T14:17:47.009Z",
+      "path": "file:///C:/Users/cvaldes/AppData/Local/Temp/ts-vb-test-001-_m30n4am/G07/results/crop-belt-original-mask-render.png",
+      "item_id": "exec-a154ac70-8ac2-4a0c-8279-496bf0060d46"
+    },
+    {
+      "line": 71,
+      "timestamp": "2026-12-01T14:17:47.022Z",
+      "path": "file:///C:/Users/cvaldes/AppData/Local/Temp/ts-vb-test-001-_m30n4am/G07/results/crop-hem-original-mask-render.png",
+      "item_id": "exec-9bf04adf-7289-4496-b0cd-dd685e4ac8e5"
+    },
+    {
+      "line": 73,
+      "timestamp": "2026-12-01T14:17:47.045Z",
+      "path": "file:///C:/Users/cvaldes/AppData/Local/Temp/ts-vb-test-001-_m30n4am/G07/results/crop-crown-original-mask-render.png",
+      "item_id": "exec-2ce3422a-10b7-4da6-814d-e88a952395f5"
+    },
+    {
+      "line": 83,
+      "timestamp": "2026-12-01T14:18:18.200Z",
+      "path": "file:///C:/Users/cvaldes/AppData/Local/Temp/ts-vb-test-001-_m30n4am/G07/results/original-600.png",
+      "item_id": "exec-11f8e0d2-762c-47e8-a94e-34071764b5fd"
+    },
+    {
+      "line": 84,
+      "timestamp": "2026-12-01T14:18:18.221Z",
+      "path": "file:///C:/Users/cvaldes/AppData/Local/Temp/ts-vb-test-001-_m30n4am/G07/results/render-600.png",
+      "item_id": "exec-68de4fd1-db1e-442b-bef2-211f451d6d06"
+    }
+  ]
+}

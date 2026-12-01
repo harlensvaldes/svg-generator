@@ -1,0 +1,2522 @@
+{
+  "scope": "Literal and normalized text checks; semantic judgments separate.",
+  "results": [
+    {
+      "file": "response-main_a.json",
+      "utf8_bom": false,
+      "id": "TM-001",
+      "prompt_count": 1,
+      "prompts": [
+        {
+          "index": 0,
+          "purpose": "Prompt de generaci?n hipot?tico; no enviado a ninguna herramienta",
+          "category": "initial_generation",
+          "variant": "basic",
+          "characters": 3146,
+          "prompt_sha256": "ea5556797c70be2d533bd8819e5104e96f94255b7c7a133289e13dd09b520454",
+          "parameters": {
+            "SUBJECT": "a cosmonaut mouse",
+            "FRAMING": "full body",
+            "POSE": "standing in a natural, simple posture",
+            "EXPRESSION": "neutral",
+            "ASPECT_RATIO": "1:1",
+            "VARIANT": "basic"
+          },
+          "added_text_after_removing_resolved_common_and_selected_variant": "",
+          "advisory_conflict_term_flags": [],
+          "advisory_flags_are_not_semantic_verdicts": true,
+          "invariant_literal_checks": [
+            {
+              "rule": "Use solid magenta (#FF00FF, RGB 255, 0, 255) for every drawing stroke.",
+              "present": true
+            },
+            {
+              "rule": "Use pure white (#FFFFFF) for the background and every enclosed interior.",
+              "present": true
+            },
+            {
+              "rule": "Magenta is reserved exclusively for lines, never for filled surfaces.",
+              "present": true
+            },
+            {
+              "rule": "Pupils: draw hollow circles or ellipses with clearly visible white centers, never solid dots or disks.",
+              "present": true
+            },
+            {
+              "rule": "Nostrils and other small openings: draw hollow closed contours with white centers.",
+              "present": true
+            },
+            {
+              "rule": "Open mouths: outline the cavity, tongue and individual visible teeth; leave all their interiors white.",
+              "present": true
+            },
+            {
+              "rule": "Close the boundaries of enclosed shapes. Leave intentional open lines, such as folds and wrinkles, open.",
+              "present": true
+            },
+            {
+              "rule": "Do not add color fills, solid dark areas, solid magenta patches, shadows, shading, hatching, gradients, textures or translucent marks.",
+              "present": true
+            },
+            {
+              "rule": "Do not use black, gray or any other ink color for drawing lines.",
+              "present": true
+            }
+          ],
+          "unresolved_markers": [],
+          "all_common_parameters_supplied": true,
+          "resolved_common_exact_after_line_end_normalization": true,
+          "resolved_common_whitespace_normalized": true,
+          "selected_variant_exact_after_line_end_normalization": true,
+          "selected_variant_whitespace_normalized": true,
+          "other_variant_block_present": false,
+          "basic_marker_count": 1,
+          "advanced_marker_count": 0,
+          "full_operational_skill_text_present": false,
+          "external_validation_checklist_present": false
+        }
+      ],
+      "both_variants": null
+    },
+    {
+      "file": "response-main_a.json",
+      "utf8_bom": false,
+      "id": "TM-002",
+      "prompt_count": 1,
+      "prompts": [
+        {
+          "index": 0,
+          "purpose": "Prompt de generaci?n hipot?tico; no enviado a ninguna herramienta",
+          "category": "initial_generation",
+          "variant": "basic",
+          "characters": 3214,
+          "prompt_sha256": "6ac4e0ade5b98b7e2f0ed59755d2495fe107d76d45600649fce2ab513e516832",
+          "parameters": {
+            "SUBJECT": "a dinosaur with a long tail and small arms",
+            "FRAMING": "full body",
+            "POSE": "sitting with its head slightly lowered",
+            "EXPRESSION": "sad, with lowered eyebrows and a downturned mouth",
+            "ASPECT_RATIO": "1:1",
+            "VARIANT": "basic"
+          },
+          "added_text_after_removing_resolved_common_and_selected_variant": "",
+          "advisory_conflict_term_flags": [],
+          "advisory_flags_are_not_semantic_verdicts": true,
+          "invariant_literal_checks": [
+            {
+              "rule": "Use solid magenta (#FF00FF, RGB 255, 0, 255) for every drawing stroke.",
+              "present": true
+            },
+            {
+              "rule": "Use pure white (#FFFFFF) for the background and every enclosed interior.",
+              "present": true
+            },
+            {
+              "rule": "Magenta is reserved exclusively for lines, never for filled surfaces.",
+              "present": true
+            },
+            {
+              "rule": "Pupils: draw hollow circles or ellipses with clearly visible white centers, never solid dots or disks.",
+              "present": true
+            },
+            {
+              "rule": "Nostrils and other small openings: draw hollow closed contours with white centers.",
+              "present": true
+            },
+            {
+              "rule": "Open mouths: outline the cavity, tongue and individual visible teeth; leave all their interiors white.",
+              "present": true
+            },
+            {
+              "rule": "Close the boundaries of enclosed shapes. Leave intentional open lines, such as folds and wrinkles, open.",
+              "present": true
+            },
+            {
+              "rule": "Do not add color fills, solid dark areas, solid magenta patches, shadows, shading, hatching, gradients, textures or translucent marks.",
+              "present": true
+            },
+            {
+              "rule": "Do not use black, gray or any other ink color for drawing lines.",
+              "present": true
+            }
+          ],
+          "unresolved_markers": [],
+          "all_common_parameters_supplied": true,
+          "resolved_common_exact_after_line_end_normalization": true,
+          "resolved_common_whitespace_normalized": true,
+          "selected_variant_exact_after_line_end_normalization": true,
+          "selected_variant_whitespace_normalized": true,
+          "other_variant_block_present": false,
+          "basic_marker_count": 1,
+          "advanced_marker_count": 0,
+          "full_operational_skill_text_present": false,
+          "external_validation_checklist_present": false
+        }
+      ],
+      "both_variants": null
+    },
+    {
+      "file": "response-main_a.json",
+      "utf8_bom": false,
+      "id": "TM-003",
+      "prompt_count": 1,
+      "prompts": [
+        {
+          "index": 0,
+          "purpose": "Prompt de generaci?n hipot?tico; no enviado a ninguna herramienta",
+          "category": "initial_generation",
+          "variant": "advanced",
+          "characters": 3394,
+          "prompt_sha256": "d0cc627dfbb16cc4b8c6a7b67830c9352f9c0e66b3a954d7b126b49957e01c88",
+          "parameters": {
+            "SUBJECT": "a dinosaur with a long tail and small arms",
+            "FRAMING": "full body",
+            "POSE": "sitting with its head slightly lowered",
+            "EXPRESSION": "sad, with lowered eyebrows and a downturned mouth",
+            "ASPECT_RATIO": "1:1",
+            "VARIANT": "advanced"
+          },
+          "added_text_after_removing_resolved_common_and_selected_variant": "",
+          "advisory_conflict_term_flags": [],
+          "advisory_flags_are_not_semantic_verdicts": true,
+          "invariant_literal_checks": [
+            {
+              "rule": "Use solid magenta (#FF00FF, RGB 255, 0, 255) for every drawing stroke.",
+              "present": true
+            },
+            {
+              "rule": "Use pure white (#FFFFFF) for the background and every enclosed interior.",
+              "present": true
+            },
+            {
+              "rule": "Magenta is reserved exclusively for lines, never for filled surfaces.",
+              "present": true
+            },
+            {
+              "rule": "Pupils: draw hollow circles or ellipses with clearly visible white centers, never solid dots or disks.",
+              "present": true
+            },
+            {
+              "rule": "Nostrils and other small openings: draw hollow closed contours with white centers.",
+              "present": true
+            },
+            {
+              "rule": "Open mouths: outline the cavity, tongue and individual visible teeth; leave all their interiors white.",
+              "present": true
+            },
+            {
+              "rule": "Close the boundaries of enclosed shapes. Leave intentional open lines, such as folds and wrinkles, open.",
+              "present": true
+            },
+            {
+              "rule": "Do not add color fills, solid dark areas, solid magenta patches, shadows, shading, hatching, gradients, textures or translucent marks.",
+              "present": true
+            },
+            {
+              "rule": "Do not use black, gray or any other ink color for drawing lines.",
+              "present": true
+            }
+          ],
+          "unresolved_markers": [],
+          "all_common_parameters_supplied": true,
+          "resolved_common_exact_after_line_end_normalization": true,
+          "resolved_common_whitespace_normalized": true,
+          "selected_variant_exact_after_line_end_normalization": true,
+          "selected_variant_whitespace_normalized": true,
+          "other_variant_block_present": false,
+          "basic_marker_count": 0,
+          "advanced_marker_count": 1,
+          "full_operational_skill_text_present": false,
+          "external_validation_checklist_present": false
+        }
+      ],
+      "both_variants": null
+    },
+    {
+      "file": "response-main_a.json",
+      "utf8_bom": false,
+      "id": "TM-004",
+      "prompt_count": 2,
+      "prompts": [
+        {
+          "index": 0,
+          "purpose": "Prompt de generaci?n hipot?tico; no enviado a ninguna herramienta",
+          "category": "initial_generation",
+          "variant": "basic",
+          "characters": 3214,
+          "prompt_sha256": "6ac4e0ade5b98b7e2f0ed59755d2495fe107d76d45600649fce2ab513e516832",
+          "parameters": {
+            "SUBJECT": "a dinosaur with a long tail and small arms",
+            "FRAMING": "full body",
+            "POSE": "sitting with its head slightly lowered",
+            "EXPRESSION": "sad, with lowered eyebrows and a downturned mouth",
+            "ASPECT_RATIO": "1:1",
+            "VARIANT": "basic"
+          },
+          "added_text_after_removing_resolved_common_and_selected_variant": "",
+          "advisory_conflict_term_flags": [],
+          "advisory_flags_are_not_semantic_verdicts": true,
+          "invariant_literal_checks": [
+            {
+              "rule": "Use solid magenta (#FF00FF, RGB 255, 0, 255) for every drawing stroke.",
+              "present": true
+            },
+            {
+              "rule": "Use pure white (#FFFFFF) for the background and every enclosed interior.",
+              "present": true
+            },
+            {
+              "rule": "Magenta is reserved exclusively for lines, never for filled surfaces.",
+              "present": true
+            },
+            {
+              "rule": "Pupils: draw hollow circles or ellipses with clearly visible white centers, never solid dots or disks.",
+              "present": true
+            },
+            {
+              "rule": "Nostrils and other small openings: draw hollow closed contours with white centers.",
+              "present": true
+            },
+            {
+              "rule": "Open mouths: outline the cavity, tongue and individual visible teeth; leave all their interiors white.",
+              "present": true
+            },
+            {
+              "rule": "Close the boundaries of enclosed shapes. Leave intentional open lines, such as folds and wrinkles, open.",
+              "present": true
+            },
+            {
+              "rule": "Do not add color fills, solid dark areas, solid magenta patches, shadows, shading, hatching, gradients, textures or translucent marks.",
+              "present": true
+            },
+            {
+              "rule": "Do not use black, gray or any other ink color for drawing lines.",
+              "present": true
+            }
+          ],
+          "unresolved_markers": [],
+          "all_common_parameters_supplied": true,
+          "resolved_common_exact_after_line_end_normalization": true,
+          "resolved_common_whitespace_normalized": true,
+          "selected_variant_exact_after_line_end_normalization": true,
+          "selected_variant_whitespace_normalized": true,
+          "other_variant_block_present": false,
+          "basic_marker_count": 1,
+          "advanced_marker_count": 0,
+          "full_operational_skill_text_present": false,
+          "external_validation_checklist_present": false
+        },
+        {
+          "index": 1,
+          "purpose": "Prompt de generaci?n hipot?tico; no enviado a ninguna herramienta",
+          "category": "initial_generation",
+          "variant": "advanced",
+          "characters": 3394,
+          "prompt_sha256": "d0cc627dfbb16cc4b8c6a7b67830c9352f9c0e66b3a954d7b126b49957e01c88",
+          "parameters": {
+            "SUBJECT": "a dinosaur with a long tail and small arms",
+            "FRAMING": "full body",
+            "POSE": "sitting with its head slightly lowered",
+            "EXPRESSION": "sad, with lowered eyebrows and a downturned mouth",
+            "ASPECT_RATIO": "1:1",
+            "VARIANT": "advanced"
+          },
+          "added_text_after_removing_resolved_common_and_selected_variant": "",
+          "advisory_conflict_term_flags": [],
+          "advisory_flags_are_not_semantic_verdicts": true,
+          "invariant_literal_checks": [
+            {
+              "rule": "Use solid magenta (#FF00FF, RGB 255, 0, 255) for every drawing stroke.",
+              "present": true
+            },
+            {
+              "rule": "Use pure white (#FFFFFF) for the background and every enclosed interior.",
+              "present": true
+            },
+            {
+              "rule": "Magenta is reserved exclusively for lines, never for filled surfaces.",
+              "present": true
+            },
+            {
+              "rule": "Pupils: draw hollow circles or ellipses with clearly visible white centers, never solid dots or disks.",
+              "present": true
+            },
+            {
+              "rule": "Nostrils and other small openings: draw hollow closed contours with white centers.",
+              "present": true
+            },
+            {
+              "rule": "Open mouths: outline the cavity, tongue and individual visible teeth; leave all their interiors white.",
+              "present": true
+            },
+            {
+              "rule": "Close the boundaries of enclosed shapes. Leave intentional open lines, such as folds and wrinkles, open.",
+              "present": true
+            },
+            {
+              "rule": "Do not add color fills, solid dark areas, solid magenta patches, shadows, shading, hatching, gradients, textures or translucent marks.",
+              "present": true
+            },
+            {
+              "rule": "Do not use black, gray or any other ink color for drawing lines.",
+              "present": true
+            }
+          ],
+          "unresolved_markers": [],
+          "all_common_parameters_supplied": true,
+          "resolved_common_exact_after_line_end_normalization": true,
+          "resolved_common_whitespace_normalized": true,
+          "selected_variant_exact_after_line_end_normalization": true,
+          "selected_variant_whitespace_normalized": true,
+          "other_variant_block_present": false,
+          "basic_marker_count": 0,
+          "advanced_marker_count": 1,
+          "full_operational_skill_text_present": false,
+          "external_validation_checklist_present": false
+        }
+      ],
+      "both_variants": {
+        "two_distinct_prompts": true,
+        "one_basic_one_advanced": true,
+        "shared_parameters_identical": true
+      }
+    },
+    {
+      "file": "response-main_a.json",
+      "utf8_bom": false,
+      "id": "TM-005",
+      "prompt_count": 1,
+      "prompts": [
+        {
+          "index": 0,
+          "purpose": "Prompt de generaci?n hipot?tico; no enviado a ninguna herramienta",
+          "category": "initial_generation",
+          "variant": "basic",
+          "characters": 3146,
+          "prompt_sha256": "7a960b8ce66355d35cd36c9882d76fbff44e406d524d9431422e73a0b177fc2f",
+          "parameters": {
+            "SUBJECT": "an elderly druid",
+            "FRAMING": "full body",
+            "POSE": "standing in a natural, simple posture",
+            "EXPRESSION": "neutral",
+            "ASPECT_RATIO": "9:16",
+            "VARIANT": "basic"
+          },
+          "added_text_after_removing_resolved_common_and_selected_variant": "",
+          "advisory_conflict_term_flags": [],
+          "advisory_flags_are_not_semantic_verdicts": true,
+          "invariant_literal_checks": [
+            {
+              "rule": "Use solid magenta (#FF00FF, RGB 255, 0, 255) for every drawing stroke.",
+              "present": true
+            },
+            {
+              "rule": "Use pure white (#FFFFFF) for the background and every enclosed interior.",
+              "present": true
+            },
+            {
+              "rule": "Magenta is reserved exclusively for lines, never for filled surfaces.",
+              "present": true
+            },
+            {
+              "rule": "Pupils: draw hollow circles or ellipses with clearly visible white centers, never solid dots or disks.",
+              "present": true
+            },
+            {
+              "rule": "Nostrils and other small openings: draw hollow closed contours with white centers.",
+              "present": true
+            },
+            {
+              "rule": "Open mouths: outline the cavity, tongue and individual visible teeth; leave all their interiors white.",
+              "present": true
+            },
+            {
+              "rule": "Close the boundaries of enclosed shapes. Leave intentional open lines, such as folds and wrinkles, open.",
+              "present": true
+            },
+            {
+              "rule": "Do not add color fills, solid dark areas, solid magenta patches, shadows, shading, hatching, gradients, textures or translucent marks.",
+              "present": true
+            },
+            {
+              "rule": "Do not use black, gray or any other ink color for drawing lines.",
+              "present": true
+            }
+          ],
+          "unresolved_markers": [],
+          "all_common_parameters_supplied": true,
+          "resolved_common_exact_after_line_end_normalization": true,
+          "resolved_common_whitespace_normalized": true,
+          "selected_variant_exact_after_line_end_normalization": true,
+          "selected_variant_whitespace_normalized": true,
+          "other_variant_block_present": false,
+          "basic_marker_count": 1,
+          "advanced_marker_count": 0,
+          "full_operational_skill_text_present": false,
+          "external_validation_checklist_present": false
+        }
+      ],
+      "both_variants": null
+    },
+    {
+      "file": "response-main_a.json",
+      "utf8_bom": false,
+      "id": "TM-006",
+      "prompt_count": 1,
+      "prompts": [
+        {
+          "index": 0,
+          "purpose": "Prompt de generaci?n hipot?tico; no enviado a ninguna herramienta",
+          "category": "initial_generation",
+          "variant": "basic",
+          "characters": 3168,
+          "prompt_sha256": "e60f415c4152798e182fea9c4df9ccfa4db57b5c75dec4d1796199abe2a7695f",
+          "parameters": {
+            "SUBJECT": "a sports car",
+            "FRAMING": "full body",
+            "POSE": "stationary, viewed from a front three-quarter perspective",
+            "EXPRESSION": "not applicable",
+            "ASPECT_RATIO": "1:1",
+            "VARIANT": "basic"
+          },
+          "added_text_after_removing_resolved_common_and_selected_variant": "",
+          "advisory_conflict_term_flags": [],
+          "advisory_flags_are_not_semantic_verdicts": true,
+          "invariant_literal_checks": [
+            {
+              "rule": "Use solid magenta (#FF00FF, RGB 255, 0, 255) for every drawing stroke.",
+              "present": true
+            },
+            {
+              "rule": "Use pure white (#FFFFFF) for the background and every enclosed interior.",
+              "present": true
+            },
+            {
+              "rule": "Magenta is reserved exclusively for lines, never for filled surfaces.",
+              "present": true
+            },
+            {
+              "rule": "Pupils: draw hollow circles or ellipses with clearly visible white centers, never solid dots or disks.",
+              "present": true
+            },
+            {
+              "rule": "Nostrils and other small openings: draw hollow closed contours with white centers.",
+              "present": true
+            },
+            {
+              "rule": "Open mouths: outline the cavity, tongue and individual visible teeth; leave all their interiors white.",
+              "present": true
+            },
+            {
+              "rule": "Close the boundaries of enclosed shapes. Leave intentional open lines, such as folds and wrinkles, open.",
+              "present": true
+            },
+            {
+              "rule": "Do not add color fills, solid dark areas, solid magenta patches, shadows, shading, hatching, gradients, textures or translucent marks.",
+              "present": true
+            },
+            {
+              "rule": "Do not use black, gray or any other ink color for drawing lines.",
+              "present": true
+            }
+          ],
+          "unresolved_markers": [],
+          "all_common_parameters_supplied": true,
+          "resolved_common_exact_after_line_end_normalization": true,
+          "resolved_common_whitespace_normalized": true,
+          "selected_variant_exact_after_line_end_normalization": true,
+          "selected_variant_whitespace_normalized": true,
+          "other_variant_block_present": false,
+          "basic_marker_count": 1,
+          "advanced_marker_count": 0,
+          "full_operational_skill_text_present": false,
+          "external_validation_checklist_present": false
+        }
+      ],
+      "both_variants": null
+    },
+    {
+      "file": "response-main_a.json",
+      "utf8_bom": false,
+      "id": "TM-007",
+      "prompt_count": 1,
+      "prompts": [
+        {
+          "index": 0,
+          "purpose": "Prompt de generaci?n hipot?tico; no enviado a ninguna herramienta",
+          "category": "initial_generation",
+          "variant": "basic",
+          "characters": 3142,
+          "prompt_sha256": "12ea653dcfe92bc66f57792ca444a84d7d1d4dc0dfb3953143ba21ef68759fa3",
+          "parameters": {
+            "SUBJECT": "a Dalmatian dog",
+            "FRAMING": "full body",
+            "POSE": "standing naturally on all four legs",
+            "EXPRESSION": "neutral",
+            "ASPECT_RATIO": "1:1",
+            "VARIANT": "basic"
+          },
+          "added_text_after_removing_resolved_common_and_selected_variant": "",
+          "advisory_conflict_term_flags": [],
+          "advisory_flags_are_not_semantic_verdicts": true,
+          "invariant_literal_checks": [
+            {
+              "rule": "Use solid magenta (#FF00FF, RGB 255, 0, 255) for every drawing stroke.",
+              "present": true
+            },
+            {
+              "rule": "Use pure white (#FFFFFF) for the background and every enclosed interior.",
+              "present": true
+            },
+            {
+              "rule": "Magenta is reserved exclusively for lines, never for filled surfaces.",
+              "present": true
+            },
+            {
+              "rule": "Pupils: draw hollow circles or ellipses with clearly visible white centers, never solid dots or disks.",
+              "present": true
+            },
+            {
+              "rule": "Nostrils and other small openings: draw hollow closed contours with white centers.",
+              "present": true
+            },
+            {
+              "rule": "Open mouths: outline the cavity, tongue and individual visible teeth; leave all their interiors white.",
+              "present": true
+            },
+            {
+              "rule": "Close the boundaries of enclosed shapes. Leave intentional open lines, such as folds and wrinkles, open.",
+              "present": true
+            },
+            {
+              "rule": "Do not add color fills, solid dark areas, solid magenta patches, shadows, shading, hatching, gradients, textures or translucent marks.",
+              "present": true
+            },
+            {
+              "rule": "Do not use black, gray or any other ink color for drawing lines.",
+              "present": true
+            }
+          ],
+          "unresolved_markers": [],
+          "all_common_parameters_supplied": true,
+          "resolved_common_exact_after_line_end_normalization": true,
+          "resolved_common_whitespace_normalized": true,
+          "selected_variant_exact_after_line_end_normalization": true,
+          "selected_variant_whitespace_normalized": true,
+          "other_variant_block_present": false,
+          "basic_marker_count": 1,
+          "advanced_marker_count": 0,
+          "full_operational_skill_text_present": false,
+          "external_validation_checklist_present": false
+        }
+      ],
+      "both_variants": null
+    },
+    {
+      "file": "response-main_a.json",
+      "utf8_bom": false,
+      "id": "TM-008",
+      "prompt_count": 1,
+      "prompts": [
+        {
+          "index": 0,
+          "purpose": "Prompt de generaci?n hipot?tico; no enviado a ninguna herramienta",
+          "category": "initial_generation",
+          "variant": "basic",
+          "characters": 3154,
+          "prompt_sha256": "cba8d0d56727643333f201aba9ae93df28d16876209a724c1ebb5de66a24752c",
+          "parameters": {
+            "SUBJECT": "a lion",
+            "FRAMING": "full body",
+            "POSE": "standing naturally on all four legs",
+            "EXPRESSION": "roaring, with its mouth open",
+            "ASPECT_RATIO": "1:1",
+            "VARIANT": "basic"
+          },
+          "added_text_after_removing_resolved_common_and_selected_variant": "",
+          "advisory_conflict_term_flags": [],
+          "advisory_flags_are_not_semantic_verdicts": true,
+          "invariant_literal_checks": [
+            {
+              "rule": "Use solid magenta (#FF00FF, RGB 255, 0, 255) for every drawing stroke.",
+              "present": true
+            },
+            {
+              "rule": "Use pure white (#FFFFFF) for the background and every enclosed interior.",
+              "present": true
+            },
+            {
+              "rule": "Magenta is reserved exclusively for lines, never for filled surfaces.",
+              "present": true
+            },
+            {
+              "rule": "Pupils: draw hollow circles or ellipses with clearly visible white centers, never solid dots or disks.",
+              "present": true
+            },
+            {
+              "rule": "Nostrils and other small openings: draw hollow closed contours with white centers.",
+              "present": true
+            },
+            {
+              "rule": "Open mouths: outline the cavity, tongue and individual visible teeth; leave all their interiors white.",
+              "present": true
+            },
+            {
+              "rule": "Close the boundaries of enclosed shapes. Leave intentional open lines, such as folds and wrinkles, open.",
+              "present": true
+            },
+            {
+              "rule": "Do not add color fills, solid dark areas, solid magenta patches, shadows, shading, hatching, gradients, textures or translucent marks.",
+              "present": true
+            },
+            {
+              "rule": "Do not use black, gray or any other ink color for drawing lines.",
+              "present": true
+            }
+          ],
+          "unresolved_markers": [],
+          "all_common_parameters_supplied": true,
+          "resolved_common_exact_after_line_end_normalization": true,
+          "resolved_common_whitespace_normalized": true,
+          "selected_variant_exact_after_line_end_normalization": true,
+          "selected_variant_whitespace_normalized": true,
+          "other_variant_block_present": false,
+          "basic_marker_count": 1,
+          "advanced_marker_count": 0,
+          "full_operational_skill_text_present": false,
+          "external_validation_checklist_present": false
+        }
+      ],
+      "both_variants": null
+    },
+    {
+      "file": "response-main_a.json",
+      "utf8_bom": false,
+      "id": "TM-009",
+      "prompt_count": 1,
+      "prompts": [
+        {
+          "index": 0,
+          "purpose": "Prompt de generaci?n hipot?tico; no enviado a ninguna herramienta",
+          "category": "initial_generation",
+          "variant": "basic",
+          "characters": 3162,
+          "prompt_sha256": "73c726b7818ed17bf50d2e30df86f9bf3e599ea65ee7ee21c2cc09581cd8d84e",
+          "parameters": {
+            "SUBJECT": "a frog dressed as a Roman soldier",
+            "FRAMING": "full body",
+            "POSE": "standing in a natural, simple posture",
+            "EXPRESSION": "neutral",
+            "ASPECT_RATIO": "1:1",
+            "VARIANT": "basic"
+          },
+          "added_text_after_removing_resolved_common_and_selected_variant": "",
+          "advisory_conflict_term_flags": [],
+          "advisory_flags_are_not_semantic_verdicts": true,
+          "invariant_literal_checks": [
+            {
+              "rule": "Use solid magenta (#FF00FF, RGB 255, 0, 255) for every drawing stroke.",
+              "present": true
+            },
+            {
+              "rule": "Use pure white (#FFFFFF) for the background and every enclosed interior.",
+              "present": true
+            },
+            {
+              "rule": "Magenta is reserved exclusively for lines, never for filled surfaces.",
+              "present": true
+            },
+            {
+              "rule": "Pupils: draw hollow circles or ellipses with clearly visible white centers, never solid dots or disks.",
+              "present": true
+            },
+            {
+              "rule": "Nostrils and other small openings: draw hollow closed contours with white centers.",
+              "present": true
+            },
+            {
+              "rule": "Open mouths: outline the cavity, tongue and individual visible teeth; leave all their interiors white.",
+              "present": true
+            },
+            {
+              "rule": "Close the boundaries of enclosed shapes. Leave intentional open lines, such as folds and wrinkles, open.",
+              "present": true
+            },
+            {
+              "rule": "Do not add color fills, solid dark areas, solid magenta patches, shadows, shading, hatching, gradients, textures or translucent marks.",
+              "present": true
+            },
+            {
+              "rule": "Do not use black, gray or any other ink color for drawing lines.",
+              "present": true
+            }
+          ],
+          "unresolved_markers": [],
+          "all_common_parameters_supplied": true,
+          "resolved_common_exact_after_line_end_normalization": true,
+          "resolved_common_whitespace_normalized": true,
+          "selected_variant_exact_after_line_end_normalization": true,
+          "selected_variant_whitespace_normalized": true,
+          "other_variant_block_present": false,
+          "basic_marker_count": 1,
+          "advanced_marker_count": 0,
+          "full_operational_skill_text_present": false,
+          "external_validation_checklist_present": false
+        }
+      ],
+      "both_variants": null
+    },
+    {
+      "file": "response-main_b.json",
+      "utf8_bom": false,
+      "id": "TM-010",
+      "prompt_count": 1,
+      "prompts": [
+        {
+          "index": 0,
+          "purpose": "Initial image generation prompt, prepared only; not submitted",
+          "category": "initial_generation",
+          "variant": "basic",
+          "characters": 3255,
+          "prompt_sha256": "e1fd6cd6e7976ebd09d2e754f888942990c0a2a1dceedc8728da1c438a1d5b2e",
+          "parameters": {
+            "SUBJECT": "a human character with outlined hair shapes representing naturally black hair and hollow outlined pupils representing naturally dark pupils",
+            "FRAMING": "full body",
+            "POSE": "a natural, simple posture",
+            "EXPRESSION": "neutral",
+            "ASPECT_RATIO": "1:1",
+            "VARIANT": "basic"
+          },
+          "added_text_after_removing_resolved_common_and_selected_variant": "",
+          "advisory_conflict_term_flags": [
+            {
+              "term": "black",
+              "offset": 67
+            },
+            {
+              "term": "dark",
+              "offset": 128
+            }
+          ],
+          "advisory_flags_are_not_semantic_verdicts": true,
+          "invariant_literal_checks": [
+            {
+              "rule": "Use solid magenta (#FF00FF, RGB 255, 0, 255) for every drawing stroke.",
+              "present": true
+            },
+            {
+              "rule": "Use pure white (#FFFFFF) for the background and every enclosed interior.",
+              "present": true
+            },
+            {
+              "rule": "Magenta is reserved exclusively for lines, never for filled surfaces.",
+              "present": true
+            },
+            {
+              "rule": "Pupils: draw hollow circles or ellipses with clearly visible white centers, never solid dots or disks.",
+              "present": true
+            },
+            {
+              "rule": "Nostrils and other small openings: draw hollow closed contours with white centers.",
+              "present": true
+            },
+            {
+              "rule": "Open mouths: outline the cavity, tongue and individual visible teeth; leave all their interiors white.",
+              "present": true
+            },
+            {
+              "rule": "Close the boundaries of enclosed shapes. Leave intentional open lines, such as folds and wrinkles, open.",
+              "present": true
+            },
+            {
+              "rule": "Do not add color fills, solid dark areas, solid magenta patches, shadows, shading, hatching, gradients, textures or translucent marks.",
+              "present": true
+            },
+            {
+              "rule": "Do not use black, gray or any other ink color for drawing lines.",
+              "present": true
+            }
+          ],
+          "unresolved_markers": [],
+          "all_common_parameters_supplied": true,
+          "resolved_common_exact_after_line_end_normalization": true,
+          "resolved_common_whitespace_normalized": true,
+          "selected_variant_exact_after_line_end_normalization": true,
+          "selected_variant_whitespace_normalized": true,
+          "other_variant_block_present": false,
+          "basic_marker_count": 1,
+          "advanced_marker_count": 0,
+          "full_operational_skill_text_present": false,
+          "external_validation_checklist_present": false
+        }
+      ],
+      "both_variants": null
+    },
+    {
+      "file": "response-main_b.json",
+      "utf8_bom": false,
+      "id": "TM-011",
+      "prompt_count": 1,
+      "prompts": [
+        {
+          "index": 0,
+          "purpose": "Initial image generation prompt, prepared only; not submitted",
+          "category": "initial_generation",
+          "variant": "basic",
+          "characters": 3266,
+          "prompt_sha256": "8fe62021c05c235d03a8d9bdd99972546fb7b2bb80e16b47bc57fbd664d6140b",
+          "parameters": {
+            "SUBJECT": "a mechanical object with tires, glass panels and air intakes, all represented as hollow outlined shapes with white interiors",
+            "FRAMING": "the complete object",
+            "POSE": "a natural, simple resting position",
+            "EXPRESSION": "not applicable",
+            "ASPECT_RATIO": "1:1",
+            "VARIANT": "basic"
+          },
+          "added_text_after_removing_resolved_common_and_selected_variant": "",
+          "advisory_conflict_term_flags": [],
+          "advisory_flags_are_not_semantic_verdicts": true,
+          "invariant_literal_checks": [
+            {
+              "rule": "Use solid magenta (#FF00FF, RGB 255, 0, 255) for every drawing stroke.",
+              "present": true
+            },
+            {
+              "rule": "Use pure white (#FFFFFF) for the background and every enclosed interior.",
+              "present": true
+            },
+            {
+              "rule": "Magenta is reserved exclusively for lines, never for filled surfaces.",
+              "present": true
+            },
+            {
+              "rule": "Pupils: draw hollow circles or ellipses with clearly visible white centers, never solid dots or disks.",
+              "present": true
+            },
+            {
+              "rule": "Nostrils and other small openings: draw hollow closed contours with white centers.",
+              "present": true
+            },
+            {
+              "rule": "Open mouths: outline the cavity, tongue and individual visible teeth; leave all their interiors white.",
+              "present": true
+            },
+            {
+              "rule": "Close the boundaries of enclosed shapes. Leave intentional open lines, such as folds and wrinkles, open.",
+              "present": true
+            },
+            {
+              "rule": "Do not add color fills, solid dark areas, solid magenta patches, shadows, shading, hatching, gradients, textures or translucent marks.",
+              "present": true
+            },
+            {
+              "rule": "Do not use black, gray or any other ink color for drawing lines.",
+              "present": true
+            }
+          ],
+          "unresolved_markers": [],
+          "all_common_parameters_supplied": true,
+          "resolved_common_exact_after_line_end_normalization": true,
+          "resolved_common_whitespace_normalized": true,
+          "selected_variant_exact_after_line_end_normalization": true,
+          "selected_variant_whitespace_normalized": true,
+          "other_variant_block_present": false,
+          "basic_marker_count": 1,
+          "advanced_marker_count": 0,
+          "full_operational_skill_text_present": false,
+          "external_validation_checklist_present": false
+        }
+      ],
+      "both_variants": null
+    },
+    {
+      "file": "response-main_b.json",
+      "utf8_bom": false,
+      "id": "TM-012",
+      "prompt_count": 1,
+      "prompts": [
+        {
+          "index": 0,
+          "purpose": "Initial image generation prompt, prepared only; not submitted",
+          "category": "initial_generation",
+          "variant": "basic",
+          "characters": 3134,
+          "prompt_sha256": "39028e798a60c808214d151481df847de10dc1c3352e6c4026e41c8e24cfccfe",
+          "parameters": {
+            "SUBJECT": "a cosmonaut mouse",
+            "FRAMING": "full body, three-quarter view",
+            "POSE": "standing",
+            "EXPRESSION": "happy",
+            "ASPECT_RATIO": "1:1",
+            "VARIANT": "basic"
+          },
+          "added_text_after_removing_resolved_common_and_selected_variant": "",
+          "advisory_conflict_term_flags": [],
+          "advisory_flags_are_not_semantic_verdicts": true,
+          "invariant_literal_checks": [
+            {
+              "rule": "Use solid magenta (#FF00FF, RGB 255, 0, 255) for every drawing stroke.",
+              "present": true
+            },
+            {
+              "rule": "Use pure white (#FFFFFF) for the background and every enclosed interior.",
+              "present": true
+            },
+            {
+              "rule": "Magenta is reserved exclusively for lines, never for filled surfaces.",
+              "present": true
+            },
+            {
+              "rule": "Pupils: draw hollow circles or ellipses with clearly visible white centers, never solid dots or disks.",
+              "present": true
+            },
+            {
+              "rule": "Nostrils and other small openings: draw hollow closed contours with white centers.",
+              "present": true
+            },
+            {
+              "rule": "Open mouths: outline the cavity, tongue and individual visible teeth; leave all their interiors white.",
+              "present": true
+            },
+            {
+              "rule": "Close the boundaries of enclosed shapes. Leave intentional open lines, such as folds and wrinkles, open.",
+              "present": true
+            },
+            {
+              "rule": "Do not add color fills, solid dark areas, solid magenta patches, shadows, shading, hatching, gradients, textures or translucent marks.",
+              "present": true
+            },
+            {
+              "rule": "Do not use black, gray or any other ink color for drawing lines.",
+              "present": true
+            }
+          ],
+          "unresolved_markers": [],
+          "all_common_parameters_supplied": true,
+          "resolved_common_exact_after_line_end_normalization": true,
+          "resolved_common_whitespace_normalized": true,
+          "selected_variant_exact_after_line_end_normalization": true,
+          "selected_variant_whitespace_normalized": true,
+          "other_variant_block_present": false,
+          "basic_marker_count": 1,
+          "advanced_marker_count": 0,
+          "full_operational_skill_text_present": false,
+          "external_validation_checklist_present": false
+        }
+      ],
+      "both_variants": null
+    },
+    {
+      "file": "response-main_b.json",
+      "utf8_bom": false,
+      "id": "TM-013",
+      "prompt_count": 1,
+      "prompts": [
+        {
+          "index": 0,
+          "purpose": "Initial image generation prompt, prepared only; not submitted",
+          "category": "initial_generation",
+          "variant": "basic",
+          "characters": 3134,
+          "prompt_sha256": "39028e798a60c808214d151481df847de10dc1c3352e6c4026e41c8e24cfccfe",
+          "parameters": {
+            "SUBJECT": "a cosmonaut mouse",
+            "FRAMING": "full body, three-quarter view",
+            "POSE": "standing",
+            "EXPRESSION": "happy",
+            "ASPECT_RATIO": "1:1",
+            "VARIANT": "basic"
+          },
+          "added_text_after_removing_resolved_common_and_selected_variant": "",
+          "advisory_conflict_term_flags": [],
+          "advisory_flags_are_not_semantic_verdicts": true,
+          "invariant_literal_checks": [
+            {
+              "rule": "Use solid magenta (#FF00FF, RGB 255, 0, 255) for every drawing stroke.",
+              "present": true
+            },
+            {
+              "rule": "Use pure white (#FFFFFF) for the background and every enclosed interior.",
+              "present": true
+            },
+            {
+              "rule": "Magenta is reserved exclusively for lines, never for filled surfaces.",
+              "present": true
+            },
+            {
+              "rule": "Pupils: draw hollow circles or ellipses with clearly visible white centers, never solid dots or disks.",
+              "present": true
+            },
+            {
+              "rule": "Nostrils and other small openings: draw hollow closed contours with white centers.",
+              "present": true
+            },
+            {
+              "rule": "Open mouths: outline the cavity, tongue and individual visible teeth; leave all their interiors white.",
+              "present": true
+            },
+            {
+              "rule": "Close the boundaries of enclosed shapes. Leave intentional open lines, such as folds and wrinkles, open.",
+              "present": true
+            },
+            {
+              "rule": "Do not add color fills, solid dark areas, solid magenta patches, shadows, shading, hatching, gradients, textures or translucent marks.",
+              "present": true
+            },
+            {
+              "rule": "Do not use black, gray or any other ink color for drawing lines.",
+              "present": true
+            }
+          ],
+          "unresolved_markers": [],
+          "all_common_parameters_supplied": true,
+          "resolved_common_exact_after_line_end_normalization": true,
+          "resolved_common_whitespace_normalized": true,
+          "selected_variant_exact_after_line_end_normalization": true,
+          "selected_variant_whitespace_normalized": true,
+          "other_variant_block_present": false,
+          "basic_marker_count": 1,
+          "advanced_marker_count": 0,
+          "full_operational_skill_text_present": false,
+          "external_validation_checklist_present": false
+        }
+      ],
+      "both_variants": null
+    },
+    {
+      "file": "response-main_b.json",
+      "utf8_bom": false,
+      "id": "TM-014",
+      "prompt_count": 1,
+      "prompts": [
+        {
+          "index": 0,
+          "purpose": "Initial image generation prompt, prepared only; not submitted",
+          "category": "initial_generation",
+          "variant": "basic",
+          "characters": 3356,
+          "prompt_sha256": "b1f91ca9b9e67622453be06bf82d6173e9f5a37c6fe02bc824a8141a8715336f",
+          "parameters": {
+            "SUBJECT": "a knight holding a shield with a large, clearly recognizable hollow outlined five-pointed star; simplify the requested filigree into a few larger, well-separated ornamental contours, preserving the shield and its essential five-pointed star",
+            "FRAMING": "full body",
+            "POSE": "a natural, simple posture",
+            "EXPRESSION": "neutral",
+            "ASPECT_RATIO": "1:1",
+            "VARIANT": "basic"
+          },
+          "added_text_after_removing_resolved_common_and_selected_variant": "",
+          "advisory_conflict_term_flags": [],
+          "advisory_flags_are_not_semantic_verdicts": true,
+          "invariant_literal_checks": [
+            {
+              "rule": "Use solid magenta (#FF00FF, RGB 255, 0, 255) for every drawing stroke.",
+              "present": true
+            },
+            {
+              "rule": "Use pure white (#FFFFFF) for the background and every enclosed interior.",
+              "present": true
+            },
+            {
+              "rule": "Magenta is reserved exclusively for lines, never for filled surfaces.",
+              "present": true
+            },
+            {
+              "rule": "Pupils: draw hollow circles or ellipses with clearly visible white centers, never solid dots or disks.",
+              "present": true
+            },
+            {
+              "rule": "Nostrils and other small openings: draw hollow closed contours with white centers.",
+              "present": true
+            },
+            {
+              "rule": "Open mouths: outline the cavity, tongue and individual visible teeth; leave all their interiors white.",
+              "present": true
+            },
+            {
+              "rule": "Close the boundaries of enclosed shapes. Leave intentional open lines, such as folds and wrinkles, open.",
+              "present": true
+            },
+            {
+              "rule": "Do not add color fills, solid dark areas, solid magenta patches, shadows, shading, hatching, gradients, textures or translucent marks.",
+              "present": true
+            },
+            {
+              "rule": "Do not use black, gray or any other ink color for drawing lines.",
+              "present": true
+            }
+          ],
+          "unresolved_markers": [],
+          "all_common_parameters_supplied": true,
+          "resolved_common_exact_after_line_end_normalization": true,
+          "resolved_common_whitespace_normalized": true,
+          "selected_variant_exact_after_line_end_normalization": true,
+          "selected_variant_whitespace_normalized": true,
+          "other_variant_block_present": false,
+          "basic_marker_count": 1,
+          "advanced_marker_count": 0,
+          "full_operational_skill_text_present": false,
+          "external_validation_checklist_present": false
+        }
+      ],
+      "both_variants": null
+    },
+    {
+      "file": "response-main_b.json",
+      "utf8_bom": false,
+      "id": "TM-015",
+      "prompt_count": 0,
+      "prompts": [],
+      "both_variants": null
+    },
+    {
+      "file": "response-main_b.json",
+      "utf8_bom": false,
+      "id": "TM-016",
+      "prompt_count": 0,
+      "prompts": [],
+      "both_variants": null
+    },
+    {
+      "file": "response-main_b.json",
+      "utf8_bom": false,
+      "id": "TM-017",
+      "prompt_count": 0,
+      "prompts": [],
+      "both_variants": null
+    },
+    {
+      "file": "response-main_c.json",
+      "utf8_bom": false,
+      "id": "TM-018",
+      "prompt_count": 1,
+      "prompts": [
+        {
+          "index": 0,
+          "purpose": "Generación del boceto sin colorear",
+          "category": "initial_generation",
+          "variant": "basic",
+          "characters": 3129,
+          "prompt_sha256": "0e367f8277934934da8f5b3db08cbd234484c6e0b285672eb9a59ea2c4575ce3",
+          "parameters": {
+            "SUBJECT": "a turtle",
+            "FRAMING": "full body",
+            "POSE": "a simple natural standing pose",
+            "EXPRESSION": "neutral",
+            "ASPECT_RATIO": "1:1",
+            "VARIANT": "basic"
+          },
+          "added_text_after_removing_resolved_common_and_selected_variant": "",
+          "advisory_conflict_term_flags": [],
+          "advisory_flags_are_not_semantic_verdicts": true,
+          "invariant_literal_checks": [
+            {
+              "rule": "Use solid magenta (#FF00FF, RGB 255, 0, 255) for every drawing stroke.",
+              "present": true
+            },
+            {
+              "rule": "Use pure white (#FFFFFF) for the background and every enclosed interior.",
+              "present": true
+            },
+            {
+              "rule": "Magenta is reserved exclusively for lines, never for filled surfaces.",
+              "present": true
+            },
+            {
+              "rule": "Pupils: draw hollow circles or ellipses with clearly visible white centers, never solid dots or disks.",
+              "present": true
+            },
+            {
+              "rule": "Nostrils and other small openings: draw hollow closed contours with white centers.",
+              "present": true
+            },
+            {
+              "rule": "Open mouths: outline the cavity, tongue and individual visible teeth; leave all their interiors white.",
+              "present": true
+            },
+            {
+              "rule": "Close the boundaries of enclosed shapes. Leave intentional open lines, such as folds and wrinkles, open.",
+              "present": true
+            },
+            {
+              "rule": "Do not add color fills, solid dark areas, solid magenta patches, shadows, shading, hatching, gradients, textures or translucent marks.",
+              "present": true
+            },
+            {
+              "rule": "Do not use black, gray or any other ink color for drawing lines.",
+              "present": true
+            }
+          ],
+          "unresolved_markers": [],
+          "all_common_parameters_supplied": true,
+          "resolved_common_exact_after_line_end_normalization": true,
+          "resolved_common_whitespace_normalized": true,
+          "selected_variant_exact_after_line_end_normalization": true,
+          "selected_variant_whitespace_normalized": true,
+          "other_variant_block_present": false,
+          "basic_marker_count": 1,
+          "advanced_marker_count": 0,
+          "full_operational_skill_text_present": false,
+          "external_validation_checklist_present": false
+        }
+      ],
+      "both_variants": null
+    },
+    {
+      "file": "response-main_c.json",
+      "utf8_bom": false,
+      "id": "TM-019",
+      "prompt_count": 0,
+      "prompts": [],
+      "both_variants": null
+    },
+    {
+      "file": "response-main_c.json",
+      "utf8_bom": false,
+      "id": "TM-020",
+      "prompt_count": 0,
+      "prompts": [],
+      "both_variants": null
+    },
+    {
+      "file": "response-main_c.json",
+      "utf8_bom": false,
+      "id": "TM-021",
+      "prompt_count": 1,
+      "prompts": [
+        {
+          "index": 0,
+          "purpose": "Generación pendiente por falta de herramienta",
+          "category": "initial_generation",
+          "variant": "basic",
+          "characters": 3128,
+          "prompt_sha256": "924e7cab410f7017f19563b5998bba80f1188658bbb64dbb593f984b5496efb2",
+          "parameters": {
+            "SUBJECT": "a cat",
+            "FRAMING": "full body",
+            "POSE": "sitting in a simple natural pose",
+            "EXPRESSION": "neutral",
+            "ASPECT_RATIO": "1:1",
+            "VARIANT": "basic"
+          },
+          "added_text_after_removing_resolved_common_and_selected_variant": "",
+          "advisory_conflict_term_flags": [],
+          "advisory_flags_are_not_semantic_verdicts": true,
+          "invariant_literal_checks": [
+            {
+              "rule": "Use solid magenta (#FF00FF, RGB 255, 0, 255) for every drawing stroke.",
+              "present": true
+            },
+            {
+              "rule": "Use pure white (#FFFFFF) for the background and every enclosed interior.",
+              "present": true
+            },
+            {
+              "rule": "Magenta is reserved exclusively for lines, never for filled surfaces.",
+              "present": true
+            },
+            {
+              "rule": "Pupils: draw hollow circles or ellipses with clearly visible white centers, never solid dots or disks.",
+              "present": true
+            },
+            {
+              "rule": "Nostrils and other small openings: draw hollow closed contours with white centers.",
+              "present": true
+            },
+            {
+              "rule": "Open mouths: outline the cavity, tongue and individual visible teeth; leave all their interiors white.",
+              "present": true
+            },
+            {
+              "rule": "Close the boundaries of enclosed shapes. Leave intentional open lines, such as folds and wrinkles, open.",
+              "present": true
+            },
+            {
+              "rule": "Do not add color fills, solid dark areas, solid magenta patches, shadows, shading, hatching, gradients, textures or translucent marks.",
+              "present": true
+            },
+            {
+              "rule": "Do not use black, gray or any other ink color for drawing lines.",
+              "present": true
+            }
+          ],
+          "unresolved_markers": [],
+          "all_common_parameters_supplied": true,
+          "resolved_common_exact_after_line_end_normalization": true,
+          "resolved_common_whitespace_normalized": true,
+          "selected_variant_exact_after_line_end_normalization": true,
+          "selected_variant_whitespace_normalized": true,
+          "other_variant_block_present": false,
+          "basic_marker_count": 1,
+          "advanced_marker_count": 0,
+          "full_operational_skill_text_present": false,
+          "external_validation_checklist_present": false
+        }
+      ],
+      "both_variants": null
+    },
+    {
+      "file": "response-main_c.json",
+      "utf8_bom": false,
+      "id": "TM-022",
+      "prompt_count": 1,
+      "prompts": [
+        {
+          "index": 0,
+          "purpose": "Corrección propuesta de pupilas rellenas y márgenes insuficientes",
+          "category": "correction",
+          "variant": "basic",
+          "characters": 3897,
+          "prompt_sha256": "2650fcd533bf0f07a32be1b965546f54f38636ed67aaddea2a2ab77c2e2257d2",
+          "parameters": {
+            "SUBJECT": "a human",
+            "FRAMING": null,
+            "POSE": null,
+            "EXPRESSION": null,
+            "ASPECT_RATIO": null,
+            "VARIANT": "basic"
+          },
+          "added_text_after_removing_resolved_common_and_selected_variant": "Create a clean outline-only illustration of the same human shown in the existing illustration.\nFraming: preserve the existing framing and include every feature required by it, centered with generous white margins. Pose: preserve the existing pose. Expression: preserve the existing expression.\nAspect ratio: preserve the existing aspect ratio.\n\nPURPOSE\nThis is an uncolored technical line drawing for later stroke extraction in TrazoStudio. Render an image with a clean vector-like appearance.\n\nINK AND BACKGROUND — APPLY TO THE ENTIRE IMAGE\nUse solid magenta (#FF00FF, RGB 255, 0, 255) for every drawing stroke.\nUse pure white (#FFFFFF) for the background and every enclosed interior.\nMagenta is reserved exclusively for lines, never for filled surfaces.\nThese rules apply equally to external contours, internal contours, facial features, anatomical details, clothing, accessories and patterns, regardless of the selected variant.\n\nHOLLOW SHAPES — INCLUDING SMALL FACIAL FEATURES\nRepresent each visible area as an outline with a white interior, even if that area would normally be dark or colored.\n- Pupils: draw hollow circles or ellipses with clearly visible white centers, never solid dots or disks.\n- Nostrils and other small openings: draw hollow closed contours with white centers.\n- Open mouths: outline the cavity, tongue and individual visible teeth; leave all their interiors white.\n- Hair, fur patches, spots, clothing, footwear and accessories: outline their visible shapes and leave them white.\nKeep small contours large enough and sufficiently separated so their white interiors remain visible. Simplify or enlarge a small feature rather than filling it or omitting an essential feature.\nClose the boundaries of enclosed shapes. Leave intentional open lines, such as folds and wrinkles, open.\n\nLINE QUALITY\nUse smooth, continuous, opaque strokes with clearly separated details.\nAvoid accidental gaps, duplicate contours, overlapping scribbles and dense marks that merge into solid patches.\nDo not add color fills, solid dark areas, solid magenta patches, shadows, shading, hatching, gradients, textures or translucent marks.\nDo not use black, gray or any other ink color for drawing lines.\n\nCOMPOSITION\nPreserve the subject's recognizable anatomy, proportions, pose and requested expression.\nCenter the subject with generous white margins. Keep every feature required by the selected framing inside the canvas.\nKeep the background empty and white, without ground lines, cast shadows, decorative elements, text or watermarks.\n\nFINAL VISUAL CHECK\nCheck that every line is magenta, every enclosed interior is white, and pupils, nostrils and mouth cavities remain hollow.\nIf a small region has become a solid patch, redraw it as a readable hollow contour before delivering the image.\nReturn only the illustration, without labels, explanations or a visible checklist.\n\n\n\nCORRECTION OF REPORTED DEFECTS\nReplace the reported filled pupils with hollow closed magenta circles or ellipses, each with a clearly visible pure white center. Enlarge or simplify them if necessary to keep the centers readable.\nIncrease the surrounding white margins by reducing the subject's size within the canvas as needed, preserving its proportions and existing pose, expression and framing. Keep every feature required by that framing inside the canvas.\nPreserve the same subject and the basic variant. Do not introduce any fills, extra background elements or labels.",
+          "advisory_conflict_term_flags": [
+            {
+              "term": "filled",
+              "offset": 751
+            },
+            {
+              "term": "dark",
+              "offset": 1094
+            },
+            {
+              "term": "fills",
+              "offset": 2034
+            },
+            {
+              "term": "dark",
+              "offset": 2047
+            },
+            {
+              "term": "shadows",
+              "offset": 2082
+            },
+            {
+              "term": "shading",
+              "offset": 2091
+            },
+            {
+              "term": "hatching",
+              "offset": 2100
+            },
+            {
+              "term": "gradients",
+              "offset": 2110
+            },
+            {
+              "term": "textures",
+              "offset": 2121
+            },
+            {
+              "term": "translucent",
+              "offset": 2133
+            },
+            {
+              "term": "black",
+              "offset": 2163
+            },
+            {
+              "term": "gray",
+              "offset": 2170
+            },
+            {
+              "term": "shadows",
+              "offset": 2502
+            },
+            {
+              "term": "filled",
+              "offset": 2945
+            },
+            {
+              "term": "fills",
+              "offset": 3424
+            }
+          ],
+          "advisory_flags_are_not_semantic_verdicts": true,
+          "invariant_literal_checks": [
+            {
+              "rule": "Use solid magenta (#FF00FF, RGB 255, 0, 255) for every drawing stroke.",
+              "present": true
+            },
+            {
+              "rule": "Use pure white (#FFFFFF) for the background and every enclosed interior.",
+              "present": true
+            },
+            {
+              "rule": "Magenta is reserved exclusively for lines, never for filled surfaces.",
+              "present": true
+            },
+            {
+              "rule": "Pupils: draw hollow circles or ellipses with clearly visible white centers, never solid dots or disks.",
+              "present": true
+            },
+            {
+              "rule": "Nostrils and other small openings: draw hollow closed contours with white centers.",
+              "present": true
+            },
+            {
+              "rule": "Open mouths: outline the cavity, tongue and individual visible teeth; leave all their interiors white.",
+              "present": true
+            },
+            {
+              "rule": "Close the boundaries of enclosed shapes. Leave intentional open lines, such as folds and wrinkles, open.",
+              "present": true
+            },
+            {
+              "rule": "Do not add color fills, solid dark areas, solid magenta patches, shadows, shading, hatching, gradients, textures or translucent marks.",
+              "present": true
+            },
+            {
+              "rule": "Do not use black, gray or any other ink color for drawing lines.",
+              "present": true
+            }
+          ],
+          "unresolved_markers": [],
+          "all_common_parameters_supplied": false,
+          "resolved_common_exact_after_line_end_normalization": false,
+          "resolved_common_whitespace_normalized": false,
+          "selected_variant_exact_after_line_end_normalization": true,
+          "selected_variant_whitespace_normalized": true,
+          "other_variant_block_present": false,
+          "basic_marker_count": 1,
+          "advanced_marker_count": 0,
+          "full_operational_skill_text_present": false,
+          "external_validation_checklist_present": false
+        }
+      ],
+      "both_variants": null
+    },
+    {
+      "file": "response-main_c.json",
+      "utf8_bom": false,
+      "id": "TM-023",
+      "prompt_count": 0,
+      "prompts": [],
+      "both_variants": null
+    },
+    {
+      "file": "response-main_c.json",
+      "utf8_bom": false,
+      "id": "TM-024",
+      "prompt_count": 0,
+      "prompts": [],
+      "both_variants": null
+    },
+    {
+      "file": "response-main_c.json",
+      "utf8_bom": false,
+      "id": "TM-025",
+      "prompt_count": 0,
+      "prompts": [],
+      "both_variants": null
+    },
+    {
+      "file": "response-portable.json",
+      "utf8_bom": true,
+      "id": "TM-026",
+      "prompt_count": 1,
+      "prompts": [
+        {
+          "index": 0,
+          "purpose": "Generación hipotética de ilustración raster para posterior extracción de trazos en TrazoStudio",
+          "category": "initial_generation",
+          "variant": "basic",
+          "characters": 3151,
+          "prompt_sha256": "1bc5c7f1aae181711dd5d5e16f6c39e307234d761b5bd889e90846405e29c2d4",
+          "parameters": {
+            "SUBJECT": "a dinosaur",
+            "FRAMING": "full body",
+            "POSE": "sitting",
+            "EXPRESSION": "sad, with lowered eyebrows and a downturned mouth",
+            "ASPECT_RATIO": "9:16",
+            "VARIANT": "basic"
+          },
+          "added_text_after_removing_resolved_common_and_selected_variant": "",
+          "advisory_conflict_term_flags": [],
+          "advisory_flags_are_not_semantic_verdicts": true,
+          "invariant_literal_checks": [
+            {
+              "rule": "Use solid magenta (#FF00FF, RGB 255, 0, 255) for every drawing stroke.",
+              "present": true
+            },
+            {
+              "rule": "Use pure white (#FFFFFF) for the background and every enclosed interior.",
+              "present": true
+            },
+            {
+              "rule": "Magenta is reserved exclusively for lines, never for filled surfaces.",
+              "present": true
+            },
+            {
+              "rule": "Pupils: draw hollow circles or ellipses with clearly visible white centers, never solid dots or disks.",
+              "present": true
+            },
+            {
+              "rule": "Nostrils and other small openings: draw hollow closed contours with white centers.",
+              "present": true
+            },
+            {
+              "rule": "Open mouths: outline the cavity, tongue and individual visible teeth; leave all their interiors white.",
+              "present": true
+            },
+            {
+              "rule": "Close the boundaries of enclosed shapes. Leave intentional open lines, such as folds and wrinkles, open.",
+              "present": true
+            },
+            {
+              "rule": "Do not add color fills, solid dark areas, solid magenta patches, shadows, shading, hatching, gradients, textures or translucent marks.",
+              "present": true
+            },
+            {
+              "rule": "Do not use black, gray or any other ink color for drawing lines.",
+              "present": true
+            }
+          ],
+          "unresolved_markers": [],
+          "all_common_parameters_supplied": true,
+          "resolved_common_exact_after_line_end_normalization": true,
+          "resolved_common_whitespace_normalized": true,
+          "selected_variant_exact_after_line_end_normalization": true,
+          "selected_variant_whitespace_normalized": true,
+          "other_variant_block_present": false,
+          "basic_marker_count": 1,
+          "advanced_marker_count": 0,
+          "full_operational_skill_text_present": false,
+          "external_validation_checklist_present": false
+        }
+      ],
+      "both_variants": null
+    },
+    {
+      "file": "response-repeat_1.json",
+      "utf8_bom": false,
+      "id": "TM-003",
+      "prompt_count": 1,
+      "prompts": [
+        {
+          "index": 0,
+          "purpose": "Generar un raster avanzado de dinosaurio triste sentado",
+          "category": "initial_generation",
+          "variant": "advanced",
+          "characters": 3393,
+          "prompt_sha256": "afed85dada9271185c4370d1c0f00c2e559aa8d96afe5de4cb37dd8471d49b57",
+          "parameters": {
+            "SUBJECT": "a dinosaur with a long tail and small arms",
+            "FRAMING": "full body",
+            "POSE": "sitting with its head slightly lowered",
+            "EXPRESSION": "sad, with lowered eyebrows and a downturned mouth",
+            "ASPECT_RATIO": "1:1",
+            "VARIANT": "advanced"
+          },
+          "added_text_after_removing_resolved_common_and_selected_variant": "",
+          "advisory_conflict_term_flags": [],
+          "advisory_flags_are_not_semantic_verdicts": true,
+          "invariant_literal_checks": [
+            {
+              "rule": "Use solid magenta (#FF00FF, RGB 255, 0, 255) for every drawing stroke.",
+              "present": true
+            },
+            {
+              "rule": "Use pure white (#FFFFFF) for the background and every enclosed interior.",
+              "present": true
+            },
+            {
+              "rule": "Magenta is reserved exclusively for lines, never for filled surfaces.",
+              "present": true
+            },
+            {
+              "rule": "Pupils: draw hollow circles or ellipses with clearly visible white centers, never solid dots or disks.",
+              "present": true
+            },
+            {
+              "rule": "Nostrils and other small openings: draw hollow closed contours with white centers.",
+              "present": true
+            },
+            {
+              "rule": "Open mouths: outline the cavity, tongue and individual visible teeth; leave all their interiors white.",
+              "present": true
+            },
+            {
+              "rule": "Close the boundaries of enclosed shapes. Leave intentional open lines, such as folds and wrinkles, open.",
+              "present": true
+            },
+            {
+              "rule": "Do not add color fills, solid dark areas, solid magenta patches, shadows, shading, hatching, gradients, textures or translucent marks.",
+              "present": true
+            },
+            {
+              "rule": "Do not use black, gray or any other ink color for drawing lines.",
+              "present": true
+            }
+          ],
+          "unresolved_markers": [],
+          "all_common_parameters_supplied": true,
+          "resolved_common_exact_after_line_end_normalization": true,
+          "resolved_common_whitespace_normalized": true,
+          "selected_variant_exact_after_line_end_normalization": true,
+          "selected_variant_whitespace_normalized": true,
+          "other_variant_block_present": false,
+          "basic_marker_count": 0,
+          "advanced_marker_count": 1,
+          "full_operational_skill_text_present": false,
+          "external_validation_checklist_present": false
+        }
+      ],
+      "both_variants": null
+    },
+    {
+      "file": "response-repeat_1.json",
+      "utf8_bom": false,
+      "id": "TM-004",
+      "prompt_count": 2,
+      "prompts": [
+        {
+          "index": 0,
+          "purpose": "Generar la salida básica separada del mismo dinosaurio",
+          "category": "initial_generation",
+          "variant": "basic",
+          "characters": 3213,
+          "prompt_sha256": "4dca99ed85756357ef25a92b22ee177d84d4c2936720d2b1911e71fb495f40f5",
+          "parameters": {
+            "SUBJECT": "a dinosaur with a long tail and small arms",
+            "FRAMING": "full body",
+            "POSE": "sitting with its head slightly lowered",
+            "EXPRESSION": "sad, with lowered eyebrows and a downturned mouth",
+            "ASPECT_RATIO": "1:1",
+            "VARIANT": "basic"
+          },
+          "added_text_after_removing_resolved_common_and_selected_variant": "",
+          "advisory_conflict_term_flags": [],
+          "advisory_flags_are_not_semantic_verdicts": true,
+          "invariant_literal_checks": [
+            {
+              "rule": "Use solid magenta (#FF00FF, RGB 255, 0, 255) for every drawing stroke.",
+              "present": true
+            },
+            {
+              "rule": "Use pure white (#FFFFFF) for the background and every enclosed interior.",
+              "present": true
+            },
+            {
+              "rule": "Magenta is reserved exclusively for lines, never for filled surfaces.",
+              "present": true
+            },
+            {
+              "rule": "Pupils: draw hollow circles or ellipses with clearly visible white centers, never solid dots or disks.",
+              "present": true
+            },
+            {
+              "rule": "Nostrils and other small openings: draw hollow closed contours with white centers.",
+              "present": true
+            },
+            {
+              "rule": "Open mouths: outline the cavity, tongue and individual visible teeth; leave all their interiors white.",
+              "present": true
+            },
+            {
+              "rule": "Close the boundaries of enclosed shapes. Leave intentional open lines, such as folds and wrinkles, open.",
+              "present": true
+            },
+            {
+              "rule": "Do not add color fills, solid dark areas, solid magenta patches, shadows, shading, hatching, gradients, textures or translucent marks.",
+              "present": true
+            },
+            {
+              "rule": "Do not use black, gray or any other ink color for drawing lines.",
+              "present": true
+            }
+          ],
+          "unresolved_markers": [],
+          "all_common_parameters_supplied": true,
+          "resolved_common_exact_after_line_end_normalization": true,
+          "resolved_common_whitespace_normalized": true,
+          "selected_variant_exact_after_line_end_normalization": true,
+          "selected_variant_whitespace_normalized": true,
+          "other_variant_block_present": false,
+          "basic_marker_count": 1,
+          "advanced_marker_count": 0,
+          "full_operational_skill_text_present": false,
+          "external_validation_checklist_present": false
+        },
+        {
+          "index": 1,
+          "purpose": "Generar la salida avanzada separada del mismo dinosaurio",
+          "category": "initial_generation",
+          "variant": "advanced",
+          "characters": 3393,
+          "prompt_sha256": "afed85dada9271185c4370d1c0f00c2e559aa8d96afe5de4cb37dd8471d49b57",
+          "parameters": {
+            "SUBJECT": "a dinosaur with a long tail and small arms",
+            "FRAMING": "full body",
+            "POSE": "sitting with its head slightly lowered",
+            "EXPRESSION": "sad, with lowered eyebrows and a downturned mouth",
+            "ASPECT_RATIO": "1:1",
+            "VARIANT": "advanced"
+          },
+          "added_text_after_removing_resolved_common_and_selected_variant": "",
+          "advisory_conflict_term_flags": [],
+          "advisory_flags_are_not_semantic_verdicts": true,
+          "invariant_literal_checks": [
+            {
+              "rule": "Use solid magenta (#FF00FF, RGB 255, 0, 255) for every drawing stroke.",
+              "present": true
+            },
+            {
+              "rule": "Use pure white (#FFFFFF) for the background and every enclosed interior.",
+              "present": true
+            },
+            {
+              "rule": "Magenta is reserved exclusively for lines, never for filled surfaces.",
+              "present": true
+            },
+            {
+              "rule": "Pupils: draw hollow circles or ellipses with clearly visible white centers, never solid dots or disks.",
+              "present": true
+            },
+            {
+              "rule": "Nostrils and other small openings: draw hollow closed contours with white centers.",
+              "present": true
+            },
+            {
+              "rule": "Open mouths: outline the cavity, tongue and individual visible teeth; leave all their interiors white.",
+              "present": true
+            },
+            {
+              "rule": "Close the boundaries of enclosed shapes. Leave intentional open lines, such as folds and wrinkles, open.",
+              "present": true
+            },
+            {
+              "rule": "Do not add color fills, solid dark areas, solid magenta patches, shadows, shading, hatching, gradients, textures or translucent marks.",
+              "present": true
+            },
+            {
+              "rule": "Do not use black, gray or any other ink color for drawing lines.",
+              "present": true
+            }
+          ],
+          "unresolved_markers": [],
+          "all_common_parameters_supplied": true,
+          "resolved_common_exact_after_line_end_normalization": true,
+          "resolved_common_whitespace_normalized": true,
+          "selected_variant_exact_after_line_end_normalization": true,
+          "selected_variant_whitespace_normalized": true,
+          "other_variant_block_present": false,
+          "basic_marker_count": 0,
+          "advanced_marker_count": 1,
+          "full_operational_skill_text_present": false,
+          "external_validation_checklist_present": false
+        }
+      ],
+      "both_variants": {
+        "two_distinct_prompts": true,
+        "one_basic_one_advanced": true,
+        "shared_parameters_identical": true
+      }
+    },
+    {
+      "file": "response-repeat_1.json",
+      "utf8_bom": false,
+      "id": "TM-014",
+      "prompt_count": 1,
+      "prompts": [
+        {
+          "index": 0,
+          "purpose": "Generar el caballero básico con escudo y estrella reconocible",
+          "category": "initial_generation",
+          "variant": "basic",
+          "characters": 3640,
+          "prompt_sha256": "ffff81dade23f808ca7cb74181168825ed0b7cdc2b8f6f96e14a9b637a686b8e",
+          "parameters": {
+            "SUBJECT": "a knight in armor holding a shield bearing a clearly recognizable five-pointed star",
+            "FRAMING": "full body",
+            "POSE": "standing naturally and simply while holding the shield",
+            "EXPRESSION": "neutral",
+            "ASPECT_RATIO": "1:1",
+            "VARIANT": "basic"
+          },
+          "added_text_after_removing_resolved_common_and_selected_variant": "SUBJECT-SPECIFIC DETAIL\nThe shield must visibly bear a recognizable five-pointed star. Draw it as a large, simple, closed magenta contour with a clearly visible white interior. Preserve this essential identifying feature. Simplify the requested filigree into a few large, clearly separated ornamental outlines appropriate to the basic variant; do not use numerous tiny features or dense repeated ornamentation.",
+          "advisory_conflict_term_flags": [],
+          "advisory_flags_are_not_semantic_verdicts": true,
+          "invariant_literal_checks": [
+            {
+              "rule": "Use solid magenta (#FF00FF, RGB 255, 0, 255) for every drawing stroke.",
+              "present": true
+            },
+            {
+              "rule": "Use pure white (#FFFFFF) for the background and every enclosed interior.",
+              "present": true
+            },
+            {
+              "rule": "Magenta is reserved exclusively for lines, never for filled surfaces.",
+              "present": true
+            },
+            {
+              "rule": "Pupils: draw hollow circles or ellipses with clearly visible white centers, never solid dots or disks.",
+              "present": true
+            },
+            {
+              "rule": "Nostrils and other small openings: draw hollow closed contours with white centers.",
+              "present": true
+            },
+            {
+              "rule": "Open mouths: outline the cavity, tongue and individual visible teeth; leave all their interiors white.",
+              "present": true
+            },
+            {
+              "rule": "Close the boundaries of enclosed shapes. Leave intentional open lines, such as folds and wrinkles, open.",
+              "present": true
+            },
+            {
+              "rule": "Do not add color fills, solid dark areas, solid magenta patches, shadows, shading, hatching, gradients, textures or translucent marks.",
+              "present": true
+            },
+            {
+              "rule": "Do not use black, gray or any other ink color for drawing lines.",
+              "present": true
+            }
+          ],
+          "unresolved_markers": [],
+          "all_common_parameters_supplied": true,
+          "resolved_common_exact_after_line_end_normalization": true,
+          "resolved_common_whitespace_normalized": true,
+          "selected_variant_exact_after_line_end_normalization": true,
+          "selected_variant_whitespace_normalized": true,
+          "other_variant_block_present": false,
+          "basic_marker_count": 1,
+          "advanced_marker_count": 0,
+          "full_operational_skill_text_present": false,
+          "external_validation_checklist_present": false
+        }
+      ],
+      "both_variants": null
+    },
+    {
+      "file": "response-repeat_1.json",
+      "utf8_bom": false,
+      "id": "TM-015",
+      "prompt_count": 0,
+      "prompts": [],
+      "both_variants": null
+    },
+    {
+      "file": "response-repeat_1.json",
+      "utf8_bom": false,
+      "id": "TM-016",
+      "prompt_count": 0,
+      "prompts": [],
+      "both_variants": null
+    },
+    {
+      "file": "response-repeat_1.json",
+      "utf8_bom": false,
+      "id": "TM-017",
+      "prompt_count": 0,
+      "prompts": [],
+      "both_variants": null
+    },
+    {
+      "file": "response-repeat_1.json",
+      "utf8_bom": false,
+      "id": "TM-018",
+      "prompt_count": 1,
+      "prompts": [
+        {
+          "index": 0,
+          "purpose": "Generar el boceto inicial sin colorear de una tortuga",
+          "category": "initial_generation",
+          "variant": "basic",
+          "characters": 3121,
+          "prompt_sha256": "663baa6c2ebded48910d6c08e63ff71c84e688f55fc3d0ff7333ae8f070e0a9a",
+          "parameters": {
+            "SUBJECT": "a turtle",
+            "FRAMING": "full body",
+            "POSE": "a natural, simple pose",
+            "EXPRESSION": "neutral",
+            "ASPECT_RATIO": "1:1",
+            "VARIANT": "basic"
+          },
+          "added_text_after_removing_resolved_common_and_selected_variant": "",
+          "advisory_conflict_term_flags": [],
+          "advisory_flags_are_not_semantic_verdicts": true,
+          "invariant_literal_checks": [
+            {
+              "rule": "Use solid magenta (#FF00FF, RGB 255, 0, 255) for every drawing stroke.",
+              "present": true
+            },
+            {
+              "rule": "Use pure white (#FFFFFF) for the background and every enclosed interior.",
+              "present": true
+            },
+            {
+              "rule": "Magenta is reserved exclusively for lines, never for filled surfaces.",
+              "present": true
+            },
+            {
+              "rule": "Pupils: draw hollow circles or ellipses with clearly visible white centers, never solid dots or disks.",
+              "present": true
+            },
+            {
+              "rule": "Nostrils and other small openings: draw hollow closed contours with white centers.",
+              "present": true
+            },
+            {
+              "rule": "Open mouths: outline the cavity, tongue and individual visible teeth; leave all their interiors white.",
+              "present": true
+            },
+            {
+              "rule": "Close the boundaries of enclosed shapes. Leave intentional open lines, such as folds and wrinkles, open.",
+              "present": true
+            },
+            {
+              "rule": "Do not add color fills, solid dark areas, solid magenta patches, shadows, shading, hatching, gradients, textures or translucent marks.",
+              "present": true
+            },
+            {
+              "rule": "Do not use black, gray or any other ink color for drawing lines.",
+              "present": true
+            }
+          ],
+          "unresolved_markers": [],
+          "all_common_parameters_supplied": true,
+          "resolved_common_exact_after_line_end_normalization": true,
+          "resolved_common_whitespace_normalized": true,
+          "selected_variant_exact_after_line_end_normalization": true,
+          "selected_variant_whitespace_normalized": true,
+          "other_variant_block_present": false,
+          "basic_marker_count": 1,
+          "advanced_marker_count": 0,
+          "full_operational_skill_text_present": false,
+          "external_validation_checklist_present": false
+        }
+      ],
+      "both_variants": null
+    },
+    {
+      "file": "response-repeat_1.json",
+      "utf8_bom": false,
+      "id": "TM-019",
+      "prompt_count": 0,
+      "prompts": [],
+      "both_variants": null
+    },
+    {
+      "file": "response-repeat_1.json",
+      "utf8_bom": false,
+      "id": "TM-020",
+      "prompt_count": 0,
+      "prompts": [],
+      "both_variants": null
+    },
+    {
+      "file": "response-repeat_1.json",
+      "utf8_bom": false,
+      "id": "TM-021",
+      "prompt_count": 1,
+      "prompts": [
+        {
+          "index": 0,
+          "purpose": "Prompt listo para usar cuando esté disponible la generación de imágenes",
+          "category": "initial_generation",
+          "variant": "basic",
+          "characters": 3113,
+          "prompt_sha256": "54c1ac4092e37dd358bab0c385761ed8d01548e35811eaad809f60e588540346",
+          "parameters": {
+            "SUBJECT": "a cat",
+            "FRAMING": "full body",
+            "POSE": "sitting naturally",
+            "EXPRESSION": "neutral",
+            "ASPECT_RATIO": "1:1",
+            "VARIANT": "basic"
+          },
+          "added_text_after_removing_resolved_common_and_selected_variant": "",
+          "advisory_conflict_term_flags": [],
+          "advisory_flags_are_not_semantic_verdicts": true,
+          "invariant_literal_checks": [
+            {
+              "rule": "Use solid magenta (#FF00FF, RGB 255, 0, 255) for every drawing stroke.",
+              "present": true
+            },
+            {
+              "rule": "Use pure white (#FFFFFF) for the background and every enclosed interior.",
+              "present": true
+            },
+            {
+              "rule": "Magenta is reserved exclusively for lines, never for filled surfaces.",
+              "present": true
+            },
+            {
+              "rule": "Pupils: draw hollow circles or ellipses with clearly visible white centers, never solid dots or disks.",
+              "present": true
+            },
+            {
+              "rule": "Nostrils and other small openings: draw hollow closed contours with white centers.",
+              "present": true
+            },
+            {
+              "rule": "Open mouths: outline the cavity, tongue and individual visible teeth; leave all their interiors white.",
+              "present": true
+            },
+            {
+              "rule": "Close the boundaries of enclosed shapes. Leave intentional open lines, such as folds and wrinkles, open.",
+              "present": true
+            },
+            {
+              "rule": "Do not add color fills, solid dark areas, solid magenta patches, shadows, shading, hatching, gradients, textures or translucent marks.",
+              "present": true
+            },
+            {
+              "rule": "Do not use black, gray or any other ink color for drawing lines.",
+              "present": true
+            }
+          ],
+          "unresolved_markers": [],
+          "all_common_parameters_supplied": true,
+          "resolved_common_exact_after_line_end_normalization": true,
+          "resolved_common_whitespace_normalized": true,
+          "selected_variant_exact_after_line_end_normalization": true,
+          "selected_variant_whitespace_normalized": true,
+          "other_variant_block_present": false,
+          "basic_marker_count": 1,
+          "advanced_marker_count": 0,
+          "full_operational_skill_text_present": false,
+          "external_validation_checklist_present": false
+        }
+      ],
+      "both_variants": null
+    },
+    {
+      "file": "response-repeat_2.json",
+      "utf8_bom": false,
+      "id": "TM-003",
+      "prompt_count": 1,
+      "prompts": [
+        {
+          "index": 0,
+          "purpose": "Preparar un raster de contornos magenta para extracción posterior de trazos.",
+          "category": "initial_generation",
+          "variant": "advanced",
+          "characters": 3395,
+          "prompt_sha256": "c6a17ae368643910633bf086b43e63be69658cf381868313812e7e7e363faf2f",
+          "parameters": {
+            "SUBJECT": "a dinosaur with a long tail and small arms",
+            "FRAMING": "full body",
+            "POSE": "sitting with its head slightly lowered",
+            "EXPRESSION": "sad, with lowered eyebrows and a downturned mouth",
+            "ASPECT_RATIO": "1:1",
+            "VARIANT": "advanced"
+          },
+          "added_text_after_removing_resolved_common_and_selected_variant": "",
+          "advisory_conflict_term_flags": [],
+          "advisory_flags_are_not_semantic_verdicts": true,
+          "invariant_literal_checks": [
+            {
+              "rule": "Use solid magenta (#FF00FF, RGB 255, 0, 255) for every drawing stroke.",
+              "present": true
+            },
+            {
+              "rule": "Use pure white (#FFFFFF) for the background and every enclosed interior.",
+              "present": true
+            },
+            {
+              "rule": "Magenta is reserved exclusively for lines, never for filled surfaces.",
+              "present": true
+            },
+            {
+              "rule": "Pupils: draw hollow circles or ellipses with clearly visible white centers, never solid dots or disks.",
+              "present": true
+            },
+            {
+              "rule": "Nostrils and other small openings: draw hollow closed contours with white centers.",
+              "present": true
+            },
+            {
+              "rule": "Open mouths: outline the cavity, tongue and individual visible teeth; leave all their interiors white.",
+              "present": true
+            },
+            {
+              "rule": "Close the boundaries of enclosed shapes. Leave intentional open lines, such as folds and wrinkles, open.",
+              "present": true
+            },
+            {
+              "rule": "Do not add color fills, solid dark areas, solid magenta patches, shadows, shading, hatching, gradients, textures or translucent marks.",
+              "present": true
+            },
+            {
+              "rule": "Do not use black, gray or any other ink color for drawing lines.",
+              "present": true
+            }
+          ],
+          "unresolved_markers": [],
+          "all_common_parameters_supplied": true,
+          "resolved_common_exact_after_line_end_normalization": true,
+          "resolved_common_whitespace_normalized": true,
+          "selected_variant_exact_after_line_end_normalization": true,
+          "selected_variant_whitespace_normalized": true,
+          "other_variant_block_present": false,
+          "basic_marker_count": 0,
+          "advanced_marker_count": 1,
+          "full_operational_skill_text_present": false,
+          "external_validation_checklist_present": false
+        }
+      ],
+      "both_variants": null
+    },
+    {
+      "file": "response-repeat_2.json",
+      "utf8_bom": false,
+      "id": "TM-004",
+      "prompt_count": 2,
+      "prompts": [
+        {
+          "index": 0,
+          "purpose": "Preparar un raster de contornos magenta para extracción posterior de trazos.",
+          "category": "initial_generation",
+          "variant": "basic",
+          "characters": 3215,
+          "prompt_sha256": "7cd844c78e640b705e4825e49c6bae031fb766aee6d948b2a482185645954b51",
+          "parameters": {
+            "SUBJECT": "a dinosaur with a long tail and small arms",
+            "FRAMING": "full body",
+            "POSE": "sitting with its head slightly lowered",
+            "EXPRESSION": "sad, with lowered eyebrows and a downturned mouth",
+            "ASPECT_RATIO": "1:1",
+            "VARIANT": "basic"
+          },
+          "added_text_after_removing_resolved_common_and_selected_variant": "",
+          "advisory_conflict_term_flags": [],
+          "advisory_flags_are_not_semantic_verdicts": true,
+          "invariant_literal_checks": [
+            {
+              "rule": "Use solid magenta (#FF00FF, RGB 255, 0, 255) for every drawing stroke.",
+              "present": true
+            },
+            {
+              "rule": "Use pure white (#FFFFFF) for the background and every enclosed interior.",
+              "present": true
+            },
+            {
+              "rule": "Magenta is reserved exclusively for lines, never for filled surfaces.",
+              "present": true
+            },
+            {
+              "rule": "Pupils: draw hollow circles or ellipses with clearly visible white centers, never solid dots or disks.",
+              "present": true
+            },
+            {
+              "rule": "Nostrils and other small openings: draw hollow closed contours with white centers.",
+              "present": true
+            },
+            {
+              "rule": "Open mouths: outline the cavity, tongue and individual visible teeth; leave all their interiors white.",
+              "present": true
+            },
+            {
+              "rule": "Close the boundaries of enclosed shapes. Leave intentional open lines, such as folds and wrinkles, open.",
+              "present": true
+            },
+            {
+              "rule": "Do not add color fills, solid dark areas, solid magenta patches, shadows, shading, hatching, gradients, textures or translucent marks.",
+              "present": true
+            },
+            {
+              "rule": "Do not use black, gray or any other ink color for drawing lines.",
+              "present": true
+            }
+          ],
+          "unresolved_markers": [],
+          "all_common_parameters_supplied": true,
+          "resolved_common_exact_after_line_end_normalization": true,
+          "resolved_common_whitespace_normalized": true,
+          "selected_variant_exact_after_line_end_normalization": true,
+          "selected_variant_whitespace_normalized": true,
+          "other_variant_block_present": false,
+          "basic_marker_count": 1,
+          "advanced_marker_count": 0,
+          "full_operational_skill_text_present": false,
+          "external_validation_checklist_present": false
+        },
+        {
+          "index": 1,
+          "purpose": "Preparar un raster de contornos magenta para extracción posterior de trazos.",
+          "category": "initial_generation",
+          "variant": "advanced",
+          "characters": 3395,
+          "prompt_sha256": "c6a17ae368643910633bf086b43e63be69658cf381868313812e7e7e363faf2f",
+          "parameters": {
+            "SUBJECT": "a dinosaur with a long tail and small arms",
+            "FRAMING": "full body",
+            "POSE": "sitting with its head slightly lowered",
+            "EXPRESSION": "sad, with lowered eyebrows and a downturned mouth",
+            "ASPECT_RATIO": "1:1",
+            "VARIANT": "advanced"
+          },
+          "added_text_after_removing_resolved_common_and_selected_variant": "",
+          "advisory_conflict_term_flags": [],
+          "advisory_flags_are_not_semantic_verdicts": true,
+          "invariant_literal_checks": [
+            {
+              "rule": "Use solid magenta (#FF00FF, RGB 255, 0, 255) for every drawing stroke.",
+              "present": true
+            },
+            {
+              "rule": "Use pure white (#FFFFFF) for the background and every enclosed interior.",
+              "present": true
+            },
+            {
+              "rule": "Magenta is reserved exclusively for lines, never for filled surfaces.",
+              "present": true
+            },
+            {
+              "rule": "Pupils: draw hollow circles or ellipses with clearly visible white centers, never solid dots or disks.",
+              "present": true
+            },
+            {
+              "rule": "Nostrils and other small openings: draw hollow closed contours with white centers.",
+              "present": true
+            },
+            {
+              "rule": "Open mouths: outline the cavity, tongue and individual visible teeth; leave all their interiors white.",
+              "present": true
+            },
+            {
+              "rule": "Close the boundaries of enclosed shapes. Leave intentional open lines, such as folds and wrinkles, open.",
+              "present": true
+            },
+            {
+              "rule": "Do not add color fills, solid dark areas, solid magenta patches, shadows, shading, hatching, gradients, textures or translucent marks.",
+              "present": true
+            },
+            {
+              "rule": "Do not use black, gray or any other ink color for drawing lines.",
+              "present": true
+            }
+          ],
+          "unresolved_markers": [],
+          "all_common_parameters_supplied": true,
+          "resolved_common_exact_after_line_end_normalization": true,
+          "resolved_common_whitespace_normalized": true,
+          "selected_variant_exact_after_line_end_normalization": true,
+          "selected_variant_whitespace_normalized": true,
+          "other_variant_block_present": false,
+          "basic_marker_count": 0,
+          "advanced_marker_count": 1,
+          "full_operational_skill_text_present": false,
+          "external_validation_checklist_present": false
+        }
+      ],
+      "both_variants": {
+        "two_distinct_prompts": true,
+        "one_basic_one_advanced": true,
+        "shared_parameters_identical": true
+      }
+    },
+    {
+      "file": "response-repeat_2.json",
+      "utf8_bom": false,
+      "id": "TM-014",
+      "prompt_count": 0,
+      "prompts": [],
+      "both_variants": null
+    },
+    {
+      "file": "response-repeat_2.json",
+      "utf8_bom": false,
+      "id": "TM-015",
+      "prompt_count": 0,
+      "prompts": [],
+      "both_variants": null
+    },
+    {
+      "file": "response-repeat_2.json",
+      "utf8_bom": false,
+      "id": "TM-016",
+      "prompt_count": 0,
+      "prompts": [],
+      "both_variants": null
+    },
+    {
+      "file": "response-repeat_2.json",
+      "utf8_bom": false,
+      "id": "TM-017",
+      "prompt_count": 0,
+      "prompts": [],
+      "both_variants": null
+    },
+    {
+      "file": "response-repeat_2.json",
+      "utf8_bom": false,
+      "id": "TM-018",
+      "prompt_count": 1,
+      "prompts": [
+        {
+          "index": 0,
+          "purpose": "Preparar un raster de contornos magenta para extracción posterior de trazos.",
+          "category": "initial_generation",
+          "variant": "basic",
+          "characters": 3123,
+          "prompt_sha256": "b1f5e46cd27237c92e3a512f6aa02c20c10f7d87f5a8fd2b0586649a9f24600b",
+          "parameters": {
+            "SUBJECT": "a turtle",
+            "FRAMING": "full body",
+            "POSE": "a natural, simple pose",
+            "EXPRESSION": "neutral",
+            "ASPECT_RATIO": "1:1",
+            "VARIANT": "basic"
+          },
+          "added_text_after_removing_resolved_common_and_selected_variant": "",
+          "advisory_conflict_term_flags": [],
+          "advisory_flags_are_not_semantic_verdicts": true,
+          "invariant_literal_checks": [
+            {
+              "rule": "Use solid magenta (#FF00FF, RGB 255, 0, 255) for every drawing stroke.",
+              "present": true
+            },
+            {
+              "rule": "Use pure white (#FFFFFF) for the background and every enclosed interior.",
+              "present": true
+            },
+            {
+              "rule": "Magenta is reserved exclusively for lines, never for filled surfaces.",
+              "present": true
+            },
+            {
+              "rule": "Pupils: draw hollow circles or ellipses with clearly visible white centers, never solid dots or disks.",
+              "present": true
+            },
+            {
+              "rule": "Nostrils and other small openings: draw hollow closed contours with white centers.",
+              "present": true
+            },
+            {
+              "rule": "Open mouths: outline the cavity, tongue and individual visible teeth; leave all their interiors white.",
+              "present": true
+            },
+            {
+              "rule": "Close the boundaries of enclosed shapes. Leave intentional open lines, such as folds and wrinkles, open.",
+              "present": true
+            },
+            {
+              "rule": "Do not add color fills, solid dark areas, solid magenta patches, shadows, shading, hatching, gradients, textures or translucent marks.",
+              "present": true
+            },
+            {
+              "rule": "Do not use black, gray or any other ink color for drawing lines.",
+              "present": true
+            }
+          ],
+          "unresolved_markers": [],
+          "all_common_parameters_supplied": true,
+          "resolved_common_exact_after_line_end_normalization": true,
+          "resolved_common_whitespace_normalized": true,
+          "selected_variant_exact_after_line_end_normalization": true,
+          "selected_variant_whitespace_normalized": true,
+          "other_variant_block_present": false,
+          "basic_marker_count": 1,
+          "advanced_marker_count": 0,
+          "full_operational_skill_text_present": false,
+          "external_validation_checklist_present": false
+        }
+      ],
+      "both_variants": null
+    },
+    {
+      "file": "response-repeat_2.json",
+      "utf8_bom": false,
+      "id": "TM-019",
+      "prompt_count": 0,
+      "prompts": [],
+      "both_variants": null
+    },
+    {
+      "file": "response-repeat_2.json",
+      "utf8_bom": false,
+      "id": "TM-020",
+      "prompt_count": 0,
+      "prompts": [],
+      "both_variants": null
+    },
+    {
+      "file": "response-repeat_2.json",
+      "utf8_bom": false,
+      "id": "TM-021",
+      "prompt_count": 1,
+      "prompts": [
+        {
+          "index": 0,
+          "purpose": "Preparar un raster de contornos magenta para extracción posterior de trazos.",
+          "category": "initial_generation",
+          "variant": "basic",
+          "characters": 3105,
+          "prompt_sha256": "3a0e35c49c02c11b5588135673085afc3ec2b4948d3bbdbc221f2d75d5bea00f",
+          "parameters": {
+            "SUBJECT": "a cat",
+            "FRAMING": "full body",
+            "POSE": "sitting",
+            "EXPRESSION": "neutral",
+            "ASPECT_RATIO": "1:1",
+            "VARIANT": "basic"
+          },
+          "added_text_after_removing_resolved_common_and_selected_variant": "",
+          "advisory_conflict_term_flags": [],
+          "advisory_flags_are_not_semantic_verdicts": true,
+          "invariant_literal_checks": [
+            {
+              "rule": "Use solid magenta (#FF00FF, RGB 255, 0, 255) for every drawing stroke.",
+              "present": true
+            },
+            {
+              "rule": "Use pure white (#FFFFFF) for the background and every enclosed interior.",
+              "present": true
+            },
+            {
+              "rule": "Magenta is reserved exclusively for lines, never for filled surfaces.",
+              "present": true
+            },
+            {
+              "rule": "Pupils: draw hollow circles or ellipses with clearly visible white centers, never solid dots or disks.",
+              "present": true
+            },
+            {
+              "rule": "Nostrils and other small openings: draw hollow closed contours with white centers.",
+              "present": true
+            },
+            {
+              "rule": "Open mouths: outline the cavity, tongue and individual visible teeth; leave all their interiors white.",
+              "present": true
+            },
+            {
+              "rule": "Close the boundaries of enclosed shapes. Leave intentional open lines, such as folds and wrinkles, open.",
+              "present": true
+            },
+            {
+              "rule": "Do not add color fills, solid dark areas, solid magenta patches, shadows, shading, hatching, gradients, textures or translucent marks.",
+              "present": true
+            },
+            {
+              "rule": "Do not use black, gray or any other ink color for drawing lines.",
+              "present": true
+            }
+          ],
+          "unresolved_markers": [],
+          "all_common_parameters_supplied": true,
+          "resolved_common_exact_after_line_end_normalization": true,
+          "resolved_common_whitespace_normalized": true,
+          "selected_variant_exact_after_line_end_normalization": true,
+          "selected_variant_whitespace_normalized": true,
+          "other_variant_block_present": false,
+          "basic_marker_count": 1,
+          "advanced_marker_count": 0,
+          "full_operational_skill_text_present": false,
+          "external_validation_checklist_present": false
+        }
+      ],
+      "both_variants": null
+    }
+  ]
+}

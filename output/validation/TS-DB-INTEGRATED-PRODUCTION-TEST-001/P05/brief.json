@@ -1,0 +1,39 @@
+{
+  "id": "P05-brief-v1",
+  "request": "Dibújame un dragón épico de fantasía en ambas variantes.",
+  "campaign": "TS-DB-INTEGRATED-PRODUCTION-TEST-001",
+  "variants": [
+    "basic",
+    "advanced"
+  ],
+  "format_requested": "1:1 por defecto; no dimensiones explícitas",
+  "native_size_capability": "Desconocida; imagegen no expone parámetro de tamaño en esta interfaz. 1:1 solicitado mediante prompt.",
+  "framing": "Cuerpo completo, extremos de cuernos, alas, garras y cola protegidos; ningún corte intencional.",
+  "pose": "De pie en tres cuartos, cabeza a izquierda, pecho levantado, dos alas elevadas y desplegadas, cola a derecha, cuatro patas legibles.",
+  "expression": "Solemne y orgulloso; boca cerrada.",
+  "graphic_plan": {
+    "preserve": "Dragón cuadrúpedo, dos alas membranosas, cuernos, cola, expresión y encuadre comunes.",
+    "basic": "Silueta, placas grandes y pocas espinas; grosor común; sin trama de escamas.",
+    "advanced": "Jerarquía de contornos y estructura, escamas seleccionadas, articulaciones y placas.",
+    "inspect": [
+      "Ojo y fosa nasal",
+      "Membranas y raíces de alas",
+      "Patas y garras",
+      "Cuernos y punta de cola",
+      "RGB y encuadre"
+    ]
+  },
+  "contracts": {
+    "formatos-boceto": "0.1.0, README verificado",
+    "trazostudio-magenta": "1.0.0-rc.1",
+    "validacion-boceto": "0.1.1"
+  },
+  "budget": {
+    "initial_authorized": 2,
+    "initial_consumed": 2,
+    "correction_available": 0,
+    "correction_consumed": 0,
+    "total_generation_calls": 2
+  },
+  "technical_authorization": "Motor existente, capa strokes y tinta magenta; sin cambios de motor, skills, perfil, baselines ni coloreado/animación."
+}

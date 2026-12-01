@@ -1,0 +1,22 @@
+{
+  "method": "Playwright sobre servidor HTTP local, usando la galería y evidencia archivada; sin motor ni generación",
+  "date_client": "2026-12-01",
+  "page_title": "Revisión funcional de los SVG",
+  "desktop_viewport": [1400, 1000],
+  "mobile_viewport": [390, 844],
+  "cases": 22,
+  "localized_defect_details": 43,
+  "images_requested": 87,
+  "images_loaded": 87,
+  "subject_filter_counts": {"LION": 8, "DRUID": 8, "DALMATIAN": 6},
+  "historical_PASS_filter_count": 2,
+  "critical_filter_count": 0,
+  "empty_state_visible_for_zero_results": true,
+  "approximate_overlay_toggle_works": true,
+  "FP_24_D02_opens": true,
+  "FP_24_native_original_preview_svg_HTTP_statuses": [200, 200, 200],
+  "mobile_horizontal_overflow": false,
+  "page_errors_during_interaction": [],
+  "screenshot": "gallery-desktop-check.png",
+  "limits": "Verifica presentación y controles de la galería, no importación SVG en otro visor, coloreado E2E, animación ni aprobación de las clasificaciones."
+}

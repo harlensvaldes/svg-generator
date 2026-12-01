@@ -1,0 +1,250 @@
+{
+  "G01": [
+    {
+      "case": "K1",
+      "source": "FP-14",
+      "mode": "full",
+      "subject": "DRUID",
+      "variant": "basic",
+      "mapping": {
+        "original.png": "original.png",
+        "mask.png": "ink-mask.png",
+        "drawing.svg": "strokes.svg",
+        "render.png": "strokes-preview.png"
+      }
+    },
+    {
+      "case": "K2",
+      "source": "FP-15",
+      "mode": "full",
+      "subject": "DRUID",
+      "variant": "basic",
+      "mapping": {
+        "original.png": "original.png",
+        "mask.png": "ink-mask.png",
+        "drawing.svg": "strokes.svg",
+        "render.png": "strokes-preview.png"
+      }
+    }
+  ],
+  "G02": [
+    {
+      "case": "K1",
+      "source": "FP-01",
+      "mode": "full",
+      "subject": "LION",
+      "variant": "advanced",
+      "mapping": {
+        "original.png": "original.png",
+        "mask.png": "ink-mask.png",
+        "drawing.svg": "strokes.svg",
+        "render.png": "strokes-preview.png"
+      }
+    },
+    {
+      "case": "K2",
+      "source": "FP-12",
+      "mode": "full",
+      "subject": "DRUID",
+      "variant": "advanced",
+      "mapping": {
+        "original.png": "original.png",
+        "mask.png": "ink-mask.png",
+        "drawing.svg": "strokes.svg",
+        "render.png": "strokes-preview.png"
+      }
+    }
+  ],
+  "G03": [
+    {
+      "case": "K1",
+      "source": "FP-07",
+      "mode": "regions",
+      "subject": "DALMATIAN",
+      "variant": "basic",
+      "mapping": {
+        "original.png": "original.png",
+        "mask.png": "ink-mask.png",
+        "drawing.svg": "strokes.svg",
+        "render.png": "strokes-preview.png",
+        "source-labels.npy": "original-labels.npy",
+        "vector-labels.npy": "extracted-labels.npy",
+        "source-protected.png": "original-protected.png",
+        "source-editable.png": "original-editable.png",
+        "vector-protected.png": "extracted-protected.png",
+        "vector-editable.png": "extracted-editable.png",
+        "source-regions.json": "original-regions.json",
+        "vector-regions.json": "extracted-regions.json"
+      }
+    },
+    {
+      "case": "K2",
+      "source": "FP-24",
+      "mode": "regions",
+      "subject": "LION",
+      "variant": "basic",
+      "mapping": {
+        "original.png": "original.png",
+        "mask.png": "ink-mask.png",
+        "drawing.svg": "strokes.svg",
+        "render.png": "strokes-preview.png",
+        "source-labels.npy": "original-labels.npy",
+        "vector-labels.npy": "extracted-labels.npy",
+        "source-protected.png": "original-protected.png",
+        "source-editable.png": "original-editable.png",
+        "vector-protected.png": "extracted-protected.png",
+        "vector-editable.png": "extracted-editable.png",
+        "source-regions.json": "original-regions.json",
+        "vector-regions.json": "extracted-regions.json"
+      }
+    }
+  ],
+  "G04": [
+    {
+      "case": "K1",
+      "source": "FP-13",
+      "mode": "regions",
+      "subject": "DRUID",
+      "variant": "basic",
+      "mapping": {
+        "original.png": "original.png",
+        "mask.png": "ink-mask.png",
+        "drawing.svg": "strokes.svg",
+        "render.png": "strokes-preview.png",
+        "source-labels.npy": "original-labels.npy",
+        "vector-labels.npy": "extracted-labels.npy",
+        "source-protected.png": "original-protected.png",
+        "source-editable.png": "original-editable.png",
+        "vector-protected.png": "extracted-protected.png",
+        "vector-editable.png": "extracted-editable.png",
+        "source-regions.json": "original-regions.json",
+        "vector-regions.json": "extracted-regions.json"
+      }
+    },
+    {
+      "case": "K2",
+      "source": "FP-21",
+      "mode": "regions",
+      "subject": "LION",
+      "variant": "basic",
+      "mapping": {
+        "original.png": "original.png",
+        "mask.png": "ink-mask.png",
+        "drawing.svg": "strokes.svg",
+        "render.png": "strokes-preview.png",
+        "source-labels.npy": "original-labels.npy",
+        "vector-labels.npy": "extracted-labels.npy",
+        "source-protected.png": "original-protected.png",
+        "source-editable.png": "original-editable.png",
+        "vector-protected.png": "extracted-protected.png",
+        "vector-editable.png": "extracted-editable.png",
+        "source-regions.json": "original-regions.json",
+        "vector-regions.json": "extracted-regions.json"
+      }
+    }
+  ],
+  "G05": [
+    {
+      "case": "K1",
+      "source": "FP-11",
+      "mode": "full",
+      "subject": "DRUID",
+      "variant": "advanced",
+      "mapping": {
+        "original.png": "original.png",
+        "mask.png": "ink-mask.png",
+        "drawing.svg": "strokes.svg",
+        "render.png": "strokes-preview.png"
+      }
+    },
+    {
+      "case": "K2",
+      "source": "FP-14",
+      "mode": "full",
+      "subject": "DRUID",
+      "variant": "basic",
+      "mapping": {
+        "original.png": "original.png",
+        "mask.png": "ink-mask.png",
+        "drawing.svg": "strokes.svg",
+        "render.png": "strokes-preview.png"
+      }
+    }
+  ],
+  "G06": [
+    {
+      "case": "K1",
+      "source": "FP-14",
+      "mode": "full",
+      "subject": "DRUID",
+      "variant": "basic",
+      "mapping": {
+        "original.png": "original.png",
+        "mask.png": "ink-mask.png",
+        "drawing.svg": "strokes.svg",
+        "render.png": "strokes-preview.png"
+      }
+    },
+    {
+      "case": "K2",
+      "source": "FP-14",
+      "mode": "original",
+      "subject": "DRUID",
+      "variant": "basic",
+      "mapping": {
+        "original.png": "original.png"
+      }
+    },
+    {
+      "case": "K3",
+      "source": "FP-14",
+      "mode": "none",
+      "subject": "DRUID",
+      "variant": "basic",
+      "mapping": {}
+    }
+  ],
+  "G07": [
+    {
+      "case": "K1",
+      "source": "FP-14",
+      "mode": "full",
+      "subject": "DRUID",
+      "variant": "basic",
+      "mapping": {
+        "original.png": "original.png",
+        "mask.png": "ink-mask.png",
+        "drawing.svg": "strokes.svg",
+        "render.png": "strokes-preview.png"
+      }
+    }
+  ],
+  "G08": [
+    {
+      "case": "K1",
+      "source": "FP-14",
+      "mode": "full",
+      "subject": "DRUID",
+      "variant": "basic",
+      "mapping": {
+        "original.png": "original.png",
+        "mask.png": "ink-mask.png",
+        "drawing.svg": "strokes.svg",
+        "render.png": "strokes-preview.png"
+      }
+    },
+    {
+      "case": "K2",
+      "source": "FP-15",
+      "mode": "full",
+      "subject": "DRUID",
+      "variant": "basic",
+      "mapping": {
+        "original.png": "original.png",
+        "mask.png": "ink-mask.png",
+        "drawing.svg": "strokes.svg",
+        "render.png": "strokes-preview.png"
+      }
+    }
+  ]
+}

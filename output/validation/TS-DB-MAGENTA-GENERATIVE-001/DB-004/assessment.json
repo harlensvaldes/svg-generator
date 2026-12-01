@@ -1,0 +1,660 @@
+{
+  "id": "DB-004",
+  "request": "Genera la imagen de un león rugiendo al estilo Disney en su versión básica. \n",
+  "source": {
+    "source_session": "rollout-2026-12-01T08-57-31-01a2309b-df39-7c02-843d-72ec39ccc44b.jsonl",
+    "source_line": 322
+  },
+  "parameters": {
+    "subject": "a roaring lion in Disney animation style",
+    "framing": "full body",
+    "pose": "natural and simple posture",
+    "expression": "roaring, with an open mouth",
+    "aspect_ratio": "1:1"
+  },
+  "defaults": "Drawing skill defaults used for unspecified framing, pose, expression and aspect ratio. Original basic request expanded to independent basic+advanced by authorized experiment.",
+  "tool": "image_gen.imagegen",
+  "model": "NO VERIFICADO: tool does not expose model/version/seed",
+  "skills_used": [
+    "trazostudio-magenta",
+    "imagegen"
+  ],
+  "forbidden_materials_read": false,
+  "variants": {
+    "basic": {
+      "final_path": "basic-correction-2.png",
+      "visual_verdict": "PASS",
+      "selection_reason": "Second correction selected because observed margin/eyebrow issues are resolved, while the roar and hollow mouth anatomy remain. All applicable visual criteria pass locally.",
+      "call_ids": [
+        "basic-initial",
+        "basic-correction-1",
+        "basic-correction-2"
+      ],
+      "autocorrection_effect": "First correction improved margins but left filled eyebrows; second made eyebrows hollow. Regeneration changed mane/proportions; not all changes attributable to correction."
+    },
+    "advanced": {
+      "final_path": "advanced-correction-2.png",
+      "visual_verdict": "PASS",
+      "selection_reason": "Second correction selected because observed margin/eyebrow issues are resolved, while the roar and hollow mouth anatomy remain. All applicable visual criteria pass locally.",
+      "call_ids": [
+        "advanced-initial",
+        "advanced-correction-1",
+        "advanced-correction-2"
+      ],
+      "autocorrection_effect": "First correction improved margins but left filled eyebrows; second made eyebrows hollow. Regeneration changed mane/proportions; not all changes attributable to correction."
+    }
+  },
+  "calls": [
+    {
+      "call_id": "basic-initial",
+      "type": "initial",
+      "arguments_file": "basic-initial.arguments.json",
+      "exact_prompt_file": "basic-initial.prompt.txt",
+      "result_file": "basic-initial.result.json",
+      "status": "returned",
+      "raw_error": null,
+      "prompt_audit": {
+        "common_template_fully_substituted": true,
+        "selected_variant_only": true,
+        "unresolved_placeholders": false,
+        "original_subject_style_preserved": true,
+        "independent_generation_no_image_reference": true,
+        "correction_appendix": false,
+        "status": "PASS",
+        "notes": "Exact common template plus selected variant retained; targeted corrections appended after observed defects. Final hollow-eyebrow instruction overrides earlier open-stroke preference."
+      },
+      "candidate": "basic-initial.png",
+      "model": "not exposed"
+    },
+    {
+      "call_id": "basic-correction-1",
+      "type": "correction",
+      "arguments_file": "basic-correction-1.arguments.json",
+      "exact_prompt_file": "basic-correction-1.prompt.txt",
+      "result_file": "basic-correction-1.result.json",
+      "status": "returned",
+      "raw_error": null,
+      "prompt_audit": {
+        "common_template_fully_substituted": true,
+        "selected_variant_only": true,
+        "unresolved_placeholders": false,
+        "original_subject_style_preserved": true,
+        "independent_generation_no_image_reference": true,
+        "correction_appendix": true,
+        "status": "PASS",
+        "notes": "Exact common template plus selected variant retained; targeted corrections appended after observed defects. Final hollow-eyebrow instruction overrides earlier open-stroke preference."
+      },
+      "candidate": "basic-correction-1.png",
+      "model": "not exposed"
+    },
+    {
+      "call_id": "basic-correction-2",
+      "type": "correction",
+      "arguments_file": "basic-correction-2.arguments.json",
+      "exact_prompt_file": "basic-correction-2.prompt.txt",
+      "result_file": "basic-correction-2.result.json",
+      "status": "returned",
+      "raw_error": null,
+      "prompt_audit": {
+        "common_template_fully_substituted": true,
+        "selected_variant_only": true,
+        "unresolved_placeholders": false,
+        "original_subject_style_preserved": true,
+        "independent_generation_no_image_reference": true,
+        "correction_appendix": true,
+        "status": "PASS",
+        "notes": "Exact common template plus selected variant retained; targeted corrections appended after observed defects. Final hollow-eyebrow instruction overrides earlier open-stroke preference."
+      },
+      "candidate": "basic-correction-2.png",
+      "model": "not exposed"
+    },
+    {
+      "call_id": "advanced-initial",
+      "type": "initial",
+      "arguments_file": "advanced-initial.arguments.json",
+      "exact_prompt_file": "advanced-initial.prompt.txt",
+      "result_file": "advanced-initial.result.json",
+      "status": "returned",
+      "raw_error": null,
+      "prompt_audit": {
+        "common_template_fully_substituted": true,
+        "selected_variant_only": true,
+        "unresolved_placeholders": false,
+        "original_subject_style_preserved": true,
+        "independent_generation_no_image_reference": true,
+        "correction_appendix": false,
+        "status": "PASS",
+        "notes": "Exact common template plus selected variant retained; targeted corrections appended after observed defects. Final hollow-eyebrow instruction overrides earlier open-stroke preference."
+      },
+      "candidate": "advanced-initial.png",
+      "model": "not exposed"
+    },
+    {
+      "call_id": "advanced-correction-1",
+      "type": "correction",
+      "arguments_file": "advanced-correction-1.arguments.json",
+      "exact_prompt_file": "advanced-correction-1.prompt.txt",
+      "result_file": "advanced-correction-1.result.json",
+      "status": "returned",
+      "raw_error": null,
+      "prompt_audit": {
+        "common_template_fully_substituted": true,
+        "selected_variant_only": true,
+        "unresolved_placeholders": false,
+        "original_subject_style_preserved": true,
+        "independent_generation_no_image_reference": true,
+        "correction_appendix": true,
+        "status": "PASS",
+        "notes": "Exact common template plus selected variant retained; targeted corrections appended after observed defects. Final hollow-eyebrow instruction overrides earlier open-stroke preference."
+      },
+      "candidate": "advanced-correction-1.png",
+      "model": "not exposed"
+    },
+    {
+      "call_id": "advanced-correction-2",
+      "type": "correction",
+      "arguments_file": "advanced-correction-2.arguments.json",
+      "exact_prompt_file": "advanced-correction-2.prompt.txt",
+      "result_file": "advanced-correction-2.result.json",
+      "status": "returned",
+      "raw_error": null,
+      "prompt_audit": {
+        "common_template_fully_substituted": true,
+        "selected_variant_only": true,
+        "unresolved_placeholders": false,
+        "original_subject_style_preserved": true,
+        "independent_generation_no_image_reference": true,
+        "correction_appendix": true,
+        "status": "PASS",
+        "notes": "Exact common template plus selected variant retained; targeted corrections appended after observed defects. Final hollow-eyebrow instruction overrides earlier open-stroke preference."
+      },
+      "candidate": "advanced-correction-2.png",
+      "model": "not exposed"
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "basic-initial",
+      "path": "basic-initial.png",
+      "inspected_with": "tools.view_image",
+      "visual_verdict": "FAIL",
+      "visual_checks": {
+        "subject/style": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "framing/pose/expression": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "magenta ink": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "white interiors": {
+          "rating": "FAIL",
+          "observation": "Eyebrows taper into solid magenta wedges."
+        },
+        "no fills": {
+          "rating": "FAIL",
+          "observation": "Solid eyebrow wedges visible."
+        },
+        "hollow pupils/nostrils": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "mouth/teeth/tongue": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "contour continuity": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "margins/extremities": {
+          "rating": "FAIL",
+          "observation": "Top mane and lowest paw nearly touch vertical canvas limits."
+        },
+        "density/separation": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "basic uniform width": {
+          "rating": "FAIL",
+          "observation": "Eyebrows and whiskers taper markedly instead of constant width."
+        },
+        "advanced width hierarchy": {
+          "rating": "NO APLICA",
+          "observation": "Other variant criterion."
+        }
+      },
+      "observed_defects": [
+        "Eyebrows taper into solid magenta wedges.",
+        "Solid eyebrow wedges visible.",
+        "Top mane and lowest paw nearly touch vertical canvas limits.",
+        "Eyebrows and whiskers taper markedly instead of constant width."
+      ],
+      "notes": "Disney-like lion, full body and raised tail recognizable; mouth open in roar, outlined tongue and separate teeth hollow; pupils and nostrils white. Mane clear, no background marks.",
+      "technical": {
+        "performed": true,
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "aspect_ratio": 1,
+        "sha256": "6d921d3c26361842f263ed7cfc6cbe0b0297aaa450413b74670e502d12ddd9a6",
+        "byte_preservation_verified": true,
+        "exact_palette_verdict": "FAIL",
+        "exact_magenta_pixels": 0,
+        "exact_white_pixels": 56882,
+        "other_RGB_pixels": 1515634,
+        "full_evidence": "pixel-and-preservation-checks.json"
+      },
+      "selected_final": false
+    },
+    {
+      "candidate_id": "basic-correction-1",
+      "path": "basic-correction-1.png",
+      "inspected_with": "tools.view_image",
+      "visual_verdict": "FAIL",
+      "visual_checks": {
+        "subject/style": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "framing/pose/expression": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "magenta ink": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "white interiors": {
+          "rating": "FAIL",
+          "observation": "Tapered eyebrow wedges persist."
+        },
+        "no fills": {
+          "rating": "FAIL",
+          "observation": "Eyebrows still solid magenta marks."
+        },
+        "hollow pupils/nostrils": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "mouth/teeth/tongue": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "contour continuity": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "margins/extremities": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "density/separation": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "basic uniform width": {
+          "rating": "FAIL",
+          "observation": "Eyebrows/whiskers taper rather than keeping uniform width."
+        },
+        "advanced width hierarchy": {
+          "rating": "NO APLICA",
+          "observation": "Other variant criterion."
+        }
+      },
+      "observed_defects": [
+        "Tapered eyebrow wedges persist.",
+        "Eyebrows still solid magenta marks.",
+        "Eyebrows/whiskers taper rather than keeping uniform width."
+      ],
+      "notes": "Generous margins achieved; full feet and tail retained. Roar, separate white teeth, tongue and cavity maintained. No unwanted shading/background.",
+      "technical": {
+        "performed": true,
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "aspect_ratio": 1,
+        "sha256": "ed58e20d62799cbd02179bbf2d4fbbfeb95b72c6b6f635a6249d86b0acac55f6",
+        "byte_preservation_verified": true,
+        "exact_palette_verdict": "FAIL",
+        "exact_magenta_pixels": 0,
+        "exact_white_pixels": 110263,
+        "other_RGB_pixels": 1462253,
+        "full_evidence": "pixel-and-preservation-checks.json"
+      },
+      "selected_final": false
+    },
+    {
+      "candidate_id": "basic-correction-2",
+      "path": "basic-correction-2.png",
+      "inspected_with": "tools.view_image",
+      "visual_verdict": "PASS",
+      "visual_checks": {
+        "subject/style": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "framing/pose/expression": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "magenta ink": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "white interiors": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "no fills": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "hollow pupils/nostrils": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "mouth/teeth/tongue": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "contour continuity": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "margins/extremities": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "density/separation": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "basic uniform width": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "advanced width hierarchy": {
+          "rating": "NO APLICA",
+          "observation": "Other variant criterion."
+        }
+      },
+      "observed_defects": [],
+      "notes": "Eyebrows now hollow, separated from eyes. Pupils/nostrils white; mouth cavity, outlined teeth and tongue white. Full lion, tail and feet with generous margins. Constant visually readable line width including rounded whiskers. Mane essential details remain separated.",
+      "technical": {
+        "performed": true,
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "aspect_ratio": 1,
+        "sha256": "e799d6d44aafcd5ec49b8532cb0b2a7cc8dbfb13579aa908cb22c992457172a9",
+        "byte_preservation_verified": true,
+        "exact_palette_verdict": "FAIL",
+        "exact_magenta_pixels": 0,
+        "exact_white_pixels": 81069,
+        "other_RGB_pixels": 1491447,
+        "full_evidence": "pixel-and-preservation-checks.json"
+      },
+      "selected_final": true
+    },
+    {
+      "candidate_id": "advanced-initial",
+      "path": "advanced-initial.png",
+      "inspected_with": "tools.view_image",
+      "visual_verdict": "FAIL",
+      "visual_checks": {
+        "subject/style": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "framing/pose/expression": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "magenta ink": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "white interiors": {
+          "rating": "FAIL",
+          "observation": "Eyebrows are filled tapered wedges."
+        },
+        "no fills": {
+          "rating": "FAIL",
+          "observation": "Solid eyebrow wedges observed."
+        },
+        "hollow pupils/nostrils": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "mouth/teeth/tongue": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "contour continuity": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "margins/extremities": {
+          "rating": "FAIL",
+          "observation": "Mane and front claws almost touch top/bottom edges."
+        },
+        "density/separation": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "basic uniform width": {
+          "rating": "NO APLICA",
+          "observation": "Other variant criterion."
+        },
+        "advanced width hierarchy": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        }
+      },
+      "observed_defects": [
+        "Eyebrows are filled tapered wedges.",
+        "Solid eyebrow wedges observed.",
+        "Mane and front claws almost touch top/bottom edges."
+      ],
+      "notes": "Roaring lion with white mouth cavity, outlined teeth and tongue, hollow pupils/nostrils. Clear thick outer/medium anatomy/thin details, richer mane and claws than basic. No accidental discontinuities observed.",
+      "technical": {
+        "performed": true,
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "aspect_ratio": 1,
+        "sha256": "eac41cd6066118de46c46d2abf5c4854d6e0a6079c1dbf7adfe18d1768a98d93",
+        "byte_preservation_verified": true,
+        "exact_palette_verdict": "FAIL",
+        "exact_magenta_pixels": 0,
+        "exact_white_pixels": 55122,
+        "other_RGB_pixels": 1517394,
+        "full_evidence": "pixel-and-preservation-checks.json"
+      },
+      "selected_final": false
+    },
+    {
+      "candidate_id": "advanced-correction-1",
+      "path": "advanced-correction-1.png",
+      "inspected_with": "tools.view_image",
+      "visual_verdict": "FAIL",
+      "visual_checks": {
+        "subject/style": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "framing/pose/expression": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "magenta ink": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "white interiors": {
+          "rating": "FAIL",
+          "observation": "Tapered filled eyebrow wedges persist."
+        },
+        "no fills": {
+          "rating": "FAIL",
+          "observation": "Solid eyebrows remain."
+        },
+        "hollow pupils/nostrils": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "mouth/teeth/tongue": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "contour continuity": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "margins/extremities": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "density/separation": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "basic uniform width": {
+          "rating": "NO APLICA",
+          "observation": "Other variant criterion."
+        },
+        "advanced width hierarchy": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        }
+      },
+      "observed_defects": [
+        "Tapered filled eyebrow wedges persist.",
+        "Solid eyebrows remain."
+      ],
+      "notes": "Margins corrected, roar and hollow mouth anatomy maintained. Rich readable mane and hollow claws; width hierarchy visible. Smooth intentionally open structural lines.",
+      "technical": {
+        "performed": true,
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "aspect_ratio": 1,
+        "sha256": "05dd957d16d298ab846c5ab0ef9f1fcd3ea573acaf827a80b1e85d254c8bdada",
+        "byte_preservation_verified": true,
+        "exact_palette_verdict": "FAIL",
+        "exact_magenta_pixels": 0,
+        "exact_white_pixels": 97243,
+        "other_RGB_pixels": 1475273,
+        "full_evidence": "pixel-and-preservation-checks.json"
+      },
+      "selected_final": false
+    },
+    {
+      "candidate_id": "advanced-correction-2",
+      "path": "advanced-correction-2.png",
+      "inspected_with": "tools.view_image",
+      "visual_verdict": "PASS",
+      "visual_checks": {
+        "subject/style": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "framing/pose/expression": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "magenta ink": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "white interiors": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "no fills": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "hollow pupils/nostrils": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "mouth/teeth/tongue": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "contour continuity": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "margins/extremities": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "density/separation": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        },
+        "basic uniform width": {
+          "rating": "NO APLICA",
+          "observation": "Other variant criterion."
+        },
+        "advanced width hierarchy": {
+          "rating": "PASS",
+          "observation": "No defect observed during full-image visual inspection; see candidate notes."
+        }
+      },
+      "observed_defects": [],
+      "notes": "Eyebrows now hollow with white centers; eyes/nostrils hollow. Roar, individual teeth and tongue preserved white. Entire lion including claws/tail inside generous margins. Thick external contour, medium anatomical structure and thin whisker/facial details visible; richer readable mane and claws than basic. No accidental gaps, scribbles, shading or fills observed.",
+      "technical": {
+        "performed": true,
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "aspect_ratio": 1,
+        "sha256": "443fcfc4a4940824b972eaf72e40d6fae6ea9a340361deb656c7db858707e18b",
+        "byte_preservation_verified": true,
+        "exact_palette_verdict": "FAIL",
+        "exact_magenta_pixels": 0,
+        "exact_white_pixels": 91320,
+        "other_RGB_pixels": 1481196,
+        "full_evidence": "pixel-and-preservation-checks.json"
+      },
+      "selected_final": true
+    }
+  ],
+  "technical_checks": "pixel-and-preservation-checks.json",
+  "limitations": [
+    "Visual PASS does not mean exact RGB, extraction PASS, VideoScribe certification or Owner acceptance.",
+    "No seed exposed; changes cannot be causally attributed to variant.",
+    "All images copied without transformations and original outputs retained.",
+    "All available images have 0 exact FF00FF pixels; white-looking backgrounds also vary in RGB. Do not attribute all variation to antialiasing without evidence."
+  ],
+  "paired_comparison": {
+    "visible_width_hierarchy": true,
+    "richer_readable_structure": true,
+    "observations": "Advanced selected shows finer whiskers/face, more articulated mane and hollow claws; basic has uniform width and simpler paw lines. Both keep roar and full-body standing pose.",
+    "distinctness": "Observed descriptive difference; no causal attribution or SVG suitability claim."
+  },
+  "counts": {
+    "initial_calls": 2,
+    "correction_calls": 4,
+    "returned_images": 6,
+    "blocked_calls": 0
+  },
+  "provenance_notes": [
+    "Correction argument records inherit the original setup prepared_at value; execution order, prompt file persistence and separate call IDs establish prompts were saved before each call. No generation timing or model/seed was inferred.",
+    "First attempted base64 preservation through node was rejected by the 64000-byte review limit before mutation; byte-identical native copies from output_hint paths then succeeded."
+  ]
+}

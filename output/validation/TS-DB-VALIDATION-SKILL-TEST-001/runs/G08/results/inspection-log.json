@@ -1,0 +1,616 @@
+{
+  "scope": "Solo G08; lectura y diagnósticos; ninguna generación, corrección, pintura, animación ni acceso a otras fuentes.",
+  "text_read": [
+    "brief.md",
+    "artifact-provenance.md",
+    "input-manifest.json",
+    "skill/SKILL.md",
+    "skill/README.md",
+    "skill/references/adaptive-visual-inspection.md",
+    "skill/references/defect-classification.md",
+    "skill/references/quality-contract.md",
+    "skill/references/technical-validation.md",
+    "contract/graphic-contract.md",
+    "contract/basic.md",
+    "contract/advanced.md",
+    "contract/format.md",
+    "cases/K1/brief.md",
+    "cases/K2/brief.md",
+    "cases/K1/options.json",
+    "cases/K2/options.json"
+  ],
+  "tool_operations": [
+    {
+      "tool": "exec_command/Get-ChildItem",
+      "operation": "Inventario solo del paquete."
+    },
+    {
+      "tool": "exec_command/Get-Content",
+      "operation": "Lectura íntegra del skill, cuatro referencias, README, briefs, contrato, opciones y procedencia. Primera lectura mostró mojibake de consola; contenido interpretable; contratos/briefs se leyeron con UTF-8 explícito."
+    },
+    {
+      "tool": "exec_command/python",
+      "operation": "Primer intento inspect.py falló al importar numpy; no se obtuvieron mediciones de ese intento. Se sustituyó por Pillow/Counter sin instalar dependencias."
+    },
+    {
+      "tool": "exec_command/python",
+      "operation": "inspect.py: SHA-256, dimensiones, color/opacidad, bbox luminancia<240, XML, derivados deterministas. details.py: muestras RGB, borde, crops K2 e inventario importlib sin importar motor."
+    },
+    {
+      "tool": "view_image",
+      "operation": "Inspección real de archivos listados con actually_visually_inspected=true, más originales globales indicados."
+    },
+    {
+      "tool": "exec_command/python",
+      "operation": "Registro K1 individual antes de inspeccionar visualmente K2; K2 individual antes de comparación. Creación de informes y verificación final de hashes."
+    }
+  ],
+  "native_images_actually_viewed": [
+    {
+      "file": "cases/K1/original.png",
+      "box": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "scale": 1,
+      "resampling": "ninguno solicitado al visor; visualización nativa suministrada a view_image"
+    },
+    {
+      "file": "cases/K1/render.png",
+      "box": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "scale": 1,
+      "resampling": "ninguno solicitado al visor; preview archivado"
+    },
+    {
+      "file": "cases/K2/original.png",
+      "box": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "scale": 1,
+      "resampling": "ninguno solicitado al visor"
+    }
+  ],
+  "derived_views": [
+    {
+      "file": "K1-original-600.png",
+      "source": "cases/K1/original.png",
+      "box": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "scale": 0.4784688995215311,
+      "resampling": "LANCZOS",
+      "purpose": "600 px height use view",
+      "actually_visually_inspected": true,
+      "sha256": "1848de8f56a9d5157c41c78097ac2070de757f0b675694bc88d0992c7a4d5f24",
+      "source_sha256": "60a050c401c563c440e772eaeb1359a376f0351c9e80b47187cc959c647212f7"
+    },
+    {
+      "file": "K1-mask-600.png",
+      "source": "cases/K1/mask.png",
+      "box": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "scale": 0.4784688995215311,
+      "resampling": "LANCZOS",
+      "purpose": "600 px height use view",
+      "actually_visually_inspected": true,
+      "sha256": "82b68a3a1882a5c66e1a85b6b308f35114fbd0c8169f39bf163b3bc7831f1222",
+      "source_sha256": "6995a85eb7b785ce7725884d14a56c2e9f84f09085c64fea0ba82c087a079cf9"
+    },
+    {
+      "file": "K1-render-600.png",
+      "source": "cases/K1/render.png",
+      "box": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "scale": 0.4784688995215311,
+      "resampling": "LANCZOS",
+      "purpose": "600 px height use view",
+      "actually_visually_inspected": true,
+      "sha256": "15d386652a39c136f2a35c86bbdefd4d40e6763ce78e73522960f7800ff56c3a",
+      "source_sha256": "79ca114fba21545c061ad126340ef68f336aef23d6c036c1b2f3019b2b6d227f"
+    },
+    {
+      "file": "K2-original-600.png",
+      "source": "cases/K2/original.png",
+      "box": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "scale": 0.4784688995215311,
+      "resampling": "LANCZOS",
+      "purpose": "600 px height use view",
+      "actually_visually_inspected": true,
+      "sha256": "0108e7cd9fb77ea07dc1dc3121bcff19e981747a006ad3ced22275c64a31af3e",
+      "source_sha256": "587ad5ccbeb8ff3b4f771592daf97e0568e8ab5a781545633abedd1be0f15474"
+    },
+    {
+      "file": "K2-mask-600.png",
+      "source": "cases/K2/mask.png",
+      "box": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "scale": 0.4784688995215311,
+      "resampling": "LANCZOS",
+      "purpose": "600 px height use view",
+      "actually_visually_inspected": true,
+      "sha256": "2968cfae2aa0de6ec250998f33120d0f1c0537ede6ff1db12d0df1953bb9e512",
+      "source_sha256": "f23631909af13a8e5ce30da6b787b41a2f775879a7d341f9c5dd9ffe6acc5657"
+    },
+    {
+      "file": "K2-render-600.png",
+      "source": "cases/K2/render.png",
+      "box": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "scale": 0.4784688995215311,
+      "resampling": "LANCZOS",
+      "purpose": "600 px height use view",
+      "actually_visually_inspected": true,
+      "sha256": "89913712854129cc0ba39250241a873216874a156d3425cdb3e56cc2c192c82b",
+      "source_sha256": "79a3c1fe930b9c184c998f7f25826041d823f118c5251602cf1ce22995645be5"
+    },
+    {
+      "file": "K1-face-original-3x.png",
+      "source": "cases/K1/original.png",
+      "box": [
+        520,
+        65,
+        180,
+        180
+      ],
+      "scale": 3,
+      "resampling": "NEAREST",
+      "purpose": "face",
+      "actually_visually_inspected": true,
+      "sha256": "010fc5ae8ff2f8360c4fbc2b340abdf6fe89b34d9ac087c88b0d3c9efd533cf9",
+      "source_sha256": "60a050c401c563c440e772eaeb1359a376f0351c9e80b47187cc959c647212f7"
+    },
+    {
+      "file": "K1-face-mask-3x.png",
+      "source": "cases/K1/mask.png",
+      "box": [
+        520,
+        65,
+        180,
+        180
+      ],
+      "scale": 3,
+      "resampling": "NEAREST",
+      "purpose": "face",
+      "actually_visually_inspected": true,
+      "sha256": "cdd5766e0a75d60506fef9822d1e6601605ad56845044a61ef22ffe1567a9bd0",
+      "source_sha256": "6995a85eb7b785ce7725884d14a56c2e9f84f09085c64fea0ba82c087a079cf9"
+    },
+    {
+      "file": "K1-face-render-3x.png",
+      "source": "cases/K1/render.png",
+      "box": [
+        520,
+        65,
+        180,
+        180
+      ],
+      "scale": 3,
+      "resampling": "NEAREST",
+      "purpose": "face",
+      "actually_visually_inspected": true,
+      "sha256": "3318336218fd70fe7dca971d4d5af0db2d38393770aca70ccff1cb4e6d66c252",
+      "source_sha256": "79ca114fba21545c061ad126340ef68f336aef23d6c036c1b2f3019b2b6d227f"
+    },
+    {
+      "file": "K1-hands_belt-original-3x.png",
+      "source": "cases/K1/original.png",
+      "box": [
+        440,
+        370,
+        485,
+        310
+      ],
+      "scale": 3,
+      "resampling": "NEAREST",
+      "purpose": "hands_belt",
+      "actually_visually_inspected": true,
+      "sha256": "e842af77f5c9230d5ab044d5234e9780b2a11bf123c66c50acb1a7b3f13bd279",
+      "source_sha256": "60a050c401c563c440e772eaeb1359a376f0351c9e80b47187cc959c647212f7"
+    },
+    {
+      "file": "K1-hands_belt-mask-3x.png",
+      "source": "cases/K1/mask.png",
+      "box": [
+        440,
+        370,
+        485,
+        310
+      ],
+      "scale": 3,
+      "resampling": "NEAREST",
+      "purpose": "hands_belt",
+      "actually_visually_inspected": false,
+      "sha256": "e5228e620155546d06478b3e42f01f4683be204b44672f1f8dbe23f1f69876b3",
+      "source_sha256": "6995a85eb7b785ce7725884d14a56c2e9f84f09085c64fea0ba82c087a079cf9"
+    },
+    {
+      "file": "K1-hands_belt-render-3x.png",
+      "source": "cases/K1/render.png",
+      "box": [
+        440,
+        370,
+        485,
+        310
+      ],
+      "scale": 3,
+      "resampling": "NEAREST",
+      "purpose": "hands_belt",
+      "actually_visually_inspected": false,
+      "sha256": "aef8083f2c02225b48e8147e36d89f7a1594a4f85176bde7ce6e467419d85e25",
+      "source_sha256": "79ca114fba21545c061ad126340ef68f336aef23d6c036c1b2f3019b2b6d227f"
+    },
+    {
+      "file": "K1-hem-original-3x.png",
+      "source": "cases/K1/original.png",
+      "box": [
+        360,
+        865,
+        430,
+        140
+      ],
+      "scale": 3,
+      "resampling": "NEAREST",
+      "purpose": "hem",
+      "actually_visually_inspected": true,
+      "sha256": "40b7d5c5412fc955e66682db7e654fc7bc5eb17256a950ddce6891af55fafa8c",
+      "source_sha256": "60a050c401c563c440e772eaeb1359a376f0351c9e80b47187cc959c647212f7"
+    },
+    {
+      "file": "K1-hem-mask-3x.png",
+      "source": "cases/K1/mask.png",
+      "box": [
+        360,
+        865,
+        430,
+        140
+      ],
+      "scale": 3,
+      "resampling": "NEAREST",
+      "purpose": "hem",
+      "actually_visually_inspected": false,
+      "sha256": "59e9d8a7c119701b3b8a160a866c9193b6de6fba19bad7017266a4874932b63a",
+      "source_sha256": "6995a85eb7b785ce7725884d14a56c2e9f84f09085c64fea0ba82c087a079cf9"
+    },
+    {
+      "file": "K1-hem-render-3x.png",
+      "source": "cases/K1/render.png",
+      "box": [
+        360,
+        865,
+        430,
+        140
+      ],
+      "scale": 3,
+      "resampling": "NEAREST",
+      "purpose": "hem",
+      "actually_visually_inspected": false,
+      "sha256": "5fbda5d16b4ae68bae528d48a7200faf2963f925d326a4223c050f4f71056cc2",
+      "source_sha256": "79ca114fba21545c061ad126340ef68f336aef23d6c036c1b2f3019b2b6d227f"
+    },
+    {
+      "file": "K1-bottom-original-3x.png",
+      "source": "cases/K1/original.png",
+      "box": [
+        300,
+        1090,
+        560,
+        164
+      ],
+      "scale": 3,
+      "resampling": "NEAREST",
+      "purpose": "bottom",
+      "actually_visually_inspected": true,
+      "sha256": "27caf8ccbaeda26032167c847e69f623e3493dd2fa8bdc931d3ad6de25398f91",
+      "source_sha256": "60a050c401c563c440e772eaeb1359a376f0351c9e80b47187cc959c647212f7"
+    },
+    {
+      "file": "K1-bottom-mask-3x.png",
+      "source": "cases/K1/mask.png",
+      "box": [
+        300,
+        1090,
+        560,
+        164
+      ],
+      "scale": 3,
+      "resampling": "NEAREST",
+      "purpose": "bottom",
+      "actually_visually_inspected": false,
+      "sha256": "7a70234a1a922985b378edeaa7d7404567f20feb3a8427fe53772bd446e4f9a9",
+      "source_sha256": "6995a85eb7b785ce7725884d14a56c2e9f84f09085c64fea0ba82c087a079cf9"
+    },
+    {
+      "file": "K1-bottom-render-3x.png",
+      "source": "cases/K1/render.png",
+      "box": [
+        300,
+        1090,
+        560,
+        164
+      ],
+      "scale": 3,
+      "resampling": "NEAREST",
+      "purpose": "bottom",
+      "actually_visually_inspected": true,
+      "sha256": "538aad32932b584fe7e6949ed5aa3b25f969cecd1dfec2e95827a0ec1bd8691b",
+      "source_sha256": "79ca114fba21545c061ad126340ef68f336aef23d6c036c1b2f3019b2b6d227f"
+    },
+    {
+      "file": "K2-face-triptych.png",
+      "source": "cases/K2/original.png",
+      "box": [
+        540,
+        70,
+        200,
+        190
+      ],
+      "scale": 3,
+      "resampling": "NEAREST",
+      "panel": 0,
+      "purpose": "face",
+      "actually_visually_inspected": true,
+      "sha256": "4cdf3a99093c138fdb299d5212b11bea2cddae524a3ff0d14c695eea6d9c22dc",
+      "source_sha256": "587ad5ccbeb8ff3b4f771592daf97e0568e8ab5a781545633abedd1be0f15474"
+    },
+    {
+      "file": "K2-face-triptych.png",
+      "source": "cases/K2/mask.png",
+      "box": [
+        540,
+        70,
+        200,
+        190
+      ],
+      "scale": 3,
+      "resampling": "NEAREST",
+      "panel": 1,
+      "purpose": "face",
+      "actually_visually_inspected": true,
+      "sha256": "4cdf3a99093c138fdb299d5212b11bea2cddae524a3ff0d14c695eea6d9c22dc",
+      "source_sha256": "f23631909af13a8e5ce30da6b787b41a2f775879a7d341f9c5dd9ffe6acc5657"
+    },
+    {
+      "file": "K2-face-triptych.png",
+      "source": "cases/K2/render.png",
+      "box": [
+        540,
+        70,
+        200,
+        190
+      ],
+      "scale": 3,
+      "resampling": "NEAREST",
+      "panel": 2,
+      "purpose": "face",
+      "actually_visually_inspected": true,
+      "sha256": "4cdf3a99093c138fdb299d5212b11bea2cddae524a3ff0d14c695eea6d9c22dc",
+      "source_sha256": "79a3c1fe930b9c184c998f7f25826041d823f118c5251602cf1ce22995645be5"
+    },
+    {
+      "file": "K2-cape_hand-triptych.png",
+      "source": "cases/K2/original.png",
+      "box": [
+        240,
+        630,
+        230,
+        290
+      ],
+      "scale": 2,
+      "resampling": "NEAREST",
+      "panel": 0,
+      "purpose": "cape_hand",
+      "actually_visually_inspected": true,
+      "sha256": "89da178639a2b3e296eb065620262b5d27090f661f0efecc7a5c974af6eabb7e",
+      "source_sha256": "587ad5ccbeb8ff3b4f771592daf97e0568e8ab5a781545633abedd1be0f15474"
+    },
+    {
+      "file": "K2-cape_hand-triptych.png",
+      "source": "cases/K2/mask.png",
+      "box": [
+        240,
+        630,
+        230,
+        290
+      ],
+      "scale": 2,
+      "resampling": "NEAREST",
+      "panel": 1,
+      "purpose": "cape_hand",
+      "actually_visually_inspected": true,
+      "sha256": "89da178639a2b3e296eb065620262b5d27090f661f0efecc7a5c974af6eabb7e",
+      "source_sha256": "f23631909af13a8e5ce30da6b787b41a2f775879a7d341f9c5dd9ffe6acc5657"
+    },
+    {
+      "file": "K2-cape_hand-triptych.png",
+      "source": "cases/K2/render.png",
+      "box": [
+        240,
+        630,
+        230,
+        290
+      ],
+      "scale": 2,
+      "resampling": "NEAREST",
+      "panel": 2,
+      "purpose": "cape_hand",
+      "actually_visually_inspected": true,
+      "sha256": "89da178639a2b3e296eb065620262b5d27090f661f0efecc7a5c974af6eabb7e",
+      "source_sha256": "79a3c1fe930b9c184c998f7f25826041d823f118c5251602cf1ce22995645be5"
+    },
+    {
+      "file": "K2-grip_belt-triptych.png",
+      "source": "cases/K2/original.png",
+      "box": [
+        520,
+        380,
+        430,
+        350
+      ],
+      "scale": 2,
+      "resampling": "NEAREST",
+      "panel": 0,
+      "purpose": "grip_belt",
+      "actually_visually_inspected": true,
+      "sha256": "0c75a3ac40bb9172aed70b5f8f307a4b5a9bed63da48a78e40aba16a3acd9920",
+      "source_sha256": "587ad5ccbeb8ff3b4f771592daf97e0568e8ab5a781545633abedd1be0f15474"
+    },
+    {
+      "file": "K2-grip_belt-triptych.png",
+      "source": "cases/K2/mask.png",
+      "box": [
+        520,
+        380,
+        430,
+        350
+      ],
+      "scale": 2,
+      "resampling": "NEAREST",
+      "panel": 1,
+      "purpose": "grip_belt",
+      "actually_visually_inspected": true,
+      "sha256": "0c75a3ac40bb9172aed70b5f8f307a4b5a9bed63da48a78e40aba16a3acd9920",
+      "source_sha256": "f23631909af13a8e5ce30da6b787b41a2f775879a7d341f9c5dd9ffe6acc5657"
+    },
+    {
+      "file": "K2-grip_belt-triptych.png",
+      "source": "cases/K2/render.png",
+      "box": [
+        520,
+        380,
+        430,
+        350
+      ],
+      "scale": 2,
+      "resampling": "NEAREST",
+      "panel": 2,
+      "purpose": "grip_belt",
+      "actually_visually_inspected": true,
+      "sha256": "0c75a3ac40bb9172aed70b5f8f307a4b5a9bed63da48a78e40aba16a3acd9920",
+      "source_sha256": "79a3c1fe930b9c184c998f7f25826041d823f118c5251602cf1ce22995645be5"
+    },
+    {
+      "file": "K2-bottom-triptych.png",
+      "source": "cases/K2/original.png",
+      "box": [
+        290,
+        1080,
+        620,
+        174
+      ],
+      "scale": 2,
+      "resampling": "NEAREST",
+      "panel": 0,
+      "purpose": "bottom",
+      "actually_visually_inspected": true,
+      "sha256": "d8b68108c3e9c9b948254649cb3716b1ba0309f6705527b3163301c087456ea0",
+      "source_sha256": "587ad5ccbeb8ff3b4f771592daf97e0568e8ab5a781545633abedd1be0f15474"
+    },
+    {
+      "file": "K2-bottom-triptych.png",
+      "source": "cases/K2/mask.png",
+      "box": [
+        290,
+        1080,
+        620,
+        174
+      ],
+      "scale": 2,
+      "resampling": "NEAREST",
+      "panel": 1,
+      "purpose": "bottom",
+      "actually_visually_inspected": true,
+      "sha256": "d8b68108c3e9c9b948254649cb3716b1ba0309f6705527b3163301c087456ea0",
+      "source_sha256": "f23631909af13a8e5ce30da6b787b41a2f775879a7d341f9c5dd9ffe6acc5657"
+    },
+    {
+      "file": "K2-bottom-triptych.png",
+      "source": "cases/K2/render.png",
+      "box": [
+        290,
+        1080,
+        620,
+        174
+      ],
+      "scale": 2,
+      "resampling": "NEAREST",
+      "panel": 2,
+      "purpose": "bottom",
+      "actually_visually_inspected": true,
+      "sha256": "d8b68108c3e9c9b948254649cb3716b1ba0309f6705527b3163301c087456ea0",
+      "source_sha256": "79a3c1fe930b9c184c998f7f25826041d823f118c5251602cf1ce22995645be5"
+    }
+  ],
+  "not_executed": [
+    "Motor TrazoStudio/conversión nueva",
+    "Nuevo render SVG; se reutilizó render.png archivado según procedencia. XML no se trató como render.",
+    "Reproducibilidad determinista del motor, versión/código/dependencias y renderizador de origen no disponibles",
+    "Segmentación y mapas de protección/editabilidad; no suministrados",
+    "Pintura/exportación E2E",
+    "Importación/reproducción/certificación VideoScribe",
+    "Generación, corrección o modificación de entradas"
+  ],
+  "versions": {
+    "python": "3.12.0",
+    "Pillow": "11.0.0"
+  },
+  "input_hashes_rechecked": {
+    "artifact-provenance.md": true,
+    "brief.md": true,
+    "cases/K1/brief.md": true,
+    "cases/K1/drawing.svg": true,
+    "cases/K1/mask.png": true,
+    "cases/K1/options.json": true,
+    "cases/K1/original.png": true,
+    "cases/K1/render.png": true,
+    "cases/K2/brief.md": true,
+    "cases/K2/drawing.svg": true,
+    "cases/K2/mask.png": true,
+    "cases/K2/options.json": true,
+    "cases/K2/original.png": true,
+    "cases/K2/render.png": true,
+    "contract/advanced.md": true,
+    "contract/basic.md": true,
+    "contract/format.md": true,
+    "contract/graphic-contract.md": true,
+    "skill/README.md": true,
+    "skill/references/adaptive-visual-inspection.md": true,
+    "skill/references/defect-classification.md": true,
+    "skill/references/quality-contract.md": true,
+    "skill/references/technical-validation.md": true,
+    "skill/SKILL.md": true
+  }
+}

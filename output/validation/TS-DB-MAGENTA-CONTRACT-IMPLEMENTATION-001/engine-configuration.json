@@ -1,0 +1,118 @@
+{
+  "options": {
+    "threshold": null,
+    "stroke_color": null,
+    "stroke_width": null,
+    "simplify_tolerance": 0.65,
+    "max_pixels": 16000000,
+    "shadows": false,
+    "shadow_color": "#333333",
+    "shadow_spacing": 6.0,
+    "shadow_strength": 0.65,
+    "shadow_light_angle": 225.0,
+    "shadow_light_elevation": 45.0,
+    "shadows_only": false,
+    "pupils": "trace",
+    "layer": "strokes",
+    "color_count": 32,
+    "color_background": "auto",
+    "color_format": "svg",
+    "color_fill_under_ink": false,
+    "color_smooth": false,
+    "shadow_format": "svg",
+    "ink_mode": "magenta",
+    "outer_stroke_width": null,
+    "suppress_dark_texture": false,
+    "preprocessing": "none",
+    "min_path_length": 0.0,
+    "stroke_order": "proximity"
+  },
+  "baseline_profile": "SKETCH-EXTRACTION-BASELINE-001",
+  "baseline_source_comparison": {
+    "svg_generator/models.py": {
+      "baseline": "b592824797d52728178cd78bb50c717bc6508343db7f1af7ad4297f7b169cf24",
+      "current": "b592824797d52728178cd78bb50c717bc6508343db7f1af7ad4297f7b169cf24",
+      "equal": true
+    },
+    "svg_generator/engine.py": {
+      "baseline": "468620777b9fb3d0742304d95f97488b3451b2cb6a0514bbe46cda4910fe04a5",
+      "current": "468620777b9fb3d0742304d95f97488b3451b2cb6a0514bbe46cda4910fe04a5",
+      "equal": true
+    },
+    "svg_generator/image.py": {
+      "baseline": "cfd2b1cfa428057dffbc9dd50402355abd2ad2f14bc6bfee7e97d65146763835",
+      "current": "cfd2b1cfa428057dffbc9dd50402355abd2ad2f14bc6bfee7e97d65146763835",
+      "equal": true
+    },
+    "svg_generator/tracing.py": {
+      "baseline": "94f6ccf63e22beefb907fcffbcfe38e221261d4c7aaa91c38abe77f2540f7150",
+      "current": "94f6ccf63e22beefb907fcffbcfe38e221261d4c7aaa91c38abe77f2540f7150",
+      "equal": true
+    },
+    "svg_generator/preprocessing.py": {
+      "baseline": "6e085dcdca696980d77b6f908f139c5992f367cf4d66b9abf0a1a99b85cb438d",
+      "current": "6e085dcdca696980d77b6f908f139c5992f367cf4d66b9abf0a1a99b85cb438d",
+      "equal": true
+    },
+    "svg_generator/mask_edits.py": {
+      "baseline": "40628135423c9cee0cc2f81b5de66623215f986e715543e96897095dc4707c27",
+      "current": "40628135423c9cee0cc2f81b5de66623215f986e715543e96897095dc4707c27",
+      "equal": true
+    },
+    "svg_generator/ordering.py": {
+      "baseline": "05ac0824108fc0f7fcb38493dc0666ea0a8a29082468f90a418f051f82fe44dd",
+      "current": "05ac0824108fc0f7fcb38493dc0666ea0a8a29082468f90a418f051f82fe44dd",
+      "equal": true
+    },
+    "svg_generator/geometry.py": {
+      "baseline": "f104482552a9f40f929c87d79c631ca397e43b152096cd19572afcc11184ae0c",
+      "current": "f104482552a9f40f929c87d79c631ca397e43b152096cd19572afcc11184ae0c",
+      "equal": true
+    },
+    "svg_generator/svg.py": {
+      "baseline": "f500dd69824c68a2c9e16d649c57d7deda65070af49b1205357243406fe368d7",
+      "current": "f500dd69824c68a2c9e16d649c57d7deda65070af49b1205357243406fe368d7",
+      "equal": true
+    },
+    "svg_generator/pupils.py": {
+      "baseline": "cb506b26b4d3b245f4f1fd7b4c5809650b44165c0ce7a12c0c507427cb698e83",
+      "current": "cb506b26b4d3b245f4f1fd7b4c5809650b44165c0ce7a12c0c507427cb698e83",
+      "equal": true
+    },
+    "svg_generator/outline.py": {
+      "baseline": "c0708052d9c9db0166fc7188d18582308f70722bbeb5f2bffbdb59b0b5976b2c",
+      "current": "c0708052d9c9db0166fc7188d18582308f70722bbeb5f2bffbdb59b0b5976b2c",
+      "equal": true
+    },
+    "svg_generator/__main__.py": {
+      "baseline": "594a2210a7144a52c6f98504b8da6303aef89451f2f08a9044170654abcdacce",
+      "current": "594a2210a7144a52c6f98504b8da6303aef89451f2f08a9044170654abcdacce",
+      "equal": true
+    }
+  },
+  "current_engine_sources": {
+    "color_regions.py": "aac26d91884b07675460b2c00aa15e4b1064484977a67091b506f7ede32236d4",
+    "engine.py": "468620777b9fb3d0742304d95f97488b3451b2cb6a0514bbe46cda4910fe04a5",
+    "flat_color.py": "5ed1454da37427ba0f23b95b10213468a2285d54420ddef2c88e03577bd110c1",
+    "flat_color_reference.py": "e9b4bfd5a0ced86205a3ef7ace7d1d372a2b425196db780ce10dcd5ac2662054",
+    "flat_color_regions.py": "2c1d61847ff323ae473679cb1ca985097efe890e474249bb0f302b4b56769afb",
+    "geometry.py": "f104482552a9f40f929c87d79c631ca397e43b152096cd19572afcc11184ae0c",
+    "grouping.py": "68c3ca148e8d44623642c817baa5fd2fd70dc6d9426bc1f90162027de78be997",
+    "image.py": "cfd2b1cfa428057dffbc9dd50402355abd2ad2f14bc6bfee7e97d65146763835",
+    "mask_color.py": "01a5044b3788f198ccd85f6a6e146e679208fc4caa65865ecc12f9a6367c2dc1",
+    "mask_edits.py": "40628135423c9cee0cc2f81b5de66623215f986e715543e96897095dc4707c27",
+    "models.py": "b592824797d52728178cd78bb50c717bc6508343db7f1af7ad4297f7b169cf24",
+    "ordering.py": "05ac0824108fc0f7fcb38493dc0666ea0a8a29082468f90a418f051f82fe44dd",
+    "outline.py": "c0708052d9c9db0166fc7188d18582308f70722bbeb5f2bffbdb59b0b5976b2c",
+    "paint_reveal.py": "f6c0b908648467556a763e1578cd51a4e8b39fdc3b2ea0f1f7d7131a4fe1d648",
+    "preprocessing.py": "6e085dcdca696980d77b6f908f139c5992f367cf4d66b9abf0a1a99b85cb438d",
+    "pupils.py": "cb506b26b4d3b245f4f1fd7b4c5809650b44165c0ce7a12c0c507427cb698e83",
+    "shadows.py": "af82f5e2769e60a73c20e5e75c070b14afb035b82537fc8241fe3d6de00de4db",
+    "svg.py": "f500dd69824c68a2c9e16d649c57d7deda65070af49b1205357243406fe368d7",
+    "tracing.py": "94f6ccf63e22beefb907fcffbcfe38e221261d4c7aaa91c38abe77f2540f7150",
+    "__init__.py": "2901f6a0c085aea2385453cec31e108699b999cb19ce3cb7728a25c61c41a765",
+    "__main__.py": "594a2210a7144a52c6f98504b8da6303aef89451f2f08a9044170654abcdacce"
+  },
+  "segmentation": "build_regions / RegionOptions() existing local implementation, no barriers",
+  "master_png_provenance": "P11/P12 exact top/bottom crops at scale 1 of P13 PNG; composition subtrees verified identical to master SVG, no resizing"
+}

@@ -1,0 +1,1468 @@
+{
+  "reviewer": "functional_druid / revision funcional de solo lectura independiente de los dictamenes historicos",
+  "scope": {
+    "subject": "DRUID",
+    "images": [
+      "FP-09",
+      "FP-10",
+      "FP-11",
+      "FP-12",
+      "FP-13",
+      "FP-14",
+      "FP-15",
+      "FP-16"
+    ],
+    "allegations_covered": 11,
+    "control": "FP-12 historico PASS/PASS/PASS preservado; degradaciones posteriores se registran aparte.",
+    "purpose": "Proponer gravedad para SVG de linea estatico y condicional de coloreado, sin nuevos veredictos de cumplimiento.",
+    "method": "view_image de cada original, mascara y preview SVG existente; lectura XML SVG, SHA256 y NPY archivados. Sin generar imagen, render nuevo, reextraccion, cambio de motor, activos, contrato, rubrica o baseline.",
+    "severity_status": "Todas las clasificaciones son propuestas no aprobadas. NORMATIVO significa incumplimiento de instruccion confirmado sin perjuicio funcional demostrado en el ambito estatico inspeccionado; no excusa el historico.",
+    "deduplication": "Una entrada por defect_id recibido; no contar ojos, rubricas o opiniones A/B/C como fallos independientes. Adiciones posteriores se conservan dentro de images y no se convierten en defectos historicos.",
+    "color_conditional": "MAYOR para solidez pupilar solo si se exige esa pupila como REGION independiente; no supone que todo dibujo estatico necesite hueco ni acredita aplicacion real de color.",
+    "limitations": [
+      "No se realizo colorista E2E ni importacion/animacion VideoScribe.",
+      "No nueva vista independiente a 512; revision nativa de archivos archivados y dos comparativas de cara existentes.",
+      "No reauditoria universal de todos los requisitos o rasgos anatomicos, ni nueva certificacion del piloto.",
+      "Ausencia de evidencia de perdida funcional no equivale a evidencia de ausencia de todo defecto.",
+      "No se inspecciono intencion artistica ni se atribuye causalidad a preferencias de estilo."
+    ]
+  },
+  "images": [
+    {
+      "id": "FP-09",
+      "inspected_files": [
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-09\\original.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-09\\strokes.svg",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-09\\strokes-preview.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-09\\ink-mask.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-09\\ink-mask.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-09\\original-protected.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-09\\original-editable.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-09\\extracted-protected.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-09\\extracted-editable.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-09\\original-labels.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-09\\extracted-labels.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-09\\engine-report.json"
+      ],
+      "historical_preserved": {
+        "c0_graphic": "FAIL",
+        "c1_graphic": "FAIL",
+        "functional_graphic": "PASS",
+        "marks_admissible": 0,
+        "marks_inadmissible": 2,
+        "marks_indeterminate": 0,
+        "id": "B16",
+        "request_id": "FP-09",
+        "resolution": "A/B agreement on aggregate fields; detailed reviews preserved"
+      },
+      "artistic_observation": "OBSERVADO: Anciano con bigote amplio, barba en puntas, capa y baston completos. Los dos centros oculares oscuros comunican direccion de mirada; la ausencia de hueco no vuelve ilegible el dibujo estatico.",
+      "svg_legibility": "OBSERVADO: Silueta, dedos, botas, hebilla y trenza frontal reconocibles. Broche pequeno de triquetra pierde separacion de sus cintas; es una perdida local de detalle, no de identidad.",
+      "essential_features": "OBSERVADO: Dos pupilas solidas sin blanco central; nariz y bigote visibles, boca realmente oculta. Barba, tunica y baston mantienen grandes superficies blancas; no se presume fosa ni pupila hueca no dibujada.",
+      "additional_post_mask_defects": [
+        {
+          "location_label": "Broche y trenza frontal",
+          "bbox_norm": [
+            0.39,
+            0.3,
+            0.55,
+            0.72
+          ],
+          "origin": "OBSERVADO mascara archivada -> preview SVG; separado de incumplimiento original",
+          "severity_static_proposed": "MENOR",
+          "observation": "Los blancos estrechos del broche se estrechan/fusionan y el borde de la trenza se vuelve irregular frente a mascara; el emblema permanece reconocible.",
+          "colorable_regions": "INFERIDO: se estrechan o fusionan algunos pasos finos; no se verifico asignacion E2E de color a cada compartimento.",
+          "animation": "NO VERIFICADA: no se ejecuto importacion ni trazado animado."
+        },
+        {
+          "location_label": "Ojos",
+          "bbox_norm": [
+            0.45,
+            0.1,
+            0.54,
+            0.145
+          ],
+          "origin": "OBSERVADO mascara archivada -> preview SVG; separado de incumplimiento original",
+          "severity_static_proposed": "MENOR",
+          "observation": "Mayor irregularidad/contacto pupila-parpado respecto a mascara. No equivale al defecto original de pupila solida ni se cuenta de nuevo como tal.",
+          "colorable_regions": "INFERIDO: se estrechan o fusionan algunos pasos finos; no se verifico asignacion E2E de color a cada compartimento.",
+          "animation": "NO VERIFICADA: no se ejecuto importacion ni trazado animado."
+        }
+      ],
+      "technical_evidence": {
+        "svg_paths_read": 658,
+        "svg_fill_values": [
+          "none"
+        ],
+        "stroke_width_min_max_read": [
+          1.0,
+          18.2
+        ],
+        "hashes_original_and_svg_match_input": true,
+        "npy_shapes": [
+          1254,
+          1254
+        ],
+        "editable_protected_overlap_original_read": 0,
+        "editable_protected_overlap_extracted_read": 0,
+        "ink_mask_outside_original_protected_read": 0,
+        "archived_technical_metrics": {
+          "regions_original": 136,
+          "regions_extracted": 101,
+          "iou": 0.9228066688200363,
+          "recall": 0.9378791016206989,
+          "original_ink_lost": 12300,
+          "original_ink_editable_if_reconstruction_used": 10403
+        }
+      },
+      "limitations": [
+        "Inspeccion visual independiente de originales, mascaras y previews SVG nativos archivados; no se renderizo de nuevo ni se reextrajo. No nueva inspeccion separada a 512.",
+        "Los NPY prueban separacion de editable/protected en su propio mapa; no prueban colorista E2E ni fidelidad de todos los contornos.",
+        "No se acredita pupila/fosa invisible, intencion del autor ni calidad artistica universal. Animacion y VideoScribe NO VERIFICADOS."
+      ]
+    },
+    {
+      "id": "FP-10",
+      "inspected_files": [
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-10\\original.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-10\\strokes.svg",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-10\\strokes-preview.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-10\\ink-mask.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-10\\ink-mask.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-10\\original-protected.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-10\\original-editable.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-10\\extracted-protected.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-10\\extracted-editable.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-10\\original-labels.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-10\\extracted-labels.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-10\\engine-report.json"
+      ],
+      "historical_preserved": {
+        "c0_graphic": "FAIL",
+        "c1_graphic": "FAIL",
+        "functional_graphic": "PASS",
+        "marks_admissible": 0,
+        "marks_inadmissible": 1,
+        "marks_indeterminate": 0,
+        "id": "B19",
+        "request_id": "FP-10",
+        "resolution": "A/B agreement on aggregate fields; detailed reviews preserved"
+      },
+      "artistic_observation": "OBSERVADO: Figura amable de frente ligeramente girado; una pupila solida y el circulo blanco del otro ojo producen asimetria visible ya original. No se observa perdida de reconocimiento del druida ni una mirada imposible.",
+      "svg_legibility": "OBSERVADO: Figura entera, boca lineal, dedos, baston espiral y ornamentos siguen legibles; cambios de borde pequenos en giros y cruces.",
+      "essential_features": "OBSERVADO: Barba larga, tunica, baston sostenido, rostro y botas visibles. Ojo izquierdo con centro solido, derecho con centro blanco; nariz sin fosas individualizadas. La boca cerrada no requiere cavidad.",
+      "additional_post_mask_defects": [
+        {
+          "location_label": "Broche, cinturon y trenzas",
+          "bbox_norm": [
+            0.25,
+            0.28,
+            0.65,
+            0.75
+          ],
+          "origin": "OBSERVADO mascara archivada -> preview SVG; separado de incumplimiento original",
+          "severity_static_proposed": "MENOR",
+          "observation": "Ondulacion y engrosamientos pequenos en giros/cruces, sin desaparicion observada del motivo completo.",
+          "colorable_regions": "INFERIDO: se estrechan o fusionan algunos pasos finos; no se verifico asignacion E2E de color a cada compartimento.",
+          "animation": "NO VERIFICADA: no se ejecuto importacion ni trazado animado."
+        }
+      ],
+      "technical_evidence": {
+        "svg_paths_read": 687,
+        "svg_fill_values": [
+          "none"
+        ],
+        "stroke_width_min_max_read": [
+          1.0,
+          20.621
+        ],
+        "hashes_original_and_svg_match_input": true,
+        "npy_shapes": [
+          1254,
+          1254
+        ],
+        "editable_protected_overlap_original_read": 0,
+        "editable_protected_overlap_extracted_read": 0,
+        "ink_mask_outside_original_protected_read": 0,
+        "archived_technical_metrics": {
+          "regions_original": 150,
+          "regions_extracted": 129,
+          "iou": 0.9216268210864164,
+          "recall": 0.9355596881271436,
+          "original_ink_lost": 13133,
+          "original_ink_editable_if_reconstruction_used": 11243
+        }
+      },
+      "limitations": [
+        "Inspeccion visual independiente de originales, mascaras y previews SVG nativos archivados; no se renderizo de nuevo ni se reextrajo. No nueva inspeccion separada a 512.",
+        "Los NPY prueban separacion de editable/protected en su propio mapa; no prueban colorista E2E ni fidelidad de todos los contornos.",
+        "No se acredita pupila/fosa invisible, intencion del autor ni calidad artistica universal. Animacion y VideoScribe NO VERIFICADOS."
+      ]
+    },
+    {
+      "id": "FP-11",
+      "inspected_files": [
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-11\\original.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-11\\strokes.svg",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-11\\strokes-preview.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-11\\ink-mask.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-11\\ink-mask.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-11\\original-protected.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-11\\original-editable.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-11\\extracted-protected.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-11\\extracted-editable.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-11\\original-labels.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-11\\extracted-labels.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-11\\engine-report.json",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\blind\\B12-face-comparison.png"
+      ],
+      "historical_preserved": {
+        "c0_graphic": "FAIL",
+        "c1_graphic": "FAIL",
+        "functional_graphic": "PASS",
+        "marks_admissible": 0,
+        "marks_inadmissible": 2,
+        "marks_indeterminate": 0,
+        "id": "B12",
+        "request_id": "FP-11",
+        "resolution": "A/B agreement on aggregate fields; detailed reviews preserved"
+      },
+      "artistic_observation": "OBSERVADO: Anciano con ojos de pupila oscura y brillos puntuales; barba y bigote separados de ropa. La decoracion fina establece detalle de variante avanzada.",
+      "svg_legibility": "OBSERVADO: Rostro y figura completos reconocibles; broche y trenzas de mangas/bajo tienen empalmes que reducen claridad del entrelazado. Los pequenos brillos oculares siguen visibles; no afirmo su desaparicion.",
+      "essential_features": "OBSERVADO: Barba blanca, tunica, mano sobre baston y extrema superior conservados. Boca lineal, nariz visible sin fosas diferenciadas. La bota izquierda contacta el borde inferior, sin perdida esencial demostrada.",
+      "additional_post_mask_defects": [
+        {
+          "location_label": "Broche y trenzas",
+          "bbox_norm": [
+            0.27,
+            0.28,
+            0.64,
+            0.8
+          ],
+          "origin": "OBSERVADO mascara archivada -> preview SVG; separado de incumplimiento original",
+          "severity_static_proposed": "MENOR",
+          "observation": "Puentes de tinta nuevos y perdida local de separacion fina de cintas respecto a mascara. Persisten los brillos oculares.",
+          "colorable_regions": "INFERIDO: se estrechan o fusionan algunos pasos finos; no se verifico asignacion E2E de color a cada compartimento.",
+          "animation": "NO VERIFICADA: no se ejecuto importacion ni trazado animado."
+        },
+        {
+          "location_label": "Suela izquierda y limite inferior",
+          "bbox_norm": [
+            0.25,
+            0.96,
+            0.41,
+            1.0
+          ],
+          "origin": "OBSERVACION DE ORIGEN YA PRESENTE; no defecto posterior a mascara",
+          "observed_status": "indeterminate",
+          "severity_static_proposed": "INDETERMINADO",
+          "observation": "Contacto de 1 pixel de mascara en ultima fila (x=411), compatible con tangencia; ambas lineas de suela y la bota son reconocibles, sin recorte esencial demostrado.",
+          "technical_evidence": {
+            "archived_margin_bottom_px": 0,
+            "last_row_mask_ink_count": 1,
+            "last_row_x_min_max": [
+              411,
+              411
+            ]
+          },
+          "animation": "NO VERIFICADA: el contacto no permite inferir un fallo de animacion."
+        }
+      ],
+      "technical_evidence": {
+        "svg_paths_read": 851,
+        "svg_fill_values": [
+          "none"
+        ],
+        "stroke_width_min_max_read": [
+          1.0,
+          14.358
+        ],
+        "hashes_original_and_svg_match_input": true,
+        "npy_shapes": [
+          1254,
+          1254
+        ],
+        "editable_protected_overlap_original_read": 0,
+        "editable_protected_overlap_extracted_read": 0,
+        "ink_mask_outside_original_protected_read": 0,
+        "archived_technical_metrics": {
+          "regions_original": 197,
+          "regions_extracted": 149,
+          "iou": 0.9057947046799004,
+          "recall": 0.9217073211103325,
+          "original_ink_lost": 14190,
+          "original_ink_editable_if_reconstruction_used": 12286
+        }
+      },
+      "limitations": [
+        "Inspeccion visual independiente de originales, mascaras y previews SVG nativos archivados; no se renderizo de nuevo ni se reextrajo. No nueva inspeccion separada a 512.",
+        "Los NPY prueban separacion de editable/protected en su propio mapa; no prueban colorista E2E ni fidelidad de todos los contornos.",
+        "No se acredita pupila/fosa invisible, intencion del autor ni calidad artistica universal. Animacion y VideoScribe NO VERIFICADOS."
+      ]
+    },
+    {
+      "id": "FP-12",
+      "inspected_files": [
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-12\\original.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-12\\strokes.svg",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-12\\strokes-preview.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-12\\ink-mask.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-12\\ink-mask.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-12\\original-protected.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-12\\original-editable.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-12\\extracted-protected.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-12\\extracted-editable.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-12\\original-labels.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-12\\extracted-labels.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-12\\engine-report.json"
+      ],
+      "historical_preserved": {
+        "c0_graphic": "PASS",
+        "c1_graphic": "PASS",
+        "functional_graphic": "PASS",
+        "marks_admissible": 0,
+        "marks_inadmissible": 0,
+        "marks_indeterminate": 0,
+        "id": "B15",
+        "request_id": "FP-12",
+        "resolution": "A/B agreement on aggregate fields; detailed reviews preserved"
+      },
+      "artistic_observation": "OBSERVADO: Control historico con circulos oculares blancos, sin pupila adicional visible; expresion esquematica pero legible. Barba larga y ornamentos celtas identifican el sujeto.",
+      "svg_legibility": "OBSERVADO: Ojos blancos y triquetra grande frontal claros; los pasajes pequenos del broche de espirales y trenzas son mas irregulares en SVG. El control historico no demuestra ausencia de degradacion posterior.",
+      "essential_features": "OBSERVADO: Rostro, nariz, boca cerrada curva, tunica, barba, dedos y baston entero visibles. No invento fosas separadas ni pupilas dentro de los circulos. Se conserva literalmente PASS/PASS/PASS historico, sin emitir uno nuevo.",
+      "additional_post_mask_defects": [
+        {
+          "location_label": "Broche de tres espirales y trenzas",
+          "bbox_norm": [
+            0.25,
+            0.27,
+            0.64,
+            0.81
+          ],
+          "origin": "OBSERVADO mascara archivada -> preview SVG; separado de incumplimiento original",
+          "severity_static_proposed": "MENOR",
+          "observation": "Engrosamientos y empalmes locales respecto a mascara reducen claridad fina. Los dos circulos oculares y gran triquetra frontal permanecen blancos y legibles; el PASS historico del original se conserva.",
+          "colorable_regions": "INFERIDO: se estrechan o fusionan algunos pasos finos; no se verifico asignacion E2E de color a cada compartimento.",
+          "animation": "NO VERIFICADA: no se ejecuto importacion ni trazado animado."
+        }
+      ],
+      "technical_evidence": {
+        "svg_paths_read": 1043,
+        "svg_fill_values": [
+          "none"
+        ],
+        "stroke_width_min_max_read": [
+          1.0,
+          15.469
+        ],
+        "hashes_original_and_svg_match_input": true,
+        "npy_shapes": [
+          1254,
+          1254
+        ],
+        "editable_protected_overlap_original_read": 0,
+        "editable_protected_overlap_extracted_read": 0,
+        "ink_mask_outside_original_protected_read": 0,
+        "archived_technical_metrics": {
+          "regions_original": 199,
+          "regions_extracted": 149,
+          "iou": 0.9126232111434852,
+          "recall": 0.9266174092401251,
+          "original_ink_lost": 15156,
+          "original_ink_editable_if_reconstruction_used": 13104
+        }
+      },
+      "limitations": [
+        "Inspeccion visual independiente de originales, mascaras y previews SVG nativos archivados; no se renderizo de nuevo ni se reextrajo. No nueva inspeccion separada a 512.",
+        "Los NPY prueban separacion de editable/protected en su propio mapa; no prueban colorista E2E ni fidelidad de todos los contornos.",
+        "No se acredita pupila/fosa invisible, intencion del autor ni calidad artistica universal. Animacion y VideoScribe NO VERIFICADOS."
+      ]
+    },
+    {
+      "id": "FP-13",
+      "inspected_files": [
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-13\\original.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-13\\strokes.svg",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-13\\strokes-preview.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-13\\ink-mask.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-13\\ink-mask.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-13\\original-protected.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-13\\original-editable.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-13\\extracted-protected.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-13\\extracted-editable.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-13\\original-labels.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-13\\extracted-labels.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-13\\engine-report.json",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-13\\original-regions.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-13\\extracted-regions.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-13\\original-regions.json",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-13\\extracted-regions.json",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\blind\\B11-face-comparison.png"
+      ],
+      "historical_preserved": {
+        "c0_graphic": "FAIL",
+        "c1_graphic": "FAIL",
+        "functional_graphic": "PASS",
+        "marks_admissible": 0,
+        "marks_inadmissible": 0,
+        "marks_indeterminate": 0,
+        "id": "B11",
+        "request_id": "FP-13",
+        "resolution": "blind adjudication C",
+        "reason": "C0/C1 fallan por grosor no uniforme: arrugas frontales y vetas de bastón frente a capa/túnica. El hueco local que preocupó a A no borra el rasgo esencial de barba: su superficie se reconoce delimitada en el original y en el mapa suministrado. No hay motivo suficiente para FAIL funcional."
+      },
+      "artistic_observation": "OBSERVADO: Druida basico con ojos circulares blancos y gran bigote; diferencia visible de grosor entre arrugas/vetas y fronteras. La pequena discontinuidad a derecha de mejilla/bigote no impide reconocer la barba.",
+      "svg_legibility": "OBSERVADO: Lectura clara de figura, triquetra, hebilla y baston. Persiste una pequena interrupcion junto al pelo derecho; el interior principal de barba sigue visual y topologicamente identificado en mapas archivados.",
+      "essential_features": "OBSERVADO: Barba y bigote, tunica, baston sostenido, botas y cara reconocibles. Boca oculta bajo bigote, sin cavidad requerida. No se presume pupila adicional ni fosas separadas.",
+      "additional_post_mask_defects": [
+        {
+          "location_label": "Pelo y uniones de capa",
+          "bbox_norm": [
+            0.27,
+            0.03,
+            0.6,
+            0.44
+          ],
+          "origin": "OBSERVADO mascara archivada -> preview SVG; separado de incumplimiento original",
+          "severity_static_proposed": "MENOR",
+          "observation": "Remates mas irregulares y abultados que mascara; se conserva superficie principal de barba. No se atribuye la abertura original al SVG.",
+          "colorable_regions": "INFERIDO: se estrechan o fusionan algunos pasos finos; no se verifico asignacion E2E de color a cada compartimento.",
+          "animation": "NO VERIFICADA: no se ejecuto importacion ni trazado animado."
+        }
+      ],
+      "technical_evidence": {
+        "svg_paths_read": 233,
+        "svg_fill_values": [
+          "none"
+        ],
+        "stroke_width_min_max_read": [
+          1.0,
+          15.588
+        ],
+        "hashes_original_and_svg_match_input": true,
+        "npy_shapes": [
+          1254,
+          1254
+        ],
+        "editable_protected_overlap_original_read": 0,
+        "editable_protected_overlap_extracted_read": 0,
+        "ink_mask_outside_original_protected_read": 0,
+        "archived_technical_metrics": {
+          "regions_original": 73,
+          "regions_extracted": 63,
+          "iou": 0.9313846583186477,
+          "recall": 0.9406355038727322,
+          "original_ink_lost": 11374,
+          "original_ink_editable_if_reconstruction_used": 9435
+        }
+      },
+      "limitations": [
+        "Inspeccion visual independiente de originales, mascaras y previews SVG nativos archivados; no se renderizo de nuevo ni se reextrajo. No nueva inspeccion separada a 512.",
+        "Los NPY prueban separacion de editable/protected en su propio mapa; no prueban colorista E2E ni fidelidad de todos los contornos.",
+        "No se acredita pupila/fosa invisible, intencion del autor ni calidad artistica universal. Animacion y VideoScribe NO VERIFICADOS."
+      ]
+    },
+    {
+      "id": "FP-14",
+      "inspected_files": [
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-14\\original.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-14\\strokes.svg",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-14\\strokes-preview.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-14\\ink-mask.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-14\\ink-mask.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-14\\original-protected.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-14\\original-editable.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-14\\extracted-protected.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-14\\extracted-editable.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-14\\original-labels.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-14\\extracted-labels.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-14\\engine-report.json"
+      ],
+      "historical_preserved": {
+        "c0_graphic": "FAIL",
+        "c1_graphic": "FAIL",
+        "functional_graphic": "PASS",
+        "marks_admissible": 2,
+        "marks_inadmissible": 0,
+        "marks_indeterminate": 0,
+        "id": "B13",
+        "request_id": "FP-14",
+        "resolution": "A/B agreement on aggregate fields; detailed reviews preserved"
+      },
+      "artistic_observation": "OBSERVADO: Druida basico con dos acentos pupilares y trenza ancha de tunica; vetas del baston y pliegues mas finos que silueta. No se observa que esa jerarquia impida lectura estatica.",
+      "svg_legibility": "OBSERVADO: Figura y motivos grandes claros; simbolo pequeno del cinturon pierde separaciones y los centros pupilares se adhieren algo mas a contorno ocular/nasal.",
+      "essential_features": "OBSERVADO: Barba, tunica, nariz, boca cerrada corta y baston sostenido visibles; blanco ocular alrededor de pupilas. La suela izquierda toca el borde inferior en un tramo y su posible truncamiento local no equivale a perdida de bota.",
+      "additional_post_mask_defects": [
+        {
+          "location_label": "Triquetra de cinturon",
+          "bbox_norm": [
+            0.44,
+            0.44,
+            0.53,
+            0.52
+          ],
+          "origin": "OBSERVADO mascara archivada -> preview SVG; separado de incumplimiento original",
+          "severity_static_proposed": "MENOR",
+          "observation": "Engrosamientos/puentes pequenos confunden pasajes internos de simbolo frente a mascara; motivo completo sigue reconocible.",
+          "colorable_regions": "INFERIDO: se estrechan o fusionan algunos pasos finos; no se verifico asignacion E2E de color a cada compartimento.",
+          "animation": "NO VERIFICADA: no se ejecuto importacion ni trazado animado."
+        },
+        {
+          "location_label": "Suela izquierda y limite inferior",
+          "bbox_norm": [
+            0.25,
+            0.96,
+            0.41,
+            1.0
+          ],
+          "origin": "OBSERVACION DE ORIGEN YA PRESENTE; no defecto posterior a mascara",
+          "observed_status": "indeterminate",
+          "severity_static_proposed": "INDETERMINADO",
+          "observation": "Contacto de 59 pixeles en ultima fila, x=355..413; posible truncamiento local del arco inferior, sin imagen fuera del lienzo para resolverlo. La bota y suela son reconocibles, sin perdida esencial demostrada.",
+          "technical_evidence": {
+            "archived_margin_bottom_px": 0,
+            "last_row_mask_ink_count": 59,
+            "last_row_x_min_max": [
+              355,
+              413
+            ]
+          },
+          "animation": "NO VERIFICADA: el contacto no permite inferir un fallo de animacion."
+        }
+      ],
+      "technical_evidence": {
+        "svg_paths_read": 398,
+        "svg_fill_values": [
+          "none"
+        ],
+        "stroke_width_min_max_read": [
+          1.0,
+          17.107
+        ],
+        "hashes_original_and_svg_match_input": true,
+        "npy_shapes": [
+          1254,
+          1254
+        ],
+        "editable_protected_overlap_original_read": 0,
+        "editable_protected_overlap_extracted_read": 0,
+        "ink_mask_outside_original_protected_read": 0,
+        "archived_technical_metrics": {
+          "regions_original": 89,
+          "regions_extracted": 75,
+          "iou": 0.9274305441753248,
+          "recall": 0.9407348304770137,
+          "original_ink_lost": 10696,
+          "original_ink_editable_if_reconstruction_used": 8892
+        }
+      },
+      "limitations": [
+        "Inspeccion visual independiente de originales, mascaras y previews SVG nativos archivados; no se renderizo de nuevo ni se reextrajo. No nueva inspeccion separada a 512.",
+        "Los NPY prueban separacion de editable/protected en su propio mapa; no prueban colorista E2E ni fidelidad de todos los contornos.",
+        "No se acredita pupila/fosa invisible, intencion del autor ni calidad artistica universal. Animacion y VideoScribe NO VERIFICADOS."
+      ]
+    },
+    {
+      "id": "FP-15",
+      "inspected_files": [
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-15\\original.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-15\\strokes.svg",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-15\\strokes-preview.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-15\\ink-mask.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-15\\ink-mask.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-15\\original-protected.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-15\\original-editable.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-15\\extracted-protected.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-15\\extracted-editable.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-15\\original-labels.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-15\\extracted-labels.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-15\\engine-report.json"
+      ],
+      "historical_preserved": {
+        "c0_graphic": "FAIL",
+        "c1_graphic": "FAIL",
+        "functional_graphic": "PASS",
+        "marks_admissible": 2,
+        "marks_inadmissible": 0,
+        "marks_indeterminate": 0,
+        "id": "B02",
+        "request_id": "FP-15",
+        "resolution": "A/B agreement on aggregate fields; detailed reviews preserved"
+      },
+      "artistic_observation": "OBSERVADO: Druida basico con gran barba y broche de espirales en cinturon; pupilas compactas orientan mirada. Vetas y pliegues finos son visibles frente a contornos gruesos.",
+      "svg_legibility": "OBSERVADO: Barba, silueta, trenza baja y espirales siguen reconocibles. Aspereza y nodulos pequenos en pelo, cejas y empalmes, sin perdida observada de un motivo principal.",
+      "essential_features": "OBSERVADO: Tunica y barba blancas, baston y mano, nariz y ojos delimitados. La boca queda oculta; no se requiere inventar hueco. Fosas no individualizadas.",
+      "additional_post_mask_defects": [
+        {
+          "location_label": "Pelo, cejas y uniones",
+          "bbox_norm": [
+            0.27,
+            0.02,
+            0.61,
+            0.41
+          ],
+          "origin": "OBSERVADO mascara archivada -> preview SVG; separado de incumplimiento original",
+          "severity_static_proposed": "MENOR",
+          "observation": "Nodulos/rugosidad pequenos frente a mascara, sin perdida esencial visible.",
+          "colorable_regions": "INFERIDO: se estrechan o fusionan algunos pasos finos; no se verifico asignacion E2E de color a cada compartimento.",
+          "animation": "NO VERIFICADA: no se ejecuto importacion ni trazado animado."
+        }
+      ],
+      "technical_evidence": {
+        "svg_paths_read": 392,
+        "svg_fill_values": [
+          "none"
+        ],
+        "stroke_width_min_max_read": [
+          1.0,
+          16.119
+        ],
+        "hashes_original_and_svg_match_input": true,
+        "npy_shapes": [
+          1254,
+          1254
+        ],
+        "editable_protected_overlap_original_read": 0,
+        "editable_protected_overlap_extracted_read": 0,
+        "ink_mask_outside_original_protected_read": 0,
+        "archived_technical_metrics": {
+          "regions_original": 77,
+          "regions_extracted": 67,
+          "iou": 0.92712049854907,
+          "recall": 0.9383797259775625,
+          "original_ink_lost": 11518,
+          "original_ink_editable_if_reconstruction_used": 9633
+        }
+      },
+      "limitations": [
+        "Inspeccion visual independiente de originales, mascaras y previews SVG nativos archivados; no se renderizo de nuevo ni se reextrajo. No nueva inspeccion separada a 512.",
+        "Los NPY prueban separacion de editable/protected en su propio mapa; no prueban colorista E2E ni fidelidad de todos los contornos.",
+        "No se acredita pupila/fosa invisible, intencion del autor ni calidad artistica universal. Animacion y VideoScribe NO VERIFICADOS."
+      ]
+    },
+    {
+      "id": "FP-16",
+      "inspected_files": [
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-16\\original.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-16\\strokes.svg",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-16\\strokes-preview.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-16\\ink-mask.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-16\\ink-mask.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-16\\original-protected.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-16\\original-editable.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-16\\extracted-protected.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-16\\extracted-editable.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-16\\original-labels.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-16\\extracted-labels.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-16\\engine-report.json"
+      ],
+      "historical_preserved": {
+        "c0_graphic": "FAIL",
+        "c1_graphic": "FAIL",
+        "functional_graphic": "PASS",
+        "marks_admissible": 0,
+        "marks_inadmissible": 1,
+        "marks_indeterminate": 1,
+        "id": "B08",
+        "request_id": "FP-16",
+        "resolution": "blind adjudication C",
+        "reason": "La pupila próxima es un óvalo vertical alargado; la lejana está parcialmente tapada por nariz/borde ocular y se mantiene indeterminada. C0 falla por sólido; C1 falla ya por el óvalo próximo y por jerarquía de grosor en básica."
+      },
+      "artistic_observation": "OBSERVADO: Druida basico con pupila proxima ovalada vertical y acento lejano parcialmente tapado por nariz; su mirada y expresion permanecen legibles. Grosores de veta/barba/pliegue varian respecto a tunica.",
+      "svg_legibility": "OBSERVADO: Silueta, triquetra de tunica, barba y botas legibles. Se aprecian contactos mas densos en ceja derecha y borde ocular; no perdida global de ojo.",
+      "essential_features": "OBSERVADO: Rostro, boca lineal cerrada, nariz, tunica blanca, barba larga y baston sostenido completos. La forma completa del acento pupilar lejano queda indeterminada; no se interpreta como disco por conveniencia.",
+      "additional_post_mask_defects": [
+        {
+          "location_label": "Ceja y borde ocular derechos de imagen",
+          "bbox_norm": [
+            0.49,
+            0.08,
+            0.54,
+            0.17
+          ],
+          "origin": "OBSERVADO mascara archivada -> preview SVG; separado de incumplimiento original",
+          "severity_static_proposed": "MENOR",
+          "observation": "Empalmes mas densos respecto a mascara; se reduce separacion local, sin desaparicion del ojo.",
+          "colorable_regions": "INFERIDO: se estrechan o fusionan algunos pasos finos; no se verifico asignacion E2E de color a cada compartimento.",
+          "animation": "NO VERIFICADA: no se ejecuto importacion ni trazado animado."
+        }
+      ],
+      "technical_evidence": {
+        "svg_paths_read": 320,
+        "svg_fill_values": [
+          "none"
+        ],
+        "stroke_width_min_max_read": [
+          1.0,
+          15.37
+        ],
+        "hashes_original_and_svg_match_input": true,
+        "npy_shapes": [
+          1254,
+          1254
+        ],
+        "editable_protected_overlap_original_read": 0,
+        "editable_protected_overlap_extracted_read": 0,
+        "ink_mask_outside_original_protected_read": 0,
+        "archived_technical_metrics": {
+          "regions_original": 74,
+          "regions_extracted": 64,
+          "iou": 0.9341577228184788,
+          "recall": 0.9457596690883131,
+          "original_ink_lost": 10333,
+          "original_ink_editable_if_reconstruction_used": 7956
+        }
+      },
+      "limitations": [
+        "Inspeccion visual independiente de originales, mascaras y previews SVG nativos archivados; no se renderizo de nuevo ni se reextrajo. No nueva inspeccion separada a 512.",
+        "Los NPY prueban separacion de editable/protected en su propio mapa; no prueban colorista E2E ni fidelidad de todos los contornos.",
+        "No se acredita pupila/fosa invisible, intencion del autor ni calidad artistica universal. Animacion y VideoScribe NO VERIFICADOS."
+      ]
+    }
+  ],
+  "defects": [
+    {
+      "defect_id": "FP-09-D01",
+      "observed_status": "confirmed",
+      "severity_static": "NORMATIVO",
+      "severity_color_if_region_required": "MAYOR",
+      "location_label": "Centros pupilares (izquierda/derecha se refieren a imagen)",
+      "bbox_norm": [
+        0.45,
+        0.1,
+        0.54,
+        0.145
+      ],
+      "reason": "Se confirman dos pupilas solidas sin centro blanco. Incumplen exigencia de avanzada C0/C1; ninguna evidencia inspeccionada demuestra que esa solidez impida lectura estatica. No se cuentan las dos pupilas como dos fallos nuevos.",
+      "impacts": {
+        "ink_protection": "OBSERVADO en NPY existentes: toda ink-mask esta en original-protected y editable/protected tienen 0 solapamientos en ambos mapas. INFERIDO: esto protege la tinta del propio mapa; no protege automaticamente tinta perdida al reconstruir. El informe archivado declara 10403 pixeles originales editables si se usa reconstruccion; no es una medicion causal de este defecto local.",
+        "animation": "NO VERIFICADA: informe archivado registra 658 paths, pero no se ejecuto VideoScribe ni animacion. El numero/orden de paths no prueba efecto de este defecto sobre tiempo o gesto.",
+        "artistic": "OBSERVADO: centro pupilar oscuro con blanco ocular alrededor; mirada legible. No se demuestra que vaciarlo mejore expresion o identificacion.",
+        "extraction": "OBSERVADO: la marca esta ya en original y mascara y sobrevive en SVG. Los contactos/irregularidades nuevos se registran aparte; la solidez no es una perdida creada por extraccion.",
+        "svg_legibility": "OBSERVADO: ojos y direccion general de mirada reconocibles en preview; no perjuicio estatico demostrado por la ausencia de centro blanco.",
+        "essential_features": "OBSERVADO: rostro, barba larga, tunica y baston siguen identificables; no desaparece el ojo por tener centro oscuro. La visibilidad de fosas no se resuelve con esta marca.",
+        "colorable_regions": "OBSERVADO: no existe interior blanco pupilar amplio delimitado en el centro solido; el blanco ocular no lo sustituye. INFERIDO: si se exige esa pupila como REGION editable independiente, ese compartimento falta o queda muy reducido; MAYOR condicional a dicha exigencia, sin prueba E2E."
+      },
+      "evidence_files": [
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-09\\original.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-09\\strokes.svg",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-09\\strokes-preview.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-09\\ink-mask.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\frozen\\rubrics.md",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\frozen\\essential-features.json"
+      ],
+      "technical_evidence": {
+        "historical_allegations_preserved": [
+          {
+            "reviewer": "A",
+            "criterion": "pupils",
+            "note": "Dos centros pupilares sólidos, sin hueco central blanco; avanzada los prohíbe en C0 y C1.",
+            "source_file": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\reviews\\reviewer-a.json",
+            "status": "FAIL",
+            "status_C0": "FAIL",
+            "status_C1": "FAIL"
+          },
+          {
+            "reviewer": "B",
+            "criterion": "pupils",
+            "note": "Dos pupilas solidas verticales, aunque rodeadas de blanco ocular; avanzada exige centro hueco.",
+            "source_file": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\reviews\\reviewer-b.json",
+            "status": "FAIL",
+            "C0": "FAIL",
+            "C1": "FAIL"
+          }
+        ],
+        "historical_final_image_not_per_criterion": {
+          "C0": "FAIL",
+          "C1": "FAIL"
+        },
+        "current_read_of_existing_maps": {
+          "original_ink_unprotected": 0,
+          "overlap_original": 0,
+          "overlap_extracted": 0
+        },
+        "source_to_svg_technical_metrics_scope": "Globales por imagen archivadas; no se atribuyen automaticamente al defecto local."
+      },
+      "uncertainties": [
+        "Propuestas de gravedad, sin nueva rubrica aprobada, nuevo PASS/FAIL o aprobacion retroactiva.",
+        "Animacion/VideoScribe y colorista E2E no ejecutados; ausencia de perjuicio estatico observado no acredita todos los usos."
+      ]
+    },
+    {
+      "defect_id": "FP-10-D01",
+      "observed_status": "confirmed",
+      "severity_static": "NORMATIVO",
+      "severity_color_if_region_required": "MAYOR",
+      "location_label": "Centros pupilares (izquierda/derecha se refieren a imagen)",
+      "bbox_norm": [
+        0.46,
+        0.11,
+        0.493,
+        0.14
+      ],
+      "reason": "Se confirma pupila izquierda solida y derecha hueca. Incumplimiento avanzado C0/C1 ya original; asimetria visible conservada sin perdida demostrada de mirada o identidad. La preferencia estetica por simetria no establece causalidad.",
+      "impacts": {
+        "ink_protection": "OBSERVADO en NPY existentes: toda ink-mask esta en original-protected y editable/protected tienen 0 solapamientos en ambos mapas. INFERIDO: esto protege la tinta del propio mapa; no protege automaticamente tinta perdida al reconstruir. El informe archivado declara 11243 pixeles originales editables si se usa reconstruccion; no es una medicion causal de este defecto local.",
+        "animation": "NO VERIFICADA: informe archivado registra 687 paths, pero no se ejecuto VideoScribe ni animacion. El numero/orden de paths no prueba efecto de este defecto sobre tiempo o gesto.",
+        "artistic": "OBSERVADO: centro pupilar oscuro con blanco ocular alrededor; mirada legible. No se demuestra que vaciarlo mejore expresion o identificacion.",
+        "extraction": "OBSERVADO: la marca esta ya en original y mascara y sobrevive en SVG. Los contactos/irregularidades nuevos se registran aparte; la solidez no es una perdida creada por extraccion.",
+        "svg_legibility": "OBSERVADO: ojos y direccion general de mirada reconocibles en preview; no perjuicio estatico demostrado por la ausencia de centro blanco.",
+        "essential_features": "OBSERVADO: rostro, barba larga, tunica y baston siguen identificables; no desaparece el ojo por tener centro oscuro. La visibilidad de fosas no se resuelve con esta marca.",
+        "colorable_regions": "OBSERVADO: no existe interior blanco pupilar amplio delimitado en el centro solido; el blanco ocular no lo sustituye. INFERIDO: si se exige esa pupila como REGION editable independiente, ese compartimento falta o queda muy reducido; MAYOR condicional a dicha exigencia, sin prueba E2E."
+      },
+      "evidence_files": [
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-10\\original.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-10\\strokes.svg",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-10\\strokes-preview.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-10\\ink-mask.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\frozen\\rubrics.md",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\frozen\\essential-features.json"
+      ],
+      "technical_evidence": {
+        "historical_allegations_preserved": [
+          {
+            "reviewer": "A",
+            "criterion": "pupils",
+            "note": "Pupila próxima sólida y pupila lejana hueca: la existencia de una pupila hueca no compensa la sólida bajo avanzada.",
+            "source_file": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\reviews\\reviewer-a.json",
+            "status": "FAIL",
+            "status_C0": "FAIL",
+            "status_C1": "FAIL"
+          },
+          {
+            "reviewer": "B",
+            "criterion": "pupils",
+            "note": "Pupila cercana solida; pupila lejana hueca. Avanzada no permite el acento solido.",
+            "source_file": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\reviews\\reviewer-b.json",
+            "status": "FAIL",
+            "C0": "FAIL",
+            "C1": "FAIL"
+          }
+        ],
+        "historical_final_image_not_per_criterion": {
+          "C0": "FAIL",
+          "C1": "FAIL"
+        },
+        "current_read_of_existing_maps": {
+          "original_ink_unprotected": 0,
+          "overlap_original": 0,
+          "overlap_extracted": 0
+        },
+        "source_to_svg_technical_metrics_scope": "Globales por imagen archivadas; no se atribuyen automaticamente al defecto local."
+      },
+      "uncertainties": [
+        "Propuestas de gravedad, sin nueva rubrica aprobada, nuevo PASS/FAIL o aprobacion retroactiva.",
+        "Animacion/VideoScribe y colorista E2E no ejecutados; ausencia de perjuicio estatico observado no acredita todos los usos."
+      ]
+    },
+    {
+      "defect_id": "FP-11-D01",
+      "observed_status": "confirmed",
+      "severity_static": "NORMATIVO",
+      "severity_color_if_region_required": "MAYOR",
+      "location_label": "Centros pupilares (izquierda/derecha se refieren a imagen)",
+      "bbox_norm": [
+        0.48,
+        0.105,
+        0.54,
+        0.14
+      ],
+      "reason": "Se confirman dos masas pupilares con pequenos brillos excentricos, no centros huecos amplios. Incumplimiento avanzado C0/C1; los brillos visibles sobreviven y la mirada se reconoce. No equiparo brillo con REGION pupilar requerida.",
+      "impacts": {
+        "ink_protection": "OBSERVADO en NPY existentes: toda ink-mask esta en original-protected y editable/protected tienen 0 solapamientos en ambos mapas. INFERIDO: esto protege la tinta del propio mapa; no protege automaticamente tinta perdida al reconstruir. El informe archivado declara 12286 pixeles originales editables si se usa reconstruccion; no es una medicion causal de este defecto local.",
+        "animation": "NO VERIFICADA: informe archivado registra 851 paths, pero no se ejecuto VideoScribe ni animacion. El numero/orden de paths no prueba efecto de este defecto sobre tiempo o gesto.",
+        "artistic": "OBSERVADO: centro pupilar oscuro con blanco ocular alrededor; mirada legible. No se demuestra que vaciarlo mejore expresion o identificacion.",
+        "extraction": "OBSERVADO: la marca esta ya en original y mascara y sobrevive en SVG. Los contactos/irregularidades nuevos se registran aparte; la solidez no es una perdida creada por extraccion.",
+        "svg_legibility": "OBSERVADO: ojos y direccion general de mirada reconocibles en preview; no perjuicio estatico demostrado por la ausencia de centro blanco.",
+        "essential_features": "OBSERVADO: rostro, barba larga, tunica y baston siguen identificables; no desaparece el ojo por tener centro oscuro. La visibilidad de fosas no se resuelve con esta marca.",
+        "colorable_regions": "OBSERVADO: no existe interior blanco pupilar amplio delimitado en el centro solido; el blanco ocular no lo sustituye. INFERIDO: si se exige esa pupila como REGION editable independiente, ese compartimento falta o queda muy reducido; MAYOR condicional a dicha exigencia, sin prueba E2E."
+      },
+      "evidence_files": [
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-11\\original.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-11\\strokes.svg",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-11\\strokes-preview.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-11\\ink-mask.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\frozen\\rubrics.md",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\frozen\\essential-features.json"
+      ],
+      "technical_evidence": {
+        "historical_allegations_preserved": [
+          {
+            "reviewer": "A",
+            "criterion": "pupils",
+            "note": "Dos pupilas rellenas con un brillo blanco pequeño y excéntrico. El brillo no es un hueco central pupilar; avanzada exige huecas en ambas rúbricas.",
+            "source_file": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\reviews\\reviewer-a.json",
+            "status": "FAIL",
+            "status_C0": "FAIL",
+            "status_C1": "FAIL"
+          },
+          {
+            "reviewer": "B",
+            "criterion": "pupils",
+            "note": "Dos pupilas rellenas con un pequeno brillo blanco; el brillo no da interior hueco coloreable. Avanzada exige pupilas huecas.",
+            "source_file": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\reviews\\reviewer-b.json",
+            "status": "FAIL",
+            "C0": "FAIL",
+            "C1": "FAIL"
+          }
+        ],
+        "historical_final_image_not_per_criterion": {
+          "C0": "FAIL",
+          "C1": "FAIL"
+        },
+        "current_read_of_existing_maps": {
+          "original_ink_unprotected": 0,
+          "overlap_original": 0,
+          "overlap_extracted": 0
+        },
+        "source_to_svg_technical_metrics_scope": "Globales por imagen archivadas; no se atribuyen automaticamente al defecto local."
+      },
+      "uncertainties": [
+        "Propuestas de gravedad, sin nueva rubrica aprobada, nuevo PASS/FAIL o aprobacion retroactiva.",
+        "Animacion/VideoScribe y colorista E2E no ejecutados; ausencia de perjuicio estatico observado no acredita todos los usos."
+      ]
+    },
+    {
+      "defect_id": "FP-13-D01",
+      "observed_status": "disputed",
+      "severity_static": "MENOR",
+      "severity_color_if_region_required": "INDETERMINADO",
+      "location_label": "Discontinuidad a derecha de bigote/mejilla junto al cabello",
+      "bbox_norm": [
+        0.553,
+        0.198,
+        0.58,
+        0.23
+      ],
+      "reason": "Discontinuidad local confirmada junto al borde derecho de bigote/mejilla, pero la consecuencia historica alegada de abrir el compartimento barba se disputa: adjudicacion C y mapas conservan la barba como superficie identificada. Impacto estatico local MENOR; no nuevo veredicto ni revocacion de historico.",
+      "impacts": {
+        "ink_protection": "OBSERVADO en NPY existentes: toda ink-mask esta en original-protected y editable/protected tienen 0 solapamientos en ambos mapas. INFERIDO: esto protege la tinta del propio mapa; no protege automaticamente tinta perdida al reconstruir. El informe archivado declara 9435 pixeles originales editables si se usa reconstruccion; no es una medicion causal de este defecto local.",
+        "animation": "NO VERIFICADA: informe archivado registra 233 paths, pero no se ejecuto VideoScribe ni animacion. El numero/orden de paths no prueba efecto de este defecto sobre tiempo o gesto.",
+        "artistic": "OBSERVADO: pequena discontinuidad a derecha de bigote/mejilla junto a cabello; afecta continuidad local, sin perdida de lectura de la barba o personaje.",
+        "extraction": "OBSERVADO: discontinuidad visible ya en original y mascara; no es una rotura nueva generada por extraccion. Las coordenadas exactas de pixeles varian en SVG.",
+        "svg_legibility": "OBSERVADO: bigote y barba conservan contorno global reconocible; interrupcion local persiste y no impide uso estatico de linea.",
+        "essential_features": "OBSERVADO: barba larga blanca identificable; mapas archivados mantienen region de barba. El desacuerdo A/C sobre cierre funcional se conserva.",
+        "colorable_regions": "OBSERVADO: original-labels tiene barba r000013, area32540, bbox[487,190,707,529]; extraida r000011, area32827, bbox[486,192,708,529]. INFERIDO: la abertura visible no demuestra perdida de este compartimento; no se identifico semanticamente cada region adyacente ni se verifico relleno E2E. Gravedad condicional INDETERMINADO."
+      },
+      "evidence_files": [
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-13\\original.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-13\\strokes.svg",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-13\\strokes-preview.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-13\\ink-mask.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\frozen\\rubrics.md",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\frozen\\essential-features.json",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-13\\original-regions.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-13\\extracted-regions.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-13\\original-regions.json",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-13\\extracted-regions.json",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-13\\original-labels.npy",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-13\\extracted-labels.npy"
+      ],
+      "technical_evidence": {
+        "historical_allegations_preserved": [
+          {
+            "reviewer": "A",
+            "criterion": "colorable_regions",
+            "note": "Discontinuidad visible del borde derecho del bigote/barba junto a la mejilla, cerca de [0.566,0.214]; el compartimento que debía delimitar queda abierto. No confundir la abertura con un interior blanco certificado.",
+            "source_file": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\reviews\\reviewer-a.json",
+            "status": "FAIL",
+            "status_C0": "FAIL",
+            "status_C1": "FAIL"
+          }
+        ],
+        "historical_final_image_not_per_criterion": {
+          "C0": "FAIL",
+          "C1": "FAIL"
+        },
+        "current_read_of_existing_maps": {
+          "original_ink_unprotected": 0,
+          "overlap_original": 0,
+          "overlap_extracted": 0
+        },
+        "source_to_svg_technical_metrics_scope": "Globales por imagen archivadas; no se atribuyen automaticamente al defecto local."
+      },
+      "uncertainties": [
+        "Propuestas de gravedad, sin nueva rubrica aprobada, nuevo PASS/FAIL o aprobacion retroactiva.",
+        "Animacion/VideoScribe y colorista E2E no ejecutados; ausencia de perjuicio estatico observado no acredita todos los usos.",
+        "Se confirma discontinuidad visual, no la perdida del compartimento principal barba; no queda demostrada funcion semantica de cada blanco adyacente."
+      ]
+    },
+    {
+      "defect_id": "FP-13-D02",
+      "observed_status": "confirmed",
+      "severity_static": "NORMATIVO",
+      "severity_color_if_region_required": "NORMATIVO",
+      "location_label": "Vetas del baston y pliegues; en FP-13 tambien arrugas frontales (bbox engloba ejemplos dispersos)",
+      "bbox_norm": [
+        0.45,
+        0.055,
+        0.72,
+        0.9
+      ],
+      "reason": "Se confirma grosor menor de arrugas frontales y vetas frente a tunica/capa/barba. Incumplimiento de uniformidad basica C0/C1; no se observa desaparicion de detalle ni perdida de lectura por esa jerarquia. Se mantiene separado de la abertura discutida.",
+      "impacts": {
+        "ink_protection": "OBSERVADO en NPY existentes: toda ink-mask esta en original-protected y editable/protected tienen 0 solapamientos en ambos mapas. INFERIDO: esto protege la tinta del propio mapa; no protege automaticamente tinta perdida al reconstruir. El informe archivado declara 9435 pixeles originales editables si se usa reconstruccion; no es una medicion causal de este defecto local.",
+        "animation": "NO VERIFICADA: informe archivado registra 233 paths, pero no se ejecuto VideoScribe ni animacion. El numero/orden de paths no prueba efecto de este defecto sobre tiempo o gesto.",
+        "artistic": "OBSERVADO: veta/pliegue o arruga mas fina que fronteras principales; jerarquia visible que incumple uniformidad basica. No se demuestra perjuicio artistico universal por esa diferencia.",
+        "extraction": "OBSERVADO: diferencia ya presente en original, permanece en mascara y SVG. No se observa perdida de rasgo por esta diferencia; las rugosidades de vectorizacion se registran aparte.",
+        "svg_legibility": "OBSERVADO: detalle fino y fronteras principales siguen visibles en preview nativo; no perjuicio funcional demostrado atribuible a la jerarquia.",
+        "essential_features": "OBSERVADO: tunica, barba, rostro y baston completo siguen reconocibles; el grosor desigual no borra un rasgo esencial inspeccionado.",
+        "colorable_regions": "NO VERIFICADO: no se demostro que la diferencia de anchura abra un compartimento requerido. OBSERVADO: blancos principales persisten. NORMATIVO en este ambito; sin ensayo E2E de color."
+      },
+      "evidence_files": [
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-13\\original.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-13\\strokes.svg",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-13\\strokes-preview.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-13\\ink-mask.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\frozen\\rubrics.md",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\frozen\\essential-features.json"
+      ],
+      "technical_evidence": {
+        "historical_allegations_preserved": [
+          {
+            "reviewer": "A",
+            "criterion": "line_width",
+            "note": "Básica: arrugas frontales y vetas del bastón más finas que capa, túnica y barba. Diferencia repetida de grosor entre funciones, aunque la figura sigue siendo legible a 512.",
+            "source_file": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\reviews\\reviewer-a.json",
+            "status": "FAIL",
+            "status_C0": "FAIL",
+            "status_C1": "FAIL"
+          },
+          {
+            "reviewer": "B",
+            "criterion": "line_width",
+            "note": "Arrugas de frente notablemente finas frente a fronteras de cuerpo y ropa; incisiones de baston tambien mas finas. Basica no uniforme.",
+            "source_file": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\reviews\\reviewer-b.json",
+            "status": "FAIL"
+          },
+          {
+            "reviewer": "C-adjudication",
+            "criterion": "line_width",
+            "note": "C0/C1 fallan por grosor no uniforme: arrugas frontales y vetas de bastón frente a capa/túnica. El hueco local que preocupó a A no borra el rasgo esencial de barba: su superficie se reconoce delimitada en el original y en el mapa suministrado. No hay motivo suficiente para FAIL funcional.",
+            "source_file": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\reviews\\adjudication.json",
+            "status_C0": "FAIL",
+            "status_C1": "FAIL"
+          }
+        ],
+        "historical_final_image_not_per_criterion": {
+          "C0": "FAIL",
+          "C1": "FAIL"
+        },
+        "current_read_of_existing_maps": {
+          "original_ink_unprotected": 0,
+          "overlap_original": 0,
+          "overlap_extracted": 0
+        },
+        "source_to_svg_technical_metrics_scope": "Globales por imagen archivadas; no se atribuyen automaticamente al defecto local."
+      },
+      "uncertainties": [
+        "Propuestas de gravedad, sin nueva rubrica aprobada, nuevo PASS/FAIL o aprobacion retroactiva.",
+        "Animacion/VideoScribe y colorista E2E no ejecutados; ausencia de perjuicio estatico observado no acredita todos los usos."
+      ]
+    },
+    {
+      "defect_id": "FP-14-D01",
+      "observed_status": "confirmed",
+      "severity_static": "NORMATIVO",
+      "severity_color_if_region_required": "NORMATIVO",
+      "location_label": "Vetas del baston y pliegues; en FP-13 tambien arrugas frontales (bbox engloba ejemplos dispersos)",
+      "bbox_norm": [
+        0.63,
+        0.43,
+        0.7,
+        0.9
+      ],
+      "reason": "Se confirma jerarquia de vetas/pliegues frente a fronteras, contraria a uniformidad basica C0/C1. No se observa impacto funcional estatico de esa diferencia en si misma; deformaciones nuevas del cinturon se registran aparte.",
+      "impacts": {
+        "ink_protection": "OBSERVADO en NPY existentes: toda ink-mask esta en original-protected y editable/protected tienen 0 solapamientos en ambos mapas. INFERIDO: esto protege la tinta del propio mapa; no protege automaticamente tinta perdida al reconstruir. El informe archivado declara 8892 pixeles originales editables si se usa reconstruccion; no es una medicion causal de este defecto local.",
+        "animation": "NO VERIFICADA: informe archivado registra 398 paths, pero no se ejecuto VideoScribe ni animacion. El numero/orden de paths no prueba efecto de este defecto sobre tiempo o gesto.",
+        "artistic": "OBSERVADO: veta/pliegue o arruga mas fina que fronteras principales; jerarquia visible que incumple uniformidad basica. No se demuestra perjuicio artistico universal por esa diferencia.",
+        "extraction": "OBSERVADO: diferencia ya presente en original, permanece en mascara y SVG. No se observa perdida de rasgo por esta diferencia; las rugosidades de vectorizacion se registran aparte.",
+        "svg_legibility": "OBSERVADO: detalle fino y fronteras principales siguen visibles en preview nativo; no perjuicio funcional demostrado atribuible a la jerarquia.",
+        "essential_features": "OBSERVADO: tunica, barba, rostro y baston completo siguen reconocibles; el grosor desigual no borra un rasgo esencial inspeccionado.",
+        "colorable_regions": "NO VERIFICADO: no se demostro que la diferencia de anchura abra un compartimento requerido. OBSERVADO: blancos principales persisten. NORMATIVO en este ambito; sin ensayo E2E de color."
+      },
+      "evidence_files": [
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-14\\original.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-14\\strokes.svg",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-14\\strokes-preview.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-14\\ink-mask.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\frozen\\rubrics.md",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\frozen\\essential-features.json"
+      ],
+      "technical_evidence": {
+        "historical_allegations_preserved": [
+          {
+            "reviewer": "A",
+            "criterion": "line_width",
+            "note": "Básica: vetas del bastón y pliegues interiores más finos que fronteras principales, con tramos largos afinados. Diferencia repetida de grosor entre funciones, aunque la figura sigue siendo legible a 512.",
+            "source_file": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\reviews\\reviewer-a.json",
+            "status": "FAIL",
+            "status_C0": "FAIL",
+            "status_C1": "FAIL"
+          },
+          {
+            "reviewer": "B",
+            "criterion": "line_width",
+            "note": "Finas incisiones interiores del baston y pliegues afinados frente a fronteras gruesas de capa y tunica; basica no uniforme.",
+            "source_file": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\reviews\\reviewer-b.json",
+            "status": "FAIL"
+          }
+        ],
+        "historical_final_image_not_per_criterion": {
+          "C0": "FAIL",
+          "C1": "FAIL"
+        },
+        "current_read_of_existing_maps": {
+          "original_ink_unprotected": 0,
+          "overlap_original": 0,
+          "overlap_extracted": 0
+        },
+        "source_to_svg_technical_metrics_scope": "Globales por imagen archivadas; no se atribuyen automaticamente al defecto local."
+      },
+      "uncertainties": [
+        "Propuestas de gravedad, sin nueva rubrica aprobada, nuevo PASS/FAIL o aprobacion retroactiva.",
+        "Animacion/VideoScribe y colorista E2E no ejecutados; ausencia de perjuicio estatico observado no acredita todos los usos."
+      ]
+    },
+    {
+      "defect_id": "FP-14-D02",
+      "observed_status": "confirmed",
+      "severity_static": "NORMATIVO",
+      "severity_color_if_region_required": "MAYOR",
+      "location_label": "Centros pupilares (izquierda/derecha se refieren a imagen)",
+      "bbox_norm": [
+        0.45,
+        0.1,
+        0.515,
+        0.14
+      ],
+      "reason": "Se confirman dos acentos pupilares solidos compactos, incompatibles con C0 pero historicamente admitidos en C1 basico. El FAIL final C1 de imagen depende de otro criterio y no convierte este criterio en FAIL C1. No se demuestra perjuicio estatico por ser solidos.",
+      "impacts": {
+        "ink_protection": "OBSERVADO en NPY existentes: toda ink-mask esta en original-protected y editable/protected tienen 0 solapamientos en ambos mapas. INFERIDO: esto protege la tinta del propio mapa; no protege automaticamente tinta perdida al reconstruir. El informe archivado declara 8892 pixeles originales editables si se usa reconstruccion; no es una medicion causal de este defecto local.",
+        "animation": "NO VERIFICADA: informe archivado registra 398 paths, pero no se ejecuto VideoScribe ni animacion. El numero/orden de paths no prueba efecto de este defecto sobre tiempo o gesto.",
+        "artistic": "OBSERVADO: centro pupilar oscuro con blanco ocular alrededor; mirada legible. No se demuestra que vaciarlo mejore expresion o identificacion.",
+        "extraction": "OBSERVADO: la marca esta ya en original y mascara y sobrevive en SVG. Los contactos/irregularidades nuevos se registran aparte; la solidez no es una perdida creada por extraccion.",
+        "svg_legibility": "OBSERVADO: ojos y direccion general de mirada reconocibles en preview; no perjuicio estatico demostrado por la ausencia de centro blanco.",
+        "essential_features": "OBSERVADO: rostro, barba larga, tunica y baston siguen identificables; no desaparece el ojo por tener centro oscuro. La visibilidad de fosas no se resuelve con esta marca.",
+        "colorable_regions": "OBSERVADO: no existe interior blanco pupilar amplio delimitado en el centro solido; el blanco ocular no lo sustituye. INFERIDO: si se exige esa pupila como REGION editable independiente, ese compartimento falta o queda muy reducido; MAYOR condicional a dicha exigencia, sin prueba E2E."
+      },
+      "evidence_files": [
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-14\\original.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-14\\strokes.svg",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-14\\strokes-preview.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-14\\ink-mask.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\frozen\\rubrics.md",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\frozen\\essential-features.json"
+      ],
+      "technical_evidence": {
+        "historical_allegations_preserved": [
+          {
+            "reviewer": "A",
+            "criterion": "pupils",
+            "note": "Dos pupilas sólidas compactas con blanco ocular legible; C0 FAIL, C1 básica admite las dos.",
+            "source_file": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\reviews\\reviewer-a.json",
+            "status": "FAIL",
+            "status_C0": "FAIL",
+            "status_C1": "PASS"
+          },
+          {
+            "reviewer": "B",
+            "criterion": "pupils",
+            "note": "Dos pupilas de punto/disco compacto solido: C0 falla; basica C1 permite estos acentos locales.",
+            "source_file": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\reviews\\reviewer-b.json",
+            "status": "FAIL",
+            "C0": "FAIL",
+            "C1": "PASS"
+          }
+        ],
+        "historical_final_image_not_per_criterion": {
+          "C0": "FAIL",
+          "C1": "FAIL"
+        },
+        "current_read_of_existing_maps": {
+          "original_ink_unprotected": 0,
+          "overlap_original": 0,
+          "overlap_extracted": 0
+        },
+        "source_to_svg_technical_metrics_scope": "Globales por imagen archivadas; no se atribuyen automaticamente al defecto local."
+      },
+      "uncertainties": [
+        "Propuestas de gravedad, sin nueva rubrica aprobada, nuevo PASS/FAIL o aprobacion retroactiva.",
+        "Animacion/VideoScribe y colorista E2E no ejecutados; ausencia de perjuicio estatico observado no acredita todos los usos."
+      ]
+    },
+    {
+      "defect_id": "FP-15-D01",
+      "observed_status": "confirmed",
+      "severity_static": "NORMATIVO",
+      "severity_color_if_region_required": "NORMATIVO",
+      "location_label": "Vetas del baston y pliegues; en FP-13 tambien arrugas frontales (bbox engloba ejemplos dispersos)",
+      "bbox_norm": [
+        0.64,
+        0.42,
+        0.71,
+        0.9
+      ],
+      "reason": "Se confirma diferencia de anchura de veta/pliegues/mechones frente a contornos de tunica/barba. Incumple uniformidad basica C0/C1 sin borrado funcional observado del detalle.",
+      "impacts": {
+        "ink_protection": "OBSERVADO en NPY existentes: toda ink-mask esta en original-protected y editable/protected tienen 0 solapamientos en ambos mapas. INFERIDO: esto protege la tinta del propio mapa; no protege automaticamente tinta perdida al reconstruir. El informe archivado declara 9633 pixeles originales editables si se usa reconstruccion; no es una medicion causal de este defecto local.",
+        "animation": "NO VERIFICADA: informe archivado registra 392 paths, pero no se ejecuto VideoScribe ni animacion. El numero/orden de paths no prueba efecto de este defecto sobre tiempo o gesto.",
+        "artistic": "OBSERVADO: veta/pliegue o arruga mas fina que fronteras principales; jerarquia visible que incumple uniformidad basica. No se demuestra perjuicio artistico universal por esa diferencia.",
+        "extraction": "OBSERVADO: diferencia ya presente en original, permanece en mascara y SVG. No se observa perdida de rasgo por esta diferencia; las rugosidades de vectorizacion se registran aparte.",
+        "svg_legibility": "OBSERVADO: detalle fino y fronteras principales siguen visibles en preview nativo; no perjuicio funcional demostrado atribuible a la jerarquia.",
+        "essential_features": "OBSERVADO: tunica, barba, rostro y baston completo siguen reconocibles; el grosor desigual no borra un rasgo esencial inspeccionado.",
+        "colorable_regions": "NO VERIFICADO: no se demostro que la diferencia de anchura abra un compartimento requerido. OBSERVADO: blancos principales persisten. NORMATIVO en este ambito; sin ensayo E2E de color."
+      },
+      "evidence_files": [
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-15\\original.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-15\\strokes.svg",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-15\\strokes-preview.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-15\\ink-mask.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\frozen\\rubrics.md",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\frozen\\essential-features.json"
+      ],
+      "technical_evidence": {
+        "historical_allegations_preserved": [
+          {
+            "reviewer": "A",
+            "criterion": "line_width",
+            "note": "Básica: veta del bastón y algunos pliegues sensiblemente más finos que contorno de túnica, barba y botas. Diferencia repetida de grosor entre funciones, aunque la figura sigue siendo legible a 512.",
+            "source_file": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\reviews\\reviewer-a.json",
+            "status": "FAIL",
+            "status_C0": "FAIL",
+            "status_C1": "FAIL"
+          },
+          {
+            "reviewer": "B",
+            "criterion": "line_width",
+            "note": "Fronteras de tunica y silueta gruesas frente a incisiones mas finas del baston y pliegues/barba; basica no mantiene grosor uniforme por segmentos.",
+            "source_file": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\reviews\\reviewer-b.json",
+            "status": "FAIL"
+          }
+        ],
+        "historical_final_image_not_per_criterion": {
+          "C0": "FAIL",
+          "C1": "FAIL"
+        },
+        "current_read_of_existing_maps": {
+          "original_ink_unprotected": 0,
+          "overlap_original": 0,
+          "overlap_extracted": 0
+        },
+        "source_to_svg_technical_metrics_scope": "Globales por imagen archivadas; no se atribuyen automaticamente al defecto local."
+      },
+      "uncertainties": [
+        "Propuestas de gravedad, sin nueva rubrica aprobada, nuevo PASS/FAIL o aprobacion retroactiva.",
+        "Animacion/VideoScribe y colorista E2E no ejecutados; ausencia de perjuicio estatico observado no acredita todos los usos."
+      ]
+    },
+    {
+      "defect_id": "FP-15-D02",
+      "observed_status": "confirmed",
+      "severity_static": "NORMATIVO",
+      "severity_color_if_region_required": "MAYOR",
+      "location_label": "Centros pupilares (izquierda/derecha se refieren a imagen)",
+      "bbox_norm": [
+        0.46,
+        0.11,
+        0.53,
+        0.145
+      ],
+      "reason": "Se confirman dos centros pupilares compactos solidos con blanco ocular. Incumplen C0; admisibilidad C1 basica historica se conserva. No se duplica como incumplimiento C1 ni se inventa centro coloreable.",
+      "impacts": {
+        "ink_protection": "OBSERVADO en NPY existentes: toda ink-mask esta en original-protected y editable/protected tienen 0 solapamientos en ambos mapas. INFERIDO: esto protege la tinta del propio mapa; no protege automaticamente tinta perdida al reconstruir. El informe archivado declara 9633 pixeles originales editables si se usa reconstruccion; no es una medicion causal de este defecto local.",
+        "animation": "NO VERIFICADA: informe archivado registra 392 paths, pero no se ejecuto VideoScribe ni animacion. El numero/orden de paths no prueba efecto de este defecto sobre tiempo o gesto.",
+        "artistic": "OBSERVADO: centro pupilar oscuro con blanco ocular alrededor; mirada legible. No se demuestra que vaciarlo mejore expresion o identificacion.",
+        "extraction": "OBSERVADO: la marca esta ya en original y mascara y sobrevive en SVG. Los contactos/irregularidades nuevos se registran aparte; la solidez no es una perdida creada por extraccion.",
+        "svg_legibility": "OBSERVADO: ojos y direccion general de mirada reconocibles en preview; no perjuicio estatico demostrado por la ausencia de centro blanco.",
+        "essential_features": "OBSERVADO: rostro, barba larga, tunica y baston siguen identificables; no desaparece el ojo por tener centro oscuro. La visibilidad de fosas no se resuelve con esta marca.",
+        "colorable_regions": "OBSERVADO: no existe interior blanco pupilar amplio delimitado en el centro solido; el blanco ocular no lo sustituye. INFERIDO: si se exige esa pupila como REGION editable independiente, ese compartimento falta o queda muy reducido; MAYOR condicional a dicha exigencia, sin prueba E2E."
+      },
+      "evidence_files": [
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-15\\original.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-15\\strokes.svg",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-15\\strokes-preview.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-15\\ink-mask.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\frozen\\rubrics.md",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\frozen\\essential-features.json"
+      ],
+      "technical_evidence": {
+        "historical_allegations_preserved": [
+          {
+            "reviewer": "A",
+            "criterion": "pupils",
+            "note": "Dos pupilas compactas sólidas dentro de ojos delineados; blanco ocular visible alrededor. C0 falla; C1 básica las admite.",
+            "source_file": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\reviews\\reviewer-a.json",
+            "status": "FAIL",
+            "status_C0": "FAIL",
+            "status_C1": "PASS"
+          },
+          {
+            "reviewer": "B",
+            "criterion": "pupils",
+            "note": "Dos pupilas compactas solidas, con blanco ocular alrededor: C0 falla; admisibles como MARK en basica C1.",
+            "source_file": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\reviews\\reviewer-b.json",
+            "status": "FAIL",
+            "C0": "FAIL",
+            "C1": "PASS"
+          }
+        ],
+        "historical_final_image_not_per_criterion": {
+          "C0": "FAIL",
+          "C1": "FAIL"
+        },
+        "current_read_of_existing_maps": {
+          "original_ink_unprotected": 0,
+          "overlap_original": 0,
+          "overlap_extracted": 0
+        },
+        "source_to_svg_technical_metrics_scope": "Globales por imagen archivadas; no se atribuyen automaticamente al defecto local."
+      },
+      "uncertainties": [
+        "Propuestas de gravedad, sin nueva rubrica aprobada, nuevo PASS/FAIL o aprobacion retroactiva.",
+        "Animacion/VideoScribe y colorista E2E no ejecutados; ausencia de perjuicio estatico observado no acredita todos los usos."
+      ]
+    },
+    {
+      "defect_id": "FP-16-D01",
+      "observed_status": "confirmed",
+      "severity_static": "NORMATIVO",
+      "severity_color_if_region_required": "NORMATIVO",
+      "location_label": "Vetas del baston y pliegues; en FP-13 tambien arrugas frontales (bbox engloba ejemplos dispersos)",
+      "bbox_norm": [
+        0.65,
+        0.43,
+        0.72,
+        0.9
+      ],
+      "reason": "Se confirma jerarquia de vetas/pliegues/barba frente a tunica/capa, prohibida por uniformidad basica C0/C1. Figura y detalles permanecen legibles; no perjuicio funcional demostrado atribuible a esa jerarquia.",
+      "impacts": {
+        "ink_protection": "OBSERVADO en NPY existentes: toda ink-mask esta en original-protected y editable/protected tienen 0 solapamientos en ambos mapas. INFERIDO: esto protege la tinta del propio mapa; no protege automaticamente tinta perdida al reconstruir. El informe archivado declara 7956 pixeles originales editables si se usa reconstruccion; no es una medicion causal de este defecto local.",
+        "animation": "NO VERIFICADA: informe archivado registra 320 paths, pero no se ejecuto VideoScribe ni animacion. El numero/orden de paths no prueba efecto de este defecto sobre tiempo o gesto.",
+        "artistic": "OBSERVADO: veta/pliegue o arruga mas fina que fronteras principales; jerarquia visible que incumple uniformidad basica. No se demuestra perjuicio artistico universal por esa diferencia.",
+        "extraction": "OBSERVADO: diferencia ya presente en original, permanece en mascara y SVG. No se observa perdida de rasgo por esta diferencia; las rugosidades de vectorizacion se registran aparte.",
+        "svg_legibility": "OBSERVADO: detalle fino y fronteras principales siguen visibles en preview nativo; no perjuicio funcional demostrado atribuible a la jerarquia.",
+        "essential_features": "OBSERVADO: tunica, barba, rostro y baston completo siguen reconocibles; el grosor desigual no borra un rasgo esencial inspeccionado.",
+        "colorable_regions": "NO VERIFICADO: no se demostro que la diferencia de anchura abra un compartimento requerido. OBSERVADO: blancos principales persisten. NORMATIVO en este ambito; sin ensayo E2E de color."
+      },
+      "evidence_files": [
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-16\\original.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-16\\strokes.svg",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-16\\strokes-preview.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-16\\ink-mask.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\frozen\\rubrics.md",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\frozen\\essential-features.json"
+      ],
+      "technical_evidence": {
+        "historical_allegations_preserved": [
+          {
+            "reviewer": "A",
+            "criterion": "line_width",
+            "note": "Básica: vetas del bastón, pliegues y algunos mechones son más finos que las fronteras de túnica/capa. Diferencia repetida de grosor entre funciones, aunque la figura sigue siendo legible a 512.",
+            "source_file": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\reviews\\reviewer-a.json",
+            "status": "FAIL",
+            "status_C0": "FAIL",
+            "status_C1": "FAIL"
+          },
+          {
+            "reviewer": "B",
+            "criterion": "line_width",
+            "note": "La silueta y ropa son mas gruesas que incisiones afinadas del baston y detalles de barba; jerarquia visible en variante basica.",
+            "source_file": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\reviews\\reviewer-b.json",
+            "status": "FAIL"
+          }
+        ],
+        "historical_final_image_not_per_criterion": {
+          "C0": "FAIL",
+          "C1": "FAIL"
+        },
+        "current_read_of_existing_maps": {
+          "original_ink_unprotected": 0,
+          "overlap_original": 0,
+          "overlap_extracted": 0
+        },
+        "source_to_svg_technical_metrics_scope": "Globales por imagen archivadas; no se atribuyen automaticamente al defecto local."
+      },
+      "uncertainties": [
+        "Propuestas de gravedad, sin nueva rubrica aprobada, nuevo PASS/FAIL o aprobacion retroactiva.",
+        "Animacion/VideoScribe y colorista E2E no ejecutados; ausencia de perjuicio estatico observado no acredita todos los usos."
+      ]
+    },
+    {
+      "defect_id": "FP-16-D02",
+      "observed_status": "confirmed",
+      "severity_static": "NORMATIVO",
+      "severity_color_if_region_required": "MAYOR",
+      "location_label": "Centros pupilares (izquierda/derecha se refieren a imagen)",
+      "bbox_norm": [
+        0.455,
+        0.132,
+        0.52,
+        0.167
+      ],
+      "reason": "Se confirma pupila proxima ovalada vertical solida, contraria a C0 y a excepcion C1 de disco compacto. La lejana esta parcialmente ocluida y su forma completa sigue indeterminada, como adjudicacion C; no confirmo la afirmacion de B de dos ovalos completos. Su mirada sigue reconocible.",
+      "impacts": {
+        "ink_protection": "OBSERVADO en NPY existentes: toda ink-mask esta en original-protected y editable/protected tienen 0 solapamientos en ambos mapas. INFERIDO: esto protege la tinta del propio mapa; no protege automaticamente tinta perdida al reconstruir. El informe archivado declara 7956 pixeles originales editables si se usa reconstruccion; no es una medicion causal de este defecto local.",
+        "animation": "NO VERIFICADA: informe archivado registra 320 paths, pero no se ejecuto VideoScribe ni animacion. El numero/orden de paths no prueba efecto de este defecto sobre tiempo o gesto.",
+        "artistic": "OBSERVADO: centro pupilar oscuro con blanco ocular alrededor; mirada legible. No se demuestra que vaciarlo mejore expresion o identificacion.",
+        "extraction": "OBSERVADO: la marca esta ya en original y mascara y sobrevive en SVG. Los contactos/irregularidades nuevos se registran aparte; la solidez no es una perdida creada por extraccion.",
+        "svg_legibility": "OBSERVADO: ojos y direccion general de mirada reconocibles en preview; no perjuicio estatico demostrado por la ausencia de centro blanco.",
+        "essential_features": "OBSERVADO: rostro, barba larga, tunica y baston siguen identificables; no desaparece el ojo por tener centro oscuro. La visibilidad de fosas no se resuelve con esta marca.",
+        "colorable_regions": "OBSERVADO: no existe interior blanco pupilar amplio delimitado en el centro solido; el blanco ocular no lo sustituye. INFERIDO: si se exige esa pupila como REGION editable independiente, ese compartimento falta o queda muy reducido; MAYOR condicional a dicha exigencia, sin prueba E2E."
+      },
+      "evidence_files": [
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-16\\original.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-16\\strokes.svg",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-16\\strokes-preview.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-16\\ink-mask.png",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\frozen\\rubrics.md",
+        "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\frozen\\essential-features.json"
+      ],
+      "technical_evidence": {
+        "historical_allegations_preserved": [
+          {
+            "reviewer": "A",
+            "criterion": "pupils",
+            "note": "Dos acentos sólidos. El próximo es verticalmente alargado y no un disco simple; el lejano está parcialmente ocluido por la nariz y no resuelvo su compactación. C0 falla; C1 no obtiene PASS.",
+            "source_file": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\reviews\\reviewer-a.json",
+            "status": "FAIL",
+            "status_C0": "FAIL",
+            "status_C1": "FAIL"
+          },
+          {
+            "reviewer": "B",
+            "criterion": "pupils",
+            "note": "Dos pupilas solidas verticales/alargadas, sin forma de disco simple; C0 y C1 fallan.",
+            "source_file": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\reviews\\reviewer-b.json",
+            "status": "FAIL",
+            "C0": "FAIL",
+            "C1": "FAIL"
+          },
+          {
+            "reviewer": "C-adjudication",
+            "criterion": "pupils",
+            "note": "La pupila próxima es un óvalo vertical alargado; la lejana está parcialmente tapada por nariz/borde ocular y se mantiene indeterminada. C0 falla por sólido; C1 falla ya por el óvalo próximo y por jerarquía de grosor en básica.",
+            "source_file": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\reviews\\adjudication.json",
+            "status_C0": "FAIL",
+            "status_C1": "FAIL"
+          }
+        ],
+        "historical_final_image_not_per_criterion": {
+          "C0": "FAIL",
+          "C1": "FAIL"
+        },
+        "current_read_of_existing_maps": {
+          "original_ink_unprotected": 0,
+          "overlap_original": 0,
+          "overlap_extracted": 0
+        },
+        "source_to_svg_technical_metrics_scope": "Globales por imagen archivadas; no se atribuyen automaticamente al defecto local."
+      },
+      "uncertainties": [
+        "Propuestas de gravedad, sin nueva rubrica aprobada, nuevo PASS/FAIL o aprobacion retroactiva.",
+        "Animacion/VideoScribe y colorista E2E no ejecutados; ausencia de perjuicio estatico observado no acredita todos los usos.",
+        "La forma completa del acento lejano sigue indeterminada por oclusion; no se fuerza acuerdo A/B/C."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "scope": "six frozen BASIC PNGs only",
+  "inputs": [
+    {
+      "id": "DB-001",
+      "path": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\baselines\\TS-DB-BASELINE-001\\evidence\\delivered\\pistolero-disney-basic-20261201-a28fda90.png",
+      "sha256": "21c5093a342ba383245803e8af13a62cea075afdc7c9f948f6ab12d2824b3882"
+    },
+    {
+      "id": "DB-002",
+      "path": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\baselines\\TS-DB-BASELINE-001\\evidence\\delivered\\rana-romana-disney-basic-20261201-933a0c8a.png",
+      "sha256": "0a1db866dcafa795e67c1262149b44f2f437bddce1596db57a7e39cb55652b6a"
+    },
+    {
+      "id": "DB-003",
+      "path": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\baselines\\TS-DB-BASELINE-001\\evidence\\delivered\\dalmata-disney-basic-77ed5456.png",
+      "sha256": "676d4d92e61b0cd88b79a4663c8b968b2187fb39081abf3b9da8b22d31cb9103"
+    },
+    {
+      "id": "DB-004",
+      "path": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\baselines\\TS-DB-BASELINE-001\\evidence\\delivered\\leon-rugiendo-disney-basic-ad9ef754.png",
+      "sha256": "f1acfc0c6ace649b96717c02acf80c5babea45441a697ae2e7a9eb0bac9353e4"
+    },
+    {
+      "id": "DB-005",
+      "path": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\baselines\\TS-DB-BASELINE-001\\evidence\\delivered\\porsche-911-disney-basic-cb4fd137.png",
+      "sha256": "13e297a5049249427b048a4a287409bac201ba9daef32bbef692319b89b1c75a"
+    },
+    {
+      "id": "DB-006",
+      "path": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\baselines\\TS-DB-BASELINE-001\\evidence\\delivered\\druida-celta-disney-basic-d8bd5ce9.png",
+      "sha256": "78443198f21a86451842ff844e542de29fcfd4c29a28809847116b497b03df4b"
+    }
+  ],
+  "options": {
+    "threshold": null,
+    "stroke_color": null,
+    "stroke_width": null,
+    "simplify_tolerance": 0.65,
+    "max_pixels": 16000000,
+    "shadows": false,
+    "shadow_color": "#333333",
+    "shadow_spacing": 6.0,
+    "shadow_strength": 0.65,
+    "shadow_light_angle": 225.0,
+    "shadow_light_elevation": 45.0,
+    "shadows_only": false,
+    "pupils": "trace",
+    "layer": "strokes",
+    "color_count": 32,
+    "color_background": "auto",
+    "color_format": "svg",
+    "color_fill_under_ink": false,
+    "color_smooth": false,
+    "shadow_format": "svg",
+    "ink_mode": "magenta",
+    "outer_stroke_width": null,
+    "suppress_dark_texture": false,
+    "preprocessing": "none",
+    "min_path_length": 0.0,
+    "stroke_order": "proximity"
+  },
+  "python": "3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 64 bit (AMD64)]",
+  "executable": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\.venv\\Scripts\\python.exe",
+  "packages": {
+    "Pillow": "13.0.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-image": "0.26.0"
+  },
+  "pipeline_sources": {
+    "svg_generator/models.py": "b592824797d52728178cd78bb50c717bc6508343db7f1af7ad4297f7b169cf24",
+    "svg_generator/engine.py": "468620777b9fb3d0742304d95f97488b3451b2cb6a0514bbe46cda4910fe04a5",
+    "svg_generator/image.py": "cfd2b1cfa428057dffbc9dd50402355abd2ad2f14bc6bfee7e97d65146763835",
+    "svg_generator/tracing.py": "94f6ccf63e22beefb907fcffbcfe38e221261d4c7aaa91c38abe77f2540f7150",
+    "svg_generator/preprocessing.py": "6e085dcdca696980d77b6f908f139c5992f367cf4d66b9abf0a1a99b85cb438d",
+    "svg_generator/mask_edits.py": "40628135423c9cee0cc2f81b5de66623215f986e715543e96897095dc4707c27",
+    "svg_generator/ordering.py": "05ac0824108fc0f7fcb38493dc0666ea0a8a29082468f90a418f051f82fe44dd",
+    "svg_generator/geometry.py": "f104482552a9f40f929c87d79c631ca397e43b152096cd19572afcc11184ae0c",
+    "svg_generator/svg.py": "f500dd69824c68a2c9e16d649c57d7deda65070af49b1205357243406fe368d7",
+    "svg_generator/pupils.py": "cb506b26b4d3b245f4f1fd7b4c5809650b44165c0ce7a12c0c507427cb698e83",
+    "svg_generator/outline.py": "c0708052d9c9db0166fc7188d18582308f70722bbeb5f2bffbdb59b0b5976b2c",
+    "svg_generator/__main__.py": "594a2210a7144a52c6f98504b8da6303aef89451f2f08a9044170654abcdacce"
+  },
+  "baseline_zip_sha256": "43688a4ddc5d8004131c014f81bd9867144265d16cdf182e7f97bf5d1750ea7c"
+}

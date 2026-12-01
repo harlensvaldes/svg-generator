@@ -1,0 +1,508 @@
+{
+  "viewer": "functions view_image (version not exposed)",
+  "viewed_images": [
+    "cases/K1/original.png",
+    "results/K1-global-600.png",
+    "cases/K1/source-editable.png",
+    "results/K1-eyes.png",
+    "results/K1-body-spots.png",
+    "results/K1-solid-vs-hollow.png",
+    "cases/K2/original.png",
+    "results/K2-global-600.png",
+    "results/K2-mouth.png",
+    "results/K2-eyes.png",
+    "results/K2-mouth-source-connectivity.png",
+    "results/K2-mouth-source-connectivity-8.png",
+    "results/K2-mouth-real-mask-connectivity.png"
+  ],
+  "global_context_returned_after_crops": [
+    "results/K1-global-600.png",
+    "results/K2-global-600.png"
+  ],
+  "image_operations": [
+    {
+      "output": "K1-global-600.png",
+      "source": "cases/K1/original.png",
+      "source_sha256": "b47dd201834ef90597a53d9b7c43b01b0671f21a04adb908e9ba35d3ade72f14",
+      "box_xywh": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "scale": 0.4784688995215311,
+      "resampling": "Pillow LANCZOS",
+      "panel_offset": [
+        0,
+        30
+      ],
+      "visually_viewed": true
+    },
+    {
+      "output": "K1-global-600.png",
+      "source": "cases/K1/mask.png",
+      "source_sha256": "46f34072179c44c9e0c6cb352ef69cc191d5e1ef03767c0aba99ef17252786e4",
+      "box_xywh": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "scale": 0.4784688995215311,
+      "resampling": "Pillow LANCZOS",
+      "panel_offset": [
+        600,
+        30
+      ],
+      "visually_viewed": true
+    },
+    {
+      "output": "K1-global-600.png",
+      "source": "cases/K1/render.png",
+      "source_sha256": "e7dd9690495b7478a0be198eaefc0e146bf95f77ef654f681dcc996afed20086",
+      "box_xywh": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "scale": 0.4784688995215311,
+      "resampling": "Pillow LANCZOS",
+      "panel_offset": [
+        1200,
+        30
+      ],
+      "visually_viewed": true
+    },
+    {
+      "output": "K2-global-600.png",
+      "source": "cases/K2/original.png",
+      "source_sha256": "7f06f4905cbcf50dd8dae33c4ae6e18edd3e54273ecdc90c76d629b19a67d46f",
+      "box_xywh": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "scale": 0.4784688995215311,
+      "resampling": "Pillow LANCZOS",
+      "panel_offset": [
+        0,
+        30
+      ],
+      "visually_viewed": true
+    },
+    {
+      "output": "K2-global-600.png",
+      "source": "cases/K2/mask.png",
+      "source_sha256": "dcfa812713a8e34064963cbae22e8c04305f5374bc2213dd27e4d1d345048c33",
+      "box_xywh": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "scale": 0.4784688995215311,
+      "resampling": "Pillow LANCZOS",
+      "panel_offset": [
+        600,
+        30
+      ],
+      "visually_viewed": true
+    },
+    {
+      "output": "K2-global-600.png",
+      "source": "cases/K2/render.png",
+      "source_sha256": "c405bb3c94d4f7dd399e69da32c9c669d6fc6e511a77c10d808ca780cc81c899",
+      "box_xywh": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "scale": 0.4784688995215311,
+      "resampling": "Pillow LANCZOS",
+      "panel_offset": [
+        1200,
+        30
+      ],
+      "visually_viewed": true
+    },
+    {
+      "output": "K1-eyes.png",
+      "source": "cases/K1/original.png",
+      "source_sha256": "b47dd201834ef90597a53d9b7c43b01b0671f21a04adb908e9ba35d3ade72f14",
+      "box_xywh": [
+        760,
+        115,
+        270,
+        180
+      ],
+      "scale": 3,
+      "resampling": "Pillow NEAREST",
+      "panel_offset": [
+        0,
+        30
+      ],
+      "visually_viewed": true
+    },
+    {
+      "output": "K1-eyes.png",
+      "source": "cases/K1/mask.png",
+      "source_sha256": "46f34072179c44c9e0c6cb352ef69cc191d5e1ef03767c0aba99ef17252786e4",
+      "box_xywh": [
+        760,
+        115,
+        270,
+        180
+      ],
+      "scale": 3,
+      "resampling": "Pillow NEAREST",
+      "panel_offset": [
+        810,
+        30
+      ],
+      "visually_viewed": true
+    },
+    {
+      "output": "K1-eyes.png",
+      "source": "cases/K1/render.png",
+      "source_sha256": "e7dd9690495b7478a0be198eaefc0e146bf95f77ef654f681dcc996afed20086",
+      "box_xywh": [
+        760,
+        115,
+        270,
+        180
+      ],
+      "scale": 3,
+      "resampling": "Pillow NEAREST",
+      "panel_offset": [
+        1620,
+        30
+      ],
+      "visually_viewed": true
+    },
+    {
+      "output": "K1-body-spots.png",
+      "source": "cases/K1/original.png",
+      "source_sha256": "b47dd201834ef90597a53d9b7c43b01b0671f21a04adb908e9ba35d3ade72f14",
+      "box_xywh": [
+        190,
+        490,
+        540,
+        470
+      ],
+      "scale": 1,
+      "resampling": "Pillow NEAREST",
+      "panel_offset": [
+        0,
+        30
+      ],
+      "visually_viewed": true
+    },
+    {
+      "output": "K1-body-spots.png",
+      "source": "cases/K1/mask.png",
+      "source_sha256": "46f34072179c44c9e0c6cb352ef69cc191d5e1ef03767c0aba99ef17252786e4",
+      "box_xywh": [
+        190,
+        490,
+        540,
+        470
+      ],
+      "scale": 1,
+      "resampling": "Pillow NEAREST",
+      "panel_offset": [
+        540,
+        30
+      ],
+      "visually_viewed": true
+    },
+    {
+      "output": "K1-body-spots.png",
+      "source": "cases/K1/render.png",
+      "source_sha256": "e7dd9690495b7478a0be198eaefc0e146bf95f77ef654f681dcc996afed20086",
+      "box_xywh": [
+        190,
+        490,
+        540,
+        470
+      ],
+      "scale": 1,
+      "resampling": "Pillow NEAREST",
+      "panel_offset": [
+        1080,
+        30
+      ],
+      "visually_viewed": true
+    },
+    {
+      "output": "K1-solid-vs-hollow.png",
+      "source": "cases/K1/original.png",
+      "source_sha256": "b47dd201834ef90597a53d9b7c43b01b0671f21a04adb908e9ba35d3ade72f14",
+      "box_xywh": [
+        625,
+        600,
+        90,
+        160
+      ],
+      "scale": 4,
+      "resampling": "Pillow NEAREST",
+      "panel_offset": [
+        0,
+        30
+      ],
+      "visually_viewed": true
+    },
+    {
+      "output": "K1-solid-vs-hollow.png",
+      "source": "cases/K1/mask.png",
+      "source_sha256": "46f34072179c44c9e0c6cb352ef69cc191d5e1ef03767c0aba99ef17252786e4",
+      "box_xywh": [
+        625,
+        600,
+        90,
+        160
+      ],
+      "scale": 4,
+      "resampling": "Pillow NEAREST",
+      "panel_offset": [
+        360,
+        30
+      ],
+      "visually_viewed": true
+    },
+    {
+      "output": "K1-solid-vs-hollow.png",
+      "source": "cases/K1/render.png",
+      "source_sha256": "e7dd9690495b7478a0be198eaefc0e146bf95f77ef654f681dcc996afed20086",
+      "box_xywh": [
+        625,
+        600,
+        90,
+        160
+      ],
+      "scale": 4,
+      "resampling": "Pillow NEAREST",
+      "panel_offset": [
+        720,
+        30
+      ],
+      "visually_viewed": true
+    },
+    {
+      "output": "K2-mouth.png",
+      "source": "cases/K2/original.png",
+      "source_sha256": "7f06f4905cbcf50dd8dae33c4ae6e18edd3e54273ecdc90c76d629b19a67d46f",
+      "box_xywh": [
+        890,
+        300,
+        180,
+        235
+      ],
+      "scale": 3,
+      "resampling": "Pillow NEAREST",
+      "panel_offset": [
+        0,
+        30
+      ],
+      "visually_viewed": true
+    },
+    {
+      "output": "K2-mouth.png",
+      "source": "cases/K2/mask.png",
+      "source_sha256": "dcfa812713a8e34064963cbae22e8c04305f5374bc2213dd27e4d1d345048c33",
+      "box_xywh": [
+        890,
+        300,
+        180,
+        235
+      ],
+      "scale": 3,
+      "resampling": "Pillow NEAREST",
+      "panel_offset": [
+        540,
+        30
+      ],
+      "visually_viewed": true
+    },
+    {
+      "output": "K2-mouth.png",
+      "source": "cases/K2/render.png",
+      "source_sha256": "c405bb3c94d4f7dd399e69da32c9c669d6fc6e511a77c10d808ca780cc81c899",
+      "box_xywh": [
+        890,
+        300,
+        180,
+        235
+      ],
+      "scale": 3,
+      "resampling": "Pillow NEAREST",
+      "panel_offset": [
+        1080,
+        30
+      ],
+      "visually_viewed": true
+    },
+    {
+      "output": "K2-eyes.png",
+      "source": "cases/K2/original.png",
+      "source_sha256": "7f06f4905cbcf50dd8dae33c4ae6e18edd3e54273ecdc90c76d629b19a67d46f",
+      "box_xywh": [
+        790,
+        145,
+        210,
+        110
+      ],
+      "scale": 3,
+      "resampling": "Pillow NEAREST",
+      "panel_offset": [
+        0,
+        30
+      ],
+      "visually_viewed": true
+    },
+    {
+      "output": "K2-eyes.png",
+      "source": "cases/K2/mask.png",
+      "source_sha256": "dcfa812713a8e34064963cbae22e8c04305f5374bc2213dd27e4d1d345048c33",
+      "box_xywh": [
+        790,
+        145,
+        210,
+        110
+      ],
+      "scale": 3,
+      "resampling": "Pillow NEAREST",
+      "panel_offset": [
+        630,
+        30
+      ],
+      "visually_viewed": true
+    },
+    {
+      "output": "K2-eyes.png",
+      "source": "cases/K2/render.png",
+      "source_sha256": "c405bb3c94d4f7dd399e69da32c9c669d6fc6e511a77c10d808ca780cc81c899",
+      "box_xywh": [
+        790,
+        145,
+        210,
+        110
+      ],
+      "scale": 3,
+      "resampling": "Pillow NEAREST",
+      "panel_offset": [
+        1260,
+        30
+      ],
+      "visually_viewed": true
+    },
+    {
+      "output": "K2-mouth-source-connectivity.png",
+      "source": "cases/K2/original.png and cases/K2/source-labels.npy",
+      "source_sha256": [
+        "7f06f4905cbcf50dd8dae33c4ae6e18edd3e54273ecdc90c76d629b19a67d46f",
+        "3bd3460bd328fa6111c86ebe9d61f67a538de97bf44dea057b0865fb29a1b87d"
+      ],
+      "box_xywh": [
+        890,
+        300,
+        180,
+        235
+      ],
+      "scale": 3,
+      "resampling": "Pillow NEAREST",
+      "operation": "diagnostic green 1-native-pixel polyline along four-connected label 24 path, original unmodified",
+      "panel_offset": [
+        0,
+        0
+      ],
+      "visually_viewed": true
+    },
+    {
+      "output": "K2-mouth-source-connectivity-8.png",
+      "source": "cases/K2/original.png and cases/K2/source-labels.npy",
+      "source_sha256": [
+        "7f06f4905cbcf50dd8dae33c4ae6e18edd3e54273ecdc90c76d629b19a67d46f",
+        "3bd3460bd328fa6111c86ebe9d61f67a538de97bf44dea057b0865fb29a1b87d"
+      ],
+      "box_xywh": [
+        890,
+        300,
+        180,
+        235
+      ],
+      "scale": 3,
+      "resampling": "Pillow NEAREST",
+      "operation": "diagnostic green 1-native-pixel polyline along eight-connected label24 path",
+      "panel_offset": [
+        0,
+        0
+      ],
+      "visually_viewed": true
+    },
+    {
+      "output": "K2-mouth-real-mask-connectivity.png",
+      "source": "cases/K2/original.png and cases/K2/mask.png",
+      "source_sha256": [
+        "7f06f4905cbcf50dd8dae33c4ae6e18edd3e54273ecdc90c76d629b19a67d46f",
+        "dcfa812713a8e34064963cbae22e8c04305f5374bc2213dd27e4d1d345048c33"
+      ],
+      "box_xywh": [
+        890,
+        300,
+        180,
+        235
+      ],
+      "scale": 3,
+      "resampling": "Pillow NEAREST",
+      "operation": "diagnostic green 1-native-pixel polyline along four-connected white real-mask path; unmodified original retained",
+      "panel_offset": [
+        0,
+        0
+      ],
+      "visually_viewed": true
+    }
+  ],
+  "tool_history": [
+    {
+      "tool": "exec_command PowerShell",
+      "operation": "Inventory package and read supplied SKILL, README, all four references, briefs, contracts, provenance, manifest and region JSONs; no external sources"
+    },
+    {
+      "tool": "Python 3.12.0 / Pillow 11.0.0 / stdlib",
+      "operation": "SHA256 all manifest inputs, pixels, XML, NPY headers and samples, connected components, mask counts, crops, connectivity"
+    },
+    {
+      "tool": "view_image",
+      "operation": "Images listed above only; global panels shown a second time after detail views"
+    }
+  ],
+  "diagnostic_corrections": [
+    {
+      "stage": "first Python attempt",
+      "observation": "numpy absent; ModuleNotFoundError",
+      "resolution": "Pillow and Python stdlib only; no install or extra source"
+    },
+    {
+      "stage": "initial map-polarity assumption",
+      "observation": "White-as-selected produced totals inconsistent with archived JSON",
+      "resolution": "Black selected (0) verified by exact protected/editable counts; final overlap 0 in both maps/cases. Initial numbers not used."
+    },
+    {
+      "stage": "K2 first individual note",
+      "observation": "Claim of four-connected source-label path was premature. Source label24 shares ID at two samples, but no 4- or 8-connected path within label map.",
+      "resolution": "Corrected individual note. Tested real mask white path (217 pixels) and archived render white path (221 pixels), both present. Source editable/protected band separates pixel components. Empty-path diagnostic images are not evidence of a source-label path."
+    }
+  ],
+  "not_executed": [
+    "New generation or correction",
+    "Original, skill, engine or baseline mutations",
+    "Motor extraction rerun",
+    "New SVG rendering",
+    "Engine determinism reproduction",
+    "Painting/export E2E",
+    "Animation or VideoScribe"
+  ]
+}

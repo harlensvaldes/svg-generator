@@ -1,0 +1,11 @@
+# Registro de herramientas e inspecciones
+
+El registro completo y verificable de fuentes, hashes, cajas (x,y,ancho,alto), escalas y remuestreo est? en `tool-inspection-log.json`. Coordenadas en el original 1254?1254, origen superior izquierdo. Los tr?pticos son original / m?scara real archivada / render archivado, sin redibujado. Recortes 2? NEAREST; vistas completas 600/1254? LANCZOS; pupila K2 4? NEAREST. No se us? superresoluci?n.
+
+Se vieron ambos originales completos mediante view_image, las seis vistas globales a 600px y todos los diez tr?pticos finales. En K1: cara (455,75,280,265), agarre (777,370,180,210), botas/extremo del bast?n (295,1030,610,224), emblema (484,740,225,190), cabello superior (350,0,440,180). En K2: ojos (790,145,245,115), boca/nariz (850,235,240,340), melena (570,0,490,220), patas (65,1050,1040,204), cola (20,350,240,470). Se vieron tres recortes adicionales de pupila K2 (820,180,90,70) a 4?. Se volvi? a las vistas globales despu?s del detalle.
+
+Las im?genes raw de protecci?n/editabilidad no se abrieron visualmente; s? se leyeron p?xeles, sus NPY, sus JSON y sus muestras sem?nticas. No se presenta ese an?lisis como pintura E2E. Render.png es archivo hist?rico visto, no render reci?n ejecutado. XML le?do no equivale a renderizar SVG. Herramienta de visi?n no expone versi?n; Python 3.12.0/Pillow 11.0.0 identificados. NumPy y CairoSVG no est?n disponibles; no se instalaron dependencias ni se abri? otra fuente.
+
+Incidencias del an?lisis: el primer intento NumPy fall? antes de procesar. En una primera pasada se contaron p?xeles no nulos como activos y se invirti? la m?scara; las muestras y el JSON demostraron que activo=0. Se corrigieron diagn?sticos y se releyeron las vistas finales. Una comparaci?n inicial de manifiesto us? separadores Windows y devolvi? falsos no encontrados; se normaliz? a barras y los 40 hashes coincidieron. Se registra la vista inicial invertida de cara K1 como diagn?stico transitorio visto, nunca como evidencia de defecto. Fuentes originales intactas.
+
+No se ejecutaron generaci?n, correcci?n, conversi?n, render nuevo, pintura, exportaci?n de pintura, animaci?n ni modificaci?n de skill/motor/baseline. La ?nica escritura fue en results.

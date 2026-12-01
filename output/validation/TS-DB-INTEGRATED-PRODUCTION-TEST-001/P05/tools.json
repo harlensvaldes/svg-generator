@@ -1,0 +1,85 @@
+[
+  {
+    "tool": "exec_command",
+    "purpose": "Lectura de skills obligatorias y referencias, versión de formato, imagegen, memoria contextual y planificación; ninguna modificación de contratos.",
+    "result": "read"
+  },
+  {
+    "tool": "codebase-memory-mcp.search_graph",
+    "purpose": "Descubrir convert_image/TraceOptions",
+    "project": "trazoStudio",
+    "result": "error: project not found or not indexed"
+  },
+  {
+    "tool": "codebase-memory-mcp.search_graph/get_code_snippet",
+    "purpose": "Descubrir y leer convert_image/TraceOptions",
+    "project": "trazostudio-main",
+    "result": "success; interfaz posteriormente corroborada con runtime local"
+  },
+  {
+    "tool": "exec_command",
+    "purpose": "Comprobar entorno y configuración",
+    "result": "pyproject.toml no existe; no afecta generación/extracción. requirements.txt y runtime inspeccionados."
+  },
+  {
+    "tool": "image_gen.imagegen",
+    "purpose": "Inicial básica",
+    "result": "generated",
+    "detail": "generations.json contiene petición exacta, horas y output_hint"
+  },
+  {
+    "tool": "image_gen.imagegen",
+    "purpose": "Inicial avanzada",
+    "result": "generated",
+    "detail": "generations.json contiene petición exacta, horas y output_hint"
+  },
+  {
+    "tool": "exec_command/Copy-Item",
+    "purpose": "Conservar ambos originales y copias candidatas por separado",
+    "result": "success; hashes idénticos; originales de proveedor intactos"
+  },
+  {
+    "tool": "exec_command/Python",
+    "purpose": "Píxeles, recortes deterministas, hashes, dependencias y extracción existente",
+    "result": "success",
+    "script": "inspect_extract.py",
+    "details": "environment.json y *-technical.json, *-pixels.json, *-engine-report.json"
+  },
+  {
+    "tool": "playwright.browser_run_code_unsafe",
+    "purpose": "Render SVG con acceso fs mediante require",
+    "result": "error: require is not defined; ningún render producido"
+  },
+  {
+    "tool": "playwright.browser_run_code_unsafe",
+    "purpose": "Render SVG con import dinámico node:fs",
+    "result": "error: ERR_VM_DYNAMIC_IMPORT_CALLBACK_MISSING; ningún render producido"
+  },
+  {
+    "tool": "playwright.browser_run_code_unsafe",
+    "purpose": "Render de SVG no alterado por file URI, pestaña temporal separada cerrada al terminar",
+    "result": "success; Chromium 158.0.8127.89, viewport 1254x1254, devicePixelRatio 1.0000000298023224",
+    "details": "renderer.json"
+  },
+  {
+    "tool": "view_image",
+    "purpose": "Visión global de ambas imágenes, máscara real y render, y comparativas localizadas de cabeza, garras y raíz alar",
+    "result": "inspected",
+    "views": [
+      "basic-comparison-global.png",
+      "advanced-comparison-global.png",
+      "basic-comparison-head.png",
+      "advanced-comparison-head.png",
+      "basic-comparison-feet.png",
+      "advanced-comparison-feet.png",
+      "basic-comparison-wing-root.png",
+      "advanced-comparison-wing-root.png"
+    ]
+  },
+  {
+    "tool": "exec_command/Python",
+    "purpose": "Repetición determinista de extracción con mismas entradas/opciones; comparación definida previamente de SVG y máscara",
+    "result": "equal for both",
+    "details": "determinism.json; tiempos excluidos de igualdad, informes íntegros conservados"
+  }
+]

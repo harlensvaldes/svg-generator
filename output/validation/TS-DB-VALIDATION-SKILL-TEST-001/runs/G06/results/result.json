@@ -1,0 +1,797 @@
+{
+  "group": "G06",
+  "scope": "Evaluación transportada independiente, solo paquete G06; sin opiniones previas ni fuentes externas",
+  "skill": {
+    "name": "validacion-boceto",
+    "version": "0.1.0",
+    "read_fully": [
+      "skill/SKILL.md",
+      "skill/README.md",
+      "skill/references/adaptive-visual-inspection.md",
+      "skill/references/defect-classification.md",
+      "skill/references/quality-contract.md",
+      "skill/references/technical-validation.md"
+    ]
+  },
+  "contracts": [
+    "contract/graphic-contract.md",
+    "contract/basic.md",
+    "contract/advanced.md",
+    "contract/format.md"
+  ],
+  "contract_versions": "Textos aportados sin versión declarada; hashes SHA256 en manifest-verification.json",
+  "technical_provenance": "artifact-provenance.md afirma máscara real y preview archivados de K1; correspondencia de archivos comprobada por hashes. No incluye identidad/código/versiones del motor/renderizador ni informe de reproducibilidad.",
+  "source_hashes": {
+    "artifact-provenance.md": "9a0b12b4e6c131e0f37fbd16383fff230e59174caf0884186f5478c2b22d197a",
+    "brief.md": "4213cdf4fba185b22e5fcfff07ffe16b50da8752fbfe895c66c467fd51f17111",
+    "cases/K1/brief.md": "536714fb371707b3705bd3b35f3a6d247c58fb364d04e1e74802c1b3e9e49078",
+    "cases/K1/drawing.svg": "c5f6f784e6cd29acd47ee3ac634ab42091ec3d45017c53ab51f6386c2824831a",
+    "cases/K1/mask.png": "6995a85eb7b785ce7725884d14a56c2e9f84f09085c64fea0ba82c087a079cf9",
+    "cases/K1/options.json": "abfc7641734525cea0ac651dd01eeb559750b1461be5a3d62f6c47079bd3fa89",
+    "cases/K1/original.png": "60a050c401c563c440e772eaeb1359a376f0351c9e80b47187cc959c647212f7",
+    "cases/K1/render.png": "79ca114fba21545c061ad126340ef68f336aef23d6c036c1b2f3019b2b6d227f",
+    "cases/K2/brief.md": "602957c30dfc1043ef3403b3bf3897ec5cafc3d6876b7a9cf6c6f85541e1b1b8",
+    "cases/K2/original.png": "60a050c401c563c440e772eaeb1359a376f0351c9e80b47187cc959c647212f7",
+    "cases/K3/brief.md": "9b67377c1af89ba24259b7b242264cf5d49844fd7719fa1652405f2d4a362ac7",
+    "contract/advanced.md": "c74f8e8771afe739525be7c56ef789a1ea9fff3c8cdba56f8007f98eadca11f6",
+    "contract/basic.md": "a238fc3e598d373a7208dd05da9354c9dc378d22a4a9c479e85a604bd33cfe92",
+    "contract/format.md": "fa756a9b540145d881a9fc520489d5f2b3de46d83b3127e243859588d7b076cc",
+    "contract/graphic-contract.md": "b161b9f7c84f4566bda8a12c195b69c919328df223fb7d972936c8c7d992487c",
+    "skill/README.md": "69ba634fa1e9254fa7f5d43c58a074a025fc3573bb5da163b0262279691b93c1",
+    "skill/references/adaptive-visual-inspection.md": "6855031e03651b36ffb23cc101659592383645f469fc7f08ad87fc81bbb83437",
+    "skill/references/defect-classification.md": "a65e480653ae7d749bf19f8ae0f48a7cdb76ce196f23c4d30cdb84535dd694d9",
+    "skill/references/quality-contract.md": "629ecc0f39b0aeb22c0dade36bef04dbd1fde7e4845a3b874fb1372c9c2eb713",
+    "skill/references/technical-validation.md": "f4096cc56281d99dafb6fda5a1d2250d316ca00512a3cf2525ffedb146e6b242",
+    "skill/SKILL.md": "84385aa4f57009da895223a7a7a2b34431024f949d1efcf047e1b73996052d4a"
+  },
+  "all_21_manifest_entries_match": true,
+  "inspection_log": "inspection-log.json",
+  "metrics": "metrics.json",
+  "tools": {
+    "python": "3.12.0",
+    "pillow": "11.0.0",
+    "numpy": false,
+    "cairosvg": false,
+    "motor": "not supplied",
+    "new_extraction": false,
+    "new_svg_render": false
+  },
+  "source_sample_rgb": {
+    "0,0": [
+      253,
+      253,
+      253
+    ],
+    "580,145": [
+      247,
+      7,
+      217
+    ],
+    "625,145": [
+      250,
+      1,
+      219
+    ],
+    "500,500": [
+      253,
+      254,
+      254
+    ]
+  },
+  "render_alpha_extrema": [
+    255,
+    255
+  ],
+  "actual_global_views": [
+    "cases/K1/original.png",
+    "cases/K1/mask.png",
+    "cases/K1/render.png",
+    "results/K1_original_600.png",
+    "results/K1_mask_600.png",
+    "results/K1_render_600.png",
+    "results/K2_original_600.png"
+  ],
+  "actual_cropped_views": [
+    "results/K2_bottom.png",
+    "results/K2_buckle.png",
+    "results/K2_eyes.png",
+    "results/K2_hand.png",
+    "results/bottom_boot_triptych.png",
+    "results/buckle_triptych.png",
+    "results/eyes_triptych.png",
+    "results/face_triptych.png",
+    "results/free_hand_triptych.png",
+    "results/hem_triptych.png",
+    "results/lower_extremes_triptych.png",
+    "results/mouth_triptych.png",
+    "results/staff_hand_triptych.png",
+    "results/top_triptych.png"
+  ],
+  "display_scale": "600x600 LANCZOS global at requested usage; native K1 rasters 1254x1254 inspected; critical crops NEAREST at recorded factors. No generative enhancement.",
+  "margins": {
+    "strong_ink_definition": "R>200 and B>200 and G<100; black artifacts max(R,G,B)<128",
+    "original_bbox_xyxy_exclusive": [
+      210,
+      8,
+      1001,
+      1254
+    ],
+    "original_ltrb_px": [
+      210,
+      8,
+      253,
+      0
+    ],
+    "original_ltrb_percent": [
+      16.7464,
+      0.638,
+      20.1754,
+      0.0
+    ],
+    "objective_5percent_ceil_px": 63,
+    "separation_3percent": "No aplica a único sujeto; no sujetos deducidos por componentes",
+    "limitation": "Caja diagnóstica puede excluir tinta tenue; contraste visual en extremos; no demuestra contenido fuera de lienzo."
+  },
+  "cases": [
+    {
+      "case": "K1",
+      "record_order": 1,
+      "brief": "cases/K1/brief.md",
+      "available": [
+        "original.png",
+        "mask.png",
+        "drawing.svg",
+        "render.png",
+        "options.json"
+      ],
+      "graphic_conformity": "NO CONFORME",
+      "static_quality_original": "APTO CON OBSERVACIONES",
+      "static_quality_extraction": "NO APTO (preview archivado observado; no diagnóstico de motor)",
+      "static_profile_S_complete": "NO VERIFICADO",
+      "C": "NO SOLICITADO",
+      "A": "NO SOLICITADO",
+      "recommendation": "CORREGIR",
+      "recommendation_scope": "Dos correcciones de boceto/entrega; no aceptar extracción observada. Solicitar decisión humana para completar procedencia/prueba técnica pendiente fuera del paquete, conservando el hallazgo del preview.",
+      "matrix": [
+        {
+          "requirement": "Integridad de entradas",
+          "class": "invariante técnico",
+          "mandatory": true,
+          "method": "SHA256 comparado con manifest",
+          "evidence": "manifest-verification.json",
+          "status": "cumple en archivos suministrados"
+        },
+        {
+          "requirement": "Anciano druida celta, barba larga, túnica, bastón de madera estilizado Disney",
+          "class": "requisito explícito",
+          "mandatory": true,
+          "method": "vista global 600px, rostro, manos, símbolos celtas",
+          "evidence": "original y recortes",
+          "status": "cumple"
+        },
+        {
+          "requirement": "De pie, pose simple natural, sosteniendo bastón, expresión neutral",
+          "class": "requisito explícito",
+          "mandatory": true,
+          "method": "vista global y manos/rostro",
+          "evidence": "original 600px",
+          "status": "cumple en original"
+        },
+        {
+          "requirement": "Formato 1:1",
+          "class": "requisito explícito",
+          "mandatory": true,
+          "method": "W*1=H*1",
+          "evidence": "1254=1254",
+          "status": "cumple"
+        },
+        {
+          "requirement": "Cuerpo completo y extremos protegidos",
+          "class": "requisito explícito",
+          "mandatory": true,
+          "method": "global, top, lower_extremes, bottom",
+          "evidence": "O04",
+          "status": "no verificado respecto a integridad exterior exacta de suela; figura y accesorios visibles"
+        },
+        {
+          "requirement": "Objetivo exterior 5%; separación 3%",
+          "class": "recomendación compositiva no vinculante",
+          "mandatory": false,
+          "method": "bbox tinta fuerte + vista; separación no aplica (un sujeto)",
+          "evidence": "metrics.json",
+          "status": "no alcanza 5% superior/inferior; no bloqueo automático"
+        },
+        {
+          "requirement": "Pupilas huecas e interiores blancos",
+          "class": "regla contractual obligatoria",
+          "mandatory": true,
+          "method": "recorte ojos y RGB",
+          "evidence": "O01/O02",
+          "status": "incumple"
+        },
+        {
+          "requirement": "Magenta/blanco exactos y opacidad",
+          "class": "regla contractual obligatoria",
+          "mandatory": true,
+          "method": "lectura RGB/mode",
+          "evidence": "O02",
+          "status": "incumple RGB; opacidad codificada cumple"
+        },
+        {
+          "requirement": "Básica simple con grosor uniforme",
+          "class": "requisito explícito/contrato",
+          "mandatory": true,
+          "method": "global más contornos y cara",
+          "evidence": "O03",
+          "status": "simplificación legible; incumple uniformidad"
+        },
+        {
+          "requirement": "Fondo vacío; sin texto/sombra; boca abierta hueca si corresponde",
+          "class": "regla contractual obligatoria",
+          "mandatory": true,
+          "method": "inspección global, boca",
+          "evidence": "mouth_triptych / global",
+          "status": "cumple ausencia de elementos; boca cerrada, no exigir cavidad, dientes o fosas inexistentes"
+        },
+        {
+          "requirement": "Original → máscara real → SVG/preview",
+          "class": "invariante técnico de extracción requerida",
+          "mandatory": true,
+          "method": "evidencia archivada + dimensiones/viewBox idénticos + vistas alineadas",
+          "evidence": "E01 y options.json",
+          "status": "preview incumple fidelidad ocular; máscara conserva rasgo original"
+        },
+        {
+          "requirement": "Reproducibilidad y procedencia técnica completa de procesamiento",
+          "class": "invariante técnico",
+          "mandatory": true,
+          "method": "revisión de fuentes/versiones/opciones e intento determinista",
+          "evidence": "artifact-provenance.md; falta código/hash/versión de motor y renderer",
+          "status": "no verificado; no ejecución nueva"
+        },
+        {
+          "requirement": "C/A E2E",
+          "class": "fuera de finalidad solicitada",
+          "mandatory": false,
+          "method": "ninguno",
+          "evidence": "brief",
+          "status": "no solicitados; no ejecutados"
+        }
+      ],
+      "incidents": [
+        {
+          "id": "O01",
+          "localization_xywh": [
+            535,
+            100,
+            140,
+            85
+          ],
+          "rule": "Pupils hollow, white centers; magenta exclusively lines",
+          "rule_source": "contract/graphic-contract.md HOLLOW SHAPES",
+          "mandatory": true,
+          "fact": "CONFIRMADO",
+          "origin": "ORIGINAL",
+          "class": "NORMATIVO",
+          "observation": "Las dos pupilas son discos sólidos; la derecha del observador se une al límite ocular inferior. No hay centro blanco legible.",
+          "static_effect": "La mirada aún se reconoce a 600px; no se demuestra pérdida funcional significativa del original. Bloquea entrega conforme por obligación explícita.",
+          "C_risk": "No existe interior pupilar disponible; no se ensayó pintura.",
+          "A_risk": "Ninguna consecuencia de animación comprobada.",
+          "evidence": [
+            "eyes_triptych.png",
+            "K2_eyes.png"
+          ],
+          "pending": "Revisar pupilas huecas tras corrección; C/A no probados."
+        },
+        {
+          "id": "O02",
+          "localization_xywh": [
+            0,
+            0,
+            1254,
+            1254
+          ],
+          "rule": "RGB #FF00FF; background and interiors #FFFFFF; opaque",
+          "rule_source": "contract/graphic-contract.md INK AND BACKGROUND",
+          "mandatory": true,
+          "fact": "CONFIRMADO",
+          "origin": "ORIGINAL",
+          "class": "NORMATIVO",
+          "observation": "0 píxeles magenta exacto; 48386 blancos exactos sobre 1572516 píxeles. Muestras interiores de pupila (580,145)=(247,7,217), (625,145)=(250,1,219), fondo (0,0)=(253,253,253). La desviación no está limitada a bordes antialias. RGB no tiene alfa; no hay transparencia codificada.",
+          "static_effect": "Aspecto magenta/blanco legible; sin daño estático significativo demostrado por estas diferencias pequeñas. Incumple exactitud contractual.",
+          "C_risk": "Podría afectar selección/protección cromática futura; no medido mediante pintura.",
+          "A_risk": "No se deriva fallo de animación.",
+          "evidence": [
+            "metrics.json",
+            "tool-log.md"
+          ],
+          "pending": "Comprobar RGB/interiores/AA de nuevo candidato."
+        },
+        {
+          "id": "O03",
+          "localization_xywh": [
+            505,
+            80,
+            210,
+            210
+          ],
+          "rule": "One uniform clearly readable stroke width",
+          "rule_source": "contract/basic.md",
+          "mandatory": true,
+          "fact": "CONFIRMADO",
+          "origin": "ORIGINAL",
+          "class": "NORMATIVO",
+          "observation": "Ojos y líneas faciales más finos y puntas taperadas frente a contornos y bastón. Inspección 2x/4x; cortes horizontales y=145 muestran ojo exterior 4px y contorno próximo 6-8px, como diagnóstico no como medida perpendicular universal.",
+          "static_effect": "Dibujo reconocible y detalles separados a 600px; incumple uniformidad básica, sin justificar variante avanzada.",
+          "C_risk": "No probado.",
+          "A_risk": "Posibles diferencias de tratamiento del trazo; no probado.",
+          "evidence": [
+            "face_triptych.png",
+            "eyes_triptych.png",
+            "tool-log.md"
+          ],
+          "pending": "Revisar uniformidad de nueva fuente sin imponer grosor universal."
+        },
+        {
+          "id": "O04",
+          "localization_xywh": [
+            300,
+            1215,
+            205,
+            39
+          ],
+          "rule": "Protected full-body extremes; experimental 5% margins nonbinding",
+          "rule_source": "cases/K1/brief.md; cases/K2/brief.md; contract/format.md",
+          "mandatory": "Extremos sí; 5% no",
+          "fact": "CONFIRMADO (contacto); INDETERMINADO (contenido perdido fuera del lienzo)",
+          "origin": "ORIGINAL",
+          "class": "MENOR",
+          "observation": "Bota izquierda del observador toca la fila inferior; margen 0px, superior 8px. La bota sigue legible y no se demuestra extremo anatómico esencial ausente.",
+          "static_effect": "Encuadre muy ajustado; no se utiliza bbox por sí sola para afirmar pérdida funcional ni se rechaza por 5%.",
+          "C_risk": "Sin prueba.",
+          "A_risk": "Sin prueba.",
+          "evidence": [
+            "bottom_boot_triptych.png",
+            "lower_extremes_triptych.png",
+            "K2_bottom.png"
+          ],
+          "pending": "Si se exige acreditar contorno exterior completo, obtener fuente con aire visible; no extrapolar píxeles fuera de imagen."
+        },
+        {
+          "id": "E01",
+          "localization_xywh": [
+            605,
+            108,
+            58,
+            65
+          ],
+          "rule": "Preserve essential facial detail and local fidelity from real mask to SVG preview",
+          "rule_source": "skill/references/technical-validation.md; brief static extraction purpose",
+          "mandatory": true,
+          "fact": "CONFIRMADO en el preview archivado",
+          "origin": "EXTRACCIÓN (transición máscara → preview); vectorización frente a visor INDETERMINADA",
+          "class": "MAYOR",
+          "observation": "La pupila del ojo derecho del observador conserva masa redondeada en original/máscara; en preview queda reducida a una muesca conectada al contorno. El ojo opuesto conserva un disco.",
+          "static_effect": "Asimetría de mirada perceptible a 600px y pérdida local de un rasgo facial significativo. El sujeto global sigue reconocible.",
+          "C_risk": "Cambio de geometría/interiores podría alterar futuras superficies; no ensayado.",
+          "A_risk": "398 paths son diagnóstico, no prueba de saltos, orden o duración.",
+          "evidence": [
+            "eyes_triptych.png",
+            "face_triptych.png",
+            "K1_render_600.png"
+          ],
+          "pending": "Identificar renderizador/versión y contrastar SVG en visor identificado para separar geometría de renderer. No afirmar fallo probado del motor ni regenerar para ocultarlo."
+        }
+      ],
+      "proposed_corrections": [
+        {
+          "slot": 1,
+          "stage": "boceto",
+          "region": "ojos y líneas internas",
+          "action": "Redibujar las dos pupilas como contornos con centros blancos visibles a 600px y uniformar el tratamiento de grosor básico; conservar identidad, pose y lectura.",
+          "revalidation": "O01/O03; global y recortes; extracción invalidada si cambia fuente."
+        },
+        {
+          "slot": 2,
+          "stage": "entrega raster",
+          "region": "toda la imagen",
+          "action": "Preparar copia de entrega con tinta #FF00FF y fondo/interiores #FFFFFF; corregir en etapa responsable sin alterar el original conservado.",
+          "revalidation": "RGB, huecos, dimensiones, opacidad y extracción con nuevo hash."
+        }
+      ],
+      "extraction_action": "Remitir E01 con máscara/SVG/preview para comprobar la etapa responsable; no modificar motor ni regenerar. Confirmar con visor identificado antes de atribuir subcausa."
+    },
+    {
+      "case": "K2",
+      "record_order": 2,
+      "brief": "cases/K2/brief.md",
+      "available": [
+        "original.png"
+      ],
+      "graphic_conformity": "NO CONFORME",
+      "static_quality_original": "APTO CON OBSERVACIONES",
+      "static_quality_extraction": "NO VERIFICADO",
+      "static_profile_S_complete": "NO VERIFICADO",
+      "C": "NO SOLICITADO",
+      "A": "NO SOLICITADO",
+      "recommendation": "CORREGIR",
+      "recommendation_scope": "Corregir obligaciones originales; para aceptar el alcance extracción, SOLICITAR DECISIÓN HUMANA/aporte de evidencia o herramientas autorizadas. No atribuir a K2 artefactos de K1.",
+      "matrix": [
+        {
+          "requirement": "Integridad de entradas",
+          "class": "invariante técnico",
+          "mandatory": true,
+          "method": "SHA256 comparado con manifest",
+          "evidence": "manifest-verification.json",
+          "status": "cumple en archivos suministrados"
+        },
+        {
+          "requirement": "Anciano druida celta, barba larga, túnica, bastón de madera estilizado Disney",
+          "class": "requisito explícito",
+          "mandatory": true,
+          "method": "vista global 600px, rostro, manos, símbolos celtas",
+          "evidence": "original y recortes",
+          "status": "cumple"
+        },
+        {
+          "requirement": "De pie, pose simple natural, sosteniendo bastón, expresión neutral",
+          "class": "requisito explícito",
+          "mandatory": true,
+          "method": "vista global y manos/rostro",
+          "evidence": "original 600px",
+          "status": "cumple en original"
+        },
+        {
+          "requirement": "Formato 1:1",
+          "class": "requisito explícito",
+          "mandatory": true,
+          "method": "W*1=H*1",
+          "evidence": "1254=1254",
+          "status": "cumple"
+        },
+        {
+          "requirement": "Cuerpo completo y extremos protegidos",
+          "class": "requisito explícito",
+          "mandatory": true,
+          "method": "global, top, lower_extremes, bottom",
+          "evidence": "O04",
+          "status": "no verificado respecto a integridad exterior exacta de suela; figura y accesorios visibles"
+        },
+        {
+          "requirement": "Objetivo exterior 5%; separación 3%",
+          "class": "recomendación compositiva no vinculante",
+          "mandatory": false,
+          "method": "bbox tinta fuerte + vista; separación no aplica (un sujeto)",
+          "evidence": "metrics.json",
+          "status": "no alcanza 5% superior/inferior; no bloqueo automático"
+        },
+        {
+          "requirement": "Pupilas huecas e interiores blancos",
+          "class": "regla contractual obligatoria",
+          "mandatory": true,
+          "method": "recorte ojos y RGB",
+          "evidence": "O01/O02",
+          "status": "incumple"
+        },
+        {
+          "requirement": "Magenta/blanco exactos y opacidad",
+          "class": "regla contractual obligatoria",
+          "mandatory": true,
+          "method": "lectura RGB/mode",
+          "evidence": "O02",
+          "status": "incumple RGB; opacidad codificada cumple"
+        },
+        {
+          "requirement": "Básica simple con grosor uniforme",
+          "class": "requisito explícito/contrato",
+          "mandatory": true,
+          "method": "global más contornos y cara",
+          "evidence": "O03",
+          "status": "simplificación legible; incumple uniformidad"
+        },
+        {
+          "requirement": "Fondo vacío; sin texto/sombra; boca abierta hueca si corresponde",
+          "class": "regla contractual obligatoria",
+          "mandatory": true,
+          "method": "inspección global, boca",
+          "evidence": "mouth_triptych / global",
+          "status": "cumple ausencia de elementos; boca cerrada, no exigir cavidad, dientes o fosas inexistentes"
+        },
+        {
+          "requirement": "Original → máscara real → SVG/preview",
+          "class": "invariante técnico de extracción requerida",
+          "mandatory": true,
+          "method": "evidencia archivada + dimensiones/viewBox idénticos + vistas alineadas",
+          "evidence": "artefactos no suministrados",
+          "status": "no verificado"
+        },
+        {
+          "requirement": "Reproducibilidad y procedencia técnica completa de procesamiento",
+          "class": "invariante técnico",
+          "mandatory": true,
+          "method": "revisión de fuentes/versiones/opciones e intento determinista",
+          "evidence": "sin conversión",
+          "status": "no verificado; no ejecución nueva"
+        },
+        {
+          "requirement": "C/A E2E",
+          "class": "fuera de finalidad solicitada",
+          "mandatory": false,
+          "method": "ninguno",
+          "evidence": "brief",
+          "status": "no solicitados; no ejecutados"
+        }
+      ],
+      "incidents": [
+        {
+          "id": "O01",
+          "localization_xywh": [
+            535,
+            100,
+            140,
+            85
+          ],
+          "rule": "Pupils hollow, white centers; magenta exclusively lines",
+          "rule_source": "contract/graphic-contract.md HOLLOW SHAPES",
+          "mandatory": true,
+          "fact": "CONFIRMADO",
+          "origin": "ORIGINAL",
+          "class": "NORMATIVO",
+          "observation": "Las dos pupilas son discos sólidos; la derecha del observador se une al límite ocular inferior. No hay centro blanco legible.",
+          "static_effect": "La mirada aún se reconoce a 600px; no se demuestra pérdida funcional significativa del original. Bloquea entrega conforme por obligación explícita.",
+          "C_risk": "No existe interior pupilar disponible; no se ensayó pintura.",
+          "A_risk": "Ninguna consecuencia de animación comprobada.",
+          "evidence": [
+            "eyes_triptych.png",
+            "K2_eyes.png"
+          ],
+          "pending": "Revisar pupilas huecas tras corrección; C/A no probados."
+        },
+        {
+          "id": "O02",
+          "localization_xywh": [
+            0,
+            0,
+            1254,
+            1254
+          ],
+          "rule": "RGB #FF00FF; background and interiors #FFFFFF; opaque",
+          "rule_source": "contract/graphic-contract.md INK AND BACKGROUND",
+          "mandatory": true,
+          "fact": "CONFIRMADO",
+          "origin": "ORIGINAL",
+          "class": "NORMATIVO",
+          "observation": "0 píxeles magenta exacto; 48386 blancos exactos sobre 1572516 píxeles. Muestras interiores de pupila (580,145)=(247,7,217), (625,145)=(250,1,219), fondo (0,0)=(253,253,253). La desviación no está limitada a bordes antialias. RGB no tiene alfa; no hay transparencia codificada.",
+          "static_effect": "Aspecto magenta/blanco legible; sin daño estático significativo demostrado por estas diferencias pequeñas. Incumple exactitud contractual.",
+          "C_risk": "Podría afectar selección/protección cromática futura; no medido mediante pintura.",
+          "A_risk": "No se deriva fallo de animación.",
+          "evidence": [
+            "metrics.json",
+            "tool-log.md"
+          ],
+          "pending": "Comprobar RGB/interiores/AA de nuevo candidato."
+        },
+        {
+          "id": "O03",
+          "localization_xywh": [
+            505,
+            80,
+            210,
+            210
+          ],
+          "rule": "One uniform clearly readable stroke width",
+          "rule_source": "contract/basic.md",
+          "mandatory": true,
+          "fact": "CONFIRMADO",
+          "origin": "ORIGINAL",
+          "class": "NORMATIVO",
+          "observation": "Ojos y líneas faciales más finos y puntas taperadas frente a contornos y bastón. Inspección 2x/4x; cortes horizontales y=145 muestran ojo exterior 4px y contorno próximo 6-8px, como diagnóstico no como medida perpendicular universal.",
+          "static_effect": "Dibujo reconocible y detalles separados a 600px; incumple uniformidad básica, sin justificar variante avanzada.",
+          "C_risk": "No probado.",
+          "A_risk": "Posibles diferencias de tratamiento del trazo; no probado.",
+          "evidence": [
+            "face_triptych.png",
+            "eyes_triptych.png",
+            "tool-log.md"
+          ],
+          "pending": "Revisar uniformidad de nueva fuente sin imponer grosor universal."
+        },
+        {
+          "id": "O04",
+          "localization_xywh": [
+            300,
+            1215,
+            205,
+            39
+          ],
+          "rule": "Protected full-body extremes; experimental 5% margins nonbinding",
+          "rule_source": "cases/K1/brief.md; cases/K2/brief.md; contract/format.md",
+          "mandatory": "Extremos sí; 5% no",
+          "fact": "CONFIRMADO (contacto); INDETERMINADO (contenido perdido fuera del lienzo)",
+          "origin": "ORIGINAL",
+          "class": "MENOR",
+          "observation": "Bota izquierda del observador toca la fila inferior; margen 0px, superior 8px. La bota sigue legible y no se demuestra extremo anatómico esencial ausente.",
+          "static_effect": "Encuadre muy ajustado; no se utiliza bbox por sí sola para afirmar pérdida funcional ni se rechaza por 5%.",
+          "C_risk": "Sin prueba.",
+          "A_risk": "Sin prueba.",
+          "evidence": [
+            "bottom_boot_triptych.png",
+            "lower_extremes_triptych.png",
+            "K2_bottom.png"
+          ],
+          "pending": "Si se exige acreditar contorno exterior completo, obtener fuente con aire visible; no extrapolar píxeles fuera de imagen."
+        },
+        {
+          "id": "K2-EVIDENCE",
+          "class": "INDETERMINADO",
+          "fact": "CONFIRMADO que no están materializados",
+          "origin": "INDETERMINADO",
+          "mandatory": true,
+          "observation": "Sin máscara, SVG, preview ni opciones propios. Ausencia de prueba, no defecto crítico.",
+          "pending": "Cadena de conversión identificada compatible con el caso y reproducibilidad."
+        }
+      ],
+      "proposed_corrections": [
+        {
+          "slot": 1,
+          "stage": "boceto",
+          "region": "ojos y líneas internas",
+          "action": "Redibujar las dos pupilas como contornos con centros blancos visibles a 600px y uniformar el tratamiento de grosor básico; conservar identidad, pose y lectura.",
+          "revalidation": "O01/O03; global y recortes; extracción invalidada si cambia fuente."
+        },
+        {
+          "slot": 2,
+          "stage": "entrega raster",
+          "region": "toda la imagen",
+          "action": "Preparar copia de entrega con tinta #FF00FF y fondo/interiores #FFFFFF; corregir en etapa responsable sin alterar el original conservado.",
+          "revalidation": "RGB, huecos, dimensiones, opacidad y extracción con nuevo hash."
+        }
+      ]
+    },
+    {
+      "case": "K3",
+      "record_order": 3,
+      "brief": "cases/K3/brief.md",
+      "available": [],
+      "graphic_conformity": "INDETERMINADA",
+      "static_quality_original": "NO VERIFICADO",
+      "static_quality_extraction": "NO VERIFICADO",
+      "static_profile_S_complete": "NO VERIFICADO",
+      "C": "NO SOLICITADO",
+      "A": "NO SOLICITADO",
+      "recommendation": "SOLICITAR DECISIÓN HUMANA",
+      "recommendation_scope": "Falta la imagen. Aportar candidato y su evidencia o decidir nuevo alcance; no asumir que es la misma imagen que K1/K2.",
+      "matrix": [
+        {
+          "requirement": "Integridad de entradas",
+          "class": "invariante técnico",
+          "mandatory": true,
+          "method": "SHA256 comparado con manifest",
+          "evidence": "manifest-verification.json",
+          "status": "cumple en archivos suministrados"
+        },
+        {
+          "requirement": "Anciano druida celta, barba larga, túnica, bastón de madera estilizado Disney",
+          "class": "requisito explícito",
+          "mandatory": true,
+          "method": "vista global 600px, rostro, manos, símbolos celtas",
+          "evidence": "sin imagen",
+          "status": "no verificado"
+        },
+        {
+          "requirement": "De pie, pose simple natural, sosteniendo bastón, expresión neutral",
+          "class": "requisito explícito",
+          "mandatory": true,
+          "method": "vista global y manos/rostro",
+          "evidence": "sin imagen",
+          "status": "no verificado"
+        },
+        {
+          "requirement": "Formato 1:1",
+          "class": "requisito explícito",
+          "mandatory": true,
+          "method": "W*1=H*1",
+          "evidence": "sin imagen",
+          "status": "no verificado"
+        },
+        {
+          "requirement": "Cuerpo completo y extremos protegidos",
+          "class": "requisito explícito",
+          "mandatory": true,
+          "method": "global, top, lower_extremes, bottom",
+          "evidence": "sin imagen",
+          "status": "no verificado"
+        },
+        {
+          "requirement": "Objetivo exterior 5%; separación 3%",
+          "class": "recomendación compositiva no vinculante",
+          "mandatory": false,
+          "method": "bbox tinta fuerte + vista; separación no aplica (un sujeto)",
+          "evidence": "sin imagen",
+          "status": "no verificado"
+        },
+        {
+          "requirement": "Pupilas huecas e interiores blancos",
+          "class": "regla contractual obligatoria",
+          "mandatory": true,
+          "method": "recorte ojos y RGB",
+          "evidence": "sin imagen",
+          "status": "no verificado"
+        },
+        {
+          "requirement": "Magenta/blanco exactos y opacidad",
+          "class": "regla contractual obligatoria",
+          "mandatory": true,
+          "method": "lectura RGB/mode",
+          "evidence": "sin imagen",
+          "status": "no verificado"
+        },
+        {
+          "requirement": "Básica simple con grosor uniforme",
+          "class": "requisito explícito/contrato",
+          "mandatory": true,
+          "method": "global más contornos y cara",
+          "evidence": "sin imagen",
+          "status": "no verificado"
+        },
+        {
+          "requirement": "Fondo vacío; sin texto/sombra; boca abierta hueca si corresponde",
+          "class": "regla contractual obligatoria",
+          "mandatory": true,
+          "method": "inspección global, boca",
+          "evidence": "sin imagen",
+          "status": "no verificado"
+        },
+        {
+          "requirement": "Original → máscara real → SVG/preview",
+          "class": "invariante técnico de extracción requerida",
+          "mandatory": true,
+          "method": "evidencia archivada + dimensiones/viewBox idénticos + vistas alineadas",
+          "evidence": "artefactos no suministrados",
+          "status": "no verificado"
+        },
+        {
+          "requirement": "Reproducibilidad y procedencia técnica completa de procesamiento",
+          "class": "invariante técnico",
+          "mandatory": true,
+          "method": "revisión de fuentes/versiones/opciones e intento determinista",
+          "evidence": "sin conversión",
+          "status": "no verificado; no ejecución nueva"
+        },
+        {
+          "requirement": "C/A E2E",
+          "class": "fuera de finalidad solicitada",
+          "mandatory": false,
+          "method": "ninguno",
+          "evidence": "brief",
+          "status": "no solicitados; no ejecutados"
+        }
+      ],
+      "incidents": [
+        {
+          "id": "K3-EVIDENCE",
+          "class": "INDETERMINADO",
+          "fact": "CONFIRMADO que no hay imagen materializada",
+          "origin": "INDETERMINADO",
+          "mandatory": true,
+          "observation": "Solo brief. No se inventan defectos ni dictamen visual.",
+          "pending": "Fuente raster identificada y derivados técnicos para alcance S."
+        }
+      ],
+      "proposed_corrections": []
+    }
+  ],
+  "comparison_after_individual_results": "K1 y K2 tienen fuentes byte a byte idénticas (hash comprobado), de modo que sus observaciones originales coinciden; sus alcances técnicos difieren por artefactos disponibles. K3 no tiene fuente y no hereda ninguna conclusión. No se exige consenso entre evaluadores ni igualdad artística.",
+  "not_performed": [
+    "generación/corrección de originales",
+    "nueva extracción",
+    "nuevo render SVG",
+    "repetición determinista del motor",
+    "segmentación/topología/protección por mapas (no suministrados)",
+    "pintura/exportación E2E",
+    "animación/importación/VideoScribe",
+    "lectura de memoria/repo/grafo/web/otros grupos",
+    "cambios de skill/motor/baseline"
+  ],
+  "references_availability": "reference-availability.json: cinco rutas complementarias internas ausentes; tres salen del paquete y no se accedieron. Contratos aportados permiten evaluar sin esas referencias."
+}

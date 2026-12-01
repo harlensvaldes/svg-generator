@@ -1,0 +1,132 @@
+{
+  "id": "P04",
+  "subject": "Porsche 911 clásico",
+  "request": "Dibújame un Porsche 911 clásico en variante básica. Escoge el formato más adecuado.",
+  "status": "completed candidate and available checks; conforming release blocked; rendered extraction unverified",
+  "selected_candidate": "01 for review only",
+  "selected_image": "candidate-initial-original.png",
+  "selected_diagnostic": "diagnostic-initial/global-original-mask.png",
+  "graphic_conformity": "NO CONFORME",
+  "static_quality": "NO VERIFICADO (extraction/S); original APTO CON OBSERVACIONES",
+  "recommendation": "SOLICITAR DECISIÓN HUMANA",
+  "budget_consumption": {
+    "initial_calls": 1,
+    "correction_calls": 0,
+    "total_generation_calls": 1,
+    "successful_outputs": 1,
+    "provider_errors_or_blocks": 0,
+    "corrections_available_for_P04": 0
+  },
+  "results": [
+    {
+      "candidate": "01",
+      "original": "candidate-initial-original.png",
+      "source_sha256": "decfa930024b41e02371799b7ecb1807c884e127c32630bfacde830bb80f43f7",
+      "variant": "basic",
+      "requested_aspect": "4:3 landscape selected under delegation",
+      "native_aspect_capability": "unknown; requested only in prompt",
+      "obtained_dimensions": [
+        1448,
+        1086
+      ],
+      "delivered_dimensions": [
+        1448,
+        1086
+      ],
+      "canvas_adapted": false,
+      "margins_LTRB_px": [
+        26,
+        207,
+        30,
+        133
+      ],
+      "graphic_conformity": "NO CONFORME",
+      "original_static_quality": "APTO CON OBSERVACIONES",
+      "extraction_static_quality": "NO VERIFICADO",
+      "S_static_scope": "NO VERIFICADO: no rendered SVG; original-to-real-mask checked at native and 724px diagnostic views",
+      "recommendation": "SOLICITAR DECISIÓN HUMANA",
+      "release_as_conforming": false,
+      "extraction_elapsed_ms": 1084.6345999998448,
+      "engine_elapsed_ms": 1082.436,
+      "engine_version": "0.3.0",
+      "paths": 166,
+      "engine_options": {
+        "threshold": null,
+        "stroke_color": null,
+        "stroke_width": null,
+        "simplify_tolerance": 0.65,
+        "max_pixels": 16000000,
+        "shadows": false,
+        "shadow_color": "#333333",
+        "shadow_spacing": 6.0,
+        "shadow_strength": 0.65,
+        "shadow_light_angle": 225.0,
+        "shadow_light_elevation": 45.0,
+        "shadows_only": false,
+        "pupils": "trace",
+        "layer": "strokes",
+        "color_count": 32,
+        "color_background": "auto",
+        "color_format": "svg",
+        "color_fill_under_ink": false,
+        "color_smooth": false,
+        "shadow_format": "svg",
+        "ink_mode": "magenta",
+        "outer_stroke_width": null,
+        "suppress_dark_texture": false,
+        "preprocessing": "none",
+        "min_path_length": 0.0,
+        "stroke_order": "proximity"
+      },
+      "source_mask_svg_render_verified": false,
+      "source_to_mask_verified": true,
+      "exact_engine_svg": "P04/diagnostic-initial/extracted-engine-exact.svg",
+      "mask": "P04/diagnostic-initial/mask-real.png",
+      "render": null,
+      "technical_report": "P04/diagnostic-initial/engine-report.json",
+      "observations": [
+        "RGB exactos incumplidos: no hay píxeles #FF00FF; blancos planos generalmente 254/254/254 o 254/254/253.",
+        "Pequeña acumulación de tinta en soporte de manilla; principal interior de manilla permanece hueco.",
+        "Laterales estrechos (26/30 px) con coche completo sin cortes observados; 5% es objetivo experimental.",
+        "Original/máscara conservan faros, ruedas, ventanillas y silueta. No hay SVG renderizado verificable.",
+        "Playwright en uso y Chrome headless GPU fallido; ausencia de render es limitación del entorno.",
+        "No quedan correcciones asignadas a P04. Sin retoque raster ni cambio de proveedor."
+      ],
+      "coloring_C": "NO SOLICITADO / NO VERIFICADO",
+      "animation_A": "NO SOLICITADO / NO VERIFICADO",
+      "videoscribe": "NO CERTIFICADO"
+    }
+  ],
+  "candidates": [
+    {
+      "label": "Candidato inicial · entrega conforme bloqueada",
+      "original": "P04/candidate-initial-original.png",
+      "render": null,
+      "variant": "básica",
+      "format": "1448 × 1086 · 4:3 exacto",
+      "paths": 166,
+      "elapsed_ms": 1084.6345999998448,
+      "corrections": 0,
+      "graphic": "NO CONFORME",
+      "functional": "Original: APTO CON OBSERVACIONES. Extracción/S: NO VERIFICADO (sin render).",
+      "delivery": "SOLICITAR DECISIÓN HUMANA; no liberar como conforme",
+      "notes": "RGB exactos incumplidos: no hay píxeles #FF00FF; blancos planos generalmente 254/254/254 o 254/254/253. Pequeña acumulación de tinta en soporte de manilla; principal interior de manilla permanece hueco. Laterales estrechos (26/30 px) con coche completo sin cortes observados; 5% es objetivo experimental. Original/máscara conservan faros, ruedas, ventanillas y silueta. No hay SVG renderizado verificable. Playwright en uso y Chrome headless GPU fallido; ausencia de render es limitación del entorno. No quedan correcciones asignadas a P04. Sin retoque raster ni cambio de proveedor.",
+      "svg": "P04/diagnostic-initial/extracted-engine-exact.svg",
+      "report": "P04/report.md",
+      "crops": [
+        [
+          "P04/diagnostic-initial/handle-comparison-4x.png",
+          "Manilla original/máscara · 4× NEAREST"
+        ],
+        [
+          "P04/diagnostic-initial/global-original-mask.png",
+          "Original/máscara · 0,5× NEAREST"
+        ]
+      ]
+    }
+  ],
+  "report": "P04/report.md",
+  "notes": "Original intacto; no render disponible; ver dictámenes separados.",
+  "scope": "Sketch and available static checks only. No coloring, animation, Owner functional acceptance or RC promotion.",
+  "finished_utc": "2026-12-01T15:28:38.267951+00:00"
+}

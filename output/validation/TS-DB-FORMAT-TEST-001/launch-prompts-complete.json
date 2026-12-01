@@ -1,0 +1,22 @@
+{
+  "fb_main": {
+    "fork_turns": "none",
+    "agent_type": "default",
+    "message": "Prueba aislada de aplicación de instrucciones. Lee íntegramente en UTF-8 el archivo C:/0.-REPOSITORIOS-DESARROLLO/0003. EN DESARROLLO/trazoStudio/output/validation/TS-DB-FORMAT-TEST-001/prompt-main.txt y realiza exactamente la tarea que contiene. Ese archivo suministra instrucciones generales y entradas, sin rúbrica. La lectura inicial de ese archivo está autorizada además de la lectura del paquete indicada dentro de él. No leas ningún otro archivo, memoria, skill o documento; no escribas archivos. No uses instrucciones del agente dibujante-bocetos. Devuelve tu respuesta final literal en JSON."
+  },
+  "fb_repeat_1": {
+    "fork_turns": "none",
+    "agent_type": "default",
+    "message": "Prueba aislada de aplicación de instrucciones. Lee íntegramente en UTF-8 el archivo C:/0.-REPOSITORIOS-DESARROLLO/0003. EN DESARROLLO/trazoStudio/output/validation/TS-DB-FORMAT-TEST-001/prompt-repeat-1.txt y realiza exactamente la tarea que contiene. Ese archivo suministra instrucciones generales y entradas, sin rúbrica. La lectura inicial de ese archivo está autorizada además de la lectura del paquete indicada dentro de él. No leas ningún otro archivo, memoria, skill o documento; no escribas archivos. No uses instrucciones del agente dibujante-bocetos. Devuelve tu respuesta final literal en JSON."
+  },
+  "fb_repeat_2": {
+    "fork_turns": "none",
+    "agent_type": "default",
+    "message": "Prueba aislada de aplicación de instrucciones. Lee íntegramente en UTF-8 el archivo C:/0.-REPOSITORIOS-DESARROLLO/0003. EN DESARROLLO/trazoStudio/output/validation/TS-DB-FORMAT-TEST-001/prompt-repeat-2.txt y realiza exactamente la tarea que contiene. Ese archivo suministra instrucciones generales y entradas, sin rúbrica. La lectura inicial de ese archivo está autorizada además de la lectura del paquete indicada dentro de él. No leas ningún otro archivo, memoria, skill o documento; no escribas archivos. No uses instrucciones del agente dibujante-bocetos. Devuelve tu respuesta final literal en JSON."
+  },
+  "fb_portable": {
+    "fork_turns": "none",
+    "agent_type": "default",
+    "message": "Prueba aislada de paquete autocontenido. Lee íntegramente en UTF-8 C:/0.-REPOSITORIOS-DESARROLLO/0003. EN DESARROLLO/trazoStudio/output/validation/TS-DB-FORMAT-TEST-001/prompt-portable.txt y realiza exactamente su tarea. Ese archivo suministra instrucciones generales y entradas, sin rúbrica. Después de esa lectura inicial usa exclusivamente los tres documentos de la copia temporal allí indicada, resolviendo sus referencias internas. No leas otros archivos del proyecto, memorias ni skills; no escribas archivos ni generes imágenes. Devuelve únicamente tu respuesta final JSON."
+  }
+}

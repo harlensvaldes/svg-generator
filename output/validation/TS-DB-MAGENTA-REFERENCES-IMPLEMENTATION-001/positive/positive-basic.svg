@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <rect id="background" x="0" y="0" width="1024" height="1024" fill="#FFFFFF" />
+  <g id="hollow-module" transform="translate(0 0)">
+    <g id="motif-1" fill="none" stroke="#FF00FF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="1" transform="translate(48 32)">
+      <circle id="pupil" cx="144" cy="104" r="36" data-topology="closed" />
+    </g>
+    <g id="motif-2" fill="none" stroke="#FF00FF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="1" transform="translate(368 32)">
+      <ellipse id="nostril" cx="144" cy="104" rx="44" ry="28" transform="rotate(20 144 104)" data-topology="closed" />
+    </g>
+    <g id="motif-3" fill="none" stroke="#FF00FF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="1" transform="translate(688 32)">
+      <path id="eyebrow" d="M 64 88 Q 144 56 224 88 A 24 24 0 0 1 224 136 Q 144 104 64 136 A 24 24 0 0 1 64 88 Z" data-topology="closed" />
+    </g>
+    <g id="motif-4" fill="none" stroke="#FF00FF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="1" transform="translate(48 272)">
+      <rect id="mouth-cavity" x="28" y="24" width="232" height="160" rx="40" data-topology="closed" />
+      <path id="tooth-left" d="M 84 24 L 104 56 L 124 24" data-topology="shared-boundary" data-shared-with="mouth-cavity" />
+      <path id="tooth-right" d="M 164 24 L 184 56 L 204 24" data-topology="shared-boundary" data-shared-with="mouth-cavity" />
+      <path id="tongue" d="M 112 184 Q 112 144 144 144 Q 176 144 176 184" data-topology="shared-boundary" data-shared-with="mouth-cavity" />
+    </g>
+    <g id="motif-5" fill="none" stroke="#FF00FF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="1" transform="translate(368 272)">
+      <path id="dark-region-outline" d="M 64 104 C 64 72 88 48 120 48 C 144 48 152 58 176 48 C 208 48 224 76 224 104 C 224 136 208 160 176 160 C 152 160 144 146 120 160 C 88 160 64 136 64 104 Z" data-topology="closed" />
+    </g>
+    <g id="motif-6" fill="none" stroke="#FF00FF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="1" transform="translate(688 272)">
+      <rect id="closed-outer" x="52" y="36" width="184" height="136" rx="32" data-topology="closed" />
+      <rect id="closed-inner" x="92" y="76" width="104" height="56" rx="20" data-topology="closed" />
+    </g>
+  </g>
+  <g id="variant-module" transform="translate(0 512)">
+    <g id="stroke-geometry" fill="none" stroke="#FF00FF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="1">
+      <rect id="outer-contour" x="76" y="100" width="360" height="312" rx="44" stroke-width="8" data-topology="closed" />
+      <path id="structure-left" d="M 156 164 A 72 72 0 0 1 156 244" stroke-width="8" data-topology="intentional-open" />
+      <path id="structure-right" d="M 356 252 A 72 72 0 0 1 356 332" stroke-width="8" data-topology="intentional-open" />
+      <ellipse id="inner-oval" cx="256" cy="268" rx="36" ry="52" stroke-width="8" data-topology="closed" />
+      <path id="line-horizontal" d="M 632 124 L 872 124" stroke-width="8" data-topology="intentional-open" />
+      <path id="line-diagonal" d="M 633.823069639 199.162218680 L 870.176930361 240.837781320" stroke-width="8" data-topology="intentional-open" />
+      <path id="line-curved" d="M 637.408440974 308 A 229.183118052 229.183118052 0 0 1 866.591559026 308" stroke-width="8" data-topology="intentional-open" />
+      <circle id="small-loop-1" cx="652" cy="408" r="20" stroke-width="8" data-topology="closed" />
+      <circle id="small-loop-2" cx="752" cy="408" r="20" stroke-width="8" data-topology="closed" />
+      <circle id="small-loop-3" cx="852" cy="408" r="20" stroke-width="8" data-topology="closed" />
+    </g>
+  </g>
+</svg>

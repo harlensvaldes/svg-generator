@@ -1,0 +1,5 @@
+# Revisión independiente de solo lectura
+
+Revisor aislado review_c1_candidate, sin modificaciones ni generación. Confirmó igualdad exacta de módulos con diseño, reconstrucción en memoria idéntica de seis SVG, verificador estándar y --pixels sin hallazgos importantes. Comprobó permisos de variante, índice positivo y portabilidad documental. Casos de lectura: pupila básica coloreable→REGION; pupila avanzada sólida→contradicción material; puntos básicos usados como sombra→prohibidos. Son inferencias de instrucciones, no comportamiento generativo demostrado.
+
+Hallazgo menor: el README inicial anunciaba seis exportaciones; el flujo implementa cuatro. El responsable corrigió el README para describir P13 y tres diagnósticos; su texto final se verifica después de la corrección. Los rasteres de maestros son recortes de evaluación externos al candidato. El revisor no inspeccionó visualmente las láminas ni repitió extracción. El manifiesto se agregó después de esta revisión y se verifica por separado al empaquetar. No implica aprobación del arquitecto ni funcional del candidato.

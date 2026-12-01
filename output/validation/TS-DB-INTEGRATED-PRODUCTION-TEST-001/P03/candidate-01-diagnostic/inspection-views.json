@@ -1,0 +1,100 @@
+{
+  "renderer": "Google Chrome headless new, local installed executable",
+  "renderer_executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "args": [
+    "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "--headless=new",
+    "--no-sandbox",
+    "--disable-gpu",
+    "--disable-software-rasterizer",
+    "--hide-scrollbars",
+    "--force-device-scale-factor=1",
+    "--window-size=1254,1254",
+    "--user-data-dir=C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\validation\\TS-DB-INTEGRATED-PRODUCTION-TEST-001\\P03\\chrome-render-cpu-01",
+    "--screenshot=C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\validation\\TS-DB-INTEGRATED-PRODUCTION-TEST-001\\P03\\candidate-01-diagnostic\\svg-render-chrome.png",
+    "file:///C:/0.-REPOSITORIOS-DESARROLLO/0003.%20EN%20DESARROLLO/trazoStudio/output/validation/TS-DB-INTEGRATED-PRODUCTION-TEST-001/P03/candidate-01-diagnostic/render-source.html"
+  ],
+  "viewport": [
+    1254,
+    1254
+  ],
+  "device_scale_factor": 1,
+  "render_dimensions": [
+    1254,
+    1254
+  ],
+  "source_hashes": {
+    "candidate-01-original.png": "b7d02645714ed0c0ddc0c648b4bf8501d73d1719a30746f1ec63b35c39bc266c",
+    "mask-real.png": "ea5cbb031b60693a99ceb424ce01e814df2cc5671b1218274262e0de5df780af",
+    "extracted.svg": "2e4d86dfdcc9c0b785c1518900a8c91488c9ce7f07000b591d01bfb8fcec09ab",
+    "svg-render-chrome.png": "fb2ca37f249e9ab99bf396aefeffa91a1c0858e7c3cfcc84d9f3f7cc41b79b29"
+  },
+  "global_scale": 0.5,
+  "global_resampling": "NEAREST",
+  "crops": [
+    {
+      "file": "upper-spires-comparison-2x.png",
+      "box_xywh": [
+        450,
+        0,
+        380,
+        355
+      ],
+      "scale": 2,
+      "resampling": "NEAREST",
+      "source_order": [
+        "original",
+        "mask_real",
+        "svg_render"
+      ]
+    },
+    {
+      "file": "gallery-comparison-2x.png",
+      "box_xywh": [
+        140,
+        630,
+        220,
+        295
+      ],
+      "scale": 2,
+      "resampling": "NEAREST",
+      "source_order": [
+        "original",
+        "mask_real",
+        "svg_render"
+      ]
+    },
+    {
+      "file": "door-comparison-2x.png",
+      "box_xywh": [
+        640,
+        970,
+        270,
+        284
+      ],
+      "scale": 2,
+      "resampling": "NEAREST",
+      "source_order": [
+        "original",
+        "mask_real",
+        "svg_render"
+      ]
+    },
+    {
+      "file": "central-windows-comparison-2x.png",
+      "box_xywh": [
+        540,
+        330,
+        205,
+        245
+      ],
+      "scale": 2,
+      "resampling": "NEAREST",
+      "source_order": [
+        "original",
+        "mask_real",
+        "svg_render"
+      ]
+    }
+  ]
+}

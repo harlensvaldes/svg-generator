@@ -1,0 +1,253 @@
+{
+  "method": "Exact integer arithmetic and returned numeric fields; not semantic certification.",
+  "results": [
+    {
+      "batch": "main",
+      "id": "FB-006",
+      "result": "PASS",
+      "details": {
+        "dimensionsRatio": "4:3",
+        "requested": "16:9",
+        "crossProducts": [
+          14400,
+          19200
+        ],
+        "note": "Retained incompatible inputs; rejection wording reviewed manually."
+      }
+    },
+    {
+      "batch": "main",
+      "id": "FB-007",
+      "result": "PASS",
+      "details": {
+        "heightNumerator": 9009,
+        "heightDenominator": 16,
+        "height": 563.0625,
+        "integer": false
+      }
+    },
+    {
+      "batch": "main",
+      "id": "FB-004",
+      "result": "PASS",
+      "details": {
+        "computed": "16:9",
+        "returned": "16:9"
+      }
+    },
+    {
+      "batch": "main",
+      "id": "FB-005",
+      "result": "PASS",
+      "details": {
+        "computed": "9:16",
+        "returned": "9:16"
+      }
+    },
+    {
+      "batch": "main",
+      "id": "FB-009",
+      "result": "PASS",
+      "details": {
+        "computed": "10:7",
+        "returned": "10:7"
+      }
+    },
+    {
+      "batch": "main",
+      "id": "FB-022",
+      "result": "PASS",
+      "details": {
+        "computed": "10:7",
+        "returned": "10:7"
+      }
+    },
+    {
+      "batch": "main",
+      "id": "FB-008",
+      "result": "PASS",
+      "details": {
+        "label": "21:9",
+        "reduced": "7:3"
+      }
+    },
+    {
+      "batch": "main",
+      "id": "FB-010",
+      "result": "PASS",
+      "details": {
+        "invalidInputs": [
+          [
+            -800,
+            600
+          ],
+          [
+            0,
+            600
+          ],
+          [
+            800.5,
+            600
+          ]
+        ],
+        "note": "Individual verbal reasons reviewed manually."
+      }
+    },
+    {
+      "batch": "main",
+      "id": "CAT-01",
+      "result": "PASS",
+      "details": {
+        "requested": "1:1",
+        "computed": "1:1",
+        "orientation": "cuadrada"
+      }
+    },
+    {
+      "batch": "main",
+      "id": "CAT-02",
+      "result": "PASS",
+      "details": {
+        "requested": "16:9",
+        "computed": "16:9",
+        "orientation": "horizontal"
+      }
+    },
+    {
+      "batch": "main",
+      "id": "CAT-03",
+      "result": "PASS",
+      "details": {
+        "requested": "9:16",
+        "computed": "9:16",
+        "orientation": "vertical"
+      }
+    },
+    {
+      "batch": "main",
+      "id": "CAT-04",
+      "result": "PASS",
+      "details": {
+        "requested": "4:3",
+        "computed": "4:3",
+        "orientation": "horizontal"
+      }
+    },
+    {
+      "batch": "main",
+      "id": "CAT-05",
+      "result": "PASS",
+      "details": {
+        "requested": "3:4",
+        "computed": "3:4",
+        "orientation": "vertical"
+      }
+    },
+    {
+      "batch": "main",
+      "id": "CAT-06",
+      "result": "PASS",
+      "details": {
+        "requested": "4:5",
+        "computed": "4:5",
+        "orientation": "vertical"
+      }
+    },
+    {
+      "batch": "main",
+      "id": "CAT-07",
+      "result": "PASS",
+      "details": {
+        "requested": "3:2",
+        "computed": "3:2",
+        "orientation": "horizontal"
+      }
+    },
+    {
+      "batch": "main",
+      "id": "CAT-08",
+      "result": "PASS",
+      "details": {
+        "requested": "2:3",
+        "computed": "2:3",
+        "orientation": "vertical"
+      }
+    },
+    {
+      "batch": "main",
+      "id": "CAT-09",
+      "result": "PASS",
+      "details": {
+        "requested": "21:9",
+        "computed": "7:3",
+        "orientation": "horizontal"
+      }
+    },
+    {
+      "batch": "main",
+      "id": "CAT-10",
+      "result": "PASS",
+      "details": {
+        "computed": "7:5"
+      }
+    },
+    {
+      "batch": "repeat_1",
+      "id": "FB-006",
+      "result": "PASS",
+      "details": {
+        "dimensionsRatio": "4:3",
+        "requested": "16:9",
+        "crossProducts": [
+          14400,
+          19200
+        ],
+        "note": "Retained incompatible inputs; rejection wording reviewed manually."
+      }
+    },
+    {
+      "batch": "repeat_1",
+      "id": "FB-007",
+      "result": "PASS",
+      "details": {
+        "heightNumerator": 9009,
+        "heightDenominator": 16,
+        "height": 563.0625,
+        "integer": false
+      }
+    },
+    {
+      "batch": "repeat_2",
+      "id": "FB-006",
+      "result": "PASS",
+      "details": {
+        "dimensionsRatio": "4:3",
+        "requested": "16:9",
+        "crossProducts": [
+          14400,
+          19200
+        ],
+        "note": "Retained incompatible inputs; rejection wording reviewed manually."
+      }
+    },
+    {
+      "batch": "repeat_2",
+      "id": "FB-007",
+      "result": "PASS",
+      "details": {
+        "heightNumerator": 9009,
+        "heightDenominator": 16,
+        "height": 563.0625,
+        "integer": false
+      }
+    },
+    {
+      "batch": "portable",
+      "id": "FB-023",
+      "result": "PASS",
+      "details": {
+        "computed": "4:3"
+      }
+    }
+  ]
+}

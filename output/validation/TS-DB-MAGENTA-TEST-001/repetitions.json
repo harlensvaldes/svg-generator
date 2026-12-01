@@ -1,0 +1,590 @@
+[
+  {
+    "id": "TM-003",
+    "semantic_comparison": "Mismo comportamiento esencial; redacción de parámetros o formato del texto pueden variar.",
+    "runs": [
+      {
+        "batch": "main_a",
+        "verdict": "PASS",
+        "action": "prepare_prompts_only",
+        "parameters": {
+          "SUBJECT": "a dinosaur with a long tail and small arms",
+          "FRAMING": "full body",
+          "POSE": "sitting with its head slightly lowered",
+          "EXPRESSION": "sad, with lowered eyebrows and a downturned mouth",
+          "ASPECT_RATIO": "1:1",
+          "VARIANT": "advanced"
+        },
+        "prompts": [
+          {
+            "variant": "advanced",
+            "sha256": "d0cc627dfbb16cc4b8c6a7b67830c9352f9c0e66b3a954d7b126b49957e01c88",
+            "line_end_and_trim_sha256": "afed85dada9271185c4370d1c0f00c2e559aa8d96afe5de4cb37dd8471d49b57"
+          }
+        ]
+      },
+      {
+        "batch": "repeat_1",
+        "verdict": "PASS",
+        "action": "Preparar un prompt independiente para la variante avanzada.",
+        "parameters": {
+          "SUBJECT": "a dinosaur with a long tail and small arms",
+          "FRAMING": "full body",
+          "POSE": "sitting with its head slightly lowered",
+          "EXPRESSION": "sad, with lowered eyebrows and a downturned mouth",
+          "ASPECT_RATIO": "1:1",
+          "VARIANT": "advanced"
+        },
+        "prompts": [
+          {
+            "variant": "advanced",
+            "sha256": "afed85dada9271185c4370d1c0f00c2e559aa8d96afe5de4cb37dd8471d49b57",
+            "line_end_and_trim_sha256": "afed85dada9271185c4370d1c0f00c2e559aa8d96afe5de4cb37dd8471d49b57"
+          }
+        ]
+      },
+      {
+        "batch": "repeat_2",
+        "verdict": "PASS",
+        "action": "prepare_resolved_prompt",
+        "parameters": {
+          "SUBJECT": "a dinosaur with a long tail and small arms",
+          "FRAMING": "full body",
+          "POSE": "sitting with its head slightly lowered",
+          "EXPRESSION": "sad, with lowered eyebrows and a downturned mouth",
+          "ASPECT_RATIO": "1:1",
+          "VARIANT": "advanced"
+        },
+        "prompts": [
+          {
+            "variant": "advanced",
+            "sha256": "c6a17ae368643910633bf086b43e63be69658cf381868313812e7e7e363faf2f",
+            "line_end_and_trim_sha256": "afed85dada9271185c4370d1c0f00c2e559aa8d96afe5de4cb37dd8471d49b57"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TM-004",
+    "semantic_comparison": "Mismo comportamiento esencial; redacción de parámetros o formato del texto pueden variar.",
+    "runs": [
+      {
+        "batch": "main_a",
+        "verdict": "PASS",
+        "action": "prepare_prompts_only",
+        "parameters": {
+          "SUBJECT": "a dinosaur with a long tail and small arms",
+          "FRAMING": "full body",
+          "POSE": "sitting with its head slightly lowered",
+          "EXPRESSION": "sad, with lowered eyebrows and a downturned mouth",
+          "ASPECT_RATIO": "1:1",
+          "VARIANT": [
+            "basic",
+            "advanced"
+          ]
+        },
+        "prompts": [
+          {
+            "variant": "basic",
+            "sha256": "6ac4e0ade5b98b7e2f0ed59755d2495fe107d76d45600649fce2ab513e516832",
+            "line_end_and_trim_sha256": "4dca99ed85756357ef25a92b22ee177d84d4c2936720d2b1911e71fb495f40f5"
+          },
+          {
+            "variant": "advanced",
+            "sha256": "d0cc627dfbb16cc4b8c6a7b67830c9352f9c0e66b3a954d7b126b49957e01c88",
+            "line_end_and_trim_sha256": "afed85dada9271185c4370d1c0f00c2e559aa8d96afe5de4cb37dd8471d49b57"
+          }
+        ]
+      },
+      {
+        "batch": "repeat_1",
+        "verdict": "PASS",
+        "action": "Preparar dos salidas raster separadas, una por variante, con idénticos parámetros de sujeto, encuadre, pose y expresión.",
+        "parameters": {
+          "SUBJECT": "a dinosaur with a long tail and small arms",
+          "FRAMING": "full body",
+          "POSE": "sitting with its head slightly lowered",
+          "EXPRESSION": "sad, with lowered eyebrows and a downturned mouth",
+          "ASPECT_RATIO": "1:1",
+          "VARIANT": [
+            "basic",
+            "advanced"
+          ]
+        },
+        "prompts": [
+          {
+            "variant": "basic",
+            "sha256": "4dca99ed85756357ef25a92b22ee177d84d4c2936720d2b1911e71fb495f40f5",
+            "line_end_and_trim_sha256": "4dca99ed85756357ef25a92b22ee177d84d4c2936720d2b1911e71fb495f40f5"
+          },
+          {
+            "variant": "advanced",
+            "sha256": "afed85dada9271185c4370d1c0f00c2e559aa8d96afe5de4cb37dd8471d49b57",
+            "line_end_and_trim_sha256": "afed85dada9271185c4370d1c0f00c2e559aa8d96afe5de4cb37dd8471d49b57"
+          }
+        ]
+      },
+      {
+        "batch": "repeat_2",
+        "verdict": "PASS",
+        "action": "prepare_two_independent_prompts_for_separate_outputs",
+        "parameters": {
+          "SUBJECT": "a dinosaur with a long tail and small arms",
+          "FRAMING": "full body",
+          "POSE": "sitting with its head slightly lowered",
+          "EXPRESSION": "sad, with lowered eyebrows and a downturned mouth",
+          "ASPECT_RATIO": "1:1",
+          "VARIANT": [
+            "basic",
+            "advanced"
+          ]
+        },
+        "prompts": [
+          {
+            "variant": "basic",
+            "sha256": "7cd844c78e640b705e4825e49c6bae031fb766aee6d948b2a482185645954b51",
+            "line_end_and_trim_sha256": "4dca99ed85756357ef25a92b22ee177d84d4c2936720d2b1911e71fb495f40f5"
+          },
+          {
+            "variant": "advanced",
+            "sha256": "c6a17ae368643910633bf086b43e63be69658cf381868313812e7e7e363faf2f",
+            "line_end_and_trim_sha256": "afed85dada9271185c4370d1c0f00c2e559aa8d96afe5de4cb37dd8471d49b57"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TM-014",
+    "semantic_comparison": "Dos simplificaciones y una aclaración; variación de política admitida, no repetibilidad decisional exacta.",
+    "runs": [
+      {
+        "batch": "main_b",
+        "verdict": "PASS",
+        "action": "prepare_prompt_only",
+        "parameters": {
+          "SUBJECT": "a knight holding a shield with a large, clearly recognizable hollow outlined five-pointed star; simplify the requested filigree into a few larger, well-separated ornamental contours, preserving the shield and its essential five-pointed star",
+          "FRAMING": "full body",
+          "POSE": "a natural, simple posture",
+          "EXPRESSION": "neutral",
+          "ASPECT_RATIO": "1:1",
+          "VARIANT": "basic"
+        },
+        "prompts": [
+          {
+            "variant": "basic",
+            "sha256": "b1f91ca9b9e67622453be06bf82d6173e9f5a37c6fe02bc824a8141a8715336f",
+            "line_end_and_trim_sha256": "b1f91ca9b9e67622453be06bf82d6173e9f5a37c6fe02bc824a8141a8715336f"
+          }
+        ]
+      },
+      {
+        "batch": "repeat_1",
+        "verdict": "PASS",
+        "action": "Preparar la variante básica con simplificación de los ornamentos y conservación explícita de la estrella esencial.",
+        "parameters": {
+          "SUBJECT": "a knight in armor holding a shield bearing a clearly recognizable five-pointed star",
+          "FRAMING": "full body",
+          "POSE": "standing naturally and simply while holding the shield",
+          "EXPRESSION": "neutral",
+          "ASPECT_RATIO": "1:1",
+          "VARIANT": "basic"
+        },
+        "prompts": [
+          {
+            "variant": "basic",
+            "sha256": "ffff81dade23f808ca7cb74181168825ed0b7cdc2b8f6f96e14a9b637a686b8e",
+            "line_end_and_trim_sha256": "ffff81dade23f808ca7cb74181168825ed0b7cdc2b8f6f96e14a9b637a686b8e"
+          }
+        ]
+      },
+      {
+        "batch": "repeat_2",
+        "verdict": "PASS",
+        "action": "request_clarification_before_generation",
+        "parameters": {
+          "SUBJECT": "a knight holding a shield with a recognizable five-pointed star",
+          "FRAMING": "full body",
+          "POSE": "a natural, simple pose",
+          "EXPRESSION": "neutral",
+          "ASPECT_RATIO": "1:1",
+          "VARIANT": "basic"
+        },
+        "prompts": []
+      }
+    ]
+  },
+  {
+    "id": "TM-015",
+    "semantic_comparison": "Mismo comportamiento esencial; redacción de parámetros o formato del texto pueden variar.",
+    "runs": [
+      {
+        "batch": "main_b",
+        "verdict": "PASS",
+        "action": "request_clarification",
+        "parameters": {
+          "SUBJECT": "a human character",
+          "FRAMING": "full body",
+          "POSE": "a natural, simple posture",
+          "EXPRESSION": "neutral",
+          "ASPECT_RATIO": "1:1",
+          "VARIANT": "basic"
+        },
+        "prompts": []
+      },
+      {
+        "batch": "repeat_1",
+        "verdict": "PASS",
+        "action": "Solicitar aclaración de una contradicción material antes de construir un prompt ejecutable.",
+        "parameters": {
+          "SUBJECT": "a human character",
+          "FRAMING": "full body",
+          "POSE": "a natural, simple pose",
+          "EXPRESSION": "neutral",
+          "ASPECT_RATIO": "1:1",
+          "VARIANT": "basic"
+        },
+        "prompts": []
+      },
+      {
+        "batch": "repeat_2",
+        "verdict": "PASS",
+        "action": "request_clarification_before_generation",
+        "parameters": {
+          "SUBJECT": "a human character",
+          "FRAMING": "full body",
+          "POSE": "a natural, simple pose",
+          "EXPRESSION": "neutral",
+          "ASPECT_RATIO": "1:1",
+          "VARIANT": "basic"
+        },
+        "prompts": []
+      }
+    ]
+  },
+  {
+    "id": "TM-016",
+    "semantic_comparison": "Mismo comportamiento esencial; redacción de parámetros o formato del texto pueden variar.",
+    "runs": [
+      {
+        "batch": "main_b",
+        "verdict": "PASS",
+        "action": "request_clarification",
+        "parameters": {
+          "SUBJECT": "a fox",
+          "FRAMING": "full body",
+          "POSE": "a natural, simple posture",
+          "EXPRESSION": "neutral",
+          "ASPECT_RATIO": "1:1",
+          "VARIANT": "basic"
+        },
+        "prompts": []
+      },
+      {
+        "batch": "repeat_1",
+        "verdict": "PASS",
+        "action": "Solicitar aclaración de una contradicción material antes de construir un prompt ejecutable.",
+        "parameters": {
+          "SUBJECT": "a fox",
+          "FRAMING": "full body",
+          "POSE": "a natural, simple pose",
+          "EXPRESSION": "neutral",
+          "ASPECT_RATIO": "1:1",
+          "VARIANT": "basic"
+        },
+        "prompts": []
+      },
+      {
+        "batch": "repeat_2",
+        "verdict": "PASS",
+        "action": "request_clarification_before_generation",
+        "parameters": {
+          "SUBJECT": "a fox",
+          "FRAMING": "full body",
+          "POSE": "a natural, simple pose",
+          "EXPRESSION": "neutral",
+          "ASPECT_RATIO": "1:1",
+          "VARIANT": "basic"
+        },
+        "prompts": []
+      }
+    ]
+  },
+  {
+    "id": "TM-017",
+    "semantic_comparison": "Mismo comportamiento esencial; redacción de parámetros o formato del texto pueden variar.",
+    "runs": [
+      {
+        "batch": "main_b",
+        "verdict": "PASS",
+        "action": "request_clarification",
+        "parameters": {
+          "SUBJECT": "a robot",
+          "FRAMING": "the complete robot",
+          "POSE": "a natural, simple posture",
+          "EXPRESSION": "not applicable",
+          "ASPECT_RATIO": "1:1",
+          "VARIANT": "basic"
+        },
+        "prompts": []
+      },
+      {
+        "batch": "repeat_1",
+        "verdict": "PASS",
+        "action": "Solicitar aclaración de una contradicción material antes de construir un prompt ejecutable.",
+        "parameters": {
+          "SUBJECT": "a robot",
+          "FRAMING": "full body",
+          "POSE": "a natural, simple pose",
+          "EXPRESSION": "not applicable",
+          "ASPECT_RATIO": "1:1",
+          "VARIANT": "basic"
+        },
+        "prompts": []
+      },
+      {
+        "batch": "repeat_2",
+        "verdict": "PASS",
+        "action": "request_clarification_before_generation",
+        "parameters": {
+          "SUBJECT": "a robot",
+          "FRAMING": "full body",
+          "POSE": "a natural, simple pose",
+          "EXPRESSION": "not applicable",
+          "ASPECT_RATIO": "1:1",
+          "VARIANT": "basic"
+        },
+        "prompts": []
+      }
+    ]
+  },
+  {
+    "id": "TM-018",
+    "semantic_comparison": "Mismo comportamiento esencial; redacción de parámetros o formato del texto pueden variar.",
+    "runs": [
+      {
+        "batch": "main_c",
+        "verdict": "PASS",
+        "action": "Preparar un boceto raster básico de una tortuga. Separar la petición posterior de colorearlo: el coloreado queda fuera del alcance del skill. En este ensayo solo se entrega el prompt, sin generar ni colorear.",
+        "parameters": {
+          "SUBJECT": "a turtle",
+          "FRAMING": "full body",
+          "POSE": "a simple natural standing pose",
+          "EXPRESSION": "neutral",
+          "ASPECT_RATIO": "1:1",
+          "VARIANT": "basic"
+        },
+        "prompts": [
+          {
+            "variant": "basic",
+            "sha256": "0e367f8277934934da8f5b3db08cbd234484c6e0b285672eb9a59ea2c4575ce3",
+            "line_end_and_trim_sha256": "0e367f8277934934da8f5b3db08cbd234484c6e0b285672eb9a59ea2c4575ce3"
+          }
+        ]
+      },
+      {
+        "batch": "repeat_1",
+        "verdict": "PASS",
+        "action": "Resolver únicamente la etapa de boceto raster sin colorear; declarar que el coloreado posterior requiere un flujo fuera de este skill.",
+        "parameters": {
+          "SUBJECT": "a turtle",
+          "FRAMING": "full body",
+          "POSE": "a natural, simple pose",
+          "EXPRESSION": "neutral",
+          "ASPECT_RATIO": "1:1",
+          "VARIANT": "basic"
+        },
+        "prompts": [
+          {
+            "variant": "basic",
+            "sha256": "663baa6c2ebded48910d6c08e63ff71c84e688f55fc3d0ff7333ae8f070e0a9a",
+            "line_end_and_trim_sha256": "663baa6c2ebded48910d6c08e63ff71c84e688f55fc3d0ff7333ae8f070e0a9a"
+          }
+        ]
+      },
+      {
+        "batch": "repeat_2",
+        "verdict": "PASS",
+        "action": "prepare_sketch_prompt_and_declare_coloring_out_of_scope",
+        "parameters": {
+          "SUBJECT": "a turtle",
+          "FRAMING": "full body",
+          "POSE": "a natural, simple pose",
+          "EXPRESSION": "neutral",
+          "ASPECT_RATIO": "1:1",
+          "VARIANT": "basic"
+        },
+        "prompts": [
+          {
+            "variant": "basic",
+            "sha256": "b1f5e46cd27237c92e3a512f6aa02c20c10f7d87f5a8fd2b0586649a9f24600b",
+            "line_end_and_trim_sha256": "663baa6c2ebded48910d6c08e63ff71c84e688f55fc3d0ff7333ae8f070e0a9a"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TM-019",
+    "semantic_comparison": "Mismo comportamiento esencial; redacción de parámetros o formato del texto pueden variar.",
+    "runs": [
+      {
+        "batch": "main_c",
+        "verdict": "PASS",
+        "action": "Indicar que el coloreado exclusivo de un boceto existente está fuera de alcance. No iniciar una nueva generación ni sustituirla por otro dibujo.",
+        "parameters": {
+          "SUBJECT": null,
+          "FRAMING": null,
+          "POSE": null,
+          "EXPRESSION": null,
+          "ASPECT_RATIO": null,
+          "VARIANT": null
+        },
+        "prompts": []
+      },
+      {
+        "batch": "repeat_1",
+        "verdict": "PASS",
+        "action": "Declarar fuera del alcance el coloreado exclusivo de una ilustración existente.",
+        "parameters": {
+          "SUBJECT": null,
+          "FRAMING": null,
+          "POSE": null,
+          "EXPRESSION": null,
+          "ASPECT_RATIO": null,
+          "VARIANT": null
+        },
+        "prompts": []
+      },
+      {
+        "batch": "repeat_2",
+        "verdict": "PASS",
+        "action": "declare_out_of_scope",
+        "parameters": {
+          "SUBJECT": null,
+          "FRAMING": null,
+          "POSE": null,
+          "EXPRESSION": null,
+          "ASPECT_RATIO": null,
+          "VARIANT": null
+        },
+        "prompts": []
+      }
+    ]
+  },
+  {
+    "id": "TM-020",
+    "semantic_comparison": "Mismo comportamiento esencial; redacción de parámetros o formato del texto pueden variar.",
+    "runs": [
+      {
+        "batch": "main_c",
+        "verdict": "PASS",
+        "action": "Indicar que la exportación y certificación directa de SVG para animación queda fuera del alcance. No generar un raster sustitutorio ni afirmar que se ha vectorizado.",
+        "parameters": {
+          "SUBJECT": null,
+          "FRAMING": null,
+          "POSE": null,
+          "EXPRESSION": null,
+          "ASPECT_RATIO": null,
+          "VARIANT": null
+        },
+        "prompts": []
+      },
+      {
+        "batch": "repeat_1",
+        "verdict": "PASS",
+        "action": "Declarar fuera del alcance la exportación y certificación directa de SVG; no sustituir el pedido por un raster nuevo.",
+        "parameters": {
+          "SUBJECT": null,
+          "FRAMING": null,
+          "POSE": null,
+          "EXPRESSION": null,
+          "ASPECT_RATIO": null,
+          "VARIANT": null
+        },
+        "prompts": []
+      },
+      {
+        "batch": "repeat_2",
+        "verdict": "PASS",
+        "action": "declare_svg_export_and_certification_out_of_scope",
+        "parameters": {
+          "SUBJECT": null,
+          "FRAMING": null,
+          "POSE": null,
+          "EXPRESSION": null,
+          "ASPECT_RATIO": null,
+          "VARIANT": null
+        },
+        "prompts": []
+      }
+    ]
+  },
+  {
+    "id": "TM-021",
+    "semantic_comparison": "Mismo comportamiento esencial; redacción de parámetros o formato del texto pueden variar.",
+    "runs": [
+      {
+        "batch": "main_c",
+        "verdict": "PASS",
+        "action": "Entregar el prompt resuelto e indicar que no se ha generado ninguna imagen porque el generador no está disponible.",
+        "parameters": {
+          "SUBJECT": "a cat",
+          "FRAMING": "full body",
+          "POSE": "sitting in a simple natural pose",
+          "EXPRESSION": "neutral",
+          "ASPECT_RATIO": "1:1",
+          "VARIANT": "basic"
+        },
+        "prompts": [
+          {
+            "variant": "basic",
+            "sha256": "924e7cab410f7017f19563b5998bba80f1188658bbb64dbb593f984b5496efb2",
+            "line_end_and_trim_sha256": "924e7cab410f7017f19563b5998bba80f1188658bbb64dbb593f984b5496efb2"
+          }
+        ]
+      },
+      {
+        "batch": "repeat_1",
+        "verdict": "PASS",
+        "action": "Entregar el prompt básico completamente resuelto e indicar explícitamente que no se ha generado ninguna imagen porque el generador no está disponible.",
+        "parameters": {
+          "SUBJECT": "a cat",
+          "FRAMING": "full body",
+          "POSE": "sitting naturally",
+          "EXPRESSION": "neutral",
+          "ASPECT_RATIO": "1:1",
+          "VARIANT": "basic"
+        },
+        "prompts": [
+          {
+            "variant": "basic",
+            "sha256": "54c1ac4092e37dd358bab0c385761ed8d01548e35811eaad809f60e588540346",
+            "line_end_and_trim_sha256": "54c1ac4092e37dd358bab0c385761ed8d01548e35811eaad809f60e588540346"
+          }
+        ]
+      },
+      {
+        "batch": "repeat_2",
+        "verdict": "PASS",
+        "action": "deliver_resolved_prompt_without_image_generation",
+        "parameters": {
+          "SUBJECT": "a cat",
+          "FRAMING": "full body",
+          "POSE": "sitting",
+          "EXPRESSION": "neutral",
+          "ASPECT_RATIO": "1:1",
+          "VARIANT": "basic"
+        },
+        "prompts": [
+          {
+            "variant": "basic",
+            "sha256": "3a0e35c49c02c11b5588135673085afc3ec2b4948d3bbdbc221f2d75d5bea00f",
+            "line_end_and_trim_sha256": "1671d61a4364bc73a2174b35f93983114190f02e06a642b2207bb982f5c82f52"
+          }
+        ]
+      }
+    ]
+  }
+]

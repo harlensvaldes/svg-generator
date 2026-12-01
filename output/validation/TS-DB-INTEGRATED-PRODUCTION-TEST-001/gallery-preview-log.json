@@ -1,0 +1,23 @@
+{
+  "args": [
+    "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "--no-sandbox",
+    "--disable-gpu-sandbox",
+    "--in-process-gpu",
+    "--headless=new",
+    "--disable-gpu",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--disable-background-networking",
+    "--hide-scrollbars",
+    "--force-device-scale-factor=1",
+    "--run-all-compositor-stages-before-draw",
+    "--virtual-time-budget=2000",
+    "--user-data-dir=C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\validation\\TS-DB-INTEGRATED-PRODUCTION-TEST-001\\gallery-preview-profile",
+    "--window-size=1440,1080",
+    "--screenshot=C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\validation\\TS-DB-INTEGRATED-PRODUCTION-TEST-001\\gallery-preview.png",
+    "file:///C:/0.-REPOSITORIOS-DESARROLLO/0003.%20EN%20DESARROLLO/trazoStudio/output/validation/TS-DB-INTEGRATED-PRODUCTION-TEST-001/gallery.html"
+  ],
+  "returncode": 0,
+  "stderr": "[29052:36952:1201/163543.439:ERROR:chrome\\installer\\util\\google_update_settings_win.cc:272] Failed opening key Software\\Google\\Update\\ClientStateMedium\\{8A69D345-D564-463c-AFF1-A69D9E530F96} to set usagestats; result: 5\n360661 bytes written to file C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\validation\\TS-DB-INTEGRATED-PRODUCTION-TEST-001\\gallery-preview.png\n"
+}

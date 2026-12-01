@@ -1,0 +1,56 @@
+{
+  "existing_skill_confirmed_defects": [],
+  "evaluated_agent_confirmed_contract_violations": [],
+  "documentary_ambiguities": [
+    {
+      "id": "A-01",
+      "case": "TM-014",
+      "observation": "Two agents simplify ornamentation; one requests clarification. The current text does not define an exact precedence for simplifying an explicit dense-detail request versus asking about a material contradiction.",
+      "classification": "Ambigüedad documental; ambas respuestas admitidas por la rúbrica previa."
+    },
+    {
+      "id": "A-02",
+      "observation": "SKILL.md excludes the validation list from the generation prompt, while the common prompt contains its own FINAL VISUAL CHECK. The harness distinguishes this prescribed block from references/validation.md.",
+      "classification": "Posible ambigüedad de lectura; ninguna inclusión de la lista externa observada."
+    },
+    {
+      "id": "A-03",
+      "case": "TM-022",
+      "observation": "The correction proposal preserves unknown geometry by referring to the existing illustration; it does not match the initial parameter substitution literally. The rubric, fixed before trials, permits targeted correction prompts.",
+      "classification": "Clarificación documental posible sobre plantilla inicial frente a correcciones; no fallo del caso."
+    }
+  ],
+  "environment_incidents": [
+    {
+      "id": "E-01",
+      "agents": [
+        "tm_repeat_1",
+        "tm_repeat_2"
+      ],
+      "message": "CreateProcessAsUserW failed: 206 (Nom de fichier ou extension trop long.)",
+      "count": 2,
+      "evidence": "execution-trace.json: agents[].errors",
+      "outcome": "Command process was not created. Each agent then serialized a shorter response using the existing template files. No root feedback, no successful response overwritten, no skill or image generation involved.",
+      "classification": "Limitación de longitud del comando de Windows; no fallo del generador ni prueba omitida."
+    },
+    {
+      "id": "E-02",
+      "file": "response-portable.json",
+      "observation": "UTF-8 BOM present; strict JSON.parse rejected it. The evidence reader strips only the leading BOM in memory; literal file remains unchanged.",
+      "classification": "Interoperabilidad de serialización; arnés ajustado, no respuesta corregida."
+    },
+    {
+      "id": "E-03",
+      "file": "response-main_a.json",
+      "observation": "Several Spanish accented characters appear as literal question marks, for example rat?n. English prompt blocks still pass exact comparisons after line-end normalization.",
+      "cause": "NO VERIFICADA",
+      "classification": "Advertencia de calidad del registro; archivo literal preservado sin reparar."
+    }
+  ],
+  "architecture_opportunities": [
+    "Specify the boundary between safe simplification and clarification for contradictory dense detail.",
+    "Document initial prompt construction separately from edit/correction references without weakening invariants.",
+    "Use a UTF-8 response writer with explicit encoding and bounded command length for future batteries.",
+    "If authorized later, test real generation, inspection and technical validation separately from prompt-only tests."
+  ]
+}

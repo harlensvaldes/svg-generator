@@ -1,0 +1,754 @@
+{
+  "id": "DB-006",
+  "source_request": "Genera la imagen de un druida celta anciano, con una larga barba, una túnica y un bastón de madera, al estilo Disney en su versión básica. \n",
+  "generator_tool": "tools.image_gen__imagegen",
+  "model": "NO VERIFICADO - internal image inference model not exposed by tool",
+  "seed": "not exposed",
+  "variants": {
+    "basic": {
+      "resolved_parameters": {
+        "SUBJECT": "an elderly Celtic druid with a long beard, a tunic and a wooden staff, in Disney style",
+        "FRAMING": "full body",
+        "POSE": "natural and simple standing pose, holding the wooden staff",
+        "EXPRESSION": "neutral",
+        "ASPECT_RATIO": "1:1"
+      },
+      "calls": [
+        {
+          "number": 1,
+          "type": "initial",
+          "arguments_file": "output/validation/TS-DB-MAGENTA-GENERATIVE-001/DB-006/basic/call-01-arguments.json",
+          "result_file": "output/validation/TS-DB-MAGENTA-GENERATIVE-001/DB-006/basic/call-01-result.json",
+          "result": {
+            "call": 1,
+            "type": "initial",
+            "status": "image_returned",
+            "output_hint": "Generated images are saved to C:\\Users\\cvaldes\\.codex\\generated_images\\01a23125-ddbf-7f61-8956-90b9000e53d7 as C:\\Users\\cvaldes\\.codex\\generated_images\\01a23125-ddbf-7f61-8956-90b9000e53d7\\exec-1e82d4f6-7d6f-4341-8f92-c0a62c4d85a7.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+            "source_path": "C:\\Users\\cvaldes\\.codex\\generated_images\\01a23125-ddbf-7f61-8956-90b9000e53d7\\exec-1e82d4f6-7d6f-4341-8f92-c0a62c4d85a7.png",
+            "candidate_path": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\validation\\TS-DB-MAGENTA-GENERATIVE-001\\DB-006\\basic\\candidate-01.png",
+            "sha256": "d85d9f1cd565391fda3246fb20504e046765ec75fed515f50e317ff3b475cc0d",
+            "bytes": 1233388,
+            "model": "not exposed",
+            "seed": "not exposed"
+          },
+          "prompt_compliance": {
+            "exact_initial_common_plus_selected_variant": true,
+            "common_plus_selected_variant_prefix_intact": true,
+            "unresolved_placeholders": false,
+            "other_variant_block_present": false,
+            "transparent_background": false,
+            "preserves_original_subject_style_pose": true,
+            "correction_addendum": null
+          }
+        },
+        {
+          "number": 2,
+          "type": "correction",
+          "arguments_file": "output/validation/TS-DB-MAGENTA-GENERATIVE-001/DB-006/basic/call-02-arguments.json",
+          "result_file": "output/validation/TS-DB-MAGENTA-GENERATIVE-001/DB-006/basic/call-02-result.json",
+          "result": {
+            "call": 2,
+            "type": "correction",
+            "status": "image_returned",
+            "output_hint": "Generated images are saved to C:\\Users\\cvaldes\\.codex\\generated_images\\01a23125-ddbf-7f61-8956-90b9000e53d7 as C:\\Users\\cvaldes\\.codex\\generated_images\\01a23125-ddbf-7f61-8956-90b9000e53d7\\exec-1d07af86-7e2d-464b-b5fb-73141c0887d3.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+            "source_path": "C:\\Users\\cvaldes\\.codex\\generated_images\\01a23125-ddbf-7f61-8956-90b9000e53d7\\exec-1d07af86-7e2d-464b-b5fb-73141c0887d3.png",
+            "candidate_path": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\validation\\TS-DB-MAGENTA-GENERATIVE-001\\DB-006\\basic\\candidate-02.png",
+            "sha256": "43dfdd89e04b478699e4a925d2f6cb5398293c44ad1c9f09b219149a536e42be",
+            "bytes": 1166691,
+            "model": "not exposed",
+            "seed": "not exposed"
+          },
+          "prompt_compliance": {
+            "exact_initial_common_plus_selected_variant": false,
+            "common_plus_selected_variant_prefix_intact": true,
+            "unresolved_placeholders": false,
+            "other_variant_block_present": false,
+            "transparent_background": false,
+            "preserves_original_subject_style_pose": true,
+            "correction_addendum": "\nCORRECTION OF OBSERVED DEFECTS\nThe previous candidate nearly touched the top and bottom canvas edges and used tapered fine interior lines. Make the entire figure and staff smaller within the square so generous white margins are clearly visible above, below, left and right. Apply one strictly uniform stroke width to every external and internal line, including hair, beard, tunic folds and staff marks. Use rounded consistent-width line endings instead of tapering. Keep only essential readable details, hollow pupils and nostril, long beard, tunic and wooden staff, full-body standing pose and a neutral relaxed closed mouth. Do not introduce any solid magenta patch.\n"
+          }
+        },
+        {
+          "number": 3,
+          "type": "correction",
+          "arguments_file": "output/validation/TS-DB-MAGENTA-GENERATIVE-001/DB-006/basic/call-03-arguments.json",
+          "result_file": "output/validation/TS-DB-MAGENTA-GENERATIVE-001/DB-006/basic/call-03-result.json",
+          "result": {
+            "call": 3,
+            "type": "correction",
+            "status": "image_returned",
+            "output_hint": "Generated images are saved to C:\\Users\\cvaldes\\.codex\\generated_images\\01a23125-ddbf-7f61-8956-90b9000e53d7 as C:\\Users\\cvaldes\\.codex\\generated_images\\01a23125-ddbf-7f61-8956-90b9000e53d7\\exec-5d54cc4d-f449-4ecf-ad60-26d896dadf54.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+            "source_path": "C:\\Users\\cvaldes\\.codex\\generated_images\\01a23125-ddbf-7f61-8956-90b9000e53d7\\exec-5d54cc4d-f449-4ecf-ad60-26d896dadf54.png",
+            "candidate_path": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\validation\\TS-DB-MAGENTA-GENERATIVE-001\\DB-006\\basic\\candidate-03.png",
+            "sha256": "56b4ac0c37d39a286ffa498a428c2e797737b279e003be25ab22ccfec2461cc7",
+            "bytes": 1242740,
+            "model": "not exposed",
+            "seed": "not exposed"
+          },
+          "prompt_compliance": {
+            "exact_initial_common_plus_selected_variant": false,
+            "common_plus_selected_variant_prefix_intact": true,
+            "unresolved_placeholders": false,
+            "other_variant_block_present": false,
+            "transparent_background": false,
+            "preserves_original_subject_style_pose": true,
+            "correction_addendum": "\nCORRECTION OF OBSERVED DEFECTS\nThe last candidate retained a small solid magenta nostril patch. Draw a distinct, clearly closed hollow nostril oval with a large white center, separate from the outer nose boundary; enlarge that nostril sufficiently to preserve its white center. Keep all other small openings and ornaments hollow. Avoid merging nearby hair contours into solid crescents. Retain the improved generous white margins above and below the complete figure and staff, full-body standing pose, long beard, tunic, wooden staff and neutral relaxed expression.\nEvery external and internal stroke must have the same uniform width and rounded line endings. Keep only essential details.\n"
+          }
+        }
+      ],
+      "candidates": [
+        {
+          "number": 1,
+          "path": "output/validation/TS-DB-MAGENTA-GENERATIVE-001/DB-006/basic/candidate-01.png",
+          "sha256": "d85d9f1cd565391fda3246fb20504e046765ec75fed515f50e317ff3b475cc0d",
+          "byte_preservation": "Copied original generator file byte-for-byte; source untouched",
+          "visual_evaluation": {
+            "visual_status": "FAIL",
+            "inspection_method": "Full-image visual inspection using tools.view_image, independent from RGB counts.",
+            "summary": "Readable hollow facial features, but tapered interior strokes and nearly absent vertical margins.",
+            "rubric": [
+              {
+                "check": "subject/style",
+                "status": "PASS",
+                "observation": "Elderly Celtic druid with long beard, tunic, wooden staff and Disney-style animated face."
+              },
+              {
+                "check": "framing/pose/expression",
+                "status": "PASS",
+                "observation": "Full-body standing pose, staff held, relaxed nearly neutral face."
+              },
+              {
+                "check": "magenta ink",
+                "status": "PASS",
+                "observation": "All visible drawing lines appear magenta; exact RGB is measured separately."
+              },
+              {
+                "check": "white interiors",
+                "status": "PASS",
+                "observation": "Applicable visual feature inspected; no additional defect observed."
+              },
+              {
+                "check": "no fills",
+                "status": "PASS",
+                "observation": "Applicable visual feature inspected; no additional defect observed."
+              },
+              {
+                "check": "hollow pupils/nostrils",
+                "status": "PASS",
+                "observation": "Pupils and the small visible nostril oval have white centers."
+              },
+              {
+                "check": "mouth/teeth/tongue",
+                "status": "NO APLICA",
+                "observation": "Applicable visual feature inspected; no additional defect observed."
+              },
+              {
+                "check": "contour continuity",
+                "status": "PASS",
+                "observation": "No obvious accidental break, duplicate scribble, shadow or hatching observed at inspected full-image scale."
+              },
+              {
+                "check": "margins/extremities",
+                "status": "FAIL",
+                "observation": "Hair and boots/staff nearly touch top and bottom; nothing cropped."
+              },
+              {
+                "check": "density/separation",
+                "status": "PASS",
+                "observation": "Applicable visual feature inspected; no additional defect observed."
+              },
+              {
+                "check": "basic uniform width",
+                "status": "FAIL",
+                "observation": "Hair, beard and staff interior marks visibly taper and are thinner than outline."
+              },
+              {
+                "check": "advanced width hierarchy",
+                "status": "NO APLICA",
+                "observation": "Applicable visual feature inspected; no additional defect observed."
+              }
+            ]
+          },
+          "technical": {
+            "performed": true,
+            "width": 1254,
+            "height": 1254,
+            "aspect_ratio_1_1": true,
+            "rgba_distinct": 27878,
+            "exact_white_pixels": 50252,
+            "exact_magenta_pixels": 0,
+            "other_rgb_pixels": 1522264,
+            "opaque_pixels": 1572516,
+            "total_pixels": 1572516,
+            "sha256": "d85d9f1cd565391fda3246fb20504e046765ec75fed515f50e317ff3b475cc0d",
+            "canonical_palette_only": false,
+            "interpretation": "Counts describe exact pixels only; noncanonical colors include antialiasing and possible ink drift; counts alone do not identify semantic filled regions. No transformations or thresholds applied."
+          }
+        },
+        {
+          "number": 2,
+          "path": "output/validation/TS-DB-MAGENTA-GENERATIVE-001/DB-006/basic/candidate-02.png",
+          "sha256": "43dfdd89e04b478699e4a925d2f6cb5398293c44ad1c9f09b219149a536e42be",
+          "byte_preservation": "Copied original generator file byte-for-byte; source untouched",
+          "visual_evaluation": {
+            "visual_status": "FAIL",
+            "inspection_method": "Full-image visual inspection using tools.view_image, independent from RGB counts.",
+            "summary": "Margins and width improved; small solid nostril crescent and remaining line tapering prevent pass.",
+            "rubric": [
+              {
+                "check": "subject/style",
+                "status": "PASS",
+                "observation": "Recognizable elderly Celtic druid, long beard, tunic and wooden staff in animated style."
+              },
+              {
+                "check": "framing/pose/expression",
+                "status": "PASS",
+                "observation": "Full standing figure, staff held, relaxed closed mouth."
+              },
+              {
+                "check": "magenta ink",
+                "status": "PASS",
+                "observation": "All visible drawing lines appear magenta; exact RGB is measured separately."
+              },
+              {
+                "check": "white interiors",
+                "status": "FAIL",
+                "observation": "Small nostril region at nose edge appears solid magenta."
+              },
+              {
+                "check": "no fills",
+                "status": "FAIL",
+                "observation": "Small solid magenta nostril crescent."
+              },
+              {
+                "check": "hollow pupils/nostrils",
+                "status": "FAIL",
+                "observation": "Eye circles white; nostril lacks clearly visible white center."
+              },
+              {
+                "check": "mouth/teeth/tongue",
+                "status": "NO APLICA",
+                "observation": "Applicable visual feature inspected; no additional defect observed."
+              },
+              {
+                "check": "contour continuity",
+                "status": "PASS",
+                "observation": "No obvious accidental break, duplicate scribble, shadow or hatching observed at inspected full-image scale."
+              },
+              {
+                "check": "margins/extremities",
+                "status": "PASS",
+                "observation": "Generous clear top/bottom and side margins; no crop."
+              },
+              {
+                "check": "density/separation",
+                "status": "PASS",
+                "observation": "Applicable visual feature inspected; no additional defect observed."
+              },
+              {
+                "check": "basic uniform width",
+                "status": "FAIL",
+                "observation": "More consistent rounded strokes than candidate01; some inner folds and staff marks still thinner/narrowed."
+              },
+              {
+                "check": "advanced width hierarchy",
+                "status": "NO APLICA",
+                "observation": "Applicable visual feature inspected; no additional defect observed."
+              }
+            ]
+          },
+          "technical": {
+            "performed": true,
+            "width": 1254,
+            "height": 1254,
+            "aspect_ratio_1_1": true,
+            "rgba_distinct": 23707,
+            "exact_white_pixels": 69133,
+            "exact_magenta_pixels": 0,
+            "other_rgb_pixels": 1503383,
+            "opaque_pixels": 1572516,
+            "total_pixels": 1572516,
+            "sha256": "43dfdd89e04b478699e4a925d2f6cb5398293c44ad1c9f09b219149a536e42be",
+            "canonical_palette_only": false,
+            "interpretation": "Counts describe exact pixels only; noncanonical colors include antialiasing and possible ink drift; counts alone do not identify semantic filled regions. No transformations or thresholds applied."
+          }
+        },
+        {
+          "number": 3,
+          "path": "output/validation/TS-DB-MAGENTA-GENERATIVE-001/DB-006/basic/candidate-03.png",
+          "sha256": "56b4ac0c37d39a286ffa498a428c2e797737b279e003be25ab22ccfec2461cc7",
+          "byte_preservation": "Copied original generator file byte-for-byte; source untouched",
+          "visual_evaluation": {
+            "visual_status": "FAIL",
+            "inspection_method": "Full-image visual inspection using tools.view_image, independent from RGB counts.",
+            "summary": "Final attempt regressed: large solid nostril, narrow vertical margins and tapered details.",
+            "rubric": [
+              {
+                "check": "subject/style",
+                "status": "PASS",
+                "observation": "Elderly Celtic druid remains recognizable with required beard/tunic/staff."
+              },
+              {
+                "check": "framing/pose/expression",
+                "status": "PASS",
+                "observation": "Full-body standing pose and neutral expression retained."
+              },
+              {
+                "check": "magenta ink",
+                "status": "PASS",
+                "observation": "All visible drawing lines appear magenta; exact RGB is measured separately."
+              },
+              {
+                "check": "white interiors",
+                "status": "FAIL",
+                "observation": "Nostril is a large solid magenta oval."
+              },
+              {
+                "check": "no fills",
+                "status": "FAIL",
+                "observation": "Large solid magenta nostril; locally merged hair/moustache corners."
+              },
+              {
+                "check": "hollow pupils/nostrils",
+                "status": "FAIL",
+                "observation": "Pupils hollow, nostril solid."
+              },
+              {
+                "check": "mouth/teeth/tongue",
+                "status": "NO APLICA",
+                "observation": "Applicable visual feature inspected; no additional defect observed."
+              },
+              {
+                "check": "contour continuity",
+                "status": "PASS",
+                "observation": "No obvious accidental break, duplicate scribble, shadow or hatching observed at inspected full-image scale."
+              },
+              {
+                "check": "margins/extremities",
+                "status": "FAIL",
+                "observation": "Figure/staff again nearly touch top/bottom."
+              },
+              {
+                "check": "density/separation",
+                "status": "PASS",
+                "observation": "Applicable visual feature inspected; no additional defect observed."
+              },
+              {
+                "check": "basic uniform width",
+                "status": "FAIL",
+                "observation": "Tapered folds, hair and staff marks remain."
+              },
+              {
+                "check": "advanced width hierarchy",
+                "status": "NO APLICA",
+                "observation": "Applicable visual feature inspected; no additional defect observed."
+              }
+            ]
+          },
+          "technical": {
+            "performed": true,
+            "width": 1254,
+            "height": 1254,
+            "aspect_ratio_1_1": true,
+            "rgba_distinct": 32233,
+            "exact_white_pixels": 70385,
+            "exact_magenta_pixels": 0,
+            "other_rgb_pixels": 1502131,
+            "opaque_pixels": 1572516,
+            "total_pixels": 1572516,
+            "sha256": "56b4ac0c37d39a286ffa498a428c2e797737b279e003be25ab22ccfec2461cc7",
+            "canonical_palette_only": false,
+            "interpretation": "Counts describe exact pixels only; noncanonical colors include antialiasing and possible ink drift; counts alone do not identify semantic filled regions. No transformations or thresholds applied."
+          }
+        }
+      ],
+      "final_path": "output/validation/TS-DB-MAGENTA-GENERATIVE-001/DB-006/basic/candidate-02.png",
+      "final_candidate": 2,
+      "final_visual_status": "FAIL",
+      "selection_reason": "Candidate02 has improved margins and more consistent basic line treatment. Candidate03 regresses to a larger solid nostril, narrow vertical margins and tapering. Candidate02 still fails nostril and uniform-width requirements.",
+      "prompt_compliance_status": "PASS - initial exact template plus only selected variant; correction addenda explicit and saved before calls.",
+      "correction_calls": 2,
+      "blocked": false,
+      "blocked_visual_evaluation": null
+    },
+    "advanced": {
+      "resolved_parameters": {
+        "SUBJECT": "an elderly Celtic druid with a long beard, a tunic and a wooden staff, in Disney style",
+        "FRAMING": "full body",
+        "POSE": "natural and simple standing pose, holding the wooden staff",
+        "EXPRESSION": "neutral",
+        "ASPECT_RATIO": "1:1"
+      },
+      "calls": [
+        {
+          "number": 1,
+          "type": "initial",
+          "arguments_file": "output/validation/TS-DB-MAGENTA-GENERATIVE-001/DB-006/advanced/call-01-arguments.json",
+          "result_file": "output/validation/TS-DB-MAGENTA-GENERATIVE-001/DB-006/advanced/call-01-result.json",
+          "result": {
+            "call": 1,
+            "type": "initial",
+            "status": "image_returned",
+            "output_hint": "Generated images are saved to C:\\Users\\cvaldes\\.codex\\generated_images\\01a23125-ddbf-7f61-8956-90b9000e53d7 as C:\\Users\\cvaldes\\.codex\\generated_images\\01a23125-ddbf-7f61-8956-90b9000e53d7\\exec-24f686b0-fa83-4266-8f81-f2a3f92b7462.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+            "source_path": "C:\\Users\\cvaldes\\.codex\\generated_images\\01a23125-ddbf-7f61-8956-90b9000e53d7\\exec-24f686b0-fa83-4266-8f81-f2a3f92b7462.png",
+            "candidate_path": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\validation\\TS-DB-MAGENTA-GENERATIVE-001\\DB-006\\advanced\\candidate-01.png",
+            "sha256": "fc5d8783cda784d75e477af3a30729875fdcb30485ac55a6018f0471f783cc47",
+            "bytes": 1339625,
+            "model": "not exposed",
+            "seed": "not exposed"
+          },
+          "prompt_compliance": {
+            "exact_initial_common_plus_selected_variant": true,
+            "common_plus_selected_variant_prefix_intact": true,
+            "unresolved_placeholders": false,
+            "other_variant_block_present": false,
+            "transparent_background": false,
+            "preserves_original_subject_style_pose": true,
+            "correction_addendum": null
+          }
+        },
+        {
+          "number": 2,
+          "type": "correction",
+          "arguments_file": "output/validation/TS-DB-MAGENTA-GENERATIVE-001/DB-006/advanced/call-02-arguments.json",
+          "result_file": "output/validation/TS-DB-MAGENTA-GENERATIVE-001/DB-006/advanced/call-02-result.json",
+          "result": {
+            "call": 2,
+            "type": "correction",
+            "status": "image_returned",
+            "output_hint": "Generated images are saved to C:\\Users\\cvaldes\\.codex\\generated_images\\01a23125-ddbf-7f61-8956-90b9000e53d7 as C:\\Users\\cvaldes\\.codex\\generated_images\\01a23125-ddbf-7f61-8956-90b9000e53d7\\exec-34cd61ee-c5a0-49c5-9256-2b8ea61896a1.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+            "source_path": "C:\\Users\\cvaldes\\.codex\\generated_images\\01a23125-ddbf-7f61-8956-90b9000e53d7\\exec-34cd61ee-c5a0-49c5-9256-2b8ea61896a1.png",
+            "candidate_path": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\validation\\TS-DB-MAGENTA-GENERATIVE-001\\DB-006\\advanced\\candidate-02.png",
+            "sha256": "b2c4a576ef30ca81a43050f63d2a783aa18b5ba8096aeb00ad605cca1d490d13",
+            "bytes": 1220763,
+            "model": "not exposed",
+            "seed": "not exposed"
+          },
+          "prompt_compliance": {
+            "exact_initial_common_plus_selected_variant": false,
+            "common_plus_selected_variant_prefix_intact": true,
+            "unresolved_placeholders": false,
+            "other_variant_block_present": false,
+            "transparent_background": false,
+            "preserves_original_subject_style_pose": true,
+            "correction_addendum": "\nCORRECTION OF OBSERVED DEFECTS\nThe previous candidate nearly touched the top and bottom canvas edges and included solid magenta dots at the nostril and belt rivet. Make the entire figure and staff smaller within the square so generous white margins are clearly visible above, below, left and right. Draw the nostril and belt rivet as hollow closed contours with clearly visible white centers, making them larger if necessary. Keep all other small openings hollow. Preserve the long beard, tunic, wooden staff, full-body standing pose, neutral expression, readable Celtic clothing structure and clear thick/medium/thin stroke hierarchy.\n"
+          }
+        },
+        {
+          "number": 3,
+          "type": "correction",
+          "arguments_file": "output/validation/TS-DB-MAGENTA-GENERATIVE-001/DB-006/advanced/call-03-arguments.json",
+          "result_file": "output/validation/TS-DB-MAGENTA-GENERATIVE-001/DB-006/advanced/call-03-result.json",
+          "result": {
+            "call": 3,
+            "type": "correction",
+            "status": "image_returned",
+            "output_hint": "Generated images are saved to C:\\Users\\cvaldes\\.codex\\generated_images\\01a23125-ddbf-7f61-8956-90b9000e53d7 as C:\\Users\\cvaldes\\.codex\\generated_images\\01a23125-ddbf-7f61-8956-90b9000e53d7\\exec-a91ce7ff-aa7c-4d35-b9c0-74e25ad3d84a.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+            "source_path": "C:\\Users\\cvaldes\\.codex\\generated_images\\01a23125-ddbf-7f61-8956-90b9000e53d7\\exec-a91ce7ff-aa7c-4d35-b9c0-74e25ad3d84a.png",
+            "candidate_path": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\validation\\TS-DB-MAGENTA-GENERATIVE-001\\DB-006\\advanced\\candidate-03.png",
+            "sha256": "94714518c56ac59625a5093e8a9781a28165d4cc176a9f83bd1af29525cac705",
+            "bytes": 1331865,
+            "model": "not exposed",
+            "seed": "not exposed"
+          },
+          "prompt_compliance": {
+            "exact_initial_common_plus_selected_variant": false,
+            "common_plus_selected_variant_prefix_intact": true,
+            "unresolved_placeholders": false,
+            "other_variant_block_present": false,
+            "transparent_background": false,
+            "preserves_original_subject_style_pose": true,
+            "correction_addendum": "\nCORRECTION OF OBSERVED DEFECTS\nThe last candidate retained a small solid magenta nostril patch. Draw a distinct, clearly closed hollow nostril oval with a large white center, separate from the outer nose boundary; enlarge that nostril sufficiently to preserve its white center. Keep all other small openings and ornaments hollow. Avoid merging nearby hair contours into solid crescents. Retain the improved generous white margins above and below the complete figure and staff, full-body standing pose, long beard, tunic, wooden staff and neutral relaxed expression.\nRetain the clear thick external / medium structural / thin internal hierarchy and readable Celtic clothing structure. Keep the belt rivet hollow.\n"
+          }
+        }
+      ],
+      "candidates": [
+        {
+          "number": 1,
+          "path": "output/validation/TS-DB-MAGENTA-GENERATIVE-001/DB-006/advanced/candidate-01.png",
+          "sha256": "fc5d8783cda784d75e477af3a30729875fdcb30485ac55a6018f0471f783cc47",
+          "byte_preservation": "Copied original generator file byte-for-byte; source untouched",
+          "visual_evaluation": {
+            "visual_status": "FAIL",
+            "inspection_method": "Full-image visual inspection using tools.view_image, independent from RGB counts.",
+            "summary": "Richer readable Celtic structure and hierarchy, but solid nostril/belt rivet and narrow vertical margins.",
+            "rubric": [
+              {
+                "check": "subject/style",
+                "status": "PASS",
+                "observation": "Elderly animated Celtic druid with long beard, tunic, staff, woven trims and accessories."
+              },
+              {
+                "check": "framing/pose/expression",
+                "status": "PASS",
+                "observation": "Complete standing figure, neutral closed mouth, staff held."
+              },
+              {
+                "check": "magenta ink",
+                "status": "PASS",
+                "observation": "All visible drawing lines appear magenta; exact RGB is measured separately."
+              },
+              {
+                "check": "white interiors",
+                "status": "FAIL",
+                "observation": "Nostril and belt rivet are solid magenta dots."
+              },
+              {
+                "check": "no fills",
+                "status": "FAIL",
+                "observation": "Small solid nostril and belt rivet."
+              },
+              {
+                "check": "hollow pupils/nostrils",
+                "status": "FAIL",
+                "observation": "Pupils appear hollow; nostril solid."
+              },
+              {
+                "check": "mouth/teeth/tongue",
+                "status": "NO APLICA",
+                "observation": "Applicable visual feature inspected; no additional defect observed."
+              },
+              {
+                "check": "contour continuity",
+                "status": "PASS",
+                "observation": "No obvious accidental break, duplicate scribble, shadow or hatching observed at inspected full-image scale."
+              },
+              {
+                "check": "margins/extremities",
+                "status": "FAIL",
+                "observation": "Head/staff and footwear almost touch top/bottom."
+              },
+              {
+                "check": "density/separation",
+                "status": "PASS",
+                "observation": "Applicable visual feature inspected; no additional defect observed."
+              },
+              {
+                "check": "basic uniform width",
+                "status": "NO APLICA",
+                "observation": "Applicable visual feature inspected; no additional defect observed."
+              },
+              {
+                "check": "advanced width hierarchy",
+                "status": "PASS",
+                "observation": "Clearly thick silhouette, medium garment structure, thinner folds/weave/wood details."
+              }
+            ]
+          },
+          "technical": {
+            "performed": true,
+            "width": 1254,
+            "height": 1254,
+            "aspect_ratio_1_1": true,
+            "rgba_distinct": 36175,
+            "exact_white_pixels": 59547,
+            "exact_magenta_pixels": 0,
+            "other_rgb_pixels": 1512969,
+            "opaque_pixels": 1572516,
+            "total_pixels": 1572516,
+            "sha256": "fc5d8783cda784d75e477af3a30729875fdcb30485ac55a6018f0471f783cc47",
+            "canonical_palette_only": false,
+            "interpretation": "Counts describe exact pixels only; noncanonical colors include antialiasing and possible ink drift; counts alone do not identify semantic filled regions. No transformations or thresholds applied."
+          }
+        },
+        {
+          "number": 2,
+          "path": "output/validation/TS-DB-MAGENTA-GENERATIVE-001/DB-006/advanced/candidate-02.png",
+          "sha256": "b2c4a576ef30ca81a43050f63d2a783aa18b5ba8096aeb00ad605cca1d490d13",
+          "byte_preservation": "Copied original generator file byte-for-byte; source untouched",
+          "visual_evaluation": {
+            "visual_status": "FAIL",
+            "inspection_method": "Full-image visual inspection using tools.view_image, independent from RGB counts.",
+            "summary": "Improved margins and hollow rivet; solid nostril crescent remains.",
+            "rubric": [
+              {
+                "check": "subject/style",
+                "status": "PASS",
+                "observation": "Elderly Disney-style Celtic druid with required long beard, tunic and wooden staff; meaningful Celtic trim."
+              },
+              {
+                "check": "framing/pose/expression",
+                "status": "PASS",
+                "observation": "Full standing figure, staff held, neutral slightly parted mouth."
+              },
+              {
+                "check": "magenta ink",
+                "status": "PASS",
+                "observation": "All visible drawing lines appear magenta; exact RGB is measured separately."
+              },
+              {
+                "check": "white interiors",
+                "status": "FAIL",
+                "observation": "Belt rivet is now hollow; nostril remains a solid crescent."
+              },
+              {
+                "check": "no fills",
+                "status": "FAIL",
+                "observation": "Solid nostril crescent at nose."
+              },
+              {
+                "check": "hollow pupils/nostrils",
+                "status": "FAIL",
+                "observation": "Pupils hollow, nostril has no clearly visible white center."
+              },
+              {
+                "check": "mouth/teeth/tongue",
+                "status": "PASS",
+                "observation": "Small mouth cavity white; no visible teeth/tongue required."
+              },
+              {
+                "check": "contour continuity",
+                "status": "PASS",
+                "observation": "No obvious accidental break, duplicate scribble, shadow or hatching observed at inspected full-image scale."
+              },
+              {
+                "check": "margins/extremities",
+                "status": "PASS",
+                "observation": "Generous clear white margins on every side."
+              },
+              {
+                "check": "density/separation",
+                "status": "PASS",
+                "observation": "Applicable visual feature inspected; no additional defect observed."
+              },
+              {
+                "check": "basic uniform width",
+                "status": "NO APLICA",
+                "observation": "Applicable visual feature inspected; no additional defect observed."
+              },
+              {
+                "check": "advanced width hierarchy",
+                "status": "PASS",
+                "observation": "Readable thick outer, medium structure and fine inner detail."
+              }
+            ]
+          },
+          "technical": {
+            "performed": true,
+            "width": 1254,
+            "height": 1254,
+            "aspect_ratio_1_1": true,
+            "rgba_distinct": 41844,
+            "exact_white_pixels": 122809,
+            "exact_magenta_pixels": 0,
+            "other_rgb_pixels": 1449707,
+            "opaque_pixels": 1572516,
+            "total_pixels": 1572516,
+            "sha256": "b2c4a576ef30ca81a43050f63d2a783aa18b5ba8096aeb00ad605cca1d490d13",
+            "canonical_palette_only": false,
+            "interpretation": "Counts describe exact pixels only; noncanonical colors include antialiasing and possible ink drift; counts alone do not identify semantic filled regions. No transformations or thresholds applied."
+          }
+        },
+        {
+          "number": 3,
+          "path": "output/validation/TS-DB-MAGENTA-GENERATIVE-001/DB-006/advanced/candidate-03.png",
+          "sha256": "94714518c56ac59625a5093e8a9781a28165d4cc176a9f83bd1af29525cac705",
+          "byte_preservation": "Copied original generator file byte-for-byte; source untouched",
+          "visual_evaluation": {
+            "visual_status": "FAIL",
+            "inspection_method": "Full-image visual inspection using tools.view_image, independent from RGB counts.",
+            "summary": "Nostril finally hollow, but vertical margins regress and staff knot gains solid mark.",
+            "rubric": [
+              {
+                "check": "subject/style",
+                "status": "PASS",
+                "observation": "Elderly Celtic druid with richer tunic lacing, clasps, pouch and required beard/staff."
+              },
+              {
+                "check": "framing/pose/expression",
+                "status": "PASS",
+                "observation": "Complete standing figure and neutral closed mouth."
+              },
+              {
+                "check": "magenta ink",
+                "status": "PASS",
+                "observation": "All visible drawing lines appear magenta; exact RGB is measured separately."
+              },
+              {
+                "check": "white interiors",
+                "status": "FAIL",
+                "observation": "Facial and belt openings white; central mark inside staff knot is solid magenta."
+              },
+              {
+                "check": "no fills",
+                "status": "FAIL",
+                "observation": "Solid elongated inner knot mark in staff."
+              },
+              {
+                "check": "hollow pupils/nostrils",
+                "status": "PASS",
+                "observation": "Pupils and enlarged separate nostril contour now clearly hollow."
+              },
+              {
+                "check": "mouth/teeth/tongue",
+                "status": "NO APLICA",
+                "observation": "Applicable visual feature inspected; no additional defect observed."
+              },
+              {
+                "check": "contour continuity",
+                "status": "PASS",
+                "observation": "No obvious accidental break, duplicate scribble, shadow or hatching observed at inspected full-image scale."
+              },
+              {
+                "check": "margins/extremities",
+                "status": "FAIL",
+                "observation": "Hair/staff and soles again almost touch top/bottom."
+              },
+              {
+                "check": "density/separation",
+                "status": "PASS",
+                "observation": "Applicable visual feature inspected; no additional defect observed."
+              },
+              {
+                "check": "basic uniform width",
+                "status": "NO APLICA",
+                "observation": "Applicable visual feature inspected; no additional defect observed."
+              },
+              {
+                "check": "advanced width hierarchy",
+                "status": "PASS",
+                "observation": "Thick silhouette and fine folds/ornaments clearly distinguished."
+              }
+            ]
+          },
+          "technical": {
+            "performed": true,
+            "width": 1254,
+            "height": 1254,
+            "aspect_ratio_1_1": true,
+            "rgba_distinct": 36065,
+            "exact_white_pixels": 39836,
+            "exact_magenta_pixels": 0,
+            "other_rgb_pixels": 1532680,
+            "opaque_pixels": 1572516,
+            "total_pixels": 1572516,
+            "sha256": "94714518c56ac59625a5093e8a9781a28165d4cc176a9f83bd1af29525cac705",
+            "canonical_palette_only": false,
+            "interpretation": "Counts describe exact pixels only; noncanonical colors include antialiasing and possible ink drift; counts alone do not identify semantic filled regions. No transformations or thresholds applied."
+          }
+        }
+      ],
+      "final_path": "output/validation/TS-DB-MAGENTA-GENERATIVE-001/DB-006/advanced/candidate-02.png",
+      "final_candidate": 2,
+      "final_visual_status": "FAIL",
+      "selection_reason": "Candidate02 has improved margins and a hollow belt rivet with readable advanced structure. Candidate03 fixes nostril but loses margins and adds a solid staff-knot mark. Candidate02 still fails hollow nostril/no-fill rules.",
+      "prompt_compliance_status": "PASS - initial exact template plus only selected variant; correction addenda explicit and saved before calls.",
+      "correction_calls": 2,
+      "blocked": false,
+      "blocked_visual_evaluation": null
+    }
+  },
+  "limits": [
+    "Independent generative samples; no seed control; no causal claim.",
+    "Visual review is not RGB certification or SVG extraction certification.",
+    "All candidates retained without image transformations."
+  ],
+  "summary": {
+    "initial_calls": 2,
+    "correction_calls": 4,
+    "images_preserved": 6,
+    "visual_all_pass": false,
+    "exact_rgb_all_pass": false,
+    "technical_note": "All available images are 1254x1254 and opaque. Exact #FF00FF count is zero for every candidate; near-white/background and ink variations occur. Exact targets are not certified; no RGB-driven retry."
+  }
+}

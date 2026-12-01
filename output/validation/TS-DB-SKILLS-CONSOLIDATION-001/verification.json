@@ -1,0 +1,82 @@
+{
+  "scope": [
+    ".agents",
+    ".codex",
+    "docs",
+    "output",
+    "svg_generator",
+    "studio",
+    "tests",
+    "experiments",
+    "examples",
+    "Diseno-landing",
+    "root-level files"
+  ],
+  "preexisting_files": 10342,
+  "authorized_active_changes": [
+    ".agents/skills/validacion-boceto/README.md",
+    ".agents/skills/validacion-boceto/SKILL.md",
+    ".agents/skills/validacion-boceto/references/defect-classification.md"
+  ],
+  "actual_active_changes": [
+    ".agents/skills/validacion-boceto/README.md",
+    ".agents/skills/validacion-boceto/SKILL.md",
+    ".agents/skills/validacion-boceto/references/defect-classification.md"
+  ],
+  "unexpected_changes": [],
+  "missing_authorized_changes": [],
+  "unexpected_additions": [],
+  "unchanged_preexisting_files": 10339,
+  "baseline_files": 52,
+  "frontmatter": {
+    "validacion-boceto-0.1.1": {
+      "exit": 0,
+      "output": "Skill is valid!\n"
+    },
+    "trazostudio-magenta-1.0.0-rc.1": {
+      "exit": 0,
+      "output": "Skill is valid!\n"
+    }
+  },
+  "versions_match_proposal": true,
+  "normative_prompt_files_identical": {
+    "common-prompt.md": true,
+    "basic-variant.md": true,
+    "advanced-variant.md": true
+  },
+  "five_invariants_text_identical": true,
+  "validation_distribution_snapshot_identical": true,
+  "markdown_links_checked": 33,
+  "broken_required_links": [],
+  "portable_validation_readme_optional_unresolved": [
+    {
+      "file": "output\\validation\\TS-DB-SKILLS-CONSOLIDATION-001\\proposal\\validacion-boceto\\README.md",
+      "link": "../../../output/validation/TS-DB-QUALITY-CONTRACT-001/QUALITY-CONTRACT-DESIGN-001.md"
+    },
+    {
+      "file": "output\\validation\\TS-DB-SKILLS-CONSOLIDATION-001\\proposal\\validacion-boceto\\README.md",
+      "link": "../formatos-boceto/references/formatos-y-composicion.md"
+    },
+    {
+      "file": "output\\validation\\TS-DB-SKILLS-CONSOLIDATION-001\\proposal\\validacion-boceto\\README.md",
+      "link": "../../../output/validation/TS-DB-FUNCTIONAL-QUALITY-REVIEW-001/FUNCTIONAL-QUALITY-REVIEW-001.md"
+    },
+    {
+      "file": "output\\validation\\TS-DB-SKILLS-CONSOLIDATION-001\\proposal\\validacion-boceto\\README.md",
+      "link": "../../../output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/MAGENTA-FACTORIAL-PILOT-001.md"
+    }
+  ],
+  "head_before": "ce2a1a2ab137864eea2f07fc43aa514aa2fb888f",
+  "head_after": "ce2a1a2ab137864eea2f07fc43aa514aa2fb888f",
+  "git_diff_check_exit": 0,
+  "git_diff_check_output": "",
+  "behavioral_tests": "NOT RUN; no extension of v0.1.0 evidence to new versions",
+  "material_graphic_obligation_changes_applied": false,
+  "semantic_review": "documentary review by implementer; rationale in SKILLS-CONSOLIDATION-001.md",
+  "limits": [
+    "No new generative or extraction experiment",
+    "No native agent integration or functional approval",
+    "Preservation applies to declared scope, excluding git metadata, environment, worktrees, work and root caches"
+  ],
+  "documentary_result": "PASS"
+}

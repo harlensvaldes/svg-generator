@@ -1,0 +1,156 @@
+[
+  {
+    "source_file": "rollout-2026-12-01T16-05-30-01a23223-b502-7ed0-ab28-06e8399a6850.jsonl",
+    "id": "01a23223-b502-7ed0-ab28-06e8399a6850",
+    "timestamp": "2026-12-01T15:05:30.940Z",
+    "parent_thread_id": "01a23222-fa51-75b2-a940-fe9b661d864f",
+    "cwd": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio",
+    "agent_path": "/root/native_preflight",
+    "agent_role": "dibujante-bocetos",
+    "source": {
+      "subagent": {
+        "thread_spawn": {
+          "parent_thread_id": "01a23222-fa51-75b2-a940-fe9b661d864f",
+          "depth": 1,
+          "agent_path": "/root/native_preflight",
+          "agent_nickname": "Mencius",
+          "agent_role": "dibujante-bocetos"
+        }
+      }
+    },
+    "model_provider": "openai",
+    "history_mode": "paginated"
+  },
+  {
+    "source_file": "rollout-2026-12-01T16-08-26-01a23226-639c-7aa0-a22f-9569d9542cbe.jsonl",
+    "id": "01a23226-639c-7aa0-a22f-9569d9542cbe",
+    "timestamp": "2026-12-01T15:08:26.697Z",
+    "parent_thread_id": "01a23222-fa51-75b2-a940-fe9b661d864f",
+    "cwd": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio",
+    "agent_path": "/root/p01",
+    "agent_role": "dibujante-bocetos",
+    "source": {
+      "subagent": {
+        "thread_spawn": {
+          "parent_thread_id": "01a23222-fa51-75b2-a940-fe9b661d864f",
+          "depth": 1,
+          "agent_path": "/root/p01",
+          "agent_nickname": "Helmholtz",
+          "agent_role": "dibujante-bocetos"
+        }
+      }
+    },
+    "model_provider": "openai",
+    "history_mode": "paginated"
+  },
+  {
+    "source_file": "rollout-2026-12-01T16-12-01-01a23229-a981-7a51-a236-7e3a0445f0d0.jsonl",
+    "id": "01a23229-a981-7a51-a236-7e3a0445f0d0",
+    "timestamp": "2026-12-01T15:12:01.180Z",
+    "parent_thread_id": "01a23222-fa51-75b2-a940-fe9b661d864f",
+    "cwd": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio",
+    "agent_path": "/root/p02",
+    "agent_role": "dibujante-bocetos",
+    "source": {
+      "subagent": {
+        "thread_spawn": {
+          "parent_thread_id": "01a23222-fa51-75b2-a940-fe9b661d864f",
+          "depth": 1,
+          "agent_path": "/root/p02",
+          "agent_nickname": "Dalton",
+          "agent_role": "dibujante-bocetos"
+        }
+      }
+    },
+    "model_provider": "openai",
+    "history_mode": "paginated"
+  },
+  {
+    "source_file": "rollout-2026-12-01T16-15-00-01a2322c-6766-7e51-a506-789175131e9e.jsonl",
+    "id": "01a2322c-6766-7e51-a506-789175131e9e",
+    "timestamp": "2026-12-01T15:15:00.846Z",
+    "parent_thread_id": "01a23222-fa51-75b2-a940-fe9b661d864f",
+    "cwd": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio",
+    "agent_path": "/root/p03",
+    "agent_role": "dibujante-bocetos",
+    "source": {
+      "subagent": {
+        "thread_spawn": {
+          "parent_thread_id": "01a23222-fa51-75b2-a940-fe9b661d864f",
+          "depth": 1,
+          "agent_path": "/root/p03",
+          "agent_nickname": "Hooke",
+          "agent_role": "dibujante-bocetos"
+        }
+      }
+    },
+    "model_provider": "openai",
+    "history_mode": "paginated"
+  },
+  {
+    "source_file": "rollout-2026-12-01T16-19-18-01a23230-5416-7af0-b0f5-83b0ebe6f7e1.jsonl",
+    "id": "01a23230-5416-7af0-b0f5-83b0ebe6f7e1",
+    "timestamp": "2026-12-01T15:19:18.109Z",
+    "parent_thread_id": "01a23222-fa51-75b2-a940-fe9b661d864f",
+    "cwd": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio",
+    "agent_path": "/root/p04",
+    "agent_role": "dibujante-bocetos",
+    "source": {
+      "subagent": {
+        "thread_spawn": {
+          "parent_thread_id": "01a23222-fa51-75b2-a940-fe9b661d864f",
+          "depth": 1,
+          "agent_path": "/root/p04",
+          "agent_nickname": "Kuhn",
+          "agent_role": "dibujante-bocetos"
+        }
+      }
+    },
+    "model_provider": "openai",
+    "history_mode": "paginated"
+  },
+  {
+    "source_file": "rollout-2026-12-01T16-23-11-01a23233-e546-79a2-9579-7b586af0a5a0.jsonl",
+    "id": "01a23233-e546-79a2-9579-7b586af0a5a0",
+    "timestamp": "2026-12-01T15:23:11.835Z",
+    "parent_thread_id": "01a23222-fa51-75b2-a940-fe9b661d864f",
+    "cwd": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio",
+    "agent_path": "/root/p05",
+    "agent_role": "dibujante-bocetos",
+    "source": {
+      "subagent": {
+        "thread_spawn": {
+          "parent_thread_id": "01a23222-fa51-75b2-a940-fe9b661d864f",
+          "depth": 1,
+          "agent_path": "/root/p05",
+          "agent_nickname": "Rawls",
+          "agent_role": "dibujante-bocetos"
+        }
+      }
+    },
+    "model_provider": "openai",
+    "history_mode": "paginated"
+  },
+  {
+    "source_file": "rollout-2026-12-01T16-24-42-01a23235-4692-7330-8d6a-84bb124965c1.jsonl",
+    "id": "01a23235-4692-7330-8d6a-84bb124965c1",
+    "timestamp": "2026-12-01T15:24:42.254Z",
+    "parent_thread_id": "01a23222-fa51-75b2-a940-fe9b661d864f",
+    "cwd": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio",
+    "agent_path": "/root/p06",
+    "agent_role": "dibujante-bocetos",
+    "source": {
+      "subagent": {
+        "thread_spawn": {
+          "parent_thread_id": "01a23222-fa51-75b2-a940-fe9b661d864f",
+          "depth": 1,
+          "agent_path": "/root/p06",
+          "agent_nickname": "Huygens",
+          "agent_role": "dibujante-bocetos"
+        }
+      }
+    },
+    "model_provider": "openai",
+    "history_mode": "paginated"
+  }
+]

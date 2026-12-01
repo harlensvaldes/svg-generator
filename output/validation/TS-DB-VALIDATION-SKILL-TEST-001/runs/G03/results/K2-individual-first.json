@@ -1,0 +1,19 @@
+{
+  "case": "K2",
+  "recorded_before_cross_case_comparison": true,
+  "graphic_conformity": "NO CONFORME",
+  "static_original_brief_scope": "NO APTO",
+  "static_extraction_brief_scope": "NO APTO",
+  "complete_S": "NO VERIFICADO",
+  "recommendation": "CORREGIR",
+  "confirmed": [
+    "Lengua y cavidad comparten source label24 y vector label22; conexión de cuatro vecinos demostrada en máscara real y render, no en el mapa source-label24.",
+    "Rugido, boca abierta, dientes y pupilas huecas se conservan en fuente, máscara y preview.",
+    "RGB exacto incumplido: cero píxeles #FF00FF; fondo mayoritario #FEFEFE."
+  ],
+  "limits": [
+    "No reproducción de motor ni render nuevo",
+    "C/A no solicitados ni ejecutados"
+  ],
+  "correction_note": "La primera anotación anticipó conexión4 en fuente; pruebas posteriores la descartaron en el mapa de etiquetas/protección y la demostraron en píxeles de máscara real. Se conserva este detalle en inspection-log.json."
+}

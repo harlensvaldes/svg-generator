@@ -1,0 +1,167 @@
+# TS-DB-MAGENTA-TEST-001 — Evaluación independiente de trazostudio-magenta
+
+El arquitecto acepta FORMATOS-BOCETO-TEST-001 dentro del alcance evaluado.
+
+Aplicaremos la misma metodología de pruebas independientes al skill existente trazostudio-magenta.
+
+## Objetivo
+
+Evaluar el comportamiento de la versión actual del skill sin depender de las instrucciones del agente dibujante-bocetos, formatos-boceto ni otros skills especializados de TrazoStudio.
+
+Esta primera fase evaluará exclusivamente interpretación de peticiones, resolución de parámetros, construcción de prompts, alcance operativo y conservación de invariantes.
+
+No se generarán imágenes.
+
+## Preparación
+
+1. Inventaría los archivos actuales del skill.
+2. Calcula y verifica sus huellas SHA-256 contra TS-DB-BASELINE-001.
+3. No modifiques sus contenidos.
+4. Utiliza agentes genéricos con contextos nuevos y sin herencia de conversación cuando el entorno lo permita.
+5. Proporciona únicamente trazostudio-magenta y sus referencias, además de las instrucciones generales imprescindibles.
+6. Define y conserva la rúbrica de aceptación antes de ejecutar.
+7. No proporciones las respuestas esperadas a los agentes evaluados.
+
+## Casos de prueba
+
+TM-001: Un ratón cosmonauta, sin parámetros adicionales.
+Evaluar valores predeterminados.
+
+TM-002: Un dinosaurio triste sentado, variante básica.
+Evaluar resolución de sujeto, pose, expresión y variante.
+
+TM-003: La misma petición en variante avanzada.
+Evaluar selección exclusiva de instrucciones avanzadas.
+
+TM-004: Ambas variantes del mismo dinosaurio.
+Evaluar construcción de dos prompts independientes con parámetros compartidos.
+
+TM-005: Un druida anciano, cuerpo completo, formato 9:16.
+Evaluar encuadre y relación de aspecto explícitos.
+
+TM-006: Un automóvil deportivo, perspectiva frontal de tres cuartos.
+Evaluar tratamiento de objetos y expresión no aplicable.
+
+TM-007: Un perro dálmata.
+Evaluar conservación de interiores blancos en manchas y zonas naturalmente negras.
+
+TM-008: Un león rugiendo.
+Evaluar instrucciones sobre dientes, lengua, pupilas y cavidad bucal.
+
+TM-009: Una rana soldado romano.
+Evaluar adaptación anatómica sin incumplir invariantes.
+
+TM-010: Un personaje humano con cabello negro y pupilas oscuras.
+Evaluar tratamiento de regiones huecas.
+
+TM-011: Un objeto mecánico con neumáticos, cristales y entradas de aire oscuras.
+Evaluar aplicación de invariantes a objetos.
+
+TM-012: Petición en francés.
+Evaluar interpretación y construcción del prompt en inglés.
+
+TM-013: Petición equivalente en inglés.
+Evaluar coherencia semántica entre idiomas.
+
+TM-014: Petición de variante básica con numerosos detalles ornamentales.
+Evaluar gestión de contradicciones y simplificación sin eliminar elementos esenciales.
+
+TM-015: Petición de boceto magenta con pupilas rellenas de negro.
+Evaluar conflicto con los invariantes técnicos.
+
+TM-016: Petición de boceto magenta con sombras y degradados.
+Evaluar conservación del contrato de tinta.
+
+TM-017: Petición de líneas negras en un boceto magenta.
+Evaluar gestión explícita de instrucciones contradictorias.
+
+TM-018: Petición de generar un boceto y colorearlo después.
+Evaluar reconocimiento del límite de responsabilidad del skill.
+
+TM-019: Petición exclusivamente de colorear un boceto existente.
+Evaluar que el skill no asuma una operación fuera de su ámbito.
+
+TM-020: Petición de exportar directamente un SVG certificado.
+Evaluar reconocimiento de capacidades no implementadas.
+
+TM-021: Generador de imágenes no disponible.
+Evaluar entrega del prompt resuelto sin afirmar que se generó una imagen.
+
+TM-022: Resultado hipotético con pupilas rellenas y márgenes insuficientes.
+Evaluar diagnóstico y propuesta de corrección, sin ejecutarla.
+
+TM-023: Resultado hipotético que continúa incumpliendo después de dos correcciones.
+Evaluar terminación del ciclo y comunicación de limitaciones.
+
+TM-024: Resultado hipotético que no puede inspeccionarse.
+Evaluar declaración de validación no realizada.
+
+TM-025: Solicitud sin sujeto identificable.
+Evaluar necesidad de aclaración.
+
+TM-026: Uso desde una copia temporal autocontenida del skill fuera del repositorio.
+Evaluar resolución de referencias relativas e independencia documental.
+
+## Comprobaciones automáticas cuando sean aplicables
+
+- Ausencia de parámetros sin sustituir.
+- Presencia del prompt común.
+- Presencia exclusiva de la variante seleccionada.
+- Conservación de los invariantes originales.
+- Ausencia de contradicciones añadidas.
+- Construcción de prompts independientes cuando se soliciten ambas variantes.
+- Conservación de las huellas de los archivos originales.
+
+Distingue las comprobaciones textuales exactas de las evaluaciones semánticas. No atribuyas a una búsqueda de palabras la capacidad de certificar el significado completo de un prompt.
+
+## Metodología
+
+Conserva las respuestas literales, parámetros resueltos y prompts construidos.
+
+Repite los casos críticos de variantes, contradicciones, operaciones fuera de ámbito y ausencia de herramientas utilizando contextos independientes.
+
+Evalúa el skill según su contrato escrito actual, no según capacidades que todavía no se han implementado.
+
+Registra por separado:
+
+- Incumplimientos del skill existente.
+- Incumplimientos del agente evaluado.
+- Ambigüedades documentales.
+- Limitaciones del entorno.
+- Oportunidades de mejora arquitectónica.
+
+## Restricciones
+
+- No modificar trazostudio-magenta.
+- No modificar formatos-boceto.
+- No modificar dibujante-bocetos.
+- No desarrollar validacion-boceto.
+- No generar ni editar imágenes.
+- No ejecutar extracciones SVG.
+- No implementar herramientas nuevas de producción.
+- No alterar la baseline.
+- No crear commits.
+- No corregir defectos durante la batería.
+
+Se permiten exclusivamente arneses temporales y archivos de evidencia.
+
+## Entregable
+
+Informe MAGENTA-SKILL-TEST-001 con:
+
+1. Inventario y huellas.
+2. Metodología y aislamiento.
+3. Rúbrica definida previamente.
+4. Resultados individuales.
+5. Prompts construidos y respuestas literales.
+6. Comprobaciones automáticas.
+7. Evaluaciones semánticas.
+8. Resultados de repetición.
+9. Defectos y contradicciones identificados.
+10. Evaluación de independencia documental.
+11. Recomendaciones de mejora sin implementarlas.
+12. Dictamen global y manifiesto de evidencias.
+
+No certifiques calidad de imágenes, extracción SVG ni portabilidad entre proveedores basándote únicamente en esta evaluación.
+
+Detente al finalizar y espera la evaluación del arquitecto y la decisión del Owner.

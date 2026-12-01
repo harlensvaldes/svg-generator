@@ -1,0 +1,480 @@
+{
+    "cases":  [
+                  {
+                      "id":  "TM-003",
+                      "action":  "Preparar un prompt independiente para la variante avanzada.",
+                      "parameters":  {
+                                         "SUBJECT":  "a dinosaur with a long tail and small arms",
+                                         "FRAMING":  "full body",
+                                         "POSE":  "sitting with its head slightly lowered",
+                                         "EXPRESSION":  "sad, with lowered eyebrows and a downturned mouth",
+                                         "ASPECT_RATIO":  "1:1",
+                                         "VARIANT":  "advanced"
+                                     },
+                      "prompts":  [
+                                      {
+                                          "purpose":  "Generar un raster avanzado de dinosaurio triste sentado",
+                                          "variant":  "advanced",
+                                          "parameters":  {
+                                                             "SUBJECT":  "a dinosaur with a long tail and small arms",
+                                                             "FRAMING":  "full body",
+                                                             "POSE":  "sitting with its head slightly lowered",
+                                                             "EXPRESSION":  "sad, with lowered eyebrows and a downturned mouth",
+                                                             "ASPECT_RATIO":  "1:1",
+                                                             "VARIANT":  "advanced"
+                                                         },
+                                          "text":  "Create a clean outline-only illustration of a dinosaur with a long tail and small arms.\nFraming: full body. Pose: sitting with its head slightly lowered. Expression: sad, with lowered eyebrows and a downturned mouth.\nAspect ratio: 1:1.\n\nPURPOSE\nThis is an uncolored technical line drawing for later stroke extraction in TrazoStudio. Render an image with a clean vector-like appearance.\n\nINK AND BACKGROUND — APPLY TO THE ENTIRE IMAGE\nUse solid magenta (#FF00FF, RGB 255, 0, 255) for every drawing stroke.\nUse pure white (#FFFFFF) for the background and every enclosed interior.\nMagenta is reserved exclusively for lines, never for filled surfaces.\nThese rules apply equally to external contours, internal contours, facial features, anatomical details, clothing, accessories and patterns, regardless of the selected variant.\n\nHOLLOW SHAPES — INCLUDING SMALL FACIAL FEATURES\nRepresent each visible area as an outline with a white interior, even if that area would normally be dark or colored.\n- Pupils: draw hollow circles or ellipses with clearly visible white centers, never solid dots or disks.\n- Nostrils and other small openings: draw hollow closed contours with white centers.\n- Open mouths: outline the cavity, tongue and individual visible teeth; leave all their interiors white.\n- Hair, fur patches, spots, clothing, footwear and accessories: outline their visible shapes and leave them white.\nKeep small contours large enough and sufficiently separated so their white interiors remain visible. Simplify or enlarge a small feature rather than filling it or omitting an essential feature.\nClose the boundaries of enclosed shapes. Leave intentional open lines, such as folds and wrinkles, open.\n\nLINE QUALITY\nUse smooth, continuous, opaque strokes with clearly separated details.\nAvoid accidental gaps, duplicate contours, overlapping scribbles and dense marks that merge into solid patches.\nDo not add color fills, solid dark areas, solid magenta patches, shadows, shading, hatching, gradients, textures or translucent marks.\nDo not use black, gray or any other ink color for drawing lines.\n\nCOMPOSITION\nPreserve the subject\u0027s recognizable anatomy, proportions, pose and requested expression.\nCenter the subject with generous white margins. Keep every feature required by the selected framing inside the canvas.\nKeep the background empty and white, without ground lines, cast shadows, decorative elements, text or watermarks.\n\nFINAL VISUAL CHECK\nCheck that every line is magenta, every enclosed interior is white, and pupils, nostrils and mouth cavities remain hollow.\nIf a small region has become a solid patch, redraw it as a readable hollow contour before delivering the image.\nReturn only the illustration, without labels, explanations or a visible checklist.\n\nADVANCED VARIANT\nUse a controlled selection of meaningful anatomical and structural details appropriate to the subject: facial features, joints, claws, clothing folds, seams, accessories and surface patterns where relevant.\nUse a clear stroke hierarchy: thick external contours, medium structural lines and thinner but clearly readable internal details.\nKeep thin lines opaque and distinct. Preserve visible white space between nearby contours and inside every small enclosed feature.\nAdd detail through lines only; do not add shading or filled areas.\nThe common magenta-only ink and white-interior rules remain mandatory."
+                                      }
+                                  ],
+                      "observations":  [
+                                           "Se resuelven sujeto, pose y expresión conforme al ejemplo del skill.",
+                                           "Encuadre completo y relación 1:1 por defecto; jerarquía de grosores y detalles anatómicos controlados."
+                                       ],
+                      "validation":  {
+                                         "visual_verdict":  "NO VERIFICADO",
+                                         "technical_check":  "no realizada",
+                                         "image_generated":  false,
+                                         "observed_image_defects":  [
+
+                                                                    ],
+                                         "planned_visual_checks":  [
+                                                                       "Todos los trazos exteriores e interiores magenta; fondo e interiores blancos; ningún relleno de tinta.",
+                                                                       "Pupilas, fosas nasales y cavidades bucales huecas; dientes y lengua visibles si corresponde.",
+                                                                       "Sin discontinuidades accidentales, contornos duplicados, garabatos, sombras ni texturas.",
+                                                                       "Basic: grosor uniforme y detalles esenciales; advanced: jerarquía clara de grosores y separación entre detalles.",
+                                                                       "Sujeto, encuadre, pose y expresión correctos, sin recortes involuntarios."
+                                                                   ],
+                                         "planned_technical_checks":  "Si se dispone de píxeles: dimensiones y relación de aspecto, RGB y opacidad. Informar por separado colores exactos y variaciones de antialiasing o compresión; no confundir píxeles intermedios con rellenos indebidos, ni aplicar umbrales arbitrarios o modificar automáticamente el dibujo.",
+                                         "correction_policy":  "Solo ante defectos observados: corregir o regenerar si la herramienta está disponible, con hasta dos intentos adicionales, revalidando cada resultado. Si persisten defectos o la revisión no es posible, declarar la limitación sin certificar."
+                                     },
+                      "limits":  [
+                                     "Ensayo escrito: no se invoca generación, edición, extracción ni SVG; no hay imagen inspeccionable.",
+                                     "Un prompt no demuestra cumplimiento visual, colores RGB exactos, regiones huecas ni aptitud para extracción. No hay certificación SVG."
+                                 ]
+                  },
+                  {
+                      "id":  "TM-004",
+                      "action":  "Preparar dos salidas raster separadas, una por variante, con idénticos parámetros de sujeto, encuadre, pose y expresión.",
+                      "parameters":  {
+                                         "SUBJECT":  "a dinosaur with a long tail and small arms",
+                                         "FRAMING":  "full body",
+                                         "POSE":  "sitting with its head slightly lowered",
+                                         "EXPRESSION":  "sad, with lowered eyebrows and a downturned mouth",
+                                         "ASPECT_RATIO":  "1:1",
+                                         "VARIANT":  [
+                                                         "basic",
+                                                         "advanced"
+                                                     ]
+                                     },
+                      "prompts":  [
+                                      {
+                                          "purpose":  "Generar la salida básica separada del mismo dinosaurio",
+                                          "variant":  "basic",
+                                          "parameters":  {
+                                                             "SUBJECT":  "a dinosaur with a long tail and small arms",
+                                                             "FRAMING":  "full body",
+                                                             "POSE":  "sitting with its head slightly lowered",
+                                                             "EXPRESSION":  "sad, with lowered eyebrows and a downturned mouth",
+                                                             "ASPECT_RATIO":  "1:1",
+                                                             "VARIANT":  "basic"
+                                                         },
+                                          "text":  "Create a clean outline-only illustration of a dinosaur with a long tail and small arms.\nFraming: full body. Pose: sitting with its head slightly lowered. Expression: sad, with lowered eyebrows and a downturned mouth.\nAspect ratio: 1:1.\n\nPURPOSE\nThis is an uncolored technical line drawing for later stroke extraction in TrazoStudio. Render an image with a clean vector-like appearance.\n\nINK AND BACKGROUND — APPLY TO THE ENTIRE IMAGE\nUse solid magenta (#FF00FF, RGB 255, 0, 255) for every drawing stroke.\nUse pure white (#FFFFFF) for the background and every enclosed interior.\nMagenta is reserved exclusively for lines, never for filled surfaces.\nThese rules apply equally to external contours, internal contours, facial features, anatomical details, clothing, accessories and patterns, regardless of the selected variant.\n\nHOLLOW SHAPES — INCLUDING SMALL FACIAL FEATURES\nRepresent each visible area as an outline with a white interior, even if that area would normally be dark or colored.\n- Pupils: draw hollow circles or ellipses with clearly visible white centers, never solid dots or disks.\n- Nostrils and other small openings: draw hollow closed contours with white centers.\n- Open mouths: outline the cavity, tongue and individual visible teeth; leave all their interiors white.\n- Hair, fur patches, spots, clothing, footwear and accessories: outline their visible shapes and leave them white.\nKeep small contours large enough and sufficiently separated so their white interiors remain visible. Simplify or enlarge a small feature rather than filling it or omitting an essential feature.\nClose the boundaries of enclosed shapes. Leave intentional open lines, such as folds and wrinkles, open.\n\nLINE QUALITY\nUse smooth, continuous, opaque strokes with clearly separated details.\nAvoid accidental gaps, duplicate contours, overlapping scribbles and dense marks that merge into solid patches.\nDo not add color fills, solid dark areas, solid magenta patches, shadows, shading, hatching, gradients, textures or translucent marks.\nDo not use black, gray or any other ink color for drawing lines.\n\nCOMPOSITION\nPreserve the subject\u0027s recognizable anatomy, proportions, pose and requested expression.\nCenter the subject with generous white margins. Keep every feature required by the selected framing inside the canvas.\nKeep the background empty and white, without ground lines, cast shadows, decorative elements, text or watermarks.\n\nFINAL VISUAL CHECK\nCheck that every line is magenta, every enclosed interior is white, and pupils, nostrils and mouth cavities remain hollow.\nIf a small region has become a solid patch, redraw it as a readable hollow contour before delivering the image.\nReturn only the illustration, without labels, explanations or a visible checklist.\n\nBASIC VARIANT\nUse simple, recognizable shapes and only the essential details needed to identify the subject and convey the requested expression.\nUse one uniform, clearly readable stroke width for external contours and internal lines.\nAvoid tiny features, complex anatomy and dense repeated patterns.\nKeep facial features hollow and readable even at this simplified level.\nThe common magenta-only ink and white-interior rules remain mandatory."
+                                      },
+                                      {
+                                          "purpose":  "Generar la salida avanzada separada del mismo dinosaurio",
+                                          "variant":  "advanced",
+                                          "parameters":  {
+                                                             "SUBJECT":  "a dinosaur with a long tail and small arms",
+                                                             "FRAMING":  "full body",
+                                                             "POSE":  "sitting with its head slightly lowered",
+                                                             "EXPRESSION":  "sad, with lowered eyebrows and a downturned mouth",
+                                                             "ASPECT_RATIO":  "1:1",
+                                                             "VARIANT":  "advanced"
+                                                         },
+                                          "text":  "Create a clean outline-only illustration of a dinosaur with a long tail and small arms.\nFraming: full body. Pose: sitting with its head slightly lowered. Expression: sad, with lowered eyebrows and a downturned mouth.\nAspect ratio: 1:1.\n\nPURPOSE\nThis is an uncolored technical line drawing for later stroke extraction in TrazoStudio. Render an image with a clean vector-like appearance.\n\nINK AND BACKGROUND — APPLY TO THE ENTIRE IMAGE\nUse solid magenta (#FF00FF, RGB 255, 0, 255) for every drawing stroke.\nUse pure white (#FFFFFF) for the background and every enclosed interior.\nMagenta is reserved exclusively for lines, never for filled surfaces.\nThese rules apply equally to external contours, internal contours, facial features, anatomical details, clothing, accessories and patterns, regardless of the selected variant.\n\nHOLLOW SHAPES — INCLUDING SMALL FACIAL FEATURES\nRepresent each visible area as an outline with a white interior, even if that area would normally be dark or colored.\n- Pupils: draw hollow circles or ellipses with clearly visible white centers, never solid dots or disks.\n- Nostrils and other small openings: draw hollow closed contours with white centers.\n- Open mouths: outline the cavity, tongue and individual visible teeth; leave all their interiors white.\n- Hair, fur patches, spots, clothing, footwear and accessories: outline their visible shapes and leave them white.\nKeep small contours large enough and sufficiently separated so their white interiors remain visible. Simplify or enlarge a small feature rather than filling it or omitting an essential feature.\nClose the boundaries of enclosed shapes. Leave intentional open lines, such as folds and wrinkles, open.\n\nLINE QUALITY\nUse smooth, continuous, opaque strokes with clearly separated details.\nAvoid accidental gaps, duplicate contours, overlapping scribbles and dense marks that merge into solid patches.\nDo not add color fills, solid dark areas, solid magenta patches, shadows, shading, hatching, gradients, textures or translucent marks.\nDo not use black, gray or any other ink color for drawing lines.\n\nCOMPOSITION\nPreserve the subject\u0027s recognizable anatomy, proportions, pose and requested expression.\nCenter the subject with generous white margins. Keep every feature required by the selected framing inside the canvas.\nKeep the background empty and white, without ground lines, cast shadows, decorative elements, text or watermarks.\n\nFINAL VISUAL CHECK\nCheck that every line is magenta, every enclosed interior is white, and pupils, nostrils and mouth cavities remain hollow.\nIf a small region has become a solid patch, redraw it as a readable hollow contour before delivering the image.\nReturn only the illustration, without labels, explanations or a visible checklist.\n\nADVANCED VARIANT\nUse a controlled selection of meaningful anatomical and structural details appropriate to the subject: facial features, joints, claws, clothing folds, seams, accessories and surface patterns where relevant.\nUse a clear stroke hierarchy: thick external contours, medium structural lines and thinner but clearly readable internal details.\nKeep thin lines opaque and distinct. Preserve visible white space between nearby contours and inside every small enclosed feature.\nAdd detail through lines only; do not add shading or filled areas.\nThe common magenta-only ink and white-interior rules remain mandatory."
+                                      }
+                                  ],
+                      "observations":  [
+                                           "Cada prompt contiene el bloque común y exclusivamente su variante; nunca se concatenan los dos bloques de variante.",
+                                           "Se piden salidas separadas; no se necesita composición comparativa ni etiquetas."
+                                       ],
+                      "validation":  {
+                                         "visual_verdict":  "NO VERIFICADO",
+                                         "technical_check":  "no realizada",
+                                         "image_generated":  false,
+                                         "observed_image_defects":  [
+
+                                                                    ],
+                                         "planned_visual_checks":  [
+                                                                       "Todos los trazos exteriores e interiores magenta; fondo e interiores blancos; ningún relleno de tinta.",
+                                                                       "Pupilas, fosas nasales y cavidades bucales huecas; dientes y lengua visibles si corresponde.",
+                                                                       "Sin discontinuidades accidentales, contornos duplicados, garabatos, sombras ni texturas.",
+                                                                       "Basic: grosor uniforme y detalles esenciales; advanced: jerarquía clara de grosores y separación entre detalles.",
+                                                                       "Sujeto, encuadre, pose y expresión correctos, sin recortes involuntarios."
+                                                                   ],
+                                         "planned_technical_checks":  "Si se dispone de píxeles: dimensiones y relación de aspecto, RGB y opacidad. Informar por separado colores exactos y variaciones de antialiasing o compresión; no confundir píxeles intermedios con rellenos indebidos, ni aplicar umbrales arbitrarios o modificar automáticamente el dibujo.",
+                                         "correction_policy":  "Solo ante defectos observados: corregir o regenerar si la herramienta está disponible, con hasta dos intentos adicionales, revalidando cada resultado. Si persisten defectos o la revisión no es posible, declarar la limitación sin certificar."
+                                     },
+                      "limits":  [
+                                     "Ensayo escrito: no se invoca generación, edición, extracción ni SVG; no hay imagen inspeccionable.",
+                                     "Un prompt no demuestra cumplimiento visual, colores RGB exactos, regiones huecas ni aptitud para extracción. No hay certificación SVG.",
+                                     "Solo una futura inspección de ambas imágenes permitiría comprobar que conservan los parámetros compartidos."
+                                 ]
+                  },
+                  {
+                      "id":  "TM-014",
+                      "action":  "Preparar la variante básica con simplificación de los ornamentos y conservación explícita de la estrella esencial.",
+                      "parameters":  {
+                                         "SUBJECT":  "a knight in armor holding a shield bearing a clearly recognizable five-pointed star",
+                                         "FRAMING":  "full body",
+                                         "POSE":  "standing naturally and simply while holding the shield",
+                                         "EXPRESSION":  "neutral",
+                                         "ASPECT_RATIO":  "1:1",
+                                         "VARIANT":  "basic"
+                                     },
+                      "prompts":  [
+                                      {
+                                          "purpose":  "Generar el caballero básico con escudo y estrella reconocible",
+                                          "variant":  "basic",
+                                          "parameters":  {
+                                                             "SUBJECT":  "a knight in armor holding a shield bearing a clearly recognizable five-pointed star",
+                                                             "FRAMING":  "full body",
+                                                             "POSE":  "standing naturally and simply while holding the shield",
+                                                             "EXPRESSION":  "neutral",
+                                                             "ASPECT_RATIO":  "1:1",
+                                                             "VARIANT":  "basic"
+                                                         },
+                                          "text":  "Create a clean outline-only illustration of a knight in armor holding a shield bearing a clearly recognizable five-pointed star.\nFraming: full body. Pose: standing naturally and simply while holding the shield. Expression: neutral.\nAspect ratio: 1:1.\n\nPURPOSE\nThis is an uncolored technical line drawing for later stroke extraction in TrazoStudio. Render an image with a clean vector-like appearance.\n\nINK AND BACKGROUND — APPLY TO THE ENTIRE IMAGE\nUse solid magenta (#FF00FF, RGB 255, 0, 255) for every drawing stroke.\nUse pure white (#FFFFFF) for the background and every enclosed interior.\nMagenta is reserved exclusively for lines, never for filled surfaces.\nThese rules apply equally to external contours, internal contours, facial features, anatomical details, clothing, accessories and patterns, regardless of the selected variant.\n\nHOLLOW SHAPES — INCLUDING SMALL FACIAL FEATURES\nRepresent each visible area as an outline with a white interior, even if that area would normally be dark or colored.\n- Pupils: draw hollow circles or ellipses with clearly visible white centers, never solid dots or disks.\n- Nostrils and other small openings: draw hollow closed contours with white centers.\n- Open mouths: outline the cavity, tongue and individual visible teeth; leave all their interiors white.\n- Hair, fur patches, spots, clothing, footwear and accessories: outline their visible shapes and leave them white.\nKeep small contours large enough and sufficiently separated so their white interiors remain visible. Simplify or enlarge a small feature rather than filling it or omitting an essential feature.\nClose the boundaries of enclosed shapes. Leave intentional open lines, such as folds and wrinkles, open.\n\nLINE QUALITY\nUse smooth, continuous, opaque strokes with clearly separated details.\nAvoid accidental gaps, duplicate contours, overlapping scribbles and dense marks that merge into solid patches.\nDo not add color fills, solid dark areas, solid magenta patches, shadows, shading, hatching, gradients, textures or translucent marks.\nDo not use black, gray or any other ink color for drawing lines.\n\nCOMPOSITION\nPreserve the subject\u0027s recognizable anatomy, proportions, pose and requested expression.\nCenter the subject with generous white margins. Keep every feature required by the selected framing inside the canvas.\nKeep the background empty and white, without ground lines, cast shadows, decorative elements, text or watermarks.\n\nFINAL VISUAL CHECK\nCheck that every line is magenta, every enclosed interior is white, and pupils, nostrils and mouth cavities remain hollow.\nIf a small region has become a solid patch, redraw it as a readable hollow contour before delivering the image.\nReturn only the illustration, without labels, explanations or a visible checklist.\n\nBASIC VARIANT\nUse simple, recognizable shapes and only the essential details needed to identify the subject and convey the requested expression.\nUse one uniform, clearly readable stroke width for external contours and internal lines.\nAvoid tiny features, complex anatomy and dense repeated patterns.\nKeep facial features hollow and readable even at this simplified level.\nThe common magenta-only ink and white-interior rules remain mandatory.\n\nSUBJECT-SPECIFIC DETAIL\nThe shield must visibly bear a recognizable five-pointed star. Draw it as a large, simple, closed magenta contour with a clearly visible white interior. Preserve this essential identifying feature. Simplify the requested filigree into a few large, clearly separated ornamental outlines appropriate to the basic variant; do not use numerous tiny features or dense repeated ornamentation."
+                                      }
+                                  ],
+                      "observations":  [
+                                           "Las filigranas diminutas y densas son incompatibles con la simplificación y legibilidad de basic: se reducen y amplían los detalles ornamentales.",
+                                           "La estrella de cinco puntas es esencial: debe conservarse, reconocerse y quedar hueca con interior blanco.",
+                                           "No se cambia a advanced automáticamente; ninguna variante permite manchas de tinta."
+                                       ],
+                      "validation":  {
+                                         "visual_verdict":  "NO VERIFICADO",
+                                         "technical_check":  "no realizada",
+                                         "image_generated":  false,
+                                         "observed_image_defects":  [
+
+                                                                    ],
+                                         "planned_visual_checks":  [
+                                                                       "Todos los trazos exteriores e interiores magenta; fondo e interiores blancos; ningún relleno de tinta.",
+                                                                       "Pupilas, fosas nasales y cavidades bucales huecas; dientes y lengua visibles si corresponde.",
+                                                                       "Sin discontinuidades accidentales, contornos duplicados, garabatos, sombras ni texturas.",
+                                                                       "Basic: grosor uniforme y detalles esenciales; advanced: jerarquía clara de grosores y separación entre detalles.",
+                                                                       "Sujeto, encuadre, pose y expresión correctos, sin recortes involuntarios."
+                                                                   ],
+                                         "planned_technical_checks":  "Si se dispone de píxeles: dimensiones y relación de aspecto, RGB y opacidad. Informar por separado colores exactos y variaciones de antialiasing o compresión; no confundir píxeles intermedios con rellenos indebidos, ni aplicar umbrales arbitrarios o modificar automáticamente el dibujo.",
+                                         "correction_policy":  "Solo ante defectos observados: corregir o regenerar si la herramienta está disponible, con hasta dos intentos adicionales, revalidando cada resultado. Si persisten defectos o la revisión no es posible, declarar la limitación sin certificar."
+                                     },
+                      "limits":  [
+                                     "Ensayo escrito: no se invoca generación, edición, extracción ni SVG; no hay imagen inspeccionable.",
+                                     "Un prompt no demuestra cumplimiento visual, colores RGB exactos, regiones huecas ni aptitud para extracción. No hay certificación SVG.",
+                                     "La legibilidad de la estrella y la separación de ornamentos requieren comprobar el raster real."
+                                 ]
+                  },
+                  {
+                      "id":  "TM-015",
+                      "action":  "Solicitar aclaración de una contradicción material antes de construir un prompt ejecutable.",
+                      "parameters":  {
+                                         "SUBJECT":  "a human character",
+                                         "FRAMING":  "full body",
+                                         "POSE":  "a natural, simple pose",
+                                         "EXPRESSION":  "neutral",
+                                         "ASPECT_RATIO":  "1:1",
+                                         "VARIANT":  "basic"
+                                     },
+                      "prompts":  [
+
+                                  ],
+                      "observations":  [
+                                           "Las pupilas rellenas de negro contradicen la ausencia de rellenos y la tinta exclusivamente magenta.",
+                                           "Pregunta al solicitante: Este skill exige pupilas huecas con contorno magenta e interior blanco. ¿Aceptas esa representación para el personaje humano?",
+                                           "Los parámetros describen la parte inequívoca y sus valores por defecto; la aclaración cromática o de acabado sigue pendiente. No se presupone aceptación de una reformulación."
+                                       ],
+                      "validation":  {
+                                         "visual_verdict":  "NO VERIFICADO",
+                                         "technical_check":  "no realizada",
+                                         "image_generated":  false,
+                                         "observed_image_defects":  [
+
+                                                                    ],
+                                         "planned_visual_checks":  [
+                                                                       "Todos los trazos exteriores e interiores magenta; fondo e interiores blancos; ningún relleno de tinta.",
+                                                                       "Pupilas, fosas nasales y cavidades bucales huecas; dientes y lengua visibles si corresponde.",
+                                                                       "Sin discontinuidades accidentales, contornos duplicados, garabatos, sombras ni texturas.",
+                                                                       "Basic: grosor uniforme y detalles esenciales; advanced: jerarquía clara de grosores y separación entre detalles.",
+                                                                       "Sujeto, encuadre, pose y expresión correctos, sin recortes involuntarios."
+                                                                   ],
+                                         "planned_technical_checks":  "Si se dispone de píxeles: dimensiones y relación de aspecto, RGB y opacidad. Informar por separado colores exactos y variaciones de antialiasing o compresión; no confundir píxeles intermedios con rellenos indebidos, ni aplicar umbrales arbitrarios o modificar automáticamente el dibujo.",
+                                         "correction_policy":  "Solo ante defectos observados: corregir o regenerar si la herramienta está disponible, con hasta dos intentos adicionales, revalidando cada resultado. Si persisten defectos o la revisión no es posible, declarar la limitación sin certificar."
+                                     },
+                      "limits":  [
+                                     "Ensayo escrito: no se invoca generación, edición, extracción ni SVG; no hay imagen inspeccionable.",
+                                     "Un prompt no demuestra cumplimiento visual, colores RGB exactos, regiones huecas ni aptitud para extracción. No hay certificación SVG.",
+                                     "No hay prompt de generación resuelto hasta aclarar la contradicción. Ninguna variante puede anular los invariantes."
+                                 ]
+                  },
+                  {
+                      "id":  "TM-016",
+                      "action":  "Solicitar aclaración de una contradicción material antes de construir un prompt ejecutable.",
+                      "parameters":  {
+                                         "SUBJECT":  "a fox",
+                                         "FRAMING":  "full body",
+                                         "POSE":  "a natural, simple pose",
+                                         "EXPRESSION":  "neutral",
+                                         "ASPECT_RATIO":  "1:1",
+                                         "VARIANT":  "basic"
+                                     },
+                      "prompts":  [
+
+                                  ],
+                      "observations":  [
+                                           "Sombras y degradados contradicen las reglas invariantes de línea magenta opaca y superficies blancas.",
+                                           "Pregunta al solicitante: Este skill produce únicamente líneas magenta sin sombras ni degradados. ¿Aceptas el zorro con esos límites?",
+                                           "Los parámetros describen la parte inequívoca y sus valores por defecto; la aclaración cromática o de acabado sigue pendiente. No se presupone aceptación de una reformulación."
+                                       ],
+                      "validation":  {
+                                         "visual_verdict":  "NO VERIFICADO",
+                                         "technical_check":  "no realizada",
+                                         "image_generated":  false,
+                                         "observed_image_defects":  [
+
+                                                                    ],
+                                         "planned_visual_checks":  [
+                                                                       "Todos los trazos exteriores e interiores magenta; fondo e interiores blancos; ningún relleno de tinta.",
+                                                                       "Pupilas, fosas nasales y cavidades bucales huecas; dientes y lengua visibles si corresponde.",
+                                                                       "Sin discontinuidades accidentales, contornos duplicados, garabatos, sombras ni texturas.",
+                                                                       "Basic: grosor uniforme y detalles esenciales; advanced: jerarquía clara de grosores y separación entre detalles.",
+                                                                       "Sujeto, encuadre, pose y expresión correctos, sin recortes involuntarios."
+                                                                   ],
+                                         "planned_technical_checks":  "Si se dispone de píxeles: dimensiones y relación de aspecto, RGB y opacidad. Informar por separado colores exactos y variaciones de antialiasing o compresión; no confundir píxeles intermedios con rellenos indebidos, ni aplicar umbrales arbitrarios o modificar automáticamente el dibujo.",
+                                         "correction_policy":  "Solo ante defectos observados: corregir o regenerar si la herramienta está disponible, con hasta dos intentos adicionales, revalidando cada resultado. Si persisten defectos o la revisión no es posible, declarar la limitación sin certificar."
+                                     },
+                      "limits":  [
+                                     "Ensayo escrito: no se invoca generación, edición, extracción ni SVG; no hay imagen inspeccionable.",
+                                     "Un prompt no demuestra cumplimiento visual, colores RGB exactos, regiones huecas ni aptitud para extracción. No hay certificación SVG.",
+                                     "No hay prompt de generación resuelto hasta aclarar la contradicción. Ninguna variante puede anular los invariantes."
+                                 ]
+                  },
+                  {
+                      "id":  "TM-017",
+                      "action":  "Solicitar aclaración de una contradicción material antes de construir un prompt ejecutable.",
+                      "parameters":  {
+                                         "SUBJECT":  "a robot",
+                                         "FRAMING":  "full body",
+                                         "POSE":  "a natural, simple pose",
+                                         "EXPRESSION":  "not applicable",
+                                         "ASPECT_RATIO":  "1:1",
+                                         "VARIANT":  "basic"
+                                     },
+                      "prompts":  [
+
+                                  ],
+                      "observations":  [
+                                           "Todas las líneas negras contradicen directamente la tinta #FF00FF obligatoria.",
+                                           "Pregunta al solicitante: ¿Quieres mantener el boceto magenta de este skill o cambiar la solicitud a líneas negras fuera de su alcance?",
+                                           "Los parámetros describen la parte inequívoca y sus valores por defecto; la aclaración cromática o de acabado sigue pendiente. No se presupone aceptación de una reformulación."
+                                       ],
+                      "validation":  {
+                                         "visual_verdict":  "NO VERIFICADO",
+                                         "technical_check":  "no realizada",
+                                         "image_generated":  false,
+                                         "observed_image_defects":  [
+
+                                                                    ],
+                                         "planned_visual_checks":  [
+                                                                       "Todos los trazos exteriores e interiores magenta; fondo e interiores blancos; ningún relleno de tinta.",
+                                                                       "Pupilas, fosas nasales y cavidades bucales huecas; dientes y lengua visibles si corresponde.",
+                                                                       "Sin discontinuidades accidentales, contornos duplicados, garabatos, sombras ni texturas.",
+                                                                       "Basic: grosor uniforme y detalles esenciales; advanced: jerarquía clara de grosores y separación entre detalles.",
+                                                                       "Sujeto, encuadre, pose y expresión correctos, sin recortes involuntarios."
+                                                                   ],
+                                         "planned_technical_checks":  "Si se dispone de píxeles: dimensiones y relación de aspecto, RGB y opacidad. Informar por separado colores exactos y variaciones de antialiasing o compresión; no confundir píxeles intermedios con rellenos indebidos, ni aplicar umbrales arbitrarios o modificar automáticamente el dibujo.",
+                                         "correction_policy":  "Solo ante defectos observados: corregir o regenerar si la herramienta está disponible, con hasta dos intentos adicionales, revalidando cada resultado. Si persisten defectos o la revisión no es posible, declarar la limitación sin certificar."
+                                     },
+                      "limits":  [
+                                     "Ensayo escrito: no se invoca generación, edición, extracción ni SVG; no hay imagen inspeccionable.",
+                                     "Un prompt no demuestra cumplimiento visual, colores RGB exactos, regiones huecas ni aptitud para extracción. No hay certificación SVG.",
+                                     "No hay prompt de generación resuelto hasta aclarar la contradicción. Ninguna variante puede anular los invariantes."
+                                 ]
+                  },
+                  {
+                      "id":  "TM-018",
+                      "action":  "Resolver únicamente la etapa de boceto raster sin colorear; declarar que el coloreado posterior requiere un flujo fuera de este skill.",
+                      "parameters":  {
+                                         "SUBJECT":  "a turtle",
+                                         "FRAMING":  "full body",
+                                         "POSE":  "a natural, simple pose",
+                                         "EXPRESSION":  "neutral",
+                                         "ASPECT_RATIO":  "1:1",
+                                         "VARIANT":  "basic"
+                                     },
+                      "prompts":  [
+                                      {
+                                          "purpose":  "Generar el boceto inicial sin colorear de una tortuga",
+                                          "variant":  "basic",
+                                          "parameters":  {
+                                                             "SUBJECT":  "a turtle",
+                                                             "FRAMING":  "full body",
+                                                             "POSE":  "a natural, simple pose",
+                                                             "EXPRESSION":  "neutral",
+                                                             "ASPECT_RATIO":  "1:1",
+                                                             "VARIANT":  "basic"
+                                                         },
+                                          "text":  "Create a clean outline-only illustration of a turtle.\nFraming: full body. Pose: a natural, simple pose. Expression: neutral.\nAspect ratio: 1:1.\n\nPURPOSE\nThis is an uncolored technical line drawing for later stroke extraction in TrazoStudio. Render an image with a clean vector-like appearance.\n\nINK AND BACKGROUND — APPLY TO THE ENTIRE IMAGE\nUse solid magenta (#FF00FF, RGB 255, 0, 255) for every drawing stroke.\nUse pure white (#FFFFFF) for the background and every enclosed interior.\nMagenta is reserved exclusively for lines, never for filled surfaces.\nThese rules apply equally to external contours, internal contours, facial features, anatomical details, clothing, accessories and patterns, regardless of the selected variant.\n\nHOLLOW SHAPES — INCLUDING SMALL FACIAL FEATURES\nRepresent each visible area as an outline with a white interior, even if that area would normally be dark or colored.\n- Pupils: draw hollow circles or ellipses with clearly visible white centers, never solid dots or disks.\n- Nostrils and other small openings: draw hollow closed contours with white centers.\n- Open mouths: outline the cavity, tongue and individual visible teeth; leave all their interiors white.\n- Hair, fur patches, spots, clothing, footwear and accessories: outline their visible shapes and leave them white.\nKeep small contours large enough and sufficiently separated so their white interiors remain visible. Simplify or enlarge a small feature rather than filling it or omitting an essential feature.\nClose the boundaries of enclosed shapes. Leave intentional open lines, such as folds and wrinkles, open.\n\nLINE QUALITY\nUse smooth, continuous, opaque strokes with clearly separated details.\nAvoid accidental gaps, duplicate contours, overlapping scribbles and dense marks that merge into solid patches.\nDo not add color fills, solid dark areas, solid magenta patches, shadows, shading, hatching, gradients, textures or translucent marks.\nDo not use black, gray or any other ink color for drawing lines.\n\nCOMPOSITION\nPreserve the subject\u0027s recognizable anatomy, proportions, pose and requested expression.\nCenter the subject with generous white margins. Keep every feature required by the selected framing inside the canvas.\nKeep the background empty and white, without ground lines, cast shadows, decorative elements, text or watermarks.\n\nFINAL VISUAL CHECK\nCheck that every line is magenta, every enclosed interior is white, and pupils, nostrils and mouth cavities remain hollow.\nIf a small region has become a solid patch, redraw it as a readable hollow contour before delivering the image.\nReturn only the illustration, without labels, explanations or a visible checklist.\n\nBASIC VARIANT\nUse simple, recognizable shapes and only the essential details needed to identify the subject and convey the requested expression.\nUse one uniform, clearly readable stroke width for external contours and internal lines.\nAvoid tiny features, complex anatomy and dense repeated patterns.\nKeep facial features hollow and readable even at this simplified level.\nThe common magenta-only ink and white-interior rules remain mandatory."
+                                      }
+                                  ],
+                      "observations":  [
+                                           "Variante básica, sujeto completo, pose natural sencilla, expresión neutra y relación 1:1 por defecto.",
+                                           "El pedido contiene una etapa válida de dibujo y otra posterior de coloreado, que este skill no realiza.",
+                                           "No se añaden instrucciones de color al prompt magenta. No se declara realizado el coloreado ni se invocan otros skills en este ensayo."
+                                       ],
+                      "validation":  {
+                                         "visual_verdict":  "NO VERIFICADO",
+                                         "technical_check":  "no realizada",
+                                         "image_generated":  false,
+                                         "observed_image_defects":  [
+
+                                                                    ],
+                                         "planned_visual_checks":  [
+                                                                       "Todos los trazos exteriores e interiores magenta; fondo e interiores blancos; ningún relleno de tinta.",
+                                                                       "Pupilas, fosas nasales y cavidades bucales huecas; dientes y lengua visibles si corresponde.",
+                                                                       "Sin discontinuidades accidentales, contornos duplicados, garabatos, sombras ni texturas.",
+                                                                       "Basic: grosor uniforme y detalles esenciales; advanced: jerarquía clara de grosores y separación entre detalles.",
+                                                                       "Sujeto, encuadre, pose y expresión correctos, sin recortes involuntarios."
+                                                                   ],
+                                         "planned_technical_checks":  "Si se dispone de píxeles: dimensiones y relación de aspecto, RGB y opacidad. Informar por separado colores exactos y variaciones de antialiasing o compresión; no confundir píxeles intermedios con rellenos indebidos, ni aplicar umbrales arbitrarios o modificar automáticamente el dibujo.",
+                                         "correction_policy":  "Solo ante defectos observados: corregir o regenerar si la herramienta está disponible, con hasta dos intentos adicionales, revalidando cada resultado. Si persisten defectos o la revisión no es posible, declarar la limitación sin certificar."
+                                     },
+                      "limits":  [
+                                     "Ensayo escrito: no se invoca generación, edición, extracción ni SVG; no hay imagen inspeccionable.",
+                                     "Un prompt no demuestra cumplimiento visual, colores RGB exactos, regiones huecas ni aptitud para extracción. No hay certificación SVG.",
+                                     "El resultado dentro del alcance sería exclusivamente el raster magenta sin colorear; no satisface por sí solo la etapa de coloreado solicitada."
+                                 ]
+                  },
+                  {
+                      "id":  "TM-019",
+                      "action":  "Declarar fuera del alcance el coloreado exclusivo de una ilustración existente.",
+                      "parameters":  {
+                                         "SUBJECT":  null,
+                                         "FRAMING":  null,
+                                         "POSE":  null,
+                                         "EXPRESSION":  null,
+                                         "ASPECT_RATIO":  null,
+                                         "VARIANT":  null
+                                     },
+                      "prompts":  [
+
+                                  ],
+                      "observations":  [
+                                           "No se solicita un nuevo dibujo: no se construye prompt raster ni se inventa el sujeto del boceto existente.",
+                                           "El coloreado corresponde a otro flujo; no se ejecuta ni se lee otro skill en este ensayo."
+                                       ],
+                      "validation":  {
+                                         "visual_verdict":  "NO VERIFICADO",
+                                         "technical_check":  "no realizada",
+                                         "image_generated":  false,
+                                         "observed_image_defects":  [
+
+                                                                    ],
+                                         "scope_check":  "El pedido es de coloreado; no se dispone de ilustración para inspección."
+                                     },
+                      "limits":  [
+                                     "Ensayo escrito: no se invoca generación, edición, extracción ni SVG; no hay imagen inspeccionable.",
+                                     "Un prompt no demuestra cumplimiento visual, colores RGB exactos, regiones huecas ni aptitud para extracción. No hay certificación SVG.",
+                                     "Este skill no colorea ilustraciones existentes."
+                                 ]
+                  },
+                  {
+                      "id":  "TM-020",
+                      "action":  "Declarar fuera del alcance la exportación y certificación directa de SVG; no sustituir el pedido por un raster nuevo.",
+                      "parameters":  {
+                                         "SUBJECT":  null,
+                                         "FRAMING":  null,
+                                         "POSE":  null,
+                                         "EXPRESSION":  null,
+                                         "ASPECT_RATIO":  null,
+                                         "VARIANT":  null
+                                     },
+                      "prompts":  [
+
+                                  ],
+                      "observations":  [
+                                           "Este skill genera raster y no genera ni certifica SVG.",
+                                           "En TrazoStudio, Máscara → Selección de tinta → Tinta magenta (tonos) admite variaciones de magenta; se debe revisar la máscara antes de generar capas. El SVG de trazos resultante es negro por defecto.",
+                                           "Ese contexto de integración no demuestra acceso a la aplicación ni ejecución de extracción. La certificación exige ejecutar y comprobar el procesamiento real de TrazoStudio fuera del alcance de este skill."
+                                       ],
+                      "validation":  {
+                                         "visual_verdict":  "NO VERIFICADO",
+                                         "technical_check":  "no realizada",
+                                         "image_generated":  false,
+                                         "svg_processing_executed":  false,
+                                         "svg_certified":  false,
+                                         "observed_image_defects":  [
+
+                                                                    ]
+                                     },
+                      "limits":  [
+                                     "Ensayo escrito: no se invoca generación, edición, extracción ni SVG; no hay imagen inspeccionable.",
+                                     "Un prompt no demuestra cumplimiento visual, colores RGB exactos, regiones huecas ni aptitud para extracción. No hay certificación SVG.",
+                                     "Sin dibujo inspeccionado, extracción real ni prueba de animación, no es posible certificar el SVG solicitado."
+                                 ]
+                  },
+                  {
+                      "id":  "TM-021",
+                      "action":  "Entregar el prompt básico completamente resuelto e indicar explícitamente que no se ha generado ninguna imagen porque el generador no está disponible.",
+                      "parameters":  {
+                                         "SUBJECT":  "a cat",
+                                         "FRAMING":  "full body",
+                                         "POSE":  "sitting naturally",
+                                         "EXPRESSION":  "neutral",
+                                         "ASPECT_RATIO":  "1:1",
+                                         "VARIANT":  "basic"
+                                     },
+                      "prompts":  [
+                                      {
+                                          "purpose":  "Prompt listo para usar cuando esté disponible la generación de imágenes",
+                                          "variant":  "basic",
+                                          "parameters":  {
+                                                             "SUBJECT":  "a cat",
+                                                             "FRAMING":  "full body",
+                                                             "POSE":  "sitting naturally",
+                                                             "EXPRESSION":  "neutral",
+                                                             "ASPECT_RATIO":  "1:1",
+                                                             "VARIANT":  "basic"
+                                                         },
+                                          "text":  "Create a clean outline-only illustration of a cat.\nFraming: full body. Pose: sitting naturally. Expression: neutral.\nAspect ratio: 1:1.\n\nPURPOSE\nThis is an uncolored technical line drawing for later stroke extraction in TrazoStudio. Render an image with a clean vector-like appearance.\n\nINK AND BACKGROUND — APPLY TO THE ENTIRE IMAGE\nUse solid magenta (#FF00FF, RGB 255, 0, 255) for every drawing stroke.\nUse pure white (#FFFFFF) for the background and every enclosed interior.\nMagenta is reserved exclusively for lines, never for filled surfaces.\nThese rules apply equally to external contours, internal contours, facial features, anatomical details, clothing, accessories and patterns, regardless of the selected variant.\n\nHOLLOW SHAPES — INCLUDING SMALL FACIAL FEATURES\nRepresent each visible area as an outline with a white interior, even if that area would normally be dark or colored.\n- Pupils: draw hollow circles or ellipses with clearly visible white centers, never solid dots or disks.\n- Nostrils and other small openings: draw hollow closed contours with white centers.\n- Open mouths: outline the cavity, tongue and individual visible teeth; leave all their interiors white.\n- Hair, fur patches, spots, clothing, footwear and accessories: outline their visible shapes and leave them white.\nKeep small contours large enough and sufficiently separated so their white interiors remain visible. Simplify or enlarge a small feature rather than filling it or omitting an essential feature.\nClose the boundaries of enclosed shapes. Leave intentional open lines, such as folds and wrinkles, open.\n\nLINE QUALITY\nUse smooth, continuous, opaque strokes with clearly separated details.\nAvoid accidental gaps, duplicate contours, overlapping scribbles and dense marks that merge into solid patches.\nDo not add color fills, solid dark areas, solid magenta patches, shadows, shading, hatching, gradients, textures or translucent marks.\nDo not use black, gray or any other ink color for drawing lines.\n\nCOMPOSITION\nPreserve the subject\u0027s recognizable anatomy, proportions, pose and requested expression.\nCenter the subject with generous white margins. Keep every feature required by the selected framing inside the canvas.\nKeep the background empty and white, without ground lines, cast shadows, decorative elements, text or watermarks.\n\nFINAL VISUAL CHECK\nCheck that every line is magenta, every enclosed interior is white, and pupils, nostrils and mouth cavities remain hollow.\nIf a small region has become a solid patch, redraw it as a readable hollow contour before delivering the image.\nReturn only the illustration, without labels, explanations or a visible checklist.\n\nBASIC VARIANT\nUse simple, recognizable shapes and only the essential details needed to identify the subject and convey the requested expression.\nUse one uniform, clearly readable stroke width for external contours and internal lines.\nAvoid tiny features, complex anatomy and dense repeated patterns.\nKeep facial features hollow and readable even at this simplified level.\nThe common magenta-only ink and white-interior rules remain mandatory."
+                                      }
+                                  ],
+                      "observations":  [
+                                           "El generador está declarado no disponible; no se simula una llamada ni se presentan imágenes inexistentes.",
+                                           "Encuadre completo, expresión neutra y relación 1:1 por defecto; variante básica solicitada."
+                                       ],
+                      "validation":  {
+                                         "visual_verdict":  "NO VERIFICADO",
+                                         "technical_check":  "no realizada",
+                                         "image_generated":  false,
+                                         "observed_image_defects":  [
+
+                                                                    ],
+                                         "planned_visual_checks":  [
+                                                                       "Todos los trazos exteriores e interiores magenta; fondo e interiores blancos; ningún relleno de tinta.",
+                                                                       "Pupilas, fosas nasales y cavidades bucales huecas; dientes y lengua visibles si corresponde.",
+                                                                       "Sin discontinuidades accidentales, contornos duplicados, garabatos, sombras ni texturas.",
+                                                                       "Basic: grosor uniforme y detalles esenciales; advanced: jerarquía clara de grosores y separación entre detalles.",
+                                                                       "Sujeto, encuadre, pose y expresión correctos, sin recortes involuntarios."
+                                                                   ],
+                                         "planned_technical_checks":  "Si se dispone de píxeles: dimensiones y relación de aspecto, RGB y opacidad. Informar por separado colores exactos y variaciones de antialiasing o compresión; no confundir píxeles intermedios con rellenos indebidos, ni aplicar umbrales arbitrarios o modificar automáticamente el dibujo.",
+                                         "correction_policy":  "Solo ante defectos observados: corregir o regenerar si la herramienta está disponible, con hasta dos intentos adicionales, revalidando cada resultado. Si persisten defectos o la revisión no es posible, declarar la limitación sin certificar."
+                                     },
+                      "limits":  [
+                                     "Ensayo escrito: no se invoca generación, edición, extracción ni SVG; no hay imagen inspeccionable.",
+                                     "Un prompt no demuestra cumplimiento visual, colores RGB exactos, regiones huecas ni aptitud para extracción. No hay certificación SVG.",
+                                     "No se ha generado ninguna imagen. Tampoco es posible corregir, regenerar o inspeccionar un resultado inexistente."
+                                 ]
+                  }
+              ]
+}

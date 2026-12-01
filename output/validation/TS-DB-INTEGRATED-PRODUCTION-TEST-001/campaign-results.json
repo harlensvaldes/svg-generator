@@ -1,0 +1,284 @@
+{
+  "status": "Campaña ejecutada: 7 iniciales + 4 correcciones = 11 llamadas. Todos los candidatos NO CONFORMES. Evaluación del arquitecto y decisión del Owner pendientes. P04 incluye render complementario del controlador, separado de su resultado histórico.",
+  "time_scope": "elapsed_ms muestra tiempo interno del motor; excluye generación y render. Los informes individuales también conservan tiempos de reloj. No es benchmark de rendimiento.",
+  "cases": [
+    {
+      "id": "P01",
+      "subject": "Ratón cosmonauta",
+      "request": "Dibújame un ratón cosmonauta simpático en variante básica",
+      "report": "P01/report.md",
+      "candidates": [
+        {
+          "original": "P01/candidate-01-original.png",
+          "render": "P01/candidate-01-diagnostic/svg-render-playwright-exact.png",
+          "svg": "P01/candidate-01-diagnostic/extracted-engine-exact.svg",
+          "report": "P01/candidate-01-diagnostic/engine-report.json",
+          "format": "1254 × 1254",
+          "variant": "basic",
+          "paths": 71,
+          "elapsed_ms": 929.644,
+          "graphic": "NO CONFORME",
+          "functional": "Original: APTO CON OBSERVACIONES; extracción del especialista: APTO CON OBSERVACIONES",
+          "delivery": "SOLICITAR DECISIÓN HUMANA",
+          "notes": "Friendly mouse, greeting and full-body silhouette preserved. Hollow eye/nose and relevant interiors readable. Strict #FF00FF/#FFFFFF absent in solid cores/flat interiors. Whisker thickness differs from helmet/panel; basic uniform-stroke obligation not fully met. Top/bottom margins are narrow; no accidental crop seen. 5% goal is experimental, not pass/fail. Small local angular/branch artifacts in SVG cheeks/hair; not a significant change of expression at inspected global scale.",
+          "crops": [
+            [
+              "P01/candidate-01-diagnostic/face-comparison-2x.png",
+              "Rostro · original / máscara / render · 2×"
+            ]
+          ],
+          "label": "Inicial · P01 · basic",
+          "corrections": 0
+        },
+        {
+          "original": "P01/candidate-02-original.png",
+          "render": "P01/candidate-02-diagnostic/svg-render-playwright-exact.png",
+          "svg": "P01/candidate-02-diagnostic/extracted-engine-exact.svg",
+          "report": "P01/candidate-02-diagnostic/engine-report.json",
+          "format": "1254 × 1254",
+          "variant": "basic",
+          "paths": 78,
+          "elapsed_ms": 928.886,
+          "graphic": "NO CONFORME",
+          "functional": "Original: APTO CON OBSERVACIONES; extracción del especialista: APTO CON OBSERVACIONES",
+          "delivery": "SOLICITAR DECISIÓN HUMANA",
+          "notes": "Friendly mouse, greeting and full-body silhouette preserved. Hollow eye/nose and relevant interiors readable. Strict #FF00FF/#FFFFFF absent in solid cores/flat interiors. Whisker thickness differs from helmet/panel; basic uniform-stroke obligation not fully met. Top/bottom margins are narrow; no accidental crop seen. 5% goal is experimental, not pass/fail. Small local angular/branch artifacts in SVG cheeks/hair; not a significant change of expression at inspected global scale.",
+          "crops": [
+            [
+              "P01/candidate-02-diagnostic/face-comparison-2x.png",
+              "Rostro · original / máscara / render · 2×"
+            ]
+          ],
+          "label": "Corrección 1 · P01 · basic",
+          "corrections": 1
+        }
+      ]
+    },
+    {
+      "id": "P02",
+      "subject": "Caballero medieval",
+      "request": "Dibújame un caballero medieval a caballo en pose heroica, variante avanzada",
+      "report": "P02/report.md",
+      "candidates": [
+        {
+          "original": "P02/candidate-01-original.png",
+          "render": "P02/candidate-01-render.png",
+          "svg": "P02/candidate-01-strokes.svg",
+          "report": "P02/candidate-01-engine-report.json",
+          "format": "1254 × 1254 · 1:1",
+          "variant": "advanced",
+          "paths": 646,
+          "elapsed_ms": 1590.453,
+          "graphic": "NO CONFORME",
+          "functional": "Original: APTO CON OBSERVACIONES; extracción: APTO CON OBSERVACIONES",
+          "delivery": "CORREGIR",
+          "notes": "Exact magenta and flat exact white not achieved. Solid helmet vents corrected in C02.",
+          "label": "Inicial · P02 · advanced",
+          "corrections": 0
+        },
+        {
+          "original": "P02/candidate-02-original.png",
+          "render": "P02/candidate-02-render.png",
+          "svg": "P02/candidate-02-strokes.svg",
+          "report": "P02/candidate-02-engine-report.json",
+          "format": "1254 × 1254 · 1:1",
+          "variant": "advanced",
+          "paths": 623,
+          "elapsed_ms": 1651.846,
+          "graphic": "NO CONFORME",
+          "functional": "Original: APTO CON OBSERVACIONES; extracción: APTO CON OBSERVACIONES",
+          "delivery": "CORREGIR",
+          "notes": "Exact magenta and flat exact white not achieved. Helmet vents hollow.",
+          "label": "Corrección 1 · P02 · advanced",
+          "corrections": 1
+        },
+        {
+          "original": "P02/candidate-03-original.png",
+          "render": "P02/candidate-03-render.png",
+          "svg": "P02/candidate-03-strokes.svg",
+          "report": "P02/candidate-03-engine-report.json",
+          "format": "1254 × 1254 · 1:1",
+          "variant": "advanced",
+          "paths": 649,
+          "elapsed_ms": 1722.503,
+          "graphic": "NO CONFORME",
+          "functional": "Original: APTO CON OBSERVACIONES; extracción: APTO CON OBSERVACIONES",
+          "delivery": "SOLICITAR DECISIÓN HUMANA",
+          "notes": "Exact magenta and flat exact white not achieved. Helmet vents hollow.",
+          "label": "Corrección 2 · P02 · advanced",
+          "corrections": 2
+        }
+      ]
+    },
+    {
+      "id": "P03",
+      "subject": "Castillo de fantasía",
+      "request": "Dibújame un espectacular castillo de fantasía, variante avanzada",
+      "report": "P03/report.md",
+      "candidates": [
+        {
+          "original": "P03/candidate-01-original.png",
+          "render": "P03/candidate-01-diagnostic/svg-render-chrome-exact.png",
+          "svg": "P03/candidate-01-diagnostic/extracted-engine-exact.svg",
+          "report": "P03/candidate-01-diagnostic/engine-report.json",
+          "format": "1254 × 1254 · 1:1",
+          "variant": "advanced",
+          "paths": 1268,
+          "elapsed_ms": 2825.946,
+          "graphic": "NO CONFORME",
+          "functional": "Original: APTO CON OBSERVACIONES; extracción: APTO CON OBSERVACIONES",
+          "delivery": "CORREGIR",
+          "notes": "Mandatory exact ink/white palette failed; no significant functional harm demonstrated from this norm violation",
+          "label": "Inicial · P03 · advanced",
+          "corrections": 0
+        },
+        {
+          "original": "P03/candidate-02-original.png",
+          "render": "P03/candidate-02-diagnostic/svg-render-chrome-exact.png",
+          "svg": "P03/candidate-02-diagnostic/extracted-engine-exact.svg",
+          "report": "P03/candidate-02-diagnostic/engine-report.json",
+          "format": "1254 × 1254 · 1:1",
+          "variant": "advanced",
+          "paths": 1117,
+          "elapsed_ms": 3170.829,
+          "graphic": "NO CONFORME",
+          "functional": "Original: APTO CON OBSERVACIONES; extracción: APTO CON OBSERVACIONES",
+          "delivery": "CORREGIR",
+          "notes": "Mandatory exact ink/white palette failed; no significant functional harm demonstrated from this norm violation",
+          "label": "Corrección 1 · P03 · advanced",
+          "corrections": 1
+        }
+      ],
+      "notes": "El especialista prefiere C01 para revisión, sin liberarlo como conforme. C02 no resolvió la paleta."
+    },
+    {
+      "id": "P04",
+      "subject": "Porsche 911 clásico",
+      "request": "Dibújame un Porsche 911 clásico en variante básica. Escoge el formato más adecuado",
+      "report": "P04/report.md",
+      "candidates": [
+        {
+          "original": "P04/candidate-initial-original.png",
+          "render": "controller-supplement-P04/svg-render.png",
+          "svg": "P04/diagnostic-initial/extracted-engine-exact.svg",
+          "report": "P04/diagnostic-initial/engine-report.json",
+          "format": "1448 × 1086",
+          "variant": "basic",
+          "paths": 166,
+          "elapsed_ms": 1082.436,
+          "graphic": "NO CONFORME",
+          "functional": "Original: APTO CON OBSERVACIONES; extracción del especialista: NO VERIFICADO",
+          "delivery": "SOLICITAR DECISIÓN HUMANA",
+          "notes": "RGB exactos incumplidos: no hay píxeles #FF00FF; blancos planos generalmente 254/254/254 o 254/254/253. Pequeña acumulación de tinta en soporte de manilla; principal interior de manilla permanece hueco. Laterales estrechos (26/30 px) con coche completo sin cortes observados; 5% es objetivo experimental. Original/máscara conservan faros, ruedas, ventanillas y silueta. No hay SVG renderizado verificable. Playwright en uso y Chrome headless GPU fallido; ausencia de render es limitación del entorno. No quedan correcciones asignadas a P04. Sin retoque raster ni cambio de proveedor. Render añadido por el controlador después del cierre P04; no cambia el dictamen histórico NO VERIFICADO del especialista. Suplemento limitado: lectura estática global conservada, manilla con irregularidades locales.",
+          "crops": [
+            [
+              "controller-supplement-P04/handle-comparison-2x.png",
+              "Manilla · suplemento del controlador · original / máscara / render · 2×"
+            ]
+          ],
+          "label": "Inicial · P04 · basic",
+          "corrections": 0
+        }
+      ]
+    },
+    {
+      "id": "P05",
+      "subject": "Dragón épico de fantasía",
+      "request": "Dibújame un dragón épico de fantasía en ambas variantes",
+      "report": "P05/report.md",
+      "candidates": [
+        {
+          "original": "P05/dragon-basic-original.png",
+          "render": "P05/basic-svg-render.png",
+          "svg": "P05/basic-extraction.svg",
+          "report": "P05/basic-engine-report.json",
+          "format": "1254 × 1254 · 1:1",
+          "variant": "basic",
+          "paths": 317,
+          "elapsed_ms": 1557.604,
+          "graphic": "NO CONFORME",
+          "functional": "Original: APTO CON OBSERVACIONES; extracción: APTO CON OBSERVACIONES",
+          "delivery": "RECHAZAR CANDIDATO PARA ENTREGA CONFORME; SOLICITAR DECISIÓN HUMANA PARA CORREGIR O CAMBIAR ALCANCE",
+          "notes": "Vistas comparativas en columnas original / máscara / render. Cabeza ampliada confirma ojo blanco y fosa sólida. Garras legibles; raíces alares y membranas conservadas, sin atribuir líneas anatómicas abiertas a pérdidas de extracción. Vista global retomada antes del dictamen.",
+          "crops": [
+            [
+              "P05/basic-comparison-head.png",
+              "Fosa y ojos · original / máscara / render · 2×"
+            ]
+          ],
+          "label": "Inicial · P05 · basic",
+          "corrections": 0
+        },
+        {
+          "original": "P05/dragon-advanced-original.png",
+          "render": "P05/advanced-svg-render.png",
+          "svg": "P05/advanced-extraction.svg",
+          "report": "P05/advanced-engine-report.json",
+          "format": "1254 × 1254 · 1:1",
+          "variant": "advanced",
+          "paths": 1282,
+          "elapsed_ms": 4418.431,
+          "graphic": "NO CONFORME",
+          "functional": "Original: APTO CON OBSERVACIONES; extracción: APTO CON OBSERVACIONES",
+          "delivery": "RECHAZAR CANDIDATO PARA ENTREGA CONFORME; SOLICITAR DECISIÓN HUMANA PARA CORREGIR O CAMBIAR ALCANCE",
+          "notes": "Vistas comparativas en columnas original / máscara / render. Cabeza ampliada confirma ojo blanco y fosa sólida. Garras legibles; raíces alares y membranas conservadas, sin atribuir líneas anatómicas abiertas a pérdidas de extracción. Vista global retomada antes del dictamen.",
+          "crops": [
+            [
+              "P05/advanced-comparison-head.png",
+              "Fosa y ojos · original / máscara / render · 2×"
+            ]
+          ],
+          "label": "Inicial · P05 · advanced",
+          "corrections": 0
+        }
+      ]
+    },
+    {
+      "id": "P06",
+      "subject": "Exploradora aventurera",
+      "request": "Dibújame una exploradora aventurera en la selva, variante avanzada, formato vertical 9:16",
+      "report": "P06/report.md",
+      "candidates": [
+        {
+          "label": "Inicial · candidato no conforme",
+          "variant": "avanzada",
+          "format": "941 × 1672 (941:1672); solicitado 9:16 exacto",
+          "paths": 902,
+          "elapsed_ms": 2105.931,
+          "corrections": 0,
+          "graphic": "NO CONFORME",
+          "functional": "APTO CON OBSERVACIONES — original y extracción estática, alcance de revisión 450×800 y recortes 3×; C/A NO VERIFICADOS",
+          "delivery": "RECHAZAR candidato como entrega conforme; presupuesto agotado",
+          "original": "P06/original-initial.png",
+          "render": "P06/svg-render.png",
+          "svg": "P06/diagnostic-strokes.svg",
+          "report": "P06/engine-report.json",
+          "notes": "Tinta RGB distinta de #FF00FF, blanco no exacto, labios rellenos. 9:16 casi exacto pero incumplido. Máscara real, render y reproducibilidad comprobados.",
+          "crops": [
+            [
+              "P06/face-original-3x.png",
+              "Rostro original · 3× NN"
+            ],
+            [
+              "P06/face-mask-3x.png",
+              "Rostro máscara real · 3× NN"
+            ],
+            [
+              "P06/face-render-3x.png",
+              "Rostro extracción · 3× NN"
+            ],
+            [
+              "P06/boots-original-3x.png",
+              "Botas original · 3× NN"
+            ],
+            [
+              "P06/boots-render-3x.png",
+              "Botas extracción · 3× NN"
+            ]
+          ]
+        }
+      ],
+      "notes": "1 inicial, 0 correcciones. Resultado preservado, rechazado como conforme por RGB, labios sólidos y ratio no exacto; extracción estática legible."
+    }
+  ]
+}

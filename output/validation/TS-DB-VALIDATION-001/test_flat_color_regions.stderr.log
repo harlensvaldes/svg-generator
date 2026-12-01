@@ -1,0 +1,25 @@
+test_all_arrays_are_read_only_and_owned (test_flat_color_regions.FlatRegionTests.test_all_arrays_are_read_only_and_owned) ... ok
+test_barrier_can_close_an_open_outline_without_painting_exterior (test_flat_color_regions.FlatRegionTests.test_barrier_can_close_an_open_outline_without_painting_exterior) ... ok
+test_barrier_cannot_remove_an_entire_tiny_region (test_flat_color_regions.FlatRegionTests.test_barrier_cannot_remove_an_entire_tiny_region) ... ok
+test_barrier_divides_without_seams_and_does_not_change_source (test_flat_color_regions.FlatRegionTests.test_barrier_divides_without_seams_and_does_not_change_source) ... ok
+test_barrier_pixels_tie_by_region_id (test_flat_color_regions.FlatRegionTests.test_barrier_pixels_tie_by_region_id) ... ok
+test_barrier_ties_use_final_ids_after_anchor_moves (test_flat_color_regions.FlatRegionTests.test_barrier_ties_use_final_ids_after_anchor_moves) ... ok
+test_closed_regions_have_repeatable_ids (test_flat_color_regions.FlatRegionTests.test_closed_regions_have_repeatable_ids) ... ok
+test_diagonal_barrier_splits_and_fills_editable_pixels (test_flat_color_regions.FlatRegionTests.test_diagonal_barrier_splits_and_fills_editable_pixels) ... ok
+test_exact_region_limit_and_first_excess (test_flat_color_regions.FlatRegionTests.test_exact_region_limit_and_first_excess) ... ok
+test_faint_and_filled_magenta_are_protected (test_flat_color_regions.FlatRegionTests.test_faint_and_filled_magenta_are_protected) ... ok
+test_fractional_edge_points_stay_on_canvas (test_flat_color_regions.FlatRegionTests.test_fractional_edge_points_stay_on_canvas) ... ok
+test_individual_ineffective_and_duplicate_barriers_are_reported (test_flat_color_regions.FlatRegionTests.test_individual_ineffective_and_duplicate_barriers_are_reported) ... ok
+test_ineffective_barrier_and_invalid_coordinates (test_flat_color_regions.FlatRegionTests.test_ineffective_barrier_and_invalid_coordinates) ... ok
+test_multiple_barrier_points_outside_bounds_are_rejected (test_flat_color_regions.FlatRegionTests.test_multiple_barrier_points_outside_bounds_are_rejected) ... ok
+test_nonwhite_is_not_editable (test_flat_color_regions.FlatRegionTests.test_nonwhite_is_not_editable) ... ok
+test_region_limit_rejects_instead_of_dropping_components (test_flat_color_regions.FlatRegionTests.test_region_limit_rejects_instead_of_dropping_components) ... ok
+test_region_without_editable_pixels_is_not_discarded (test_flat_color_regions.FlatRegionTests.test_region_without_editable_pixels_is_not_discarded) ... ok
+test_small_gap_is_closed_for_topology (test_flat_color_regions.FlatRegionTests.test_small_gap_is_closed_for_topology) ... ok
+test_tiny_regions_are_retained (test_flat_color_regions.FlatRegionTests.test_tiny_regions_are_retained) ... ok
+test_transparency_and_absent_magenta_rejected (test_flat_color_regions.FlatRegionTests.test_transparency_and_absent_magenta_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.333s
+
+OK

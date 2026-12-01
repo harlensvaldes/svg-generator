@@ -1,0 +1,46 @@
+{
+  "python": "3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 64 bit (AMD64)]",
+  "packages": {
+    "Pillow": "13.0.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-image": "0.26.0"
+  },
+  "renderer": {
+    "result": {
+      "method": "SVG decoded to canvas; white opaque; scale 1; PNG RGB conversion of opaque alpha by local Pillow bridge",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "results": [
+        {
+          "target": "assets/positive/positive-basic-experimental-v2.png",
+          "dimensions": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "target": "assets/diagnostic-human-only/common-rules-v2.png",
+          "dimensions": [
+            1024,
+            1536
+          ]
+        },
+        {
+          "target": "assets/diagnostic-human-only/basic-experimental-v2.png",
+          "dimensions": [
+            1024,
+            1536
+          ]
+        },
+        {
+          "target": "assets/diagnostic-human-only/advanced-v2.png",
+          "dimensions": [
+            1024,
+            1536
+          ]
+        }
+      ]
+    },
+    "browserVersion": "158.0.8127.89"
+  }
+}

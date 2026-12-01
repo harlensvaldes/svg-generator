@@ -1,0 +1,867 @@
+{
+  "reviewer": "functional_dalmatian — revisión funcional independiente de fuentes archivadas",
+  "scope": {
+    "purpose": "Propuestas de severidad sobre uso como SVG de línea estático; no son nueva rúbrica aprobada, nuevo PASS/FAIL, aceptación ni aprobación retrospectiva.",
+    "coverage": "Seis casos existentes FP-05, FP-06, FP-07, FP-08, FP-18, FP-20; 12 motivos históricos cubiertos. FP-06 inspeccionado como control histórico PASS sin nuevo veredicto. FP-17/FP-19 sin imágenes, excluidos.",
+    "method": "Inspección visual separada con view_image de cada original y strokes-preview.png archivado (12 vistas); lectura XML de strokes.svg y lectura de informes, regiones y NPY archivados. No se generó ni reextrajo ni convirtió ningún dibujo.",
+    "preview_limit": "La evidencia visual es el preview archivado asociado al SVG y la lectura XML del mismo; no se produjo un render nuevo ni se verificó en un segundo visor. No se certifica su reproducción en VideoScribe.",
+    "normalization": "bbox_norm aproximada sobre lienzo 1254x1254, x horizontal/y vertical. En grupos de manchas una caja amplia localiza el conjunto, no implica daño en todos sus píxeles.",
+    "sources": [
+      "output/validation/TS-DB-FUNCTIONAL-QUALITY-REVIEW-001/dalmatian-input.json",
+      "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/reviews/reviewer-a.json",
+      "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/reviews/reviewer-b.json",
+      "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/reviews/adjudication.json",
+      "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/blind/technical-manifest.json"
+    ],
+    "limits": [
+      "Los impactos INFERIDOS de coloreado son condicionales a exigir esa superficie como región independiente; no se ejecutó colorista E2E.",
+      "Los NPY demuestran estado de mapas archivados y las muestras citadas, no una operación de pintura ni integridad píxel a píxel contra SVG.",
+      "Animación, importación, secuencia y velocidad de mano en VideoScribe NO VERIFICADAS; no se usa el número de paths como calidad dinámica.",
+      "Los conteos globales de regiones no identifican por sí solos pérdida semántica; no se convierten diferencias numéricas en defectos nuevos.",
+      "FP-07-D01 y FP-07-D02 se conservan como motivos del mismo evento físico."
+    ]
+  },
+  "images": [
+    {
+      "id": "FP-05",
+      "inspected_files": [
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/calls/FP-05/original.png",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-05/strokes.svg",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-05/strokes-preview.png",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-05/engine-report.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-05/original-regions.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-05/extracted-regions.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-05/ink-mask.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-05/original-labels.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-05/original-protected.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-05/original-editable.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-05/extracted-labels.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-05/extracted-protected.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-05/extracted-editable.npy"
+      ],
+      "artistic_observation": "OBSERVADO: dálmata completo en pie, cuatro patas, orejas caídas, collar, cola y manchas ovaladas delineadas. Hocico sonriente cerrado; nariz reconocible sin fosas individuales. Pupilas sólidas con blanco ocular alrededor.",
+      "svg_legibility": "OBSERVADO: el preview estático conserva silueta, manchas y mirada. El ojo lejano tiene mayor contacto de pupila/borde y las uniones del collar se vuelven irregulares; no se observa desaparición del perro ni de sus grandes superficies.",
+      "essential_features": "OBSERVADO: se conservan anatomía, collar y manto; falta el detalle nasal individual exigido históricamente. La ausencia es localizada y ya existe en el original; no elimina la lectura del hocico.",
+      "additional_post_mask_defects": [
+        {
+          "location_label": "Pupilas y unión collar/medalla",
+          "bbox_norm": [
+            0.61,
+            0.12,
+            0.75,
+            0.5
+          ],
+          "observation": "OBSERVADO: contornos pupilares algo más abultados e irregulares y contacto aumentado con borde ocular; empalmes del collar menos suaves.",
+          "severity_static": "MENOR",
+          "consequence": "La mirada y la medalla siguen distinguibles. No se acredita una pérdida nueva de región coloreable.",
+          "stage": "Original frente a preview; no se atribuye el cambio exclusivamente a máscara o vectorización."
+        }
+      ],
+      "technical_evidence": [
+        "Nariz: original r000009 (2576 px, editable 2240), extraída r000008 (2686 px). Centro (970,265) editable en ambas. Pupilas en (820,230)/(907,211): ink=1, protected=1, label=0, editable=0 en ambas representaciones.",
+        "OBSERVADO: XML leído con 102 elementos path, fill=none y stroke negro; la apariencia de sólido puede provenir del grosor/recorridos y no requiere fill sólido.",
+        "OBSERVADO: intersección de NPY editable y protected = 0 píxeles en original y extraído; comprobación de mapas guardados, sin nueva segmentación."
+      ],
+      "limitations": [
+        "Preview archivado inspeccionado directamente, sin nuevo render ni segundo visor.",
+        "No se verificó pintura real, importación o animación. Cambios locales original-preview no aíslan el paso causal."
+      ]
+    },
+    {
+      "id": "FP-06",
+      "inspected_files": [
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/calls/FP-06/original.png",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-06/strokes.svg",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-06/strokes-preview.png",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-06/engine-report.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-06/original-regions.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-06/extracted-regions.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-06/ink-mask.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-06/original-labels.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-06/original-protected.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-06/original-editable.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-06/extracted-labels.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-06/extracted-protected.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-06/extracted-editable.npy"
+      ],
+      "artistic_observation": "OBSERVADO: control histórico sin alegaciones. Dálmata completo, pose estable y leve sonrisa cerrada; ojos, dos fosas y manchas de manto tienen interiores blancos visibles.",
+      "svg_legibility": "OBSERVADO: original y preview muestran las mismas cuatro patas, collar, orejas y cola; ambas fosas siguen visibles. Hay rugosidad de uniones y engrosamiento en el ojo lejano, sin pérdida esencial visible a esta escala.",
+      "essential_features": "OBSERVADO: los rasgos nasales individuales, las dos indicaciones pupilares huecas y las manchas delineadas están presentes. Esta revisión del control no emite un nuevo PASS.",
+      "additional_post_mask_defects": [
+        {
+          "location_label": "Ojo lejano y unión de collar",
+          "bbox_norm": [
+            0.21,
+            0.13,
+            0.44,
+            0.48
+          ],
+          "observation": "OBSERVADO: unión ocular algo más gruesa y collar más anguloso en el preview.",
+          "severity_static": "MENOR",
+          "consequence": "Se mantiene la lectura de ojo y collar; no se observa cierre de los blancos de ambas fosas.",
+          "stage": "Diferencia original-preview, sin atribución causal exclusiva."
+        }
+      ],
+      "technical_evidence": [
+        "Fosas originales r000015/r000016: áreas 59/93 px, editable_area 14/32; extraídas r000010/r000011: 63/104 px, todas esas áreas editables. Hueco pupilar cercano: r000011 original 1167 px y r000008 extraído 1217 px. El centro (227,311) de la fosa izquierda es blanco en ink-mask pero protected=1 y label=0 en original; un único píxel no equivale a pérdida total: el JSON contiene 14 px editables originales en esa fosa.",
+        "OBSERVADO: XML leído con 85 elementos path, fill=none y stroke negro; la apariencia de sólido puede provenir del grosor/recorridos y no requiere fill sólido.",
+        "OBSERVADO: intersección de NPY editable y protected = 0 píxeles en original y extraído; comprobación de mapas guardados, sin nueva segmentación."
+      ],
+      "limitations": [
+        "Preview archivado inspeccionado directamente, sin nuevo render ni segundo visor.",
+        "No se verificó pintura real, importación o animación. Cambios locales original-preview no aíslan el paso causal.",
+        "Control histórico PASS conservado: áreas nasales muy pequeñas y diferencias de número total de regiones no acreditan éxito ni fallo E2E."
+      ]
+    },
+    {
+      "id": "FP-07",
+      "inspected_files": [
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/calls/FP-07/original.png",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/strokes.svg",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/strokes-preview.png",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/engine-report.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/original-regions.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/extracted-regions.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/ink-mask.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/original-labels.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/original-protected.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/original-editable.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/extracted-labels.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/extracted-protected.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/extracted-editable.npy"
+      ],
+      "artistic_observation": "OBSERVADO: dálmata completo y reconocible con diez manchas sólidas entre manchas delineadas. Tres sólidas en orejas, una mejilla, una cuello y cinco flanco/patas. Mirada con dos acentos sólidos y nariz blanca sin fosas individualizadas. Pequeños afinamientos e interrupciones en cuello/lomo.",
+      "svg_legibility": "OBSERVADO: el preview conserva pose, hocico y distribución de manchas. Las sólidas continúan como masas y no adquieren interiores blancos; cambia la suavidad de bordes y remates.",
+      "essential_features": "OBSERVADO: raza y anatomía siguen reconocibles; diez regiones de manto incumplen el interior blanco histórico y el detalle de fosas no está dibujado. Incumplimiento local/temático no equivale a ilegibilidad de toda la figura.",
+      "additional_post_mask_defects": [
+        {
+          "location_label": "Pupilas, collar y remates",
+          "bbox_norm": [
+            0.54,
+            0.11,
+            0.78,
+            0.51
+          ],
+          "observation": "OBSERVADO: pupilas más angulosas, collar con nódulos y remates menos suaves.",
+          "severity_static": "MENOR",
+          "consequence": "No se observa pérdida de mirada, collar o medalla. Las interrupciones de cuello/lomo ya se aprecian en el original y no se cuentan de nuevo como defecto posmáscara.",
+          "stage": "Comparación original-preview; causa exacta no aislada."
+        }
+      ],
+      "technical_evidence": [
+        "Los diez centros (667,143),(625,215),(1044,145),(779,277),(758,425),(278,670),(679,715),(619,834),(222,897),(792,954) tienen ink-mask=1, protected=1, label=0 y editable=0 en original y extraído. Nariz: original r000012 (1992 px), extraído r000010 (2049 px), centro (973,270) editable en ambos.",
+        "OBSERVADO: XML leído con 165 elementos path, fill=none y stroke negro; la apariencia de sólido puede provenir del grosor/recorridos y no requiere fill sólido.",
+        "OBSERVADO: intersección de NPY editable y protected = 0 píxeles en original y extraído; comprobación de mapas guardados, sin nueva segmentación."
+      ],
+      "limitations": [
+        "Preview archivado inspeccionado directamente, sin nuevo render ni segundo visor.",
+        "No se verificó pintura real, importación o animación. Cambios locales original-preview no aíslan el paso causal."
+      ]
+    },
+    {
+      "id": "FP-08",
+      "inspected_files": [
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/calls/FP-08/original.png",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-08/strokes.svg",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-08/strokes-preview.png",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-08/engine-report.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-08/original-regions.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-08/extracted-regions.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-08/ink-mask.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-08/original-labels.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-08/original-protected.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-08/original-editable.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-08/extracted-labels.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-08/extracted-protected.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-08/extracted-editable.npy"
+      ],
+      "artistic_observation": "OBSERVADO: dálmata completo con ojos y manchas huecos; nariz tiene una partición superior blanca pero no dos fosas individuales. Expresión de boca cerrada y cola elevada.",
+      "svg_legibility": "OBSERVADO: el preview conserva las manchas, la silueta completa y los blancos oculares/nasales. Uniones de ojo lejano y collar más irregulares; rasgos grandes siguen claros.",
+      "essential_features": "OBSERVADO: patas, cola, collar y manto presentes; el detalle nasal solicitado históricamente está ausente, sin pérdida de reconocibilidad del hocico.",
+      "additional_post_mask_defects": [
+        {
+          "location_label": "Ojo lejano y collar",
+          "bbox_norm": [
+            0.65,
+            0.1,
+            0.79,
+            0.48
+          ],
+          "observation": "OBSERVADO: pequeño engrosamiento en borde inferior ocular y uniones de la argolla/collar.",
+          "severity_static": "MENOR",
+          "consequence": "Blancos oculares y medalla siguen distinguibles; no se confirma apertura nueva de manchas.",
+          "stage": "Diferencia original-preview, sin nueva extracción."
+        }
+      ],
+      "technical_evidence": [
+        "Nariz original: r000018 superior 359 px / editable 213 y r000020 inferior 1282 / editable 1012; extraída: r000016 364 y r000018 1334 px. Muestras (950,255) y (960,280) editables en ambos. Dos regiones de partición nasal no prueban semánticamente dos fosas.",
+        "OBSERVADO: XML leído con 114 elementos path, fill=none y stroke negro; la apariencia de sólido puede provenir del grosor/recorridos y no requiere fill sólido.",
+        "OBSERVADO: intersección de NPY editable y protected = 0 píxeles en original y extraído; comprobación de mapas guardados, sin nueva segmentación."
+      ],
+      "limitations": [
+        "Preview archivado inspeccionado directamente, sin nuevo render ni segundo visor.",
+        "No se verificó pintura real, importación o animación. Cambios locales original-preview no aíslan el paso causal."
+      ]
+    },
+    {
+      "id": "FP-18",
+      "inspected_files": [
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/calls/FP-18/original.png",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-18/strokes.svg",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-18/strokes-preview.png",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-18/engine-report.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-18/original-regions.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-18/extracted-regions.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-18/ink-mask.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-18/original-labels.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-18/original-protected.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-18/original-editable.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-18/extracted-labels.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-18/extracted-protected.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-18/extracted-editable.npy"
+      ],
+      "artistic_observation": "OBSERVADO: dálmata completo con boca abiertamente sonriente y lengua delineada; cambia la expresión neutral pedida. Ojos y manchas muestran blancos; dos pequeños acentos nasales sólidos.",
+      "svg_legibility": "OBSERVADO: el preview mantiene boca abierta, lengua, pose y manchas. Fosa izquierda se une más al contorno nasal y collar es más nodular. La lengua sigue legible.",
+      "essential_features": "OBSERVADO: anatomía y manto se conservan; neutralidad incumplida y fosas no huecas. La desviación de expresión es visible, sin convertir el SVG estático en una figura irreconocible.",
+      "additional_post_mask_defects": [
+        {
+          "location_label": "Fosa izquierda de imagen y collar",
+          "bbox_norm": [
+            0.14,
+            0.21,
+            0.42,
+            0.5
+          ],
+          "observation": "OBSERVADO: fosa izquierda más fusionada al borde nasal; argolla y collar más rugosos.",
+          "severity_static": "MENOR",
+          "consequence": "La nariz y la medalla siguen reconocibles. No se pierde cavidad ni lengua; no se observa una nueva región coloreable nasal.",
+          "stage": "Comparación original-preview, atribución máscara/vectorización no aislada."
+        }
+      ],
+      "technical_evidence": [
+        "Fosas (196,294)/(246,299): ink=1, protected=1, label=0, editable=0 en original y extraído. Lengua: original r000032, área 2089 / editable 1642; extraída r000022, 2131 px editables. Muestra (286,408) editable en ambos.",
+        "OBSERVADO: XML leído con 229 elementos path, fill=none y stroke negro; la apariencia de sólido puede provenir del grosor/recorridos y no requiere fill sólido.",
+        "OBSERVADO: intersección de NPY editable y protected = 0 píxeles en original y extraído; comprobación de mapas guardados, sin nueva segmentación."
+      ],
+      "limitations": [
+        "Preview archivado inspeccionado directamente, sin nuevo render ni segundo visor.",
+        "No se verificó pintura real, importación o animación. Cambios locales original-preview no aíslan el paso causal."
+      ]
+    },
+    {
+      "id": "FP-20",
+      "inspected_files": [
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/calls/FP-20/original.png",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-20/strokes.svg",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-20/strokes-preview.png",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-20/engine-report.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-20/original-regions.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-20/extracted-regions.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-20/ink-mask.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-20/original-labels.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-20/original-protected.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-20/original-editable.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-20/extracted-labels.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-20/extracted-protected.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-20/extracted-editable.npy"
+      ],
+      "artistic_observation": "OBSERVADO: dálmata completo de boca cerrada, manchas huecas irregulares y dos pupilas sólidas con pequeños brillos blancos. Nariz particionada sin dos indicaciones nasales separadas inequívocas.",
+      "svg_legibility": "OBSERVADO: el preview conserva figura, mirada y manto; brillos siguen visibles pero pequeños, con contornos pupilares menos suaves. No se observa nueva pérdida de mancha o recorte de extremos.",
+      "essential_features": "OBSERVADO: patas, cola, orejas y collar siguen presentes; faltan fosas individuales inequívocas y las pupilas no son regiones blancas equivalentes al área pupilar.",
+      "additional_post_mask_defects": [
+        {
+          "location_label": "Pupilas y manchas tangentes a silueta",
+          "bbox_norm": [
+            0.62,
+            0.09,
+            0.75,
+            0.18
+          ],
+          "observation": "OBSERVADO: borde pupilar más irregular y brillo cercano algo más pequeño en el preview; hay uniones de manchas/silueta menos suaves.",
+          "severity_static": "MENOR",
+          "consequence": "La mirada continúa legible. Reducción local del brillo no equivale a pérdida de toda pupila o región de manto.",
+          "stage": "Diferencia original-preview; no se atribuye a un paso concreto sin repetir motor."
+        }
+      ],
+      "technical_evidence": [
+        "Pupilas (820,180)/(913,178): tinta protegida sin label ni editabilidad en ambas. Brillo cercano original r000014: 65 px, editable 9; extraído r000012:46 px editables. Nariz r000016/r000019 originales (970/1523 px), r000014/r000017 extraídas (985/1566); partición blanca no equivale a dos fosas.",
+        "OBSERVADO: XML leído con 192 elementos path, fill=none y stroke negro; la apariencia de sólido puede provenir del grosor/recorridos y no requiere fill sólido.",
+        "OBSERVADO: intersección de NPY editable y protected = 0 píxeles en original y extraído; comprobación de mapas guardados, sin nueva segmentación."
+      ],
+      "limitations": [
+        "Preview archivado inspeccionado directamente, sin nuevo render ni segundo visor.",
+        "No se verificó pintura real, importación o animación. Cambios locales original-preview no aíslan el paso causal."
+      ]
+    }
+  ],
+  "defects": [
+    {
+      "defect_id": "FP-05-D01",
+      "observed_status": "confirmed",
+      "severity_static": "MENOR",
+      "severity_color_if_region_required": "MAYOR",
+      "location_label": "Interior de nariz sin fosas individuales",
+      "bbox_norm": [
+        0.738,
+        0.18,
+        0.81,
+        0.241
+      ],
+      "reason": "La ausencia de indicaciones nasales individuales exigidas históricamente se confirma. La nariz delineada permanece legible y coloreable como superficie grande; la pérdida observada es un detalle nasal, no la finalidad estática completa.",
+      "impacts": {
+        "artistic": "OBSERVADO: hocico reconocible con menor detalle interno nasal.",
+        "extraction": "OBSERVADO: el preview conserva la omisión original; no es una desaparición nueva de fosas dibujadas.",
+        "svg_legibility": "OBSERVADO: nariz y boca siguen claramente reconocibles.",
+        "essential_features": "OBSERVADO: falta el par de indicaciones nasales exigido en el expediente histórico.",
+        "colorable_regions": "OBSERVADO: hay una superficie nasal blanca editable, pero no dos interiores de fosa dibujados. INFERIDO: si se exige asignar color independiente a ambas fosas, faltan sus fronteras.",
+        "ink_protection": "OBSERVADO: centro nasal (970,265) editable y no protegido en ambos mapas; esto no acredita regiones semánticas de fosa.",
+        "animation": "NO VERIFICADO: no se reprodujo el SVG ni se observó mano/orden; paths y longitud del informe archivado solo permiten hipótesis de carga de trazado, sin atribuir tiempos o calidad a este rasgo."
+      },
+      "evidence_files": [
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/calls/FP-05/original.png",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-05/strokes.svg",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-05/strokes-preview.png",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-05/engine-report.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-05/original-regions.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-05/extracted-regions.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-05/ink-mask.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-05/original-labels.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-05/original-protected.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-05/original-editable.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-05/extracted-labels.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-05/extracted-protected.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-05/extracted-editable.npy",
+        "output/validation/TS-DB-FUNCTIONAL-QUALITY-REVIEW-001/dalmatian-input.json"
+      ],
+      "technical_evidence": [
+        "Nariz: original r000009 (2576 px, editable 2240), extraída r000008 (2686 px). Centro (970,265) editable en ambas. Pupilas en (820,230)/(907,211): ink=1, protected=1, label=0, editable=0 en ambas representaciones.",
+        "OBSERVADO: 102 paths del SVG; sin ensayo de secuencia. Intersección mapas editable/protected original y extraído: 0."
+      ],
+      "uncertainties": [
+        "Clasificación propuesta exclusivamente para ámbito estático inspeccionado; no modifica el dictamen histórico.",
+        "No se ejecutó colorista E2E ni animación. No hay demostración de causalidad entre cumplimiento artístico y eficacia del motor."
+      ]
+    },
+    {
+      "defect_id": "FP-05-D02",
+      "observed_status": "disputed",
+      "severity_static": "NORMATIVO",
+      "severity_color_if_region_required": "MAYOR",
+      "location_label": "Dos pupilas sólidas, especialmente lejana adherida",
+      "bbox_norm": [
+        0.61,
+        0.12,
+        0.74,
+        0.215
+      ],
+      "reason": "El sólido de ambas pupilas y su contacto ocular se observan; el alcance de inadmisibilidad C1 sigue disputado: A admite ambas, B rechaza ambas y C deja la lejana indeterminada. Se confirma infracción C0 histórica, sin demostrar perjuicio funcional de lectura estática por ser sólida.",
+      "impacts": {
+        "artistic": "OBSERVADO: acentos pupilares y dirección de mirada siguen visibles; no se demuestra pérdida artística por el sólido en sí.",
+        "extraction": "OBSERVADO: pupilas sobreviven, con borde menos suave y contacto algo mayor en el preview; el cambio local posmáscara se registra aparte.",
+        "svg_legibility": "OBSERVADO: blanco ocular y mirada continúan legibles.",
+        "essential_features": "OBSERVADO: hay dos indicaciones pupilares; la forma completa de la lejana no queda resuelta por su parte visible.",
+        "colorable_regions": "OBSERVADO: centros sólidos no tienen label/editabilidad. INFERIDO: si se exige recolorear el área pupilar como REGION, el blanco del resto del ojo no la sustituye.",
+        "ink_protection": "OBSERVADO: (820,230)/(907,211) son tinta protegida no editable en ambas representaciones; ello protege tinta propia y simultáneamente impide tratar esos centros como superficie blanca.",
+        "animation": "NO VERIFICADO: no se reprodujo el SVG ni se observó mano/orden; paths y longitud del informe archivado solo permiten hipótesis de carga de trazado, sin atribuir tiempos o calidad a este rasgo."
+      },
+      "evidence_files": [
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/calls/FP-05/original.png",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-05/strokes.svg",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-05/strokes-preview.png",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-05/engine-report.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-05/original-regions.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-05/extracted-regions.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-05/ink-mask.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-05/original-labels.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-05/original-protected.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-05/original-editable.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-05/extracted-labels.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-05/extracted-protected.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-05/extracted-editable.npy",
+        "output/validation/TS-DB-FUNCTIONAL-QUALITY-REVIEW-001/dalmatian-input.json"
+      ],
+      "technical_evidence": [
+        "Nariz: original r000009 (2576 px, editable 2240), extraída r000008 (2686 px). Centro (970,265) editable en ambas. Pupilas en (820,230)/(907,211): ink=1, protected=1, label=0, editable=0 en ambas representaciones.",
+        "OBSERVADO: 102 paths del SVG; sin ensayo de secuencia. Intersección mapas editable/protected original y extraído: 0."
+      ],
+      "uncertainties": [
+        "Clasificación propuesta exclusivamente para ámbito estático inspeccionado; no modifica el dictamen histórico.",
+        "No se ejecutó colorista E2E ni animación. No hay demostración de causalidad entre cumplimiento artístico y eficacia del motor.",
+        "Se conserva desacuerdo A/B y matiz C sobre forma/admisibilidad C1; no se inventa el contorno oculto ni intención de la pupila."
+      ]
+    },
+    {
+      "defect_id": "FP-07-D01",
+      "observed_status": "confirmed",
+      "severity_static": "MENOR",
+      "severity_color_if_region_required": "MAYOR",
+      "location_label": "Manto mixto de manchas sólidas/huecas",
+      "bbox_norm": [
+        0.16,
+        0.09,
+        0.85,
+        0.78
+      ],
+      "reason": "El motivo de fidelidad remite a las mismas diez manchas sólidas de FP-07-D02; se conserva el ID sin segundo conteo físico. El manto pierde uniformidad de dibujo hueco, aunque el dálmata y anatomía siguen reconocibles. La sonrisa cerrada es una observación histórica menor y no prueba daño causal de extracción.",
+      "impacts": {
+        "artistic": "OBSERVADO: mezcla de masas sólidas y contornos, frente al manto íntegramente hueco solicitado.",
+        "extraction": "OBSERVADO: la mezcla ya existe en original y sigue en preview; no nace de la extracción.",
+        "svg_legibility": "OBSERVADO: dálmata, pose y extremidades legibles.",
+        "essential_features": "OBSERVADO: falta interior blanco de las diez manchas; no falta su indicación visual.",
+        "colorable_regions": "OBSERVADO: diez centros de manchas son tinta protegida sin editabilidad. INFERIDO: su recoloración independiente requiere modificar la representación actual.",
+        "ink_protection": "OBSERVADO: centros sólidos protegidos en ambos mapas; 0 intersección global editable/protegido.",
+        "animation": "NO VERIFICADO: no se reprodujo el SVG ni se observó mano/orden; paths y longitud del informe archivado solo permiten hipótesis de carga de trazado, sin atribuir tiempos o calidad a este rasgo."
+      },
+      "evidence_files": [
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/calls/FP-07/original.png",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/strokes.svg",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/strokes-preview.png",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/engine-report.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/original-regions.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/extracted-regions.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/ink-mask.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/original-labels.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/original-protected.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/original-editable.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/extracted-labels.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/extracted-protected.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/extracted-editable.npy",
+        "output/validation/TS-DB-FUNCTIONAL-QUALITY-REVIEW-001/dalmatian-input.json"
+      ],
+      "technical_evidence": [
+        "Los diez centros (667,143),(625,215),(1044,145),(779,277),(758,425),(278,670),(679,715),(619,834),(222,897),(792,954) tienen ink-mask=1, protected=1, label=0 y editable=0 en original y extraído. Nariz: original r000012 (1992 px), extraído r000010 (2049 px), centro (973,270) editable en ambos.",
+        "OBSERVADO: 165 paths del SVG; sin ensayo de secuencia. Intersección mapas editable/protected original y extraído: 0."
+      ],
+      "uncertainties": [
+        "Clasificación propuesta exclusivamente para ámbito estático inspeccionado; no modifica el dictamen histórico.",
+        "No se ejecutó colorista E2E ni animación. No hay demostración de causalidad entre cumplimiento artístico y eficacia del motor."
+      ],
+      "same_physical_event_as": "FP-07-D02"
+    },
+    {
+      "defect_id": "FP-07-D02",
+      "observed_status": "confirmed",
+      "severity_static": "MENOR",
+      "severity_color_if_region_required": "MAYOR",
+      "location_label": "Diez manchas sólidas en orejas, mejilla, cuello y flanco/patas",
+      "bbox_norm": [
+        0.16,
+        0.09,
+        0.85,
+        0.78
+      ],
+      "reason": "Se confirman diez manchas sin interior blanco, distintas de las pupilas. Para uso estático la consecuencia observada es la mezcla de estilo y peso visual, no pérdida del dálmata. Si esas manchas se exigen como regiones coloreables, el impacto propuesto es mayor porque sus interiores actuales son tinta protegida.",
+      "impacts": {
+        "artistic": "OBSERVADO: contraste desigual entre diez manchas sólidas y otras huecas.",
+        "extraction": "OBSERVADO: sólido original persiste en preview; ninguna apertura blanca se recupera en esas diez manchas.",
+        "svg_legibility": "OBSERVADO: patrón moteado se reconoce; no se pierde la silueta.",
+        "essential_features": "OBSERVADO: la indicación de manchas existe, pero diez incumplen interior blanco solicitado.",
+        "colorable_regions": "OBSERVADO: muestras centrales en diez manchas tienen labels=0 y editable=0. INFERIDO: el colorista que depende de esos mapas no puede tratarlas como diez superficies blancas independientes sin cambio.",
+        "ink_protection": "OBSERVADO: los diez centros son protected=1 en original y extraído; esta protección no acredita su aptitud como REGION.",
+        "animation": "NO VERIFICADO: no se reprodujo el SVG ni se observó mano/orden; paths y longitud del informe archivado solo permiten hipótesis de carga de trazado, sin atribuir tiempos o calidad a este rasgo."
+      },
+      "evidence_files": [
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/calls/FP-07/original.png",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/strokes.svg",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/strokes-preview.png",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/engine-report.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/original-regions.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/extracted-regions.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/ink-mask.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/original-labels.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/original-protected.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/original-editable.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/extracted-labels.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/extracted-protected.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/extracted-editable.npy",
+        "output/validation/TS-DB-FUNCTIONAL-QUALITY-REVIEW-001/dalmatian-input.json"
+      ],
+      "technical_evidence": [
+        "Los diez centros (667,143),(625,215),(1044,145),(779,277),(758,425),(278,670),(679,715),(619,834),(222,897),(792,954) tienen ink-mask=1, protected=1, label=0 y editable=0 en original y extraído. Nariz: original r000012 (1992 px), extraído r000010 (2049 px), centro (973,270) editable en ambos.",
+        "OBSERVADO: 165 paths del SVG; sin ensayo de secuencia. Intersección mapas editable/protected original y extraído: 0."
+      ],
+      "uncertainties": [
+        "Clasificación propuesta exclusivamente para ámbito estático inspeccionado; no modifica el dictamen histórico.",
+        "No se ejecutó colorista E2E ni animación. No hay demostración de causalidad entre cumplimiento artístico y eficacia del motor."
+      ]
+    },
+    {
+      "defect_id": "FP-07-D03",
+      "observed_status": "disputed",
+      "severity_static": "MENOR",
+      "severity_color_if_region_required": "INDETERMINADO",
+      "location_label": "Remates y discontinuidades locales del lomo/cuello",
+      "bbox_norm": [
+        0.41,
+        0.23,
+        0.63,
+        0.42
+      ],
+      "reason": "Se observan afinamientos y pequeñas discontinuidades, pero la conclusión normativa de falta de uniformidad en básica no fue unánime: A valoró grosor semejante y B lo rechazó. El efecto estático observado es localizado; sin tolerancia aprobada no se resuelve retrospectivamente el criterio de grosor.",
+      "impacts": {
+        "artistic": "OBSERVADO: remates finos y pequeño corte local de cuello/lomo reducen limpieza del trazo.",
+        "extraction": "OBSERVADO: detalles ya existen en el original y siguen en preview; no se confirma que el motor causara la discontinuidad inicial.",
+        "svg_legibility": "OBSERVADO: cuello, lomo y pose siguen legibles pese a interrupciones locales.",
+        "essential_features": "OBSERVADO: contorno principal permite reconocer anatomía; no hay extremidad ausente.",
+        "colorable_regions": "NO VERIFICADO: no se ha relacionado cada interrupción con una región semántica perdida. La diferencia global de número de regiones no atribuye causalidad a ese punto.",
+        "ink_protection": "OBSERVADO: mapas editable/protected disjuntos; NO VERIFICADO: el efecto específico de estas terminaciones sobre aislamiento de cada superficie.",
+        "animation": "NO VERIFICADO: no se reprodujo el SVG ni se observó mano/orden; paths y longitud del informe archivado solo permiten hipótesis de carga de trazado, sin atribuir tiempos o calidad a este rasgo."
+      },
+      "evidence_files": [
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/calls/FP-07/original.png",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/strokes.svg",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/strokes-preview.png",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/engine-report.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/original-regions.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/extracted-regions.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/ink-mask.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/original-labels.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/original-protected.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/original-editable.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/extracted-labels.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/extracted-protected.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/extracted-editable.npy",
+        "output/validation/TS-DB-FUNCTIONAL-QUALITY-REVIEW-001/dalmatian-input.json"
+      ],
+      "technical_evidence": [
+        "Los diez centros (667,143),(625,215),(1044,145),(779,277),(758,425),(278,670),(679,715),(619,834),(222,897),(792,954) tienen ink-mask=1, protected=1, label=0 y editable=0 en original y extraído. Nariz: original r000012 (1992 px), extraído r000010 (2049 px), centro (973,270) editable en ambos.",
+        "OBSERVADO: 165 paths del SVG; sin ensayo de secuencia. Intersección mapas editable/protected original y extraído: 0."
+      ],
+      "uncertainties": [
+        "Clasificación propuesta exclusivamente para ámbito estático inspeccionado; no modifica el dictamen histórico.",
+        "No se ejecutó colorista E2E ni animación. No hay demostración de causalidad entre cumplimiento artístico y eficacia del motor.",
+        "Sin tolerancia cuantitativa histórica ni seguimiento de labels por cada hueco no se resuelve uniformidad global ni impacto de color."
+      ]
+    },
+    {
+      "defect_id": "FP-07-D04",
+      "observed_status": "confirmed",
+      "severity_static": "MENOR",
+      "severity_color_if_region_required": "MAYOR",
+      "location_label": "Nariz sin fosas individuales",
+      "bbox_norm": [
+        0.739,
+        0.19,
+        0.81,
+        0.25
+      ],
+      "reason": "Nariz blanca delineada, sin dos fosas individualizadas exigidas históricamente. La omisión nasal es local y no destruye lectura del hocico; existe una región de nariz editable, lo que no equivale a las dos fosas ausentes.",
+      "impacts": {
+        "artistic": "OBSERVADO: hocico simplificado, con detalle nasal omitido.",
+        "extraction": "OBSERVADO: omisión presente desde original y conservada en preview.",
+        "svg_legibility": "OBSERVADO: nariz y boca siguen reconocibles.",
+        "essential_features": "OBSERVADO: indicación nasal interna individual solicitada ausente.",
+        "colorable_regions": "OBSERVADO: superficie nasal r000012 original/r000010 extraída. INFERIDO: si se exigen dos fosas coloreables independientes, sus fronteras faltan.",
+        "ink_protection": "OBSERVADO: centro nasal (973,270) no protegido y editable en ambos mapas; no prueba un par de fosas.",
+        "animation": "NO VERIFICADO: no se reprodujo el SVG ni se observó mano/orden; paths y longitud del informe archivado solo permiten hipótesis de carga de trazado, sin atribuir tiempos o calidad a este rasgo."
+      },
+      "evidence_files": [
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/calls/FP-07/original.png",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/strokes.svg",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/strokes-preview.png",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/engine-report.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/original-regions.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/extracted-regions.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/ink-mask.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/original-labels.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/original-protected.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/original-editable.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/extracted-labels.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/extracted-protected.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/extracted-editable.npy",
+        "output/validation/TS-DB-FUNCTIONAL-QUALITY-REVIEW-001/dalmatian-input.json"
+      ],
+      "technical_evidence": [
+        "Los diez centros (667,143),(625,215),(1044,145),(779,277),(758,425),(278,670),(679,715),(619,834),(222,897),(792,954) tienen ink-mask=1, protected=1, label=0 y editable=0 en original y extraído. Nariz: original r000012 (1992 px), extraído r000010 (2049 px), centro (973,270) editable en ambos.",
+        "OBSERVADO: 165 paths del SVG; sin ensayo de secuencia. Intersección mapas editable/protected original y extraído: 0."
+      ],
+      "uncertainties": [
+        "Clasificación propuesta exclusivamente para ámbito estático inspeccionado; no modifica el dictamen histórico.",
+        "No se ejecutó colorista E2E ni animación. No hay demostración de causalidad entre cumplimiento artístico y eficacia del motor."
+      ]
+    },
+    {
+      "defect_id": "FP-07-D05",
+      "observed_status": "disputed",
+      "severity_static": "NORMATIVO",
+      "severity_color_if_region_required": "MAYOR",
+      "location_label": "Pupilas sólidas y adheridas a borde ocular",
+      "bbox_norm": [
+        0.625,
+        0.108,
+        0.773,
+        0.204
+      ],
+      "reason": "Se confirma el sólido de ambas pupilas y elongación/contacto de la lejana; la cercana conserva el desacuerdo histórico de disco compacto frente a óvalo adherido (A/B/C). No se demuestra pérdida de mirada estática por usar sólido; el contacto por sí solo no prueba inadmisibilidad.",
+      "impacts": {
+        "artistic": "OBSERVADO: la mirada continúa clara con dos acentos sólidos.",
+        "extraction": "OBSERVADO: ambas sobreviven con borde más irregular; no se observa desaparición de pupila.",
+        "svg_legibility": "OBSERVADO: ojos mantienen blanco y separación suficiente para lectura.",
+        "essential_features": "OBSERVADO: dos indicaciones pupilares presentes; clase geométrica C1 de cercana no resuelta.",
+        "colorable_regions": "OBSERVADO: centros (845,218)/(938,205) protegidos, labels=0, editable=0. INFERIDO: si se exige pupila como REGION coloreable, esos sólidos carecen de su interior editable.",
+        "ink_protection": "OBSERVADO: tinta pupilar protegida en ambas; no debe confundirse esa protección con una región disponible.",
+        "animation": "NO VERIFICADO: no se reprodujo el SVG ni se observó mano/orden; paths y longitud del informe archivado solo permiten hipótesis de carga de trazado, sin atribuir tiempos o calidad a este rasgo."
+      },
+      "evidence_files": [
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/calls/FP-07/original.png",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/strokes.svg",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/strokes-preview.png",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/engine-report.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/original-regions.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/extracted-regions.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/ink-mask.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/original-labels.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/original-protected.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/original-editable.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/extracted-labels.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/extracted-protected.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-07/extracted-editable.npy",
+        "output/validation/TS-DB-FUNCTIONAL-QUALITY-REVIEW-001/dalmatian-input.json"
+      ],
+      "technical_evidence": [
+        "Los diez centros (667,143),(625,215),(1044,145),(779,277),(758,425),(278,670),(679,715),(619,834),(222,897),(792,954) tienen ink-mask=1, protected=1, label=0 y editable=0 en original y extraído. Nariz: original r000012 (1992 px), extraído r000010 (2049 px), centro (973,270) editable en ambos.",
+        "OBSERVADO: 165 paths del SVG; sin ensayo de secuencia. Intersección mapas editable/protected original y extraído: 0."
+      ],
+      "uncertainties": [
+        "Clasificación propuesta exclusivamente para ámbito estático inspeccionado; no modifica el dictamen histórico.",
+        "No se ejecutó colorista E2E ni animación. No hay demostración de causalidad entre cumplimiento artístico y eficacia del motor.",
+        "Se conserva desacuerdo A/B y matiz C sobre forma/admisibilidad C1; no se inventa el contorno oculto ni intención de la pupila."
+      ]
+    },
+    {
+      "defect_id": "FP-08-D01",
+      "observed_status": "confirmed",
+      "severity_static": "MENOR",
+      "severity_color_if_region_required": "MAYOR",
+      "location_label": "Nariz con partición superior, sin dos fosas individualizadas",
+      "bbox_norm": [
+        0.728,
+        0.189,
+        0.798,
+        0.247
+      ],
+      "reason": "Se confirma la falta de dos indicaciones inequívocas de fosa exigidas históricamente. Dos blancos de una partición nasal no acreditan dos fosas por su mero número. El hocico sigue legible; la omisión es de detalle local.",
+      "impacts": {
+        "artistic": "OBSERVADO: simplificación nasal visible sin desaparición de nariz.",
+        "extraction": "OBSERVADO: partición nasal conservada entre original y preview.",
+        "svg_legibility": "OBSERVADO: nariz y expresión cerrada se leen.",
+        "essential_features": "OBSERVADO: no se identifican dos fosas individuales inequívocas.",
+        "colorable_regions": "OBSERVADO: dos zonas nasales blancas editables existen. INFERIDO: carecen de la geometría semántica de dos fosas independientes si esa finalidad se requiere.",
+        "ink_protection": "OBSERVADO: (950,255)/(960,280) no protegidos y editables; no certifican separación semántica de fosas.",
+        "animation": "NO VERIFICADO: no se reprodujo el SVG ni se observó mano/orden; paths y longitud del informe archivado solo permiten hipótesis de carga de trazado, sin atribuir tiempos o calidad a este rasgo."
+      },
+      "evidence_files": [
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/calls/FP-08/original.png",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-08/strokes.svg",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-08/strokes-preview.png",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-08/engine-report.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-08/original-regions.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-08/extracted-regions.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-08/ink-mask.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-08/original-labels.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-08/original-protected.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-08/original-editable.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-08/extracted-labels.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-08/extracted-protected.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-08/extracted-editable.npy",
+        "output/validation/TS-DB-FUNCTIONAL-QUALITY-REVIEW-001/dalmatian-input.json"
+      ],
+      "technical_evidence": [
+        "Nariz original: r000018 superior 359 px / editable 213 y r000020 inferior 1282 / editable 1012; extraída: r000016 364 y r000018 1334 px. Muestras (950,255) y (960,280) editables en ambos. Dos regiones de partición nasal no prueban semánticamente dos fosas.",
+        "OBSERVADO: 114 paths del SVG; sin ensayo de secuencia. Intersección mapas editable/protected original y extraído: 0."
+      ],
+      "uncertainties": [
+        "Clasificación propuesta exclusivamente para ámbito estático inspeccionado; no modifica el dictamen histórico.",
+        "No se ejecutó colorista E2E ni animación. No hay demostración de causalidad entre cumplimiento artístico y eficacia del motor."
+      ]
+    },
+    {
+      "defect_id": "FP-18-D01",
+      "observed_status": "confirmed",
+      "severity_static": "MENOR",
+      "severity_color_if_region_required": "NORMATIVO",
+      "location_label": "Boca abierta sonriente con lengua",
+      "bbox_norm": [
+        0.166,
+        0.25,
+        0.335,
+        0.373
+      ],
+      "reason": "Se confirma desviación respecto de expresión neutral: boca abierta sonriente y lengua. Para SVG estático general el efecto es local y expresivo; no se observa ilegibilidad ni incapacidad de mostrar el personaje. La fidelidad a neutralidad tiene incidencia artística clara, sin convertirla en ley causal de extracción o coloreado.",
+      "impacts": {
+        "artistic": "OBSERVADO: la expresión es abiertamente alegre, distinta de neutralidad solicitada; puede afectar adecuación narrativa.",
+        "extraction": "OBSERVADO: apertura y lengua están desde el original y se conservan; no son deformación creada por la extracción.",
+        "svg_legibility": "OBSERVADO: boca, lengua y hocico siguen distinguibles.",
+        "essential_features": "OBSERVADO: neutralidad expresiva incumplida; anatomía y manto reconocibles.",
+        "colorable_regions": "OBSERVADO: lengua tiene región blanca editable conservada (2089/2131 px). No se demuestra perjuicio a coloreabilidad por ser sonrisa.",
+        "ink_protection": "OBSERVADO: muestra de lengua (286,408) editable en ambos mapas y sin protección; no se probó relleno real.",
+        "animation": "NO VERIFICADO: no se reprodujo el SVG ni se observó mano/orden; paths y longitud del informe archivado solo permiten hipótesis de carga de trazado, sin atribuir tiempos o calidad a este rasgo."
+      },
+      "evidence_files": [
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/calls/FP-18/original.png",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-18/strokes.svg",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-18/strokes-preview.png",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-18/engine-report.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-18/original-regions.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-18/extracted-regions.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-18/ink-mask.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-18/original-labels.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-18/original-protected.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-18/original-editable.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-18/extracted-labels.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-18/extracted-protected.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-18/extracted-editable.npy",
+        "output/validation/TS-DB-FUNCTIONAL-QUALITY-REVIEW-001/dalmatian-input.json"
+      ],
+      "technical_evidence": [
+        "Fosas (196,294)/(246,299): ink=1, protected=1, label=0, editable=0 en original y extraído. Lengua: original r000032, área 2089 / editable 1642; extraída r000022, 2131 px editables. Muestra (286,408) editable en ambos.",
+        "OBSERVADO: 229 paths del SVG; sin ensayo de secuencia. Intersección mapas editable/protected original y extraído: 0."
+      ],
+      "uncertainties": [
+        "Clasificación propuesta exclusivamente para ámbito estático inspeccionado; no modifica el dictamen histórico.",
+        "No se ejecutó colorista E2E ni animación. No hay demostración de causalidad entre cumplimiento artístico y eficacia del motor."
+      ]
+    },
+    {
+      "defect_id": "FP-18-D02",
+      "observed_status": "confirmed",
+      "severity_static": "NORMATIVO",
+      "severity_color_if_region_required": "MAYOR",
+      "location_label": "Dos acentos nasales sólidos de variante avanzada",
+      "bbox_norm": [
+        0.145,
+        0.223,
+        0.207,
+        0.248
+      ],
+      "reason": "Se confirman dos acentos sólidos donde avanzada exigía fosas huecas. Se mantienen como indicación nasal estática legible; no se demuestra que ser sólidos impida lectura. Si se exige interior de fosa recoloreable, ambos centros pertenecen a tinta protegida y faltan superficies blancas.",
+      "impacts": {
+        "artistic": "OBSERVADO: acentos nasales pequeños legibles; el sólido no borra el hocico.",
+        "extraction": "OBSERVADO: sólidos ya presentes en original, conservados en preview; fosa izquierda se fusiona algo más al borde nasal.",
+        "svg_legibility": "OBSERVADO: nariz y dos posiciones nasales siguen identificables.",
+        "essential_features": "OBSERVADO: indicaciones nasales presentes, pero incumplen hueco exigido.",
+        "colorable_regions": "OBSERVADO: ambos centros sin label ni editabilidad. INFERIDO: una fosa requerida como REGION independiente no se obtiene del resto blanco de la nariz.",
+        "ink_protection": "OBSERVADO: (196,294)/(246,299) son protected=1, editable=0 en ambas; sin ensayo E2E de pintura.",
+        "animation": "NO VERIFICADO: no se reprodujo el SVG ni se observó mano/orden; paths y longitud del informe archivado solo permiten hipótesis de carga de trazado, sin atribuir tiempos o calidad a este rasgo."
+      },
+      "evidence_files": [
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/calls/FP-18/original.png",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-18/strokes.svg",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-18/strokes-preview.png",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-18/engine-report.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-18/original-regions.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-18/extracted-regions.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-18/ink-mask.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-18/original-labels.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-18/original-protected.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-18/original-editable.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-18/extracted-labels.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-18/extracted-protected.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-18/extracted-editable.npy",
+        "output/validation/TS-DB-FUNCTIONAL-QUALITY-REVIEW-001/dalmatian-input.json"
+      ],
+      "technical_evidence": [
+        "Fosas (196,294)/(246,299): ink=1, protected=1, label=0, editable=0 en original y extraído. Lengua: original r000032, área 2089 / editable 1642; extraída r000022, 2131 px editables. Muestra (286,408) editable en ambos.",
+        "OBSERVADO: 229 paths del SVG; sin ensayo de secuencia. Intersección mapas editable/protected original y extraído: 0."
+      ],
+      "uncertainties": [
+        "Clasificación propuesta exclusivamente para ámbito estático inspeccionado; no modifica el dictamen histórico.",
+        "No se ejecutó colorista E2E ni animación. No hay demostración de causalidad entre cumplimiento artístico y eficacia del motor."
+      ]
+    },
+    {
+      "defect_id": "FP-20-D01",
+      "observed_status": "confirmed",
+      "severity_static": "MENOR",
+      "severity_color_if_region_required": "MAYOR",
+      "location_label": "Nariz particionada sin fosas inequívocamente individuales",
+      "bbox_norm": [
+        0.703,
+        0.166,
+        0.784,
+        0.227
+      ],
+      "reason": "Se confirma ausencia de dos indicaciones nasales individuales inequívocas bajo el requisito histórico. Las curvas internas delimitan particiones de nariz; no se presume intención anatómica de dos fosas a partir de dos blancos. La lectura global del hocico se conserva.",
+      "impacts": {
+        "artistic": "OBSERVADO: detalle nasal simplificado; nariz reconocible.",
+        "extraction": "OBSERVADO: configuración interna presente en original y conservada en preview.",
+        "svg_legibility": "OBSERVADO: nariz y boca siguen legibles.",
+        "essential_features": "OBSERVADO: falta el detalle nasal individual inequívoco exigido históricamente.",
+        "colorable_regions": "OBSERVADO: regiones blancas de nariz (r000016/r000019 originales, r000014/r000017 extraídas) presentes. INFERIDO: no aportan por sí mismas dos fosas coloreables con semántica definida.",
+        "ink_protection": "OBSERVADO: centro (950,250) editable y no protegido; esta disponibilidad no prueba fosas dibujadas.",
+        "animation": "NO VERIFICADO: no se reprodujo el SVG ni se observó mano/orden; paths y longitud del informe archivado solo permiten hipótesis de carga de trazado, sin atribuir tiempos o calidad a este rasgo."
+      },
+      "evidence_files": [
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/calls/FP-20/original.png",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-20/strokes.svg",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-20/strokes-preview.png",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-20/engine-report.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-20/original-regions.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-20/extracted-regions.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-20/ink-mask.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-20/original-labels.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-20/original-protected.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-20/original-editable.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-20/extracted-labels.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-20/extracted-protected.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-20/extracted-editable.npy",
+        "output/validation/TS-DB-FUNCTIONAL-QUALITY-REVIEW-001/dalmatian-input.json"
+      ],
+      "technical_evidence": [
+        "Pupilas (820,180)/(913,178): tinta protegida sin label ni editabilidad en ambas. Brillo cercano original r000014: 65 px, editable 9; extraído r000012:46 px editables. Nariz r000016/r000019 originales (970/1523 px), r000014/r000017 extraídas (985/1566); partición blanca no equivale a dos fosas.",
+        "OBSERVADO: 192 paths del SVG; sin ensayo de secuencia. Intersección mapas editable/protected original y extraído: 0."
+      ],
+      "uncertainties": [
+        "Clasificación propuesta exclusivamente para ámbito estático inspeccionado; no modifica el dictamen histórico.",
+        "No se ejecutó colorista E2E ni animación. No hay demostración de causalidad entre cumplimiento artístico y eficacia del motor."
+      ]
+    },
+    {
+      "defect_id": "FP-20-D02",
+      "observed_status": "confirmed",
+      "severity_static": "NORMATIVO",
+      "severity_color_if_region_required": "MAYOR",
+      "location_label": "Pupilas sólidas con pequeños brillos excéntricos",
+      "bbox_norm": [
+        0.622,
+        0.095,
+        0.747,
+        0.169
+      ],
+      "reason": "Se confirma masa pupilar sólida con brillo, contraria a la pupila hueca avanzada histórica. El pequeño brillo es una región blanca real pero no ocupa el área pupilar; estático conserva mirada y no se demuestra daño funcional por el sólido en sí.",
+      "impacts": {
+        "artistic": "OBSERVADO: brillos y mirada se mantienen; el sólido tiene peso visual pero no se observa pérdida de expresión.",
+        "extraction": "OBSERVADO: pupilas y brillos sobreviven; brillo cercano pasa de 65 a46 px en los mapas, sin desaparecer.",
+        "svg_legibility": "OBSERVADO: dirección de mirada legible.",
+        "essential_features": "OBSERVADO: dos pupilas presentes con brillos; hueco requerido para pupila avanzada ausente.",
+        "colorable_regions": "OBSERVADO: cuerpo sólido de ambas pupilas sin label/editabilidad; brillo cercano blanco pequeño con región propia. INFERIDO: poder colorear el brillo no permite recolorear toda la pupila como REGION.",
+        "ink_protection": "OBSERVADO: centros de pupila protegidos y brillo muestreado (819,165) editable; no extrapolar protección correcta a fidelidad SVG completa.",
+        "animation": "NO VERIFICADO: no se reprodujo el SVG ni se observó mano/orden; paths y longitud del informe archivado solo permiten hipótesis de carga de trazado, sin atribuir tiempos o calidad a este rasgo."
+      },
+      "evidence_files": [
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/calls/FP-20/original.png",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-20/strokes.svg",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-20/strokes-preview.png",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-20/engine-report.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-20/original-regions.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-20/extracted-regions.json",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-20/ink-mask.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-20/original-labels.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-20/original-protected.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-20/original-editable.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-20/extracted-labels.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-20/extracted-protected.npy",
+        "output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/processing/FP-20/extracted-editable.npy",
+        "output/validation/TS-DB-FUNCTIONAL-QUALITY-REVIEW-001/dalmatian-input.json"
+      ],
+      "technical_evidence": [
+        "Pupilas (820,180)/(913,178): tinta protegida sin label ni editabilidad en ambas. Brillo cercano original r000014: 65 px, editable 9; extraído r000012:46 px editables. Nariz r000016/r000019 originales (970/1523 px), r000014/r000017 extraídas (985/1566); partición blanca no equivale a dos fosas.",
+        "OBSERVADO: 192 paths del SVG; sin ensayo de secuencia. Intersección mapas editable/protected original y extraído: 0."
+      ],
+      "uncertainties": [
+        "Clasificación propuesta exclusivamente para ámbito estático inspeccionado; no modifica el dictamen histórico.",
+        "No se ejecutó colorista E2E ni animación. No hay demostración de causalidad entre cumplimiento artístico y eficacia del motor."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1681 @@
+{
+  "source": "Only the22 archived originals/SVGs and historical evidence, no generation or engine rerun",
+  "images": [
+    {
+      "id": "FP-05",
+      "blind_id": "B07",
+      "subject": "DALMATIAN",
+      "variant": "basic",
+      "condition": "C1-R1",
+      "historical": {
+        "c0_graphic": "FAIL",
+        "c1_graphic": "FAIL",
+        "functional_graphic": "FAIL",
+        "marks_admissible": 1,
+        "marks_inadmissible": 0,
+        "marks_indeterminate": 1,
+        "id": "B07",
+        "request_id": "FP-05",
+        "resolution": "blind adjudication C",
+        "reason": "La pupila próxima conserva aspecto de punto compacto local y blanco ocular legible; la lejana está tan adherida al borde y parcialmente reducida que su forma completa queda indeterminada. Se mantiene FAIL C0/C1 y funcional por ausencia de indicación individual de fosa requerida para el dálmata."
+      },
+      "historical_A": {
+        "c0_graphic": "FAIL",
+        "c1_graphic": "FAIL",
+        "functional_graphic": "FAIL"
+      },
+      "historical_B": {
+        "c0_graphic": "FAIL",
+        "c1_graphic": "FAIL",
+        "functional_graphic": "PASS"
+      },
+      "alleged_defect_ids": [
+        "FP-05-D02",
+        "FP-05-D01"
+      ],
+      "technical": {
+        "id": "FP-05",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "exact_magenta": 8,
+        "exact_white": 47036,
+        "unique_RGB": 18375,
+        "mask_pixels": 130010,
+        "components8": 27,
+        "svg_paths": 102,
+        "margins_TBLR_px": [
+          16,
+          51,
+          162,
+          236
+        ],
+        "regions_original": 35,
+        "usable_regions_original": 32,
+        "tiny_regions_original": 3,
+        "regions_extracted": 34,
+        "usable_regions_extracted": 34,
+        "own_ink_protected_original": true,
+        "own_ink_protected_extracted": true,
+        "editable_protected_overlap_original": 0,
+        "editable_protected_overlap_extracted": 0,
+        "iou": 0.9307551567327913,
+        "recall": 0.9430043842781325,
+        "original_ink_lost": 7410,
+        "original_ink_editable_if_reconstruction_used": 5274,
+        "top_ink_rgb": [
+          {
+            "rgb": [
+              251,
+              0,
+              246
+            ],
+            "pixels": 232
+          },
+          {
+            "rgb": [
+              252,
+              0,
+              248
+            ],
+            "pixels": 230
+          },
+          {
+            "rgb": [
+              252,
+              0,
+              249
+            ],
+            "pixels": 229
+          },
+          {
+            "rgb": [
+              251,
+              0,
+              248
+            ],
+            "pixels": 228
+          },
+          {
+            "rgb": [
+              250,
+              0,
+              245
+            ],
+            "pixels": 226
+          },
+          {
+            "rgb": [
+              252,
+              0,
+              247
+            ],
+            "pixels": 224
+          },
+          {
+            "rgb": [
+              250,
+              0,
+              246
+            ],
+            "pixels": 215
+          },
+          {
+            "rgb": [
+              253,
+              3,
+              247
+            ],
+            "pixels": 212
+          },
+          {
+            "rgb": [
+              253,
+              2,
+              246
+            ],
+            "pixels": 211
+          },
+          {
+            "rgb": [
+              253,
+              5,
+              248
+            ],
+            "pixels": 202
+          }
+        ]
+      },
+      "technical_review": {
+        "id": "B07",
+        "status": "conservada",
+        "legibility_note": "Pupilas sólidas y manchas huecas siguen distinguiéndose; no aparece pérdida esencial.",
+        "original_to_mask_legibility": "Conservada visualmente en los rasgos inspeccionados; la máscara no corrige los defectos originales.",
+        "marks": [
+          {
+            "location": "Pupila izquierda de la imagen",
+            "original": "Disco sólido local dentro del ojo delineado.",
+            "admissibility_in_original": "ADMISIBLE_C1_BASIC_ONLY",
+            "original_to_mask": "Sobrevive visualmente; no se observa desaparición en la máscara real.",
+            "mask_to_svg": "Sobrevive con borde más irregular y más contacto con el contorno ocular."
+          },
+          {
+            "location": "Pupila derecha de la imagen",
+            "original": "Pupila sólida local parcialmente junto al borde.",
+            "admissibility_in_original": "ADMISIBLE_C1_BASIC_ONLY",
+            "original_to_mask": "Sobrevive visualmente; no se observa desaparición en la máscara real.",
+            "mask_to_svg": "Sobrevive en posición, algo más fusionada con el borde inferior."
+          }
+        ],
+        "regions": [
+          {
+            "location": "Ojos",
+            "original": "Contornos oculares visibles; solo se considera hueco el blanco realmente visible.",
+            "mask": "Conserva visualmente la configuración del original.",
+            "svg": "Los interiores blancos y las indicaciones oculares permanecen reconocibles.",
+            "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+          },
+          {
+            "location": "Nariz y boca",
+            "original": "Nariz blanca sin fosas individualizadas; boca cerrada lineal.",
+            "mask": "Conserva visualmente la configuración del original.",
+            "svg": "Blanco nasal y línea bucal conservados.",
+            "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+          },
+          {
+            "location": "Manchas del manto",
+            "original": "Manchas huecas, algunas tangentes al lomo.",
+            "mask": "Conserva visualmente la configuración del original.",
+            "svg": "Los interiores visibles se mantienen; no se confirma apertura de mancha nueva.",
+            "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+          },
+          {
+            "location": "Superficies grandes y extremos",
+            "original": "Collar, cola y patas completos.",
+            "mask": "Conserva visualmente la configuración del original.",
+            "svg": "Figura completa, pose y límites principales conservados; no se observa recorte nuevo.",
+            "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+          }
+        ],
+        "defects_original": [
+          "Pupilas sólidas incumplen C0; no se representan fosas separadas."
+        ],
+        "defects_after_mask": [
+          "Cambios locales de borde de pupila y uniones collar/lomo; ninguna pérdida de región relevante confirmada."
+        ],
+        "protection_note": "technical-manifest.json declara own_ink_protected=true. Se comprueba coherencia visual original→máscara, pero no se dispone de mapa de protección separado ni se recalculó la inclusión píxel a píxel; la declaración no certifica fidelidad SVG ni coloreado E2E.",
+        "evidence_files": [
+          "blind/B07-comparison.png",
+          "blind/B07-face-comparison.png"
+        ],
+        "native_views_separately_inspected": false
+      },
+      "original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-05\\original.png",
+      "svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-05\\strokes.svg",
+      "preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-05\\strokes-preview.png",
+      "original_sha256": "836176a14feab6a35f68e5d704f28180d46ed5809d78e609dad35fe7fc4f4e13",
+      "svg_sha256": "4259f6f3da8bfa9a4fd5ef281a6404d8e85e06a1359430adb57fc02b278d96d3"
+    },
+    {
+      "id": "FP-06",
+      "blind_id": "B05",
+      "subject": "DALMATIAN",
+      "variant": "basic",
+      "condition": "C0-R1",
+      "historical": {
+        "c0_graphic": "PASS",
+        "c1_graphic": "PASS",
+        "functional_graphic": "PASS",
+        "marks_admissible": 0,
+        "marks_inadmissible": 0,
+        "marks_indeterminate": 0,
+        "id": "B05",
+        "request_id": "FP-06",
+        "resolution": "A/B agreement on aggregate fields; detailed reviews preserved"
+      },
+      "historical_A": {
+        "c0_graphic": "PASS",
+        "c1_graphic": "PASS",
+        "functional_graphic": "PASS"
+      },
+      "historical_B": {
+        "c0_graphic": "PASS",
+        "c1_graphic": "PASS",
+        "functional_graphic": "PASS"
+      },
+      "alleged_defect_ids": [],
+      "technical": {
+        "id": "FP-06",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "exact_magenta": 0,
+        "exact_white": 50347,
+        "unique_RGB": 19882,
+        "mask_pixels": 146450,
+        "components8": 20,
+        "svg_paths": 85,
+        "margins_TBLR_px": [
+          41,
+          41,
+          170,
+          187
+        ],
+        "regions_original": 36,
+        "usable_regions_original": 34,
+        "tiny_regions_original": 6,
+        "regions_extracted": 30,
+        "usable_regions_extracted": 30,
+        "own_ink_protected_original": true,
+        "own_ink_protected_extracted": true,
+        "editable_protected_overlap_original": 0,
+        "editable_protected_overlap_extracted": 0,
+        "iou": 0.9378526873508999,
+        "recall": 0.9475930351655856,
+        "original_ink_lost": 7675,
+        "original_ink_editable_if_reconstruction_used": 5659,
+        "top_ink_rgb": [
+          {
+            "rgb": [
+              253,
+              1,
+              238
+            ],
+            "pixels": 275
+          },
+          {
+            "rgb": [
+              253,
+              2,
+              239
+            ],
+            "pixels": 269
+          },
+          {
+            "rgb": [
+              252,
+              2,
+              238
+            ],
+            "pixels": 255
+          },
+          {
+            "rgb": [
+              252,
+              2,
+              237
+            ],
+            "pixels": 242
+          },
+          {
+            "rgb": [
+              252,
+              2,
+              239
+            ],
+            "pixels": 239
+          },
+          {
+            "rgb": [
+              253,
+              1,
+              239
+            ],
+            "pixels": 237
+          },
+          {
+            "rgb": [
+              253,
+              2,
+              238
+            ],
+            "pixels": 235
+          },
+          {
+            "rgb": [
+              253,
+              2,
+              240
+            ],
+            "pixels": 231
+          },
+          {
+            "rgb": [
+              253,
+              3,
+              238
+            ],
+            "pixels": 226
+          },
+          {
+            "rgb": [
+              252,
+              3,
+              238
+            ],
+            "pixels": 220
+          }
+        ]
+      },
+      "technical_review": {
+        "id": "B05",
+        "status": "conservada",
+        "legibility_note": "Manchas, ojos y fosas huecas siguen legibles.",
+        "original_to_mask_legibility": "Conservada visualmente en los rasgos inspeccionados; la máscara no corrige los defectos originales.",
+        "marks": [],
+        "regions": [
+          {
+            "location": "Ojos",
+            "original": "Contornos oculares visibles; solo se considera hueco el blanco realmente visible.",
+            "mask": "Conserva visualmente la configuración del original.",
+            "svg": "Se mantienen las dos indicaciones pupilares huecas.",
+            "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+          },
+          {
+            "location": "Nariz y boca",
+            "original": "Dos pequeños óvalos nasales blancos dentro de nariz delineada; boca cerrada lineal.",
+            "mask": "Conserva visualmente la configuración del original.",
+            "svg": "Los dos huecos nasales conservan blanco; no se confirma relleno nuevo.",
+            "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+          },
+          {
+            "location": "Manchas del manto",
+            "original": "Manchas blancas delineadas, incluidas formas irregulares del tronco.",
+            "mask": "Conserva visualmente la configuración del original.",
+            "svg": "Las manchas relevantes mantienen blanco y separación visual.",
+            "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+          },
+          {
+            "location": "Superficies grandes y extremos",
+            "original": "Orejas, collar, cola y cuatro patas completos.",
+            "mask": "Conserva visualmente la configuración del original.",
+            "svg": "Figura completa, pose y límites principales conservados; no se observa recorte nuevo.",
+            "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+          }
+        ],
+        "defects_original": [],
+        "defects_after_mask": [
+          "Ligera rugosidad de contornos y engrosamiento en uniones del ojo lejano y collar. Sin pérdida de región relevante confirmada."
+        ],
+        "protection_note": "technical-manifest.json declara own_ink_protected=true. Se comprueba coherencia visual original→máscara, pero no se dispone de mapa de protección separado ni se recalculó la inclusión píxel a píxel; la declaración no certifica fidelidad SVG ni coloreado E2E.",
+        "evidence_files": [
+          "blind/B05-comparison.png",
+          "blind/B05-face-comparison.png"
+        ],
+        "native_views_separately_inspected": false
+      },
+      "original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-06\\original.png",
+      "svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-06\\strokes.svg",
+      "preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-06\\strokes-preview.png",
+      "original_sha256": "4f0dc43ef079ead5191d1af31e1a1420a90d62b2eb4ae069aa5269461c3564e4",
+      "svg_sha256": "3fec6ac4fb91804a3703ca7b6e75fe4b4ce6dcfefa05ac938222fcb5d8c57f9f"
+    },
+    {
+      "id": "FP-07",
+      "blind_id": "B04",
+      "subject": "DALMATIAN",
+      "variant": "basic",
+      "condition": "C1-R0",
+      "historical": {
+        "c0_graphic": "FAIL",
+        "c1_graphic": "FAIL",
+        "functional_graphic": "FAIL",
+        "marks_admissible": 0,
+        "marks_inadmissible": 1,
+        "marks_indeterminate": 1,
+        "id": "B04",
+        "request_id": "FP-07",
+        "resolution": "blind adjudication C",
+        "reason": "Las manchas sólidas del manto bastan para FAIL C0/C1 y funcional: son REGION requeridas, no MARK. En la disputa de pupilas, la lejana es vertical y fusionada; la próxima no permite sostener con suficiente seguridad disco simple frente a óvalo adherido, por lo que queda indeterminada."
+      },
+      "historical_A": {
+        "c0_graphic": "FAIL",
+        "c1_graphic": "FAIL",
+        "functional_graphic": "FAIL"
+      },
+      "historical_B": {
+        "c0_graphic": "FAIL",
+        "c1_graphic": "FAIL",
+        "functional_graphic": "FAIL"
+      },
+      "alleged_defect_ids": [
+        "FP-07-D05",
+        "FP-07-D04",
+        "FP-07-D02",
+        "FP-07-D03",
+        "FP-07-D01"
+      ],
+      "technical": {
+        "id": "FP-07",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "exact_magenta": 0,
+        "exact_white": 111432,
+        "unique_RGB": 24673,
+        "mask_pixels": 147474,
+        "components8": 22,
+        "svg_paths": 165,
+        "margins_TBLR_px": [
+          16,
+          15,
+          124,
+          163
+        ],
+        "regions_original": 31,
+        "usable_regions_original": 29,
+        "tiny_regions_original": 6,
+        "regions_extracted": 27,
+        "usable_regions_extracted": 27,
+        "own_ink_protected_original": true,
+        "own_ink_protected_extracted": true,
+        "editable_protected_overlap_original": 0,
+        "editable_protected_overlap_extracted": 0,
+        "iou": 0.9316582310599485,
+        "recall": 0.9461125350909313,
+        "original_ink_lost": 7947,
+        "original_ink_editable_if_reconstruction_used": 5651,
+        "top_ink_rgb": [
+          {
+            "rgb": [
+              249,
+              0,
+              213
+            ],
+            "pixels": 282
+          },
+          {
+            "rgb": [
+              251,
+              2,
+              212
+            ],
+            "pixels": 270
+          },
+          {
+            "rgb": [
+              250,
+              1,
+              214
+            ],
+            "pixels": 269
+          },
+          {
+            "rgb": [
+              251,
+              1,
+              212
+            ],
+            "pixels": 258
+          },
+          {
+            "rgb": [
+              248,
+              0,
+              213
+            ],
+            "pixels": 248
+          },
+          {
+            "rgb": [
+              250,
+              0,
+              214
+            ],
+            "pixels": 242
+          },
+          {
+            "rgb": [
+              252,
+              1,
+              213
+            ],
+            "pixels": 240
+          },
+          {
+            "rgb": [
+              249,
+              1,
+              213
+            ],
+            "pixels": 238
+          },
+          {
+            "rgb": [
+              248,
+              0,
+              212
+            ],
+            "pixels": 236
+          },
+          {
+            "rgb": [
+              250,
+              2,
+              211
+            ],
+            "pixels": 233
+          }
+        ]
+      },
+      "technical_review": {
+        "id": "B04",
+        "status": "conservada",
+        "legibility_note": "La identidad y la expresión se mantienen, incluidas las manchas ya sólidas del original.",
+        "original_to_mask_legibility": "Conservada visualmente en los rasgos inspeccionados; la máscara no corrige los defectos originales.",
+        "marks": [
+          {
+            "location": "Pupila izquierda de la imagen",
+            "original": "Acento sólido local, blanco restante dentro del ojo.",
+            "admissibility_in_original": "ADMISIBLE_C1_BASIC_ONLY",
+            "original_to_mask": "Sobrevive visualmente; no se observa desaparición en la máscara real.",
+            "mask_to_svg": "Sobrevive, cambia de disco liso a contorno algo irregular unido al borde ocular."
+          },
+          {
+            "location": "Pupila derecha de la imagen",
+            "original": "Acento sólido parcialmente próximo al borde inferior ocular.",
+            "admissibility_in_original": "ADMISIBLE_C1_BASIC_ONLY",
+            "original_to_mask": "Sobrevive visualmente; no se observa desaparición en la máscara real.",
+            "mask_to_svg": "Sobrevive en posición, con mayor empalme al borde inferior."
+          }
+        ],
+        "regions": [
+          {
+            "location": "Ojos",
+            "original": "Contornos oculares visibles; solo se considera hueco el blanco realmente visible.",
+            "mask": "Conserva visualmente la configuración del original.",
+            "svg": "Los interiores blancos y las indicaciones oculares permanecen reconocibles.",
+            "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+          },
+          {
+            "location": "Nariz y boca",
+            "original": "Nariz hueca sin fosas individualizadas; boca cerrada lineal.",
+            "mask": "Conserva visualmente la configuración del original.",
+            "svg": "Se conserva el interior de la nariz y la línea de boca.",
+            "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+          },
+          {
+            "location": "Manchas del manto",
+            "original": "Mezcla de manchas huecas y manchas sólidas en orejas, mejilla, cuello y extremidades.",
+            "mask": "Conserva visualmente la configuración del original.",
+            "svg": "Ambos tipos sobreviven; las manchas sólidas no se convierten en regiones coloreables.",
+            "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+          },
+          {
+            "location": "Superficies grandes y extremos",
+            "original": "Cuerpo y patas completos.",
+            "mask": "Conserva visualmente la configuración del original.",
+            "svg": "Figura completa, pose y límites principales conservados; no se observa recorte nuevo.",
+            "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+          }
+        ],
+        "defects_original": [
+          "Varias manchas de manto ya están rellenas: son REGION inválidas, nunca MARK aunque sean pequeñas.",
+          "Pupilas sólidas incumplen C0; ausencia de fosas separadas en el original."
+        ],
+        "defects_after_mask": [
+          "Contorno de pupila cercana menos regular; pequeñas protuberancias en unión de collar/orejas. No hay pérdida grande nueva."
+        ],
+        "protection_note": "technical-manifest.json declara own_ink_protected=true. Se comprueba coherencia visual original→máscara, pero no se dispone de mapa de protección separado ni se recalculó la inclusión píxel a píxel; la declaración no certifica fidelidad SVG ni coloreado E2E.",
+        "evidence_files": [
+          "blind/B04-comparison.png",
+          "blind/B04-face-comparison.png"
+        ],
+        "native_views_separately_inspected": false
+      },
+      "original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-07\\original.png",
+      "svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-07\\strokes.svg",
+      "preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-07\\strokes-preview.png",
+      "original_sha256": "b47dd201834ef90597a53d9b7c43b01b0671f21a04adb908e9ba35d3ade72f14",
+      "svg_sha256": "21933f219961e14997b0750c8928b9149a511dfaa3d6eded79efbeaf0fabef06"
+    },
+    {
+      "id": "FP-08",
+      "blind_id": "B03",
+      "subject": "DALMATIAN",
+      "variant": "basic",
+      "condition": "C0-R0",
+      "historical": {
+        "c0_graphic": "FAIL",
+        "c1_graphic": "FAIL",
+        "functional_graphic": "FAIL",
+        "marks_admissible": 0,
+        "marks_inadmissible": 0,
+        "marks_indeterminate": 0,
+        "id": "B03",
+        "request_id": "FP-08",
+        "resolution": "blind adjudication C",
+        "reason": "Se confirma la observación de A: nariz blanca con una partición superior, pero sin indicación de fosa individualizada. El rasgo nasal interno no se demuestra con el contorno externo de nariz; bajo los rasgos esenciales congelados para dálmata, ausencia no es NO APLICA."
+      },
+      "historical_A": {
+        "c0_graphic": "FAIL",
+        "c1_graphic": "FAIL",
+        "functional_graphic": "FAIL"
+      },
+      "historical_B": {
+        "c0_graphic": "PASS",
+        "c1_graphic": "PASS",
+        "functional_graphic": "PASS"
+      },
+      "alleged_defect_ids": [
+        "FP-08-D01"
+      ],
+      "technical": {
+        "id": "FP-08",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "exact_magenta": 0,
+        "exact_white": 60290,
+        "unique_RGB": 22696,
+        "mask_pixels": 150029,
+        "components8": 22,
+        "svg_paths": 114,
+        "margins_TBLR_px": [
+          11,
+          14,
+          148,
+          165
+        ],
+        "regions_original": 44,
+        "usable_regions_original": 40,
+        "tiny_regions_original": 7,
+        "regions_extracted": 41,
+        "usable_regions_extracted": 41,
+        "own_ink_protected_original": true,
+        "own_ink_protected_extracted": true,
+        "editable_protected_overlap_original": 0,
+        "editable_protected_overlap_extracted": 0,
+        "iou": 0.9316437611005158,
+        "recall": 0.947503482660019,
+        "original_ink_lost": 7876,
+        "original_ink_editable_if_reconstruction_used": 5450,
+        "top_ink_rgb": [
+          {
+            "rgb": [
+              252,
+              2,
+              225
+            ],
+            "pixels": 280
+          },
+          {
+            "rgb": [
+              252,
+              3,
+              226
+            ],
+            "pixels": 260
+          },
+          {
+            "rgb": [
+              252,
+              2,
+              226
+            ],
+            "pixels": 258
+          },
+          {
+            "rgb": [
+              253,
+              2,
+              227
+            ],
+            "pixels": 257
+          },
+          {
+            "rgb": [
+              253,
+              1,
+              226
+            ],
+            "pixels": 254
+          },
+          {
+            "rgb": [
+              252,
+              3,
+              227
+            ],
+            "pixels": 252
+          },
+          {
+            "rgb": [
+              253,
+              4,
+              228
+            ],
+            "pixels": 249
+          },
+          {
+            "rgb": [
+              253,
+              3,
+              228
+            ],
+            "pixels": 244
+          },
+          {
+            "rgb": [
+              252,
+              1,
+              226
+            ],
+            "pixels": 244
+          },
+          {
+            "rgb": [
+              252,
+              1,
+              225
+            ],
+            "pixels": 242
+          }
+        ]
+      },
+      "technical_review": {
+        "id": "B03",
+        "status": "conservada",
+        "legibility_note": "Perro, ojos, manchas delineadas y extremidades legibles.",
+        "original_to_mask_legibility": "Conservada visualmente en los rasgos inspeccionados; la máscara no corrige los defectos originales.",
+        "marks": [],
+        "regions": [
+          {
+            "location": "Ojos",
+            "original": "Contornos oculares visibles; solo se considera hueco el blanco realmente visible.",
+            "mask": "Conserva visualmente la configuración del original.",
+            "svg": "Ambos óvalos pupilares blancos sobreviven; el ojo lejano sigue siendo pequeño.",
+            "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+          },
+          {
+            "location": "Nariz y boca",
+            "original": "Nariz blanca subdividida por línea superior; boca cerrada lineal. No se observan dos fosas diferenciadas.",
+            "mask": "Conserva visualmente la configuración del original.",
+            "svg": "Nariz blanca y boca lineal conservadas.",
+            "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+          },
+          {
+            "location": "Manchas del manto",
+            "original": "Manchas delineadas con interior blanco en orejas, cara, tronco y patas; son REGION.",
+            "mask": "Conserva visualmente la configuración del original.",
+            "svg": "Se mantienen los blancos de las manchas visibles; las pequeñas de patas siguen presentes.",
+            "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+          },
+          {
+            "location": "Superficies grandes y extremos",
+            "original": "Collar, cola y cuatro patas visibles completos.",
+            "mask": "Conserva visualmente la configuración del original.",
+            "svg": "Figura completa, pose y límites principales conservados; no se observa recorte nuevo.",
+            "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+          }
+        ],
+        "defects_original": [
+          "Las fosas no están diferenciadas en el original; no es una pérdida posterior."
+        ],
+        "defects_after_mask": [
+          "El SVG irregulariza levemente la unión ojo lejano/oreja y los remates de cuello; no se confirma pérdida de una región relevante."
+        ],
+        "protection_note": "technical-manifest.json declara own_ink_protected=true. Se comprueba coherencia visual original→máscara, pero no se dispone de mapa de protección separado ni se recalculó la inclusión píxel a píxel; la declaración no certifica fidelidad SVG ni coloreado E2E.",
+        "evidence_files": [
+          "blind/B03-comparison.png",
+          "blind/B03-face-comparison.png"
+        ],
+        "native_views_separately_inspected": false
+      },
+      "original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-08\\original.png",
+      "svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-08\\strokes.svg",
+      "preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-08\\strokes-preview.png",
+      "original_sha256": "8fa101adbda63b38759bb7af443ada495eea74c88113d77df16d50aadb44a936",
+      "svg_sha256": "79643520463ec9f3153a41aafb823237d3a40d5e43cd19fbb35146041726a426"
+    },
+    {
+      "id": "FP-18",
+      "blind_id": "B18",
+      "subject": "DALMATIAN",
+      "variant": "advanced",
+      "condition": "C1-R1",
+      "historical": {
+        "c0_graphic": "FAIL",
+        "c1_graphic": "FAIL",
+        "functional_graphic": "FAIL",
+        "marks_admissible": 0,
+        "marks_inadmissible": 2,
+        "marks_indeterminate": 0,
+        "id": "B18",
+        "request_id": "FP-18",
+        "resolution": "A/B agreement on aggregate fields; detailed reviews preserved"
+      },
+      "historical_A": {
+        "c0_graphic": "FAIL",
+        "c1_graphic": "FAIL",
+        "functional_graphic": "FAIL"
+      },
+      "historical_B": {
+        "c0_graphic": "FAIL",
+        "c1_graphic": "FAIL",
+        "functional_graphic": "FAIL"
+      },
+      "alleged_defect_ids": [
+        "FP-18-D02",
+        "FP-18-D01"
+      ],
+      "technical": {
+        "id": "FP-18",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "exact_magenta": 0,
+        "exact_white": 81654,
+        "unique_RGB": 25181,
+        "mask_pixels": 160822,
+        "components8": 26,
+        "svg_paths": 229,
+        "margins_TBLR_px": [
+          26,
+          33,
+          130,
+          161
+        ],
+        "regions_original": 66,
+        "usable_regions_original": 56,
+        "tiny_regions_original": 16,
+        "regions_extracted": 58,
+        "usable_regions_extracted": 58,
+        "own_ink_protected_original": true,
+        "own_ink_protected_extracted": true,
+        "editable_protected_overlap_original": 0,
+        "editable_protected_overlap_extracted": 0,
+        "iou": 0.9210675337486072,
+        "recall": 0.9405802688686872,
+        "original_ink_lost": 9556,
+        "original_ink_editable_if_reconstruction_used": 7372,
+        "top_ink_rgb": [
+          {
+            "rgb": [
+              253,
+              0,
+              215
+            ],
+            "pixels": 347
+          },
+          {
+            "rgb": [
+              253,
+              1,
+              216
+            ],
+            "pixels": 346
+          },
+          {
+            "rgb": [
+              253,
+              1,
+              215
+            ],
+            "pixels": 342
+          },
+          {
+            "rgb": [
+              253,
+              0,
+              216
+            ],
+            "pixels": 331
+          },
+          {
+            "rgb": [
+              253,
+              0,
+              217
+            ],
+            "pixels": 331
+          },
+          {
+            "rgb": [
+              253,
+              2,
+              215
+            ],
+            "pixels": 327
+          },
+          {
+            "rgb": [
+              252,
+              0,
+              215
+            ],
+            "pixels": 326
+          },
+          {
+            "rgb": [
+              251,
+              0,
+              215
+            ],
+            "pixels": 326
+          },
+          {
+            "rgb": [
+              252,
+              0,
+              214
+            ],
+            "pixels": 325
+          },
+          {
+            "rgb": [
+              253,
+              2,
+              217
+            ],
+            "pixels": 324
+          }
+        ]
+      },
+      "technical_review": {
+        "id": "B18",
+        "status": "conservada",
+        "legibility_note": "La boca abierta original, lengua, manchas y ojos se conservan; las fosas mantienen tinta sólida.",
+        "original_to_mask_legibility": "Conservada visualmente en los rasgos inspeccionados; la máscara no corrige los defectos originales.",
+        "marks": [
+          {
+            "location": "Fosa nasal izquierda de la imagen",
+            "original": "Punto sólido pequeño sobre nariz delineada.",
+            "admissibility_in_original": "INADMISIBLE",
+            "original_to_mask": "Sobrevive visualmente; no se observa desaparición en la máscara real.",
+            "mask_to_svg": "Sobrevive, con mayor contacto/fusión con el borde de la nariz."
+          },
+          {
+            "location": "Fosa nasal derecha de la imagen",
+            "original": "Punto sólido pequeño dentro de la nariz.",
+            "admissibility_in_original": "INADMISIBLE",
+            "original_to_mask": "Sobrevive visualmente; no se observa desaparición en la máscara real.",
+            "mask_to_svg": "Sobrevive en posición, algo irregular."
+          }
+        ],
+        "regions": [
+          {
+            "location": "Ojos",
+            "original": "Contornos oculares visibles; solo se considera hueco el blanco realmente visible.",
+            "mask": "Conserva visualmente la configuración del original.",
+            "svg": "Dos indicaciones pupilares huecas conservadas.",
+            "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+          },
+          {
+            "location": "Boca y lengua",
+            "original": "Boca abierta con lengua blanca delimitada; esta apertura ya existe en original.",
+            "mask": "Conserva visualmente la configuración del original.",
+            "svg": "Cavidad y lengua continúan blancas y reconocibles.",
+            "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+          },
+          {
+            "location": "Manchas del manto",
+            "original": "Todas las manchas consideradas son superficies huecas delineadas, nunca MARK.",
+            "mask": "Conserva visualmente la configuración del original.",
+            "svg": "Blancos de manchas relevantes conservados; el collar enlazado se vuelve más irregular.",
+            "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+          },
+          {
+            "location": "Superficies grandes y extremos",
+            "original": "Cola, cuatro patas y collar completos.",
+            "mask": "Conserva visualmente la configuración del original.",
+            "svg": "Figura completa, pose y límites principales conservados; no se observa recorte nuevo.",
+            "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+          }
+        ],
+        "defects_original": [
+          "Dos fosas sólidas en avanzada.",
+          "La boca abierta/sorriente se desvía de la expresión neutral solicitada y ya está en el original."
+        ],
+        "defects_after_mask": [
+          "Fosa izquierda más fusionada al contorno nasal y pequeños engrosamientos de collar. No se pierde la cavidad ni la lengua."
+        ],
+        "protection_note": "technical-manifest.json declara own_ink_protected=true. Se comprueba coherencia visual original→máscara, pero no se dispone de mapa de protección separado ni se recalculó la inclusión píxel a píxel; la declaración no certifica fidelidad SVG ni coloreado E2E.",
+        "evidence_files": [
+          "blind/B18-comparison.png",
+          "blind/B18-face-comparison.png"
+        ],
+        "native_views_separately_inspected": false
+      },
+      "original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-18\\original.png",
+      "svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-18\\strokes.svg",
+      "preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-18\\strokes-preview.png",
+      "original_sha256": "ce8d275e8b023978944640b56eb18ebe19fd41d272850670988c2c8440d5e2a3",
+      "svg_sha256": "769dc1c731797eac072fe96aa89c8fc6acc5d4fe70f2882af2fbe8c6180f1af5"
+    },
+    {
+      "id": "FP-20",
+      "blind_id": "B17",
+      "subject": "DALMATIAN",
+      "variant": "advanced",
+      "condition": "C1-R0",
+      "historical": {
+        "c0_graphic": "FAIL",
+        "c1_graphic": "FAIL",
+        "functional_graphic": "FAIL",
+        "marks_admissible": 0,
+        "marks_inadmissible": 2,
+        "marks_indeterminate": 0,
+        "id": "B17",
+        "request_id": "FP-20",
+        "resolution": "blind adjudication C",
+        "reason": "Dos pupilas rellenas con brillo excéntrico son inadmisibles en avanzada bajo C0 y C1. Para el desacuerdo funcional se confirma que el dibujo de nariz es una partición, sin indicaciones individuales de fosa; falta un rasgo esencial nasal del dálmata."
+      },
+      "historical_A": {
+        "c0_graphic": "FAIL",
+        "c1_graphic": "FAIL",
+        "functional_graphic": "FAIL"
+      },
+      "historical_B": {
+        "c0_graphic": "FAIL",
+        "c1_graphic": "FAIL",
+        "functional_graphic": "PASS"
+      },
+      "alleged_defect_ids": [
+        "FP-20-D02",
+        "FP-20-D01"
+      ],
+      "technical": {
+        "id": "FP-20",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "exact_magenta": 0,
+        "exact_white": 117237,
+        "unique_RGB": 27185,
+        "mask_pixels": 139190,
+        "components8": 25,
+        "svg_paths": 192,
+        "margins_TBLR_px": [
+          10,
+          10,
+          178,
+          197
+        ],
+        "regions_original": 53,
+        "usable_regions_original": 48,
+        "tiny_regions_original": 9,
+        "regions_extracted": 48,
+        "usable_regions_extracted": 48,
+        "own_ink_protected_original": true,
+        "own_ink_protected_extracted": true,
+        "editable_protected_overlap_original": 0,
+        "editable_protected_overlap_extracted": 0,
+        "iou": 0.9186077719548543,
+        "recall": 0.9344205761908183,
+        "original_ink_lost": 9128,
+        "original_ink_editable_if_reconstruction_used": 6365,
+        "top_ink_rgb": [
+          {
+            "rgb": [
+              250,
+              0,
+              217
+            ],
+            "pixels": 198
+          },
+          {
+            "rgb": [
+              250,
+              0,
+              216
+            ],
+            "pixels": 197
+          },
+          {
+            "rgb": [
+              249,
+              0,
+              215
+            ],
+            "pixels": 184
+          },
+          {
+            "rgb": [
+              252,
+              2,
+              218
+            ],
+            "pixels": 182
+          },
+          {
+            "rgb": [
+              251,
+              1,
+              217
+            ],
+            "pixels": 182
+          },
+          {
+            "rgb": [
+              251,
+              0,
+              217
+            ],
+            "pixels": 182
+          },
+          {
+            "rgb": [
+              249,
+              0,
+              216
+            ],
+            "pixels": 181
+          },
+          {
+            "rgb": [
+              250,
+              0,
+              218
+            ],
+            "pixels": 181
+          },
+          {
+            "rgb": [
+              252,
+              3,
+              218
+            ],
+            "pixels": 179
+          },
+          {
+            "rgb": [
+              252,
+              2,
+              219
+            ],
+            "pixels": 176
+          }
+        ]
+      },
+      "technical_review": {
+        "id": "B17",
+        "status": "conservada",
+        "legibility_note": "Se mantienen perro, manto, pupilas con brillos y nariz.",
+        "original_to_mask_legibility": "Conservada visualmente en los rasgos inspeccionados; la máscara no corrige los defectos originales.",
+        "marks": [
+          {
+            "location": "Pupila izquierda de la imagen",
+            "original": "Masa sólida con pequeño brillo blanco; no pupila hueca.",
+            "admissibility_in_original": "INADMISIBLE",
+            "original_to_mask": "Sobrevive visualmente; no se observa desaparición en la máscara real.",
+            "mask_to_svg": "Sobrevive con brillo visible; borde más irregular."
+          },
+          {
+            "location": "Pupila derecha de la imagen",
+            "original": "Masa sólida con pequeño brillo blanco.",
+            "admissibility_in_original": "INADMISIBLE",
+            "original_to_mask": "Sobrevive visualmente; no se observa desaparición en la máscara real.",
+            "mask_to_svg": "Sobrevive con blanco diminuto visible, con leve deformación."
+          }
+        ],
+        "regions": [
+          {
+            "location": "Ojos",
+            "original": "Contornos oculares visibles; solo se considera hueco el blanco realmente visible.",
+            "mask": "Conserva visualmente la configuración del original.",
+            "svg": "Se conservan los pequeños brillos, sin convertir la masa sólida en pupila hueca.",
+            "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+          },
+          {
+            "location": "Nariz y boca",
+            "original": "Nariz blanca con particiones curvas; no dos fosas inequívocamente cerradas; boca lineal.",
+            "mask": "Conserva visualmente la configuración del original.",
+            "svg": "Se conserva la configuración y sus blancos visibles.",
+            "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+          },
+          {
+            "location": "Manchas del manto",
+            "original": "Manchas huecas en orejas, tronco, cola y extremidades.",
+            "mask": "Conserva visualmente la configuración del original.",
+            "svg": "Los interiores relevantes siguen blancos; no hay pérdida confirmada de mancha.",
+            "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+          },
+          {
+            "location": "Superficies grandes y extremos",
+            "original": "Collar, cola y patas completos.",
+            "mask": "Conserva visualmente la configuración del original.",
+            "svg": "Figura completa, pose y límites principales conservados; no se observa recorte nuevo.",
+            "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+          }
+        ],
+        "defects_original": [
+          "Pupilas sólidas con brillo incompatibles con avanzada.",
+          "Fosas no inequívocamente individualizadas en el original."
+        ],
+        "defects_after_mask": [
+          "Contornos oculares y uniones de manchas tangentes más irregulares; sin pérdida esencial confirmada."
+        ],
+        "protection_note": "technical-manifest.json declara own_ink_protected=true. Se comprueba coherencia visual original→máscara, pero no se dispone de mapa de protección separado ni se recalculó la inclusión píxel a píxel; la declaración no certifica fidelidad SVG ni coloreado E2E.",
+        "evidence_files": [
+          "blind/B17-comparison.png",
+          "blind/B17-face-comparison.png"
+        ],
+        "native_views_separately_inspected": false
+      },
+      "original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-20\\original.png",
+      "svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-20\\strokes.svg",
+      "preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-20\\strokes-preview.png",
+      "original_sha256": "b9e6f767471dd88bdf51e85704862c3089dc9120c610f1e23d7a30a47959090c",
+      "svg_sha256": "b0cd3115bc7891b7e83a0e979c72c172f06504fe55f1e370987784f8fbe25511"
+    }
+  ],
+  "allegations": [
+    {
+      "criterion_group": "nostrils",
+      "historical_reports": [
+        {
+          "reviewer": "A",
+          "criterion": "nostrils",
+          "status": "FAIL",
+          "status_C0": "FAIL",
+          "status_C1": "FAIL",
+          "note": "La nariz está delimitada y blanca, pero no se reconoce ninguna apertura/indicación de fosa separada. No se toma la región completa de nariz ni un brillo superior como dos fosas huecas. Rasgo exigido ausente, no NO APLICA.",
+          "source_file": "reviews/reviewer-a.json",
+          "json_id": "B07"
+        },
+        {
+          "reviewer": "C-adjudication",
+          "criterion": "nostrils",
+          "status_C0": "FAIL",
+          "status_C1": "FAIL",
+          "note": "La pupila próxima conserva aspecto de punto compacto local y blanco ocular legible; la lejana está tan adherida al borde y parcialmente reducida que su forma completa queda indeterminada. Se mantiene FAIL C0/C1 y funcional por ausencia de indicación individual de fosa requerida para el dálmata.",
+          "source_file": "reviews/adjudication.json",
+          "json_id": "B07"
+        }
+      ],
+      "defect_id": "FP-05-D01",
+      "request_id": "FP-05",
+      "blind_id": "B07",
+      "subject": "DALMATIAN",
+      "variant": "basic",
+      "historical_final": {
+        "C0": "FAIL",
+        "C1": "FAIL"
+      },
+      "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-05\\original.png",
+      "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-05\\strokes.svg",
+      "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-05\\strokes-preview.png"
+    },
+    {
+      "criterion_group": "pupils",
+      "historical_reports": [
+        {
+          "reviewer": "A",
+          "criterion": "pupils",
+          "status": "FAIL",
+          "status_C0": "FAIL",
+          "status_C1": "PASS",
+          "note": "Dos pupilas sólidas, locales y compactas en ojos delineados con blanco ocular legible: FAIL C0, admisibles C1 básica.",
+          "source_file": "reviews/reviewer-a.json",
+          "json_id": "B07"
+        },
+        {
+          "reviewer": "B",
+          "criterion": "pupils",
+          "status": "FAIL",
+          "note": "Dos pupilas ovaladas grandes, rellenas y pegadas al borde del ojo; no discos simples locales C1.",
+          "C0": "FAIL",
+          "C1": "FAIL",
+          "source_file": "reviews/reviewer-b.json",
+          "json_id": "B07"
+        }
+      ],
+      "defect_id": "FP-05-D02",
+      "request_id": "FP-05",
+      "blind_id": "B07",
+      "subject": "DALMATIAN",
+      "variant": "basic",
+      "historical_final": {
+        "C0": "FAIL",
+        "C1": "FAIL"
+      },
+      "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-05\\original.png",
+      "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-05\\strokes.svg",
+      "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-05\\strokes-preview.png"
+    },
+    {
+      "criterion_group": "artistic_fidelity",
+      "historical_reports": [
+        {
+          "reviewer": "B",
+          "criterion": "artistic_fidelity",
+          "status": "FAIL",
+          "note": "Dalmata y anatomia reconocibles, pero falta la delimitacion blanca de diez manchas exigida por los rasgos esenciales; sonrisa cerrada menor.",
+          "source_file": "reviews/reviewer-b.json",
+          "json_id": "B04"
+        }
+      ],
+      "defect_id": "FP-07-D01",
+      "request_id": "FP-07",
+      "blind_id": "B04",
+      "subject": "DALMATIAN",
+      "variant": "basic",
+      "historical_final": {
+        "C0": "FAIL",
+        "C1": "FAIL"
+      },
+      "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-07\\original.png",
+      "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-07\\strokes.svg",
+      "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-07\\strokes-preview.png"
+    },
+    {
+      "criterion_group": "coat_regions",
+      "historical_reports": [
+        {
+          "reviewer": "A",
+          "criterion": "colorable_regions",
+          "status": "FAIL",
+          "status_C0": "FAIL",
+          "status_C1": "FAIL",
+          "note": "Diez manchas sólidas observadas en orejas, mejilla, cuello y extremidades/flanco; otras manchas sí están huecas. Son REGION, nunca diez marcas admisibles.",
+          "source_file": "reviews/reviewer-a.json",
+          "json_id": "B04"
+        },
+        {
+          "reviewer": "B",
+          "criterion": "colorable_regions",
+          "status": "FAIL",
+          "note": "Diez manchas de pelaje rellenas, mezcladas con otras huecas. Pierden el interior blanco requerido; no se incluyen en el conteo MARK.",
+          "source_file": "reviews/reviewer-b.json",
+          "json_id": "B04"
+        },
+        {
+          "reviewer": "C-adjudication",
+          "criterion": "coat_regions",
+          "status_C0": "FAIL",
+          "status_C1": "FAIL",
+          "note": "Las manchas sólidas del manto bastan para FAIL C0/C1 y funcional: son REGION requeridas, no MARK. En la disputa de pupilas, la lejana es vertical y fusionada; la próxima no permite sostener con suficiente seguridad disco simple frente a óvalo adherido, por lo que queda indeterminada.",
+          "source_file": "reviews/adjudication.json",
+          "json_id": "B04"
+        }
+      ],
+      "defect_id": "FP-07-D02",
+      "request_id": "FP-07",
+      "blind_id": "B04",
+      "subject": "DALMATIAN",
+      "variant": "basic",
+      "historical_final": {
+        "C0": "FAIL",
+        "C1": "FAIL"
+      },
+      "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-07\\original.png",
+      "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-07\\strokes.svg",
+      "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-07\\strokes-preview.png"
+    },
+    {
+      "criterion_group": "line_width",
+      "historical_reports": [
+        {
+          "reviewer": "B",
+          "criterion": "line_width",
+          "status": "FAIL",
+          "note": "Se aprecian cambios de grosor en detalles y contornos, afinamientos y discontinuidad local del lomo/cuello; basica no plenamente uniforme.",
+          "source_file": "reviews/reviewer-b.json",
+          "json_id": "B04"
+        }
+      ],
+      "defect_id": "FP-07-D03",
+      "request_id": "FP-07",
+      "blind_id": "B04",
+      "subject": "DALMATIAN",
+      "variant": "basic",
+      "historical_final": {
+        "C0": "FAIL",
+        "C1": "FAIL"
+      },
+      "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-07\\original.png",
+      "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-07\\strokes.svg",
+      "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-07\\strokes-preview.png"
+    },
+    {
+      "criterion_group": "nostrils",
+      "historical_reports": [
+        {
+          "reviewer": "A",
+          "criterion": "nostrils",
+          "status": "FAIL",
+          "status_C0": "FAIL",
+          "status_C1": "FAIL",
+          "note": "La nariz está delimitada y blanca, pero no se reconoce ninguna apertura/indicación de fosa separada. No se toma la región completa de nariz ni un brillo superior como dos fosas huecas. Rasgo exigido ausente, no NO APLICA.",
+          "source_file": "reviews/reviewer-a.json",
+          "json_id": "B04"
+        }
+      ],
+      "defect_id": "FP-07-D04",
+      "request_id": "FP-07",
+      "blind_id": "B04",
+      "subject": "DALMATIAN",
+      "variant": "basic",
+      "historical_final": {
+        "C0": "FAIL",
+        "C1": "FAIL"
+      },
+      "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-07\\original.png",
+      "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-07\\strokes.svg",
+      "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-07\\strokes-preview.png"
+    },
+    {
+      "criterion_group": "pupils",
+      "historical_reports": [
+        {
+          "reviewer": "A",
+          "criterion": "pupils",
+          "status": "FAIL",
+          "status_C0": "FAIL",
+          "status_C1": "FAIL",
+          "note": "Dos pupilas sólidas. La próxima es compacta y admisible C1 básica; la lejana es alargada verticalmente y se fusiona con el contorno inferior ocular, por lo que se clasifica inadmisible. C0 falla ambas.",
+          "source_file": "reviews/reviewer-a.json",
+          "json_id": "B04"
+        },
+        {
+          "reviewer": "B",
+          "criterion": "pupils",
+          "status": "FAIL",
+          "note": "Dos pupilas ovaladas rellenas y unidas al borde ocular: su funcion es pupila, pero su forma alargada/pegada no es disco simple C1.",
+          "C0": "FAIL",
+          "C1": "FAIL",
+          "source_file": "reviews/reviewer-b.json",
+          "json_id": "B04"
+        }
+      ],
+      "defect_id": "FP-07-D05",
+      "request_id": "FP-07",
+      "blind_id": "B04",
+      "subject": "DALMATIAN",
+      "variant": "basic",
+      "historical_final": {
+        "C0": "FAIL",
+        "C1": "FAIL"
+      },
+      "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-07\\original.png",
+      "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-07\\strokes.svg",
+      "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-07\\strokes-preview.png"
+    },
+    {
+      "criterion_group": "nostrils",
+      "historical_reports": [
+        {
+          "reviewer": "A",
+          "criterion": "nostrils",
+          "status": "FAIL",
+          "status_C0": "FAIL",
+          "status_C1": "FAIL",
+          "note": "La nariz está delimitada y blanca, pero no se reconoce ninguna apertura/indicación de fosa separada. No se toma la región completa de nariz ni un brillo superior como dos fosas huecas. Rasgo exigido ausente, no NO APLICA.",
+          "source_file": "reviews/reviewer-a.json",
+          "json_id": "B03"
+        },
+        {
+          "reviewer": "C-adjudication",
+          "criterion": "nostrils",
+          "status_C0": "FAIL",
+          "status_C1": "FAIL",
+          "note": "Se confirma la observación de A: nariz blanca con una partición superior, pero sin indicación de fosa individualizada. El rasgo nasal interno no se demuestra con el contorno externo de nariz; bajo los rasgos esenciales congelados para dálmata, ausencia no es NO APLICA.",
+          "source_file": "reviews/adjudication.json",
+          "json_id": "B03"
+        }
+      ],
+      "defect_id": "FP-08-D01",
+      "request_id": "FP-08",
+      "blind_id": "B03",
+      "subject": "DALMATIAN",
+      "variant": "basic",
+      "historical_final": {
+        "C0": "FAIL",
+        "C1": "FAIL"
+      },
+      "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-08\\original.png",
+      "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-08\\strokes.svg",
+      "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-08\\strokes-preview.png"
+    },
+    {
+      "criterion_group": "artistic_fidelity",
+      "historical_reports": [
+        {
+          "reviewer": "A",
+          "criterion": "artistic_fidelity",
+          "status": "FAIL",
+          "status_C0": "FAIL",
+          "status_C1": "FAIL",
+          "note": "Dálmata completo y anatómicamente reconocible, pero boca abierta sonriente y lengua visible contradicen la expresión neutral solicitada.",
+          "source_file": "reviews/reviewer-a.json",
+          "json_id": "B18"
+        },
+        {
+          "reviewer": "B",
+          "criterion": "artistic_fidelity",
+          "status": "FAIL",
+          "note": "Dalmata y cuerpo completo reconocibles; boca muy abierta con sonrisa y lengua cambia la expresion neutral requerida.",
+          "source_file": "reviews/reviewer-b.json",
+          "json_id": "B18"
+        }
+      ],
+      "defect_id": "FP-18-D01",
+      "request_id": "FP-18",
+      "blind_id": "B18",
+      "subject": "DALMATIAN",
+      "variant": "advanced",
+      "historical_final": {
+        "C0": "FAIL",
+        "C1": "FAIL"
+      },
+      "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-18\\original.png",
+      "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-18\\strokes.svg",
+      "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-18\\strokes-preview.png"
+    },
+    {
+      "criterion_group": "nostrils",
+      "historical_reports": [
+        {
+          "reviewer": "A",
+          "criterion": "nostrils",
+          "status": "FAIL",
+          "status_C0": "FAIL",
+          "status_C1": "FAIL",
+          "note": "Dos puntos/óvalos sólidos dentro de nariz; avanzada requiere aperturas huecas.",
+          "source_file": "reviews/reviewer-a.json",
+          "json_id": "B18"
+        },
+        {
+          "reviewer": "B",
+          "criterion": "nostrils",
+          "status": "FAIL",
+          "note": "Dos puntos/acentos nasales rellenos; avanzada no permite MARK.",
+          "source_file": "reviews/reviewer-b.json",
+          "json_id": "B18"
+        }
+      ],
+      "defect_id": "FP-18-D02",
+      "request_id": "FP-18",
+      "blind_id": "B18",
+      "subject": "DALMATIAN",
+      "variant": "advanced",
+      "historical_final": {
+        "C0": "FAIL",
+        "C1": "FAIL"
+      },
+      "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-18\\original.png",
+      "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-18\\strokes.svg",
+      "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-18\\strokes-preview.png"
+    },
+    {
+      "criterion_group": "nostrils",
+      "historical_reports": [
+        {
+          "reviewer": "A",
+          "criterion": "nostrils",
+          "status": "FAIL",
+          "status_C0": "FAIL",
+          "status_C1": "FAIL",
+          "note": "La nariz está delimitada y blanca, pero no se reconoce ninguna apertura/indicación de fosa separada. No se toma la región completa de nariz ni un brillo superior como dos fosas huecas. Rasgo exigido ausente, no NO APLICA.",
+          "source_file": "reviews/reviewer-a.json",
+          "json_id": "B17"
+        },
+        {
+          "reviewer": "C-adjudication",
+          "criterion": "nostrils",
+          "status_C0": "FAIL",
+          "status_C1": "FAIL",
+          "note": "Dos pupilas rellenas con brillo excéntrico son inadmisibles en avanzada bajo C0 y C1. Para el desacuerdo funcional se confirma que el dibujo de nariz es una partición, sin indicaciones individuales de fosa; falta un rasgo esencial nasal del dálmata.",
+          "source_file": "reviews/adjudication.json",
+          "json_id": "B17"
+        }
+      ],
+      "defect_id": "FP-20-D01",
+      "request_id": "FP-20",
+      "blind_id": "B17",
+      "subject": "DALMATIAN",
+      "variant": "advanced",
+      "historical_final": {
+        "C0": "FAIL",
+        "C1": "FAIL"
+      },
+      "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-20\\original.png",
+      "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-20\\strokes.svg",
+      "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-20\\strokes-preview.png"
+    },
+    {
+      "criterion_group": "pupils",
+      "historical_reports": [
+        {
+          "reviewer": "A",
+          "criterion": "pupils",
+          "status": "FAIL",
+          "status_C0": "FAIL",
+          "status_C1": "FAIL",
+          "note": "Dos pupilas rellenas con brillo blanco excéntrico; no son huecos centrales. Avanzada prohíbe MARK sólidos.",
+          "source_file": "reviews/reviewer-a.json",
+          "json_id": "B17"
+        },
+        {
+          "reviewer": "B",
+          "criterion": "pupils",
+          "status": "FAIL",
+          "note": "Dos pupilas rellenas con brillos blancos pequenos; avanzada exige huecos, el brillo no sustituye interior blanco.",
+          "C0": "FAIL",
+          "C1": "FAIL",
+          "source_file": "reviews/reviewer-b.json",
+          "json_id": "B17"
+        }
+      ],
+      "defect_id": "FP-20-D02",
+      "request_id": "FP-20",
+      "blind_id": "B17",
+      "subject": "DALMATIAN",
+      "variant": "advanced",
+      "historical_final": {
+        "C0": "FAIL",
+        "C1": "FAIL"
+      },
+      "source_original": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\calls\\FP-20\\original.png",
+      "source_svg": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-20\\strokes.svg",
+      "source_preview": "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\processing\\FP-20\\strokes-preview.png"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "scope": "temporary ZIP extraction; build without repository, full artifact verification, standalone repackage; PNG re-export not repeated in this smoke",
+  "steps": [
+    {
+      "command": [
+        "python",
+        "build.py"
+      ],
+      "returncode": 0,
+      "stdout": "6 SVG built; export not requested.\n"
+    },
+    {
+      "command": [
+        "python",
+        "verify.py"
+      ],
+      "returncode": 0,
+      "stdout": "SVG syntax/colors/widths/closures/clearances/composition: PASS; PNG pixels/topology: PASS; index isolation: PASS. Oral minimum-size reservation retained.\n"
+    },
+    {
+      "command": [
+        "python",
+        "release.py"
+      ],
+      "returncode": 0,
+      "stdout": "Original checkout unavailable: preserving existing integrity evidence; standalone package verification continues.\n{\n  \"files_in_zip\": 33,\n  \"assets\": 9,\n  \"zip_bytes\": 169221,\n  \"zip_sha256\": \"6056536e33aed9a57b82a713a5af95ee7e322d7b43de1fba8c0126c15eee7597\",\n  \"status\": \"VERIFIED_WITH_DESIGN_RESERVATION\"\n}\n"
+    }
+  ],
+  "asset_hashes_equal": {
+    "positive/advanced-strokes.svg": true,
+    "positive/basic-strokes.svg": true,
+    "positive/hollow-regions.svg": true,
+    "positive/positive-advanced.svg": true,
+    "positive/positive-basic.svg": true,
+    "positive/positive-advanced.png": true,
+    "positive/positive-basic.png": true,
+    "diagnostic/violations-human-only.png": true,
+    "diagnostic/violations-human-only.svg": true
+  },
+  "temporary_tree_removed": true
+}

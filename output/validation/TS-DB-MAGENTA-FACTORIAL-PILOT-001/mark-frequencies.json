@@ -1,0 +1,67 @@
+{
+  "by_reviewer_and_variant": {
+    "A": {
+      "basic": {
+        "marks_admissible": 9,
+        "marks_inadmissible": 2,
+        "marks_indeterminate": 3
+      },
+      "advanced": {
+        "marks_admissible": 0,
+        "marks_inadmissible": 16,
+        "marks_indeterminate": 3
+      }
+    },
+    "B": {
+      "basic": {
+        "marks_admissible": 7,
+        "marks_inadmissible": 7,
+        "marks_indeterminate": 1
+      },
+      "advanced": {
+        "marks_admissible": 0,
+        "marks_inadmissible": 16,
+        "marks_indeterminate": 3
+      }
+    },
+    "adjudicated": {
+      "basic": {
+        "marks_admissible": 7,
+        "marks_inadmissible": 2,
+        "marks_indeterminate": 6
+      },
+      "advanced": {
+        "marks_admissible": 0,
+        "marks_inadmissible": 16,
+        "marks_indeterminate": 3
+      }
+    }
+  },
+  "by_condition_adjudicated": {
+    "C0-R0": {
+      "marks_admissible": 2,
+      "marks_inadmissible": 1,
+      "marks_indeterminate": 1,
+      "images_with_admissible_mark": 1
+    },
+    "C0-R1": {
+      "marks_admissible": 0,
+      "marks_inadmissible": 3,
+      "marks_indeterminate": 0,
+      "images_with_admissible_mark": 0
+    },
+    "C1-R0": {
+      "marks_admissible": 3,
+      "marks_inadmissible": 8,
+      "marks_indeterminate": 4,
+      "images_with_admissible_mark": 2
+    },
+    "C1-R1": {
+      "marks_admissible": 2,
+      "marks_inadmissible": 6,
+      "marks_indeterminate": 4,
+      "images_with_admissible_mark": 2
+    }
+  },
+  "count_scope": "Semantic pupil/nostril/point accents; filled REGION recorded separately in original reviews. Images/calls, not individual marks, are inferential units."
+}

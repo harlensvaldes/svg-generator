@@ -1,0 +1,17 @@
+{
+  "tool": "image_gen.imagegen",
+  "declared_parameters": [
+    "prompt",
+    "transparent_background",
+    "referenced_image_paths",
+    "num_last_images_to_include"
+  ],
+  "provider_switching": false,
+  "internal_model": "not exposed",
+  "seed": "not exposed",
+  "native_size": "not exposed",
+  "reference_role_control": "not exposed; empirical compatibility pending",
+  "context_isolation": "fresh default agent per request, fork_turns=none",
+  "declared_interface_only": "No generative probe made",
+  "frozen_at_utc": "2026-12-01T12:08:34.665295+00:00"
+}

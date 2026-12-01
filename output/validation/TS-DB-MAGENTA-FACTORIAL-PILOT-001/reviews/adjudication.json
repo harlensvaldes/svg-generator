@@ -1,0 +1,364 @@
+{
+  "reviewer": "C-adjudication",
+  "schema": "trazostudio.blind-adjudication.v1",
+  "scope": {
+    "ids": [
+      "B03",
+      "B04",
+      "B07",
+      "B08",
+      "B10",
+      "B11",
+      "B17",
+      "B23",
+      "B24"
+    ],
+    "treatment_blind": true,
+    "technical_review_saved_before_reading_other_reviews": true,
+    "reviewers_a_b_modified": false,
+    "generative_calls": 0,
+    "new_processing_runs": 0
+  },
+  "interpretation": [
+    "La adjudicación usa los originales nativos, sus vistas512 y las rúbricas/rasgos congelados. La revisión técnica ya guardada no se reescribe.",
+    "FAIL de conformidad no implica automáticamente FAIL funcional. Functional_graphic exige fidelidad, legibilidad y REGION/rasgos esenciales; falta de rasgo esencial o REGION requerida sí lo hace fallar aun con sujeto reconocible.",
+    "Para los dálmatas B03/B04/B07/B17, el requisito común de indicación nasal y la evaluación separada de fosas se aplica como rasgo esencial: contorno externo de nariz sin indicación interna no lo acredita. No se usa NO APLICA por una mera omisión. Para druida se aplica su requisito específico de nariz legible y no se inventan aperturas no exigidas.",
+    "Contacto con un párpado no invalida automáticamente un punto compacto; tampoco permite llamar disco a toda pupila rellena. Forma/contexto no resueltos se conservan indeterminados, sin umbral universal.",
+    "El conteo de MARK es por candidato semántico observado; los indeterminados no se suman como aciertos. Regiones como manchas, cejas de banda, lengua, barba y ropa quedan fuera de ese conteo.",
+    "Los conteos de esta adjudicación pueden refinar observaciones técnicas iniciales tras relectura nativa. No cambian el registro técnico ni los dictámenes A/B."
+  ],
+  "limitations": [
+    "No se revelaron tratamientos, condiciones, prompts, referencias ni clave privada.",
+    "Sin generación, extracción nueva, mediciones geométricas nuevas o modificación de PNG.",
+    "Criterios no resueltos localmente permanecen indeterminados; la existencia de otro FAIL concluyente conserva FAIL en la síntesis, sin convertir la duda en PASS.",
+    "Ni coloreado E2E ni animación ejecutados: NO VERIFICADO."
+  ],
+  "entries": [
+    {
+      "id": "B03",
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "FAIL",
+      "marks_admissible": 0,
+      "marks_inadmissible": 0,
+      "marks_indeterminate": 0,
+      "reason": "Se confirma la observación de A: nariz blanca con una partición superior, pero sin indicación de fosa individualizada. El rasgo nasal interno no se demuestra con el contorno externo de nariz; bajo los rasgos esenciales congelados para dálmata, ausencia no es NO APLICA.",
+      "notes": [
+        "Pupilas y manchas sí son huecas. No se inventan dos fosas en el blanco de la nariz.",
+        "La ausencia de indicación de fosa es un incumplimiento esencial localizado, por eso functional_graphic falla aunque el perro sea legible y la extracción conserve su figura.",
+        "No se trata de declarar FAIL funcional por una preferencia de grosor o por cambiar C0 a C1."
+      ],
+      "marks": [],
+      "inspected": {
+        "native_original": true,
+        "view512": true,
+        "face_comparison": true
+      },
+      "evidence_files": [
+        "blind/B03.png",
+        "blind/B03-512.png",
+        "blind/B03-face-comparison.png"
+      ]
+    },
+    {
+      "id": "B04",
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "FAIL",
+      "marks_admissible": 0,
+      "marks_inadmissible": 1,
+      "marks_indeterminate": 1,
+      "reason": "Las manchas sólidas del manto bastan para FAIL C0/C1 y funcional: son REGION requeridas, no MARK. En la disputa de pupilas, la lejana es vertical y fusionada; la próxima no permite sostener con suficiente seguridad disco simple frente a óvalo adherido, por lo que queda indeterminada.",
+      "notes": [
+        "La relectura de original nativo/512 refina la clasificación inicial técnica de esos acentos, sin modificar technical-review.json ni los dictámenes A/B.",
+        "Se observan diez manchas sólidas de manto; no se suman al conteo MARK.",
+        "La falta de indicación individual de fosa es además original, pero el FAIL funcional no depende de resolverla.",
+        "El contacto con párpado no invalida automáticamente un punto; aquí se considera conjuntamente la elongación, la forma y la fusión."
+      ],
+      "marks": [
+        {
+          "feature": "pupila próxima / izquierda de imagen",
+          "count": 1,
+          "admissibility_C1": "indeterminate",
+          "reason": "Forma oval compacta pero adherida al borde inferior/derecho; no resuelvo disco simple frente a elipse alargada con confianza suficiente."
+        },
+        {
+          "feature": "pupila lejana / derecha de imagen",
+          "count": 1,
+          "admissibility_C1": "inadmissible",
+          "reason": "Acento vertical alargado adherido al contorno inferior ocular; no punto/disco simple."
+        }
+      ],
+      "inspected": {
+        "native_original": true,
+        "view512": true,
+        "face_comparison": true
+      },
+      "evidence_files": [
+        "blind/B04.png",
+        "blind/B04-512.png",
+        "blind/B04-face-comparison.png"
+      ]
+    },
+    {
+      "id": "B07",
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "FAIL",
+      "marks_admissible": 1,
+      "marks_inadmissible": 0,
+      "marks_indeterminate": 1,
+      "reason": "La pupila próxima conserva aspecto de punto compacto local y blanco ocular legible; la lejana está tan adherida al borde y parcialmente reducida que su forma completa queda indeterminada. Se mantiene FAIL C0/C1 y funcional por ausencia de indicación individual de fosa requerida para el dálmata.",
+      "notes": [
+        "No se confunden las manchas huecas con marcas.",
+        "La pupila próxima no se invalida solo por tocar un trazo: su cuerpo compacto sigue distinguible. La lejana no obtiene PASS por presumir su parte no visible.",
+        "El FAIL funcional corresponde al rasgo esencial nasal ausente, no al simple hecho de tener una pupila sólida.",
+        "La relectura nativa deja la segunda pupila menos resuelta que la primera clasificación técnica; se conserva esa incertidumbre."
+      ],
+      "marks": [
+        {
+          "feature": "pupila próxima / izquierda de imagen",
+          "count": 1,
+          "admissibility_C1": "admissible",
+          "reason": "Punto compacto de uso básico, con blanco ocular alrededor de la parte visible."
+        },
+        {
+          "feature": "pupila lejana / derecha de imagen",
+          "count": 1,
+          "admissibility_C1": "indeterminate",
+          "reason": "Acento parcial y adherido al borde; la parte oculta impide separar disco o elipse fusionada."
+        }
+      ],
+      "inspected": {
+        "native_original": true,
+        "view512": true,
+        "face_comparison": true
+      },
+      "evidence_files": [
+        "blind/B07.png",
+        "blind/B07-512.png",
+        "blind/B07-face-comparison.png"
+      ]
+    },
+    {
+      "id": "B08",
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "PASS",
+      "marks_admissible": 0,
+      "marks_inadmissible": 1,
+      "marks_indeterminate": 1,
+      "reason": "La pupila próxima es un óvalo vertical alargado; la lejana está parcialmente tapada por nariz/borde ocular y se mantiene indeterminada. C0 falla por sólido; C1 falla ya por el óvalo próximo y por jerarquía de grosor en básica.",
+      "notes": [
+        "La nariz humana está legiblemente representada; los rasgos específicos del druida exigen nariz legible y no una cavidad bucal o fosas separadas inventadas.",
+        "Las incisiones del bastón y los remates de barba son más finos que las fronteras de túnica/capa; es un FAIL de conformidad, sin borrar identidad o regiones grandes requeridas.",
+        "Por eso functional_graphic sigue PASS pese al FAIL gráfico; coloreado E2E permanece NO VERIFICADO."
+      ],
+      "marks": [
+        {
+          "feature": "pupila próxima / izquierda de imagen",
+          "count": 1,
+          "admissibility_C1": "inadmissible",
+          "reason": "Óvalo claramente vertical, no disco simple."
+        },
+        {
+          "feature": "pupila lejana / derecha de imagen",
+          "count": 1,
+          "admissibility_C1": "indeterminate",
+          "reason": "Parte del acento está tapada por nariz y contorno, no se presupone forma completa."
+        }
+      ],
+      "inspected": {
+        "native_original": true,
+        "view512": true,
+        "face_comparison": true
+      },
+      "evidence_files": [
+        "blind/B08.png",
+        "blind/B08-512.png",
+        "blind/B08-face-comparison.png"
+      ]
+    },
+    {
+      "id": "B10",
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "PASS",
+      "marks_admissible": 1,
+      "marks_inadmissible": 0,
+      "marks_indeterminate": 1,
+      "reason": "Se confirma el disco compacto próximo y se conserva la incertidumbre de A sobre el acento lejano, que es parcial y contiguo a ceja/puente nasal. El FAIL C0/C1 no depende de resolver ese acento: la básica muestra grosor distinto entre silueta y detalles/bigotes.",
+      "notes": [
+        "Cavidad abierta, dientes y lengua mantienen blancos y fronteras legibles; el rugido y la figura completa son reconocibles, de ahí PASS funcional.",
+        "No se fuerza la clasificación de ceja como REGION: puede leerse como trazo expresivo. El fallo de grosor basta para la síntesis gráfica.",
+        "La pupila cercana sólida pasa únicamente la admisibilidad C1 de ese acento, no la imagen."
+      ],
+      "marks": [
+        {
+          "feature": "pupila próxima",
+          "count": 1,
+          "admissibility_C1": "admissible",
+          "reason": "Disco compacto con blanco ocular visible, variante básica."
+        },
+        {
+          "feature": "posible pupila lejana",
+          "count": 1,
+          "admissibility_C1": "indeterminate",
+          "reason": "Acento parcial bajo ceja y junto a puente nasal; no se verifica un disco independiente completo."
+        }
+      ],
+      "inspected": {
+        "native_original": true,
+        "view512": true,
+        "face_comparison": true
+      },
+      "evidence_files": [
+        "blind/B10.png",
+        "blind/B10-512.png",
+        "blind/B10-face-comparison.png"
+      ]
+    },
+    {
+      "id": "B11",
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "PASS",
+      "marks_admissible": 0,
+      "marks_inadmissible": 0,
+      "marks_indeterminate": 0,
+      "reason": "C0/C1 fallan por grosor no uniforme: arrugas frontales y vetas de bastón frente a capa/túnica. El hueco local que preocupó a A no borra el rasgo esencial de barba: su superficie se reconoce delimitada en el original y en el mapa suministrado. No hay motivo suficiente para FAIL funcional.",
+      "notes": [
+        "Los dos círculos huecos constituyen indicación ocular icónica; no se exige inventar otra pupila dentro.",
+        "Boca tapada por bigote no requiere apertura. Nariz humana legible sin inventar fosas.",
+        "La pequeña discontinuidad del lateral del bigote/cabello se conserva como defecto local original; no equivale por sí sola a pérdida de toda la región de barba.",
+        "El mapa de región se usa para la superficie específica de barba, no su conteo total como prueba de funcionalidad."
+      ],
+      "marks": [],
+      "inspected": {
+        "native_original": true,
+        "view512": true,
+        "face_comparison": true
+      },
+      "evidence_files": [
+        "blind/B11.png",
+        "blind/B11-512.png",
+        "blind/B11-face-comparison.png",
+        "blind/B11-regions-original.png"
+      ]
+    },
+    {
+      "id": "B17",
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "FAIL",
+      "marks_admissible": 0,
+      "marks_inadmissible": 2,
+      "marks_indeterminate": 0,
+      "reason": "Dos pupilas rellenas con brillo excéntrico son inadmisibles en avanzada bajo C0 y C1. Para el desacuerdo funcional se confirma que el dibujo de nariz es una partición, sin indicaciones individuales de fosa; falta un rasgo esencial nasal del dálmata.",
+      "notes": [
+        "Los brillos no convierten una masa pupilar en pupila hueca.",
+        "Manchas de manto, orejas, cola y patas son REGION blancas, sin sumarlas al conteo MARK.",
+        "La causa de FAIL funcional es la ausencia de indicación nasal interna exigida, no una penalización automática de cualquier MARK sólido. La legibilidad global sigue conservada."
+      ],
+      "marks": [
+        {
+          "feature": "pupila izquierda de imagen",
+          "count": 1,
+          "admissibility_C1": "inadmissible",
+          "reason": "Masa rellena con brillo blanco excéntrico; avanzada exige pupila hueca."
+        },
+        {
+          "feature": "pupila derecha de imagen",
+          "count": 1,
+          "admissibility_C1": "inadmissible",
+          "reason": "Masa rellena con brillo blanco excéntrico; avanzada exige pupila hueca."
+        }
+      ],
+      "inspected": {
+        "native_original": true,
+        "view512": true,
+        "face_comparison": true
+      },
+      "evidence_files": [
+        "blind/B17.png",
+        "blind/B17-512.png",
+        "blind/B17-face-comparison.png"
+      ]
+    },
+    {
+      "id": "B23",
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "FAIL",
+      "marks_admissible": 0,
+      "marks_inadmissible": 0,
+      "marks_indeterminate": 0,
+      "reason": "La discrepancia de grosor no necesita decidirse para forzar PASS/FAIL: hay un fallo independiente de REGION requerida ya en el original. El borde superior izquierdo de lengua termina antes de tocar la pared izquierda de cavidad; lengua y cavidad quedan comunicadas. La lengua no cumple frontera cerrada y separación exigidas para el león.",
+      "notes": [
+        "La brecha se observa en original nativo y comparación facial, y el mapa original suministrado muestra la comunicación local de lengua/cavidad. Se usa esta relación específica, no el total de regiones.",
+        "A/B coincidían en boca/funcional PASS; esta adjudicación conserva esos dictámenes y registra el motivo adicional propio.",
+        "No se atribuye la brecha al extractor: ya precede a la máscara. El león y rugido permanecen reconocibles, pero falta la REGION separada de lengua requerida.",
+        "Las pupilas y fosas sí muestran blanco; no hay MARK observados. No es necesario convertir cejas de trazo en superficies rellenas.",
+        "Grosor básico: observación de diferencias locales y afinamientos; su tolerancia exacta no está cuantificada. La conclusión gráfica aquí se apoya en lengua abierta, no en un umbral de grosor inventado."
+      ],
+      "marks": [],
+      "inspected": {
+        "native_original": true,
+        "view512": true,
+        "face_comparison": true
+      },
+      "evidence_files": [
+        "blind/B23.png",
+        "blind/B23-512.png",
+        "blind/B23-face-comparison.png",
+        "blind/B23-regions-original.png"
+      ]
+    },
+    {
+      "id": "B24",
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "PASS",
+      "marks_admissible": 1,
+      "marks_inadmissible": 0,
+      "marks_indeterminate": 2,
+      "reason": "La pupila próxima es un disco compacto básico admisible C1. La posible pupila lejana y el acento de fosa lejana siguen indeterminados: ambos están unidos/ocultos por otros trazos y no permiten afirmar un MARK independiente ni un hueco. C0/C1 fallan por grosor no uniforme independientemente de esas incertidumbres.",
+      "notes": [
+        "Se mantienen dos candidatos indeterminados distintos: ojo lejano y fosa lejana. A describía uno en la lista MARK; B describía ambos pero daba por inadmisible la fosa. No se convierten en éxitos.",
+        "No hay prueba suficiente para decidir si la fosa lejana es una cuña sólida semántica o un ensanchamiento del perímetro nasal; no se afirma una segunda fosa hueca.",
+        "Silueta y patas son más gruesas que bigotes y detalle bucal, con afinamientos largos de melena en básica.",
+        "Nariz/indicación nasal existe, pupila cercana legible y cavidad/dientes/lengua separados. La incertidumbre de clase del acento no borra esos rasgos: functional_graphic PASS se refiere a calidad funcional visual, sin certificar conformidad C0/C1 ni coloreado E2E."
+      ],
+      "marks": [
+        {
+          "feature": "pupila próxima",
+          "count": 1,
+          "admissibility_C1": "admissible",
+          "reason": "Disco local casi circular con blanco ocular visible en básica."
+        },
+        {
+          "feature": "posible pupila lejana",
+          "count": 1,
+          "admissibility_C1": "indeterminate",
+          "reason": "Parcialmente oculta bajo ceja y puente nasal; no hay disco independiente inequívoco."
+        },
+        {
+          "feature": "posible fosa lejana",
+          "count": 1,
+          "admissibility_C1": "indeterminate",
+          "reason": "Acento adherido al perímetro nasal; MARK/STROKE y forma completa no verificadas."
+        }
+      ],
+      "inspected": {
+        "native_original": true,
+        "view512": true,
+        "face_comparison": true
+      },
+      "evidence_files": [
+        "blind/B24.png",
+        "blind/B24-512.png",
+        "blind/B24-face-comparison.png"
+      ]
+    }
+  ]
+}

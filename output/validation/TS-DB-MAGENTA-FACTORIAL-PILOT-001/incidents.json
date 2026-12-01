@@ -1,0 +1,35 @@
+[
+  {
+    "id": "FP-17",
+    "type": "provider_output_block",
+    "budget_consumed": 1,
+    "replaced": false,
+    "condition": "C0-R0",
+    "stratum": "advanced Dalmatian"
+  },
+  {
+    "id": "FP-19",
+    "type": "provider_output_block",
+    "budget_consumed": 1,
+    "replaced": false,
+    "condition": "C0-R1",
+    "stratum": "advanced Dalmatian"
+  },
+  {
+    "id": "FP-04",
+    "type": "receipt_encoding_corruption_after_submission",
+    "scope": "Actual sent args match frozen SHA; original receipt preserved; actual-arguments.json and diagnostic-prompt-integrity.json record proof. No regenerated image, no prompt changed."
+  },
+  {
+    "type": "concurrent_start_order_inversions",
+    "ids": [
+      "FP-09/FP-10",
+      "FP-20/FP-21"
+    ],
+    "scope": "Dispatch sequence retained, observed start sequence differs. Reported; no rerun."
+  },
+  {
+    "type": "incomplete_temporal_counterbalance",
+    "scope": "Rotation plan and first-R1 compatibility priority gave C1-R1 the first position in3 of6 blocks; no claim of perfect balance."
+  }
+]

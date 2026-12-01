@@ -1,0 +1,32 @@
+{
+  "args": [
+    "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "--user-data-dir=C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\validation\\TS-DB-INTEGRATED-PRODUCTION-TEST-001\\P06\\renderer-profile-2",
+    "--no-sandbox",
+    "--disable-gpu-sandbox",
+    "--in-process-gpu",
+    "--headless=new",
+    "--disable-gpu",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--disable-background-networking",
+    "--hide-scrollbars",
+    "--force-device-scale-factor=1",
+    "--window-size=941,1672",
+    "--run-all-compositor-stages-before-draw",
+    "--virtual-time-budget=2000",
+    "--screenshot=C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\validation\\TS-DB-INTEGRATED-PRODUCTION-TEST-001\\P06\\svg-render.png",
+    "file:///C:/0.-REPOSITORIOS-DESARROLLO/0003.%20EN%20DESARROLLO/trazoStudio/output/validation/TS-DB-INTEGRATED-PRODUCTION-TEST-001/P06/render.html"
+  ],
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "[49016:32448:1201/162910.602:ERROR:chrome\\installer\\util\\google_update_settings_win.cc:272] Failed opening key Software\\Google\\Update\\ClientStateMedium\\{8A69D345-D564-463c-AFF1-A69D9E530F96} to set usagestats; result: 5\n324528 bytes written to file C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\validation\\TS-DB-INTEGRATED-PRODUCTION-TEST-001\\P06\\svg-render.png\n",
+  "elapsed_seconds": 0.864645699999528,
+  "product_version": "158.0.8127.89",
+  "binary_sha256": "7438b8758a49df9e4c414a252e100069cc9ef8571eff92741d38425e44ea31f8",
+  "dimensions": [
+    941,
+    1672
+  ],
+  "crop_operation": "same original/mask regions, 3x nearest neighbor; native viewport 941x1672"
+}

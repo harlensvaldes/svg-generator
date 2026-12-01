@@ -1,0 +1,88 @@
+{
+  "test_image.py": [
+    "PIL",
+    "importlib",
+    "io",
+    "numpy",
+    "svg_generator.tracing",
+    "unittest"
+  ],
+  "test_magenta_ink.py": [
+    "PIL",
+    "dataclasses",
+    "io",
+    "numpy",
+    "pathlib",
+    "subprocess",
+    "svg_generator",
+    "svg_generator.image",
+    "svg_generator.preprocessing",
+    "sys",
+    "tempfile",
+    "unittest"
+  ],
+  "test_magenta_color_layers.py": [
+    "PIL",
+    "io",
+    "numpy",
+    "re",
+    "skimage.measure",
+    "svg_generator",
+    "svg_generator.color_regions",
+    "svg_generator.image",
+    "unittest",
+    "xml.etree"
+  ],
+  "test_color_canvas_alignment.py": [
+    "PIL",
+    "base64",
+    "io",
+    "json",
+    "pathlib",
+    "studio.app",
+    "svg_generator",
+    "svg_generator.__main__",
+    "tempfile",
+    "unittest",
+    "zipfile"
+  ],
+  "test_flat_color_regions.py": [
+    "PIL",
+    "io",
+    "numpy",
+    "svg_generator.flat_color_regions",
+    "unittest",
+    "unittest.mock"
+  ],
+  "test_flat_color_reference.py": [
+    "PIL",
+    "io",
+    "numpy",
+    "svg_generator.flat_color_reference",
+    "svg_generator.flat_color_regions",
+    "unittest"
+  ],
+  "test_flat_color_render.py": [
+    "PIL",
+    "dataclasses",
+    "io",
+    "numpy",
+    "re",
+    "svg_generator.flat_color",
+    "svg_generator.flat_color_reference",
+    "svg_generator.flat_color_regions",
+    "unittest",
+    "xml.etree"
+  ],
+  "test_flat_color_quality.py": [
+    "PIL",
+    "io",
+    "numpy",
+    "scipy",
+    "skimage.color",
+    "svg_generator.flat_color",
+    "svg_generator.flat_color_reference",
+    "svg_generator.flat_color_regions",
+    "unittest"
+  ]
+}

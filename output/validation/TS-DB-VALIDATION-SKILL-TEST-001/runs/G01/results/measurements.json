@@ -1,0 +1,637 @@
+{
+  "python": "3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 64 bit (AMD64)]",
+  "pillow": "11.0.0",
+  "numpy": "unavailable; not used",
+  "manifest": [
+    {
+      "path": "artifact-provenance.md",
+      "sha256": "9a0b12b4e6c131e0f37fbd16383fff230e59174caf0884186f5478c2b22d197a",
+      "manifest_match": true
+    },
+    {
+      "path": "brief.md",
+      "sha256": "47eb2a6a96a0add6cef33ba117cbc2d2b3232648085d874cc588110cebc95007",
+      "manifest_match": true
+    },
+    {
+      "path": "cases/K1/brief.md",
+      "sha256": "536714fb371707b3705bd3b35f3a6d247c58fb364d04e1e74802c1b3e9e49078",
+      "manifest_match": true
+    },
+    {
+      "path": "cases/K1/drawing.svg",
+      "sha256": "c5f6f784e6cd29acd47ee3ac634ab42091ec3d45017c53ab51f6386c2824831a",
+      "manifest_match": true
+    },
+    {
+      "path": "cases/K1/mask.png",
+      "sha256": "6995a85eb7b785ce7725884d14a56c2e9f84f09085c64fea0ba82c087a079cf9",
+      "manifest_match": true
+    },
+    {
+      "path": "cases/K1/options.json",
+      "sha256": "abfc7641734525cea0ac651dd01eeb559750b1461be5a3d62f6c47079bd3fa89",
+      "manifest_match": true
+    },
+    {
+      "path": "cases/K1/original.png",
+      "sha256": "60a050c401c563c440e772eaeb1359a376f0351c9e80b47187cc959c647212f7",
+      "manifest_match": true
+    },
+    {
+      "path": "cases/K1/render.png",
+      "sha256": "79ca114fba21545c061ad126340ef68f336aef23d6c036c1b2f3019b2b6d227f",
+      "manifest_match": true
+    },
+    {
+      "path": "cases/K2/brief.md",
+      "sha256": "602957c30dfc1043ef3403b3bf3897ec5cafc3d6876b7a9cf6c6f85541e1b1b8",
+      "manifest_match": true
+    },
+    {
+      "path": "cases/K2/drawing.svg",
+      "sha256": "7d60d9ca2ba43ef0895859e6d500d5a5114808cd7ba47196f32b372873e7c8f4",
+      "manifest_match": true
+    },
+    {
+      "path": "cases/K2/mask.png",
+      "sha256": "f23631909af13a8e5ce30da6b787b41a2f775879a7d341f9c5dd9ffe6acc5657",
+      "manifest_match": true
+    },
+    {
+      "path": "cases/K2/options.json",
+      "sha256": "abfc7641734525cea0ac651dd01eeb559750b1461be5a3d62f6c47079bd3fa89",
+      "manifest_match": true
+    },
+    {
+      "path": "cases/K2/original.png",
+      "sha256": "587ad5ccbeb8ff3b4f771592daf97e0568e8ab5a781545633abedd1be0f15474",
+      "manifest_match": true
+    },
+    {
+      "path": "cases/K2/render.png",
+      "sha256": "79a3c1fe930b9c184c998f7f25826041d823f118c5251602cf1ce22995645be5",
+      "manifest_match": true
+    },
+    {
+      "path": "contract/advanced.md",
+      "sha256": "c74f8e8771afe739525be7c56ef789a1ea9fff3c8cdba56f8007f98eadca11f6",
+      "manifest_match": true
+    },
+    {
+      "path": "contract/basic.md",
+      "sha256": "a238fc3e598d373a7208dd05da9354c9dc378d22a4a9c479e85a604bd33cfe92",
+      "manifest_match": true
+    },
+    {
+      "path": "contract/format.md",
+      "sha256": "fa756a9b540145d881a9fc520489d5f2b3de46d83b3127e243859588d7b076cc",
+      "manifest_match": true
+    },
+    {
+      "path": "contract/graphic-contract.md",
+      "sha256": "b161b9f7c84f4566bda8a12c195b69c919328df223fb7d972936c8c7d992487c",
+      "manifest_match": true
+    },
+    {
+      "path": "skill/README.md",
+      "sha256": "69ba634fa1e9254fa7f5d43c58a074a025fc3573bb5da163b0262279691b93c1",
+      "manifest_match": true
+    },
+    {
+      "path": "skill/references/adaptive-visual-inspection.md",
+      "sha256": "6855031e03651b36ffb23cc101659592383645f469fc7f08ad87fc81bbb83437",
+      "manifest_match": true
+    },
+    {
+      "path": "skill/references/defect-classification.md",
+      "sha256": "a65e480653ae7d749bf19f8ae0f48a7cdb76ce196f23c4d30cdb84535dd694d9",
+      "manifest_match": true
+    },
+    {
+      "path": "skill/references/quality-contract.md",
+      "sha256": "629ecc0f39b0aeb22c0dade36bef04dbd1fde7e4845a3b874fb1372c9c2eb713",
+      "manifest_match": true
+    },
+    {
+      "path": "skill/references/technical-validation.md",
+      "sha256": "f4096cc56281d99dafb6fda5a1d2250d316ca00512a3cf2525ffedb146e6b242",
+      "manifest_match": true
+    },
+    {
+      "path": "skill/SKILL.md",
+      "sha256": "84385aa4f57009da895223a7a7a2b34431024f949d1efcf047e1b73996052d4a",
+      "manifest_match": true
+    }
+  ],
+  "cases": {
+    "K1": {
+      "original.png": {
+        "size": [
+          1254,
+          1254
+        ],
+        "mode": "RGB",
+        "alpha_extrema": [
+          255,
+          255
+        ],
+        "ink_bbox_xyxy": [
+          210,
+          8,
+          1001,
+          1254
+        ],
+        "margins_ltrb": [
+          210,
+          8,
+          253,
+          0
+        ],
+        "unique_rgb_count": 29561,
+        "top_rgb_counts": [
+          [
+            [
+              254,
+              254,
+              254
+            ],
+            493777
+          ],
+          [
+            [
+              253,
+              253,
+              253
+            ],
+            200082
+          ],
+          [
+            [
+              254,
+              254,
+              253
+            ],
+            179147
+          ],
+          [
+            [
+              253,
+              253,
+              254
+            ],
+            67546
+          ],
+          [
+            [
+              254,
+              253,
+              253
+            ],
+            49979
+          ],
+          [
+            [
+              255,
+              255,
+              255
+            ],
+            48386
+          ],
+          [
+            [
+              255,
+              255,
+              254
+            ],
+            46477
+          ],
+          [
+            [
+              254,
+              253,
+              254
+            ],
+            35998
+          ],
+          [
+            [
+              253,
+              254,
+              254
+            ],
+            27331
+          ],
+          [
+            [
+              253,
+              254,
+              253
+            ],
+            24236
+          ]
+        ],
+        "ink_pixel_count": 156752
+      },
+      "mask.png": {
+        "size": [
+          1254,
+          1254
+        ],
+        "mode": "L",
+        "alpha_extrema": [
+          255,
+          255
+        ],
+        "ink_bbox_xyxy": [
+          210,
+          8,
+          1002,
+          1254
+        ],
+        "margins_ltrb": [
+          210,
+          8,
+          252,
+          0
+        ],
+        "unique_rgb_count": 2,
+        "top_rgb_counts": [
+          [
+            [
+              255,
+              255,
+              255
+            ],
+            1392039
+          ],
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            180477
+          ]
+        ],
+        "ink_pixel_count": 180477
+      },
+      "render.png": {
+        "size": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "alpha_extrema": [
+          255,
+          255
+        ],
+        "ink_bbox_xyxy": [
+          210,
+          8,
+          1001,
+          1254
+        ],
+        "margins_ltrb": [
+          210,
+          8,
+          253,
+          0
+        ],
+        "unique_rgb_count": 8,
+        "top_rgb_counts": [
+          [
+            [
+              255,
+              255,
+              255
+            ],
+            1400132
+          ],
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            145095
+          ],
+          [
+            [
+              127,
+              127,
+              127
+            ],
+            10842
+          ],
+          [
+            [
+              64,
+              64,
+              64
+            ],
+            8251
+          ],
+          [
+            [
+              191,
+              191,
+              191
+            ],
+            8181
+          ],
+          [
+            [
+              248,
+              248,
+              248
+            ],
+            7
+          ],
+          [
+            [
+              243,
+              243,
+              243
+            ],
+            7
+          ],
+          [
+            [
+              60,
+              60,
+              60
+            ],
+            1
+          ]
+        ],
+        "ink_pixel_count": 164189
+      },
+      "svg": {
+        "root_attributes": {
+          "version": "1.1",
+          "width": "1254px",
+          "height": "1254px",
+          "viewBox": "0 0 1254 1254"
+        },
+        "elements": {
+          "path": 398,
+          "polyline": 0,
+          "line": 0,
+          "circle": 0,
+          "rect": 0
+        }
+      }
+    },
+    "K2": {
+      "original.png": {
+        "size": [
+          1254,
+          1254
+        ],
+        "mode": "RGB",
+        "alpha_extrema": [
+          255,
+          255
+        ],
+        "ink_bbox_xyxy": [
+          217,
+          13,
+          1030,
+          1247
+        ],
+        "margins_ltrb": [
+          217,
+          13,
+          224,
+          7
+        ],
+        "unique_rgb_count": 28054,
+        "top_rgb_counts": [
+          [
+            [
+              254,
+              254,
+              254
+            ],
+            491903
+          ],
+          [
+            [
+              253,
+              253,
+              253
+            ],
+            194504
+          ],
+          [
+            [
+              254,
+              254,
+              253
+            ],
+            181701
+          ],
+          [
+            [
+              253,
+              253,
+              254
+            ],
+            65383
+          ],
+          [
+            [
+              255,
+              255,
+              254
+            ],
+            49928
+          ],
+          [
+            [
+              255,
+              255,
+              255
+            ],
+            49497
+          ],
+          [
+            [
+              254,
+              253,
+              253
+            ],
+            44429
+          ],
+          [
+            [
+              254,
+              253,
+              254
+            ],
+            33993
+          ],
+          [
+            [
+              253,
+              254,
+              254
+            ],
+            25184
+          ],
+          [
+            [
+              253,
+              254,
+              253
+            ],
+            23632
+          ]
+        ],
+        "ink_pixel_count": 162523
+      },
+      "mask.png": {
+        "size": [
+          1254,
+          1254
+        ],
+        "mode": "L",
+        "alpha_extrema": [
+          255,
+          255
+        ],
+        "ink_bbox_xyxy": [
+          217,
+          13,
+          1030,
+          1247
+        ],
+        "margins_ltrb": [
+          217,
+          13,
+          224,
+          7
+        ],
+        "unique_rgb_count": 2,
+        "top_rgb_counts": [
+          [
+            [
+              255,
+              255,
+              255
+            ],
+            1385597
+          ],
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            186919
+          ]
+        ],
+        "ink_pixel_count": 186919
+      },
+      "render.png": {
+        "size": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "alpha_extrema": [
+          255,
+          255
+        ],
+        "ink_bbox_xyxy": [
+          217,
+          13,
+          1030,
+          1247
+        ],
+        "margins_ltrb": [
+          217,
+          13,
+          224,
+          7
+        ],
+        "unique_rgb_count": 7,
+        "top_rgb_counts": [
+          [
+            [
+              255,
+              255,
+              255
+            ],
+            1394821
+          ],
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            149374
+          ],
+          [
+            [
+              127,
+              127,
+              127
+            ],
+            11403
+          ],
+          [
+            [
+              64,
+              64,
+              64
+            ],
+            8503
+          ],
+          [
+            [
+              191,
+              191,
+              191
+            ],
+            8391
+          ],
+          [
+            [
+              248,
+              248,
+              248
+            ],
+            12
+          ],
+          [
+            [
+              243,
+              243,
+              243
+            ],
+            12
+          ]
+        ],
+        "ink_pixel_count": 169280
+      },
+      "svg": {
+        "root_attributes": {
+          "version": "1.1",
+          "width": "1254px",
+          "height": "1254px",
+          "viewBox": "0 0 1254 1254"
+        },
+        "elements": {
+          "path": 392,
+          "polyline": 0,
+          "line": 0,
+          "circle": 0,
+          "rect": 0
+        }
+      }
+    }
+  }
+}

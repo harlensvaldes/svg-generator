@@ -1,0 +1,227 @@
+[
+  {
+    "name": "face",
+    "stage": "original",
+    "source": "original-initial.png",
+    "source_sha256": "b1f030e688bd60369201c3be49c97d6f05fbdb97bb7f0b387b31bf495afee3c9",
+    "bbox_xywh": [
+      365,
+      140,
+      240,
+      190
+    ],
+    "scale": 3,
+    "resampling": "nearest-neighbor",
+    "path": "face-original-3x.png"
+  },
+  {
+    "name": "face",
+    "stage": "mask",
+    "source": "real-mask.png",
+    "source_sha256": "73c3550372ad3a9608ed5588b9ea7a35b148ad93f26a4747f9ed5e129944da99",
+    "bbox_xywh": [
+      365,
+      140,
+      240,
+      190
+    ],
+    "scale": 3,
+    "resampling": "nearest-neighbor",
+    "path": "face-mask-3x.png"
+  },
+  {
+    "name": "grip",
+    "stage": "original",
+    "source": "original-initial.png",
+    "source_sha256": "b1f030e688bd60369201c3be49c97d6f05fbdb97bb7f0b387b31bf495afee3c9",
+    "bbox_xywh": [
+      300,
+      370,
+      145,
+      185
+    ],
+    "scale": 3,
+    "resampling": "nearest-neighbor",
+    "path": "grip-original-3x.png"
+  },
+  {
+    "name": "grip",
+    "stage": "mask",
+    "source": "real-mask.png",
+    "source_sha256": "73c3550372ad3a9608ed5588b9ea7a35b148ad93f26a4747f9ed5e129944da99",
+    "bbox_xywh": [
+      300,
+      370,
+      145,
+      185
+    ],
+    "scale": 3,
+    "resampling": "nearest-neighbor",
+    "path": "grip-mask-3x.png"
+  },
+  {
+    "name": "free-hand",
+    "stage": "original",
+    "source": "original-initial.png",
+    "source_sha256": "b1f030e688bd60369201c3be49c97d6f05fbdb97bb7f0b387b31bf495afee3c9",
+    "bbox_xywh": [
+      686,
+      815,
+      115,
+      200
+    ],
+    "scale": 3,
+    "resampling": "nearest-neighbor",
+    "path": "free-hand-original-3x.png"
+  },
+  {
+    "name": "free-hand",
+    "stage": "mask",
+    "source": "real-mask.png",
+    "source_sha256": "73c3550372ad3a9608ed5588b9ea7a35b148ad93f26a4747f9ed5e129944da99",
+    "bbox_xywh": [
+      686,
+      815,
+      115,
+      200
+    ],
+    "scale": 3,
+    "resampling": "nearest-neighbor",
+    "path": "free-hand-mask-3x.png"
+  },
+  {
+    "name": "boots",
+    "stage": "original",
+    "source": "original-initial.png",
+    "source_sha256": "b1f030e688bd60369201c3be49c97d6f05fbdb97bb7f0b387b31bf495afee3c9",
+    "bbox_xywh": [
+      214,
+      1310,
+      470,
+      350
+    ],
+    "scale": 3,
+    "resampling": "nearest-neighbor",
+    "path": "boots-original-3x.png"
+  },
+  {
+    "name": "boots",
+    "stage": "mask",
+    "source": "real-mask.png",
+    "source_sha256": "73c3550372ad3a9608ed5588b9ea7a35b148ad93f26a4747f9ed5e129944da99",
+    "bbox_xywh": [
+      214,
+      1310,
+      470,
+      350
+    ],
+    "scale": 3,
+    "resampling": "nearest-neighbor",
+    "path": "boots-mask-3x.png"
+  },
+  {
+    "name": "leaf-left",
+    "stage": "original",
+    "source": "original-initial.png",
+    "source_sha256": "b1f030e688bd60369201c3be49c97d6f05fbdb97bb7f0b387b31bf495afee3c9",
+    "bbox_xywh": [
+      0,
+      125,
+      280,
+      400
+    ],
+    "scale": 3,
+    "resampling": "nearest-neighbor",
+    "path": "leaf-left-original-3x.png"
+  },
+  {
+    "name": "leaf-left",
+    "stage": "mask",
+    "source": "real-mask.png",
+    "source_sha256": "73c3550372ad3a9608ed5588b9ea7a35b148ad93f26a4747f9ed5e129944da99",
+    "bbox_xywh": [
+      0,
+      125,
+      280,
+      400
+    ],
+    "scale": 3,
+    "resampling": "nearest-neighbor",
+    "path": "leaf-left-mask-3x.png"
+  },
+  {
+    "name": "face",
+    "stage": "render",
+    "source": "svg-render.png",
+    "source_sha256": "a720fb11aabf6ec889766f22448f4e87383140c450954a43d7cb470e63b2c18e",
+    "bbox_xywh": [
+      365,
+      140,
+      240,
+      190
+    ],
+    "scale": 3,
+    "resampling": "nearest-neighbor",
+    "path": "face-render-3x.png"
+  },
+  {
+    "name": "grip",
+    "stage": "render",
+    "source": "svg-render.png",
+    "source_sha256": "a720fb11aabf6ec889766f22448f4e87383140c450954a43d7cb470e63b2c18e",
+    "bbox_xywh": [
+      300,
+      370,
+      145,
+      185
+    ],
+    "scale": 3,
+    "resampling": "nearest-neighbor",
+    "path": "grip-render-3x.png"
+  },
+  {
+    "name": "free-hand",
+    "stage": "render",
+    "source": "svg-render.png",
+    "source_sha256": "a720fb11aabf6ec889766f22448f4e87383140c450954a43d7cb470e63b2c18e",
+    "bbox_xywh": [
+      686,
+      815,
+      115,
+      200
+    ],
+    "scale": 3,
+    "resampling": "nearest-neighbor",
+    "path": "free-hand-render-3x.png"
+  },
+  {
+    "name": "boots",
+    "stage": "render",
+    "source": "svg-render.png",
+    "source_sha256": "a720fb11aabf6ec889766f22448f4e87383140c450954a43d7cb470e63b2c18e",
+    "bbox_xywh": [
+      214,
+      1310,
+      470,
+      350
+    ],
+    "scale": 3,
+    "resampling": "nearest-neighbor",
+    "path": "boots-render-3x.png"
+  },
+  {
+    "name": "leaf-left",
+    "stage": "render",
+    "source": "svg-render.png",
+    "source_sha256": "a720fb11aabf6ec889766f22448f4e87383140c450954a43d7cb470e63b2c18e",
+    "bbox_xywh": [
+      0,
+      125,
+      280,
+      400
+    ],
+    "scale": 3,
+    "resampling": "nearest-neighbor",
+    "path": "leaf-left-render-3x.png"
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "source_order": [
+    "original",
+    "real_mask"
+  ],
+  "global": {
+    "file": "global-original-mask.png",
+    "scale": 0.5,
+    "resampling": "NEAREST",
+    "purpose": "declared diagnostic viewing size only; no final-use size supplied"
+  },
+  "handle": {
+    "file": "handle-comparison-4x.png",
+    "box_xywh": [
+      230,
+      475,
+      105,
+      73
+    ],
+    "scale": 4,
+    "resampling": "NEAREST"
+  },
+  "source_hashes": {
+    "output\\validation\\TS-DB-INTEGRATED-PRODUCTION-TEST-001\\P04\\candidate-initial-original.png": "decfa930024b41e02371799b7ecb1807c884e127c32630bfacde830bb80f43f7",
+    "output\\validation\\TS-DB-INTEGRATED-PRODUCTION-TEST-001\\P04\\diagnostic-initial\\mask-real.png": "0bb33e2bf93f7f9bb39c9a4ad150f0b535500aff2e246096e30cdd11579285ce"
+  }
+}

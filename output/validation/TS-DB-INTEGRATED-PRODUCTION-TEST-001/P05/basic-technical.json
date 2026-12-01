@@ -1,0 +1,31 @@
+{
+  "variant": "basic",
+  "wall_elapsed_seconds": 1.5606220999979996,
+  "engine_elapsed_ms": 1557.604,
+  "source_sha256": "cd44905600c9a9b2e0ac06d4dda9af4eb0c0436a575504319382293a48096e8d",
+  "svg_sha256": "9da1e93311900c89aa60002d1798d4d2c095c0cc0d2dd2270286ba9e2191c771",
+  "actual_mask_npy_sha256": "b9b328b4609e759acff11fca6aa87db3be31a33b3e66f6d27f1df7c336f1ddc1",
+  "mask_shape": [
+    1254,
+    1254
+  ],
+  "mask_callback_count": 1,
+  "head_crop": {
+    "xywh": [
+      260,
+      190,
+      360,
+      245
+    ],
+    "factor": 3,
+    "resampling": "NEAREST"
+  },
+  "global_view": {
+    "size": [
+      627,
+      627
+    ],
+    "resampling": "LANCZOS",
+    "source_preserved": true
+  }
+}

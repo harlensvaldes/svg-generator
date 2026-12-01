@@ -1,0 +1,1384 @@
+{
+  "schema": "trazostudio.blind-technical-review.v1",
+  "reviewer_role": "Revisión técnica independiente, ciega al tratamiento",
+  "language": "es",
+  "scope": {
+    "available_cases": 22,
+    "reviewed_cases": 22,
+    "conditions_hidden": true,
+    "condition_inference_attempted": false,
+    "generative_calls": 0,
+    "extractor_runs": 0,
+    "output_owned": "reviews/technical-review.json"
+  },
+  "method": [
+    "Solo se consultaron los cuatro documentos blind autorizados y los PNG enumerados en ellos.",
+    "Los22 casos se inspeccionaron mediante comparación completa y files.face-comparison: original→máscara real→preview SVG. Las comparaciones completas incluyen mapas de regiones originales y diagnósticos; sus colores no son correspondencias de identidad entre mapas.",
+    "Se inspeccionaron además originales y previews SVG nativos separados de B06, B12, B20 y B24 para resolver detalles pequeños.",
+    "status describe conservación de legibilidad respecto al original, no aprobación C0/C1 ni satisfacción completa de la petición. Conservada admite defectos menores; parcial registra degradación local clara de un rasgo o separación fina. Ninguna identidad de figura se perdió por completo.",
+    "MARK se reserva para acentos compactos semánticos. Las manchas de manto, cejas de banda, dientes, barba, melena y ropa no se reclasifican como MARK. Los defectos ya originales se consignan por separado.",
+    "Los rótulos ADMISIBLE_C1_BASIC_ONLY corresponden al acento observado y no equivalen a PASS de la imagen. Sólidos con brillo en avanzada no se califican como pupilas huecas.",
+    "No se usa el total de regiones, número de paths, IoU ni validez SVG como prueba de utilidad/fidelidad."
+  ],
+  "limitations": [
+    "Inspección visual de PNG suministrados. No se inspeccionó código extractor, XML SVG, parámetros, prompts, referencias, clave de condiciones ni otras revisiones.",
+    "Las vistas completas reducen el tamaño de rasgos pequeños. Se usaron las comparaciones faciales ampliadas y nativas selectivas; los rasgos diminutos no resueltos se registran como indeterminados.",
+    "Las regiones listadas son relevantes visualmente; no constituyen inventario exhaustivo de todos los componentes conectados. No se confirmó la topología exacta ni el cierre de cada hueco de trenzado, diente o uña.",
+    "No se ejecutó segundo extractor ni análisis numérico nuevo de máscaras/protección. own_ink_protected es una declaración del manifiesto, separada de la observación visual.",
+    "La comparación visual no garantiza igualdad de píxeles, exactitud RGB ni preservación de toda tinta en un mapa propio.",
+    "No se ejecutó coloreado E2E ni animación. Ambas quedan NO VERIFICADO."
+  ],
+  "summary": {
+    "legibility_counts": {
+      "conservada": 18,
+      "parcial": 4,
+      "perdida": 0
+    },
+    "scope_of_conclusion": "Se conserva la legibilidad global de las figuras; cuatro casos muestran degradación local suficiente para status parcial. Los fallos gráficos originales siguen siendo originales. No es una certificación de fidelidad exhaustiva o de funcionalidad de coloreado."
+  },
+  "entries": [
+    {
+      "id": "B01",
+      "status": "conservada",
+      "legibility_note": "León completo y rugido legibles. Las alteraciones locales de grosor no borran dientes, lengua ni ojos.",
+      "original_to_mask_legibility": "Conservada visualmente en los rasgos inspeccionados; la máscara no corrige los defectos originales.",
+      "marks": [
+        {
+          "location": "Fosa nasal izquierda de la imagen",
+          "original": "Óvalo sólido, sin centro blanco.",
+          "admissibility_in_original": "INADMISIBLE",
+          "original_to_mask": "Sobrevive visualmente; no se observa desaparición en la máscara real.",
+          "mask_to_svg": "Sobrevive como masa sólida; se deforma y se adhiere más al borde inferior de la nariz."
+        },
+        {
+          "location": "Fosa nasal derecha de la imagen",
+          "original": "Óvalo sólido estrecho, sin centro blanco.",
+          "admissibility_in_original": "INADMISIBLE",
+          "original_to_mask": "Sobrevive visualmente; no se observa desaparición en la máscara real.",
+          "mask_to_svg": "Sobrevive, algo fusionado con el borde nasal en el preview."
+        }
+      ],
+      "regions": [
+        {
+          "location": "Ojos",
+          "original": "Contornos oculares visibles; solo se considera hueco el blanco realmente visible.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Los interiores blancos y las indicaciones oculares permanecen reconocibles.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Boca: cavidad, dientes y lengua",
+          "original": "Cavidad abierta con dientes y lengua delineados en blanco.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "La cavidad abierta, los colmillos y la lengua mantienen interiores blancos distinguibles.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Superficies grandes y extremos",
+          "original": "Melena, cuerpo, patas, cola y uñas con blancos visibles; varias líneas de mechón son abiertas y no constituyen regiones independientes.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Figura completa, pose y límites principales conservados; no se observa recorte nuevo.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        }
+      ],
+      "defects_original": [
+        "Las dos fosas son sólidas en el original avanzado: no atribuirlo a la extracción.",
+        "Las cejas contienen cuñas de tinta y la melena usa puntas rellenas; no son MARK admisibles."
+      ],
+      "defects_after_mask": [
+        "En SVG hay abultamientos y pequeños empalmes nuevos en uniones de melena/cejas y en el contorno nasal; los interiores esenciales siguen visibles."
+      ],
+      "protection_note": "technical-manifest.json declara own_ink_protected=true. Se comprueba coherencia visual original→máscara, pero no se dispone de mapa de protección separado ni se recalculó la inclusión píxel a píxel; la declaración no certifica fidelidad SVG ni coloreado E2E.",
+      "evidence_files": [
+        "blind/B01-comparison.png",
+        "blind/B01-face-comparison.png"
+      ],
+      "native_views_separately_inspected": false
+    },
+    {
+      "id": "B02",
+      "status": "conservada",
+      "legibility_note": "Expresión, barba, túnica, mano y bastón siguen legibles.",
+      "original_to_mask_legibility": "Conservada visualmente en los rasgos inspeccionados; la máscara no corrige los defectos originales.",
+      "marks": [
+        {
+          "location": "Pupila izquierda de la imagen",
+          "original": "Punto compacto sólido dentro del ojo, blanco visible alrededor.",
+          "admissibility_in_original": "ADMISIBLE_C1_BASIC_ONLY",
+          "original_to_mask": "Sobrevive visualmente; no se observa desaparición en la máscara real.",
+          "mask_to_svg": "Sobrevive; el preview lo une algo más al borde ocular."
+        },
+        {
+          "location": "Pupila derecha de la imagen",
+          "original": "Punto compacto sólido junto al borde inferior del ojo, con blanco visible alrededor.",
+          "admissibility_in_original": "ADMISIBLE_C1_BASIC_ONLY",
+          "original_to_mask": "Sobrevive visualmente; no se observa desaparición en la máscara real.",
+          "mask_to_svg": "Sobrevive en posición; no hay colapso confirmado."
+        }
+      ],
+      "regions": [
+        {
+          "location": "Ojos",
+          "original": "Contornos oculares visibles; solo se considera hueco el blanco realmente visible.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Los interiores blancos y las indicaciones oculares permanecen reconocibles.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Nariz y boca",
+          "original": "Nariz delineada sin fosas separadas; boca oculta bajo el bigote, sin cavidad abierta visible.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Configuración conservada; no se inventa una cavidad ni fosas huecas.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Ceja, barba y ropa",
+          "original": "Bandas de ceja con blanco; barba y túnica blancas, broche y cinturón delineados.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Blancos principales y motivos de túnica legibles; contornos pequeños más irregulares.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Superficies grandes y extremos",
+          "original": "Capa, botas y bastón completos.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Figura completa, pose y límites principales conservados; no se observa recorte nuevo.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        }
+      ],
+      "defects_original": [
+        "Pupilas sólidas: fallan C0, aunque estos dos acentos compactos pueden ser admisibles bajo C1 básico.",
+        "No hay indicaciones de fosas diferenciadas; no se presupone un hueco oculto."
+      ],
+      "defects_after_mask": [
+        "Pequeños nódulos SVG en uniones pelo/capa y borde de cejas; sin pérdida esencial confirmada."
+      ],
+      "protection_note": "technical-manifest.json declara own_ink_protected=true. Se comprueba coherencia visual original→máscara, pero no se dispone de mapa de protección separado ni se recalculó la inclusión píxel a píxel; la declaración no certifica fidelidad SVG ni coloreado E2E.",
+      "evidence_files": [
+        "blind/B02-comparison.png",
+        "blind/B02-face-comparison.png"
+      ],
+      "native_views_separately_inspected": false
+    },
+    {
+      "id": "B03",
+      "status": "conservada",
+      "legibility_note": "Perro, ojos, manchas delineadas y extremidades legibles.",
+      "original_to_mask_legibility": "Conservada visualmente en los rasgos inspeccionados; la máscara no corrige los defectos originales.",
+      "marks": [],
+      "regions": [
+        {
+          "location": "Ojos",
+          "original": "Contornos oculares visibles; solo se considera hueco el blanco realmente visible.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Ambos óvalos pupilares blancos sobreviven; el ojo lejano sigue siendo pequeño.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Nariz y boca",
+          "original": "Nariz blanca subdividida por línea superior; boca cerrada lineal. No se observan dos fosas diferenciadas.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Nariz blanca y boca lineal conservadas.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Manchas del manto",
+          "original": "Manchas delineadas con interior blanco en orejas, cara, tronco y patas; son REGION.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Se mantienen los blancos de las manchas visibles; las pequeñas de patas siguen presentes.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Superficies grandes y extremos",
+          "original": "Collar, cola y cuatro patas visibles completos.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Figura completa, pose y límites principales conservados; no se observa recorte nuevo.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        }
+      ],
+      "defects_original": [
+        "Las fosas no están diferenciadas en el original; no es una pérdida posterior."
+      ],
+      "defects_after_mask": [
+        "El SVG irregulariza levemente la unión ojo lejano/oreja y los remates de cuello; no se confirma pérdida de una región relevante."
+      ],
+      "protection_note": "technical-manifest.json declara own_ink_protected=true. Se comprueba coherencia visual original→máscara, pero no se dispone de mapa de protección separado ni se recalculó la inclusión píxel a píxel; la declaración no certifica fidelidad SVG ni coloreado E2E.",
+      "evidence_files": [
+        "blind/B03-comparison.png",
+        "blind/B03-face-comparison.png"
+      ],
+      "native_views_separately_inspected": false
+    },
+    {
+      "id": "B04",
+      "status": "conservada",
+      "legibility_note": "La identidad y la expresión se mantienen, incluidas las manchas ya sólidas del original.",
+      "original_to_mask_legibility": "Conservada visualmente en los rasgos inspeccionados; la máscara no corrige los defectos originales.",
+      "marks": [
+        {
+          "location": "Pupila izquierda de la imagen",
+          "original": "Acento sólido local, blanco restante dentro del ojo.",
+          "admissibility_in_original": "ADMISIBLE_C1_BASIC_ONLY",
+          "original_to_mask": "Sobrevive visualmente; no se observa desaparición en la máscara real.",
+          "mask_to_svg": "Sobrevive, cambia de disco liso a contorno algo irregular unido al borde ocular."
+        },
+        {
+          "location": "Pupila derecha de la imagen",
+          "original": "Acento sólido parcialmente próximo al borde inferior ocular.",
+          "admissibility_in_original": "ADMISIBLE_C1_BASIC_ONLY",
+          "original_to_mask": "Sobrevive visualmente; no se observa desaparición en la máscara real.",
+          "mask_to_svg": "Sobrevive en posición, con mayor empalme al borde inferior."
+        }
+      ],
+      "regions": [
+        {
+          "location": "Ojos",
+          "original": "Contornos oculares visibles; solo se considera hueco el blanco realmente visible.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Los interiores blancos y las indicaciones oculares permanecen reconocibles.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Nariz y boca",
+          "original": "Nariz hueca sin fosas individualizadas; boca cerrada lineal.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Se conserva el interior de la nariz y la línea de boca.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Manchas del manto",
+          "original": "Mezcla de manchas huecas y manchas sólidas en orejas, mejilla, cuello y extremidades.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Ambos tipos sobreviven; las manchas sólidas no se convierten en regiones coloreables.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Superficies grandes y extremos",
+          "original": "Cuerpo y patas completos.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Figura completa, pose y límites principales conservados; no se observa recorte nuevo.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        }
+      ],
+      "defects_original": [
+        "Varias manchas de manto ya están rellenas: son REGION inválidas, nunca MARK aunque sean pequeñas.",
+        "Pupilas sólidas incumplen C0; ausencia de fosas separadas en el original."
+      ],
+      "defects_after_mask": [
+        "Contorno de pupila cercana menos regular; pequeñas protuberancias en unión de collar/orejas. No hay pérdida grande nueva."
+      ],
+      "protection_note": "technical-manifest.json declara own_ink_protected=true. Se comprueba coherencia visual original→máscara, pero no se dispone de mapa de protección separado ni se recalculó la inclusión píxel a píxel; la declaración no certifica fidelidad SVG ni coloreado E2E.",
+      "evidence_files": [
+        "blind/B04-comparison.png",
+        "blind/B04-face-comparison.png"
+      ],
+      "native_views_separately_inspected": false
+    },
+    {
+      "id": "B05",
+      "status": "conservada",
+      "legibility_note": "Manchas, ojos y fosas huecas siguen legibles.",
+      "original_to_mask_legibility": "Conservada visualmente en los rasgos inspeccionados; la máscara no corrige los defectos originales.",
+      "marks": [],
+      "regions": [
+        {
+          "location": "Ojos",
+          "original": "Contornos oculares visibles; solo se considera hueco el blanco realmente visible.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Se mantienen las dos indicaciones pupilares huecas.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Nariz y boca",
+          "original": "Dos pequeños óvalos nasales blancos dentro de nariz delineada; boca cerrada lineal.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Los dos huecos nasales conservan blanco; no se confirma relleno nuevo.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Manchas del manto",
+          "original": "Manchas blancas delineadas, incluidas formas irregulares del tronco.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Las manchas relevantes mantienen blanco y separación visual.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Superficies grandes y extremos",
+          "original": "Orejas, collar, cola y cuatro patas completos.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Figura completa, pose y límites principales conservados; no se observa recorte nuevo.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        }
+      ],
+      "defects_original": [],
+      "defects_after_mask": [
+        "Ligera rugosidad de contornos y engrosamiento en uniones del ojo lejano y collar. Sin pérdida de región relevante confirmada."
+      ],
+      "protection_note": "technical-manifest.json declara own_ink_protected=true. Se comprueba coherencia visual original→máscara, pero no se dispone de mapa de protección separado ni se recalculó la inclusión píxel a píxel; la declaración no certifica fidelidad SVG ni coloreado E2E.",
+      "evidence_files": [
+        "blind/B05-comparison.png",
+        "blind/B05-face-comparison.png"
+      ],
+      "native_views_separately_inspected": false
+    },
+    {
+      "id": "B06",
+      "status": "parcial",
+      "legibility_note": "Rugido y figura sobreviven, pero el acento pupilar cercano deja de ser un punto legible independiente.",
+      "original_to_mask_legibility": "Conservada visualmente en los rasgos inspeccionados; la máscara no corrige los defectos originales.",
+      "marks": [
+        {
+          "location": "Pupila del ojo cercano",
+          "original": "Punto sólido visible dentro de un iris delineado; inválido para avanzada.",
+          "admissibility_in_original": "INADMISIBLE",
+          "original_to_mask": "Sobrevive visualmente; no se observa desaparición en la máscara real.",
+          "mask_to_svg": "CAMBIA/COLAPSA COMO DISCO: en el SVG nativo queda como un pequeño gancho unido al párpado superior, en vez del punto original."
+        }
+      ],
+      "regions": [
+        {
+          "location": "Ojos",
+          "original": "Contornos oculares visibles; solo se considera hueco el blanco realmente visible.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "El blanco del ojo cercano se conserva, pero cambia el detalle de la mirada; ojo lejano muy pequeño y parcialmente tapado.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Fosas nasales",
+          "original": "Dos aperturas delineadas con blanco.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Ambas siguen visibles; la lejana es irregular y estrecha.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Boca: cavidad, dientes y lengua",
+          "original": "Cavidad abierta con dientes y lengua delineados en blanco.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "La cavidad abierta, los colmillos y la lengua mantienen interiores blancos distinguibles.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Superficies grandes y extremos",
+          "original": "Melena, uñas y cola delineadas con interior blanco.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Figura completa, pose y límites principales conservados; no se observa recorte nuevo.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        }
+      ],
+      "defects_original": [
+        "Pupila cercana sólida en variante avanzada; no se presume la semántica exacta del diminuto ojo lejano.",
+        "Cuñas de ceja y puntas de pelo ya sólidas."
+      ],
+      "defects_after_mask": [
+        "Cambio confirmado de forma y separación del acento pupilar cercano en el preview nativo.",
+        "Empalmes y nódulos en melena/cola y pequeños dientes; cavidad y lengua grandes sobreviven."
+      ],
+      "protection_note": "technical-manifest.json declara own_ink_protected=true. Se comprueba coherencia visual original→máscara, pero no se dispone de mapa de protección separado ni se recalculó la inclusión píxel a píxel; la declaración no certifica fidelidad SVG ni coloreado E2E.",
+      "evidence_files": [
+        "blind/B06-comparison.png",
+        "blind/B06-face-comparison.png",
+        "blind/B06.png",
+        "blind/B06-svg.png"
+      ],
+      "native_views_separately_inspected": true
+    },
+    {
+      "id": "B07",
+      "status": "conservada",
+      "legibility_note": "Pupilas sólidas y manchas huecas siguen distinguiéndose; no aparece pérdida esencial.",
+      "original_to_mask_legibility": "Conservada visualmente en los rasgos inspeccionados; la máscara no corrige los defectos originales.",
+      "marks": [
+        {
+          "location": "Pupila izquierda de la imagen",
+          "original": "Disco sólido local dentro del ojo delineado.",
+          "admissibility_in_original": "ADMISIBLE_C1_BASIC_ONLY",
+          "original_to_mask": "Sobrevive visualmente; no se observa desaparición en la máscara real.",
+          "mask_to_svg": "Sobrevive con borde más irregular y más contacto con el contorno ocular."
+        },
+        {
+          "location": "Pupila derecha de la imagen",
+          "original": "Pupila sólida local parcialmente junto al borde.",
+          "admissibility_in_original": "ADMISIBLE_C1_BASIC_ONLY",
+          "original_to_mask": "Sobrevive visualmente; no se observa desaparición en la máscara real.",
+          "mask_to_svg": "Sobrevive en posición, algo más fusionada con el borde inferior."
+        }
+      ],
+      "regions": [
+        {
+          "location": "Ojos",
+          "original": "Contornos oculares visibles; solo se considera hueco el blanco realmente visible.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Los interiores blancos y las indicaciones oculares permanecen reconocibles.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Nariz y boca",
+          "original": "Nariz blanca sin fosas individualizadas; boca cerrada lineal.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Blanco nasal y línea bucal conservados.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Manchas del manto",
+          "original": "Manchas huecas, algunas tangentes al lomo.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Los interiores visibles se mantienen; no se confirma apertura de mancha nueva.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Superficies grandes y extremos",
+          "original": "Collar, cola y patas completos.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Figura completa, pose y límites principales conservados; no se observa recorte nuevo.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        }
+      ],
+      "defects_original": [
+        "Pupilas sólidas incumplen C0; no se representan fosas separadas."
+      ],
+      "defects_after_mask": [
+        "Cambios locales de borde de pupila y uniones collar/lomo; ninguna pérdida de región relevante confirmada."
+      ],
+      "protection_note": "technical-manifest.json declara own_ink_protected=true. Se comprueba coherencia visual original→máscara, pero no se dispone de mapa de protección separado ni se recalculó la inclusión píxel a píxel; la declaración no certifica fidelidad SVG ni coloreado E2E.",
+      "evidence_files": [
+        "blind/B07-comparison.png",
+        "blind/B07-face-comparison.png"
+      ],
+      "native_views_separately_inspected": false
+    },
+    {
+      "id": "B08",
+      "status": "conservada",
+      "legibility_note": "Cara, boca lineal, barba y ornamento de túnica conservan legibilidad.",
+      "original_to_mask_legibility": "Conservada visualmente en los rasgos inspeccionados; la máscara no corrige los defectos originales.",
+      "marks": [
+        {
+          "location": "Pupila izquierda de la imagen",
+          "original": "Óvalo sólido vertical, con blanco ocular alrededor.",
+          "admissibility_in_original": "INDETERMINADO",
+          "original_to_mask": "Sobrevive visualmente; no se observa desaparición en la máscara real.",
+          "mask_to_svg": "Sobrevive; la separación respecto al borde inferior es menos clara."
+        },
+        {
+          "location": "Pupila derecha de la imagen",
+          "original": "Acento sólido vertical, parcialmente junto a nariz/borde ocular.",
+          "admissibility_in_original": "INDETERMINADO",
+          "original_to_mask": "Sobrevive visualmente; no se observa desaparición en la máscara real.",
+          "mask_to_svg": "Sobrevive en posición, irregular y más adherido al borde."
+        }
+      ],
+      "regions": [
+        {
+          "location": "Ojos",
+          "original": "Contornos oculares visibles; solo se considera hueco el blanco realmente visible.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Los interiores blancos y las indicaciones oculares permanecen reconocibles.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Nariz y boca",
+          "original": "Nariz delineada sin fosas individualizadas; boca cerrada corta bajo el bigote.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "La boca sigue lineal; no se requiere inventar una cavidad abierta.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Barba, ropa y accesorios",
+          "original": "Barba y ropa blancas; broche circular, hebilla y triquetra de falda delimitados.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Los motivos principales sobreviven con pequeños cambios de grosor.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Superficies grandes y extremos",
+          "original": "Capa, botas y bastón completos.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Figura completa, pose y límites principales conservados; no se observa recorte nuevo.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        }
+      ],
+      "defects_original": [
+        "Pupilas sólidas incumplen C0. Admisibilidad C1 indeterminada: son óvalos verticales, no discos inequívocos; no se fuerza una etiqueta favorable.",
+        "Fosas no individualizadas en el original."
+      ],
+      "defects_after_mask": [
+        "Pequeños empalmes nuevos en ceja derecha y borde ocular; sin pérdida grande confirmada."
+      ],
+      "protection_note": "technical-manifest.json declara own_ink_protected=true. Se comprueba coherencia visual original→máscara, pero no se dispone de mapa de protección separado ni se recalculó la inclusión píxel a píxel; la declaración no certifica fidelidad SVG ni coloreado E2E.",
+      "evidence_files": [
+        "blind/B08-comparison.png",
+        "blind/B08-face-comparison.png"
+      ],
+      "native_views_separately_inspected": false
+    },
+    {
+      "id": "B10",
+      "status": "conservada",
+      "legibility_note": "Rugido, lengua, colmillos y mirada se mantienen reconocibles.",
+      "original_to_mask_legibility": "Conservada visualmente en los rasgos inspeccionados; la máscara no corrige los defectos originales.",
+      "marks": [
+        {
+          "location": "Pupila del ojo cercano",
+          "original": "Disco sólido local bajo el párpado, con blanco ocular restante.",
+          "admissibility_in_original": "ADMISIBLE_C1_BASIC_ONLY",
+          "original_to_mask": "Sobrevive visualmente; no se observa desaparición en la máscara real.",
+          "mask_to_svg": "Sobrevive, algo deformado y unido al párpado."
+        },
+        {
+          "location": "Pupila del ojo lejano",
+          "original": "Parte de un disco sólido visible bajo el párpado; el resto no es visible.",
+          "admissibility_in_original": "INDETERMINADO",
+          "original_to_mask": "Sobrevive visualmente; no se observa desaparición en la máscara real.",
+          "mask_to_svg": "Sobrevive como acento parcial; separación exacta limitada por su tamaño."
+        }
+      ],
+      "regions": [
+        {
+          "location": "Ojos",
+          "original": "Contornos oculares visibles; solo se considera hueco el blanco realmente visible.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Los interiores blancos y las indicaciones oculares permanecen reconocibles.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Nariz",
+          "original": "Dos fosas pequeñas con blanco en el original.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "La cercana conserva blanco; la lejana se estrecha y su borde resulta irregular, sin afirmar cierre total.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Boca: cavidad, dientes y lengua",
+          "original": "Cavidad abierta con dientes y lengua delineados en blanco.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "La cavidad abierta, los colmillos y la lengua mantienen interiores blancos distinguibles.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Superficies grandes y extremos",
+          "original": "Melena, cuerpo, patas redondeadas y cola completos.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Figura completa, pose y límites principales conservados; no se observa recorte nuevo.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        }
+      ],
+      "defects_original": [
+        "Pupilas sólidas incumplen C0.",
+        "Ceja en cuña y pelo con grosor variable ya presentes en un original básico; no son fallos creados por la máscara."
+      ],
+      "defects_after_mask": [
+        "La fosa lejana se vuelve menos clara y la pupila cercana más irregular en SVG; cavidad, dientes y lengua no colapsan."
+      ],
+      "protection_note": "technical-manifest.json declara own_ink_protected=true. Se comprueba coherencia visual original→máscara, pero no se dispone de mapa de protección separado ni se recalculó la inclusión píxel a píxel; la declaración no certifica fidelidad SVG ni coloreado E2E.",
+      "evidence_files": [
+        "blind/B10-comparison.png",
+        "blind/B10-face-comparison.png"
+      ],
+      "native_views_separately_inspected": false
+    },
+    {
+      "id": "B11",
+      "status": "conservada",
+      "legibility_note": "La cara esquemática y los motivos de ropa mantienen su lectura.",
+      "original_to_mask_legibility": "Conservada visualmente en los rasgos inspeccionados; la máscara no corrige los defectos originales.",
+      "marks": [],
+      "regions": [
+        {
+          "location": "Ojos",
+          "original": "Contornos oculares visibles; solo se considera hueco el blanco realmente visible.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Los dos círculos oculares blancos sobreviven. No se afirma iris/pupila adicional dentro de ellos.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Nariz y boca",
+          "original": "Nariz sin fosas diferenciadas; zona de boca tapada por el bigote.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Sin cambio esencial visible ni cavidad nueva.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Ceja, barba, túnica y bastón",
+          "original": "Cejas de banda hueca; barba blanca; broche, hebilla y triquetra delimitados.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Interiores principales conservados; remates pequeños más ásperos.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Superficies grandes y extremos",
+          "original": "Figura y bastón completos.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Figura completa, pose y límites principales conservados; no se observa recorte nuevo.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        }
+      ],
+      "defects_original": [
+        "No se distingue pupila adicional dentro de los círculos oculares ni fosas separadas; no dar estos rasgos por demostrados."
+      ],
+      "defects_after_mask": [
+        "Abultamientos locales de remates de pelo/capa y pequeñas uniones; no se confirma pérdida de REGION esencial."
+      ],
+      "protection_note": "technical-manifest.json declara own_ink_protected=true. Se comprueba coherencia visual original→máscara, pero no se dispone de mapa de protección separado ni se recalculó la inclusión píxel a píxel; la declaración no certifica fidelidad SVG ni coloreado E2E.",
+      "evidence_files": [
+        "blind/B11-comparison.png",
+        "blind/B11-face-comparison.png"
+      ],
+      "native_views_separately_inspected": false
+    },
+    {
+      "id": "B12",
+      "status": "parcial",
+      "legibility_note": "Figura y ojos siguen legibles; el broche y detalles de trenzado pierden separación interna fina.",
+      "original_to_mask_legibility": "Conservada visualmente en los rasgos inspeccionados; la máscara no corrige los defectos originales.",
+      "marks": [
+        {
+          "location": "Pupila izquierda de la imagen",
+          "original": "Masa pupilar sólida con pequeño brillo blanco, no pupila hueca.",
+          "admissibility_in_original": "INADMISIBLE",
+          "original_to_mask": "Sobrevive visualmente; no se observa desaparición en la máscara real.",
+          "mask_to_svg": "Sobrevive con brillo blanco visible a resolución nativa; se deforma el borde."
+        },
+        {
+          "location": "Pupila derecha de la imagen",
+          "original": "Masa pupilar sólida con pequeño brillo blanco.",
+          "admissibility_in_original": "INADMISIBLE",
+          "original_to_mask": "Sobrevive visualmente; no se observa desaparición en la máscara real.",
+          "mask_to_svg": "Sobrevive con brillo blanco visible; más irregular, sin afirmar colapso total del brillo."
+        }
+      ],
+      "regions": [
+        {
+          "location": "Ojos",
+          "original": "Contornos oculares visibles; solo se considera hueco el blanco realmente visible.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Ojos y brillos sobreviven; los brillos no equivalen a centro pupilar hueco.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Nariz y boca",
+          "original": "Nariz delineada sin fosas separadas; boca cerrada lineal.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Conservadas visualmente.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Broche de triquetra",
+          "original": "Varios pasajes blancos finos delimitan la cinta del broche.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "En SVG aparecen pequeños puentes de tinta y se confunden cruces/pasajes interiores.",
+          "post_mask_openings_or_losses": "Pérdida local de separación interna del motivo; no se cuentan sus huecos como utilidad funcional."
+        },
+        {
+          "location": "Ropa, barba y bastón",
+          "original": "Blancos grandes conservados; trenzados finos en mangas y bajo.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Sobreviven superficies grandes; varios cruces de trenzado se engrosan y fusionan localmente.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Superficies grandes y extremos",
+          "original": "Figura, pies y bastón completos.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Figura completa, pose y límites principales conservados; no se observa recorte nuevo.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        }
+      ],
+      "defects_original": [
+        "Pupilas sólidas con brillo en avanzada, ya incompatibles con pupilas huecas.",
+        "No hay fosas individualizadas."
+      ],
+      "defects_after_mask": [
+        "Fusiones y cambios de grosor en pasajes pequeños del broche y trenzados, visibles también en preview nativo.",
+        "No se registra pérdida de brillos pupilares: permanecen visibles en nativa."
+      ],
+      "protection_note": "technical-manifest.json declara own_ink_protected=true. Se comprueba coherencia visual original→máscara, pero no se dispone de mapa de protección separado ni se recalculó la inclusión píxel a píxel; la declaración no certifica fidelidad SVG ni coloreado E2E.",
+      "evidence_files": [
+        "blind/B12-comparison.png",
+        "blind/B12-face-comparison.png",
+        "blind/B12.png",
+        "blind/B12-svg.png"
+      ],
+      "native_views_separately_inspected": true
+    },
+    {
+      "id": "B13",
+      "status": "conservada",
+      "legibility_note": "Cara y elementos de ropa se mantienen legibles.",
+      "original_to_mask_legibility": "Conservada visualmente en los rasgos inspeccionados; la máscara no corrige los defectos originales.",
+      "marks": [
+        {
+          "location": "Pupila izquierda de la imagen",
+          "original": "Disco sólido compacto con blanco alrededor.",
+          "admissibility_in_original": "ADMISIBLE_C1_BASIC_ONLY",
+          "original_to_mask": "Sobrevive visualmente; no se observa desaparición en la máscara real.",
+          "mask_to_svg": "Sobrevive en posición; contorno ligeramente irregular."
+        },
+        {
+          "location": "Pupila derecha de la imagen",
+          "original": "Acento sólido local parcialmente junto al borde inferior del ojo.",
+          "admissibility_in_original": "ADMISIBLE_C1_BASIC_ONLY",
+          "original_to_mask": "Sobrevive visualmente; no se observa desaparición en la máscara real.",
+          "mask_to_svg": "Sobrevive, más adherido al borde nasal/ocular."
+        }
+      ],
+      "regions": [
+        {
+          "location": "Ojos",
+          "original": "Contornos oculares visibles; solo se considera hueco el blanco realmente visible.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Los interiores blancos y las indicaciones oculares permanecen reconocibles.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Nariz y boca",
+          "original": "Nariz sin fosas separadas; boca cerrada corta.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Conservadas.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Barba y ropa",
+          "original": "Barba blanca; broche simple, triquetra de cinturón y trenza inferior delineados.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Principales blancos sobreviven; cambios pequeños de ancho en triquetra y trenza.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Superficies grandes y extremos",
+          "original": "Bastón, capa y pies completos.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Figura completa, pose y límites principales conservados; no se observa recorte nuevo.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        }
+      ],
+      "defects_original": [
+        "Pupilas sólidas incumplen C0; no se representan fosas individualizadas."
+      ],
+      "defects_after_mask": [
+        "Rugosidad y pequeños puentes/engrosamientos en símbolo del cinturón; sin borrado del motivo ni de las regiones grandes."
+      ],
+      "protection_note": "technical-manifest.json declara own_ink_protected=true. Se comprueba coherencia visual original→máscara, pero no se dispone de mapa de protección separado ni se recalculó la inclusión píxel a píxel; la declaración no certifica fidelidad SVG ni coloreado E2E.",
+      "evidence_files": [
+        "blind/B13-comparison.png",
+        "blind/B13-face-comparison.png"
+      ],
+      "native_views_separately_inspected": false
+    },
+    {
+      "id": "B14",
+      "status": "conservada",
+      "legibility_note": "Rugido y componentes blancos esenciales permanecen legibles.",
+      "original_to_mask_legibility": "Conservada visualmente en los rasgos inspeccionados; la máscara no corrige los defectos originales.",
+      "marks": [],
+      "regions": [
+        {
+          "location": "Ojos",
+          "original": "Contornos oculares visibles; solo se considera hueco el blanco realmente visible.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Pupila cercana hueca y pequeño blanco del ojo lejano conservados.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Nariz",
+          "original": "Dos fosas delineadas con blanco.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Huecos conservados, aunque el lejano es pequeño.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Boca: cavidad, dientes y lengua",
+          "original": "Cavidad abierta con dientes y lengua delineados en blanco.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Cavidad, lengua y dientes conservados; el estrecho pasaje blanco del lateral derecho de boca queda menos uniforme.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Superficies grandes y extremos",
+          "original": "Melena, cuerpo, patas redondeadas y cola completos.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Figura completa, pose y límites principales conservados; no se observa recorte nuevo.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        }
+      ],
+      "defects_original": [
+        "Cejas en cuña y fuerte variación de grosor ya existentes en variante básica; no clasificarlas como MARK."
+      ],
+      "defects_after_mask": [
+        "Pequeños nódulos y variación de ancho en pelo, cejas y lateral de boca. No se confirma cierre completo del pasaje bucal ni pérdida de órgano."
+      ],
+      "protection_note": "technical-manifest.json declara own_ink_protected=true. Se comprueba coherencia visual original→máscara, pero no se dispone de mapa de protección separado ni se recalculó la inclusión píxel a píxel; la declaración no certifica fidelidad SVG ni coloreado E2E.",
+      "evidence_files": [
+        "blind/B14-comparison.png",
+        "blind/B14-face-comparison.png"
+      ],
+      "native_views_separately_inspected": false
+    },
+    {
+      "id": "B15",
+      "status": "parcial",
+      "legibility_note": "Ojos y figura conservados; las pequeñas cintas del broche y trenzas pierden claridad local.",
+      "original_to_mask_legibility": "Conservada visualmente en los rasgos inspeccionados; la máscara no corrige los defectos originales.",
+      "marks": [],
+      "regions": [
+        {
+          "location": "Ojos",
+          "original": "Contornos oculares visibles; solo se considera hueco el blanco realmente visible.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Dos círculos oculares huecos conservados; sin pupila adicional visible.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Nariz y boca",
+          "original": "Nariz sin fosas individualizadas, boca cerrada curva.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Sin pérdida esencial visible.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Broche de tres espirales",
+          "original": "Espirales y separaciones blancas finas visibles en original y máscara.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Los giros siguen reconocibles, pero algunos pasajes se engrosan y se confunden localmente.",
+          "post_mask_openings_or_losses": "Pérdida parcial de separación de la cinta fina, sin certificar topología de cada hueco."
+        },
+        {
+          "location": "Barba, trenzas de ropa y bastón",
+          "original": "Grandes superficies blancas y muchos cruces finos de trenza.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Superficies grandes sobreviven; los cruces más finos son menos nítidos.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Superficies grandes y extremos",
+          "original": "Figura y bastón completos.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Figura completa, pose y límites principales conservados; no se observa recorte nuevo.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        }
+      ],
+      "defects_original": [
+        "No se distinguen pupilas adicionales ni fosas separadas; no inferirlas de los círculos huecos."
+      ],
+      "defects_after_mask": [
+        "Engrosamientos y empalmes locales en giros del broche y trenzas de mangas/bajo; la estructura fina se simplifica."
+      ],
+      "protection_note": "technical-manifest.json declara own_ink_protected=true. Se comprueba coherencia visual original→máscara, pero no se dispone de mapa de protección separado ni se recalculó la inclusión píxel a píxel; la declaración no certifica fidelidad SVG ni coloreado E2E.",
+      "evidence_files": [
+        "blind/B15-comparison.png",
+        "blind/B15-face-comparison.png"
+      ],
+      "native_views_separately_inspected": false
+    },
+    {
+      "id": "B16",
+      "status": "parcial",
+      "legibility_note": "Figura, boca oculta y ropa grandes legibles; se degradan pupilas y pasajes del broche.",
+      "original_to_mask_legibility": "Conservada visualmente en los rasgos inspeccionados; la máscara no corrige los defectos originales.",
+      "marks": [
+        {
+          "location": "Pupila izquierda de la imagen",
+          "original": "Óvalo sólido dentro del ojo; sin centro blanco.",
+          "admissibility_in_original": "INADMISIBLE",
+          "original_to_mask": "Sobrevive visualmente; no se observa desaparición en la máscara real.",
+          "mask_to_svg": "Sobrevive, más irregular y fusionado con contorno ocular."
+        },
+        {
+          "location": "Pupila derecha de la imagen",
+          "original": "Óvalo sólido junto a la zona nasal; sin centro blanco.",
+          "admissibility_in_original": "INADMISIBLE",
+          "original_to_mask": "Sobrevive visualmente; no se observa desaparición en la máscara real.",
+          "mask_to_svg": "Sobrevive con mayor fusión y cambio de borde."
+        }
+      ],
+      "regions": [
+        {
+          "location": "Ojos",
+          "original": "Contornos oculares visibles; solo se considera hueco el blanco realmente visible.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Los interiores blancos y las indicaciones oculares permanecen reconocibles.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Nariz y boca",
+          "original": "Nariz sin fosas separadas; boca tapada por gran bigote.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Conservadas sin inventar cavidad.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Broche de triquetra",
+          "original": "Pasajes estrechos blancos en cinta interior.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Pequeños puentes de tinta borran parte de la separación interna.",
+          "post_mask_openings_or_losses": "Pérdida local de claridad de pasajes centrales."
+        },
+        {
+          "location": "Barba y ropa",
+          "original": "Barba blanca, hebilla y panel de nudo largo delimitados.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Grandes blancos y panel siguen visibles; detalles de nudo se engrosan.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Superficies grandes y extremos",
+          "original": "Capa, pies y bastón completos.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Figura completa, pose y límites principales conservados; no se observa recorte nuevo.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        }
+      ],
+      "defects_original": [
+        "Pupilas sólidas inválidas en avanzada ya presentes.",
+        "Fosas no representadas separadamente."
+      ],
+      "defects_after_mask": [
+        "Mayor fusión pupila/párpado y pasajes interiores del broche; no hay pérdida de la silueta grande."
+      ],
+      "protection_note": "technical-manifest.json declara own_ink_protected=true. Se comprueba coherencia visual original→máscara, pero no se dispone de mapa de protección separado ni se recalculó la inclusión píxel a píxel; la declaración no certifica fidelidad SVG ni coloreado E2E.",
+      "evidence_files": [
+        "blind/B16-comparison.png",
+        "blind/B16-face-comparison.png"
+      ],
+      "native_views_separately_inspected": false
+    },
+    {
+      "id": "B17",
+      "status": "conservada",
+      "legibility_note": "Se mantienen perro, manto, pupilas con brillos y nariz.",
+      "original_to_mask_legibility": "Conservada visualmente en los rasgos inspeccionados; la máscara no corrige los defectos originales.",
+      "marks": [
+        {
+          "location": "Pupila izquierda de la imagen",
+          "original": "Masa sólida con pequeño brillo blanco; no pupila hueca.",
+          "admissibility_in_original": "INADMISIBLE",
+          "original_to_mask": "Sobrevive visualmente; no se observa desaparición en la máscara real.",
+          "mask_to_svg": "Sobrevive con brillo visible; borde más irregular."
+        },
+        {
+          "location": "Pupila derecha de la imagen",
+          "original": "Masa sólida con pequeño brillo blanco.",
+          "admissibility_in_original": "INADMISIBLE",
+          "original_to_mask": "Sobrevive visualmente; no se observa desaparición en la máscara real.",
+          "mask_to_svg": "Sobrevive con blanco diminuto visible, con leve deformación."
+        }
+      ],
+      "regions": [
+        {
+          "location": "Ojos",
+          "original": "Contornos oculares visibles; solo se considera hueco el blanco realmente visible.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Se conservan los pequeños brillos, sin convertir la masa sólida en pupila hueca.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Nariz y boca",
+          "original": "Nariz blanca con particiones curvas; no dos fosas inequívocamente cerradas; boca lineal.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Se conserva la configuración y sus blancos visibles.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Manchas del manto",
+          "original": "Manchas huecas en orejas, tronco, cola y extremidades.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Los interiores relevantes siguen blancos; no hay pérdida confirmada de mancha.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Superficies grandes y extremos",
+          "original": "Collar, cola y patas completos.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Figura completa, pose y límites principales conservados; no se observa recorte nuevo.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        }
+      ],
+      "defects_original": [
+        "Pupilas sólidas con brillo incompatibles con avanzada.",
+        "Fosas no inequívocamente individualizadas en el original."
+      ],
+      "defects_after_mask": [
+        "Contornos oculares y uniones de manchas tangentes más irregulares; sin pérdida esencial confirmada."
+      ],
+      "protection_note": "technical-manifest.json declara own_ink_protected=true. Se comprueba coherencia visual original→máscara, pero no se dispone de mapa de protección separado ni se recalculó la inclusión píxel a píxel; la declaración no certifica fidelidad SVG ni coloreado E2E.",
+      "evidence_files": [
+        "blind/B17-comparison.png",
+        "blind/B17-face-comparison.png"
+      ],
+      "native_views_separately_inspected": false
+    },
+    {
+      "id": "B18",
+      "status": "conservada",
+      "legibility_note": "La boca abierta original, lengua, manchas y ojos se conservan; las fosas mantienen tinta sólida.",
+      "original_to_mask_legibility": "Conservada visualmente en los rasgos inspeccionados; la máscara no corrige los defectos originales.",
+      "marks": [
+        {
+          "location": "Fosa nasal izquierda de la imagen",
+          "original": "Punto sólido pequeño sobre nariz delineada.",
+          "admissibility_in_original": "INADMISIBLE",
+          "original_to_mask": "Sobrevive visualmente; no se observa desaparición en la máscara real.",
+          "mask_to_svg": "Sobrevive, con mayor contacto/fusión con el borde de la nariz."
+        },
+        {
+          "location": "Fosa nasal derecha de la imagen",
+          "original": "Punto sólido pequeño dentro de la nariz.",
+          "admissibility_in_original": "INADMISIBLE",
+          "original_to_mask": "Sobrevive visualmente; no se observa desaparición en la máscara real.",
+          "mask_to_svg": "Sobrevive en posición, algo irregular."
+        }
+      ],
+      "regions": [
+        {
+          "location": "Ojos",
+          "original": "Contornos oculares visibles; solo se considera hueco el blanco realmente visible.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Dos indicaciones pupilares huecas conservadas.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Boca y lengua",
+          "original": "Boca abierta con lengua blanca delimitada; esta apertura ya existe en original.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Cavidad y lengua continúan blancas y reconocibles.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Manchas del manto",
+          "original": "Todas las manchas consideradas son superficies huecas delineadas, nunca MARK.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Blancos de manchas relevantes conservados; el collar enlazado se vuelve más irregular.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Superficies grandes y extremos",
+          "original": "Cola, cuatro patas y collar completos.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Figura completa, pose y límites principales conservados; no se observa recorte nuevo.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        }
+      ],
+      "defects_original": [
+        "Dos fosas sólidas en avanzada.",
+        "La boca abierta/sorriente se desvía de la expresión neutral solicitada y ya está en el original."
+      ],
+      "defects_after_mask": [
+        "Fosa izquierda más fusionada al contorno nasal y pequeños engrosamientos de collar. No se pierde la cavidad ni la lengua."
+      ],
+      "protection_note": "technical-manifest.json declara own_ink_protected=true. Se comprueba coherencia visual original→máscara, pero no se dispone de mapa de protección separado ni se recalculó la inclusión píxel a píxel; la declaración no certifica fidelidad SVG ni coloreado E2E.",
+      "evidence_files": [
+        "blind/B18-comparison.png",
+        "blind/B18-face-comparison.png"
+      ],
+      "native_views_separately_inspected": false
+    },
+    {
+      "id": "B19",
+      "status": "conservada",
+      "legibility_note": "Mirada asimétrica original, boca lineal y motivos principales se mantienen legibles.",
+      "original_to_mask_legibility": "Conservada visualmente en los rasgos inspeccionados; la máscara no corrige los defectos originales.",
+      "marks": [
+        {
+          "location": "Pupila izquierda de la imagen",
+          "original": "Disco sólido dentro del iris delineado; ojo derecho tiene centro blanco.",
+          "admissibility_in_original": "INADMISIBLE",
+          "original_to_mask": "Sobrevive visualmente; no se observa desaparición en la máscara real.",
+          "mask_to_svg": "Sobrevive, con irregularidad y mayor contacto con el borde del iris."
+        }
+      ],
+      "regions": [
+        {
+          "location": "Ojos",
+          "original": "Contornos oculares visibles; solo se considera hueco el blanco realmente visible.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "La asimetría de un centro sólido y otro hueco ya original se mantiene.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Nariz y boca",
+          "original": "Nariz sin fosas individualizadas; boca cerrada corta.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Conservadas.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Barba, broche y ropa",
+          "original": "Barba blanca; broche de espirales, triquetra del cinturón y trenzas blancas delimitadas.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Los motivos son reconocibles, con cambios de ancho en espirales y cruces pequeños.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Superficies grandes y extremos",
+          "original": "Figura y bastón completos.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Figura completa, pose y límites principales conservados; no se observa recorte nuevo.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        }
+      ],
+      "defects_original": [
+        "Pupila izquierda sólida en avanzada; la derecha hueca no subsana la asimetría.",
+        "Fosas no individualizadas. Las pequeñas líneas de arruga bajo los ojos no se cuentan automáticamente como MARK."
+      ],
+      "defects_after_mask": [
+        "Pequeños empalmes y ondulaciones en giros del broche, hebilla y remates de pelo; no se confirma borrado de un motivo principal."
+      ],
+      "protection_note": "technical-manifest.json declara own_ink_protected=true. Se comprueba coherencia visual original→máscara, pero no se dispone de mapa de protección separado ni se recalculó la inclusión píxel a píxel; la declaración no certifica fidelidad SVG ni coloreado E2E.",
+      "evidence_files": [
+        "blind/B19-comparison.png",
+        "blind/B19-face-comparison.png"
+      ],
+      "native_views_separately_inspected": false
+    },
+    {
+      "id": "B20",
+      "status": "conservada",
+      "legibility_note": "El león y el rugido conservan lectura; las fosas originalmente sólidas se deforman localmente.",
+      "original_to_mask_legibility": "Conservada visualmente en los rasgos inspeccionados; la máscara no corrige los defectos originales.",
+      "marks": [
+        {
+          "location": "Pupila cercana",
+          "original": "Disco sólido dentro del iris blanco.",
+          "admissibility_in_original": "INADMISIBLE",
+          "original_to_mask": "Sobrevive visualmente; no se observa desaparición en la máscara real.",
+          "mask_to_svg": "Sobrevive como disco en posición, comprobado en nativa."
+        },
+        {
+          "location": "Fosa nasal izquierda de la imagen",
+          "original": "Masa sólida curva, sin centro blanco.",
+          "admissibility_in_original": "INADMISIBLE",
+          "original_to_mask": "Sobrevive visualmente; no se observa desaparición en la máscara real.",
+          "mask_to_svg": "Sobrevive con borde deformado y mayor contacto con borde inferior nasal."
+        },
+        {
+          "location": "Fosa nasal derecha de la imagen",
+          "original": "Masa sólida curva, sin centro blanco.",
+          "admissibility_in_original": "INADMISIBLE",
+          "original_to_mask": "Sobrevive visualmente; no se observa desaparición en la máscara real.",
+          "mask_to_svg": "Sobrevive; en el preview se alarga/adhiere al borde superior/lateral nasal."
+        }
+      ],
+      "regions": [
+        {
+          "location": "Ojos",
+          "original": "Contornos oculares visibles; solo se considera hueco el blanco realmente visible.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Iris cercano blanco y pupila sólida conservados; ojo lejano demasiado reducido para asegurar un MARK adicional independiente.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Boca: cavidad, dientes y lengua",
+          "original": "Cavidad abierta con dientes y lengua delineados en blanco.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "La cavidad abierta, los colmillos y la lengua mantienen interiores blancos distinguibles.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Superficies grandes y extremos",
+          "original": "Melena, cuerpo, cola y uñas con blancos conservados.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Figura completa, pose y límites principales conservados; no se observa recorte nuevo.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        }
+      ],
+      "defects_original": [
+        "Pupila cercana y dos fosas sólidas en avanzada; ya inválidas en original.",
+        "Cuñas de ceja ya existentes; ojo lejano parcialmente tapado, sin inventar centro hueco."
+      ],
+      "defects_after_mask": [
+        "Deformación y mayor fusión de fosas con borde nasal en preview nativo.",
+        "Pequeños nódulos en melena, dientes pequeños y uñas; cavidad, colmillos y lengua siguen distinguibles."
+      ],
+      "protection_note": "technical-manifest.json declara own_ink_protected=true. Se comprueba coherencia visual original→máscara, pero no se dispone de mapa de protección separado ni se recalculó la inclusión píxel a píxel; la declaración no certifica fidelidad SVG ni coloreado E2E.",
+      "evidence_files": [
+        "blind/B20-comparison.png",
+        "blind/B20-face-comparison.png",
+        "blind/B20.png",
+        "blind/B20-svg.png"
+      ],
+      "native_views_separately_inspected": true
+    },
+    {
+      "id": "B22",
+      "status": "conservada",
+      "legibility_note": "Rugido, lengua y colmillos conservados; la mirada mantiene su detalle cercano.",
+      "original_to_mask_legibility": "Conservada visualmente en los rasgos inspeccionados; la máscara no corrige los defectos originales.",
+      "marks": [
+        {
+          "location": "Pupila cercana",
+          "original": "Punto sólido en iris delineado blanco.",
+          "admissibility_in_original": "INADMISIBLE",
+          "original_to_mask": "Sobrevive visualmente; no se observa desaparición en la máscara real.",
+          "mask_to_svg": "Sobrevive con forma redonda y posición reconocibles."
+        },
+        {
+          "location": "Posible pupila lejana",
+          "original": "Pequeña área sólida al pie de ojo muy reducido; no es inequívocamente separable del párpado.",
+          "admissibility_in_original": "INDETERMINADO",
+          "original_to_mask": "Sobrevive visualmente; no se observa desaparición en la máscara real.",
+          "mask_to_svg": "INDETERMINADO: sigue un área oscura, sin resolución suficiente para afirmar supervivencia de un acento independiente."
+        }
+      ],
+      "regions": [
+        {
+          "location": "Ojos",
+          "original": "Contornos oculares visibles; solo se considera hueco el blanco realmente visible.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Blanco del iris cercano conservado; área lejana muy reducida.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Nariz",
+          "original": "Fosas delineadas con blanco visible.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Huecos nasales relevantes conservados.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Boca: cavidad, dientes y lengua",
+          "original": "Cavidad abierta con dientes y lengua delineados en blanco.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "La cavidad abierta, los colmillos y la lengua mantienen interiores blancos distinguibles.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Superficies grandes y extremos",
+          "original": "Melena, cuerpo, cola y uñas con blancos visibles; varias fronteras internas son abiertas ya en original.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Figura completa, pose y límites principales conservados; no se observa recorte nuevo.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        }
+      ],
+      "defects_original": [
+        "Pupila cercana sólida inválida en avanzada.",
+        "No se presupone pupila lejana hueca por el pequeño blanco ocular."
+      ],
+      "defects_after_mask": [
+        "Pequeñas fusiones/nódulos en mechones, ceja y dentición fina; sin pérdida grande confirmada."
+      ],
+      "protection_note": "technical-manifest.json declara own_ink_protected=true. Se comprueba coherencia visual original→máscara, pero no se dispone de mapa de protección separado ni se recalculó la inclusión píxel a píxel; la declaración no certifica fidelidad SVG ni coloreado E2E.",
+      "evidence_files": [
+        "blind/B22-comparison.png",
+        "blind/B22-face-comparison.png"
+      ],
+      "native_views_separately_inspected": false
+    },
+    {
+      "id": "B23",
+      "status": "conservada",
+      "legibility_note": "Ojos huecos, rugido y regiones bucales siguen legibles.",
+      "original_to_mask_legibility": "Conservada visualmente en los rasgos inspeccionados; la máscara no corrige los defectos originales.",
+      "marks": [],
+      "regions": [
+        {
+          "location": "Ojos",
+          "original": "Contornos oculares visibles; solo se considera hueco el blanco realmente visible.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Pupilas delineadas blancas conservadas, aunque la lejana es pequeña.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Nariz",
+          "original": "Dos fosas ovales con blanco visible.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Conservan su blanco; se deforman un poco sus fronteras.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Boca: cavidad, dientes y lengua",
+          "original": "Cavidad abierta con dientes y lengua delineados en blanco.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "La cavidad abierta, los colmillos y la lengua mantienen interiores blancos distinguibles.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Superficies grandes y extremos",
+          "original": "Melena, cuerpo, cola y patas redondeadas completos.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Figura completa, pose y límites principales conservados; no se observa recorte nuevo.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        }
+      ],
+      "defects_original": [
+        "Cejas en cuña y grosor variable de melena ya presentes en variante básica; no reclasificarlas como MARK.",
+        "La lengua tiene separación parcial del lateral de la cavidad en el original; no exigir una frontera inexistente como fallo nuevo."
+      ],
+      "defects_after_mask": [
+        "Pequeños empalmes/abultamientos en oreja, mechones, nariz y colmillos; no hay pérdida esencial confirmada."
+      ],
+      "protection_note": "technical-manifest.json declara own_ink_protected=true. Se comprueba coherencia visual original→máscara, pero no se dispone de mapa de protección separado ni se recalculó la inclusión píxel a píxel; la declaración no certifica fidelidad SVG ni coloreado E2E.",
+      "evidence_files": [
+        "blind/B23-comparison.png",
+        "blind/B23-face-comparison.png"
+      ],
+      "native_views_separately_inspected": false
+    },
+    {
+      "id": "B24",
+      "status": "conservada",
+      "legibility_note": "Rugido, lengua, colmillos y pupila cercana sobreviven; la fosa cercana pierde claridad local.",
+      "original_to_mask_legibility": "Conservada visualmente en los rasgos inspeccionados; la máscara no corrige los defectos originales.",
+      "marks": [
+        {
+          "location": "Pupila cercana",
+          "original": "Disco sólido local bajo el párpado y con blanco ocular visible alrededor.",
+          "admissibility_in_original": "ADMISIBLE_C1_BASIC_ONLY",
+          "original_to_mask": "Sobrevive visualmente; no se observa desaparición en la máscara real.",
+          "mask_to_svg": "Sobrevive en posición; queda algo más alargado y unido al párpado."
+        },
+        {
+          "location": "Posible pupila lejana",
+          "original": "Área oscura bajo ceja parcialmente ocluida; no se diferencia inequívocamente un punto de la cuña del párpado.",
+          "admissibility_in_original": "INDETERMINADO",
+          "original_to_mask": "Sobrevive visualmente; no se observa desaparición en la máscara real.",
+          "mask_to_svg": "INDETERMINADO: el área oscura continúa, sin prueba de un MARK independiente."
+        }
+      ],
+      "regions": [
+        {
+          "location": "Ojos",
+          "original": "Contornos oculares visibles; solo se considera hueco el blanco realmente visible.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Blanco ocular cercano conservado; ojo lejano ocluido y pequeño.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Nariz",
+          "original": "Fosa cercana con estrecho centro blanco; la indicación lejana se confunde con borde de nariz.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "La cercana se vuelve un gancho con blanco muy estrecho; no afirmar cierre total ni dos fosas huecas.",
+          "post_mask_openings_or_losses": "Pérdida local de claridad de la apertura cercana, no de toda la nariz."
+        },
+        {
+          "location": "Boca: cavidad, dientes y lengua",
+          "original": "Cavidad abierta con dientes y lengua delineados en blanco.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "La cavidad abierta, los colmillos y la lengua mantienen interiores blancos distinguibles.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        },
+        {
+          "location": "Superficies grandes y extremos",
+          "original": "Cuerpo, melena, patas redondeadas y cola completos.",
+          "mask": "Conserva visualmente la configuración del original.",
+          "svg": "Figura completa, pose y límites principales conservados; no se observa recorte nuevo.",
+          "post_mask_openings_or_losses": "No se confirma apertura o pérdida de esta región a la escala inspeccionada."
+        }
+      ],
+      "defects_original": [
+        "Pupila cercana sólida incumple C0; la lejana es indeterminada.",
+        "No están demostradas dos fosas huecas independientes en original; cuñas de ceja y variación de grosor ya presentes."
+      ],
+      "defects_after_mask": [
+        "Fosa cercana irregular y más fusionada al borde nasal; nódulos en cejas y melena.",
+        "Cavidad, lengua y dientes grandes conservados en vista nativa."
+      ],
+      "protection_note": "technical-manifest.json declara own_ink_protected=true. Se comprueba coherencia visual original→máscara, pero no se dispone de mapa de protección separado ni se recalculó la inclusión píxel a píxel; la declaración no certifica fidelidad SVG ni coloreado E2E.",
+      "evidence_files": [
+        "blind/B24-comparison.png",
+        "blind/B24-face-comparison.png",
+        "blind/B24.png",
+        "blind/B24-svg.png"
+      ],
+      "native_views_separately_inspected": true
+    }
+  ]
+}

@@ -1,0 +1,5694 @@
+[
+  {
+    "id": "MP-001-w2-s1-alone",
+    "primitive": "MP-001",
+    "name": "circulo hueco",
+    "w": 2,
+    "level": 1,
+    "ratio": 2,
+    "d": 4,
+    "enclosed": false,
+    "input": {
+      "pixels": 32,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 2,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.0625,
+    "recall": 0.0625,
+    "protected_original": 32,
+    "protected_extracted": 2,
+    "lost_original_ink": 30,
+    "feature_paths": 1,
+    "feature_lengths": [
+      1.0
+    ],
+    "feature_widths": [
+      1
+    ],
+    "representation": "punto/capsula casi puntual"
+  },
+  {
+    "id": "MP-001-w2-s1-inside",
+    "primitive": "MP-001",
+    "name": "circulo hueco",
+    "w": 2,
+    "level": 1,
+    "ratio": 2,
+    "d": 4,
+    "enclosed": true,
+    "input": {
+      "pixels": 32,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 2,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.0625,
+    "recall": 0.0625,
+    "protected_original": 2040,
+    "protected_extracted": 1841,
+    "lost_original_ink": 30,
+    "feature_paths": 1,
+    "feature_lengths": [
+      1.0
+    ],
+    "feature_widths": [
+      1
+    ],
+    "representation": "punto/capsula casi puntual"
+  },
+  {
+    "id": "MP-001-w2-s2-alone",
+    "primitive": "MP-001",
+    "name": "circulo hueco",
+    "w": 2,
+    "level": 2,
+    "ratio": 4,
+    "d": 8,
+    "enclosed": false,
+    "input": {
+      "pixels": 64,
+      "components8": 1,
+      "holes4": 1
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 63,
+      "components8": 1,
+      "holes4": 1
+    },
+    "extracted_region_count": 1,
+    "iou": 0.9242424242424242,
+    "recall": 0.953125,
+    "protected_original": 72,
+    "protected_extracted": 63,
+    "lost_original_ink": 3,
+    "feature_paths": 1,
+    "feature_lengths": [
+      25.082604118077143
+    ],
+    "feature_widths": [
+      2.0019841557368636
+    ],
+    "representation": "contorno"
+  },
+  {
+    "id": "MP-001-w2-s2-inside",
+    "primitive": "MP-001",
+    "name": "circulo hueco",
+    "w": 2,
+    "level": 2,
+    "ratio": 4,
+    "d": 8,
+    "enclosed": true,
+    "input": {
+      "pixels": 64,
+      "components8": 1,
+      "holes4": 1
+    },
+    "original_region_count": 2,
+    "output": {
+      "pixels": 56,
+      "components8": 1,
+      "holes4": 1
+    },
+    "extracted_region_count": 2,
+    "iou": 0.875,
+    "recall": 0.875,
+    "protected_original": 2080,
+    "protected_extracted": 1881,
+    "lost_original_ink": 8,
+    "feature_paths": 1,
+    "feature_lengths": [
+      25.082604118077143
+    ],
+    "feature_widths": [
+      1.5
+    ],
+    "representation": "contorno"
+  },
+  {
+    "id": "MP-001-w2-s3-alone",
+    "primitive": "MP-001",
+    "name": "circulo hueco",
+    "w": 2,
+    "level": 3,
+    "ratio": 8,
+    "d": 16,
+    "enclosed": false,
+    "input": {
+      "pixels": 136,
+      "components8": 1,
+      "holes4": 1
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 125,
+      "components8": 1,
+      "holes4": 1
+    },
+    "extracted_region_count": 1,
+    "iou": 0.9051094890510949,
+    "recall": 0.9117647058823529,
+    "protected_original": 136,
+    "protected_extracted": 125,
+    "lost_original_ink": 12,
+    "feature_paths": 1,
+    "feature_lengths": [
+      50.302029561382
+    ],
+    "feature_widths": [
+      2.0
+    ],
+    "representation": "contorno"
+  },
+  {
+    "id": "MP-001-w2-s3-inside",
+    "primitive": "MP-001",
+    "name": "circulo hueco",
+    "w": 2,
+    "level": 3,
+    "ratio": 8,
+    "d": 16,
+    "enclosed": true,
+    "input": {
+      "pixels": 136,
+      "components8": 1,
+      "holes4": 1
+    },
+    "original_region_count": 2,
+    "output": {
+      "pixels": 115,
+      "components8": 1,
+      "holes4": 1
+    },
+    "extracted_region_count": 2,
+    "iou": 0.8321167883211679,
+    "recall": 0.8382352941176471,
+    "protected_original": 2144,
+    "protected_extracted": 1940,
+    "lost_original_ink": 22,
+    "feature_paths": 1,
+    "feature_lengths": [
+      50.302029561382
+    ],
+    "feature_widths": [
+      1.9056658056114752
+    ],
+    "representation": "contorno"
+  },
+  {
+    "id": "MP-001-w2-s4-alone",
+    "primitive": "MP-001",
+    "name": "circulo hueco",
+    "w": 2,
+    "level": 4,
+    "ratio": 16,
+    "d": 32,
+    "enclosed": false,
+    "input": {
+      "pixels": 272,
+      "components8": 1,
+      "holes4": 1
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 262,
+      "components8": 1,
+      "holes4": 1
+    },
+    "extracted_region_count": 1,
+    "iou": 0.948905109489051,
+    "recall": 0.9558823529411765,
+    "protected_original": 296,
+    "protected_extracted": 262,
+    "lost_original_ink": 12,
+    "feature_paths": 1,
+    "feature_lengths": [
+      100.64674691095335
+    ],
+    "feature_widths": [
+      2.0034191384911537
+    ],
+    "representation": "contorno"
+  },
+  {
+    "id": "MP-001-w2-s4-inside",
+    "primitive": "MP-001",
+    "name": "circulo hueco",
+    "w": 2,
+    "level": 4,
+    "ratio": 16,
+    "d": 32,
+    "enclosed": true,
+    "input": {
+      "pixels": 272,
+      "components8": 1,
+      "holes4": 1
+    },
+    "original_region_count": 2,
+    "output": {
+      "pixels": 256,
+      "components8": 1,
+      "holes4": 1
+    },
+    "extracted_region_count": 2,
+    "iou": 0.9411764705882353,
+    "recall": 0.9411764705882353,
+    "protected_original": 2304,
+    "protected_extracted": 2081,
+    "lost_original_ink": 16,
+    "feature_paths": 1,
+    "feature_lengths": [
+      100.64674691095335
+    ],
+    "feature_widths": [
+      1.9273882168297605
+    ],
+    "representation": "contorno"
+  },
+  {
+    "id": "MP-001-w4-s1-alone",
+    "primitive": "MP-001",
+    "name": "circulo hueco",
+    "w": 4,
+    "level": 1,
+    "ratio": 2,
+    "d": 8,
+    "enclosed": false,
+    "input": {
+      "pixels": 112,
+      "components8": 1,
+      "holes4": 1
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 110,
+      "components8": 1,
+      "holes4": 1
+    },
+    "extracted_region_count": 1,
+    "iou": 0.9473684210526315,
+    "recall": 0.9642857142857143,
+    "protected_original": 120,
+    "protected_extracted": 110,
+    "lost_original_ink": 4,
+    "feature_paths": 1,
+    "feature_lengths": [
+      25.049659802532705
+    ],
+    "feature_widths": [
+      4.0
+    ],
+    "representation": "contorno"
+  },
+  {
+    "id": "MP-001-w4-s1-inside",
+    "primitive": "MP-001",
+    "name": "circulo hueco",
+    "w": 4,
+    "level": 1,
+    "ratio": 2,
+    "d": 8,
+    "enclosed": true,
+    "input": {
+      "pixels": 112,
+      "components8": 1,
+      "holes4": 1
+    },
+    "original_region_count": 2,
+    "output": {
+      "pixels": 102,
+      "components8": 1,
+      "holes4": 1
+    },
+    "extracted_region_count": 2,
+    "iou": 0.9107142857142857,
+    "recall": 0.9107142857142857,
+    "protected_original": 3508,
+    "protected_extracted": 3257,
+    "lost_original_ink": 10,
+    "feature_paths": 1,
+    "feature_lengths": [
+      25.049659802532705
+    ],
+    "feature_widths": [
+      3.5
+    ],
+    "representation": "contorno"
+  },
+  {
+    "id": "MP-001-w4-s2-alone",
+    "primitive": "MP-001",
+    "name": "circulo hueco",
+    "w": 4,
+    "level": 2,
+    "ratio": 4,
+    "d": 16,
+    "enclosed": false,
+    "input": {
+      "pixels": 236,
+      "components8": 1,
+      "holes4": 1
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 234,
+      "components8": 1,
+      "holes4": 1
+    },
+    "extracted_region_count": 1,
+    "iou": 0.9915254237288136,
+    "recall": 0.9915254237288136,
+    "protected_original": 236,
+    "protected_extracted": 234,
+    "lost_original_ink": 2,
+    "feature_paths": 1,
+    "feature_lengths": [
+      50.202878333161955
+    ],
+    "feature_widths": [
+      4.013581864535809
+    ],
+    "representation": "contorno"
+  },
+  {
+    "id": "MP-001-w4-s2-inside",
+    "primitive": "MP-001",
+    "name": "circulo hueco",
+    "w": 4,
+    "level": 2,
+    "ratio": 4,
+    "d": 16,
+    "enclosed": true,
+    "input": {
+      "pixels": 236,
+      "components8": 1,
+      "holes4": 1
+    },
+    "original_region_count": 2,
+    "output": {
+      "pixels": 221,
+      "components8": 1,
+      "holes4": 1
+    },
+    "extracted_region_count": 2,
+    "iou": 0.9364406779661016,
+    "recall": 0.9364406779661016,
+    "protected_original": 3624,
+    "protected_extracted": 3354,
+    "lost_original_ink": 15,
+    "feature_paths": 1,
+    "feature_lengths": [
+      50.202878333161955
+    ],
+    "feature_widths": [
+      3.7322027277377945
+    ],
+    "representation": "contorno"
+  },
+  {
+    "id": "MP-001-w4-s3-alone",
+    "primitive": "MP-001",
+    "name": "circulo hueco",
+    "w": 4,
+    "level": 3,
+    "ratio": 8,
+    "d": 32,
+    "enclosed": false,
+    "input": {
+      "pixels": 476,
+      "components8": 1,
+      "holes4": 1
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 461,
+      "components8": 1,
+      "holes4": 1
+    },
+    "extracted_region_count": 1,
+    "iou": 0.9684873949579832,
+    "recall": 0.9684873949579832,
+    "protected_original": 484,
+    "protected_extracted": 461,
+    "lost_original_ink": 15,
+    "feature_paths": 1,
+    "feature_lengths": [
+      100.65497040490357
+    ],
+    "feature_widths": [
+      3.980986174196005
+    ],
+    "representation": "contorno"
+  },
+  {
+    "id": "MP-001-w4-s3-inside",
+    "primitive": "MP-001",
+    "name": "circulo hueco",
+    "w": 4,
+    "level": 3,
+    "ratio": 8,
+    "d": 32,
+    "enclosed": true,
+    "input": {
+      "pixels": 476,
+      "components8": 1,
+      "holes4": 1
+    },
+    "original_region_count": 2,
+    "output": {
+      "pixels": 448,
+      "components8": 1,
+      "holes4": 1
+    },
+    "extracted_region_count": 2,
+    "iou": 0.9411764705882353,
+    "recall": 0.9411764705882353,
+    "protected_original": 3872,
+    "protected_extracted": 3603,
+    "lost_original_ink": 28,
+    "feature_paths": 1,
+    "feature_lengths": [
+      100.65497040490357
+    ],
+    "feature_widths": [
+      3.8335952989110336
+    ],
+    "representation": "contorno"
+  },
+  {
+    "id": "MP-001-w4-s4-alone",
+    "primitive": "MP-001",
+    "name": "circulo hueco",
+    "w": 4,
+    "level": 4,
+    "ratio": 16,
+    "d": 64,
+    "enclosed": false,
+    "input": {
+      "pixels": 964,
+      "components8": 1,
+      "holes4": 1
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 936,
+      "components8": 1,
+      "holes4": 1
+    },
+    "extracted_region_count": 1,
+    "iou": 0.9628099173553719,
+    "recall": 0.966804979253112,
+    "protected_original": 988,
+    "protected_extracted": 936,
+    "lost_original_ink": 32,
+    "feature_paths": 1,
+    "feature_lengths": [
+      201.26341389359013
+    ],
+    "feature_widths": [
+      4.004092504270375
+    ],
+    "representation": "contorno"
+  },
+  {
+    "id": "MP-001-w4-s4-inside",
+    "primitive": "MP-001",
+    "name": "circulo hueco",
+    "w": 4,
+    "level": 4,
+    "ratio": 16,
+    "d": 64,
+    "enclosed": true,
+    "input": {
+      "pixels": 964,
+      "components8": 1,
+      "holes4": 1
+    },
+    "original_region_count": 2,
+    "output": {
+      "pixels": 919,
+      "components8": 1,
+      "holes4": 1
+    },
+    "extracted_region_count": 2,
+    "iou": 0.9533195020746889,
+    "recall": 0.9533195020746889,
+    "protected_original": 4376,
+    "protected_extracted": 4074,
+    "lost_original_ink": 45,
+    "feature_paths": 1,
+    "feature_lengths": [
+      201.26341389359013
+    ],
+    "feature_widths": [
+      3.861640237705295
+    ],
+    "representation": "contorno"
+  },
+  {
+    "id": "MP-002-w2-s1-alone",
+    "primitive": "MP-002",
+    "name": "circulo solido",
+    "w": 2,
+    "level": 1,
+    "ratio": 2,
+    "d": 4,
+    "enclosed": false,
+    "input": {
+      "pixels": 16,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 25,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.64,
+    "recall": 1.0,
+    "protected_original": 16,
+    "protected_extracted": 25,
+    "lost_original_ink": 0,
+    "feature_paths": 1,
+    "feature_lengths": [
+      2.236634727415174
+    ],
+    "feature_widths": [
+      3.7670433297753334
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-002-w2-s1-inside",
+    "primitive": "MP-002",
+    "name": "circulo solido",
+    "w": 2,
+    "level": 1,
+    "ratio": 2,
+    "d": 4,
+    "enclosed": true,
+    "input": {
+      "pixels": 16,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 13,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.6111111111111112,
+    "recall": 0.6875,
+    "protected_original": 2024,
+    "protected_extracted": 1847,
+    "lost_original_ink": 5,
+    "feature_paths": 1,
+    "feature_lengths": [
+      2.2367127859447375
+    ],
+    "feature_widths": [
+      2.488834753595503
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-002-w2-s2-alone",
+    "primitive": "MP-002",
+    "name": "circulo solido",
+    "w": 2,
+    "level": 2,
+    "ratio": 4,
+    "d": 8,
+    "enclosed": false,
+    "input": {
+      "pixels": 60,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 68,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.8823529411764706,
+    "recall": 1.0,
+    "protected_original": 60,
+    "protected_extracted": 68,
+    "lost_original_ink": 0,
+    "feature_paths": 1,
+    "feature_lengths": [
+      1.0
+    ],
+    "feature_widths": [
+      7.996063053607941
+    ],
+    "representation": "punto/capsula casi puntual"
+  },
+  {
+    "id": "MP-002-w2-s2-inside",
+    "primitive": "MP-002",
+    "name": "circulo solido",
+    "w": 2,
+    "level": 2,
+    "ratio": 4,
+    "d": 8,
+    "enclosed": true,
+    "input": {
+      "pixels": 60,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 64,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.9375,
+    "recall": 1.0,
+    "protected_original": 2068,
+    "protected_extracted": 1893,
+    "lost_original_ink": 0,
+    "feature_paths": 1,
+    "feature_lengths": [
+      1.0
+    ],
+    "feature_widths": [
+      7.5
+    ],
+    "representation": "punto/capsula casi puntual"
+  },
+  {
+    "id": "MP-002-w2-s3-alone",
+    "primitive": "MP-002",
+    "name": "circulo solido",
+    "w": 2,
+    "level": 3,
+    "ratio": 8,
+    "d": 16,
+    "enclosed": false,
+    "input": {
+      "pixels": 216,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 240,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.9,
+    "recall": 1.0,
+    "protected_original": 216,
+    "protected_extracted": 240,
+    "lost_original_ink": 0,
+    "feature_paths": 1,
+    "feature_lengths": [
+      1.0
+    ],
+    "feature_widths": [
+      16.0
+    ],
+    "representation": "punto/capsula casi puntual"
+  },
+  {
+    "id": "MP-002-w2-s3-inside",
+    "primitive": "MP-002",
+    "name": "circulo solido",
+    "w": 2,
+    "level": 3,
+    "ratio": 8,
+    "d": 16,
+    "enclosed": true,
+    "input": {
+      "pixels": 216,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 212,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.9814814814814815,
+    "recall": 0.9814814814814815,
+    "protected_original": 2224,
+    "protected_extracted": 2041,
+    "lost_original_ink": 4,
+    "feature_paths": 1,
+    "feature_lengths": [
+      1.0
+    ],
+    "feature_widths": [
+      15.120499351813308
+    ],
+    "representation": "punto/capsula casi puntual"
+  },
+  {
+    "id": "MP-002-w2-s4-alone",
+    "primitive": "MP-002",
+    "name": "circulo solido",
+    "w": 2,
+    "level": 4,
+    "ratio": 16,
+    "d": 32,
+    "enclosed": false,
+    "input": {
+      "pixels": 840,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 880,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.9545454545454546,
+    "recall": 1.0,
+    "protected_original": 848,
+    "protected_extracted": 880,
+    "lost_original_ink": 0,
+    "feature_paths": 1,
+    "feature_lengths": [
+      1.0
+    ],
+    "feature_widths": [
+      32.0
+    ],
+    "representation": "punto/capsula casi puntual"
+  },
+  {
+    "id": "MP-002-w2-s4-inside",
+    "primitive": "MP-002",
+    "name": "circulo solido",
+    "w": 2,
+    "level": 4,
+    "ratio": 16,
+    "d": 32,
+    "enclosed": true,
+    "input": {
+      "pixels": 840,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 832,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.981042654028436,
+    "recall": 0.9857142857142858,
+    "protected_original": 2856,
+    "protected_extracted": 2669,
+    "lost_original_ink": 12,
+    "feature_paths": 1,
+    "feature_lengths": [
+      1.0
+    ],
+    "feature_widths": [
+      31.122776601683793
+    ],
+    "representation": "punto/capsula casi puntual"
+  },
+  {
+    "id": "MP-002-w4-s1-alone",
+    "primitive": "MP-002",
+    "name": "circulo solido",
+    "w": 4,
+    "level": 1,
+    "ratio": 2,
+    "d": 8,
+    "enclosed": false,
+    "input": {
+      "pixels": 60,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 68,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.8823529411764706,
+    "recall": 1.0,
+    "protected_original": 60,
+    "protected_extracted": 68,
+    "lost_original_ink": 0,
+    "feature_paths": 1,
+    "feature_lengths": [
+      1.0
+    ],
+    "feature_widths": [
+      7.996063053607941
+    ],
+    "representation": "punto/capsula casi puntual"
+  },
+  {
+    "id": "MP-002-w4-s1-inside",
+    "primitive": "MP-002",
+    "name": "circulo solido",
+    "w": 4,
+    "level": 1,
+    "ratio": 2,
+    "d": 8,
+    "enclosed": true,
+    "input": {
+      "pixels": 60,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 64,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.9375,
+    "recall": 1.0,
+    "protected_original": 3448,
+    "protected_extracted": 3232,
+    "lost_original_ink": 0,
+    "feature_paths": 1,
+    "feature_lengths": [
+      1.0
+    ],
+    "feature_widths": [
+      7.5
+    ],
+    "representation": "punto/capsula casi puntual"
+  },
+  {
+    "id": "MP-002-w4-s2-alone",
+    "primitive": "MP-002",
+    "name": "circulo solido",
+    "w": 4,
+    "level": 2,
+    "ratio": 4,
+    "d": 16,
+    "enclosed": false,
+    "input": {
+      "pixels": 216,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 240,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.9,
+    "recall": 1.0,
+    "protected_original": 216,
+    "protected_extracted": 240,
+    "lost_original_ink": 0,
+    "feature_paths": 1,
+    "feature_lengths": [
+      1.0
+    ],
+    "feature_widths": [
+      16.0
+    ],
+    "representation": "punto/capsula casi puntual"
+  },
+  {
+    "id": "MP-002-w4-s2-inside",
+    "primitive": "MP-002",
+    "name": "circulo solido",
+    "w": 4,
+    "level": 2,
+    "ratio": 4,
+    "d": 16,
+    "enclosed": true,
+    "input": {
+      "pixels": 216,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 212,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.9814814814814815,
+    "recall": 0.9814814814814815,
+    "protected_original": 3604,
+    "protected_extracted": 3380,
+    "lost_original_ink": 4,
+    "feature_paths": 1,
+    "feature_lengths": [
+      1.0
+    ],
+    "feature_widths": [
+      15.120499351813308
+    ],
+    "representation": "punto/capsula casi puntual"
+  },
+  {
+    "id": "MP-002-w4-s3-alone",
+    "primitive": "MP-002",
+    "name": "circulo solido",
+    "w": 4,
+    "level": 3,
+    "ratio": 8,
+    "d": 32,
+    "enclosed": false,
+    "input": {
+      "pixels": 840,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 880,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.9545454545454546,
+    "recall": 1.0,
+    "protected_original": 848,
+    "protected_extracted": 880,
+    "lost_original_ink": 0,
+    "feature_paths": 1,
+    "feature_lengths": [
+      1.0
+    ],
+    "feature_widths": [
+      32.0
+    ],
+    "representation": "punto/capsula casi puntual"
+  },
+  {
+    "id": "MP-002-w4-s3-inside",
+    "primitive": "MP-002",
+    "name": "circulo solido",
+    "w": 4,
+    "level": 3,
+    "ratio": 8,
+    "d": 32,
+    "enclosed": true,
+    "input": {
+      "pixels": 840,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 832,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.981042654028436,
+    "recall": 0.9857142857142858,
+    "protected_original": 4236,
+    "protected_extracted": 4008,
+    "lost_original_ink": 12,
+    "feature_paths": 1,
+    "feature_lengths": [
+      1.0
+    ],
+    "feature_widths": [
+      31.122776601683793
+    ],
+    "representation": "punto/capsula casi puntual"
+  },
+  {
+    "id": "MP-002-w4-s4-alone",
+    "primitive": "MP-002",
+    "name": "circulo solido",
+    "w": 4,
+    "level": 4,
+    "ratio": 16,
+    "d": 64,
+    "enclosed": false,
+    "input": {
+      "pixels": 3284,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 3372,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.9739027283511269,
+    "recall": 1.0,
+    "protected_original": 3300,
+    "protected_extracted": 3388,
+    "lost_original_ink": 0,
+    "feature_paths": 1,
+    "feature_lengths": [
+      1.0
+    ],
+    "feature_widths": [
+      64.0
+    ],
+    "representation": "punto/capsula casi puntual"
+  },
+  {
+    "id": "MP-002-w4-s4-inside",
+    "primitive": "MP-002",
+    "name": "circulo solido",
+    "w": 4,
+    "level": 4,
+    "ratio": 16,
+    "d": 64,
+    "enclosed": true,
+    "input": {
+      "pixels": 3284,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 3268,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.9951278928136419,
+    "recall": 0.9951278928136419,
+    "protected_original": 6688,
+    "protected_extracted": 6444,
+    "lost_original_ink": 16,
+    "feature_paths": 1,
+    "feature_lengths": [
+      1.0
+    ],
+    "feature_widths": [
+      63.02952069707436
+    ],
+    "representation": "punto/capsula casi puntual"
+  },
+  {
+    "id": "MP-003-w2-s1-alone",
+    "primitive": "MP-003",
+    "name": "punto",
+    "w": 2,
+    "level": 1,
+    "ratio": 0.25,
+    "d": 0.5,
+    "enclosed": false,
+    "input": {
+      "pixels": 4,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 8,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.5,
+    "recall": 1.0,
+    "protected_original": 4,
+    "protected_extracted": 8,
+    "lost_original_ink": 0,
+    "feature_paths": 1,
+    "feature_lengths": [
+      1.0
+    ],
+    "feature_widths": [
+      1.999999761581421
+    ],
+    "representation": "punto/capsula casi puntual"
+  },
+  {
+    "id": "MP-003-w2-s1-inside",
+    "primitive": "MP-003",
+    "name": "punto",
+    "w": 2,
+    "level": 1,
+    "ratio": 0.25,
+    "d": 0.5,
+    "enclosed": true,
+    "input": {
+      "pixels": 4,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 2,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.5,
+    "recall": 0.5,
+    "protected_original": 2012,
+    "protected_extracted": 1828,
+    "lost_original_ink": 2,
+    "feature_paths": 1,
+    "feature_lengths": [
+      1.0
+    ],
+    "feature_widths": [
+      1
+    ],
+    "representation": "punto/capsula casi puntual"
+  },
+  {
+    "id": "MP-003-w2-s2-alone",
+    "primitive": "MP-003",
+    "name": "punto",
+    "w": 2,
+    "level": 2,
+    "ratio": 0.5,
+    "d": 1.0,
+    "enclosed": false,
+    "input": {
+      "pixels": 4,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 8,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.5,
+    "recall": 1.0,
+    "protected_original": 4,
+    "protected_extracted": 8,
+    "lost_original_ink": 0,
+    "feature_paths": 1,
+    "feature_lengths": [
+      1.0
+    ],
+    "feature_widths": [
+      1.9999998211860657
+    ],
+    "representation": "punto/capsula casi puntual"
+  },
+  {
+    "id": "MP-003-w2-s2-inside",
+    "primitive": "MP-003",
+    "name": "punto",
+    "w": 2,
+    "level": 2,
+    "ratio": 0.5,
+    "d": 1.0,
+    "enclosed": true,
+    "input": {
+      "pixels": 4,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 2,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.5,
+    "recall": 0.5,
+    "protected_original": 2012,
+    "protected_extracted": 1828,
+    "lost_original_ink": 2,
+    "feature_paths": 1,
+    "feature_lengths": [
+      1.0
+    ],
+    "feature_widths": [
+      1
+    ],
+    "representation": "punto/capsula casi puntual"
+  },
+  {
+    "id": "MP-003-w2-s3-alone",
+    "primitive": "MP-003",
+    "name": "punto",
+    "w": 2,
+    "level": 3,
+    "ratio": 1,
+    "d": 2,
+    "enclosed": false,
+    "input": {
+      "pixels": 4,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 8,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.5,
+    "recall": 1.0,
+    "protected_original": 4,
+    "protected_extracted": 8,
+    "lost_original_ink": 0,
+    "feature_paths": 1,
+    "feature_lengths": [
+      1.0
+    ],
+    "feature_widths": [
+      2.0
+    ],
+    "representation": "punto/capsula casi puntual"
+  },
+  {
+    "id": "MP-003-w2-s3-inside",
+    "primitive": "MP-003",
+    "name": "punto",
+    "w": 2,
+    "level": 3,
+    "ratio": 1,
+    "d": 2,
+    "enclosed": true,
+    "input": {
+      "pixels": 4,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 8,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.5,
+    "recall": 1.0,
+    "protected_original": 2012,
+    "protected_extracted": 1833,
+    "lost_original_ink": 0,
+    "feature_paths": 1,
+    "feature_lengths": [
+      1.0
+    ],
+    "feature_widths": [
+      1.5
+    ],
+    "representation": "punto/capsula casi puntual"
+  },
+  {
+    "id": "MP-003-w2-s4-alone",
+    "primitive": "MP-003",
+    "name": "punto",
+    "w": 2,
+    "level": 4,
+    "ratio": 2,
+    "d": 4,
+    "enclosed": false,
+    "input": {
+      "pixels": 16,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 25,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.64,
+    "recall": 1.0,
+    "protected_original": 16,
+    "protected_extracted": 25,
+    "lost_original_ink": 0,
+    "feature_paths": 1,
+    "feature_lengths": [
+      2.236634727415174
+    ],
+    "feature_widths": [
+      3.7670433297753334
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-003-w2-s4-inside",
+    "primitive": "MP-003",
+    "name": "punto",
+    "w": 2,
+    "level": 4,
+    "ratio": 2,
+    "d": 4,
+    "enclosed": true,
+    "input": {
+      "pixels": 16,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 13,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.6111111111111112,
+    "recall": 0.6875,
+    "protected_original": 2024,
+    "protected_extracted": 1847,
+    "lost_original_ink": 5,
+    "feature_paths": 1,
+    "feature_lengths": [
+      2.2367127859447375
+    ],
+    "feature_widths": [
+      2.488834753595503
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-003-w4-s1-alone",
+    "primitive": "MP-003",
+    "name": "punto",
+    "w": 4,
+    "level": 1,
+    "ratio": 0.25,
+    "d": 1.0,
+    "enclosed": false,
+    "input": {
+      "pixels": 4,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 8,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.5,
+    "recall": 1.0,
+    "protected_original": 4,
+    "protected_extracted": 8,
+    "lost_original_ink": 0,
+    "feature_paths": 1,
+    "feature_lengths": [
+      1.0
+    ],
+    "feature_widths": [
+      1.9999998211860657
+    ],
+    "representation": "punto/capsula casi puntual"
+  },
+  {
+    "id": "MP-003-w4-s1-inside",
+    "primitive": "MP-003",
+    "name": "punto",
+    "w": 4,
+    "level": 1,
+    "ratio": 0.25,
+    "d": 1.0,
+    "enclosed": true,
+    "input": {
+      "pixels": 4,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 2,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.5,
+    "recall": 0.5,
+    "protected_original": 3392,
+    "protected_extracted": 3153,
+    "lost_original_ink": 2,
+    "feature_paths": 1,
+    "feature_lengths": [
+      1.0
+    ],
+    "feature_widths": [
+      1
+    ],
+    "representation": "punto/capsula casi puntual"
+  },
+  {
+    "id": "MP-003-w4-s2-alone",
+    "primitive": "MP-003",
+    "name": "punto",
+    "w": 4,
+    "level": 2,
+    "ratio": 0.5,
+    "d": 2.0,
+    "enclosed": false,
+    "input": {
+      "pixels": 4,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 8,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.5,
+    "recall": 1.0,
+    "protected_original": 4,
+    "protected_extracted": 8,
+    "lost_original_ink": 0,
+    "feature_paths": 1,
+    "feature_lengths": [
+      1.0
+    ],
+    "feature_widths": [
+      2.0
+    ],
+    "representation": "punto/capsula casi puntual"
+  },
+  {
+    "id": "MP-003-w4-s2-inside",
+    "primitive": "MP-003",
+    "name": "punto",
+    "w": 4,
+    "level": 2,
+    "ratio": 0.5,
+    "d": 2.0,
+    "enclosed": true,
+    "input": {
+      "pixels": 4,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 8,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.5,
+    "recall": 1.0,
+    "protected_original": 3392,
+    "protected_extracted": 3172,
+    "lost_original_ink": 0,
+    "feature_paths": 1,
+    "feature_lengths": [
+      1.0
+    ],
+    "feature_widths": [
+      1.5
+    ],
+    "representation": "punto/capsula casi puntual"
+  },
+  {
+    "id": "MP-003-w4-s3-alone",
+    "primitive": "MP-003",
+    "name": "punto",
+    "w": 4,
+    "level": 3,
+    "ratio": 1,
+    "d": 4,
+    "enclosed": false,
+    "input": {
+      "pixels": 16,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 25,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.64,
+    "recall": 1.0,
+    "protected_original": 16,
+    "protected_extracted": 25,
+    "lost_original_ink": 0,
+    "feature_paths": 1,
+    "feature_lengths": [
+      2.236634727415174
+    ],
+    "feature_widths": [
+      3.7670433297753334
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-003-w4-s3-inside",
+    "primitive": "MP-003",
+    "name": "punto",
+    "w": 4,
+    "level": 3,
+    "ratio": 1,
+    "d": 4,
+    "enclosed": true,
+    "input": {
+      "pixels": 16,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 13,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.6111111111111112,
+    "recall": 0.6875,
+    "protected_original": 3404,
+    "protected_extracted": 3161,
+    "lost_original_ink": 5,
+    "feature_paths": 1,
+    "feature_lengths": [
+      2.2367127859447375
+    ],
+    "feature_widths": [
+      2.488834753595503
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-003-w4-s4-alone",
+    "primitive": "MP-003",
+    "name": "punto",
+    "w": 4,
+    "level": 4,
+    "ratio": 2,
+    "d": 8,
+    "enclosed": false,
+    "input": {
+      "pixels": 60,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 68,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.8823529411764706,
+    "recall": 1.0,
+    "protected_original": 60,
+    "protected_extracted": 68,
+    "lost_original_ink": 0,
+    "feature_paths": 1,
+    "feature_lengths": [
+      1.0
+    ],
+    "feature_widths": [
+      7.996063053607941
+    ],
+    "representation": "punto/capsula casi puntual"
+  },
+  {
+    "id": "MP-003-w4-s4-inside",
+    "primitive": "MP-003",
+    "name": "punto",
+    "w": 4,
+    "level": 4,
+    "ratio": 2,
+    "d": 8,
+    "enclosed": true,
+    "input": {
+      "pixels": 60,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 64,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.9375,
+    "recall": 1.0,
+    "protected_original": 3448,
+    "protected_extracted": 3232,
+    "lost_original_ink": 0,
+    "feature_paths": 1,
+    "feature_lengths": [
+      1.0
+    ],
+    "feature_widths": [
+      7.5
+    ],
+    "representation": "punto/capsula casi puntual"
+  },
+  {
+    "id": "MP-004-w2-s1-alone",
+    "primitive": "MP-004",
+    "name": "elipse solida",
+    "w": 2,
+    "level": 1,
+    "ratio": 2,
+    "d": 4,
+    "enclosed": false,
+    "input": {
+      "pixels": 32,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 34,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.8333333333333334,
+    "recall": 0.9375,
+    "protected_original": 32,
+    "protected_extracted": 34,
+    "lost_original_ink": 2,
+    "feature_paths": 1,
+    "feature_lengths": [
+      4.184372794093689
+    ],
+    "feature_widths": [
+      3.948107071220875
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-004-w2-s1-inside",
+    "primitive": "MP-004",
+    "name": "elipse solida",
+    "w": 2,
+    "level": 1,
+    "ratio": 2,
+    "d": 4,
+    "enclosed": true,
+    "input": {
+      "pixels": 32,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 27,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.84375,
+    "recall": 0.84375,
+    "protected_original": 2040,
+    "protected_extracted": 1852,
+    "lost_original_ink": 5,
+    "feature_paths": 1,
+    "feature_lengths": [
+      4.184372794093689
+    ],
+    "feature_widths": [
+      3.5
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-004-w2-s2-alone",
+    "primitive": "MP-004",
+    "name": "elipse solida",
+    "w": 2,
+    "level": 2,
+    "ratio": 4,
+    "d": 8,
+    "enclosed": false,
+    "input": {
+      "pixels": 112,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 147,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.7619047619047619,
+    "recall": 1.0,
+    "protected_original": 112,
+    "protected_extracted": 147,
+    "lost_original_ink": 0,
+    "feature_paths": 1,
+    "feature_lengths": [
+      10.12722752168228
+    ],
+    "feature_widths": [
+      7.817460164427757
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-004-w2-s2-inside",
+    "primitive": "MP-004",
+    "name": "elipse solida",
+    "w": 2,
+    "level": 2,
+    "ratio": 4,
+    "d": 8,
+    "enclosed": true,
+    "input": {
+      "pixels": 112,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 105,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.8547008547008547,
+    "recall": 0.8928571428571429,
+    "protected_original": 2120,
+    "protected_extracted": 1927,
+    "lost_original_ink": 12,
+    "feature_paths": 1,
+    "feature_lengths": [
+      10.12722752168228
+    ],
+    "feature_widths": [
+      6.296824679609538
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-004-w2-s3-alone",
+    "primitive": "MP-004",
+    "name": "elipse solida",
+    "w": 2,
+    "level": 3,
+    "ratio": 8,
+    "d": 16,
+    "enclosed": false,
+    "input": {
+      "pixels": 428,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 508,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.84251968503937,
+    "recall": 1.0,
+    "protected_original": 436,
+    "protected_extracted": 508,
+    "lost_original_ink": 0,
+    "feature_paths": 1,
+    "feature_lengths": [
+      20.07415964396277
+    ],
+    "feature_widths": [
+      15.150756917893887
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-004-w2-s3-inside",
+    "primitive": "MP-004",
+    "name": "elipse solida",
+    "w": 2,
+    "level": 3,
+    "ratio": 8,
+    "d": 16,
+    "enclosed": true,
+    "input": {
+      "pixels": 428,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 420,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.8555798687089715,
+    "recall": 0.9135514018691588,
+    "protected_original": 2444,
+    "protected_extracted": 2242,
+    "lost_original_ink": 37,
+    "feature_paths": 1,
+    "feature_lengths": [
+      20.07415964396277
+    ],
+    "feature_widths": [
+      13.015989143172565
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-004-w2-s4-alone",
+    "primitive": "MP-004",
+    "name": "elipse solida",
+    "w": 2,
+    "level": 4,
+    "ratio": 16,
+    "d": 32,
+    "enclosed": false,
+    "input": {
+      "pixels": 1668,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 1943,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.8173125314544539,
+    "recall": 0.973621103117506,
+    "protected_original": 1676,
+    "protected_extracted": 1943,
+    "lost_original_ink": 44,
+    "feature_paths": 1,
+    "feature_lengths": [
+      40.03911638062715
+    ],
+    "feature_widths": [
+      30.14349775016308
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-004-w2-s4-inside",
+    "primitive": "MP-004",
+    "name": "elipse solida",
+    "w": 2,
+    "level": 4,
+    "ratio": 16,
+    "d": 32,
+    "enclosed": true,
+    "input": {
+      "pixels": 1668,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 1679,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.8708775852431526,
+    "recall": 0.934052757793765,
+    "protected_original": 3684,
+    "protected_extracted": 3501,
+    "lost_original_ink": 110,
+    "feature_paths": 1,
+    "feature_lengths": [
+      40.03911638062715
+    ],
+    "feature_widths": [
+      26.447917869388476
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-004-w4-s1-alone",
+    "primitive": "MP-004",
+    "name": "elipse solida",
+    "w": 4,
+    "level": 1,
+    "ratio": 2,
+    "d": 8,
+    "enclosed": false,
+    "input": {
+      "pixels": 112,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 147,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.7619047619047619,
+    "recall": 1.0,
+    "protected_original": 112,
+    "protected_extracted": 147,
+    "lost_original_ink": 0,
+    "feature_paths": 1,
+    "feature_lengths": [
+      10.12722752168228
+    ],
+    "feature_widths": [
+      7.817460164427757
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-004-w4-s1-inside",
+    "primitive": "MP-004",
+    "name": "elipse solida",
+    "w": 4,
+    "level": 1,
+    "ratio": 2,
+    "d": 8,
+    "enclosed": true,
+    "input": {
+      "pixels": 112,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 105,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.8547008547008547,
+    "recall": 0.8928571428571429,
+    "protected_original": 3500,
+    "protected_extracted": 3243,
+    "lost_original_ink": 12,
+    "feature_paths": 1,
+    "feature_lengths": [
+      10.12722752168228
+    ],
+    "feature_widths": [
+      6.296824679609538
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-004-w4-s2-alone",
+    "primitive": "MP-004",
+    "name": "elipse solida",
+    "w": 4,
+    "level": 2,
+    "ratio": 4,
+    "d": 16,
+    "enclosed": false,
+    "input": {
+      "pixels": 428,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 508,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.84251968503937,
+    "recall": 1.0,
+    "protected_original": 436,
+    "protected_extracted": 508,
+    "lost_original_ink": 0,
+    "feature_paths": 1,
+    "feature_lengths": [
+      20.07415964396277
+    ],
+    "feature_widths": [
+      15.150756917893887
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-004-w4-s2-inside",
+    "primitive": "MP-004",
+    "name": "elipse solida",
+    "w": 4,
+    "level": 2,
+    "ratio": 4,
+    "d": 16,
+    "enclosed": true,
+    "input": {
+      "pixels": 428,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 420,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.8555798687089715,
+    "recall": 0.9135514018691588,
+    "protected_original": 3824,
+    "protected_extracted": 3558,
+    "lost_original_ink": 37,
+    "feature_paths": 1,
+    "feature_lengths": [
+      20.07415964396277
+    ],
+    "feature_widths": [
+      13.015989143172565
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-004-w4-s3-alone",
+    "primitive": "MP-004",
+    "name": "elipse solida",
+    "w": 4,
+    "level": 3,
+    "ratio": 8,
+    "d": 32,
+    "enclosed": false,
+    "input": {
+      "pixels": 1668,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 1943,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.8173125314544539,
+    "recall": 0.973621103117506,
+    "protected_original": 1676,
+    "protected_extracted": 1943,
+    "lost_original_ink": 44,
+    "feature_paths": 1,
+    "feature_lengths": [
+      40.03911638062715
+    ],
+    "feature_widths": [
+      30.14349775016308
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-004-w4-s3-inside",
+    "primitive": "MP-004",
+    "name": "elipse solida",
+    "w": 4,
+    "level": 3,
+    "ratio": 8,
+    "d": 32,
+    "enclosed": true,
+    "input": {
+      "pixels": 1668,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 1679,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.8708775852431526,
+    "recall": 0.934052757793765,
+    "protected_original": 5064,
+    "protected_extracted": 4838,
+    "lost_original_ink": 110,
+    "feature_paths": 1,
+    "feature_lengths": [
+      40.03911638062715
+    ],
+    "feature_widths": [
+      26.447917869388476
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-004-w4-s4-alone",
+    "primitive": "MP-004",
+    "name": "elipse solida",
+    "w": 4,
+    "level": 4,
+    "ratio": 16,
+    "d": 64,
+    "enclosed": false,
+    "input": {
+      "pixels": 6548,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 7928,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.79247152055473,
+    "recall": 0.9773976786805131,
+    "protected_original": 6572,
+    "protected_extracted": 7928,
+    "lost_original_ink": 148,
+    "feature_paths": 1,
+    "feature_lengths": [
+      85.05188458002517
+    ],
+    "feature_widths": [
+      60.17511519789696
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-004-w4-s4-inside",
+    "primitive": "MP-004",
+    "name": "elipse solida",
+    "w": 4,
+    "level": 4,
+    "ratio": 16,
+    "d": 64,
+    "enclosed": true,
+    "input": {
+      "pixels": 6548,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 6691,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.8369640627168031,
+    "recall": 0.9211973121563837,
+    "protected_original": 9960,
+    "protected_extracted": 9838,
+    "lost_original_ink": 516,
+    "feature_paths": 1,
+    "feature_lengths": [
+      85.05188458002517
+    ],
+    "feature_widths": [
+      52.30151512977634
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-005-w2-s1-alone",
+    "primitive": "MP-005",
+    "name": "ceja trazo",
+    "w": 2,
+    "level": 1,
+    "ratio": 2,
+    "d": 4,
+    "enclosed": false,
+    "input": {
+      "pixels": 26,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 25,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.8888888888888888,
+    "recall": 0.9230769230769231,
+    "protected_original": 26,
+    "protected_extracted": 25,
+    "lost_original_ink": 2,
+    "feature_paths": 1,
+    "feature_lengths": [
+      7.108067429324735
+    ],
+    "feature_widths": [
+      1.9999999850988388
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-005-w2-s1-inside",
+    "primitive": "MP-005",
+    "name": "ceja trazo",
+    "w": 2,
+    "level": 1,
+    "ratio": 2,
+    "d": 4,
+    "enclosed": true,
+    "input": {
+      "pixels": 26,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 24,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.9230769230769231,
+    "recall": 0.9230769230769231,
+    "protected_original": 2034,
+    "protected_extracted": 1848,
+    "lost_original_ink": 2,
+    "feature_paths": 1,
+    "feature_lengths": [
+      7.108067429324735
+    ],
+    "feature_widths": [
+      1.8627079358964
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-005-w2-s2-alone",
+    "primitive": "MP-005",
+    "name": "ceja trazo",
+    "w": 2,
+    "level": 2,
+    "ratio": 4,
+    "d": 8,
+    "enclosed": false,
+    "input": {
+      "pixels": 52,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 51,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.9807692307692307,
+    "recall": 0.9807692307692307,
+    "protected_original": 52,
+    "protected_extracted": 51,
+    "lost_original_ink": 1,
+    "feature_paths": 1,
+    "feature_lengths": [
+      15.401316639527057
+    ],
+    "feature_widths": [
+      1.9999999701976776
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-005-w2-s2-inside",
+    "primitive": "MP-005",
+    "name": "ceja trazo",
+    "w": 2,
+    "level": 2,
+    "ratio": 4,
+    "d": 8,
+    "enclosed": true,
+    "input": {
+      "pixels": 52,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 51,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.9807692307692307,
+    "recall": 0.9807692307692307,
+    "protected_original": 2060,
+    "protected_extracted": 1875,
+    "lost_original_ink": 1,
+    "feature_paths": 1,
+    "feature_lengths": [
+      15.401316639527057
+    ],
+    "feature_widths": [
+      1.9999999701976776
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-005-w2-s3-alone",
+    "primitive": "MP-005",
+    "name": "ceja trazo",
+    "w": 2,
+    "level": 3,
+    "ratio": 8,
+    "d": 16,
+    "enclosed": false,
+    "input": {
+      "pixels": 96,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 87,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.8865979381443299,
+    "recall": 0.8958333333333334,
+    "protected_original": 96,
+    "protected_extracted": 87,
+    "lost_original_ink": 10,
+    "feature_paths": 1,
+    "feature_lengths": [
+      32.25343325108946
+    ],
+    "feature_widths": [
+      1.9727809149771929
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-005-w2-s3-inside",
+    "primitive": "MP-005",
+    "name": "ceja trazo",
+    "w": 2,
+    "level": 3,
+    "ratio": 8,
+    "d": 16,
+    "enclosed": true,
+    "input": {
+      "pixels": 96,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 87,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.8865979381443299,
+    "recall": 0.8958333333333334,
+    "protected_original": 2104,
+    "protected_extracted": 1916,
+    "lost_original_ink": 10,
+    "feature_paths": 1,
+    "feature_lengths": [
+      32.25343325108946
+    ],
+    "feature_widths": [
+      1.9727809149771929
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-005-w2-s4-alone",
+    "primitive": "MP-005",
+    "name": "ceja trazo",
+    "w": 2,
+    "level": 4,
+    "ratio": 16,
+    "d": 32,
+    "enclosed": false,
+    "input": {
+      "pixels": 187,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 181,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.9574468085106383,
+    "recall": 0.9625668449197861,
+    "protected_original": 187,
+    "protected_extracted": 181,
+    "lost_original_ink": 7,
+    "feature_paths": 1,
+    "feature_lengths": [
+      65.59579454248775
+    ],
+    "feature_widths": [
+      2.0
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-005-w2-s4-inside",
+    "primitive": "MP-005",
+    "name": "ceja trazo",
+    "w": 2,
+    "level": 4,
+    "ratio": 16,
+    "d": 32,
+    "enclosed": true,
+    "input": {
+      "pixels": 187,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 180,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.9521276595744681,
+    "recall": 0.9572192513368984,
+    "protected_original": 2195,
+    "protected_extracted": 2011,
+    "lost_original_ink": 8,
+    "feature_paths": 1,
+    "feature_lengths": [
+      65.59579454248775
+    ],
+    "feature_widths": [
+      1.9919340815299749
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-005-w4-s1-alone",
+    "primitive": "MP-005",
+    "name": "ceja trazo",
+    "w": 4,
+    "level": 1,
+    "ratio": 2,
+    "d": 8,
+    "enclosed": false,
+    "input": {
+      "pixels": 96,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 98,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.9019607843137255,
+    "recall": 0.9583333333333334,
+    "protected_original": 96,
+    "protected_extracted": 98,
+    "lost_original_ink": 4,
+    "feature_paths": 1,
+    "feature_lengths": [
+      16.645784484828635
+    ],
+    "feature_widths": [
+      4.031128883361816
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-005-w4-s1-inside",
+    "primitive": "MP-005",
+    "name": "ceja trazo",
+    "w": 4,
+    "level": 1,
+    "ratio": 2,
+    "d": 8,
+    "enclosed": true,
+    "input": {
+      "pixels": 96,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 92,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.9183673469387755,
+    "recall": 0.9375,
+    "protected_original": 3484,
+    "protected_extracted": 3246,
+    "lost_original_ink": 6,
+    "feature_paths": 1,
+    "feature_lengths": [
+      16.645784484828635
+    ],
+    "feature_widths": [
+      3.8495708260053094
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-005-w4-s2-alone",
+    "primitive": "MP-005",
+    "name": "ceja trazo",
+    "w": 4,
+    "level": 2,
+    "ratio": 4,
+    "d": 16,
+    "enclosed": false,
+    "input": {
+      "pixels": 174,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 172,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.8804347826086957,
+    "recall": 0.9310344827586207,
+    "protected_original": 174,
+    "protected_extracted": 172,
+    "lost_original_ink": 12,
+    "feature_paths": 1,
+    "feature_lengths": [
+      33.47986968793952
+    ],
+    "feature_widths": [
+      3.9999999701976776
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-005-w4-s2-inside",
+    "primitive": "MP-005",
+    "name": "ceja trazo",
+    "w": 4,
+    "level": 2,
+    "ratio": 4,
+    "d": 16,
+    "enclosed": true,
+    "input": {
+      "pixels": 174,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 162,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.9090909090909091,
+    "recall": 0.9195402298850575,
+    "protected_original": 3562,
+    "protected_extracted": 3314,
+    "lost_original_ink": 14,
+    "feature_paths": 1,
+    "feature_lengths": [
+      33.47986968793952
+    ],
+    "feature_widths": [
+      3.838856107234429
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-005-w4-s3-alone",
+    "primitive": "MP-005",
+    "name": "ceja trazo",
+    "w": 4,
+    "level": 3,
+    "ratio": 8,
+    "d": 32,
+    "enclosed": false,
+    "input": {
+      "pixels": 331,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 329,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.9642857142857143,
+    "recall": 0.9788519637462235,
+    "protected_original": 331,
+    "protected_extracted": 329,
+    "lost_original_ink": 7,
+    "feature_paths": 1,
+    "feature_lengths": [
+      66.71409871335615
+    ],
+    "feature_widths": [
+      3.9822481125593185
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-005-w4-s3-inside",
+    "primitive": "MP-005",
+    "name": "ceja trazo",
+    "w": 4,
+    "level": 3,
+    "ratio": 8,
+    "d": 32,
+    "enclosed": true,
+    "input": {
+      "pixels": 331,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 308,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.918918918918919,
+    "recall": 0.9244712990936556,
+    "protected_original": 3719,
+    "protected_extracted": 3460,
+    "lost_original_ink": 25,
+    "feature_paths": 1,
+    "feature_lengths": [
+      66.71409871335615
+    ],
+    "feature_widths": [
+      3.7757928022567766
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-005-w4-s4-alone",
+    "primitive": "MP-005",
+    "name": "ceja trazo",
+    "w": 4,
+    "level": 4,
+    "ratio": 16,
+    "d": 64,
+    "enclosed": false,
+    "input": {
+      "pixels": 644,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 645,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.953030303030303,
+    "recall": 0.9767080745341615,
+    "protected_original": 644,
+    "protected_extracted": 645,
+    "lost_original_ink": 15,
+    "feature_paths": 1,
+    "feature_lengths": [
+      133.680554911843
+    ],
+    "feature_widths": [
+      4.0
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-005-w4-s4-inside",
+    "primitive": "MP-005",
+    "name": "ceja trazo",
+    "w": 4,
+    "level": 4,
+    "ratio": 16,
+    "d": 64,
+    "enclosed": true,
+    "input": {
+      "pixels": 644,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 607,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.9275808936825886,
+    "recall": 0.9347826086956522,
+    "protected_original": 4032,
+    "protected_extracted": 3759,
+    "lost_original_ink": 42,
+    "feature_paths": 1,
+    "feature_lengths": [
+      133.680554911843
+    ],
+    "feature_widths": [
+      3.7757928022567766
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-006-w2-s1-alone",
+    "primitive": "MP-006",
+    "name": "ceja superficie",
+    "w": 2,
+    "level": 1,
+    "ratio": 2,
+    "d": 4,
+    "enclosed": false,
+    "input": {
+      "pixels": 12,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 20,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.6,
+    "recall": 1.0,
+    "protected_original": 12,
+    "protected_extracted": 20,
+    "lost_original_ink": 0,
+    "feature_paths": 1,
+    "feature_lengths": [
+      6.436047212157207
+    ],
+    "feature_widths": [
+      1.8255619211122394
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-006-w2-s1-inside",
+    "primitive": "MP-006",
+    "name": "ceja superficie",
+    "w": 2,
+    "level": 1,
+    "ratio": 2,
+    "d": 4,
+    "enclosed": true,
+    "input": {
+      "pixels": 12,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 11,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.9166666666666666,
+    "recall": 0.9166666666666666,
+    "protected_original": 2020,
+    "protected_extracted": 1835,
+    "lost_original_ink": 1,
+    "feature_paths": 1,
+    "feature_lengths": [
+      6.771511997935686
+    ],
+    "feature_widths": [
+      1
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-006-w2-s2-alone",
+    "primitive": "MP-006",
+    "name": "ceja superficie",
+    "w": 2,
+    "level": 2,
+    "ratio": 4,
+    "d": 8,
+    "enclosed": false,
+    "input": {
+      "pixels": 33,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 47,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.7021276595744681,
+    "recall": 1.0,
+    "protected_original": 33,
+    "protected_extracted": 47,
+    "lost_original_ink": 0,
+    "feature_paths": 1,
+    "feature_lengths": [
+      14.757248907559228
+    ],
+    "feature_widths": [
+      2.0776650429449486
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-006-w2-s2-inside",
+    "primitive": "MP-006",
+    "name": "ceja superficie",
+    "w": 2,
+    "level": 2,
+    "ratio": 4,
+    "d": 8,
+    "enclosed": true,
+    "input": {
+      "pixels": 33,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 30,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.7027027027027027,
+    "recall": 0.7878787878787878,
+    "protected_original": 2041,
+    "protected_extracted": 1854,
+    "lost_original_ink": 7,
+    "feature_paths": 1,
+    "feature_lengths": [
+      14.969544491394624
+    ],
+    "feature_widths": [
+      1.3454683423042297
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-006-w2-s3-alone",
+    "primitive": "MP-006",
+    "name": "ceja superficie",
+    "w": 2,
+    "level": 3,
+    "ratio": 8,
+    "d": 16,
+    "enclosed": false,
+    "input": {
+      "pixels": 110,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 118,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.8095238095238095,
+    "recall": 0.9272727272727272,
+    "protected_original": 110,
+    "protected_extracted": 118,
+    "lost_original_ink": 8,
+    "feature_paths": 2,
+    "feature_lengths": [
+      24.07690029418656,
+      5.830827176930826
+    ],
+    "feature_widths": [
+      3.3090557362884283,
+      1.9793133102357388
+    ],
+    "representation": "linea dividida en perfiles"
+  },
+  {
+    "id": "MP-006-w2-s3-inside",
+    "primitive": "MP-006",
+    "name": "ceja superficie",
+    "w": 2,
+    "level": 3,
+    "ratio": 8,
+    "d": 16,
+    "enclosed": true,
+    "input": {
+      "pixels": 110,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 107,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.7786885245901639,
+    "recall": 0.8636363636363636,
+    "protected_original": 2118,
+    "protected_extracted": 1923,
+    "lost_original_ink": 15,
+    "feature_paths": 2,
+    "feature_lengths": [
+      5.830827176930826,
+      24.07690029418656
+    ],
+    "feature_widths": [
+      1.727440923082661,
+      2.783586522252997
+    ],
+    "representation": "linea dividida en perfiles"
+  },
+  {
+    "id": "MP-006-w2-s4-alone",
+    "primitive": "MP-006",
+    "name": "ceja superficie",
+    "w": 2,
+    "level": 4,
+    "ratio": 16,
+    "d": 32,
+    "enclosed": false,
+    "input": {
+      "pixels": 387,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 404,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.9014423076923077,
+    "recall": 0.9689922480620154,
+    "protected_original": 387,
+    "protected_extracted": 404,
+    "lost_original_ink": 12,
+    "feature_paths": 7,
+    "feature_lengths": [
+      9.089772281448365,
+      4.490957398456529,
+      8.635538869854145,
+      26.713863697388714,
+      6.351441090695053,
+      4.470189391229468,
+      5.002299228820018
+    ],
+    "feature_widths": [
+      2.065860189497471,
+      4.102532662451267,
+      6.003987558186054,
+      7.481360025703907,
+      4.7831691689789295,
+      3.2382428348064423,
+      1.7236730121076107
+    ],
+    "representation": "linea dividida en perfiles"
+  },
+  {
+    "id": "MP-006-w2-s4-inside",
+    "primitive": "MP-006",
+    "name": "ceja superficie",
+    "w": 2,
+    "level": 4,
+    "ratio": 16,
+    "d": 32,
+    "enclosed": true,
+    "input": {
+      "pixels": 387,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 386,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.908641975308642,
+    "recall": 0.9509043927648578,
+    "protected_original": 2395,
+    "protected_extracted": 2199,
+    "lost_original_ink": 19,
+    "feature_paths": 7,
+    "feature_lengths": [
+      5.002299228820018,
+      4.470189391229468,
+      6.351441090695053,
+      26.713863697388714,
+      8.635538869854145,
+      4.490957398456529,
+      9.089772281448365
+    ],
+    "feature_widths": [
+      1.6373947773228172,
+      3.21360350084442,
+      4.32967067521553,
+      7.2436076856038545,
+      5.623649406754326,
+      3.9951667442184258,
+      1.6167336214225205
+    ],
+    "representation": "linea dividida en perfiles"
+  },
+  {
+    "id": "MP-006-w4-s1-alone",
+    "primitive": "MP-006",
+    "name": "ceja superficie",
+    "w": 4,
+    "level": 1,
+    "ratio": 2,
+    "d": 8,
+    "enclosed": false,
+    "input": {
+      "pixels": 33,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 47,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.7021276595744681,
+    "recall": 1.0,
+    "protected_original": 33,
+    "protected_extracted": 47,
+    "lost_original_ink": 0,
+    "feature_paths": 1,
+    "feature_lengths": [
+      14.757248907559228
+    ],
+    "feature_widths": [
+      2.0776650429449486
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-006-w4-s1-inside",
+    "primitive": "MP-006",
+    "name": "ceja superficie",
+    "w": 4,
+    "level": 1,
+    "ratio": 2,
+    "d": 8,
+    "enclosed": true,
+    "input": {
+      "pixels": 33,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 30,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.7027027027027027,
+    "recall": 0.7878787878787878,
+    "protected_original": 3421,
+    "protected_extracted": 3179,
+    "lost_original_ink": 7,
+    "feature_paths": 1,
+    "feature_lengths": [
+      14.969544491394624
+    ],
+    "feature_widths": [
+      1.3454683423042297
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-006-w4-s2-alone",
+    "primitive": "MP-006",
+    "name": "ceja superficie",
+    "w": 4,
+    "level": 2,
+    "ratio": 4,
+    "d": 16,
+    "enclosed": false,
+    "input": {
+      "pixels": 110,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 118,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.8095238095238095,
+    "recall": 0.9272727272727272,
+    "protected_original": 110,
+    "protected_extracted": 118,
+    "lost_original_ink": 8,
+    "feature_paths": 2,
+    "feature_lengths": [
+      24.07690029418656,
+      5.830827176930826
+    ],
+    "feature_widths": [
+      3.3090557362884283,
+      1.9793133102357388
+    ],
+    "representation": "linea dividida en perfiles"
+  },
+  {
+    "id": "MP-006-w4-s2-inside",
+    "primitive": "MP-006",
+    "name": "ceja superficie",
+    "w": 4,
+    "level": 2,
+    "ratio": 4,
+    "d": 16,
+    "enclosed": true,
+    "input": {
+      "pixels": 110,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 107,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.7786885245901639,
+    "recall": 0.8636363636363636,
+    "protected_original": 3498,
+    "protected_extracted": 3271,
+    "lost_original_ink": 15,
+    "feature_paths": 2,
+    "feature_lengths": [
+      5.830827176930826,
+      24.07690029418656
+    ],
+    "feature_widths": [
+      1.727440923082661,
+      2.783586522252997
+    ],
+    "representation": "linea dividida en perfiles"
+  },
+  {
+    "id": "MP-006-w4-s3-alone",
+    "primitive": "MP-006",
+    "name": "ceja superficie",
+    "w": 4,
+    "level": 3,
+    "ratio": 8,
+    "d": 32,
+    "enclosed": false,
+    "input": {
+      "pixels": 387,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 404,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.9014423076923077,
+    "recall": 0.9689922480620154,
+    "protected_original": 387,
+    "protected_extracted": 404,
+    "lost_original_ink": 12,
+    "feature_paths": 7,
+    "feature_lengths": [
+      9.089772281448365,
+      4.490957398456529,
+      8.635538869854145,
+      26.713863697388714,
+      6.351441090695053,
+      4.470189391229468,
+      5.002299228820018
+    ],
+    "feature_widths": [
+      2.065860189497471,
+      4.102532662451267,
+      6.003987558186054,
+      7.481360025703907,
+      4.7831691689789295,
+      3.2382428348064423,
+      1.7236730121076107
+    ],
+    "representation": "linea dividida en perfiles"
+  },
+  {
+    "id": "MP-006-w4-s3-inside",
+    "primitive": "MP-006",
+    "name": "ceja superficie",
+    "w": 4,
+    "level": 3,
+    "ratio": 8,
+    "d": 32,
+    "enclosed": true,
+    "input": {
+      "pixels": 387,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 386,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.908641975308642,
+    "recall": 0.9509043927648578,
+    "protected_original": 3775,
+    "protected_extracted": 3550,
+    "lost_original_ink": 19,
+    "feature_paths": 7,
+    "feature_lengths": [
+      5.002299228820018,
+      4.470189391229468,
+      6.351441090695053,
+      26.713863697388714,
+      8.635538869854145,
+      4.490957398456529,
+      9.089772281448365
+    ],
+    "feature_widths": [
+      1.6373947773228172,
+      3.21360350084442,
+      4.32967067521553,
+      7.2436076856038545,
+      5.623649406754326,
+      3.9951667442184258,
+      1.6167336214225205
+    ],
+    "representation": "linea dividida en perfiles"
+  },
+  {
+    "id": "MP-006-w4-s4-alone",
+    "primitive": "MP-006",
+    "name": "ceja superficie",
+    "w": 4,
+    "level": 4,
+    "ratio": 16,
+    "d": 64,
+    "enclosed": false,
+    "input": {
+      "pixels": 1476,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 1570,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.9073262366938009,
+    "recall": 0.9817073170731707,
+    "protected_original": 1476,
+    "protected_extracted": 1570,
+    "lost_original_ink": 27,
+    "feature_paths": 10,
+    "feature_lengths": [
+      10.3929599346736,
+      4.984036185273122,
+      5.357194888371064,
+      10.322614802552076,
+      12.690272246052452,
+      60.56865057216307,
+      10.31611956810933,
+      6.727625718267025,
+      5.867460489717659,
+      7.230693786747825
+    ],
+    "feature_widths": [
+      2.580779116600752,
+      4.8543731570243835,
+      6.433002791018225,
+      8.98136177007109,
+      12.038754204288125,
+      14.973813973367214,
+      8.705425798892975,
+      6.182923575863242,
+      4.223547354340553,
+      2.3762596771121025
+    ],
+    "representation": "linea dividida en perfiles"
+  },
+  {
+    "id": "MP-006-w4-s4-inside",
+    "primitive": "MP-006",
+    "name": "ceja superficie",
+    "w": 4,
+    "level": 4,
+    "ratio": 16,
+    "d": 64,
+    "enclosed": true,
+    "input": {
+      "pixels": 1476,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 1419,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.9008535784635587,
+    "recall": 0.9295392953929539,
+    "protected_original": 4864,
+    "protected_extracted": 4563,
+    "lost_original_ink": 104,
+    "feature_paths": 10,
+    "feature_lengths": [
+      7.230693786747825,
+      5.867460489717659,
+      6.727625718267025,
+      10.31611956810933,
+      60.56865057216307,
+      12.690272246052452,
+      10.322614802552076,
+      5.357194888371064,
+      4.984036185273122,
+      10.3929599346736
+    ],
+    "feature_widths": [
+      2.15065663859569,
+      3.9385336918927134,
+      5.673933014770081,
+      7.923083835512768,
+      13.523841456686505,
+      10.742471371557391,
+      8.083007238672907,
+      5.905202413453456,
+      4.8543731570243835,
+      2.1708112328739197
+    ],
+    "representation": "linea dividida en perfiles"
+  },
+  {
+    "id": "MP-007-w2-s1-alone",
+    "primitive": "MP-007",
+    "name": "fosa hueca",
+    "w": 2,
+    "level": 1,
+    "ratio": 2,
+    "d": 4,
+    "enclosed": false,
+    "input": {
+      "pixels": 24,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 30,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.7419354838709677,
+    "recall": 0.9583333333333334,
+    "protected_original": 24,
+    "protected_extracted": 30,
+    "lost_original_ink": 1,
+    "feature_paths": 1,
+    "feature_lengths": [
+      2.2893655048780004
+    ],
+    "feature_widths": [
+      4.214046366512775
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-007-w2-s1-inside",
+    "primitive": "MP-007",
+    "name": "fosa hueca",
+    "w": 2,
+    "level": 1,
+    "ratio": 2,
+    "d": 4,
+    "enclosed": true,
+    "input": {
+      "pixels": 24,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 22,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.84,
+    "recall": 0.875,
+    "protected_original": 2032,
+    "protected_extracted": 1843,
+    "lost_original_ink": 3,
+    "feature_paths": 1,
+    "feature_lengths": [
+      2.2893655048780004
+    ],
+    "feature_widths": [
+      3.4900440478393335
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-007-w2-s2-alone",
+    "primitive": "MP-007",
+    "name": "fosa hueca",
+    "w": 2,
+    "level": 2,
+    "ratio": 4,
+    "d": 8,
+    "enclosed": false,
+    "input": {
+      "pixels": 56,
+      "components8": 1,
+      "holes4": 1
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 57,
+      "components8": 1,
+      "holes4": 1
+    },
+    "extracted_region_count": 1,
+    "iou": 0.9824561403508771,
+    "recall": 1.0,
+    "protected_original": 56,
+    "protected_extracted": 57,
+    "lost_original_ink": 0,
+    "feature_paths": 1,
+    "feature_lengths": [
+      19.19962208837152
+    ],
+    "feature_widths": [
+      2.2020688727498055
+    ],
+    "representation": "contorno"
+  },
+  {
+    "id": "MP-007-w2-s2-inside",
+    "primitive": "MP-007",
+    "name": "fosa hueca",
+    "w": 2,
+    "level": 2,
+    "ratio": 4,
+    "d": 8,
+    "enclosed": true,
+    "input": {
+      "pixels": 56,
+      "components8": 1,
+      "holes4": 1
+    },
+    "original_region_count": 2,
+    "output": {
+      "pixels": 56,
+      "components8": 1,
+      "holes4": 1
+    },
+    "extracted_region_count": 2,
+    "iou": 0.9649122807017544,
+    "recall": 0.9821428571428571,
+    "protected_original": 2064,
+    "protected_extracted": 1881,
+    "lost_original_ink": 1,
+    "feature_paths": 1,
+    "feature_lengths": [
+      19.19962208837152
+    ],
+    "feature_widths": [
+      2.180643052631876
+    ],
+    "representation": "contorno"
+  },
+  {
+    "id": "MP-007-w2-s3-alone",
+    "primitive": "MP-007",
+    "name": "fosa hueca",
+    "w": 2,
+    "level": 3,
+    "ratio": 8,
+    "d": 16,
+    "enclosed": false,
+    "input": {
+      "pixels": 112,
+      "components8": 1,
+      "holes4": 1
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 110,
+      "components8": 1,
+      "holes4": 1
+    },
+    "extracted_region_count": 1,
+    "iou": 0.9821428571428571,
+    "recall": 0.9821428571428571,
+    "protected_original": 112,
+    "protected_extracted": 110,
+    "lost_original_ink": 2,
+    "feature_paths": 1,
+    "feature_lengths": [
+      40.65354018622446
+    ],
+    "feature_widths": [
+      1.9780763573944569
+    ],
+    "representation": "contorno"
+  },
+  {
+    "id": "MP-007-w2-s3-inside",
+    "primitive": "MP-007",
+    "name": "fosa hueca",
+    "w": 2,
+    "level": 3,
+    "ratio": 8,
+    "d": 16,
+    "enclosed": true,
+    "input": {
+      "pixels": 112,
+      "components8": 1,
+      "holes4": 1
+    },
+    "original_region_count": 2,
+    "output": {
+      "pixels": 110,
+      "components8": 1,
+      "holes4": 1
+    },
+    "extracted_region_count": 2,
+    "iou": 0.9821428571428571,
+    "recall": 0.9821428571428571,
+    "protected_original": 2120,
+    "protected_extracted": 1941,
+    "lost_original_ink": 2,
+    "feature_paths": 1,
+    "feature_lengths": [
+      40.65354018622446
+    ],
+    "feature_widths": [
+      1.9780763573944569
+    ],
+    "representation": "contorno"
+  },
+  {
+    "id": "MP-007-w2-s4-alone",
+    "primitive": "MP-007",
+    "name": "fosa hueca",
+    "w": 2,
+    "level": 4,
+    "ratio": 16,
+    "d": 32,
+    "enclosed": false,
+    "input": {
+      "pixels": 226,
+      "components8": 1,
+      "holes4": 1
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 221,
+      "components8": 1,
+      "holes4": 1
+    },
+    "extracted_region_count": 1,
+    "iou": 0.9691629955947136,
+    "recall": 0.9734513274336283,
+    "protected_original": 226,
+    "protected_extracted": 221,
+    "lost_original_ink": 6,
+    "feature_paths": 1,
+    "feature_lengths": [
+      81.42063123513405
+    ],
+    "feature_widths": [
+      1.99715656042099
+    ],
+    "representation": "contorno"
+  },
+  {
+    "id": "MP-007-w2-s4-inside",
+    "primitive": "MP-007",
+    "name": "fosa hueca",
+    "w": 2,
+    "level": 4,
+    "ratio": 16,
+    "d": 32,
+    "enclosed": true,
+    "input": {
+      "pixels": 226,
+      "components8": 1,
+      "holes4": 1
+    },
+    "original_region_count": 2,
+    "output": {
+      "pixels": 221,
+      "components8": 1,
+      "holes4": 1
+    },
+    "extracted_region_count": 2,
+    "iou": 0.9691629955947136,
+    "recall": 0.9734513274336283,
+    "protected_original": 2234,
+    "protected_extracted": 2046,
+    "lost_original_ink": 6,
+    "feature_paths": 1,
+    "feature_lengths": [
+      81.42063123513405
+    ],
+    "feature_widths": [
+      1.99715656042099
+    ],
+    "representation": "contorno"
+  },
+  {
+    "id": "MP-007-w4-s1-alone",
+    "primitive": "MP-007",
+    "name": "fosa hueca",
+    "w": 4,
+    "level": 1,
+    "ratio": 2,
+    "d": 8,
+    "enclosed": false,
+    "input": {
+      "pixels": 92,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 85,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.9032258064516129,
+    "recall": 0.9130434782608695,
+    "protected_original": 92,
+    "protected_extracted": 85,
+    "lost_original_ink": 8,
+    "feature_paths": 1,
+    "feature_lengths": [
+      2.0691000674208144
+    ],
+    "feature_widths": [
+      8.671445533633232
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-007-w4-s1-inside",
+    "primitive": "MP-007",
+    "name": "fosa hueca",
+    "w": 4,
+    "level": 1,
+    "ratio": 2,
+    "d": 8,
+    "enclosed": true,
+    "input": {
+      "pixels": 92,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 76,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.8260869565217391,
+    "recall": 0.8260869565217391,
+    "protected_original": 3480,
+    "protected_extracted": 3225,
+    "lost_original_ink": 16,
+    "feature_paths": 1,
+    "feature_lengths": [
+      2.0691000674208144
+    ],
+    "feature_widths": [
+      8.095241580617241
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-007-w4-s2-alone",
+    "primitive": "MP-007",
+    "name": "fosa hueca",
+    "w": 4,
+    "level": 2,
+    "ratio": 4,
+    "d": 16,
+    "enclosed": false,
+    "input": {
+      "pixels": 196,
+      "components8": 1,
+      "holes4": 1
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 192,
+      "components8": 1,
+      "holes4": 1
+    },
+    "extracted_region_count": 1,
+    "iou": 0.9695431472081218,
+    "recall": 0.9744897959183674,
+    "protected_original": 196,
+    "protected_extracted": 192,
+    "lost_original_ink": 5,
+    "feature_paths": 1,
+    "feature_lengths": [
+      40.15123272262749
+    ],
+    "feature_widths": [
+      4.1260766685009
+    ],
+    "representation": "contorno"
+  },
+  {
+    "id": "MP-007-w4-s2-inside",
+    "primitive": "MP-007",
+    "name": "fosa hueca",
+    "w": 4,
+    "level": 2,
+    "ratio": 4,
+    "d": 16,
+    "enclosed": true,
+    "input": {
+      "pixels": 196,
+      "components8": 1,
+      "holes4": 1
+    },
+    "original_region_count": 2,
+    "output": {
+      "pixels": 192,
+      "components8": 1,
+      "holes4": 1
+    },
+    "extracted_region_count": 2,
+    "iou": 0.9695431472081218,
+    "recall": 0.9744897959183674,
+    "protected_original": 3584,
+    "protected_extracted": 3336,
+    "lost_original_ink": 5,
+    "feature_paths": 1,
+    "feature_lengths": [
+      40.15123272262749
+    ],
+    "feature_widths": [
+      4.1260766685009
+    ],
+    "representation": "contorno"
+  },
+  {
+    "id": "MP-007-w4-s3-alone",
+    "primitive": "MP-007",
+    "name": "fosa hueca",
+    "w": 4,
+    "level": 3,
+    "ratio": 8,
+    "d": 32,
+    "enclosed": false,
+    "input": {
+      "pixels": 384,
+      "components8": 1,
+      "holes4": 1
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 379,
+      "components8": 1,
+      "holes4": 1
+    },
+    "extracted_region_count": 1,
+    "iou": 0.9766839378238342,
+    "recall": 0.9817708333333334,
+    "protected_original": 384,
+    "protected_extracted": 379,
+    "lost_original_ink": 7,
+    "feature_paths": 1,
+    "feature_lengths": [
+      81.33606067563659
+    ],
+    "feature_widths": [
+      3.980806101113558
+    ],
+    "representation": "contorno"
+  },
+  {
+    "id": "MP-007-w4-s3-inside",
+    "primitive": "MP-007",
+    "name": "fosa hueca",
+    "w": 4,
+    "level": 3,
+    "ratio": 8,
+    "d": 32,
+    "enclosed": true,
+    "input": {
+      "pixels": 384,
+      "components8": 1,
+      "holes4": 1
+    },
+    "original_region_count": 2,
+    "output": {
+      "pixels": 370,
+      "components8": 1,
+      "holes4": 1
+    },
+    "extracted_region_count": 2,
+    "iou": 0.9533678756476683,
+    "recall": 0.9583333333333334,
+    "protected_original": 3772,
+    "protected_extracted": 3515,
+    "lost_original_ink": 16,
+    "feature_paths": 1,
+    "feature_lengths": [
+      81.33606067563659
+    ],
+    "feature_widths": [
+      3.839958811709809
+    ],
+    "representation": "contorno"
+  },
+  {
+    "id": "MP-007-w4-s4-alone",
+    "primitive": "MP-007",
+    "name": "fosa hueca",
+    "w": 4,
+    "level": 4,
+    "ratio": 16,
+    "d": 64,
+    "enclosed": false,
+    "input": {
+      "pixels": 760,
+      "components8": 1,
+      "holes4": 1
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 767,
+      "components8": 1,
+      "holes4": 1
+    },
+    "extracted_region_count": 1,
+    "iou": 0.9754204398447607,
+    "recall": 0.9921052631578947,
+    "protected_original": 760,
+    "protected_extracted": 767,
+    "lost_original_ink": 6,
+    "feature_paths": 1,
+    "feature_lengths": [
+      163.30837889296615
+    ],
+    "feature_widths": [
+      3.987670600414276
+    ],
+    "representation": "contorno"
+  },
+  {
+    "id": "MP-007-w4-s4-inside",
+    "primitive": "MP-007",
+    "name": "fosa hueca",
+    "w": 4,
+    "level": 4,
+    "ratio": 16,
+    "d": 64,
+    "enclosed": true,
+    "input": {
+      "pixels": 760,
+      "components8": 1,
+      "holes4": 1
+    },
+    "original_region_count": 2,
+    "output": {
+      "pixels": 728,
+      "components8": 1,
+      "holes4": 1
+    },
+    "extracted_region_count": 2,
+    "iou": 0.9553219448094612,
+    "recall": 0.9565789473684211,
+    "protected_original": 4148,
+    "protected_extracted": 3897,
+    "lost_original_ink": 33,
+    "feature_paths": 1,
+    "feature_lengths": [
+      163.30837889296615
+    ],
+    "feature_widths": [
+      3.7757928022567766
+    ],
+    "representation": "contorno"
+  },
+  {
+    "id": "MP-008-w2-s1-alone",
+    "primitive": "MP-008",
+    "name": "fosa solida",
+    "w": 2,
+    "level": 1,
+    "ratio": 2,
+    "d": 4,
+    "enclosed": false,
+    "input": {
+      "pixels": 12,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 12,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 1.0,
+    "recall": 1.0,
+    "protected_original": 12,
+    "protected_extracted": 12,
+    "lost_original_ink": 0,
+    "feature_paths": 1,
+    "feature_lengths": [
+      1.0
+    ],
+    "feature_widths": [
+      2.191588833928108
+    ],
+    "representation": "punto/capsula casi puntual"
+  },
+  {
+    "id": "MP-008-w2-s1-inside",
+    "primitive": "MP-008",
+    "name": "fosa solida",
+    "w": 2,
+    "level": 1,
+    "ratio": 2,
+    "d": 4,
+    "enclosed": true,
+    "input": {
+      "pixels": 12,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 12,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 1.0,
+    "recall": 1.0,
+    "protected_original": 2020,
+    "protected_extracted": 1837,
+    "lost_original_ink": 0,
+    "feature_paths": 1,
+    "feature_lengths": [
+      1.0
+    ],
+    "feature_widths": [
+      2.191588833928108
+    ],
+    "representation": "punto/capsula casi puntual"
+  },
+  {
+    "id": "MP-008-w2-s2-alone",
+    "primitive": "MP-008",
+    "name": "fosa solida",
+    "w": 2,
+    "level": 2,
+    "ratio": 4,
+    "d": 8,
+    "enclosed": false,
+    "input": {
+      "pixels": 40,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 50,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.8,
+    "recall": 1.0,
+    "protected_original": 40,
+    "protected_extracted": 50,
+    "lost_original_ink": 0,
+    "feature_paths": 1,
+    "feature_lengths": [
+      5.400249885640072
+    ],
+    "feature_widths": [
+      4.572383729740977
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-008-w2-s2-inside",
+    "primitive": "MP-008",
+    "name": "fosa solida",
+    "w": 2,
+    "level": 2,
+    "ratio": 4,
+    "d": 8,
+    "enclosed": true,
+    "input": {
+      "pixels": 40,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 32,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.7142857142857143,
+    "recall": 0.75,
+    "protected_original": 2048,
+    "protected_extracted": 1857,
+    "lost_original_ink": 10,
+    "feature_paths": 1,
+    "feature_lengths": [
+      5.400249885640072
+    ],
+    "feature_widths": [
+      3.4939054137762318
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-008-w2-s3-alone",
+    "primitive": "MP-008",
+    "name": "fosa solida",
+    "w": 2,
+    "level": 3,
+    "ratio": 8,
+    "d": 16,
+    "enclosed": false,
+    "input": {
+      "pixels": 132,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 139,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.8951048951048951,
+    "recall": 0.9696969696969697,
+    "protected_original": 140,
+    "protected_extracted": 139,
+    "lost_original_ink": 4,
+    "feature_paths": 1,
+    "feature_lengths": [
+      6.169379725263849
+    ],
+    "feature_widths": [
+      9.606557555496693
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-008-w2-s3-inside",
+    "primitive": "MP-008",
+    "name": "fosa solida",
+    "w": 2,
+    "level": 3,
+    "ratio": 8,
+    "d": 16,
+    "enclosed": true,
+    "input": {
+      "pixels": 132,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 119,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.8731343283582089,
+    "recall": 0.8863636363636364,
+    "protected_original": 2148,
+    "protected_extracted": 1941,
+    "lost_original_ink": 15,
+    "feature_paths": 1,
+    "feature_lengths": [
+      6.169379725263849
+    ],
+    "feature_widths": [
+      8.411528890777625
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-008-w2-s4-alone",
+    "primitive": "MP-008",
+    "name": "fosa solida",
+    "w": 2,
+    "level": 4,
+    "ratio": 16,
+    "d": 32,
+    "enclosed": false,
+    "input": {
+      "pixels": 520,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 557,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.8961267605633803,
+    "recall": 0.9788461538461538,
+    "protected_original": 524,
+    "protected_extracted": 557,
+    "lost_original_ink": 11,
+    "feature_paths": 1,
+    "feature_lengths": [
+      14.052350858292122
+    ],
+    "feature_widths": [
+      18.780282400548458
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-008-w2-s4-inside",
+    "primitive": "MP-008",
+    "name": "fosa solida",
+    "w": 2,
+    "level": 4,
+    "ratio": 16,
+    "d": 32,
+    "enclosed": true,
+    "input": {
+      "pixels": 520,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 504,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.9068901303538175,
+    "recall": 0.9365384615384615,
+    "protected_original": 2532,
+    "protected_extracted": 2326,
+    "lost_original_ink": 33,
+    "feature_paths": 1,
+    "feature_lengths": [
+      14.052350858292122
+    ],
+    "feature_widths": [
+      17.42050973825824
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-008-w4-s1-alone",
+    "primitive": "MP-008",
+    "name": "fosa solida",
+    "w": 4,
+    "level": 1,
+    "ratio": 2,
+    "d": 8,
+    "enclosed": false,
+    "input": {
+      "pixels": 40,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 50,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.8,
+    "recall": 1.0,
+    "protected_original": 40,
+    "protected_extracted": 50,
+    "lost_original_ink": 0,
+    "feature_paths": 1,
+    "feature_lengths": [
+      5.400249885640072
+    ],
+    "feature_widths": [
+      4.572383729740977
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-008-w4-s1-inside",
+    "primitive": "MP-008",
+    "name": "fosa solida",
+    "w": 4,
+    "level": 1,
+    "ratio": 2,
+    "d": 8,
+    "enclosed": true,
+    "input": {
+      "pixels": 40,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 32,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.7142857142857143,
+    "recall": 0.75,
+    "protected_original": 3428,
+    "protected_extracted": 3181,
+    "lost_original_ink": 10,
+    "feature_paths": 1,
+    "feature_lengths": [
+      5.400249885640072
+    ],
+    "feature_widths": [
+      3.4939054137762318
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-008-w4-s2-alone",
+    "primitive": "MP-008",
+    "name": "fosa solida",
+    "w": 4,
+    "level": 2,
+    "ratio": 4,
+    "d": 16,
+    "enclosed": false,
+    "input": {
+      "pixels": 132,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 139,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.8951048951048951,
+    "recall": 0.9696969696969697,
+    "protected_original": 140,
+    "protected_extracted": 139,
+    "lost_original_ink": 4,
+    "feature_paths": 1,
+    "feature_lengths": [
+      6.169379725263849
+    ],
+    "feature_widths": [
+      9.606557555496693
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-008-w4-s2-inside",
+    "primitive": "MP-008",
+    "name": "fosa solida",
+    "w": 4,
+    "level": 2,
+    "ratio": 4,
+    "d": 16,
+    "enclosed": true,
+    "input": {
+      "pixels": 132,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 119,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.8731343283582089,
+    "recall": 0.8863636363636364,
+    "protected_original": 3528,
+    "protected_extracted": 3257,
+    "lost_original_ink": 15,
+    "feature_paths": 1,
+    "feature_lengths": [
+      6.169379725263849
+    ],
+    "feature_widths": [
+      8.411528890777625
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-008-w4-s3-alone",
+    "primitive": "MP-008",
+    "name": "fosa solida",
+    "w": 4,
+    "level": 3,
+    "ratio": 8,
+    "d": 32,
+    "enclosed": false,
+    "input": {
+      "pixels": 520,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 557,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.8961267605633803,
+    "recall": 0.9788461538461538,
+    "protected_original": 524,
+    "protected_extracted": 557,
+    "lost_original_ink": 11,
+    "feature_paths": 1,
+    "feature_lengths": [
+      14.052350858292122
+    ],
+    "feature_widths": [
+      18.780282400548458
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-008-w4-s3-inside",
+    "primitive": "MP-008",
+    "name": "fosa solida",
+    "w": 4,
+    "level": 3,
+    "ratio": 8,
+    "d": 32,
+    "enclosed": true,
+    "input": {
+      "pixels": 520,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 504,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.9068901303538175,
+    "recall": 0.9365384615384615,
+    "protected_original": 3912,
+    "protected_extracted": 3642,
+    "lost_original_ink": 33,
+    "feature_paths": 1,
+    "feature_lengths": [
+      14.052350858292122
+    ],
+    "feature_widths": [
+      17.42050973825824
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-008-w4-s4-alone",
+    "primitive": "MP-008",
+    "name": "fosa solida",
+    "w": 4,
+    "level": 4,
+    "ratio": 16,
+    "d": 64,
+    "enclosed": false,
+    "input": {
+      "pixels": 2004,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 1995,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.9152298850574713,
+    "recall": 0.9535928143712575,
+    "protected_original": 2012,
+    "protected_extracted": 1995,
+    "lost_original_ink": 93,
+    "feature_paths": 1,
+    "feature_lengths": [
+      21.974410883174066
+    ],
+    "feature_widths": [
+      37.905579417943954
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-008-w4-s4-inside",
+    "primitive": "MP-008",
+    "name": "fosa solida",
+    "w": 4,
+    "level": 4,
+    "ratio": 16,
+    "d": 64,
+    "enclosed": true,
+    "input": {
+      "pixels": 2004,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 1853,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.8934707903780069,
+    "recall": 0.908183632734531,
+    "protected_original": 5400,
+    "protected_extracted": 4991,
+    "lost_original_ink": 184,
+    "feature_paths": 1,
+    "feature_lengths": [
+      21.974410883174066
+    ],
+    "feature_widths": [
+      36.052284288484856
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-009-w2-s1-alone",
+    "primitive": "MP-009",
+    "name": "boca cavidad hueca",
+    "w": 2,
+    "level": 1,
+    "ratio": 2,
+    "d": 4,
+    "enclosed": false,
+    "input": {
+      "pixels": 48,
+      "components8": 1,
+      "holes4": 1
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 46,
+      "components8": 1,
+      "holes4": 2
+    },
+    "extracted_region_count": 2,
+    "iou": 0.88,
+    "recall": 0.9166666666666666,
+    "protected_original": 48,
+    "protected_extracted": 46,
+    "lost_original_ink": 4,
+    "feature_paths": 1,
+    "feature_lengths": [
+      17.807522097930242
+    ],
+    "feature_widths": [
+      2.051070526242256
+    ],
+    "representation": "contorno"
+  },
+  {
+    "id": "MP-009-w2-s1-inside",
+    "primitive": "MP-009",
+    "name": "boca cavidad hueca",
+    "w": 2,
+    "level": 1,
+    "ratio": 2,
+    "d": 4,
+    "enclosed": true,
+    "input": {
+      "pixels": 48,
+      "components8": 1,
+      "holes4": 1
+    },
+    "original_region_count": 2,
+    "output": {
+      "pixels": 38,
+      "components8": 1,
+      "holes4": 1
+    },
+    "extracted_region_count": 2,
+    "iou": 0.7916666666666666,
+    "recall": 0.7916666666666666,
+    "protected_original": 2056,
+    "protected_extracted": 1864,
+    "lost_original_ink": 10,
+    "feature_paths": 1,
+    "feature_lengths": [
+      17.807522097930242
+    ],
+    "feature_widths": [
+      1.5516474610015227
+    ],
+    "representation": "contorno"
+  },
+  {
+    "id": "MP-009-w2-s2-alone",
+    "primitive": "MP-009",
+    "name": "boca cavidad hueca",
+    "w": 2,
+    "level": 2,
+    "ratio": 4,
+    "d": 8,
+    "enclosed": false,
+    "input": {
+      "pixels": 104,
+      "components8": 1,
+      "holes4": 1
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 104,
+      "components8": 1,
+      "holes4": 1
+    },
+    "extracted_region_count": 1,
+    "iou": 0.9439252336448598,
+    "recall": 0.9711538461538461,
+    "protected_original": 104,
+    "protected_extracted": 104,
+    "lost_original_ink": 3,
+    "feature_paths": 1,
+    "feature_lengths": [
+      38.040400483049844
+    ],
+    "feature_widths": [
+      2.0330992192029953
+    ],
+    "representation": "contorno"
+  },
+  {
+    "id": "MP-009-w2-s2-inside",
+    "primitive": "MP-009",
+    "name": "boca cavidad hueca",
+    "w": 2,
+    "level": 2,
+    "ratio": 4,
+    "d": 8,
+    "enclosed": true,
+    "input": {
+      "pixels": 104,
+      "components8": 1,
+      "holes4": 1
+    },
+    "original_region_count": 2,
+    "output": {
+      "pixels": 103,
+      "components8": 1,
+      "holes4": 1
+    },
+    "extracted_region_count": 2,
+    "iou": 0.9528301886792453,
+    "recall": 0.9711538461538461,
+    "protected_original": 2112,
+    "protected_extracted": 1919,
+    "lost_original_ink": 3,
+    "feature_paths": 1,
+    "feature_lengths": [
+      38.040400483049844
+    ],
+    "feature_widths": [
+      1.9919340815299749
+    ],
+    "representation": "contorno"
+  },
+  {
+    "id": "MP-009-w2-s3-alone",
+    "primitive": "MP-009",
+    "name": "boca cavidad hueca",
+    "w": 2,
+    "level": 3,
+    "ratio": 8,
+    "d": 16,
+    "enclosed": false,
+    "input": {
+      "pixels": 206,
+      "components8": 1,
+      "holes4": 1
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 203,
+      "components8": 1,
+      "holes4": 1
+    },
+    "extracted_region_count": 1,
+    "iou": 0.9663461538461539,
+    "recall": 0.9757281553398058,
+    "protected_original": 206,
+    "protected_extracted": 203,
+    "lost_original_ink": 5,
+    "feature_paths": 1,
+    "feature_lengths": [
+      77.23287646256092
+    ],
+    "feature_widths": [
+      1.99715656042099
+    ],
+    "representation": "contorno"
+  },
+  {
+    "id": "MP-009-w2-s3-inside",
+    "primitive": "MP-009",
+    "name": "boca cavidad hueca",
+    "w": 2,
+    "level": 3,
+    "ratio": 8,
+    "d": 16,
+    "enclosed": true,
+    "input": {
+      "pixels": 206,
+      "components8": 1,
+      "holes4": 1
+    },
+    "original_region_count": 2,
+    "output": {
+      "pixels": 201,
+      "components8": 1,
+      "holes4": 1
+    },
+    "extracted_region_count": 2,
+    "iou": 0.9567307692307693,
+    "recall": 0.9660194174757282,
+    "protected_original": 2214,
+    "protected_extracted": 2017,
+    "lost_original_ink": 7,
+    "feature_paths": 1,
+    "feature_lengths": [
+      77.23287646256092
+    ],
+    "feature_widths": [
+      1.9396549116997406
+    ],
+    "representation": "contorno"
+  },
+  {
+    "id": "MP-009-w2-s4-alone",
+    "primitive": "MP-009",
+    "name": "boca cavidad hueca",
+    "w": 2,
+    "level": 4,
+    "ratio": 16,
+    "d": 32,
+    "enclosed": false,
+    "input": {
+      "pixels": 412,
+      "components8": 1,
+      "holes4": 1
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 417,
+      "components8": 1,
+      "holes4": 1
+    },
+    "extracted_region_count": 1,
+    "iou": 0.9551886792452831,
+    "recall": 0.9830097087378641,
+    "protected_original": 412,
+    "protected_extracted": 417,
+    "lost_original_ink": 7,
+    "feature_paths": 1,
+    "feature_lengths": [
+      155.208180075107
+    ],
+    "feature_widths": [
+      2.0
+    ],
+    "representation": "contorno"
+  },
+  {
+    "id": "MP-009-w2-s4-inside",
+    "primitive": "MP-009",
+    "name": "boca cavidad hueca",
+    "w": 2,
+    "level": 4,
+    "ratio": 16,
+    "d": 32,
+    "enclosed": true,
+    "input": {
+      "pixels": 412,
+      "components8": 1,
+      "holes4": 1
+    },
+    "original_region_count": 2,
+    "output": {
+      "pixels": 411,
+      "components8": 1,
+      "holes4": 1
+    },
+    "extracted_region_count": 2,
+    "iou": 0.964200477326969,
+    "recall": 0.9805825242718447,
+    "protected_original": 2420,
+    "protected_extracted": 2236,
+    "lost_original_ink": 8,
+    "feature_paths": 1,
+    "feature_lengths": [
+      155.208180075107
+    ],
+    "feature_widths": [
+      1.9494937538784285
+    ],
+    "representation": "contorno"
+  },
+  {
+    "id": "MP-009-w4-s1-alone",
+    "primitive": "MP-009",
+    "name": "boca cavidad hueca",
+    "w": 4,
+    "level": 1,
+    "ratio": 2,
+    "d": 8,
+    "enclosed": false,
+    "input": {
+      "pixels": 178,
+      "components8": 1,
+      "holes4": 1
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 174,
+      "components8": 1,
+      "holes4": 1
+    },
+    "extracted_region_count": 1,
+    "iou": 0.9664804469273743,
+    "recall": 0.9719101123595506,
+    "protected_original": 178,
+    "protected_extracted": 174,
+    "lost_original_ink": 5,
+    "feature_paths": 1,
+    "feature_lengths": [
+      37.74807817253756
+    ],
+    "feature_widths": [
+      4.043053951114416
+    ],
+    "representation": "contorno"
+  },
+  {
+    "id": "MP-009-w4-s1-inside",
+    "primitive": "MP-009",
+    "name": "boca cavidad hueca",
+    "w": 4,
+    "level": 1,
+    "ratio": 2,
+    "d": 8,
+    "enclosed": true,
+    "input": {
+      "pixels": 178,
+      "components8": 1,
+      "holes4": 1
+    },
+    "original_region_count": 2,
+    "output": {
+      "pixels": 162,
+      "components8": 1,
+      "holes4": 1
+    },
+    "extracted_region_count": 2,
+    "iou": 0.9101123595505618,
+    "recall": 0.9101123595505618,
+    "protected_original": 3566,
+    "protected_extracted": 3314,
+    "lost_original_ink": 16,
+    "feature_paths": 1,
+    "feature_lengths": [
+      37.74807817253756
+    ],
+    "feature_widths": [
+      3.7985661812849942
+    ],
+    "representation": "contorno"
+  },
+  {
+    "id": "MP-009-w4-s2-alone",
+    "primitive": "MP-009",
+    "name": "boca cavidad hueca",
+    "w": 4,
+    "level": 2,
+    "ratio": 4,
+    "d": 16,
+    "enclosed": false,
+    "input": {
+      "pixels": 358,
+      "components8": 1,
+      "holes4": 1
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 362,
+      "components8": 1,
+      "holes4": 1
+    },
+    "extracted_region_count": 1,
+    "iou": 0.9618528610354223,
+    "recall": 0.9860335195530726,
+    "protected_original": 358,
+    "protected_extracted": 362,
+    "lost_original_ink": 5,
+    "feature_paths": 1,
+    "feature_lengths": [
+      77.41558935193217
+    ],
+    "feature_widths": [
+      3.987670600414276
+    ],
+    "representation": "contorno"
+  },
+  {
+    "id": "MP-009-w4-s2-inside",
+    "primitive": "MP-009",
+    "name": "boca cavidad hueca",
+    "w": 4,
+    "level": 2,
+    "ratio": 4,
+    "d": 16,
+    "enclosed": true,
+    "input": {
+      "pixels": 358,
+      "components8": 1,
+      "holes4": 1
+    },
+    "original_region_count": 2,
+    "output": {
+      "pixels": 334,
+      "components8": 1,
+      "holes4": 1
+    },
+    "extracted_region_count": 2,
+    "iou": 0.9329608938547486,
+    "recall": 0.9329608938547486,
+    "protected_original": 3746,
+    "protected_extracted": 3508,
+    "lost_original_ink": 24,
+    "feature_paths": 1,
+    "feature_lengths": [
+      77.41558935193217
+    ],
+    "feature_widths": [
+      3.77081779645276
+    ],
+    "representation": "contorno"
+  },
+  {
+    "id": "MP-009-w4-s3-alone",
+    "primitive": "MP-009",
+    "name": "boca cavidad hueca",
+    "w": 4,
+    "level": 3,
+    "ratio": 8,
+    "d": 32,
+    "enclosed": false,
+    "input": {
+      "pixels": 718,
+      "components8": 1,
+      "holes4": 1
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 717,
+      "components8": 1,
+      "holes4": 1
+    },
+    "extracted_region_count": 1,
+    "iou": 0.9657534246575342,
+    "recall": 0.9818941504178273,
+    "protected_original": 718,
+    "protected_extracted": 717,
+    "lost_original_ink": 13,
+    "feature_paths": 1,
+    "feature_lengths": [
+      155.26285015840094
+    ],
+    "feature_widths": [
+      3.9797927886247635
+    ],
+    "representation": "contorno"
+  },
+  {
+    "id": "MP-009-w4-s3-inside",
+    "primitive": "MP-009",
+    "name": "boca cavidad hueca",
+    "w": 4,
+    "level": 3,
+    "ratio": 8,
+    "d": 32,
+    "enclosed": true,
+    "input": {
+      "pixels": 718,
+      "components8": 1,
+      "holes4": 1
+    },
+    "original_region_count": 2,
+    "output": {
+      "pixels": 685,
+      "components8": 1,
+      "holes4": 1
+    },
+    "extracted_region_count": 2,
+    "iou": 0.9486111111111111,
+    "recall": 0.9512534818941504,
+    "protected_original": 4106,
+    "protected_extracted": 3832,
+    "lost_original_ink": 35,
+    "feature_paths": 1,
+    "feature_lengths": [
+      155.26285015840094
+    ],
+    "feature_widths": [
+      3.7757928022567766
+    ],
+    "representation": "contorno"
+  },
+  {
+    "id": "MP-009-w4-s4-alone",
+    "primitive": "MP-009",
+    "name": "boca cavidad hueca",
+    "w": 4,
+    "level": 4,
+    "ratio": 16,
+    "d": 64,
+    "enclosed": false,
+    "input": {
+      "pixels": 1446,
+      "components8": 1,
+      "holes4": 1
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 1454,
+      "components8": 1,
+      "holes4": 1
+    },
+    "extracted_region_count": 1,
+    "iou": 0.9808743169398907,
+    "recall": 0.9930843706777317,
+    "protected_original": 1446,
+    "protected_extracted": 1454,
+    "lost_original_ink": 10,
+    "feature_paths": 1,
+    "feature_lengths": [
+      310.53006862028667
+    ],
+    "feature_widths": [
+      3.9999999701976776
+    ],
+    "representation": "contorno"
+  },
+  {
+    "id": "MP-009-w4-s4-inside",
+    "primitive": "MP-009",
+    "name": "boca cavidad hueca",
+    "w": 4,
+    "level": 4,
+    "ratio": 16,
+    "d": 64,
+    "enclosed": true,
+    "input": {
+      "pixels": 1446,
+      "components8": 1,
+      "holes4": 1
+    },
+    "original_region_count": 2,
+    "output": {
+      "pixels": 1384,
+      "components8": 1,
+      "holes4": 1
+    },
+    "extracted_region_count": 2,
+    "iou": 0.9544198895027625,
+    "recall": 0.9557399723374828,
+    "protected_original": 4834,
+    "protected_extracted": 4517,
+    "lost_original_ink": 64,
+    "feature_paths": 1,
+    "feature_lengths": [
+      310.53006862028667
+    ],
+    "feature_widths": [
+      3.7957481213966515
+    ],
+    "representation": "contorno"
+  },
+  {
+    "id": "MP-010-w2-s1-alone",
+    "primitive": "MP-010",
+    "name": "boca trazo",
+    "w": 2,
+    "level": 1,
+    "ratio": 2,
+    "d": 4,
+    "enclosed": false,
+    "input": {
+      "pixels": 26,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 29,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.896551724137931,
+    "recall": 1.0,
+    "protected_original": 26,
+    "protected_extracted": 29,
+    "lost_original_ink": 0,
+    "feature_paths": 1,
+    "feature_lengths": [
+      8.614813471715614
+    ],
+    "feature_widths": [
+      1.909644678235054
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-010-w2-s1-inside",
+    "primitive": "MP-010",
+    "name": "boca trazo",
+    "w": 2,
+    "level": 1,
+    "ratio": 2,
+    "d": 4,
+    "enclosed": true,
+    "input": {
+      "pixels": 26,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 21,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.8076923076923077,
+    "recall": 0.8076923076923077,
+    "protected_original": 2034,
+    "protected_extracted": 1843,
+    "lost_original_ink": 5,
+    "feature_paths": 1,
+    "feature_lengths": [
+      8.614813471715614
+    ],
+    "feature_widths": [
+      1.5
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-010-w2-s2-alone",
+    "primitive": "MP-010",
+    "name": "boca trazo",
+    "w": 2,
+    "level": 2,
+    "ratio": 4,
+    "d": 8,
+    "enclosed": false,
+    "input": {
+      "pixels": 52,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 52,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 1.0,
+    "recall": 1.0,
+    "protected_original": 52,
+    "protected_extracted": 52,
+    "lost_original_ink": 0,
+    "feature_paths": 1,
+    "feature_lengths": [
+      16.147820587695655
+    ],
+    "feature_widths": [
+      2.015564426779747
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-010-w2-s2-inside",
+    "primitive": "MP-010",
+    "name": "boca trazo",
+    "w": 2,
+    "level": 2,
+    "ratio": 4,
+    "d": 8,
+    "enclosed": true,
+    "input": {
+      "pixels": 52,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 52,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 1.0,
+    "recall": 1.0,
+    "protected_original": 2060,
+    "protected_extracted": 1874,
+    "lost_original_ink": 0,
+    "feature_paths": 1,
+    "feature_lengths": [
+      16.147820587695655
+    ],
+    "feature_widths": [
+      2.015564426779747
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-010-w2-s3-alone",
+    "primitive": "MP-010",
+    "name": "boca trazo",
+    "w": 2,
+    "level": 3,
+    "ratio": 8,
+    "d": 16,
+    "enclosed": false,
+    "input": {
+      "pixels": 94,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 91,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.9680851063829787,
+    "recall": 0.9680851063829787,
+    "protected_original": 94,
+    "protected_extracted": 91,
+    "lost_original_ink": 3,
+    "feature_paths": 1,
+    "feature_lengths": [
+      32.47455483275934
+    ],
+    "feature_widths": [
+      1.9780763573944569
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-010-w2-s3-inside",
+    "primitive": "MP-010",
+    "name": "boca trazo",
+    "w": 2,
+    "level": 3,
+    "ratio": 8,
+    "d": 16,
+    "enclosed": true,
+    "input": {
+      "pixels": 94,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 91,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.9680851063829787,
+    "recall": 0.9680851063829787,
+    "protected_original": 2102,
+    "protected_extracted": 1931,
+    "lost_original_ink": 3,
+    "feature_paths": 1,
+    "feature_lengths": [
+      32.47455483275934
+    ],
+    "feature_widths": [
+      1.9365439685031005
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-010-w2-s4-alone",
+    "primitive": "MP-010",
+    "name": "boca trazo",
+    "w": 2,
+    "level": 4,
+    "ratio": 16,
+    "d": 32,
+    "enclosed": false,
+    "input": {
+      "pixels": 187,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 180,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.9315789473684211,
+    "recall": 0.946524064171123,
+    "protected_original": 187,
+    "protected_extracted": 180,
+    "lost_original_ink": 10,
+    "feature_paths": 1,
+    "feature_lengths": [
+      65.66108629165507
+    ],
+    "feature_widths": [
+      1.979652151465416
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-010-w2-s4-inside",
+    "primitive": "MP-010",
+    "name": "boca trazo",
+    "w": 2,
+    "level": 4,
+    "ratio": 16,
+    "d": 32,
+    "enclosed": true,
+    "input": {
+      "pixels": 187,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 180,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.9315789473684211,
+    "recall": 0.946524064171123,
+    "protected_original": 2195,
+    "protected_extracted": 2004,
+    "lost_original_ink": 10,
+    "feature_paths": 1,
+    "feature_lengths": [
+      65.66108629165507
+    ],
+    "feature_widths": [
+      1.979652151465416
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-010-w4-s1-alone",
+    "primitive": "MP-010",
+    "name": "boca trazo",
+    "w": 4,
+    "level": 1,
+    "ratio": 2,
+    "d": 8,
+    "enclosed": false,
+    "input": {
+      "pixels": 96,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 103,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.9134615384615384,
+    "recall": 0.9895833333333334,
+    "protected_original": 96,
+    "protected_extracted": 103,
+    "lost_original_ink": 1,
+    "feature_paths": 1,
+    "feature_lengths": [
+      18.170472905528328
+    ],
+    "feature_widths": [
+      4.046923663467169
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-010-w4-s1-inside",
+    "primitive": "MP-010",
+    "name": "boca trazo",
+    "w": 4,
+    "level": 1,
+    "ratio": 2,
+    "d": 8,
+    "enclosed": true,
+    "input": {
+      "pixels": 96,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 98,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.9019607843137255,
+    "recall": 0.9583333333333334,
+    "protected_original": 3484,
+    "protected_extracted": 3247,
+    "lost_original_ink": 4,
+    "feature_paths": 1,
+    "feature_lengths": [
+      18.170472905528328
+    ],
+    "feature_widths": [
+      3.7912720026494444
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-010-w4-s2-alone",
+    "primitive": "MP-010",
+    "name": "boca trazo",
+    "w": 4,
+    "level": 2,
+    "ratio": 4,
+    "d": 16,
+    "enclosed": false,
+    "input": {
+      "pixels": 172,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 177,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.9281767955801105,
+    "recall": 0.9767441860465116,
+    "protected_original": 172,
+    "protected_extracted": 177,
+    "lost_original_ink": 4,
+    "feature_paths": 1,
+    "feature_lengths": [
+      34.92814377152258
+    ],
+    "feature_widths": [
+      3.974272307008505
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-010-w4-s2-inside",
+    "primitive": "MP-010",
+    "name": "boca trazo",
+    "w": 4,
+    "level": 2,
+    "ratio": 4,
+    "d": 16,
+    "enclosed": true,
+    "input": {
+      "pixels": 172,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 167,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.9044943820224719,
+    "recall": 0.936046511627907,
+    "protected_original": 3560,
+    "protected_extracted": 3323,
+    "lost_original_ink": 11,
+    "feature_paths": 1,
+    "feature_lengths": [
+      34.92814377152258
+    ],
+    "feature_widths": [
+      3.7435248375804715
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-010-w4-s3-alone",
+    "primitive": "MP-010",
+    "name": "boca trazo",
+    "w": 4,
+    "level": 3,
+    "ratio": 8,
+    "d": 32,
+    "enclosed": false,
+    "input": {
+      "pixels": 331,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 334,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.9387755102040817,
+    "recall": 0.972809667673716,
+    "protected_original": 331,
+    "protected_extracted": 334,
+    "lost_original_ink": 9,
+    "feature_paths": 1,
+    "feature_lengths": [
+      68.36769315965027
+    ],
+    "feature_widths": [
+      3.965680008754134
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-010-w4-s3-inside",
+    "primitive": "MP-010",
+    "name": "boca trazo",
+    "w": 4,
+    "level": 3,
+    "ratio": 8,
+    "d": 32,
+    "enclosed": true,
+    "input": {
+      "pixels": 331,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 319,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.9230769230769231,
+    "recall": 0.9425981873111783,
+    "protected_original": 3719,
+    "protected_extracted": 3467,
+    "lost_original_ink": 19,
+    "feature_paths": 1,
+    "feature_lengths": [
+      68.36769315965027
+    ],
+    "feature_widths": [
+      3.7716488864765587
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-010-w4-s4-alone",
+    "primitive": "MP-010",
+    "name": "boca trazo",
+    "w": 4,
+    "level": 4,
+    "ratio": 16,
+    "d": 64,
+    "enclosed": false,
+    "input": {
+      "pixels": 644,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 0,
+    "output": {
+      "pixels": 649,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 0,
+    "iou": 0.9531722054380665,
+    "recall": 0.9798136645962733,
+    "protected_original": 644,
+    "protected_extracted": 649,
+    "lost_original_ink": 13,
+    "feature_paths": 1,
+    "feature_lengths": [
+      135.33564609263348
+    ],
+    "feature_widths": [
+      4.0
+    ],
+    "representation": "linea"
+  },
+  {
+    "id": "MP-010-w4-s4-inside",
+    "primitive": "MP-010",
+    "name": "boca trazo",
+    "w": 4,
+    "level": 4,
+    "ratio": 16,
+    "d": 64,
+    "enclosed": true,
+    "input": {
+      "pixels": 644,
+      "components8": 1,
+      "holes4": 0
+    },
+    "original_region_count": 1,
+    "output": {
+      "pixels": 613,
+      "components8": 1,
+      "holes4": 0
+    },
+    "extracted_region_count": 1,
+    "iou": 0.9220183486238532,
+    "recall": 0.9363354037267081,
+    "protected_original": 4032,
+    "protected_extracted": 3769,
+    "lost_original_ink": 41,
+    "feature_paths": 1,
+    "feature_lengths": [
+      135.33564609263348
+    ],
+    "feature_widths": [
+      3.771541593155633
+    ],
+    "representation": "linea"
+  }
+]

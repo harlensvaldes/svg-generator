@@ -8,7 +8,7 @@
     const decisions={};
     for(let i=0;i<proposal.regions.length;i++){
       const region=proposal.regions[i],a=proposal.assignments[i];if(!region||typeof region.id!=='string'||!/^r\d{6}$/.test(region.id)||Object.hasOwn(decisions,region.id)||!a||a.region_id!==region.id||!['proposed','review'].includes(a.status)||(a.color!==null&&!validColor(a.color)))throw new Error('La propuesta no es valida.');
-      decisions[region.id]={region_id:region.id,color:a.color,status:a.status};
+      decisions[region.id]={region_id:region.id,color:a.color,status:a.color===null?'locked':'confirmed'};
     }
     return decisions;
   }
@@ -30,7 +30,7 @@
     const next=clone(state);next.decisions[decision.region_id]=clone(decision);next.revision++;return next;
   }
   function setBarriers(state,barriers){if(!Array.isArray(barriers)||barriers.length>4096||barriers.some(line=>!Array.isArray(line)||line.length<2||line.length>2048||line.some(p=>!Array.isArray(p)||p.length!==2||p.some(v=>typeof v!=='number'||!Number.isFinite(v)||v<0)))||barriers.reduce((sum,line)=>sum+line.length,0)>100000)throw new Error('Las barreras no son validas.');const next=clone(state);next.barriers=clone(barriers);next.proposal=null;next.decisions={};next.pending=false;next.revision++;return next;}
-  function canApply(state){return Boolean(state.proposal&&!state.pending&&state.proposal.regions.every(region=>['confirmed','locked'].includes(state.decisions[region.id]?.status)));}
+  function canApply(state){return Boolean(state.proposal&&!state.pending&&state.proposal.regions.every(region=>{const decision=state.decisions[region.id];return Boolean(decision&&['confirmed','locked','review','proposed'].includes(decision.status)&&(decision.status==='locked'?decision.color===null:decision.color===null||validColor(decision.color)));}));}
   function serialize(state){return clone(state);}
   function validate(saved){
     if(!saved||saved.version!==1||!Number.isSafeInteger(saved.revision)||saved.revision<0||typeof saved.pending!=='boolean'||!Array.isArray(saved.barriers)||!saved.decisions||typeof saved.decisions!=='object'||Array.isArray(saved.decisions))throw new Error('El estado de color no es valido.');

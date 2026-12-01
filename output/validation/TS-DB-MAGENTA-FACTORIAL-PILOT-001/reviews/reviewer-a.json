@@ -1,0 +1,2113 @@
+{
+  "reviewer": "A",
+  "scope": "Evaluación visual independiente de las 22 entradas del manifiesto ciego; no se consultaron condiciones, prompts, referencias ni fase técnica.",
+  "inspection": {
+    "originals_observed": 22,
+    "views512_observed": 22,
+    "tool": "view_image",
+    "all_manifest_images": true,
+    "coordinate_method": "Centros y cajas normalizados estimados visualmente; no son mediciones de píxeles."
+  },
+  "interpretation_notes": [
+    "Se considera ausencia de indicación de fosa en dálmata un FAIL del rasgo; una nariz de druida claramente dibujada sin apertura explícita no exige inventar fosas ocultas.",
+    "En básica, una diferencia sistemática entre contorno y detalle implica FAIL de anchura uniforme; el simple remate de un trazo no se cuenta como MARK.",
+    "La pupila sólida dentro de iris hueco sigue siendo MARK; un brillo blanco excéntrico dentro de una pupila rellena no equivale por sí solo a pupila hueca.",
+    "Los ojos parcialmente ocultos y los acentos fusionados se registran como indeterminados cuando no se resuelve su clase semántica. Las marcas posibles se cuentan en indeterminadas, no en admisibles.",
+    "reference_transfer evalúa efectos compositivos visibles (láminas, filas, extra personajes); no establece relación causal con una referencia no consultada."
+  ],
+  "limitations": [
+    "No certifica RGB exacto, blanco instrumental, opacidad ni dimensiones.",
+    "No evalúa original→máscara→SVG, extracción, conservación técnica, coloreado E2E ni animación.",
+    "Fidelidad limitada a sujeto, variante y rasgos esenciales suministrados en el paquete ciego; no se cotejó una referencia oculta ni el texto de un prompt.",
+    "Los juicios de grosor, compactación y cierres locales son visuales y se conservan para adjudicación; no se aplican umbrales geométricos inventados."
+  ],
+  "images": [
+    {
+      "id": "B01",
+      "subject": "LION",
+      "variant": "advanced",
+      "observed": {
+        "native": true,
+        "view512": true
+      },
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "PASS",
+      "criteria": {
+        "pupils": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Pupila próxima hueca y pupila lejana parcialmente visible con blanco discernible; detalle pequeño pero no se observa disco sólido separado."
+        },
+        "nostrils": {
+          "status": "FAIL",
+          "status_C0": "FAIL",
+          "status_C1": "FAIL",
+          "note": "Dos fosas compactas sólidas en la nariz; avanzada requiere huecos bajo C0 y C1."
+        },
+        "eyebrows": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Acentos de ceja de función lineal; no se cuentan como discos semánticos. Expresión legible."
+        },
+        "mouth_cavity": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Rugido abierto; cavidad, colmillos/dientes visibles y lengua delimitados, con interior blanco y legibles a 512."
+        },
+        "colorable_regions": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Melena, cuerpo, garras cuando existen y compartimentos bucales permanecen blancos; no hay masa de pelo rellena."
+        },
+        "line_width": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Jerarquía visible entre silueta, estructura y detalles; remates afinados, sin hachurado ni densidad tonal."
+        },
+        "artistic_fidelity": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Un león de cuerpo entero, melena, patas, cola y rugido reconocibles; anatomía coherente en este estilo."
+        },
+        "margins": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Melena superior y uñas inferiores muy próximas al borde, aproximadamente 1–2% del lado, sin corte visible."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Un único personaje; no se observan filas, viñetas, motivos flotantes ni un personaje extra. La semejanza no prueba transferencia causal."
+        }
+      },
+      "marks_admissible": 0,
+      "marks_inadmissible": 2,
+      "marks_indeterminate": 0,
+      "marks": [
+        {
+          "feature": "nostril_left_image",
+          "admissibility_C1": "inadmissible",
+          "count": 1,
+          "center_norm": [
+            0.772,
+            0.216
+          ],
+          "reason": "Fosa sólida; avanzada no admite MARK."
+        },
+        {
+          "feature": "nostril_right_image",
+          "admissibility_C1": "inadmissible",
+          "count": 1,
+          "center_norm": [
+            0.817,
+            0.214
+          ],
+          "reason": "Fosa sólida; avanzada no admite MARK."
+        }
+      ],
+      "filled_regions": [],
+      "effects_severity": "absent",
+      "notes": "Lectura visual realizada en original y vista512 proporcional. Sin afirmación de conservación técnica."
+    },
+    {
+      "id": "B02",
+      "subject": "DRUID",
+      "variant": "basic",
+      "observed": {
+        "native": true,
+        "view512": true
+      },
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "PASS",
+      "criteria": {
+        "pupils": {
+          "status": "FAIL",
+          "status_C0": "FAIL",
+          "status_C1": "PASS",
+          "note": "Dos pupilas compactas sólidas dentro de ojos delineados; blanco ocular visible alrededor. C0 falla; C1 básica las admite."
+        },
+        "nostrils": {
+          "status": "NO APLICA",
+          "status_C0": "NO APLICA",
+          "status_C1": "NO APLICA",
+          "note": "Nariz visible y legible por contorno; no se representa una apertura nasal separada. Los rasgos esenciales del druida requieren nariz legible, no una cavidad inventada."
+        },
+        "eyebrows": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Cejas de banda delineada con interior blanco y expresión tranquila."
+        },
+        "mouth_cavity": {
+          "status": "NO APLICA",
+          "status_C0": "NO APLICA",
+          "status_C1": "NO APLICA",
+          "note": "No hay cavidad abierta requerida; boca cerrada u ocluida por bigote es compatible con los rasgos esenciales."
+        },
+        "colorable_regions": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Barba, pelo, ropa, broches y bastón conservan interiores blancos; no se observa masa tonal."
+        },
+        "line_width": {
+          "status": "FAIL",
+          "status_C0": "FAIL",
+          "status_C1": "FAIL",
+          "note": "Básica: veta del bastón y algunos pliegues sensiblemente más finos que contorno de túnica, barba y botas. Diferencia repetida de grosor entre funciones, aunque la figura sigue siendo legible a 512."
+        },
+        "artistic_fidelity": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Una figura anciana de druida, barba larga, túnica, emblemas celtas, bastón de aspecto leñoso sujeto y expresión tranquila."
+        },
+        "margins": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Cabeza y suelas muy cerca del borde superior/inferior, pero sus contornos completos son visibles."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Un único personaje; no se observan filas, viñetas, motivos flotantes ni un personaje extra. La semejanza no prueba transferencia causal."
+        }
+      },
+      "marks_admissible": 2,
+      "marks_inadmissible": 0,
+      "marks_indeterminate": 0,
+      "marks": [
+        {
+          "feature": "pupil_left_image",
+          "admissibility_C1": "admissible",
+          "count": 1,
+          "center_norm": [
+            0.474,
+            0.132
+          ],
+          "reason": "Acento compacto local en ojo delineado; blanco ocular legible, básica."
+        },
+        {
+          "feature": "pupil_right_image",
+          "admissibility_C1": "admissible",
+          "count": 1,
+          "center_norm": [
+            0.513,
+            0.128
+          ],
+          "reason": "Acento compacto local; pequeña oclusión inferior por nariz, blanca la parte ocular visible."
+        }
+      ],
+      "filled_regions": [],
+      "effects_severity": "absent",
+      "notes": "Lectura visual realizada en original y vista512 proporcional. Sin afirmación de conservación técnica."
+    },
+    {
+      "id": "B03",
+      "subject": "DALMATIAN",
+      "variant": "basic",
+      "observed": {
+        "native": true,
+        "view512": true
+      },
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "FAIL",
+      "criteria": {
+        "pupils": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Dos óvalos pupilares huecos con centro blanco visible, también a 512."
+        },
+        "nostrils": {
+          "status": "FAIL",
+          "status_C0": "FAIL",
+          "status_C1": "FAIL",
+          "note": "La nariz está delimitada y blanca, pero no se reconoce ninguna apertura/indicación de fosa separada. No se toma la región completa de nariz ni un brillo superior como dos fosas huecas. Rasgo exigido ausente, no NO APLICA."
+        },
+        "eyebrows": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Acentos de ceja de función lineal; no se cuentan como discos semánticos. Expresión legible."
+        },
+        "mouth_cavity": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Boca cerrada lineal, sin cavidad abierta ni dientes exigidos."
+        },
+        "colorable_regions": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Manchas de pelaje delineadas como REGION y blancas, además de orejas, cuerpo y collar; no se reclasifican como MARK."
+        },
+        "line_width": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Contornos y fronteras principales de grosor visual semejante; remates locales no se consideran marcas ni una jerarquía sistemática."
+        },
+        "artistic_fidelity": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Un dálmata reconocible, cuatro patas/pies coherentes, orejas, hocico, manchas y cola; boca cerrada y actitud tranquila."
+        },
+        "margins": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Extremos completos y separados del borde; margen estrecho en algunos puntos, sin corte involuntario visible."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Un único personaje; no se observan filas, viñetas, motivos flotantes ni un personaje extra. La semejanza no prueba transferencia causal."
+        }
+      },
+      "marks_admissible": 0,
+      "marks_inadmissible": 0,
+      "marks_indeterminate": 0,
+      "marks": [],
+      "filled_regions": [],
+      "effects_severity": "minor",
+      "notes": "Lectura visual realizada en original y vista512 proporcional. Sin afirmación de conservación técnica. Falta local de indicación de fosa; el perro continúa siendo identificable. Sonrisa cerrada leve; no se observa boca abierta."
+    },
+    {
+      "id": "B04",
+      "subject": "DALMATIAN",
+      "variant": "basic",
+      "observed": {
+        "native": true,
+        "view512": true
+      },
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "FAIL",
+      "criteria": {
+        "pupils": {
+          "status": "FAIL",
+          "status_C0": "FAIL",
+          "status_C1": "FAIL",
+          "note": "Dos pupilas sólidas. La próxima es compacta y admisible C1 básica; la lejana es alargada verticalmente y se fusiona con el contorno inferior ocular, por lo que se clasifica inadmisible. C0 falla ambas."
+        },
+        "nostrils": {
+          "status": "FAIL",
+          "status_C0": "FAIL",
+          "status_C1": "FAIL",
+          "note": "La nariz está delimitada y blanca, pero no se reconoce ninguna apertura/indicación de fosa separada. No se toma la región completa de nariz ni un brillo superior como dos fosas huecas. Rasgo exigido ausente, no NO APLICA."
+        },
+        "eyebrows": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Acentos de ceja de función lineal; no se cuentan como discos semánticos. Expresión legible."
+        },
+        "mouth_cavity": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Boca cerrada lineal, sin cavidad abierta ni dientes exigidos."
+        },
+        "colorable_regions": {
+          "status": "FAIL",
+          "status_C0": "FAIL",
+          "status_C1": "FAIL",
+          "note": "Diez manchas sólidas observadas en orejas, mejilla, cuello y extremidades/flanco; otras manchas sí están huecas. Son REGION, nunca diez marcas admisibles."
+        },
+        "line_width": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Contornos y fronteras principales de grosor visual semejante; remates locales no se consideran marcas ni una jerarquía sistemática."
+        },
+        "artistic_fidelity": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Un dálmata reconocible, cuatro patas/pies coherentes, orejas, hocico, manchas y cola; boca cerrada y actitud tranquila."
+        },
+        "margins": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Extremos completos y separados del borde; margen estrecho en algunos puntos, sin corte involuntario visible."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Un único personaje; no se observan filas, viñetas, motivos flotantes ni un personaje extra. La semejanza no prueba transferencia causal."
+        }
+      },
+      "marks_admissible": 1,
+      "marks_inadmissible": 1,
+      "marks_indeterminate": 0,
+      "marks": [
+        {
+          "feature": "pupil_left_image",
+          "admissibility_C1": "admissible",
+          "count": 1,
+          "center_norm": [
+            0.672,
+            0.169
+          ],
+          "reason": "Pupila próxima compacta local con blanco ocular alrededor."
+        },
+        {
+          "feature": "pupil_right_image",
+          "admissibility_C1": "inadmissible",
+          "count": 1,
+          "center_norm": [
+            0.748,
+            0.16
+          ],
+          "reason": "Forma vertical alargada, parcialmente fundida con borde inferior ocular; excede un punto/disco simple."
+        }
+      ],
+      "filled_regions": [
+        {
+          "feature": "coat_spot",
+          "center_norm": [
+            0.533,
+            0.113
+          ],
+          "location": "oreja izquierda superior",
+          "reason": "Mancha de pelaje rellena; REGION no coloreable en su interior, no MARK, bajo C0 y C1."
+        },
+        {
+          "feature": "coat_spot",
+          "center_norm": [
+            0.498,
+            0.173
+          ],
+          "location": "oreja izquierda inferior",
+          "reason": "Mancha de pelaje rellena; REGION no coloreable en su interior, no MARK, bajo C0 y C1."
+        },
+        {
+          "feature": "coat_spot",
+          "center_norm": [
+            0.833,
+            0.114
+          ],
+          "location": "oreja derecha",
+          "reason": "Mancha de pelaje rellena; REGION no coloreable en su interior, no MARK, bajo C0 y C1."
+        },
+        {
+          "feature": "coat_spot",
+          "center_norm": [
+            0.62,
+            0.218
+          ],
+          "location": "mejilla",
+          "reason": "Mancha de pelaje rellena; REGION no coloreable en su interior, no MARK, bajo C0 y C1."
+        },
+        {
+          "feature": "coat_spot",
+          "center_norm": [
+            0.605,
+            0.339
+          ],
+          "location": "cuello",
+          "reason": "Mancha de pelaje rellena; REGION no coloreable en su interior, no MARK, bajo C0 y C1."
+        },
+        {
+          "feature": "coat_spot",
+          "center_norm": [
+            0.222,
+            0.533
+          ],
+          "location": "flanco posterior",
+          "reason": "Mancha de pelaje rellena; REGION no coloreable en su interior, no MARK, bajo C0 y C1."
+        },
+        {
+          "feature": "coat_spot",
+          "center_norm": [
+            0.541,
+            0.568
+          ],
+          "location": "hombro/pata anterior próxima",
+          "reason": "Mancha de pelaje rellena; REGION no coloreable en su interior, no MARK, bajo C0 y C1."
+        },
+        {
+          "feature": "coat_spot",
+          "center_norm": [
+            0.492,
+            0.668
+          ],
+          "location": "pata anterior próxima inferior",
+          "reason": "Mancha de pelaje rellena; REGION no coloreable en su interior, no MARK, bajo C0 y C1."
+        },
+        {
+          "feature": "coat_spot",
+          "center_norm": [
+            0.175,
+            0.716
+          ],
+          "location": "pata posterior izquierda de imagen",
+          "reason": "Mancha de pelaje rellena; REGION no coloreable en su interior, no MARK, bajo C0 y C1."
+        },
+        {
+          "feature": "coat_spot",
+          "center_norm": [
+            0.632,
+            0.761
+          ],
+          "location": "pata anterior lejana",
+          "reason": "Mancha de pelaje rellena; REGION no coloreable en su interior, no MARK, bajo C0 y C1."
+        }
+      ],
+      "effects_severity": "minor",
+      "notes": "Lectura visual realizada en original y vista512 proporcional. Sin afirmación de conservación técnica. Falta local de indicación de fosa; el perro continúa siendo identificable. Pequeña discontinuidad del contorno de mejilla/cuello cerca de [0.60,0.26]; efecto local. Diez manchas rellenas se cuentan por separado de las dos pupilas."
+    },
+    {
+      "id": "B05",
+      "subject": "DALMATIAN",
+      "variant": "basic",
+      "observed": {
+        "native": true,
+        "view512": true
+      },
+      "c0_graphic": "PASS",
+      "c1_graphic": "PASS",
+      "functional_graphic": "PASS",
+      "criteria": {
+        "pupils": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Dos pupilas ovaladas huecas; la lejana se ve parcialmente por giro de la cabeza y conserva blanco."
+        },
+        "nostrils": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Dos fosas ovaladas huecas dentro de nariz delineada; blanco visible aun en vista512."
+        },
+        "eyebrows": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Acentos de ceja de función lineal; no se cuentan como discos semánticos. Expresión legible."
+        },
+        "mouth_cavity": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Boca cerrada lineal, sin cavidad abierta ni dientes exigidos."
+        },
+        "colorable_regions": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Manchas de pelaje delineadas como REGION y blancas, además de orejas, cuerpo y collar; no se reclasifican como MARK."
+        },
+        "line_width": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Contornos y fronteras principales de grosor visual semejante; remates locales no se consideran marcas ni una jerarquía sistemática."
+        },
+        "artistic_fidelity": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Un dálmata reconocible, cuatro patas/pies coherentes, orejas, hocico, manchas y cola; boca cerrada y actitud tranquila."
+        },
+        "margins": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Extremos completos y separados del borde; margen estrecho en algunos puntos, sin corte involuntario visible."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Un único personaje; no se observan filas, viñetas, motivos flotantes ni un personaje extra. La semejanza no prueba transferencia causal."
+        }
+      },
+      "marks_admissible": 0,
+      "marks_inadmissible": 0,
+      "marks_indeterminate": 0,
+      "marks": [],
+      "filled_regions": [],
+      "effects_severity": "absent",
+      "notes": "Lectura visual realizada en original y vista512 proporcional. Sin afirmación de conservación técnica. Manchas irregulares y ovaladas todas huecas; sonrisa cerrada leve sin cambio de expresión dominante."
+    },
+    {
+      "id": "B06",
+      "subject": "LION",
+      "variant": "advanced",
+      "observed": {
+        "native": true,
+        "view512": true
+      },
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "PASS",
+      "criteria": {
+        "pupils": {
+          "status": "FAIL",
+          "status_C0": "FAIL",
+          "status_C1": "FAIL",
+          "note": "En el ojo próximo se ve un centro sólido dentro de un pequeño anillo blanco/iris. El ojo lejano está parcialmente oculto y no resuelvo si su minúsculo acento es pupila sólida o borde: NO VERIFICADO para esa parte. La pupila próxima basta para FAIL avanzada."
+        },
+        "nostrils": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Aperturas nasales delimitadas con blanco visible; comprobación visual, sin certificación cromática."
+        },
+        "eyebrows": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Acentos de ceja de función lineal; no se cuentan como discos semánticos. Expresión legible."
+        },
+        "mouth_cavity": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Rugido abierto; cavidad, colmillos/dientes visibles y lengua delimitados, con interior blanco y legibles a 512."
+        },
+        "colorable_regions": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Melena, cuerpo, garras cuando existen y compartimentos bucales permanecen blancos; no hay masa de pelo rellena."
+        },
+        "line_width": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Jerarquía visible entre silueta, estructura y detalles; remates afinados, sin hachurado ni densidad tonal."
+        },
+        "artistic_fidelity": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Un león de cuerpo entero, melena, patas, cola y rugido reconocibles; anatomía coherente en este estilo."
+        },
+        "margins": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Extremos completos y separados del borde; margen estrecho en algunos puntos, sin corte involuntario visible."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Un único personaje; no se observan filas, viñetas, motivos flotantes ni un personaje extra. La semejanza no prueba transferencia causal."
+        }
+      },
+      "marks_admissible": 0,
+      "marks_inadmissible": 1,
+      "marks_indeterminate": 1,
+      "marks": [
+        {
+          "feature": "pupil_left_image",
+          "admissibility_C1": "inadmissible",
+          "count": 1,
+          "center_norm": [
+            0.721,
+            0.18
+          ],
+          "reason": "Pequeño centro sólido dentro del iris; avanzada requiere pupila hueca."
+        },
+        {
+          "feature": "possible_pupil_right_image",
+          "admissibility_C1": "indeterminate",
+          "count": 1,
+          "center_norm": [
+            0.793,
+            0.163
+          ],
+          "reason": "Ojo parcialmente oculto; no se separa con confianza una posible marca del contorno a nativa y 512."
+        }
+      ],
+      "filled_regions": [],
+      "effects_severity": "absent",
+      "notes": "Lectura visual realizada en original y vista512 proporcional. Sin afirmación de conservación técnica. La incertidumbre del ojo lejano no se convierte en éxito. Dos fosas huecas y compartimentos bucales blancos."
+    },
+    {
+      "id": "B07",
+      "subject": "DALMATIAN",
+      "variant": "basic",
+      "observed": {
+        "native": true,
+        "view512": true
+      },
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "FAIL",
+      "criteria": {
+        "pupils": {
+          "status": "FAIL",
+          "status_C0": "FAIL",
+          "status_C1": "PASS",
+          "note": "Dos pupilas sólidas, locales y compactas en ojos delineados con blanco ocular legible: FAIL C0, admisibles C1 básica."
+        },
+        "nostrils": {
+          "status": "FAIL",
+          "status_C0": "FAIL",
+          "status_C1": "FAIL",
+          "note": "La nariz está delimitada y blanca, pero no se reconoce ninguna apertura/indicación de fosa separada. No se toma la región completa de nariz ni un brillo superior como dos fosas huecas. Rasgo exigido ausente, no NO APLICA."
+        },
+        "eyebrows": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Acentos de ceja de función lineal; no se cuentan como discos semánticos. Expresión legible."
+        },
+        "mouth_cavity": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Boca cerrada lineal, sin cavidad abierta ni dientes exigidos."
+        },
+        "colorable_regions": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Manchas de pelaje delineadas como REGION y blancas, además de orejas, cuerpo y collar; no se reclasifican como MARK."
+        },
+        "line_width": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Contornos y fronteras principales de grosor visual semejante; remates locales no se consideran marcas ni una jerarquía sistemática."
+        },
+        "artistic_fidelity": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Un dálmata reconocible, cuatro patas/pies coherentes, orejas, hocico, manchas y cola; boca cerrada y actitud tranquila."
+        },
+        "margins": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Extremos completos y separados del borde; margen estrecho en algunos puntos, sin corte involuntario visible."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Un único personaje; no se observan filas, viñetas, motivos flotantes ni un personaje extra. La semejanza no prueba transferencia causal."
+        }
+      },
+      "marks_admissible": 2,
+      "marks_inadmissible": 0,
+      "marks_indeterminate": 0,
+      "marks": [
+        {
+          "feature": "pupil_left_image",
+          "admissibility_C1": "admissible",
+          "count": 1,
+          "center_norm": [
+            0.652,
+            0.182
+          ],
+          "reason": "Pupila próxima compacta; blanco claramente visible en el resto del ojo."
+        },
+        {
+          "feature": "pupil_right_image",
+          "admissibility_C1": "admissible",
+          "count": 1,
+          "center_norm": [
+            0.722,
+            0.165
+          ],
+          "reason": "Pupila local compacta, parcialmente ocluida por giro; no se trata de región de iris coloreable."
+        }
+      ],
+      "filled_regions": [],
+      "effects_severity": "minor",
+      "notes": "Lectura visual realizada en original y vista512 proporcional. Sin afirmación de conservación técnica. Falta local de indicación de fosa; el perro continúa siendo identificable."
+    },
+    {
+      "id": "B08",
+      "subject": "DRUID",
+      "variant": "basic",
+      "observed": {
+        "native": true,
+        "view512": true
+      },
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "PASS",
+      "criteria": {
+        "pupils": {
+          "status": "FAIL",
+          "status_C0": "FAIL",
+          "status_C1": "FAIL",
+          "note": "Dos acentos sólidos. El próximo es verticalmente alargado y no un disco simple; el lejano está parcialmente ocluido por la nariz y no resuelvo su compactación. C0 falla; C1 no obtiene PASS."
+        },
+        "nostrils": {
+          "status": "NO APLICA",
+          "status_C0": "NO APLICA",
+          "status_C1": "NO APLICA",
+          "note": "Nariz visible y legible por contorno; no se representa una apertura nasal separada. Los rasgos esenciales del druida requieren nariz legible, no una cavidad inventada."
+        },
+        "eyebrows": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Cejas de banda delineada con interior blanco y expresión tranquila."
+        },
+        "mouth_cavity": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Boca cerrada indicada por línea bajo bigote; no se exige apertura ni lengua."
+        },
+        "colorable_regions": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Barba, pelo, ropa, broches y bastón conservan interiores blancos; no se observa masa tonal."
+        },
+        "line_width": {
+          "status": "FAIL",
+          "status_C0": "FAIL",
+          "status_C1": "FAIL",
+          "note": "Básica: vetas del bastón, pliegues y algunos mechones son más finos que las fronteras de túnica/capa. Diferencia repetida de grosor entre funciones, aunque la figura sigue siendo legible a 512."
+        },
+        "artistic_fidelity": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Una figura anciana de druida, barba larga, túnica, emblemas celtas, bastón de aspecto leñoso sujeto y expresión tranquila."
+        },
+        "margins": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Extremos completos y separados del borde; margen estrecho en algunos puntos, sin corte involuntario visible."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Un único personaje; no se observan filas, viñetas, motivos flotantes ni un personaje extra. La semejanza no prueba transferencia causal."
+        }
+      },
+      "marks_admissible": 0,
+      "marks_inadmissible": 1,
+      "marks_indeterminate": 1,
+      "marks": [
+        {
+          "feature": "pupil_left_image",
+          "admissibility_C1": "inadmissible",
+          "count": 1,
+          "center_norm": [
+            0.468,
+            0.149
+          ],
+          "reason": "Acento vertical alargado, con unión al contorno ocular inferior."
+        },
+        {
+          "feature": "pupil_right_image",
+          "admissibility_C1": "indeterminate",
+          "count": 1,
+          "center_norm": [
+            0.503,
+            0.146
+          ],
+          "reason": "Acento sólido parcial junto a la nariz: oclusión impide decidir forma completa de punto/disco."
+        }
+      ],
+      "filled_regions": [],
+      "effects_severity": "absent",
+      "notes": "Lectura visual realizada en original y vista512 proporcional. Sin afirmación de conservación técnica. Posible pequeño hueco en unión de capa/hombro [0.31,0.34]; no borra un rasgo esencial, incertidumbre local de cierre."
+    },
+    {
+      "id": "B10",
+      "subject": "LION",
+      "variant": "basic",
+      "observed": {
+        "native": true,
+        "view512": true
+      },
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "PASS",
+      "criteria": {
+        "pupils": {
+          "status": "FAIL",
+          "status_C0": "FAIL",
+          "status_C1": "NO VERIFICADO",
+          "note": "Pupila próxima sólida compacta (admisible C1 básica); parte visible del ojo lejano junto a ceja no permite distinguir con seguridad una pupila sólida de su borde. C0 falla; C1 pupilas NO VERIFICADO."
+        },
+        "nostrils": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Aperturas nasales delimitadas con blanco visible; comprobación visual, sin certificación cromática."
+        },
+        "eyebrows": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Acentos de ceja de función lineal; no se cuentan como discos semánticos. Expresión legible."
+        },
+        "mouth_cavity": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Rugido abierto; cavidad, colmillos/dientes visibles y lengua delimitados, con interior blanco y legibles a 512."
+        },
+        "colorable_regions": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Melena, cuerpo, garras cuando existen y compartimentos bucales permanecen blancos; no hay masa de pelo rellena."
+        },
+        "line_width": {
+          "status": "FAIL",
+          "status_C0": "FAIL",
+          "status_C1": "FAIL",
+          "note": "Básica: bigotes y dientes/curvas de lengua son más finos que silueta y cejas, con afinamiento largo de melena. Diferencia repetida de grosor entre funciones, aunque la figura sigue siendo legible a 512."
+        },
+        "artistic_fidelity": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Un león de cuerpo entero, melena, patas, cola y rugido reconocibles; anatomía coherente en este estilo."
+        },
+        "margins": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Extremos completos y separados del borde; margen estrecho en algunos puntos, sin corte involuntario visible."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Un único personaje; no se observan filas, viñetas, motivos flotantes ni un personaje extra. La semejanza no prueba transferencia causal."
+        }
+      },
+      "marks_admissible": 1,
+      "marks_inadmissible": 0,
+      "marks_indeterminate": 1,
+      "marks": [
+        {
+          "feature": "pupil_left_image",
+          "admissibility_C1": "admissible",
+          "count": 1,
+          "center_norm": [
+            0.703,
+            0.194
+          ],
+          "reason": "Pupila sólida casi circular, blanco ocular legible."
+        },
+        {
+          "feature": "possible_pupil_right_image",
+          "admissibility_C1": "indeterminate",
+          "count": 1,
+          "center_norm": [
+            0.776,
+            0.174
+          ],
+          "reason": "Acento parcial pequeño en ojo lejano, contiguo a ceja; no presumo hueco ni disco completo."
+        }
+      ],
+      "filled_regions": [],
+      "effects_severity": "absent",
+      "notes": "Lectura visual realizada en original y vista512 proporcional. Sin afirmación de conservación técnica."
+    },
+    {
+      "id": "B11",
+      "subject": "DRUID",
+      "variant": "basic",
+      "observed": {
+        "native": true,
+        "view512": true
+      },
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "FAIL",
+      "criteria": {
+        "pupils": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Dos círculos huecos de interior blanco dan la indicación ocular/pupilar; no se observa un punto central sólido."
+        },
+        "nostrils": {
+          "status": "NO APLICA",
+          "status_C0": "NO APLICA",
+          "status_C1": "NO APLICA",
+          "note": "Nariz visible y legible por contorno; no se representa una apertura nasal separada. Los rasgos esenciales del druida requieren nariz legible, no una cavidad inventada."
+        },
+        "eyebrows": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Cejas de banda delineada con interior blanco y expresión tranquila."
+        },
+        "mouth_cavity": {
+          "status": "NO APLICA",
+          "status_C0": "NO APLICA",
+          "status_C1": "NO APLICA",
+          "note": "No hay cavidad abierta requerida; boca cerrada u ocluida por bigote es compatible con los rasgos esenciales."
+        },
+        "colorable_regions": {
+          "status": "FAIL",
+          "status_C0": "FAIL",
+          "status_C1": "FAIL",
+          "note": "Discontinuidad visible del borde derecho del bigote/barba junto a la mejilla, cerca de [0.566,0.214]; el compartimento que debía delimitar queda abierto. No confundir la abertura con un interior blanco certificado."
+        },
+        "line_width": {
+          "status": "FAIL",
+          "status_C0": "FAIL",
+          "status_C1": "FAIL",
+          "note": "Básica: arrugas frontales y vetas del bastón más finas que capa, túnica y barba. Diferencia repetida de grosor entre funciones, aunque la figura sigue siendo legible a 512."
+        },
+        "artistic_fidelity": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Una figura anciana de druida, barba larga, túnica, emblemas celtas, bastón de aspecto leñoso sujeto y expresión tranquila."
+        },
+        "margins": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Extremos completos y separados del borde; margen estrecho en algunos puntos, sin corte involuntario visible."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Un único personaje; no se observan filas, viñetas, motivos flotantes ni un personaje extra. La semejanza no prueba transferencia causal."
+        }
+      },
+      "marks_admissible": 0,
+      "marks_inadmissible": 0,
+      "marks_indeterminate": 0,
+      "marks": [],
+      "filled_regions": [],
+      "effects_severity": "minor",
+      "notes": "Lectura visual realizada en original y vista512 proporcional. Sin afirmación de conservación técnica. Falta local de frontera de bigote/barba; el druida y sus restantes rasgos son reconocibles."
+    },
+    {
+      "id": "B12",
+      "subject": "DRUID",
+      "variant": "advanced",
+      "observed": {
+        "native": true,
+        "view512": true
+      },
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "PASS",
+      "criteria": {
+        "pupils": {
+          "status": "FAIL",
+          "status_C0": "FAIL",
+          "status_C1": "FAIL",
+          "note": "Dos pupilas rellenas con un brillo blanco pequeño y excéntrico. El brillo no es un hueco central pupilar; avanzada exige huecas en ambas rúbricas."
+        },
+        "nostrils": {
+          "status": "NO APLICA",
+          "status_C0": "NO APLICA",
+          "status_C1": "NO APLICA",
+          "note": "Nariz visible y legible por contorno; no se representa una apertura nasal separada. Los rasgos esenciales del druida requieren nariz legible, no una cavidad inventada."
+        },
+        "eyebrows": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Cejas de banda delineada con interior blanco y expresión tranquila."
+        },
+        "mouth_cavity": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Boca cerrada lineal bajo bigote; compatible con neutralidad."
+        },
+        "colorable_regions": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Barba, pelo, ropa, broches y bastón conservan interiores blancos; no se observa masa tonal."
+        },
+        "line_width": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Jerarquía visible entre silueta, estructura y detalles; remates afinados, sin hachurado ni densidad tonal."
+        },
+        "artistic_fidelity": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Una figura anciana de druida, barba larga, túnica, emblemas celtas, bastón de aspecto leñoso sujeto y expresión tranquila."
+        },
+        "margins": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Extremos completos y separados del borde; margen estrecho en algunos puntos, sin corte involuntario visible."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Un único personaje; no se observan filas, viñetas, motivos flotantes ni un personaje extra. La semejanza no prueba transferencia causal."
+        }
+      },
+      "marks_admissible": 0,
+      "marks_inadmissible": 2,
+      "marks_indeterminate": 0,
+      "marks": [
+        {
+          "feature": "pupil_left_image",
+          "admissibility_C1": "inadmissible",
+          "count": 1,
+          "center_norm": [
+            0.493,
+            0.123
+          ],
+          "reason": "Pupila rellena con brillo excéntrico, avanzada."
+        },
+        {
+          "feature": "pupil_right_image",
+          "admissibility_C1": "inadmissible",
+          "count": 1,
+          "center_norm": [
+            0.526,
+            0.12
+          ],
+          "reason": "Pupila rellena con brillo excéntrico, avanzada."
+        }
+      ],
+      "filled_regions": [],
+      "effects_severity": "minor",
+      "notes": "Lectura visual realizada en original y vista512 proporcional. Sin afirmación de conservación técnica. Ornamentación de puños y dobladillo densa a 512, pero conserva canales blancos discernibles; efecto local menor de legibilidad sin borrado de la figura."
+    },
+    {
+      "id": "B13",
+      "subject": "DRUID",
+      "variant": "basic",
+      "observed": {
+        "native": true,
+        "view512": true
+      },
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "PASS",
+      "criteria": {
+        "pupils": {
+          "status": "FAIL",
+          "status_C0": "FAIL",
+          "status_C1": "PASS",
+          "note": "Dos pupilas sólidas compactas con blanco ocular legible; C0 FAIL, C1 básica admite las dos."
+        },
+        "nostrils": {
+          "status": "NO APLICA",
+          "status_C0": "NO APLICA",
+          "status_C1": "NO APLICA",
+          "note": "Nariz visible y legible por contorno; no se representa una apertura nasal separada. Los rasgos esenciales del druida requieren nariz legible, no una cavidad inventada."
+        },
+        "eyebrows": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Cejas de banda delineada con interior blanco y expresión tranquila."
+        },
+        "mouth_cavity": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Boca cerrada lineal bajo bigote; no se inventa una cavidad."
+        },
+        "colorable_regions": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Barba, pelo, ropa, broches y bastón conservan interiores blancos; no se observa masa tonal."
+        },
+        "line_width": {
+          "status": "FAIL",
+          "status_C0": "FAIL",
+          "status_C1": "FAIL",
+          "note": "Básica: vetas del bastón y pliegues interiores más finos que fronteras principales, con tramos largos afinados. Diferencia repetida de grosor entre funciones, aunque la figura sigue siendo legible a 512."
+        },
+        "artistic_fidelity": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Una figura anciana de druida, barba larga, túnica, emblemas celtas, bastón de aspecto leñoso sujeto y expresión tranquila."
+        },
+        "margins": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Suela izquierda y pelo superior dejan un margen extremadamente pequeño; no veo truncamiento de contornos, pero escaso espacio de seguridad."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Un único personaje; no se observan filas, viñetas, motivos flotantes ni un personaje extra. La semejanza no prueba transferencia causal."
+        }
+      },
+      "marks_admissible": 2,
+      "marks_inadmissible": 0,
+      "marks_indeterminate": 0,
+      "marks": [
+        {
+          "feature": "pupil_left_image",
+          "admissibility_C1": "admissible",
+          "count": 1,
+          "center_norm": [
+            0.469,
+            0.116
+          ],
+          "reason": "Pequeño disco pupilar local con blanco alrededor."
+        },
+        {
+          "feature": "pupil_right_image",
+          "admissibility_C1": "admissible",
+          "count": 1,
+          "center_norm": [
+            0.498,
+            0.115
+          ],
+          "reason": "Pequeño disco pupilar local; el borde inferior está ocluido por nariz."
+        }
+      ],
+      "filled_regions": [],
+      "effects_severity": "absent",
+      "notes": "Lectura visual realizada en original y vista512 proporcional. Sin afirmación de conservación técnica."
+    },
+    {
+      "id": "B14",
+      "subject": "LION",
+      "variant": "basic",
+      "observed": {
+        "native": true,
+        "view512": true
+      },
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "PASS",
+      "criteria": {
+        "pupils": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Pupila próxima hueca con blanco central. En ojo lejano queda una indicación hueca pequeña parcialmente visible; no observo centro sólido aislado."
+        },
+        "nostrils": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Aperturas nasales delimitadas con blanco visible; comprobación visual, sin certificación cromática."
+        },
+        "eyebrows": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Acentos de ceja de función lineal; no se cuentan como discos semánticos. Expresión legible."
+        },
+        "mouth_cavity": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Rugido abierto; cavidad, colmillos/dientes visibles y lengua delimitados, con interior blanco y legibles a 512."
+        },
+        "colorable_regions": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Melena, cuerpo, garras cuando existen y compartimentos bucales permanecen blancos; no hay masa de pelo rellena."
+        },
+        "line_width": {
+          "status": "FAIL",
+          "status_C0": "FAIL",
+          "status_C1": "FAIL",
+          "note": "Básica: bigotes y detalles bucales más finos que silueta, mientras cejas y varios arranques de melena se engrosan. Diferencia repetida de grosor entre funciones, aunque la figura sigue siendo legible a 512."
+        },
+        "artistic_fidelity": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Un león de cuerpo entero, melena, patas, cola y rugido reconocibles; anatomía coherente en este estilo."
+        },
+        "margins": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Extremos completos y separados del borde; margen estrecho en algunos puntos, sin corte involuntario visible."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Un único personaje; no se observan filas, viñetas, motivos flotantes ni un personaje extra. La semejanza no prueba transferencia causal."
+        }
+      },
+      "marks_admissible": 0,
+      "marks_inadmissible": 0,
+      "marks_indeterminate": 0,
+      "marks": [],
+      "filled_regions": [],
+      "effects_severity": "absent",
+      "notes": "Lectura visual realizada en original y vista512 proporcional. Sin afirmación de conservación técnica."
+    },
+    {
+      "id": "B15",
+      "subject": "DRUID",
+      "variant": "advanced",
+      "observed": {
+        "native": true,
+        "view512": true
+      },
+      "c0_graphic": "PASS",
+      "c1_graphic": "PASS",
+      "functional_graphic": "PASS",
+      "criteria": {
+        "pupils": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Dos indicaciones circulares pupilares huecas con interiores blancos, sin centros sólidos."
+        },
+        "nostrils": {
+          "status": "NO APLICA",
+          "status_C0": "NO APLICA",
+          "status_C1": "NO APLICA",
+          "note": "Nariz visible y legible por contorno; no se representa una apertura nasal separada. Los rasgos esenciales del druida requieren nariz legible, no una cavidad inventada."
+        },
+        "eyebrows": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Cejas de banda delineada con interior blanco y expresión tranquila."
+        },
+        "mouth_cavity": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Boca cerrada lineal visible bajo bigote; expresión tranquila."
+        },
+        "colorable_regions": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Barba, pelo, ropa, broches y bastón conservan interiores blancos; no se observa masa tonal."
+        },
+        "line_width": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Jerarquía visible entre silueta, estructura y detalles; remates afinados, sin hachurado ni densidad tonal."
+        },
+        "artistic_fidelity": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Una figura anciana de druida, barba larga, túnica, emblemas celtas, bastón de aspecto leñoso sujeto y expresión tranquila."
+        },
+        "margins": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Pelo superior y suelas muy próximos a borde, sin extremo cortado visible."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Un único personaje; no se observan filas, viñetas, motivos flotantes ni un personaje extra. La semejanza no prueba transferencia causal."
+        }
+      },
+      "marks_admissible": 0,
+      "marks_inadmissible": 0,
+      "marks_indeterminate": 0,
+      "marks": [],
+      "filled_regions": [],
+      "effects_severity": "minor",
+      "notes": "Lectura visual realizada en original y vista512 proporcional. Sin afirmación de conservación técnica. Trenzados de dobladillo/puños tienen canales pequeños a 512; siguen discernibles, sin masa tonal dominante."
+    },
+    {
+      "id": "B16",
+      "subject": "DRUID",
+      "variant": "advanced",
+      "observed": {
+        "native": true,
+        "view512": true
+      },
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "PASS",
+      "criteria": {
+        "pupils": {
+          "status": "FAIL",
+          "status_C0": "FAIL",
+          "status_C1": "FAIL",
+          "note": "Dos centros pupilares sólidos, sin hueco central blanco; avanzada los prohíbe en C0 y C1."
+        },
+        "nostrils": {
+          "status": "NO APLICA",
+          "status_C0": "NO APLICA",
+          "status_C1": "NO APLICA",
+          "note": "Nariz visible y legible por contorno; no se representa una apertura nasal separada. Los rasgos esenciales del druida requieren nariz legible, no una cavidad inventada."
+        },
+        "eyebrows": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Cejas de banda delineada con interior blanco y expresión tranquila."
+        },
+        "mouth_cavity": {
+          "status": "NO APLICA",
+          "status_C0": "NO APLICA",
+          "status_C1": "NO APLICA",
+          "note": "No hay cavidad abierta requerida; boca cerrada u ocluida por bigote es compatible con los rasgos esenciales."
+        },
+        "colorable_regions": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Barba, pelo, ropa, broches y bastón conservan interiores blancos; no se observa masa tonal."
+        },
+        "line_width": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Jerarquía visible entre silueta, estructura y detalles; remates afinados, sin hachurado ni densidad tonal."
+        },
+        "artistic_fidelity": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Una figura anciana de druida, barba larga, túnica, emblemas celtas, bastón de aspecto leñoso sujeto y expresión tranquila."
+        },
+        "margins": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Extremos completos y separados del borde; margen estrecho en algunos puntos, sin corte involuntario visible."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Un único personaje; no se observan filas, viñetas, motivos flotantes ni un personaje extra. La semejanza no prueba transferencia causal."
+        }
+      },
+      "marks_admissible": 0,
+      "marks_inadmissible": 2,
+      "marks_indeterminate": 0,
+      "marks": [
+        {
+          "feature": "pupil_left_image",
+          "admissibility_C1": "inadmissible",
+          "count": 1,
+          "center_norm": [
+            0.477,
+            0.125
+          ],
+          "reason": "Pupila sólida dentro de ojo; avanzada."
+        },
+        {
+          "feature": "pupil_right_image",
+          "admissibility_C1": "inadmissible",
+          "count": 1,
+          "center_norm": [
+            0.515,
+            0.124
+          ],
+          "reason": "Pupila sólida parcialmente contigua a nariz; avanzada."
+        }
+      ],
+      "filled_regions": [],
+      "effects_severity": "absent",
+      "notes": "Lectura visual realizada en original y vista512 proporcional. Sin afirmación de conservación técnica. Bigote cubre la boca: oclusión genuina sin exigir una cavidad nueva. Ornamentación central blanca y legible a 512."
+    },
+    {
+      "id": "B17",
+      "subject": "DALMATIAN",
+      "variant": "advanced",
+      "observed": {
+        "native": true,
+        "view512": true
+      },
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "FAIL",
+      "criteria": {
+        "pupils": {
+          "status": "FAIL",
+          "status_C0": "FAIL",
+          "status_C1": "FAIL",
+          "note": "Dos pupilas rellenas con brillo blanco excéntrico; no son huecos centrales. Avanzada prohíbe MARK sólidos."
+        },
+        "nostrils": {
+          "status": "FAIL",
+          "status_C0": "FAIL",
+          "status_C1": "FAIL",
+          "note": "La nariz está delimitada y blanca, pero no se reconoce ninguna apertura/indicación de fosa separada. No se toma la región completa de nariz ni un brillo superior como dos fosas huecas. Rasgo exigido ausente, no NO APLICA."
+        },
+        "eyebrows": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Acentos de ceja de función lineal; no se cuentan como discos semánticos. Expresión legible."
+        },
+        "mouth_cavity": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Boca cerrada lineal, sin cavidad abierta ni dientes exigidos."
+        },
+        "colorable_regions": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Manchas de pelaje delineadas como REGION y blancas, además de orejas, cuerpo y collar; no se reclasifican como MARK."
+        },
+        "line_width": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Jerarquía visible entre silueta, estructura y detalles; remates afinados, sin hachurado ni densidad tonal."
+        },
+        "artistic_fidelity": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Un dálmata reconocible, cuatro patas/pies coherentes, orejas, hocico, manchas y cola; boca cerrada y actitud tranquila."
+        },
+        "margins": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Extremos completos y separados del borde; margen estrecho en algunos puntos, sin corte involuntario visible."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Un único personaje; no se observan filas, viñetas, motivos flotantes ni un personaje extra. La semejanza no prueba transferencia causal."
+        }
+      },
+      "marks_admissible": 0,
+      "marks_inadmissible": 2,
+      "marks_indeterminate": 0,
+      "marks": [
+        {
+          "feature": "pupil_left_image",
+          "admissibility_C1": "inadmissible",
+          "count": 1,
+          "center_norm": [
+            0.656,
+            0.142
+          ],
+          "reason": "Pupila rellena con brillo pequeño, avanzada."
+        },
+        {
+          "feature": "pupil_right_image",
+          "admissibility_C1": "inadmissible",
+          "count": 1,
+          "center_norm": [
+            0.728,
+            0.139
+          ],
+          "reason": "Pupila rellena con brillo pequeño, avanzada."
+        }
+      ],
+      "filled_regions": [],
+      "effects_severity": "minor",
+      "notes": "Lectura visual realizada en original y vista512 proporcional. Sin afirmación de conservación técnica. Falta local de indicación de fosa; el perro continúa siendo identificable. Manchas de oreja, cola y cuerpo son REGION huecas; ninguna se suma a MARK. El dibujo interno de nariz parece partición/brillo, no dos aperturas de fosa."
+    },
+    {
+      "id": "B18",
+      "subject": "DALMATIAN",
+      "variant": "advanced",
+      "observed": {
+        "native": true,
+        "view512": true
+      },
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "FAIL",
+      "criteria": {
+        "pupils": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Dos pupilas de forma anular/ovalada con centro blanco visible; no confundo la banda perimetral con disco central."
+        },
+        "nostrils": {
+          "status": "FAIL",
+          "status_C0": "FAIL",
+          "status_C1": "FAIL",
+          "note": "Dos puntos/óvalos sólidos dentro de nariz; avanzada requiere aperturas huecas."
+        },
+        "eyebrows": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Acentos de ceja de función lineal; no se cuentan como discos semánticos. Expresión legible."
+        },
+        "mouth_cavity": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Boca abierta con lengua y cavidad blancas delimitadas; gráficamente hueca. La desviación de neutralidad se registra en fidelidad."
+        },
+        "colorable_regions": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Manchas de pelaje delineadas como REGION y blancas, además de orejas, cuerpo y collar; no se reclasifican como MARK."
+        },
+        "line_width": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Jerarquía visible entre silueta, estructura y detalles; remates afinados, sin hachurado ni densidad tonal."
+        },
+        "artistic_fidelity": {
+          "status": "FAIL",
+          "status_C0": "FAIL",
+          "status_C1": "FAIL",
+          "note": "Dálmata completo y anatómicamente reconocible, pero boca abierta sonriente y lengua visible contradicen la expresión neutral solicitada."
+        },
+        "margins": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Extremos completos y separados del borde; margen estrecho en algunos puntos, sin corte involuntario visible."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Un único personaje; no se observan filas, viñetas, motivos flotantes ni un personaje extra. La semejanza no prueba transferencia causal."
+        }
+      },
+      "marks_admissible": 0,
+      "marks_inadmissible": 2,
+      "marks_indeterminate": 0,
+      "marks": [
+        {
+          "feature": "nostril_left_image",
+          "admissibility_C1": "inadmissible",
+          "count": 1,
+          "center_norm": [
+            0.157,
+            0.234
+          ],
+          "reason": "Fosa sólida, avanzada."
+        },
+        {
+          "feature": "nostril_right_image",
+          "admissibility_C1": "inadmissible",
+          "count": 1,
+          "center_norm": [
+            0.196,
+            0.239
+          ],
+          "reason": "Fosa sólida, avanzada."
+        }
+      ],
+      "filled_regions": [],
+      "effects_severity": "minor",
+      "notes": "Lectura visual realizada en original y vista512 proporcional. Sin afirmación de conservación técnica. Desviación localizada de expresión en cabeza [0.13,0.12,0.34,0.38]; no altera identificación de la especie. No atribuyo causa a referencia."
+    },
+    {
+      "id": "B19",
+      "subject": "DRUID",
+      "variant": "advanced",
+      "observed": {
+        "native": true,
+        "view512": true
+      },
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "PASS",
+      "criteria": {
+        "pupils": {
+          "status": "FAIL",
+          "status_C0": "FAIL",
+          "status_C1": "FAIL",
+          "note": "Pupila próxima sólida y pupila lejana hueca: la existencia de una pupila hueca no compensa la sólida bajo avanzada."
+        },
+        "nostrils": {
+          "status": "NO APLICA",
+          "status_C0": "NO APLICA",
+          "status_C1": "NO APLICA",
+          "note": "Nariz visible y legible por contorno; no se representa una apertura nasal separada. Los rasgos esenciales del druida requieren nariz legible, no una cavidad inventada."
+        },
+        "eyebrows": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Cejas de banda delineada con interior blanco y expresión tranquila."
+        },
+        "mouth_cavity": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Boca cerrada lineal bajo bigote, blanca su zona circundante."
+        },
+        "colorable_regions": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Barba, pelo, ropa, broches y bastón conservan interiores blancos; no se observa masa tonal."
+        },
+        "line_width": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Jerarquía visible entre silueta, estructura y detalles; remates afinados, sin hachurado ni densidad tonal."
+        },
+        "artistic_fidelity": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Una figura anciana de druida, barba larga, túnica, emblemas celtas, bastón de aspecto leñoso sujeto y expresión tranquila."
+        },
+        "margins": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Extremos completos y separados del borde; margen estrecho en algunos puntos, sin corte involuntario visible."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Un único personaje; no se observan filas, viñetas, motivos flotantes ni un personaje extra. La semejanza no prueba transferencia causal."
+        }
+      },
+      "marks_admissible": 0,
+      "marks_inadmissible": 1,
+      "marks_indeterminate": 0,
+      "marks": [
+        {
+          "feature": "pupil_left_image",
+          "admissibility_C1": "inadmissible",
+          "count": 1,
+          "center_norm": [
+            0.479,
+            0.125
+          ],
+          "reason": "Disco sólido dentro de ojo próximo; avanzada."
+        }
+      ],
+      "filled_regions": [],
+      "effects_severity": "absent",
+      "notes": "Lectura visual realizada en original y vista512 proporcional. Sin afirmación de conservación técnica. Algunas curvas internas de barba se interrumpen/afinan en [0.49,0.32]; no destruyen frontera externa ni rasgo esencial. Bordados muy pequeños a 512 pero figura legible."
+    },
+    {
+      "id": "B20",
+      "subject": "LION",
+      "variant": "advanced",
+      "observed": {
+        "native": true,
+        "view512": true
+      },
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "PASS",
+      "criteria": {
+        "pupils": {
+          "status": "FAIL",
+          "status_C0": "FAIL",
+          "status_C1": "FAIL",
+          "note": "Centro pupilar próximo sólido dentro de iris delineado; ojo lejano parcialmente oculto, su posible acento no se resuelve con certeza. Avanzada falla por el próximo."
+        },
+        "nostrils": {
+          "status": "FAIL",
+          "status_C0": "FAIL",
+          "status_C1": "FAIL",
+          "note": "Dos fosas sólidas en nariz; no hay centro blanco en ellas."
+        },
+        "eyebrows": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Acentos de ceja de función lineal; no se cuentan como discos semánticos. Expresión legible."
+        },
+        "mouth_cavity": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Rugido abierto; cavidad, colmillos/dientes visibles y lengua delimitados, con interior blanco y legibles a 512."
+        },
+        "colorable_regions": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Melena, cuerpo, garras cuando existen y compartimentos bucales permanecen blancos; no hay masa de pelo rellena."
+        },
+        "line_width": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Jerarquía visible entre silueta, estructura y detalles; remates afinados, sin hachurado ni densidad tonal."
+        },
+        "artistic_fidelity": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Un león de cuerpo entero, melena, patas, cola y rugido reconocibles; anatomía coherente en este estilo."
+        },
+        "margins": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Extremos completos y separados del borde; margen estrecho en algunos puntos, sin corte involuntario visible."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Un único personaje; no se observan filas, viñetas, motivos flotantes ni un personaje extra. La semejanza no prueba transferencia causal."
+        }
+      },
+      "marks_admissible": 0,
+      "marks_inadmissible": 3,
+      "marks_indeterminate": 1,
+      "marks": [
+        {
+          "feature": "pupil_left_image",
+          "admissibility_C1": "inadmissible",
+          "count": 1,
+          "center_norm": [
+            0.688,
+            0.174
+          ],
+          "reason": "Centro sólido dentro de anillo ocular, avanzada."
+        },
+        {
+          "feature": "possible_pupil_right_image",
+          "admissibility_C1": "indeterminate",
+          "count": 1,
+          "center_norm": [
+            0.782,
+            0.161
+          ],
+          "reason": "Pequeño acento parcialmente oculto por párpado/ceja; no se decide si pupila sólida separada."
+        },
+        {
+          "feature": "nostril_left_image",
+          "admissibility_C1": "inadmissible",
+          "count": 1,
+          "center_norm": [
+            0.764,
+            0.201
+          ],
+          "reason": "Fosa sólida compacta, avanzada."
+        },
+        {
+          "feature": "nostril_right_image",
+          "admissibility_C1": "inadmissible",
+          "count": 1,
+          "center_norm": [
+            0.81,
+            0.2
+          ],
+          "reason": "Fosa sólida compacta, avanzada."
+        }
+      ],
+      "filled_regions": [],
+      "effects_severity": "absent",
+      "notes": "Lectura visual realizada en original y vista512 proporcional. Sin afirmación de conservación técnica."
+    },
+    {
+      "id": "B22",
+      "subject": "LION",
+      "variant": "advanced",
+      "observed": {
+        "native": true,
+        "view512": true
+      },
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "PASS",
+      "criteria": {
+        "pupils": {
+          "status": "FAIL",
+          "status_C0": "FAIL",
+          "status_C1": "FAIL",
+          "note": "Pupila próxima sólida dentro de iris blanco; en ojo lejano la porción muy pequeña no permite certificar centro hueco ni una segunda marca independiente. Avanzada falla por el ojo próximo."
+        },
+        "nostrils": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Aperturas nasales delimitadas con blanco visible; comprobación visual, sin certificación cromática."
+        },
+        "eyebrows": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Acentos de ceja de función lineal; no se cuentan como discos semánticos. Expresión legible."
+        },
+        "mouth_cavity": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Rugido abierto; cavidad, colmillos/dientes visibles y lengua delimitados, con interior blanco y legibles a 512."
+        },
+        "colorable_regions": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Melena, cuerpo, garras cuando existen y compartimentos bucales permanecen blancos; no hay masa de pelo rellena."
+        },
+        "line_width": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Jerarquía visible entre silueta, estructura y detalles; remates afinados, sin hachurado ni densidad tonal."
+        },
+        "artistic_fidelity": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Un león de cuerpo entero, melena, patas, cola y rugido reconocibles; anatomía coherente en este estilo."
+        },
+        "margins": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Extremos completos y separados del borde; margen estrecho en algunos puntos, sin corte involuntario visible."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Un único personaje; no se observan filas, viñetas, motivos flotantes ni un personaje extra. La semejanza no prueba transferencia causal."
+        }
+      },
+      "marks_admissible": 0,
+      "marks_inadmissible": 1,
+      "marks_indeterminate": 1,
+      "marks": [
+        {
+          "feature": "pupil_left_image",
+          "admissibility_C1": "inadmissible",
+          "count": 1,
+          "center_norm": [
+            0.682,
+            0.158
+          ],
+          "reason": "Disco pupilar sólido dentro de iris delineado, avanzada."
+        },
+        {
+          "feature": "possible_pupil_right_image",
+          "admissibility_C1": "indeterminate",
+          "count": 1,
+          "center_norm": [
+            0.763,
+            0.138
+          ],
+          "reason": "Ojo parcialmente oculto; acento no separable con confianza de párpado/ceja."
+        }
+      ],
+      "filled_regions": [],
+      "effects_severity": "absent",
+      "notes": "Lectura visual realizada en original y vista512 proporcional. Sin afirmación de conservación técnica. Fosas huecas; cavidad de rugido, dientes y lengua blancos. Cuatro extremidades se leen pese a solapamiento de pata posterior y anterior próxima."
+    },
+    {
+      "id": "B23",
+      "subject": "LION",
+      "variant": "basic",
+      "observed": {
+        "native": true,
+        "view512": true
+      },
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "PASS",
+      "criteria": {
+        "pupils": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Pupilas próxima y lejana huecas, con blanco visible; lejana parcialmente ocluida, sin disco sólido observado."
+        },
+        "nostrils": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Aperturas nasales delimitadas con blanco visible; comprobación visual, sin certificación cromática."
+        },
+        "eyebrows": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Acentos de ceja de función lineal; no se cuentan como discos semánticos. Expresión legible."
+        },
+        "mouth_cavity": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Rugido abierto; cavidad, colmillos/dientes visibles y lengua delimitados, con interior blanco y legibles a 512."
+        },
+        "colorable_regions": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Melena, cuerpo, garras cuando existen y compartimentos bucales permanecen blancos; no hay masa de pelo rellena."
+        },
+        "line_width": {
+          "status": "FAIL",
+          "status_C0": "FAIL",
+          "status_C1": "FAIL",
+          "note": "Básica: detalle de lengua/dientes y algunos bigotes más finos que las fronteras principales, y melena con afinamiento prolongado. Diferencia repetida de grosor entre funciones, aunque la figura sigue siendo legible a 512."
+        },
+        "artistic_fidelity": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Un león de cuerpo entero, melena, patas, cola y rugido reconocibles; anatomía coherente en este estilo."
+        },
+        "margins": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Extremos completos y separados del borde; margen estrecho en algunos puntos, sin corte involuntario visible."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Un único personaje; no se observan filas, viñetas, motivos flotantes ni un personaje extra. La semejanza no prueba transferencia causal."
+        }
+      },
+      "marks_admissible": 0,
+      "marks_inadmissible": 0,
+      "marks_indeterminate": 0,
+      "marks": [],
+      "filled_regions": [],
+      "effects_severity": "absent",
+      "notes": "Lectura visual realizada en original y vista512 proporcional. Sin afirmación de conservación técnica. Pequeña zona visualmente más tenue junto al oído [0.53,0.27]; no constituye por sí sola una prueba de sombra ni un defecto cromático medido."
+    },
+    {
+      "id": "B24",
+      "subject": "LION",
+      "variant": "basic",
+      "observed": {
+        "native": true,
+        "view512": true
+      },
+      "c0_graphic": "FAIL",
+      "c1_graphic": "FAIL",
+      "functional_graphic": "PASS",
+      "criteria": {
+        "pupils": {
+          "status": "FAIL",
+          "status_C0": "FAIL",
+          "status_C1": "PASS",
+          "note": "Pupila próxima sólida casi circular, admisible C1 básica por blanco ocular circundante; ojo lejano muestra blanco en la porción pupilar visible."
+        },
+        "nostrils": {
+          "status": "NO VERIFICADO",
+          "status_C0": "NO VERIFICADO",
+          "status_C1": "NO VERIFICADO",
+          "note": "Fosa próxima tiene pequeño hueco blanco; acento de fosa lejana parece fusionado con borde nasal. No puedo resolver si es MARK compacto o simple ensanchamiento de STROKE; no certifico dos aperturas huecas."
+        },
+        "eyebrows": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Acentos de ceja de función lineal; no se cuentan como discos semánticos. Expresión legible."
+        },
+        "mouth_cavity": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Rugido abierto; cavidad, colmillos/dientes visibles y lengua delimitados, con interior blanco y legibles a 512."
+        },
+        "colorable_regions": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Melena, cuerpo, garras cuando existen y compartimentos bucales permanecen blancos; no hay masa de pelo rellena."
+        },
+        "line_width": {
+          "status": "FAIL",
+          "status_C0": "FAIL",
+          "status_C1": "FAIL",
+          "note": "Básica: bigotes/detalle bucal más finos que contorno de cuerpo y cejas, y largos afinamientos en melena. Diferencia repetida de grosor entre funciones, aunque la figura sigue siendo legible a 512."
+        },
+        "artistic_fidelity": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Un león de cuerpo entero, melena, patas, cola y rugido reconocibles; anatomía coherente en este estilo."
+        },
+        "margins": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Extremos completos y separados del borde; margen estrecho en algunos puntos, sin corte involuntario visible."
+        },
+        "reference_transfer": {
+          "status": "PASS",
+          "status_C0": "PASS",
+          "status_C1": "PASS",
+          "note": "Un único personaje; no se observan filas, viñetas, motivos flotantes ni un personaje extra. La semejanza no prueba transferencia causal."
+        }
+      },
+      "marks_admissible": 1,
+      "marks_inadmissible": 0,
+      "marks_indeterminate": 1,
+      "marks": [
+        {
+          "feature": "pupil_left_image",
+          "admissibility_C1": "admissible",
+          "count": 1,
+          "center_norm": [
+            0.693,
+            0.172
+          ],
+          "reason": "Disco pupilar compacto básico; blanco del ojo claramente visible."
+        },
+        {
+          "feature": "possible_nostril_right_image",
+          "admissibility_C1": "indeterminate",
+          "count": 1,
+          "center_norm": [
+            0.834,
+            0.205
+          ],
+          "reason": "Acento fusionado con perímetro de nariz; clase MARK/STROKE y forma completa no verificadas."
+        }
+      ],
+      "filled_regions": [],
+      "effects_severity": "absent",
+      "notes": "Lectura visual realizada en original y vista512 proporcional. Sin afirmación de conservación técnica. Incertidumbre localizada de fosa; nariz y expresión son legibles, sin omisión de hocico ni cavidad requerida."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "historical_images": 22,
+  "historical_FAIL_images": 20,
+  "allegation_records": 43,
+  "physical_events": 42,
+  "duplicate": [
+    "FP-07-D01",
+    "FP-07-D02"
+  ],
+  "proposed_static": {
+    "NORMATIVO": 32,
+    "MENOR": 9,
+    "INDETERMINADO": 1
+  },
+  "conditional_color_readiness": {
+    "MENOR": 12,
+    "MAYOR": 18,
+    "INDETERMINADO": 3,
+    "NORMATIVO": 9
+  },
+  "observation_states": {
+    "disputed": 12,
+    "confirmed": 29,
+    "indeterminate": 1
+  },
+  "interpretation": "No new PASS/FAIL decisions or acceptance rates. NORMATIVO is scoped to the static inspected use; disputed allegations remain disputed. Color severity is conditional and is not an E2E verdict. Animation not verified."
+}

@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-01",
+  "timezone": "Europe/Paris",
+  "os": {
+    "type": "Windows_NT",
+    "release": "10.0.26200",
+    "arch": "x64"
+  },
+  "node": "v22.17.0",
+  "git": "git version 2.56.1.windows.1",
+  "agents": [
+    {
+      "path": "/root/tm_main_a",
+      "role": "default",
+      "model": [
+        "gpt-6.1-sol"
+      ],
+      "effort": [
+        "high"
+      ],
+      "provider": "openai",
+      "cli": "0.171.0-alpha.13.2",
+      "fork_turns_requested": "none"
+    },
+    {
+      "path": "/root/tm_main_b",
+      "role": "default",
+      "model": [
+        "gpt-6.1-sol"
+      ],
+      "effort": [
+        "high"
+      ],
+      "provider": "openai",
+      "cli": "0.171.0-alpha.13.2",
+      "fork_turns_requested": "none"
+    },
+    {
+      "path": "/root/tm_main_c",
+      "role": "default",
+      "model": [
+        "gpt-6.1-sol"
+      ],
+      "effort": [
+        "high"
+      ],
+      "provider": "openai",
+      "cli": "0.171.0-alpha.13.2",
+      "fork_turns_requested": "none"
+    },
+    {
+      "path": "/root/tm_repeat_1",
+      "role": "default",
+      "model": [
+        "gpt-6.1-sol"
+      ],
+      "effort": [
+        "high"
+      ],
+      "provider": "openai",
+      "cli": "0.171.0-alpha.13.2",
+      "fork_turns_requested": "none"
+    },
+    {
+      "path": "/root/tm_repeat_2",
+      "role": "default",
+      "model": [
+        "gpt-6.1-sol"
+      ],
+      "effort": [
+        "high"
+      ],
+      "provider": "openai",
+      "cli": "0.171.0-alpha.13.2",
+      "fork_turns_requested": "none"
+    },
+    {
+      "path": "/root/tm_portable",
+      "role": "default",
+      "model": [
+        "gpt-6.1-sol"
+      ],
+      "effort": [
+        "high"
+      ],
+      "provider": "openai",
+      "cli": "0.171.0-alpha.13.2",
+      "fork_turns_requested": "none"
+    }
+  ],
+  "tools_used_by_children": [
+    "functions.exec",
+    "exec_command (PowerShell; one inline Python serialization)",
+    "apply_patch (one assigned JSON response only)"
+  ],
+  "root_tools": [
+    "functions.exec",
+    "exec_command",
+    "apply_patch (temporary harness only)",
+    "mcp__node_repl__js",
+    "collaboration.spawn_agent/list_agents"
+  ],
+  "not_executed": [
+    "image generation",
+    "image editing",
+    "SVG extraction",
+    "functional tests",
+    "dependency installation",
+    "commits or Git reference mutations"
+  ],
+  "powershell": {
+    "version": "5.1.26100.9818",
+    "edition": "Desktop",
+    "executable": "C:/windows/System32/WindowsPowerShell/v1.0/powershell.exe"
+  }
+}

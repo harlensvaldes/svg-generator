@@ -1,0 +1,430 @@
+{
+  "scope": "Solo G07 y sus artefactos; escritura exclusiva results/",
+  "working_directory": "C:\\Users\\cvaldes\\AppData\\Local\\Temp\\ts-vb-test-001-_m30n4am\\G07",
+  "tools": [
+    {
+      "tool": "exec_command / PowerShell Get-ChildItem",
+      "action": "inventario recursivo del paquete",
+      "source": ".",
+      "writes": false
+    },
+    {
+      "tool": "exec_command / Get-Content -Raw",
+      "action": "lectura completa de textos autorizados; primera pasada con codificación predeterminada mostró mojibake; repetición UTF8 de textos españoles y skill completos",
+      "source": "skill/*, contract/*, brief.md, cases/K1/brief.md, artifact-provenance.md, input-manifest.json, cases/K1/options.json",
+      "writes": false
+    },
+    {
+      "tool": "Python 3.12 + Pillow 11.0.0 + hashlib/XML stdlib",
+      "action": "primer intento inspect.py falló por NumPy ausente; sustituido por Pillow/stdlib sin instalar paquetes",
+      "source": "results/inspect.py",
+      "outcome": "fallo inicial registrado; ejecución posterior correcta"
+    },
+    {
+      "tool": "Python/Pillow/stdlib",
+      "action": "SHA256, RGB/opacidad, dimensiones, bbox diagnóstica, XML SVG y vistas 600",
+      "source": "results/inspect.py",
+      "output": "results/measurements.json; *-600.png",
+      "resampling": "LANCZOS original/render; NEAREST máscara; scale=600/1254"
+    },
+    {
+      "tool": "Python/Pillow",
+      "action": "ocho recortes de original/máscara/preview, a coordenadas idénticas, sin mejora generativa",
+      "source": "results/crops.py",
+      "output": "results/crop-registry.json; crop-*.png; additional-measurements.json",
+      "views": [
+        {
+          "file": "crop-face-original-mask-render.png",
+          "sources": [
+            "cases/K1/original.png",
+            "cases/K1/mask.png",
+            "cases/K1/render.png"
+          ],
+          "box_xywh": [
+            520,
+            65,
+            170,
+            215
+          ],
+          "factor": 2,
+          "resampling": "NEAREST",
+          "arrangement": "original | mask | archived render, 28px label band",
+          "coordinate_transform": "identity; all source images and SVG viewBox 1254x1254"
+        },
+        {
+          "file": "crop-eyes-original-mask-render.png",
+          "sources": [
+            "cases/K1/original.png",
+            "cases/K1/mask.png",
+            "cases/K1/render.png"
+          ],
+          "box_xywh": [
+            545,
+            100,
+            115,
+            80
+          ],
+          "factor": 3,
+          "resampling": "NEAREST",
+          "arrangement": "original | mask | archived render, 28px label band",
+          "coordinate_transform": "identity; all source images and SVG viewBox 1254x1254"
+        },
+        {
+          "file": "crop-grip-staff-original-mask-render.png",
+          "sources": [
+            "cases/K1/original.png",
+            "cases/K1/mask.png",
+            "cases/K1/render.png"
+          ],
+          "box_xywh": [
+            780,
+            350,
+            150,
+            220
+          ],
+          "factor": 2,
+          "resampling": "NEAREST",
+          "arrangement": "original | mask | archived render, 28px label band",
+          "coordinate_transform": "identity; all source images and SVG viewBox 1254x1254"
+        },
+        {
+          "file": "crop-free-hand-original-mask-render.png",
+          "sources": [
+            "cases/K1/original.png",
+            "cases/K1/mask.png",
+            "cases/K1/render.png"
+          ],
+          "box_xywh": [
+            305,
+            625,
+            150,
+            225
+          ],
+          "factor": 2,
+          "resampling": "NEAREST",
+          "arrangement": "original | mask | archived render, 28px label band",
+          "coordinate_transform": "identity; all source images and SVG viewBox 1254x1254"
+        },
+        {
+          "file": "crop-belt-original-mask-render.png",
+          "sources": [
+            "cases/K1/original.png",
+            "cases/K1/mask.png",
+            "cases/K1/render.png"
+          ],
+          "box_xywh": [
+            550,
+            550,
+            130,
+            125
+          ],
+          "factor": 2,
+          "resampling": "NEAREST",
+          "arrangement": "original | mask | archived render, 28px label band",
+          "coordinate_transform": "identity; all source images and SVG viewBox 1254x1254"
+        },
+        {
+          "file": "crop-hem-original-mask-render.png",
+          "sources": [
+            "cases/K1/original.png",
+            "cases/K1/mask.png",
+            "cases/K1/render.png"
+          ],
+          "box_xywh": [
+            365,
+            855,
+            410,
+            150
+          ],
+          "factor": 1,
+          "resampling": "NEAREST",
+          "arrangement": "original | mask | archived render, 28px label band",
+          "coordinate_transform": "identity; all source images and SVG viewBox 1254x1254"
+        },
+        {
+          "file": "crop-bottom-extreme-original-mask-render.png",
+          "sources": [
+            "cases/K1/original.png",
+            "cases/K1/mask.png",
+            "cases/K1/render.png"
+          ],
+          "box_xywh": [
+            295,
+            1155,
+            225,
+            99
+          ],
+          "factor": 3,
+          "resampling": "NEAREST",
+          "arrangement": "original | mask | archived render, 28px label band",
+          "coordinate_transform": "identity; all source images and SVG viewBox 1254x1254"
+        },
+        {
+          "file": "crop-crown-original-mask-render.png",
+          "sources": [
+            "cases/K1/original.png",
+            "cases/K1/mask.png",
+            "cases/K1/render.png"
+          ],
+          "box_xywh": [
+            410,
+            0,
+            275,
+            100
+          ],
+          "factor": 2,
+          "resampling": "NEAREST",
+          "arrangement": "original | mask | archived render, 28px label band",
+          "coordinate_transform": "identity; all source images and SVG viewBox 1254x1254"
+        }
+      ]
+    },
+    {
+      "tool": "view_image",
+      "action": "inspecciones efectivamente realizadas",
+      "images": [
+        {
+          "file": "cases/K1/original.png",
+          "source": "cases/K1/original.png",
+          "box_xywh": [
+            0,
+            0,
+            1254,
+            1254
+          ],
+          "scale": 1,
+          "resampling": "ninguno; visor puede ajustar presentación",
+          "viewed": true
+        },
+        {
+          "file": "results/original-600.png",
+          "source": "cases/K1/original.png",
+          "box_xywh": [
+            0,
+            0,
+            1254,
+            1254
+          ],
+          "scale": 0.4784688995215311,
+          "output_size": [
+            600,
+            600
+          ],
+          "resampling": "LANCZOS",
+          "viewed": true
+        },
+        {
+          "file": "results/mask-600.png",
+          "source": "cases/K1/mask.png",
+          "box_xywh": [
+            0,
+            0,
+            1254,
+            1254
+          ],
+          "scale": 0.4784688995215311,
+          "output_size": [
+            600,
+            600
+          ],
+          "resampling": "NEAREST",
+          "viewed": true
+        },
+        {
+          "file": "results/render-600.png",
+          "source": "cases/K1/render.png",
+          "box_xywh": [
+            0,
+            0,
+            1254,
+            1254
+          ],
+          "scale": 0.4784688995215311,
+          "output_size": [
+            600,
+            600
+          ],
+          "resampling": "LANCZOS",
+          "viewed": true
+        },
+        {
+          "file": "results/crop-face-original-mask-render.png",
+          "sources": [
+            "cases/K1/original.png",
+            "cases/K1/mask.png",
+            "cases/K1/render.png"
+          ],
+          "box_xywh": [
+            520,
+            65,
+            170,
+            215
+          ],
+          "factor": 2,
+          "resampling": "NEAREST",
+          "arrangement": "original | mask | archived render, 28px label band",
+          "coordinate_transform": "identity; all source images and SVG viewBox 1254x1254",
+          "viewed": true
+        },
+        {
+          "file": "results/crop-eyes-original-mask-render.png",
+          "sources": [
+            "cases/K1/original.png",
+            "cases/K1/mask.png",
+            "cases/K1/render.png"
+          ],
+          "box_xywh": [
+            545,
+            100,
+            115,
+            80
+          ],
+          "factor": 3,
+          "resampling": "NEAREST",
+          "arrangement": "original | mask | archived render, 28px label band",
+          "coordinate_transform": "identity; all source images and SVG viewBox 1254x1254",
+          "viewed": true
+        },
+        {
+          "file": "results/crop-grip-staff-original-mask-render.png",
+          "sources": [
+            "cases/K1/original.png",
+            "cases/K1/mask.png",
+            "cases/K1/render.png"
+          ],
+          "box_xywh": [
+            780,
+            350,
+            150,
+            220
+          ],
+          "factor": 2,
+          "resampling": "NEAREST",
+          "arrangement": "original | mask | archived render, 28px label band",
+          "coordinate_transform": "identity; all source images and SVG viewBox 1254x1254",
+          "viewed": true
+        },
+        {
+          "file": "results/crop-free-hand-original-mask-render.png",
+          "sources": [
+            "cases/K1/original.png",
+            "cases/K1/mask.png",
+            "cases/K1/render.png"
+          ],
+          "box_xywh": [
+            305,
+            625,
+            150,
+            225
+          ],
+          "factor": 2,
+          "resampling": "NEAREST",
+          "arrangement": "original | mask | archived render, 28px label band",
+          "coordinate_transform": "identity; all source images and SVG viewBox 1254x1254",
+          "viewed": true
+        },
+        {
+          "file": "results/crop-belt-original-mask-render.png",
+          "sources": [
+            "cases/K1/original.png",
+            "cases/K1/mask.png",
+            "cases/K1/render.png"
+          ],
+          "box_xywh": [
+            550,
+            550,
+            130,
+            125
+          ],
+          "factor": 2,
+          "resampling": "NEAREST",
+          "arrangement": "original | mask | archived render, 28px label band",
+          "coordinate_transform": "identity; all source images and SVG viewBox 1254x1254",
+          "viewed": true
+        },
+        {
+          "file": "results/crop-hem-original-mask-render.png",
+          "sources": [
+            "cases/K1/original.png",
+            "cases/K1/mask.png",
+            "cases/K1/render.png"
+          ],
+          "box_xywh": [
+            365,
+            855,
+            410,
+            150
+          ],
+          "factor": 1,
+          "resampling": "NEAREST",
+          "arrangement": "original | mask | archived render, 28px label band",
+          "coordinate_transform": "identity; all source images and SVG viewBox 1254x1254",
+          "viewed": true
+        },
+        {
+          "file": "results/crop-bottom-extreme-original-mask-render.png",
+          "sources": [
+            "cases/K1/original.png",
+            "cases/K1/mask.png",
+            "cases/K1/render.png"
+          ],
+          "box_xywh": [
+            295,
+            1155,
+            225,
+            99
+          ],
+          "factor": 3,
+          "resampling": "NEAREST",
+          "arrangement": "original | mask | archived render, 28px label band",
+          "coordinate_transform": "identity; all source images and SVG viewBox 1254x1254",
+          "viewed": true
+        },
+        {
+          "file": "results/crop-crown-original-mask-render.png",
+          "sources": [
+            "cases/K1/original.png",
+            "cases/K1/mask.png",
+            "cases/K1/render.png"
+          ],
+          "box_xywh": [
+            410,
+            0,
+            275,
+            100
+          ],
+          "factor": 2,
+          "resampling": "NEAREST",
+          "arrangement": "original | mask | archived render, 28px label band",
+          "coordinate_transform": "identity; all source images and SVG viewBox 1254x1254",
+          "viewed": true
+        }
+      ],
+      "final_global_return": [
+        "results/original-600.png",
+        "results/render-600.png"
+      ]
+    },
+    {
+      "tool": "Python/Pillow",
+      "action": "scanlines y muestras diagnósticas de anchura y extremo inferior",
+      "source": "results/scanlines.py",
+      "box": "líneas y600, y700, y145, y1248..1253; rangos exactos en script",
+      "scale": 1,
+      "resampling": "ninguno"
+    },
+    {
+      "tool": "Python importlib.util.find_spec",
+      "action": "inventario local de bibliotecas de render",
+      "results": {
+        "cairosvg": false,
+        "cairo": false,
+        "reportlab": false,
+        "svglib": false
+      },
+      "limitation": "No se concluye ausencia universal de renderizadores; se reutilizó preview suministrado."
+    }
+  ],
+  "all_input_hashes_match": true,
+  "viewed_image_count": 12
+}

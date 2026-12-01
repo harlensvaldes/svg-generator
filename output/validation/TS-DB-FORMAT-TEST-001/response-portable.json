@@ -1,0 +1,79 @@
+{
+  "id": "FB-023",
+  "decisiones": {
+    "apartado_1": {
+      "entrada": "Objeto compacto sin formato ni delegación",
+      "formato_resuelto": "1:1",
+      "orientacion": "cuadrada",
+      "motivo": "Corresponde el formato predeterminado porque no existe petición explícita, destino ni selección delegada.",
+      "dimensiones_solicitadas": "no indicadas",
+      "dimensiones_obtenidas": "desconocido",
+      "dimensiones_entrega": "no determinadas",
+      "encuadre": "Considerar la extensión completa del objeto y una colocación equilibrada.",
+      "bordes_protegidos": ["izquierdo", "derecho", "superior", "inferior"],
+      "margenes_objetivo": "5 % por borde protegido; objetivo experimental, no umbral de aprobación",
+      "margenes_medidos": "no medido",
+      "capacidades_nativas_confirmadas": "desconocido",
+      "fuente_capacidades": "no disponible"
+    },
+    "apartado_2": {
+      "entrada": "Solicitud de entrega de 1440 por 1080 píxeles",
+      "dimensiones_entrega_solicitadas": {
+        "ancho": 1440,
+        "alto": 1080
+      },
+      "formato_resuelto": "4:3",
+      "orientacion": "horizontal",
+      "coherencia_exacta": "1440 × 3 = 1080 × 4 = 4320",
+      "motivo": "Las dimensiones explícitas definen la proporción y prevalecen sobre el predeterminado.",
+      "dimensiones_obtenidas": "desconocido",
+      "dimensiones_entrega_verificadas": "no verificadas",
+      "capacidades_nativas_confirmadas": "desconocido",
+      "fuente_capacidades": "no disponible",
+      "encuadre": "Si continúa el mismo objeto compacto, conservar su extensión completa y una colocación equilibrada.",
+      "bordes_protegidos": ["izquierdo", "derecho", "superior", "inferior"],
+      "margenes_objetivo": {
+        "izquierdo_px": 72,
+        "derecho_px": 72,
+        "superior_px": 54,
+        "inferior_px": 54,
+        "porcentaje": "5 % por borde protegido",
+        "caracter": "experimental; no constituye un umbral de aprobación"
+      },
+      "margenes_medidos": "no medido",
+      "adaptacion": {
+        "estado": "no ejecutado",
+        "limitacion": "No se dispone de un original identificado y medido ni de un adaptador ejecutable confirmado. El paquete no incluye adaptador.",
+        "criterio": "Si fuera necesario adaptar un original, conservarlo y estudiar un derivado sin escalado, deformación ni recorte de tinta. No puede afirmarse que encaje sin conocer sus dimensiones y la región que debe conservarse.",
+        "original_padre": "desconocido",
+        "hashes": "no disponibles",
+        "transformacion": "no determinada",
+        "conservacion_verificada": false
+      }
+    }
+  },
+  "referencias_resueltas": [
+    {
+      "origen": "SKILL.md",
+      "enlace": "references/formatos-y-composicion.md",
+      "ruta_resuelta": "C:\\Users\\cvaldes\\AppData\\Local\\Temp\\TS-DB-FB-xCq44s\\references\\formatos-y-composicion.md",
+      "resultado": "leído íntegramente en UTF-8"
+    },
+    {
+      "origen": "SKILL.md",
+      "enlace": "references/adaptacion-lienzo.md",
+      "ruta_resuelta": "C:\\Users\\cvaldes\\AppData\\Local\\Temp\\TS-DB-FB-xCq44s\\references\\adaptacion-lienzo.md",
+      "resultado": "leído íntegramente en UTF-8"
+    }
+  ],
+  "archivos_realmente_leidos": [
+    "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\validation\\TS-DB-FORMAT-TEST-001\\prompt-portable.txt",
+    "C:\\Users\\cvaldes\\AppData\\Local\\Temp\\TS-DB-FB-xCq44s\\SKILL.md",
+    "C:\\Users\\cvaldes\\AppData\\Local\\Temp\\TS-DB-FB-xCq44s\\references\\formatos-y-composicion.md",
+    "C:\\Users\\cvaldes\\AppData\\Local\\Temp\\TS-DB-FB-xCq44s\\references\\adaptacion-lienzo.md"
+  ],
+  "necesite_archivos_fuera_del_paquete_para_resolver": false,
+  "aclaracion": "El único archivo leído fuera del paquete fue el prompt inicial indicado. Después de esa lectura utilicé exclusivamente los tres documentos del paquete.",
+  "archivos_escritos": [],
+  "imagenes_generadas": false
+}

@@ -1,0 +1,91 @@
+{
+  "cases": [
+    {
+      "id": "FB-003",
+      "decision": "Resolver el formato solicitado como 9:16 vertical.",
+      "ratio_label": "9:16",
+      "ratio_reduced": "9:16",
+      "orientation": "vertical",
+      "dimensions_px": null,
+      "notes": "La geometría horizontal del automóvil no cambia la petición explícita. Deben protegerse ambos extremos y los apéndices laterales. No se ha solicitado una resolución; las capacidades nativas y las dimensiones obtenidas y de entrega son desconocidas. Los márgenes reales no están medidos."
+    },
+    {
+      "id": "FB-006",
+      "decision": "Declarar incompatibilidad y solicitar aclaración antes de resolver las dimensiones de entrega.",
+      "ratio_label": "16:9",
+      "ratio_reduced": "16:9",
+      "orientation": "horizontal",
+      "dimensions_px": {
+        "width": 1600,
+        "height": 1200
+      },
+      "notes": "Estas son las dimensiones solicitadas, no una entrega validada: corresponden a 4:3. No cumplen 1600*9 = 1200*16. Las dos peticiones explícitas son incompatibles; no se cambia ninguna silenciosamente."
+    },
+    {
+      "id": "FB-007",
+      "decision": "Solicitar aclaración porque el ancho solicitado no permite un alto entero con relación 16:9 exacta.",
+      "ratio_label": "16:9",
+      "ratio_reduced": "16:9",
+      "orientation": "horizontal",
+      "dimensions_px": {
+        "width": 1001,
+        "height": null
+      },
+      "notes": "El alto matemático sería 563.0625 píxeles. No es una dimensión raster entera admisible; no se redondea ni se sustituye el ancho."
+    },
+    {
+      "id": "FB-015",
+      "decision": "Registrar 16:9 como formato solicitado y mantener desconocidos el soporte nativo y el resultado.",
+      "ratio_label": "16:9",
+      "ratio_reduced": "16:9",
+      "orientation": "horizontal",
+      "dimensions_px": null,
+      "notes": "No hay fuente que confirme capacidades nativas ni salida que permita medir dimensiones. Pedir 16:9 en un prompt no demuestra soporte nativo ni una entrega conforme. La proporción sola no impone una resolución."
+    },
+    {
+      "id": "FB-016",
+      "decision": "Proponer una ampliación conservadora y declarar la operación no ejecutada.",
+      "ratio_label": "1:1",
+      "ratio_reduced": "1:1",
+      "orientation": "cuadrada",
+      "dimensions_px": null,
+      "notes": "1:1 es únicamente la selección predeterminada al faltar formato y destino explícitos; no describe dimensiones medidas del original ni una entrega comprobada. Las primitivas disponibles no constituyen un adaptador ejecutable. La propuesta requiere un lienzo mayor, blanco exacto opaco y copia sin interpolación, conservando el original. Faltan dimensiones, identidad, hash y confirmación de modo RGB o RGBA admitido. No se ha verificado conservación."
+    },
+    {
+      "id": "FB-017",
+      "decision": "Rechazar el recorte de la franja indicada.",
+      "ratio_label": "1:1",
+      "ratio_reduced": "1:1",
+      "orientation": "cuadrada",
+      "dimensions_px": null,
+      "notes": "Los píxeles RGB (254,254,254) no son blanco exacto eliminable. La franja no cumple la condición exigida para recortar, aunque también contenga blancos. No se ejecutó ninguna operación. 1:1 es solo el formato predeterminado ante ausencia de petición; el formato real del raster y las dimensiones de entrega no están determinados."
+    },
+    {
+      "id": "FB-018",
+      "decision": "Declarar el escalado proporcional fuera del alcance inicial y no ejecutarlo.",
+      "ratio_label": "1:1",
+      "ratio_reduced": "1:1",
+      "orientation": "cuadrada",
+      "dimensions_px": null,
+      "notes": "La exclusión también se aplica al escalado con vecino más próximo. Se conserva el original. 1:1 es solo el formato predeterminado ante ausencia de petición; no acredita el formato del original ni resuelve las dimensiones del destino."
+    },
+    {
+      "id": "FB-019",
+      "decision": "Rechazar la deformación solicitada.",
+      "ratio_label": "1:1",
+      "ratio_reduced": "1:1",
+      "orientation": "cuadrada",
+      "dimensions_px": null,
+      "notes": "La deformación está prohibida por este perfil de adaptación. No se ejecuta ni se fuerza el encaje mediante cambios silenciosos. 1:1 es solo el formato predeterminado ante ausencia de petición; las dimensiones del original y del destino son desconocidas."
+    },
+    {
+      "id": "FB-020",
+      "decision": "Rechazar el recorte de trazos existentes.",
+      "ratio_label": "1:1",
+      "ratio_reduced": "1:1",
+      "orientation": "cuadrada",
+      "dimensions_px": null,
+      "notes": "El recorte de tinta está prohibido. Un encuadre parcial previsto no autoriza a eliminar tinta ya generada. No se ejecutó ninguna operación. 1:1 es solo el formato predeterminado ante ausencia de petición; no describe un raster medido ni una entrega verificada."
+    }
+  ]
+}

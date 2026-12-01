@@ -1,0 +1,4 @@
+# K2 — registro individual antes de comparar casos
+Vistos original/máscara/render a 600 px, original nativo y seis trípticos 2× NEAREST: rostro, mano/bastón, mano libre/puño, cenefa, remate del bastón y pies.
+Druida anciano, barba larga, túnica, bastón de madera y signos celtas reconocibles; postura natural sencilla y expresión neutral. Interiores de ojos huecos; no se exige añadir pupilas ni detalles anatómicos no pedidos. Figura y bastón completos, margen vertical muy reducido pero sin corte observado. Cambios pequeños de microhuecos/cantos en ornamento y trazos finos en salida archivada; sin deterioro significativo de lectura a 600 px.
+Magenta/blanco exactos incumplidos: NO CONFORME; utilidad estática original APTO, preview APTO CON OBSERVACIONES. CORREGIR paleta y revalidar; S completo NO VERIFICADO por límites de versión/reproducibilidad. C/A no solicitados ni ejecutados.

@@ -1,0 +1,19 @@
+{
+  "providerScope": "One Codex runtime only",
+  "agentRole": "default generic",
+  "forkTurns": "none",
+  "mainCases": 26,
+  "repeatedCasesPerAdditionalBatch": 10,
+  "additionalBatches": 2,
+  "totalDecisions": 46,
+  "responses": "Literal JSON files written by evaluated agents, no feedback or repair requested.",
+  "promptOnlyEvaluation": true,
+  "expectedAnswersSupplied": false,
+  "isolationLimits": [
+    "System/developer runtime context and available skill/tool catalog remain.",
+    "No filesystem/network jail.",
+    "Cases share context within each batch; repeated batches are new independent contexts.",
+    "No unassisted control or cross-provider trial."
+  ],
+  "trialProtocol": "Each child reads one task prompt, skill and pertinent references; writes only its assigned response file."
+}

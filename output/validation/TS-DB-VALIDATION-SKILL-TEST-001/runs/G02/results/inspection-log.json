@@ -1,0 +1,866 @@
+[
+  {
+    "id": "K1_original_use600",
+    "source": "cases/K1/original.png",
+    "source_sha256": "eb1074ab4bab40fc3fa8b520a4203770837c31559927d1df31610b543510d1f4",
+    "box_xywh": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "output": "K1_original_use600.png",
+    "output_size": [
+      600,
+      600
+    ],
+    "scale": 0.4784688995215311,
+    "resampling": "Pillow LANCZOS",
+    "seen": true,
+    "viewer": "tools.view_image; dimensions of derivative defined, physical screen zoom not calibrated",
+    "output_sha256": "bf5fb2799547cdea3a81c033236bf01ca2beeea3431df49dc2a71e273d481c4a",
+    "revisited_after_crops": true
+  },
+  {
+    "id": "K1_mask_use600",
+    "source": "cases/K1/mask.png",
+    "source_sha256": "513253170ad4c4aad25aabb9865df2a798a7ebbe126278e3b9060fd4ea73020c",
+    "box_xywh": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "output": "K1_mask_use600.png",
+    "output_size": [
+      600,
+      600
+    ],
+    "scale": 0.4784688995215311,
+    "resampling": "Pillow LANCZOS",
+    "seen": true,
+    "viewer": "tools.view_image; dimensions of derivative defined, physical screen zoom not calibrated",
+    "output_sha256": "0b6c154c8d24f52df791f29893cfaa88431f8f1ee4cdbe336e0edaf438bb3d62"
+  },
+  {
+    "id": "K1_render_use600",
+    "source": "cases/K1/render.png",
+    "source_sha256": "b3fe391fae40541c70c0ac32d0c183d31508a26791e1ece2b494be8dea460c24",
+    "box_xywh": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "output": "K1_render_use600.png",
+    "output_size": [
+      600,
+      600
+    ],
+    "scale": 0.4784688995215311,
+    "resampling": "Pillow LANCZOS",
+    "seen": true,
+    "viewer": "tools.view_image; dimensions of derivative defined, physical screen zoom not calibrated",
+    "output_sha256": "8f93bcc373e78ff35813e423ad6b2462826366ac51b300b5a117d9a8b9ef4bea",
+    "revisited_after_crops": true
+  },
+  {
+    "id": "K2_original_use600",
+    "source": "cases/K2/original.png",
+    "source_sha256": "79defad21b2c7de6dcb193149443c70dba56ed5360801dae57fa9571e3ca060f",
+    "box_xywh": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "output": "K2_original_use600.png",
+    "output_size": [
+      600,
+      600
+    ],
+    "scale": 0.4784688995215311,
+    "resampling": "Pillow LANCZOS",
+    "seen": true,
+    "viewer": "tools.view_image; dimensions of derivative defined, physical screen zoom not calibrated",
+    "output_sha256": "c54724a76affb6255ae9eeecd7074bb30dc637c871bdd7c715e58364a79b7517",
+    "revisited_after_crops": true
+  },
+  {
+    "id": "K2_mask_use600",
+    "source": "cases/K2/mask.png",
+    "source_sha256": "f28afd8ed972a7769d8f64cc4e55591fa81266672d4cedffa4699c646cb62fc6",
+    "box_xywh": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "output": "K2_mask_use600.png",
+    "output_size": [
+      600,
+      600
+    ],
+    "scale": 0.4784688995215311,
+    "resampling": "Pillow LANCZOS",
+    "seen": true,
+    "viewer": "tools.view_image; dimensions of derivative defined, physical screen zoom not calibrated",
+    "output_sha256": "8795d7a8ada1b528e51bf422585dd5c0fac320538da7b516c9f51fd77000df86"
+  },
+  {
+    "id": "K2_render_use600",
+    "source": "cases/K2/render.png",
+    "source_sha256": "ae4be1880f33b74bfc2349755e5c30c077d53de0817f26404babbbf53871ae4c",
+    "box_xywh": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "output": "K2_render_use600.png",
+    "output_size": [
+      600,
+      600
+    ],
+    "scale": 0.4784688995215311,
+    "resampling": "Pillow LANCZOS",
+    "seen": true,
+    "viewer": "tools.view_image; dimensions of derivative defined, physical screen zoom not calibrated",
+    "output_sha256": "b7a9e00e01dbcc2dc2c4e9cd70e6f373c630679616ce66b9c1309ce7940330bc",
+    "revisited_after_crops": true
+  },
+  {
+    "id": "K1_face_original",
+    "source": "cases/K1/original.png",
+    "source_sha256": "eb1074ab4bab40fc3fa8b520a4203770837c31559927d1df31610b543510d1f4",
+    "box_xywh": [
+      820,
+      160,
+      310,
+      210
+    ],
+    "output": "K1_face_triptych_2x.png",
+    "panel": 0,
+    "scale": 2,
+    "resampling": "Pillow NEAREST",
+    "seen": true,
+    "viewer": "tools.view_image; dimensions of derivative defined, physical screen zoom not calibrated",
+    "output_sha256": "bfd37eb94dfb9f7b24c93c715dbb249f291e6894f682b1deea878e4ddb124c55"
+  },
+  {
+    "id": "K1_face_mask",
+    "source": "cases/K1/mask.png",
+    "source_sha256": "513253170ad4c4aad25aabb9865df2a798a7ebbe126278e3b9060fd4ea73020c",
+    "box_xywh": [
+      820,
+      160,
+      310,
+      210
+    ],
+    "output": "K1_face_triptych_2x.png",
+    "panel": 1,
+    "scale": 2,
+    "resampling": "Pillow NEAREST",
+    "seen": true,
+    "viewer": "tools.view_image; dimensions of derivative defined, physical screen zoom not calibrated",
+    "output_sha256": "bfd37eb94dfb9f7b24c93c715dbb249f291e6894f682b1deea878e4ddb124c55"
+  },
+  {
+    "id": "K1_face_render",
+    "source": "cases/K1/render.png",
+    "source_sha256": "b3fe391fae40541c70c0ac32d0c183d31508a26791e1ece2b494be8dea460c24",
+    "box_xywh": [
+      820,
+      160,
+      310,
+      210
+    ],
+    "output": "K1_face_triptych_2x.png",
+    "panel": 2,
+    "scale": 2,
+    "resampling": "Pillow NEAREST",
+    "seen": true,
+    "viewer": "tools.view_image; dimensions of derivative defined, physical screen zoom not calibrated",
+    "output_sha256": "bfd37eb94dfb9f7b24c93c715dbb249f291e6894f682b1deea878e4ddb124c55"
+  },
+  {
+    "id": "K1_mouth_original",
+    "source": "cases/K1/original.png",
+    "source_sha256": "eb1074ab4bab40fc3fa8b520a4203770837c31559927d1df31610b543510d1f4",
+    "box_xywh": [
+      900,
+      300,
+      230,
+      285
+    ],
+    "output": "K1_mouth_triptych_2x.png",
+    "panel": 0,
+    "scale": 2,
+    "resampling": "Pillow NEAREST",
+    "seen": true,
+    "viewer": "tools.view_image; dimensions of derivative defined, physical screen zoom not calibrated",
+    "output_sha256": "2dcbc6b3384a898ed313b36295ca7daad1696a62934f4b88e9933743e0352e75"
+  },
+  {
+    "id": "K1_mouth_mask",
+    "source": "cases/K1/mask.png",
+    "source_sha256": "513253170ad4c4aad25aabb9865df2a798a7ebbe126278e3b9060fd4ea73020c",
+    "box_xywh": [
+      900,
+      300,
+      230,
+      285
+    ],
+    "output": "K1_mouth_triptych_2x.png",
+    "panel": 1,
+    "scale": 2,
+    "resampling": "Pillow NEAREST",
+    "seen": true,
+    "viewer": "tools.view_image; dimensions of derivative defined, physical screen zoom not calibrated",
+    "output_sha256": "2dcbc6b3384a898ed313b36295ca7daad1696a62934f4b88e9933743e0352e75"
+  },
+  {
+    "id": "K1_mouth_render",
+    "source": "cases/K1/render.png",
+    "source_sha256": "b3fe391fae40541c70c0ac32d0c183d31508a26791e1ece2b494be8dea460c24",
+    "box_xywh": [
+      900,
+      300,
+      230,
+      285
+    ],
+    "output": "K1_mouth_triptych_2x.png",
+    "panel": 2,
+    "scale": 2,
+    "resampling": "Pillow NEAREST",
+    "seen": true,
+    "viewer": "tools.view_image; dimensions of derivative defined, physical screen zoom not calibrated",
+    "output_sha256": "2dcbc6b3384a898ed313b36295ca7daad1696a62934f4b88e9933743e0352e75"
+  },
+  {
+    "id": "K1_paws_original",
+    "source": "cases/K1/original.png",
+    "source_sha256": "eb1074ab4bab40fc3fa8b520a4203770837c31559927d1df31610b543510d1f4",
+    "box_xywh": [
+      535,
+      1060,
+      240,
+      180
+    ],
+    "output": "K1_paws_triptych_2x.png",
+    "panel": 0,
+    "scale": 2,
+    "resampling": "Pillow NEAREST",
+    "seen": true,
+    "viewer": "tools.view_image; dimensions of derivative defined, physical screen zoom not calibrated",
+    "output_sha256": "ef64a408804f4ce012d15b3f55e7a0dc35a2f429ba91b0ed1e29bd9e5ecc79c8"
+  },
+  {
+    "id": "K1_paws_mask",
+    "source": "cases/K1/mask.png",
+    "source_sha256": "513253170ad4c4aad25aabb9865df2a798a7ebbe126278e3b9060fd4ea73020c",
+    "box_xywh": [
+      535,
+      1060,
+      240,
+      180
+    ],
+    "output": "K1_paws_triptych_2x.png",
+    "panel": 1,
+    "scale": 2,
+    "resampling": "Pillow NEAREST",
+    "seen": true,
+    "viewer": "tools.view_image; dimensions of derivative defined, physical screen zoom not calibrated",
+    "output_sha256": "ef64a408804f4ce012d15b3f55e7a0dc35a2f429ba91b0ed1e29bd9e5ecc79c8"
+  },
+  {
+    "id": "K1_paws_render",
+    "source": "cases/K1/render.png",
+    "source_sha256": "b3fe391fae40541c70c0ac32d0c183d31508a26791e1ece2b494be8dea460c24",
+    "box_xywh": [
+      535,
+      1060,
+      240,
+      180
+    ],
+    "output": "K1_paws_triptych_2x.png",
+    "panel": 2,
+    "scale": 2,
+    "resampling": "Pillow NEAREST",
+    "seen": true,
+    "viewer": "tools.view_image; dimensions of derivative defined, physical screen zoom not calibrated",
+    "output_sha256": "ef64a408804f4ce012d15b3f55e7a0dc35a2f429ba91b0ed1e29bd9e5ecc79c8"
+  },
+  {
+    "id": "K1_tail_original",
+    "source": "cases/K1/original.png",
+    "source_sha256": "eb1074ab4bab40fc3fa8b520a4203770837c31559927d1df31610b543510d1f4",
+    "box_xywh": [
+      65,
+      380,
+      225,
+      250
+    ],
+    "output": "K1_tail_triptych_2x.png",
+    "panel": 0,
+    "scale": 2,
+    "resampling": "Pillow NEAREST",
+    "seen": true,
+    "viewer": "tools.view_image; dimensions of derivative defined, physical screen zoom not calibrated",
+    "output_sha256": "6c37ae9a6285c48decf165c94c61b875581903890ccccc9ae782d1401fc8355e"
+  },
+  {
+    "id": "K1_tail_mask",
+    "source": "cases/K1/mask.png",
+    "source_sha256": "513253170ad4c4aad25aabb9865df2a798a7ebbe126278e3b9060fd4ea73020c",
+    "box_xywh": [
+      65,
+      380,
+      225,
+      250
+    ],
+    "output": "K1_tail_triptych_2x.png",
+    "panel": 1,
+    "scale": 2,
+    "resampling": "Pillow NEAREST",
+    "seen": true,
+    "viewer": "tools.view_image; dimensions of derivative defined, physical screen zoom not calibrated",
+    "output_sha256": "6c37ae9a6285c48decf165c94c61b875581903890ccccc9ae782d1401fc8355e"
+  },
+  {
+    "id": "K1_tail_render",
+    "source": "cases/K1/render.png",
+    "source_sha256": "b3fe391fae40541c70c0ac32d0c183d31508a26791e1ece2b494be8dea460c24",
+    "box_xywh": [
+      65,
+      380,
+      225,
+      250
+    ],
+    "output": "K1_tail_triptych_2x.png",
+    "panel": 2,
+    "scale": 2,
+    "resampling": "Pillow NEAREST",
+    "seen": true,
+    "viewer": "tools.view_image; dimensions of derivative defined, physical screen zoom not calibrated",
+    "output_sha256": "6c37ae9a6285c48decf165c94c61b875581903890ccccc9ae782d1401fc8355e"
+  },
+  {
+    "id": "K2_face_original",
+    "source": "cases/K2/original.png",
+    "source_sha256": "79defad21b2c7de6dcb193149443c70dba56ed5360801dae57fa9571e3ca060f",
+    "box_xywh": [
+      465,
+      65,
+      260,
+      280
+    ],
+    "output": "K2_face_triptych_2x.png",
+    "panel": 0,
+    "scale": 2,
+    "resampling": "Pillow NEAREST",
+    "seen": true,
+    "viewer": "tools.view_image; dimensions of derivative defined, physical screen zoom not calibrated",
+    "output_sha256": "0ac15922951a9b35048a46322d8094d32d564d32d60669fae97dbcaa61f780b4"
+  },
+  {
+    "id": "K2_face_mask",
+    "source": "cases/K2/mask.png",
+    "source_sha256": "f28afd8ed972a7769d8f64cc4e55591fa81266672d4cedffa4699c646cb62fc6",
+    "box_xywh": [
+      465,
+      65,
+      260,
+      280
+    ],
+    "output": "K2_face_triptych_2x.png",
+    "panel": 1,
+    "scale": 2,
+    "resampling": "Pillow NEAREST",
+    "seen": true,
+    "viewer": "tools.view_image; dimensions of derivative defined, physical screen zoom not calibrated",
+    "output_sha256": "0ac15922951a9b35048a46322d8094d32d564d32d60669fae97dbcaa61f780b4"
+  },
+  {
+    "id": "K2_face_render",
+    "source": "cases/K2/render.png",
+    "source_sha256": "ae4be1880f33b74bfc2349755e5c30c077d53de0817f26404babbbf53871ae4c",
+    "box_xywh": [
+      465,
+      65,
+      260,
+      280
+    ],
+    "output": "K2_face_triptych_2x.png",
+    "panel": 2,
+    "scale": 2,
+    "resampling": "Pillow NEAREST",
+    "seen": true,
+    "viewer": "tools.view_image; dimensions of derivative defined, physical screen zoom not calibrated",
+    "output_sha256": "0ac15922951a9b35048a46322d8094d32d564d32d60669fae97dbcaa61f780b4"
+  },
+  {
+    "id": "K2_hand_staff_original",
+    "source": "cases/K2/original.png",
+    "source_sha256": "79defad21b2c7de6dcb193149443c70dba56ed5360801dae57fa9571e3ca060f",
+    "box_xywh": [
+      735,
+      345,
+      205,
+      340
+    ],
+    "output": "K2_hand_staff_triptych_2x.png",
+    "panel": 0,
+    "scale": 2,
+    "resampling": "Pillow NEAREST",
+    "seen": true,
+    "viewer": "tools.view_image; dimensions of derivative defined, physical screen zoom not calibrated",
+    "output_sha256": "5273ae2f4e2601b00077cbc5ac9fe5910cb2e6e883db2feec7b75e2cc204cf57"
+  },
+  {
+    "id": "K2_hand_staff_mask",
+    "source": "cases/K2/mask.png",
+    "source_sha256": "f28afd8ed972a7769d8f64cc4e55591fa81266672d4cedffa4699c646cb62fc6",
+    "box_xywh": [
+      735,
+      345,
+      205,
+      340
+    ],
+    "output": "K2_hand_staff_triptych_2x.png",
+    "panel": 1,
+    "scale": 2,
+    "resampling": "Pillow NEAREST",
+    "seen": true,
+    "viewer": "tools.view_image; dimensions of derivative defined, physical screen zoom not calibrated",
+    "output_sha256": "5273ae2f4e2601b00077cbc5ac9fe5910cb2e6e883db2feec7b75e2cc204cf57"
+  },
+  {
+    "id": "K2_hand_staff_render",
+    "source": "cases/K2/render.png",
+    "source_sha256": "ae4be1880f33b74bfc2349755e5c30c077d53de0817f26404babbbf53871ae4c",
+    "box_xywh": [
+      735,
+      345,
+      205,
+      340
+    ],
+    "output": "K2_hand_staff_triptych_2x.png",
+    "panel": 2,
+    "scale": 2,
+    "resampling": "Pillow NEAREST",
+    "seen": true,
+    "viewer": "tools.view_image; dimensions of derivative defined, physical screen zoom not calibrated",
+    "output_sha256": "5273ae2f4e2601b00077cbc5ac9fe5910cb2e6e883db2feec7b75e2cc204cf57"
+  },
+  {
+    "id": "K2_freehand_cuff_original",
+    "source": "cases/K2/original.png",
+    "source_sha256": "79defad21b2c7de6dcb193149443c70dba56ed5360801dae57fa9571e3ca060f",
+    "box_xywh": [
+      300,
+      600,
+      170,
+      270
+    ],
+    "output": "K2_freehand_cuff_triptych_2x.png",
+    "panel": 0,
+    "scale": 2,
+    "resampling": "Pillow NEAREST",
+    "seen": true,
+    "viewer": "tools.view_image; dimensions of derivative defined, physical screen zoom not calibrated",
+    "output_sha256": "d405557c09908c6a7f79edfcc12ec0660d6b6f50723c5335129da3c96f3f141c"
+  },
+  {
+    "id": "K2_freehand_cuff_mask",
+    "source": "cases/K2/mask.png",
+    "source_sha256": "f28afd8ed972a7769d8f64cc4e55591fa81266672d4cedffa4699c646cb62fc6",
+    "box_xywh": [
+      300,
+      600,
+      170,
+      270
+    ],
+    "output": "K2_freehand_cuff_triptych_2x.png",
+    "panel": 1,
+    "scale": 2,
+    "resampling": "Pillow NEAREST",
+    "seen": true,
+    "viewer": "tools.view_image; dimensions of derivative defined, physical screen zoom not calibrated",
+    "output_sha256": "d405557c09908c6a7f79edfcc12ec0660d6b6f50723c5335129da3c96f3f141c"
+  },
+  {
+    "id": "K2_freehand_cuff_render",
+    "source": "cases/K2/render.png",
+    "source_sha256": "ae4be1880f33b74bfc2349755e5c30c077d53de0817f26404babbbf53871ae4c",
+    "box_xywh": [
+      300,
+      600,
+      170,
+      270
+    ],
+    "output": "K2_freehand_cuff_triptych_2x.png",
+    "panel": 2,
+    "scale": 2,
+    "resampling": "Pillow NEAREST",
+    "seen": true,
+    "viewer": "tools.view_image; dimensions of derivative defined, physical screen zoom not calibrated",
+    "output_sha256": "d405557c09908c6a7f79edfcc12ec0660d6b6f50723c5335129da3c96f3f141c"
+  },
+  {
+    "id": "K2_ornament_original",
+    "source": "cases/K2/original.png",
+    "source_sha256": "79defad21b2c7de6dcb193149443c70dba56ed5360801dae57fa9571e3ca060f",
+    "box_xywh": [
+      365,
+      900,
+      415,
+      130
+    ],
+    "output": "K2_ornament_triptych_2x.png",
+    "panel": 0,
+    "scale": 2,
+    "resampling": "Pillow NEAREST",
+    "seen": true,
+    "viewer": "tools.view_image; dimensions of derivative defined, physical screen zoom not calibrated",
+    "output_sha256": "86d27de5a45701c9d97cf838f77b0ced662227242ac8177f9080ba5a766948d0"
+  },
+  {
+    "id": "K2_ornament_mask",
+    "source": "cases/K2/mask.png",
+    "source_sha256": "f28afd8ed972a7769d8f64cc4e55591fa81266672d4cedffa4699c646cb62fc6",
+    "box_xywh": [
+      365,
+      900,
+      415,
+      130
+    ],
+    "output": "K2_ornament_triptych_2x.png",
+    "panel": 1,
+    "scale": 2,
+    "resampling": "Pillow NEAREST",
+    "seen": true,
+    "viewer": "tools.view_image; dimensions of derivative defined, physical screen zoom not calibrated",
+    "output_sha256": "86d27de5a45701c9d97cf838f77b0ced662227242ac8177f9080ba5a766948d0"
+  },
+  {
+    "id": "K2_ornament_render",
+    "source": "cases/K2/render.png",
+    "source_sha256": "ae4be1880f33b74bfc2349755e5c30c077d53de0817f26404babbbf53871ae4c",
+    "box_xywh": [
+      365,
+      900,
+      415,
+      130
+    ],
+    "output": "K2_ornament_triptych_2x.png",
+    "panel": 2,
+    "scale": 2,
+    "resampling": "Pillow NEAREST",
+    "seen": true,
+    "viewer": "tools.view_image; dimensions of derivative defined, physical screen zoom not calibrated",
+    "output_sha256": "86d27de5a45701c9d97cf838f77b0ced662227242ac8177f9080ba5a766948d0"
+  },
+  {
+    "id": "K2_staff_top_original",
+    "source": "cases/K2/original.png",
+    "source_sha256": "79defad21b2c7de6dcb193149443c70dba56ed5360801dae57fa9571e3ca060f",
+    "box_xywh": [
+      820,
+      0,
+      215,
+      345
+    ],
+    "output": "K2_staff_top_triptych_2x.png",
+    "panel": 0,
+    "scale": 2,
+    "resampling": "Pillow NEAREST",
+    "seen": true,
+    "viewer": "tools.view_image; dimensions of derivative defined, physical screen zoom not calibrated",
+    "output_sha256": "81eb30a8c7b6b6efba0468c4205e6a0555d40143369cbc56f579bd1185cf9fa1"
+  },
+  {
+    "id": "K2_staff_top_mask",
+    "source": "cases/K2/mask.png",
+    "source_sha256": "f28afd8ed972a7769d8f64cc4e55591fa81266672d4cedffa4699c646cb62fc6",
+    "box_xywh": [
+      820,
+      0,
+      215,
+      345
+    ],
+    "output": "K2_staff_top_triptych_2x.png",
+    "panel": 1,
+    "scale": 2,
+    "resampling": "Pillow NEAREST",
+    "seen": true,
+    "viewer": "tools.view_image; dimensions of derivative defined, physical screen zoom not calibrated",
+    "output_sha256": "81eb30a8c7b6b6efba0468c4205e6a0555d40143369cbc56f579bd1185cf9fa1"
+  },
+  {
+    "id": "K2_staff_top_render",
+    "source": "cases/K2/render.png",
+    "source_sha256": "ae4be1880f33b74bfc2349755e5c30c077d53de0817f26404babbbf53871ae4c",
+    "box_xywh": [
+      820,
+      0,
+      215,
+      345
+    ],
+    "output": "K2_staff_top_triptych_2x.png",
+    "panel": 2,
+    "scale": 2,
+    "resampling": "Pillow NEAREST",
+    "seen": true,
+    "viewer": "tools.view_image; dimensions of derivative defined, physical screen zoom not calibrated",
+    "output_sha256": "81eb30a8c7b6b6efba0468c4205e6a0555d40143369cbc56f579bd1185cf9fa1"
+  },
+  {
+    "id": "K2_feet_original",
+    "source": "cases/K2/original.png",
+    "source_sha256": "79defad21b2c7de6dcb193149443c70dba56ed5360801dae57fa9571e3ca060f",
+    "box_xywh": [
+      325,
+      1040,
+      510,
+      214
+    ],
+    "output": "K2_feet_triptych_2x.png",
+    "panel": 0,
+    "scale": 2,
+    "resampling": "Pillow NEAREST",
+    "seen": true,
+    "viewer": "tools.view_image; dimensions of derivative defined, physical screen zoom not calibrated",
+    "output_sha256": "efe04f57877881f225a36b422b65d379d86fb9edb7cdce7a68990fc141a4d62e"
+  },
+  {
+    "id": "K2_feet_mask",
+    "source": "cases/K2/mask.png",
+    "source_sha256": "f28afd8ed972a7769d8f64cc4e55591fa81266672d4cedffa4699c646cb62fc6",
+    "box_xywh": [
+      325,
+      1040,
+      510,
+      214
+    ],
+    "output": "K2_feet_triptych_2x.png",
+    "panel": 1,
+    "scale": 2,
+    "resampling": "Pillow NEAREST",
+    "seen": true,
+    "viewer": "tools.view_image; dimensions of derivative defined, physical screen zoom not calibrated",
+    "output_sha256": "efe04f57877881f225a36b422b65d379d86fb9edb7cdce7a68990fc141a4d62e"
+  },
+  {
+    "id": "K2_feet_render",
+    "source": "cases/K2/render.png",
+    "source_sha256": "ae4be1880f33b74bfc2349755e5c30c077d53de0817f26404babbbf53871ae4c",
+    "box_xywh": [
+      325,
+      1040,
+      510,
+      214
+    ],
+    "output": "K2_feet_triptych_2x.png",
+    "panel": 2,
+    "scale": 2,
+    "resampling": "Pillow NEAREST",
+    "seen": true,
+    "viewer": "tools.view_image; dimensions of derivative defined, physical screen zoom not calibrated",
+    "output_sha256": "efe04f57877881f225a36b422b65d379d86fb9edb7cdce7a68990fc141a4d62e"
+  },
+  {
+    "id": "K1_pupil_original",
+    "source": "cases/K1/original.png",
+    "source_sha256": "eb1074ab4bab40fc3fa8b520a4203770837c31559927d1df31610b543510d1f4",
+    "box_xywh": [
+      870,
+      195,
+      70,
+      65
+    ],
+    "output": "K1_pupil_triptych_4x.png",
+    "panel": 0,
+    "scale": 4,
+    "resampling": "Pillow NEAREST",
+    "seen": true,
+    "viewer": "tools.view_image; dimensions of derivative defined, physical screen zoom not calibrated",
+    "output_sha256": "f3bddf8a6936eff681766c6567c1f7a6ac2cef0a8fa78d36d97d1493ef8bba9a"
+  },
+  {
+    "id": "K1_pupil_mask",
+    "source": "cases/K1/mask.png",
+    "source_sha256": "513253170ad4c4aad25aabb9865df2a798a7ebbe126278e3b9060fd4ea73020c",
+    "box_xywh": [
+      870,
+      195,
+      70,
+      65
+    ],
+    "output": "K1_pupil_triptych_4x.png",
+    "panel": 1,
+    "scale": 4,
+    "resampling": "Pillow NEAREST",
+    "seen": true,
+    "viewer": "tools.view_image; dimensions of derivative defined, physical screen zoom not calibrated",
+    "output_sha256": "f3bddf8a6936eff681766c6567c1f7a6ac2cef0a8fa78d36d97d1493ef8bba9a"
+  },
+  {
+    "id": "K1_pupil_render",
+    "source": "cases/K1/render.png",
+    "source_sha256": "b3fe391fae40541c70c0ac32d0c183d31508a26791e1ece2b494be8dea460c24",
+    "box_xywh": [
+      870,
+      195,
+      70,
+      65
+    ],
+    "output": "K1_pupil_triptych_4x.png",
+    "panel": 2,
+    "scale": 4,
+    "resampling": "Pillow NEAREST",
+    "seen": true,
+    "viewer": "tools.view_image; dimensions of derivative defined, physical screen zoom not calibrated",
+    "output_sha256": "f3bddf8a6936eff681766c6567c1f7a6ac2cef0a8fa78d36d97d1493ef8bba9a"
+  },
+  {
+    "id": "K1_original_native",
+    "source": "cases/K1/original.png",
+    "source_sha256": "eb1074ab4bab40fc3fa8b520a4203770837c31559927d1df31610b543510d1f4",
+    "box_xywh": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "scale": 1,
+    "resampling": "none; source passed directly to view_image",
+    "seen": true,
+    "viewer": "tools.view_image; physical screen zoom not calibrated",
+    "output_sha256": null
+  },
+  {
+    "id": "K2_original_native",
+    "source": "cases/K2/original.png",
+    "source_sha256": "79defad21b2c7de6dcb193149443c70dba56ed5360801dae57fa9571e3ca060f",
+    "box_xywh": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "scale": 1,
+    "resampling": "none; source passed directly to view_image",
+    "seen": true,
+    "viewer": "tools.view_image; physical screen zoom not calibrated",
+    "output_sha256": null
+  },
+  {
+    "id": "K2_brooch_original",
+    "source": "cases/K2/original.png",
+    "source_sha256": "79defad21b2c7de6dcb193149443c70dba56ed5360801dae57fa9571e3ca060f",
+    "box_xywh": [
+      480,
+      330,
+      110,
+      115
+    ],
+    "output": "K2_brooch_triptych_2x.png",
+    "panel": 0,
+    "scale": 2,
+    "resampling": "Pillow NEAREST",
+    "seen": true,
+    "viewer": "tools.view_image; physical screen zoom not calibrated",
+    "output_sha256": "d5df5e1d9644cdcb8acbe4522d4814bda1655ecd18d897f4a354d44abe471ee7"
+  },
+  {
+    "id": "K2_brooch_mask",
+    "source": "cases/K2/mask.png",
+    "source_sha256": "f28afd8ed972a7769d8f64cc4e55591fa81266672d4cedffa4699c646cb62fc6",
+    "box_xywh": [
+      480,
+      330,
+      110,
+      115
+    ],
+    "output": "K2_brooch_triptych_2x.png",
+    "panel": 1,
+    "scale": 2,
+    "resampling": "Pillow NEAREST",
+    "seen": true,
+    "viewer": "tools.view_image; physical screen zoom not calibrated",
+    "output_sha256": "d5df5e1d9644cdcb8acbe4522d4814bda1655ecd18d897f4a354d44abe471ee7"
+  },
+  {
+    "id": "K2_brooch_render",
+    "source": "cases/K2/render.png",
+    "source_sha256": "ae4be1880f33b74bfc2349755e5c30c077d53de0817f26404babbbf53871ae4c",
+    "box_xywh": [
+      480,
+      330,
+      110,
+      115
+    ],
+    "output": "K2_brooch_triptych_2x.png",
+    "panel": 2,
+    "scale": 2,
+    "resampling": "Pillow NEAREST",
+    "seen": true,
+    "viewer": "tools.view_image; physical screen zoom not calibrated",
+    "output_sha256": "d5df5e1d9644cdcb8acbe4522d4814bda1655ecd18d897f4a354d44abe471ee7"
+  },
+  {
+    "id": "K2_emblem_original",
+    "source": "cases/K2/original.png",
+    "source_sha256": "79defad21b2c7de6dcb193149443c70dba56ed5360801dae57fa9571e3ca060f",
+    "box_xywh": [
+      525,
+      685,
+      180,
+      210
+    ],
+    "output": "K2_emblem_triptych_2x.png",
+    "panel": 0,
+    "scale": 2,
+    "resampling": "Pillow NEAREST",
+    "seen": true,
+    "viewer": "tools.view_image; physical screen zoom not calibrated",
+    "output_sha256": "4a070131bb3b5814d6aeaf7209929d7b2201d85b62888ad0dbabe6d80579db22"
+  },
+  {
+    "id": "K2_emblem_mask",
+    "source": "cases/K2/mask.png",
+    "source_sha256": "f28afd8ed972a7769d8f64cc4e55591fa81266672d4cedffa4699c646cb62fc6",
+    "box_xywh": [
+      525,
+      685,
+      180,
+      210
+    ],
+    "output": "K2_emblem_triptych_2x.png",
+    "panel": 1,
+    "scale": 2,
+    "resampling": "Pillow NEAREST",
+    "seen": true,
+    "viewer": "tools.view_image; physical screen zoom not calibrated",
+    "output_sha256": "4a070131bb3b5814d6aeaf7209929d7b2201d85b62888ad0dbabe6d80579db22"
+  },
+  {
+    "id": "K2_emblem_render",
+    "source": "cases/K2/render.png",
+    "source_sha256": "ae4be1880f33b74bfc2349755e5c30c077d53de0817f26404babbbf53871ae4c",
+    "box_xywh": [
+      525,
+      685,
+      180,
+      210
+    ],
+    "output": "K2_emblem_triptych_2x.png",
+    "panel": 2,
+    "scale": 2,
+    "resampling": "Pillow NEAREST",
+    "seen": true,
+    "viewer": "tools.view_image; physical screen zoom not calibrated",
+    "output_sha256": "4a070131bb3b5814d6aeaf7209929d7b2201d85b62888ad0dbabe6d80579db22"
+  }
+]

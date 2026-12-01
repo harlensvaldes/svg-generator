@@ -1,0 +1,69 @@
+{
+  "global_scale": 0.5,
+  "global_resampling": "NEAREST",
+  "crops": [
+    {
+      "file": "face-comparison-2x.png",
+      "source_order": [
+        "original",
+        "mask_real",
+        "svg_render"
+      ],
+      "box_xywh": [
+        390,
+        290,
+        460,
+        270
+      ],
+      "scale": 2,
+      "resampling": "NEAREST",
+      "source_hashes": {
+        "output\\validation\\TS-DB-INTEGRATED-PRODUCTION-TEST-001\\P01\\candidate-01-original.png": "43b2e7d1b08d8d690433c450b40c2b9d6a411dbf52cfb4622759e02025860f0a",
+        "output\\validation\\TS-DB-INTEGRATED-PRODUCTION-TEST-001\\P01\\candidate-01-diagnostic\\mask-real.png": "0494b51939e8c9a75385eeb5811149989d9b40a7ee2c62ce1bdee3c12931b3d8",
+        "output\\validation\\TS-DB-INTEGRATED-PRODUCTION-TEST-001\\P01\\candidate-01-diagnostic\\svg-render-playwright-exact.png": "083a899a1c581107b1e2056959e19a46d44602af336ce2a5763dd02b2880f5c3"
+      }
+    },
+    {
+      "file": "tail-glove-comparison-2x.png",
+      "source_order": [
+        "original",
+        "mask_real",
+        "svg_render"
+      ],
+      "box_xywh": [
+        80,
+        735,
+        380,
+        335
+      ],
+      "scale": 2,
+      "resampling": "NEAREST",
+      "source_hashes": {
+        "output\\validation\\TS-DB-INTEGRATED-PRODUCTION-TEST-001\\P01\\candidate-01-original.png": "43b2e7d1b08d8d690433c450b40c2b9d6a411dbf52cfb4622759e02025860f0a",
+        "output\\validation\\TS-DB-INTEGRATED-PRODUCTION-TEST-001\\P01\\candidate-01-diagnostic\\mask-real.png": "0494b51939e8c9a75385eeb5811149989d9b40a7ee2c62ce1bdee3c12931b3d8",
+        "output\\validation\\TS-DB-INTEGRATED-PRODUCTION-TEST-001\\P01\\candidate-01-diagnostic\\svg-render-playwright-exact.png": "083a899a1c581107b1e2056959e19a46d44602af336ce2a5763dd02b2880f5c3"
+      }
+    },
+    {
+      "file": "raised-glove-comparison-2x.png",
+      "source_order": [
+        "original",
+        "mask_real",
+        "svg_render"
+      ],
+      "box_xywh": [
+        810,
+        500,
+        240,
+        310
+      ],
+      "scale": 2,
+      "resampling": "NEAREST",
+      "source_hashes": {
+        "output\\validation\\TS-DB-INTEGRATED-PRODUCTION-TEST-001\\P01\\candidate-01-original.png": "43b2e7d1b08d8d690433c450b40c2b9d6a411dbf52cfb4622759e02025860f0a",
+        "output\\validation\\TS-DB-INTEGRATED-PRODUCTION-TEST-001\\P01\\candidate-01-diagnostic\\mask-real.png": "0494b51939e8c9a75385eeb5811149989d9b40a7ee2c62ce1bdee3c12931b3d8",
+        "output\\validation\\TS-DB-INTEGRATED-PRODUCTION-TEST-001\\P01\\candidate-01-diagnostic\\svg-render-playwright-exact.png": "083a899a1c581107b1e2056959e19a46d44602af336ce2a5763dd02b2880f5c3"
+      }
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "campaign_id": "TS-DB-INTEGRATED-PRODUCTION-TEST-001",
+  "task_id": "P02",
+  "request": "Dib?jame un caballero medieval a caballo en pose heroica, variante avanzada.",
+  "subject": "Caballero medieval a caballo en pose heroica",
+  "variant": "advanced",
+  "format_requested": null,
+  "format_resolved": "1:1",
+  "native_numeric_capabilities": "DESCONOCIDAS",
+  "format_obtained": "1:1",
+  "dimensions": [
+    1254,
+    1254
+  ],
+  "format_delivered": "1:1",
+  "framing": "complete knight, horse and sword",
+  "selected_review_candidate": "candidate-03-original.png",
+  "preview": "candidate-03-original-900.png",
+  "diagnostic_svg": "candidate-03-strokes.svg",
+  "diagnostic_render": "candidate-03-render.png",
+  "report": "report.md",
+  "graphic_conformity": "NO CONFORME",
+  "functional_original": "APTO CON OBSERVACIONES",
+  "functional_extraction": "APTO CON OBSERVACIONES",
+  "S_scope": "Actual engine mask and rendered SVG examined globally at 900px and selected critical regions; deterministic repeat C03 matched. Small rivet centers can close.",
+  "C": "NO VERIFICADO / NO EJECUTADO",
+  "A": "NO VERIFICADO / NO EJECUTADO",
+  "recommendation": "SOLICITAR DECISI?N HUMANA",
+  "blocking_issue": "Binding exact RGB #FF00FF/#FFFFFF contract not met after two authorized corrections. No significant static functional harm demonstrated from color mismatch.",
+  "notes": [
+    "Complete framing; vertical margins narrow but no clipping observed.",
+    "Helmet vents corrected; small remaches lose centers in extraction.",
+    "No conforming delivery or Owner acceptance claimed."
+  ],
+  "consumption": {
+    "initial": 1,
+    "corrections": 2,
+    "total_image_calls": 3,
+    "generation_errors": 0,
+    "provider_blocks": 0,
+    "remaining_P02_corrections": 0
+  },
+  "candidates": [
+    {
+      "id": "candidate-01",
+      "original": "candidate-01-original.png",
+      "original_sha256": "600eabdeea5c886985a3baf4731afc85ae77a12ad106c69d0017b2b933b4f5cf",
+      "format": "1:1",
+      "width": 1254,
+      "height": 1254,
+      "variant": "advanced",
+      "graphic_conformity": "NO CONFORME",
+      "static_original": "APTO CON OBSERVACIONES",
+      "static_extraction": "APTO CON OBSERVACIONES",
+      "delivery_recommendation": "CORREGIR",
+      "delivery_as_conforming": false,
+      "engine_elapsed_ms": 1590.453,
+      "path_count_diagnostic_only": 646,
+      "observations": [
+        "Exact magenta and flat exact white not achieved.",
+        "Solid helmet vents corrected in C02."
+      ]
+    },
+    {
+      "id": "candidate-02",
+      "original": "candidate-02-original.png",
+      "original_sha256": "7329208958a789f376bcb8203f05e708de150be22ed174b6bc0def03b39c7f68",
+      "format": "1:1",
+      "width": 1254,
+      "height": 1254,
+      "variant": "advanced",
+      "graphic_conformity": "NO CONFORME",
+      "static_original": "APTO CON OBSERVACIONES",
+      "static_extraction": "APTO CON OBSERVACIONES",
+      "delivery_recommendation": "CORREGIR",
+      "delivery_as_conforming": false,
+      "engine_elapsed_ms": 1651.846,
+      "path_count_diagnostic_only": 623,
+      "observations": [
+        "Exact magenta and flat exact white not achieved.",
+        "Helmet vents hollow."
+      ]
+    },
+    {
+      "id": "candidate-03",
+      "original": "candidate-03-original.png",
+      "original_sha256": "ea2b4336318778aeea44d385b9639599ad2b3055bea688d2e4186f5aea0455cb",
+      "format": "1:1",
+      "width": 1254,
+      "height": 1254,
+      "variant": "advanced",
+      "graphic_conformity": "NO CONFORME",
+      "static_original": "APTO CON OBSERVACIONES",
+      "static_extraction": "APTO CON OBSERVACIONES",
+      "delivery_recommendation": "SOLICITAR DECISI?N HUMANA",
+      "delivery_as_conforming": false,
+      "engine_elapsed_ms": 1722.503,
+      "path_count_diagnostic_only": 649,
+      "observations": [
+        "Exact magenta and flat exact white not achieved.",
+        "Helmet vents hollow."
+      ]
+    }
+  ],
+  "completed_utc": "2026-12-01T15:22:37.389426+00:00"
+}

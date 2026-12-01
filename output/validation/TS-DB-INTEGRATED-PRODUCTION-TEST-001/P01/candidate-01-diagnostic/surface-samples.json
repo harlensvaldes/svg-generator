@@ -1,0 +1,107 @@
+{
+  "connectivity": 4,
+  "render_ink_diagnostic_threshold": "R<128 for black render only; not a conformance color tolerance",
+  "samples": {
+    "mask": {
+      "pupil_left": {
+        "xy": [
+          530,
+          405
+        ],
+        "background_connected": false,
+        "on_ink": false
+      },
+      "pupil_right": {
+        "xy": [
+          718,
+          405
+        ],
+        "background_connected": false,
+        "on_ink": false
+      },
+      "nose": {
+        "xy": [
+          627,
+          460
+        ],
+        "background_connected": false,
+        "on_ink": false
+      },
+      "chest_panel": {
+        "xy": [
+          627,
+          780
+        ],
+        "background_connected": false,
+        "on_ink": false
+      },
+      "glove_raised": {
+        "xy": [
+          970,
+          590
+        ],
+        "background_connected": false,
+        "on_ink": false
+      },
+      "tail": {
+        "xy": [
+          117,
+          900
+        ],
+        "background_connected": false,
+        "on_ink": false
+      }
+    },
+    "render": {
+      "pupil_left": {
+        "xy": [
+          530,
+          405
+        ],
+        "background_connected": false,
+        "on_ink": false
+      },
+      "pupil_right": {
+        "xy": [
+          718,
+          405
+        ],
+        "background_connected": false,
+        "on_ink": false
+      },
+      "nose": {
+        "xy": [
+          627,
+          460
+        ],
+        "background_connected": false,
+        "on_ink": false
+      },
+      "chest_panel": {
+        "xy": [
+          627,
+          780
+        ],
+        "background_connected": false,
+        "on_ink": false
+      },
+      "glove_raised": {
+        "xy": [
+          970,
+          590
+        ],
+        "background_connected": false,
+        "on_ink": false
+      },
+      "tail": {
+        "xy": [
+          117,
+          900
+        ],
+        "background_connected": false,
+        "on_ink": false
+      }
+    }
+  },
+  "limitations": "Point samples support specified cavities only; not exhaustive region segmentation and not colorist verification"
+}

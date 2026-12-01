@@ -10,7 +10,6 @@ import hashlib
 import io
 import json
 from pathlib import Path
-import re
 import tempfile
 import zipfile
 
@@ -143,11 +142,12 @@ def barrier_checks(page, expected_source, folder):
     page.locator('#editor-redo').click()
     assert len(snapshot(page)['record']['state']['barriers']) == 1
     assert snapshot(page)['proposal'] is None
-    with page.expect_response(lambda response: '/api/flat-color/analyze' in response.url, timeout=120000) as analyzed:
+    with page.expect_response(lambda response: '/api/flat-color/analyze' in response.url, timeout=120000) as analyzed, \
+         page.expect_response(lambda response: '/api/flat-color/render' in response.url, timeout=120000) as rendered:
         page.locator('[data-fc="analyze"]').click()
     assert analyzed.value.ok, analyzed.value.text()
+    assert rendered.value.ok, rendered.value.text()
     expect(page.locator('[data-fc="count"]')).to_contain_text('de 3 regiones')
-    confirm_regions(page)
     assert source_hash(page) == expected_source
     assert image_hash(page, '#view-mask') == original_mask
     barrier_path = folder / 'barrier.trazo'
@@ -247,37 +247,6 @@ def ensure_inspector(page):
     expect(panel).to_be_visible()
 
 
-def confirm_regions(page):
-    automatic = page.locator('[data-fc="confirm-auto"]')
-    if automatic.is_enabled():
-        automatic.click()
-    state = snapshot(page)
-    pending = [d for d in state['record']['state']['decisions'].values()
-               if d['status'] not in ('confirmed', 'locked')]
-    assignments = {a['region_id']: a for a in state['proposal']['assignments']}
-    for decision in pending:
-        name = re.compile(r'^' + re.escape(decision['region_id'][1:]) + r' · ')
-        row = page.locator('.flat-color-region').filter(has_text=name)
-        if not row.is_visible():
-            tiny = page.locator('[data-fc="tiny"]')
-            if tiny.get_attribute('open') is None:
-                tiny.locator('summary').click()
-        row.click()
-        candidates = assignments[decision['region_id']].get('candidates', [])
-        candidate = candidates[0] if candidates else None
-        color = decision.get('color') or (candidate.get('color') if isinstance(candidate, dict)
-                                          else candidate[0] if candidate else None)
-        if color:
-            page.locator('[data-fc="manual"]').fill(color)
-            page.locator('[data-fc="confirm"]').click()
-        else:
-            page.locator('[data-fc="lock"]').click()
-    expect(page.locator('[data-fc="count"]')).to_contain_text('0 de ')
-    ensure_inspector(page)
-    expect(page.locator('[data-fc="apply"]')).to_be_enabled()
-    return len(pending)
-
-
 def check_download(download, target):
     assert download.failure() is None
     download.save_as(target)
@@ -335,18 +304,23 @@ def run_case(browser, source, reference, name, width, theme, folder, generate, e
         page.locator('[data-fc="reference-file"]').set_input_files(str(reference))
         expect(page.locator('[data-fc="analyze"]')).to_be_enabled(timeout=30000)
         with page.expect_response(lambda response: '/api/flat-color/analyze' in response.url,
-                                  timeout=120000) as analyzed:
+                                  timeout=120000) as analyzed, \
+             page.expect_response(lambda response: '/api/flat-color/render' in response.url,
+                                  timeout=120000) as rendered:
             page.locator('[data-fc="analyze"]').click()
         response = analyzed.value
         responses.append({'kind': 'analyze', 'status': response.status})
         assert response.ok, response.text()
-        expect(page.locator('[data-fc="count"]')).to_contain_text('regiones por revisar', timeout=30000)
+        render_response = rendered.value
+        responses.append({'kind': 'render', 'status': render_response.status})
+        assert render_response.ok, render_response.text()
+        expect(page.locator('[data-fc="count"]')).to_contain_text('regiones con señales de baja confianza', timeout=30000)
         proposal = snapshot(page)['proposal']
         assert proposal and len(proposal['regions']) >= 2
         assert page.locator('.flat-color-reviewer').is_visible()
         for view in ('sketch', 'reference', 'overlay', 'proposal'):
             page.locator('[data-fc="view"]').select_option(view)
-        manual_count = confirm_regions(page)
+        low_confidence_count = sum(a['status'] == 'review' for a in proposal['assignments'])
         page.screenshot(path=str(case_dir / 'review.png'), full_page=True)
         with page.expect_download(timeout=120000) as exported:
             page.locator('[data-fc="export"]').click()
@@ -357,15 +331,8 @@ def run_case(browser, source, reference, name, width, theme, folder, generate, e
             assert any(n.endswith('.png') for n in names)
             assert any(n.endswith('.json') for n in names)
         original_hash = hashlib.sha256(source.read_bytes()).hexdigest()
-        assert source_hash(page) == original_hash
         assert original_view_hash(page) == original_hash
-        with page.expect_response(lambda response: '/api/flat-color/render' in response.url,
-                                  timeout=120000) as rendered:
-            page.locator('[data-fc="apply"]').click()
-        response = rendered.value
-        responses.append({'kind': 'render', 'status': response.status})
-        assert response.ok, response.text()
-        result = response.json()
+        result = render_response.json()
         assert result['report']['protected_pixels_changed'] == 0
         assert result['report']['outside_allowed_pixels_changed'] == 0
         expect(page.locator('#editor-pending')).to_contain_text('Color aplicado', timeout=30000)
@@ -415,7 +382,7 @@ def run_case(browser, source, reference, name, width, theme, folder, generate, e
         page.locator('button[data-editor-mode="color"]').click()
         ensure_inspector(page)
         page.locator('[data-fc="open"]').click()
-        expect(page.locator('[data-fc="count"]')).to_contain_text('0 de ')
+        expect(page.locator('[data-fc="count"]')).to_contain_text(f'{low_confidence_count} de ')
         page.screenshot(path=str(case_dir / 'reopened.png'), full_page=True)
         if generate:
             page.locator('[data-fc="close"]').click()
@@ -468,7 +435,7 @@ def run_case(browser, source, reference, name, width, theme, folder, generate, e
             extended_checks(page, source, reference, project, applied_hash, original_hash, case_dir)
         assert not errors, errors
         return {'case': label, 'passed': True, 'regions': len(proposal['regions']),
-                'manual_reviews': manual_count, 'responses': responses, 'request_failures': requests,
+                'low_confidence_regions': low_confidence_count, 'responses': responses, 'request_failures': requests,
                 'page_errors': errors, 'generated': generate, 'extended': extended, 'barriers': barriers,
                 'interactions': interactions}
     except Exception:

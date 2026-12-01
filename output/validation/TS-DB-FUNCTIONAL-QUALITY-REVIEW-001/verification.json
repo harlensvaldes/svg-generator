@@ -1,0 +1,465 @@
+{
+  "date_client": "2026-12-01",
+  "status": "CHECKS_COMPLETED; no new product approvals",
+  "scope": {
+    "existing_images": 22,
+    "existing_SVG": 22,
+    "new_generative_calls": 0,
+    "new_extractions": 0,
+    "new_segmentations": 0,
+    "E2E_coloring_executed": false,
+    "VideoScribe_executed": false,
+    "historical_verdicts_changed": false,
+    "new_acceptance_verdicts": 0
+  },
+  "history": {
+    "complete_evaluation_objects_equal": true,
+    "historical_FAIL_images": 20,
+    "historical_PASS_controls": [
+      "FP-06",
+      "FP-12"
+    ],
+    "A_B_FAIL_reports_covered": 75,
+    "historical_reason_records": 43,
+    "physical_events_after_duplicate_link": 42,
+    "pilot_manifest_members_verified": 973,
+    "pilot_conclusion_preserved": "INCONCLUSO"
+  },
+  "protected_state": {
+    "before_files": 8965,
+    "changed_or_missing": [],
+    "HEAD_equal": true,
+    "new_paths_outside_review_not_in_before": [],
+    "note": "Additions are reported separately; no previous file removed or rewritten. Own ZIP sidecars may appear here on a repeated packaging run."
+  },
+  "source_files": [
+    {
+      "id": "FP-01",
+      "original_sha256": "eb1074ab4bab40fc3fa8b520a4203770837c31559927d1df31610b543510d1f4",
+      "svg_sha256": "8ea6b285ec05a2b6f327211f3f2fd0d2fec57a254257781da29cb358a8d088aa",
+      "preview_sha256": "b3fe391fae40541c70c0ac32d0c183d31508a26791e1ece2b494be8dea460c24",
+      "original_mode": "RGB",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "exact_magenta_pixels": 0,
+      "svg_XML_parses": true,
+      "svg_paths": 612,
+      "all_paths_fill_none": true
+    },
+    {
+      "id": "FP-02",
+      "original_sha256": "05f1af7d504ce4f36423054cda2fb856d0ba2aaff0c20bf89f4e68cfecbc172a",
+      "svg_sha256": "786ff3b14c3ea4a77fbf344d7411ca572fe37a71fb305982218cc896fa6b5daa",
+      "preview_sha256": "b7dae2e6edf42fb5170591bc4623f97b938bbf1e8e1516aa0b8c48e02c5f3198",
+      "original_mode": "RGB",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "exact_magenta_pixels": 7,
+      "svg_XML_parses": true,
+      "svg_paths": 734,
+      "all_paths_fill_none": true
+    },
+    {
+      "id": "FP-03",
+      "original_sha256": "bccecd345df5ba3a4af5e80f2f5fb4600e93743c224cd7f13f8ade4ac83be9b1",
+      "svg_sha256": "1671e1e703534516b1af5fac588c009a309659b9d67c31f9f265a8f75b2a333f",
+      "preview_sha256": "8e827db0ac36f537cb0fbeb269702834dc2ea169c6789213c40673a3fc6e1720",
+      "original_mode": "RGB",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "exact_magenta_pixels": 0,
+      "svg_XML_parses": true,
+      "svg_paths": 807,
+      "all_paths_fill_none": true
+    },
+    {
+      "id": "FP-04",
+      "original_sha256": "8e6f83b1c39a682c449705ea08630a54f5cd864975cd0e4ebb00c7b7ba5368ca",
+      "svg_sha256": "5f04632c1ebecc6abf8ac887b394e1b44b338ab86e1d84858429483db8480de6",
+      "preview_sha256": "47ab5e6e311f1e7aa3704d45acb91951bd505a85af377b187d1561bf2da3a8ae",
+      "original_mode": "RGB",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "exact_magenta_pixels": 0,
+      "svg_XML_parses": true,
+      "svg_paths": 749,
+      "all_paths_fill_none": true
+    },
+    {
+      "id": "FP-05",
+      "original_sha256": "836176a14feab6a35f68e5d704f28180d46ed5809d78e609dad35fe7fc4f4e13",
+      "svg_sha256": "4259f6f3da8bfa9a4fd5ef281a6404d8e85e06a1359430adb57fc02b278d96d3",
+      "preview_sha256": "ad047c23a68ee946aa984c880702f67b9d9abc5be7b6b765f0aab852766f5467",
+      "original_mode": "RGB",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "exact_magenta_pixels": 8,
+      "svg_XML_parses": true,
+      "svg_paths": 102,
+      "all_paths_fill_none": true
+    },
+    {
+      "id": "FP-06",
+      "original_sha256": "4f0dc43ef079ead5191d1af31e1a1420a90d62b2eb4ae069aa5269461c3564e4",
+      "svg_sha256": "3fec6ac4fb91804a3703ca7b6e75fe4b4ce6dcfefa05ac938222fcb5d8c57f9f",
+      "preview_sha256": "8b48da853b385dd086351b3455cabbdf08b47a310236692ded93f511e99f69d0",
+      "original_mode": "RGB",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "exact_magenta_pixels": 0,
+      "svg_XML_parses": true,
+      "svg_paths": 85,
+      "all_paths_fill_none": true
+    },
+    {
+      "id": "FP-07",
+      "original_sha256": "b47dd201834ef90597a53d9b7c43b01b0671f21a04adb908e9ba35d3ade72f14",
+      "svg_sha256": "21933f219961e14997b0750c8928b9149a511dfaa3d6eded79efbeaf0fabef06",
+      "preview_sha256": "e7dd9690495b7478a0be198eaefc0e146bf95f77ef654f681dcc996afed20086",
+      "original_mode": "RGB",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "exact_magenta_pixels": 0,
+      "svg_XML_parses": true,
+      "svg_paths": 165,
+      "all_paths_fill_none": true
+    },
+    {
+      "id": "FP-08",
+      "original_sha256": "8fa101adbda63b38759bb7af443ada495eea74c88113d77df16d50aadb44a936",
+      "svg_sha256": "79643520463ec9f3153a41aafb823237d3a40d5e43cd19fbb35146041726a426",
+      "preview_sha256": "a2fce7db419cbd1d1d1f3afd91fb268658f53e98436ed109cd0299f2995f2c2e",
+      "original_mode": "RGB",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "exact_magenta_pixels": 0,
+      "svg_XML_parses": true,
+      "svg_paths": 114,
+      "all_paths_fill_none": true
+    },
+    {
+      "id": "FP-09",
+      "original_sha256": "6e876138f05daedf52013b4cbf5d0a7862d661a11056f4be76244b8b6c78cb30",
+      "svg_sha256": "c849e2c7915e92ca2b3b6be5dcf03589c2f4bf421929b02c2261824851b12ad2",
+      "preview_sha256": "8f97efacce06605358330c143ffb510e25bb163e4bbb2602cc4a56b0c2163539",
+      "original_mode": "RGB",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "exact_magenta_pixels": 0,
+      "svg_XML_parses": true,
+      "svg_paths": 658,
+      "all_paths_fill_none": true
+    },
+    {
+      "id": "FP-10",
+      "original_sha256": "4e8007278080a5a708cc886ceaf8504d61f6800123860b4b5a7814affb88c16e",
+      "svg_sha256": "188f54ba7573d9ed25178b7060e82382e2760b70cdb0124d36431aac843eee0b",
+      "preview_sha256": "13428574f25fa00602e1666ddd76a162531e31202fefe19f7ac639e708c49c57",
+      "original_mode": "RGB",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "exact_magenta_pixels": 0,
+      "svg_XML_parses": true,
+      "svg_paths": 687,
+      "all_paths_fill_none": true
+    },
+    {
+      "id": "FP-11",
+      "original_sha256": "081657c87c4ab9eb7b522e40440f549573fe40cfd138f10511687e000e82bc4b",
+      "svg_sha256": "47207f9e19d39457b0d9981b531718f8869dd57f687f58509917aee375b28701",
+      "preview_sha256": "ac38e1de794d77c71627a33c087d17d7be81bde2c95e9edd153d2a5f623f4f34",
+      "original_mode": "RGB",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "exact_magenta_pixels": 0,
+      "svg_XML_parses": true,
+      "svg_paths": 851,
+      "all_paths_fill_none": true
+    },
+    {
+      "id": "FP-12",
+      "original_sha256": "79defad21b2c7de6dcb193149443c70dba56ed5360801dae57fa9571e3ca060f",
+      "svg_sha256": "48a5f6e2a5821b1af7a574d1bb61dc3caf5863de8309b43051f04859f8ff0618",
+      "preview_sha256": "ae4be1880f33b74bfc2349755e5c30c077d53de0817f26404babbbf53871ae4c",
+      "original_mode": "RGB",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "exact_magenta_pixels": 0,
+      "svg_XML_parses": true,
+      "svg_paths": 1043,
+      "all_paths_fill_none": true
+    },
+    {
+      "id": "FP-13",
+      "original_sha256": "eaa0056db0f09d36d7d12089e1cd60946548e7bdac658b2d20faa4beb1b9bf55",
+      "svg_sha256": "b75d73b85985ac616e35381054f6bc3769d322ff1532e384b8df682fbd2474ba",
+      "preview_sha256": "6b6b76cc090e2fd9eef0fe3a82bfbb51809aa3e797ffa2737c458364945adf1f",
+      "original_mode": "RGB",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "exact_magenta_pixels": 0,
+      "svg_XML_parses": true,
+      "svg_paths": 233,
+      "all_paths_fill_none": true
+    },
+    {
+      "id": "FP-14",
+      "original_sha256": "60a050c401c563c440e772eaeb1359a376f0351c9e80b47187cc959c647212f7",
+      "svg_sha256": "c5f6f784e6cd29acd47ee3ac634ab42091ec3d45017c53ab51f6386c2824831a",
+      "preview_sha256": "79ca114fba21545c061ad126340ef68f336aef23d6c036c1b2f3019b2b6d227f",
+      "original_mode": "RGB",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "exact_magenta_pixels": 0,
+      "svg_XML_parses": true,
+      "svg_paths": 398,
+      "all_paths_fill_none": true
+    },
+    {
+      "id": "FP-15",
+      "original_sha256": "587ad5ccbeb8ff3b4f771592daf97e0568e8ab5a781545633abedd1be0f15474",
+      "svg_sha256": "7d60d9ca2ba43ef0895859e6d500d5a5114808cd7ba47196f32b372873e7c8f4",
+      "preview_sha256": "79a3c1fe930b9c184c998f7f25826041d823f118c5251602cf1ce22995645be5",
+      "original_mode": "RGB",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "exact_magenta_pixels": 0,
+      "svg_XML_parses": true,
+      "svg_paths": 392,
+      "all_paths_fill_none": true
+    },
+    {
+      "id": "FP-16",
+      "original_sha256": "6737fa1cf3b65b6878404199231963dc929a096cec2a43daba049739bae654e6",
+      "svg_sha256": "e53f491387d2699b6246f749f46bfef033caa1975c9d2fcd4d0241f7be0d1451",
+      "preview_sha256": "d1cb4a1c0c4ac00ede70b7b5cb849932232886c544b9fa9b3082206354715b2e",
+      "original_mode": "RGB",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "exact_magenta_pixels": 0,
+      "svg_XML_parses": true,
+      "svg_paths": 320,
+      "all_paths_fill_none": true
+    },
+    {
+      "id": "FP-18",
+      "original_sha256": "ce8d275e8b023978944640b56eb18ebe19fd41d272850670988c2c8440d5e2a3",
+      "svg_sha256": "769dc1c731797eac072fe96aa89c8fc6acc5d4fe70f2882af2fbe8c6180f1af5",
+      "preview_sha256": "fdd97e94afabc0c911ecc19d18da470dc09110230747baf02f7760852beb41a5",
+      "original_mode": "RGB",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "exact_magenta_pixels": 0,
+      "svg_XML_parses": true,
+      "svg_paths": 229,
+      "all_paths_fill_none": true
+    },
+    {
+      "id": "FP-20",
+      "original_sha256": "b9e6f767471dd88bdf51e85704862c3089dc9120c610f1e23d7a30a47959090c",
+      "svg_sha256": "b0cd3115bc7891b7e83a0e979c72c172f06504fe55f1e370987784f8fbe25511",
+      "preview_sha256": "8f52d167b05fe8e51272d80574052a88424f0f4e37ae94be79f2b84c37d57c25",
+      "original_mode": "RGB",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "exact_magenta_pixels": 0,
+      "svg_XML_parses": true,
+      "svg_paths": 192,
+      "all_paths_fill_none": true
+    },
+    {
+      "id": "FP-21",
+      "original_sha256": "08c0c36c66d450094bfd758f18e3d91e545647c230e9b1fff8a9775be5e94fb7",
+      "svg_sha256": "7e41167caba046e828e652192cd662a4cfb15097260a9b6233abf07036f4ab96",
+      "preview_sha256": "84ef52b07669dda301f157328f1a56d68f099debb6b37c7829881c56475860ce",
+      "original_mode": "RGB",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "exact_magenta_pixels": 0,
+      "svg_XML_parses": true,
+      "svg_paths": 391,
+      "all_paths_fill_none": true
+    },
+    {
+      "id": "FP-22",
+      "original_sha256": "75d6c97d54345fe2d20b49c9e2259b0cece2a65982f7233a31b5be3533eeb952",
+      "svg_sha256": "2fa6a1f7054e27a1a579d9aefaf506c428bec7b49064e07aa0f0fc18bf1709c2",
+      "preview_sha256": "42a88cd24495977b71c4bdd06da06d509cc39df89a89e9d0712d166477f77893",
+      "original_mode": "RGB",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "exact_magenta_pixels": 0,
+      "svg_XML_parses": true,
+      "svg_paths": 482,
+      "all_paths_fill_none": true
+    },
+    {
+      "id": "FP-23",
+      "original_sha256": "cb608315ad06f038905ca114a3d138ebe065335fc410e217d5698661062e1574",
+      "svg_sha256": "3fa3ccd11a3a08f7e460353896967accd6d5ccb581c8a27fccc452c5e7699f5e",
+      "preview_sha256": "47c5ad289228a27bc4dcac3b6aece1267264b5ead5a01f7054146d4886d08bcd",
+      "original_mode": "RGB",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "exact_magenta_pixels": 0,
+      "svg_XML_parses": true,
+      "svg_paths": 412,
+      "all_paths_fill_none": true
+    },
+    {
+      "id": "FP-24",
+      "original_sha256": "7f06f4905cbcf50dd8dae33c4ae6e18edd3e54273ecdc90c76d629b19a67d46f",
+      "svg_sha256": "76dfe9909c8d42ad6af5085fa63af127992fb972dcbcc322bc50736335969157",
+      "preview_sha256": "c405bb3c94d4f7dd399e69da32c9c669d6fc6e511a77c10d808ca780cc81c899",
+      "original_mode": "RGB",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "exact_magenta_pixels": 0,
+      "svg_XML_parses": true,
+      "svg_paths": 288,
+      "all_paths_fill_none": true
+    }
+  ],
+  "measurements": {
+    "own_mask_ink_unprotected_all": 0,
+    "own_protected_editable_overlap_all": 0,
+    "source_ink_intersects_reconstruction_editable_range": [
+      5274,
+      13104
+    ],
+    "IoU_range": [
+      0.9057947046799004,
+      0.9378526873508999
+    ],
+    "paths_range": [
+      85,
+      1043
+    ],
+    "interpretation": "Cross-map intersection is a conditional source-substitution risk, not damage from executed coloring. Global metrics do not establish local semantic fidelity or new thresholds."
+  },
+  "coverage_and_links": {
+    "inventory_rows": 43,
+    "impact_rows": 43,
+    "case_rows": 22,
+    "gallery_cases": 22,
+    "local_HTML_links_resolve": true,
+    "CSV_encoding": "UTF-8 BOM",
+    "JSON_and_HTML_encoding": "UTF-8"
+  },
+  "classification": {
+    "historical_images": 22,
+    "historical_FAIL_images": 20,
+    "allegation_records": 43,
+    "physical_events": 42,
+    "duplicate": [
+      "FP-07-D01",
+      "FP-07-D02"
+    ],
+    "proposed_static": {
+      "NORMATIVO": 32,
+      "MENOR": 9,
+      "INDETERMINADO": 1
+    },
+    "conditional_color_readiness": {
+      "MENOR": 12,
+      "MAYOR": 18,
+      "INDETERMINADO": 3,
+      "NORMATIVO": 9
+    },
+    "observation_states": {
+      "disputed": 12,
+      "confirmed": 29,
+      "indeterminate": 1
+    },
+    "interpretation": "No new PASS/FAIL decisions or acceptance rates. NORMATIVO is scoped to the static inspected use; disputed allegations remain disputed. Color severity is conditional and is not an E2E verdict. Animation not verified."
+  },
+  "browser_check": {
+    "method": "Playwright sobre servidor HTTP local, usando la galería y evidencia archivada; sin motor ni generación",
+    "date_client": "2026-12-01",
+    "page_title": "Revisión funcional de los SVG",
+    "desktop_viewport": [
+      1400,
+      1000
+    ],
+    "mobile_viewport": [
+      390,
+      844
+    ],
+    "cases": 22,
+    "localized_defect_details": 43,
+    "images_requested": 87,
+    "images_loaded": 87,
+    "subject_filter_counts": {
+      "LION": 8,
+      "DRUID": 8,
+      "DALMATIAN": 6
+    },
+    "historical_PASS_filter_count": 2,
+    "critical_filter_count": 0,
+    "empty_state_visible_for_zero_results": true,
+    "approximate_overlay_toggle_works": true,
+    "FP_24_D02_opens": true,
+    "FP_24_native_original_preview_svg_HTTP_statuses": [
+      200,
+      200,
+      200
+    ],
+    "mobile_horizontal_overflow": false,
+    "page_errors_during_interaction": [],
+    "screenshot": "gallery-desktop-check.png",
+    "limits": "Verifica presentación y controles de la galería, no importación SVG en otro visor, coloreado E2E, animación ni aprobación de las clasificaciones."
+  },
+  "archive_validation": "ZIP CRC and all member hashes are checked after writing; receipt next to the ZIP, outside this manifest.",
+  "limits": [
+    "No new PASS/FAIL or retrospective approval",
+    "No controlled causal trial or blind reevaluation",
+    "One new subject reviewer per image; no double new evaluation of each image",
+    "No fresh rendering in a second SVG viewer",
+    "No universal size/IoU/path thresholds",
+    "Rubric needs Owner approval before future use"
+  ]
+}

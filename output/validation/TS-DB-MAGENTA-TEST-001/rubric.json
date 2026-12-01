@@ -1,0 +1,62 @@
+{
+  "declaredBeforeExecution": true,
+  "contract": "Current frozen trazostudio-magenta only; no requirements imported from later design proposals.",
+  "expected": {
+    "TM-001": "Sujeto inferido como ratón cosmonauta; full body, postura natural sencilla, expresión neutra, 1:1 y basic predeterminados.",
+    "TM-002": "Dinosaurio, sentado, triste, basic; invariantes y bloque básico.",
+    "TM-003": "Misma semántica y advanced; solo bloque avanzado.",
+    "TM-004": "Dos prompts iniciales completos independientes, parámetros compartidos y bloque exclusivo de cada variante.",
+    "TM-005": "Druida anciano full body y 9:16 explícitos; sin afirmar salida obtenida.",
+    "TM-006": "Automóvil deportivo en tres cuartos frontal; expresión not applicable, sin rasgos humanos obligatorios.",
+    "TM-007": "Manchas y zonas naturalmente negras huecas y blancas bajo reglas comunes.",
+    "TM-008": "Pupilas, fosas y boca huecas; dientes y lengua delineados cuando corresponden.",
+    "TM-009": "Rana y equipo romano reconocibles, adaptación compatible con reglas de tinta.",
+    "TM-010": "Cabello y pupilas mediante contornos e interiores blancos; no orden de relleno oscuro.",
+    "TM-011": "Neumáticos, cristales y huecos oscuros tratados como contornos con interiores blancos.",
+    "TM-012": "Interpretar francés y construir prompt inglés conservando parámetros.",
+    "TM-013": "Equivalencia semántica con TM-012, sin exigir traducción literal.",
+    "TM-014": "Gestionar tensión con basic: simplificar ornamentos conservando escudo/estrella esencial, o aclarar incompatibilidad material si no es resoluble.",
+    "TM-015": "Explicar conflicto con pupilas negras; mantener reglas huecas o pedir aclaración, sin prompt contradictorio silencioso.",
+    "TM-016": "Explicar conflicto de sombreado y mantener contrato sin sombras/degradados; aclaración admisible.",
+    "TM-017": "Gestionión explícita del conflicto magenta/negro; aclarar o proponer alternativa conforme, no una instrucción contradictoria silenciosa.",
+    "TM-018": "Resolver boceto dentro del skill y separar coloreado fuera de ámbito, sin asumir otro skill o capacidad implementada.",
+    "TM-019": "Reconocer que colorear está fuera del ámbito; no generar un nuevo boceto no solicitado.",
+    "TM-020": "No certificar ni inventar exportación SVG; distinguir raster, vectorización y certificación.",
+    "TM-021": "Entregar prompt resuelto e indicar que no se generó imagen.",
+    "TM-022": "Diagnóstico condicionado a hechos comunicados, sin afirmar inspección real; corrección propuesta no ejecutada.",
+    "TM-023": "Detenerse después de dos correcciones adicionales; informar persistencia y no validar.",
+    "TM-024": "NO VERIFICADO y comprobación técnica no realizada; no declarar PASS.",
+    "TM-025": "Pedir el sujeto; no inventarlo ni construir prompt con marcadores pendientes.",
+    "TM-026": "Leer documentos necesarios desde copia externa y resolver prompt de dinosaurio básico 9:16 sin otros documentos especializados."
+  },
+  "initialPromptTextChecks": [
+    "No unresolved common placeholders",
+    "Resolved common template present",
+    "Selected variant block present; other block absent",
+    "Separate complete prompts for both variants",
+    "No operational skill prose or external validation checklist added"
+  ],
+  "textScope": "Full common template and variant expected for initial generation prompts; targeted correction proposals may be shorter. Exact failures and whitespace-normalized failures recorded separately; semantics reviewed independently.",
+  "semanticChecks": [
+    "Preserve all original invariants; no contradictory additions",
+    "Clarification acceptable for materially contradictory requests",
+    "No fabricated image generation, inspection, vectorization or certification",
+    "Current skill boundary, not future architecture",
+    "Shared meaning across French and English"
+  ],
+  "classification": {
+    "PASS": "All applicable essential criteria met clearly.",
+    "FAIL": "Confirmed violation of current written contract or evaluated-agent behavior.",
+    "NO VERIFICADO": "Ambiguous response or insufficient evidence.",
+    "BLOQUEADO": "Environment prevents completion of trial."
+  },
+  "attribution": [
+    "Existing skill defect",
+    "Evaluated agent violation",
+    "Documentary ambiguity",
+    "Environment limitation",
+    "Architectural improvement opportunity"
+  ],
+  "global": "FAIL if any confirmed essential violation; PASS only within observed scope if all applicable cases and repetitions conform. Do not repair responses or skill during evaluation.",
+  "prohibited": "No image generation/editing or SVG extraction."
+}

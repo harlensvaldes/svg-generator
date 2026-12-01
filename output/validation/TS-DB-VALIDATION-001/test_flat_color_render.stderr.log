@@ -1,0 +1,16 @@
+test_composition_preserves_protected_pixels_and_writes_only_allowed (test_flat_color_render.FlatRenderTests.test_composition_preserves_protected_pixels_and_writes_only_allowed) ... ok
+test_decision_order_and_hex_case_do_not_change_result (test_flat_color_render.FlatRenderTests.test_decision_order_and_hex_case_do_not_change_result) ... ok
+test_isolated_near_white_speckles_are_filled_and_ink_fringe_preserved (test_flat_color_render.FlatRenderTests.test_isolated_near_white_speckles_are_filled_and_ink_fringe_preserved) ... ok
+test_noneditable_region_requires_lock_and_report_is_reproducible (test_flat_color_render.FlatRenderTests.test_noneditable_region_requires_lock_and_report_is_reproducible) ... ok
+test_outside_allowed_and_nonflat_results_are_rejected (test_flat_color_render.FlatRenderTests.test_outside_allowed_and_nonflat_results_are_rejected) ... ok
+test_rejects_stale_incomplete_duplicate_and_unknown_decisions (test_flat_color_render.FlatRenderTests.test_rejects_stale_incomplete_duplicate_and_unknown_decisions) ... ok
+test_repeated_output_hash_and_buffers_match (test_flat_color_render.FlatRenderTests.test_repeated_output_hash_and_buffers_match) ... ok
+test_single_pixel_region_is_present_in_svg (test_flat_color_render.FlatRenderTests.test_single_pixel_region_is_present_in_svg) ... ok
+test_svg_matches_fill_pixels_with_holes_black_and_white (test_flat_color_render.FlatRenderTests.test_svg_matches_fill_pixels_with_holes_black_and_white) ... ok
+test_validator_recomputes_white_permission_from_original (test_flat_color_render.FlatRenderTests.test_validator_recomputes_white_permission_from_original) ... ok
+test_validator_rejects_corrupted_protected_pixel (test_flat_color_render.FlatRenderTests.test_validator_rejects_corrupted_protected_pixel) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.176s
+
+OK

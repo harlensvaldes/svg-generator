@@ -1,0 +1,20 @@
+{
+  "skillVersion": "0.1.0",
+  "providerEnvironment": "Codex only",
+  "forkTurns": "none",
+  "roles": "generic default; not dibujante-bocetos",
+  "mainCases": 22,
+  "catalogCases": 10,
+  "portableCases": 1,
+  "criticalCases": 9,
+  "additionalCriticalBatches": 2,
+  "totalExpectedDecisions": 51,
+  "expectedAnswersSuppliedToChildren": false,
+  "isolationLimits": [
+    "General system/developer runtime instructions remain present.",
+    "No filesystem or network jail; observed file access will be audited.",
+    "Cases inside each batch share one context. Critical repetitions use new separate contexts, not a fresh agent for every individual case.",
+    "Same provider/runtime; cross-provider portability not tested."
+  ],
+  "pending": "Subagent identities and observed context access to be recorded after execution."
+}

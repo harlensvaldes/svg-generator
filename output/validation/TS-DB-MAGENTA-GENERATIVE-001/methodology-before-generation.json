@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-01",
+  "timezone": "Europe/Paris",
+  "design": "6 subjects x 2 independently prompted variants; descriptive paired comparison, no causal attribution",
+  "specialized_skill": "trazostudio-magenta only; no formatos-boceto or specialist instructions",
+  "controls": "1:1, same subject/style/requested pose and expression per pair; defaults from skill when absent; no seed exposed",
+  "visual_rubric": [
+    "subject/style",
+    "framing/pose/expression",
+    "magenta ink",
+    "white interiors",
+    "no fills",
+    "hollow pupils/nostrils",
+    "mouth/teeth/tongue",
+    "contour continuity",
+    "margins/extremities",
+    "density/separation",
+    "basic uniform width",
+    "advanced width hierarchy"
+  ],
+  "ratings": "PASS all applicable visual checks; FAIL observed defect; NO VERIFICADO uninspectable; NO APLICA absent organ/object. RGB exact separately, never inferred visually.",
+  "prompt_audit": "common template fully substituted + only selected variant; subject preserves original request; prompt omissions distinct from generated noncompliance",
+  "corrections": "inspect each candidate, identify specific defects; at most 2 additional generator calls per request; retain all; stop blocked operation without evasion; select final available candidate with reasons",
+  "technical": "existing convert_image, exact options from SKETCH-EXTRACTION-BASELINE-001; no tuning, no original transformations; real diagnostic mask; 8-connected components; RGB counts not semantic fill detection",
+  "comparison": "basic vs historical delivered BASIC + historical extraction evidence; basic vs advanced per subject. Distinctness requires visible width hierarchy AND richer readable structure; path counts descriptive only.",
+  "autocorrection_effect": "paired observed defects before/after, disclose regressions; no correction means not measured",
+  "limitations": "probabilistic generator; model/seed/version not assumed; no VideoScribe certification; architect and Owner pending"
+}

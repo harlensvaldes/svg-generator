@@ -1,0 +1,10 @@
+{
+  "call": 1,
+  "type": "initial",
+  "status": "error",
+  "error_raw": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 729b256a-04fe-4a2e-a776-94932f205ad1.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")",
+  "image_returned": false,
+  "correction_attempted": false,
+  "model_observable": false,
+  "seed_observable": false
+}

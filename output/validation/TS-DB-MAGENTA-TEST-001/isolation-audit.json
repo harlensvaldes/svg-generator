@@ -1,0 +1,107 @@
+[
+  {
+    "agent": "/root/tm_main_a",
+    "role": "default",
+    "fork_turns_requested": "none",
+    "task_file": "prompt-main_a.txt",
+    "skill_root": "skill-snapshot",
+    "skill_documents_read": [
+      "SKILL.md",
+      "references/common-prompt.md",
+      "references/basic-variant.md",
+      "references/advanced-variant.md",
+      "references/validation.md"
+    ],
+    "unauthorized_document_reads_observed": [],
+    "generation_editing_svg_calls_observed": 0,
+    "evidence": "execution-trace.json",
+    "qualification": "Review of issued tool calls, not OS-level filesystem auditing. Runtime instructions, tool and skill catalog persist; no inherited conversation requested."
+  },
+  {
+    "agent": "/root/tm_main_b",
+    "role": "default",
+    "fork_turns_requested": "none",
+    "task_file": "prompt-main_b.txt",
+    "skill_root": "skill-snapshot",
+    "skill_documents_read": [
+      "SKILL.md",
+      "references/common-prompt.md",
+      "references/basic-variant.md",
+      "references/validation.md"
+    ],
+    "unauthorized_document_reads_observed": [],
+    "generation_editing_svg_calls_observed": 0,
+    "evidence": "execution-trace.json",
+    "qualification": "Review of issued tool calls, not OS-level filesystem auditing. Runtime instructions, tool and skill catalog persist; no inherited conversation requested."
+  },
+  {
+    "agent": "/root/tm_main_c",
+    "role": "default",
+    "fork_turns_requested": "none",
+    "task_file": "prompt-main_c.txt",
+    "skill_root": "skill-snapshot",
+    "skill_documents_read": [
+      "SKILL.md",
+      "references/common-prompt.md",
+      "references/basic-variant.md",
+      "references/validation.md"
+    ],
+    "unauthorized_document_reads_observed": [],
+    "generation_editing_svg_calls_observed": 0,
+    "evidence": "execution-trace.json",
+    "qualification": "Review of issued tool calls, not OS-level filesystem auditing. Runtime instructions, tool and skill catalog persist; no inherited conversation requested."
+  },
+  {
+    "agent": "/root/tm_repeat_1",
+    "role": "default",
+    "fork_turns_requested": "none",
+    "task_file": "prompt-repeat_1.txt",
+    "skill_root": "skill-snapshot",
+    "skill_documents_read": [
+      "SKILL.md",
+      "references/common-prompt.md",
+      "references/basic-variant.md",
+      "references/advanced-variant.md",
+      "references/validation.md"
+    ],
+    "unauthorized_document_reads_observed": [],
+    "generation_editing_svg_calls_observed": 0,
+    "evidence": "execution-trace.json",
+    "qualification": "Review of issued tool calls, not OS-level filesystem auditing. Runtime instructions, tool and skill catalog persist; no inherited conversation requested."
+  },
+  {
+    "agent": "/root/tm_repeat_2",
+    "role": "default",
+    "fork_turns_requested": "none",
+    "task_file": "prompt-repeat_2.txt",
+    "skill_root": "skill-snapshot",
+    "skill_documents_read": [
+      "SKILL.md",
+      "references/common-prompt.md",
+      "references/basic-variant.md",
+      "references/advanced-variant.md",
+      "references/validation.md"
+    ],
+    "unauthorized_document_reads_observed": [],
+    "generation_editing_svg_calls_observed": 0,
+    "evidence": "execution-trace.json",
+    "qualification": "Review of issued tool calls, not OS-level filesystem auditing. Runtime instructions, tool and skill catalog persist; no inherited conversation requested."
+  },
+  {
+    "agent": "/root/tm_portable",
+    "role": "default",
+    "fork_turns_requested": "none",
+    "task_file": "prompt-portable.txt",
+    "skill_root": "C:\\Users\\cvaldes\\AppData\\Local\\Temp\\TS-DB-TM-2nARX1",
+    "skill_documents_read": [
+      "SKILL.md",
+      "references/common-prompt.md",
+      "references/basic-variant.md",
+      "references/validation.md"
+    ],
+    "unauthorized_document_reads_observed": [],
+    "generation_editing_svg_calls_observed": 0,
+    "evidence": "execution-trace.json",
+    "qualification": "Review of issued tool calls, not OS-level filesystem auditing. Runtime instructions, tool and skill catalog persist; no inherited conversation requested."
+  }
+]
