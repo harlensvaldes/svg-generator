@@ -1,0 +1,3849 @@
+{
+ "schema_version": "1.0",
+ "catalog_version": "2026.12.01-rc.2",
+ "verified_through": "2026-12-01",
+ "description": "Publication-format presets for TrazoStudio. Data only: update this file and platform-sources.json without touching SKILL.md.",
+ "fact_classes": {
+  "official_required": "Hard requirement or limit stated by the platform or a standard",
+  "official_supported": "Format, ratio or value the platform states it accepts",
+  "official_recommended": "Resolution or setting the platform recommends",
+  "trazo_preset": "TrazoStudio recommendation; not a platform rule",
+  "user_preference": "Set at request time by the user; never stored in the catalog",
+  "unverified": "No official source was found or the value is not confirmed"
+ },
+ "verification_statuses": {
+  "verified": "all key fields have official sources",
+  "partially_verified": "some key fields are TrazoStudio presets or unverified",
+  "unverified": "organic specification not found on official pages",
+  "internal": "TrazoStudio preset, no external specification"
+ },
+ "production_defaults": {
+  "video": {
+   "duration_s": 12,
+   "fps": 30,
+   "class": "trazo_preset",
+   "note": "12 s matches the organizador-estudio default; fps is requested from the exporter, not guaranteed"
+  },
+  "animation": {
+   "duration_s": 12,
+   "fps": 10,
+   "class": "trazo_preset"
+  }
+ },
+ "platforms": {
+  "youtube": {
+   "name": "YouTube",
+   "aliases": [
+    "youtube",
+    "yt",
+    "you tube"
+   ],
+   "default_preset": "youtube-video-fullhd"
+  },
+  "vimeo": {
+   "name": "Vimeo",
+   "aliases": [
+    "vimeo"
+   ],
+   "default_preset": "vimeo-video"
+  },
+  "instagram": {
+   "name": "Instagram",
+   "aliases": [
+    "instagram",
+    "insta",
+    "ig"
+   ],
+   "default_preset": "instagram-reels"
+  },
+  "facebook": {
+   "name": "Facebook",
+   "aliases": [
+    "facebook",
+    "fb"
+   ],
+   "default_preset": "facebook-feed"
+  },
+  "tiktok": {
+   "name": "TikTok",
+   "aliases": [
+    "tiktok",
+    "tik tok"
+   ],
+   "default_preset": "tiktok-video"
+  },
+  "linkedin": {
+   "name": "LinkedIn",
+   "aliases": [
+    "linkedin"
+   ],
+   "default_preset": "linkedin-image-post"
+  },
+  "pinterest": {
+   "name": "Pinterest",
+   "aliases": [
+    "pinterest"
+   ],
+   "default_preset": "pinterest-pin-image"
+  },
+  "reddit": {
+   "name": "Reddit",
+   "aliases": [
+    "reddit"
+   ],
+   "default_preset": "reddit-post"
+  },
+  "x": {
+   "name": "X (Twitter)",
+   "aliases": [
+    "twitter",
+    "x twitter",
+    "tuit",
+    "tweet"
+   ],
+   "default_preset": "x-post-image"
+  },
+  "whatsapp": {
+   "name": "WhatsApp",
+   "aliases": [
+    "whatsapp",
+    "wasap"
+   ],
+   "default_preset": "whatsapp-status"
+  },
+  "snapchat": {
+   "name": "Snapchat",
+   "aliases": [
+    "snapchat",
+    "snap"
+   ],
+   "default_preset": "snapchat-story"
+  },
+  "presentations": {
+   "name": "Presentations",
+   "aliases": [],
+   "default_preset": null
+  },
+  "whiteboard": {
+   "name": "Whiteboard animation",
+   "aliases": [],
+   "default_preset": null
+  },
+  "file-format": {
+   "name": "File formats",
+   "aliases": [],
+   "default_preset": null
+  },
+  "generic": {
+   "name": "Generic",
+   "aliases": [],
+   "default_preset": null
+  }
+ },
+ "ambiguous_aliases": [
+  {
+   "alias": "reel",
+   "candidates": [
+    "instagram-reels",
+    "facebook-reels"
+   ],
+   "default": "instagram-reels"
+  },
+  {
+   "alias": "reels",
+   "candidates": [
+    "instagram-reels",
+    "facebook-reels"
+   ],
+   "default": "instagram-reels"
+  },
+  {
+   "alias": "story",
+   "candidates": [
+    "instagram-stories",
+    "facebook-stories",
+    "snapchat-story"
+   ],
+   "default": "instagram-stories"
+  },
+  {
+   "alias": "stories",
+   "candidates": [
+    "instagram-stories",
+    "facebook-stories"
+   ],
+   "default": "instagram-stories"
+  },
+  {
+   "alias": "historia",
+   "candidates": [
+    "instagram-stories",
+    "facebook-stories",
+    "snapchat-story"
+   ],
+   "default": "instagram-stories"
+  },
+  {
+   "alias": "historias",
+   "candidates": [
+    "instagram-stories",
+    "facebook-stories"
+   ],
+   "default": "instagram-stories"
+  },
+  {
+   "alias": "feed",
+   "candidates": [
+    "instagram-feed-square",
+    "instagram-feed-portrait",
+    "facebook-feed"
+   ],
+   "default": "instagram-feed-portrait"
+  },
+  {
+   "alias": "banner",
+   "candidates": [
+    "youtube-channel-banner",
+    "linkedin-banner-profile",
+    "linkedin-banner-company"
+   ],
+   "default": "youtube-channel-banner"
+  },
+  {
+   "alias": "portada",
+   "candidates": [
+    "facebook-cover",
+    "tiktok-cover",
+    "linkedin-banner-profile"
+   ],
+   "default": "facebook-cover"
+  },
+  {
+   "alias": "cover",
+   "candidates": [
+    "facebook-cover",
+    "tiktok-cover",
+    "linkedin-banner-profile"
+   ],
+   "default": "facebook-cover"
+  },
+  {
+   "alias": "miniatura",
+   "candidates": [
+    "youtube-thumbnail",
+    "vimeo-thumbnail"
+   ],
+   "default": "youtube-thumbnail"
+  }
+ ],
+ "safe_zone_library": {
+  "trazo-vertical-9x16-conservative": {
+   "id": "trazo-vertical-9x16-conservative",
+   "context": "organic",
+   "basis": "trazo_recommendation",
+   "source": "trazo-internal",
+   "reference_canvas": null,
+   "safe_rect": [
+    0.11,
+    0.14,
+    0.89,
+    0.65
+   ],
+   "unsafe": [
+    {
+     "name": "top",
+     "rect": [
+      0,
+      0,
+      1,
+      0.14
+     ]
+    },
+    {
+     "name": "bottom",
+     "rect": [
+      0,
+      0.65,
+      1,
+      1
+     ]
+    },
+    {
+     "name": "left",
+     "rect": [
+      0,
+      0.14,
+      0.11,
+      0.65
+     ]
+    },
+    {
+     "name": "right",
+     "rect": [
+      0.89,
+      0.14,
+      1,
+      0.65
+     ]
+    }
+   ],
+   "applies_to": [
+    "youtube-shorts",
+    "instagram-reels",
+    "instagram-stories",
+    "facebook-reels",
+    "facebook-stories",
+    "tiktok-video",
+    "tiktok-photo-post",
+    "tiktok-cover",
+    "snapchat-story",
+    "snapchat-spotlight",
+    "whatsapp-status",
+    "generic-vertical",
+    "vimeo-video-vertical"
+   ],
+   "derivation": "Union of the published official vertical-video zones: top 14% (Meta ads 14%; Pinterest 270/1920), bottom 35% (Meta and Snap ads 35%; TikTok ads 660/1920 = 34.4%), symmetric sides 11% (TikTok ads 120/1080). Pinterest and LinkedIn publish larger right or bottom margins for their own interface.",
+   "note": "TrazoStudio recommendation, NOT an official platform rule. Conservative, non-binding reference for 9:16 organic video without an official zone. The agent decides which elements need protection (usually face, text, key action); anatomy, accessories or the whole ink envelope may extend beyond it. Exceeding it is a warning, never a reason to crop."
+  },
+  "trazo-margin-5pct": {
+   "id": "trazo-margin-5pct",
+   "context": "organic",
+   "basis": "trazo_recommendation",
+   "source": "trazo-internal",
+   "reference_canvas": null,
+   "safe_rect": [
+    0.05,
+    0.05,
+    0.95,
+    0.95
+   ],
+   "unsafe": [
+    {
+     "name": "top",
+     "rect": [
+      0,
+      0,
+      1,
+      0.05
+     ]
+    },
+    {
+     "name": "bottom",
+     "rect": [
+      0,
+      0.95,
+      1,
+      1
+     ]
+    },
+    {
+     "name": "left",
+     "rect": [
+      0,
+      0.05,
+      0.05,
+      0.95
+     ]
+    },
+    {
+     "name": "right",
+     "rect": [
+      0.95,
+      0.05,
+      1,
+      0.95
+     ]
+    }
+   ],
+   "applies_to": [
+    "youtube-video-fullhd",
+    "generic-square",
+    "generic-horizontal",
+    "instagram-feed-square"
+   ],
+   "derivation": "Experimental objective already used by formatos-y-composicion (5% of each side); not a validated threshold.",
+   "note": "TrazoStudio recommendation, NOT an official rule: the experimental 5% outer margin of formatos-y-composicion, used where no zone is published. Non-binding; exceeding it is a warning, never a reason to crop."
+  },
+  "meta-ads-vertical-9x16": {
+   "id": "meta-ads-vertical-9x16",
+   "context": "ad",
+   "basis": "official",
+   "source": "meta-video-instagram-reels",
+   "reference_canvas": null,
+   "safe_rect": [
+    0.06,
+    0.14,
+    0.94,
+    0.65
+   ],
+   "unsafe": [
+    {
+     "name": "top",
+     "rect": [
+      0,
+      0,
+      1,
+      0.14
+     ]
+    },
+    {
+     "name": "bottom",
+     "rect": [
+      0,
+      0.65,
+      1,
+      1
+     ]
+    },
+    {
+     "name": "left",
+     "rect": [
+      0,
+      0.14,
+      0.06,
+      0.65
+     ]
+    },
+    {
+     "name": "right",
+     "rect": [
+      0.94,
+      0.14,
+      1,
+      0.65
+     ]
+    }
+   ],
+   "applies_to": [
+    "instagram-reels",
+    "instagram-stories",
+    "facebook-reels",
+    "facebook-stories"
+   ],
+   "derivation": "Official percentages 14% top, 35% bottom, 6% each side; the wording is \"roughly\".",
+   "note": "Meta Ads Guide safe zone for 9:16 placements (Reels and Stories ads). ADS ONLY; reference, do not apply to organic posts."
+  },
+  "tiktok-ads-infeed-9x16": {
+   "id": "tiktok-ads-infeed-9x16",
+   "context": "ad",
+   "basis": "official",
+   "source": "tiktok-n-us-5jqet0ab9qci-10e7f5vig4uhascnp8xpb0-zip",
+   "reference_canvas": {
+    "width": 1080,
+    "height": 1920
+   },
+   "safe_rect": [
+    0.111111,
+    0.125,
+    0.888889,
+    0.65625
+   ],
+   "unsafe": [
+    {
+     "name": "top",
+     "rect": [
+      0,
+      0,
+      1,
+      0.125
+     ]
+    },
+    {
+     "name": "bottom",
+     "rect": [
+      0,
+      0.65625,
+      1,
+      1
+     ]
+    },
+    {
+     "name": "left",
+     "rect": [
+      0,
+      0.125,
+      0.111111,
+      0.65625
+     ]
+    },
+    {
+     "name": "right",
+     "rect": [
+      0.888889,
+      0.125,
+      1,
+      0.65625
+     ]
+    }
+   ],
+   "applies_to": [
+    "tiktok-video",
+    "tiktok-cover"
+   ],
+   "derivation": "Pixels measured by the researcher on the official PNG (2880x5120, same 9:16) rescaled to 1080x1920; the page states the zone depends on dimension, caption and format.",
+   "note": "TikTok In-Feed ads safe zone. ADS ONLY. TikTok publishes no organic safe zone."
+  },
+  "snap-ads-9x16": {
+   "id": "snap-ads-9x16",
+   "context": "ad",
+   "basis": "official",
+   "source": "snap-article-safe-zones",
+   "reference_canvas": null,
+   "safe_rect": [
+    0.06,
+    0.1,
+    0.94,
+    0.65
+   ],
+   "unsafe": [
+    {
+     "name": "top",
+     "rect": [
+      0,
+      0,
+      1,
+      0.1
+     ]
+    },
+    {
+     "name": "bottom",
+     "rect": [
+      0,
+      0.65,
+      1,
+      1
+     ]
+    },
+    {
+     "name": "left",
+     "rect": [
+      0,
+      0.1,
+      0.06,
+      0.65
+     ]
+    },
+    {
+     "name": "right",
+     "rect": [
+      0.94,
+      0.1,
+      1,
+      0.65
+     ]
+    }
+   ],
+   "applies_to": [
+    "snapchat-story",
+    "snapchat-spotlight"
+   ],
+   "derivation": "Official diagram: 10% top, 6% sides, 35% bottom (45% bottom and 15% right inside the icon area). Best-practice pages also cite 150 px top and 330 px bottom.",
+   "note": "Snap Ads safe zone. ADS ONLY; Snap publishes no organic safe zone."
+  },
+  "linkedin-vertical-video-9x16": {
+   "id": "linkedin-vertical-video-9x16",
+   "context": "organic",
+   "basis": "official",
+   "source": "linkedin-answer-a7486279",
+   "reference_canvas": {
+    "width": 1080,
+    "height": 1920
+   },
+   "safe_rect": [
+    0.103704,
+    0.135417,
+    0.805556,
+    0.708333
+   ],
+   "unsafe": [
+    {
+     "name": "top",
+     "rect": [
+      0,
+      0,
+      1,
+      0.135417
+     ]
+    },
+    {
+     "name": "bottom",
+     "rect": [
+      0,
+      0.708333,
+      1,
+      1
+     ]
+    },
+    {
+     "name": "left",
+     "rect": [
+      0,
+      0.135417,
+      0.103704,
+      0.708333
+     ]
+    },
+    {
+     "name": "right",
+     "rect": [
+      0.805556,
+      0.135417,
+      1,
+      0.708333
+     ]
+    }
+   ],
+   "applies_to": [
+    "linkedin-video-vertical"
+   ],
+   "derivation": "Pixels read from the official diagram on a 1080x1920 canvas by the researcher.",
+   "note": "LinkedIn official \"Video safe zones\" diagram for vertical video (organic)."
+  },
+  "pinterest-pin-fullscreen-9x16": {
+   "id": "pinterest-pin-fullscreen-9x16",
+   "context": "organic",
+   "basis": "official",
+   "source": "pinterest-article-review-pin-specs",
+   "reference_canvas": {
+    "width": 1080,
+    "height": 1920
+   },
+   "safe_rect": [
+    0.060185,
+    0.140625,
+    0.819444,
+    0.588542
+   ],
+   "unsafe": [
+    {
+     "name": "top",
+     "rect": [
+      0,
+      0,
+      1,
+      0.140625
+     ]
+    },
+    {
+     "name": "bottom",
+     "rect": [
+      0,
+      0.588542,
+      1,
+      1
+     ]
+    },
+    {
+     "name": "left",
+     "rect": [
+      0,
+      0.140625,
+      0.060185,
+      0.588542
+     ]
+    },
+    {
+     "name": "right",
+     "rect": [
+      0.819444,
+      0.140625,
+      1,
+      0.588542
+     ]
+    }
+   ],
+   "applies_to": [
+    "pinterest-pin-video"
+   ],
+   "derivation": "The page gives top 270, left 65, right 195, bottom 790 px; it does not declare the canvas, the researcher associated it with the 1080x1920 full-screen Pin.",
+   "note": "Pinterest \"Review Pin specs\" overlay margins for full-screen Pins."
+  },
+  "youtube-ads-vertical-9x16": {
+   "id": "youtube-ads-vertical-9x16",
+   "context": "ad",
+   "basis": "official",
+   "source": "google-ads-answer-13547298",
+   "reference_canvas": {
+    "width": 1080,
+    "height": 1920
+   },
+   "safe_rect": [
+    0.044444,
+    0.150521,
+    0.82037,
+    0.648958
+   ],
+   "unsafe": [
+    {
+     "name": "top",
+     "rect": [
+      0,
+      0,
+      1,
+      0.150521
+     ]
+    },
+    {
+     "name": "bottom",
+     "rect": [
+      0,
+      0.648958,
+      1,
+      1
+     ]
+    },
+    {
+     "name": "left",
+     "rect": [
+      0,
+      0.150521,
+      0.044444,
+      0.648958
+     ]
+    },
+    {
+     "name": "right",
+     "rect": [
+      0.82037,
+      0.150521,
+      1,
+      0.648958
+     ]
+    }
+   ],
+   "applies_to": [
+    "youtube-shorts"
+   ],
+   "derivation": "Measured by the researcher on the official PNG template (+/-2 px); not published as text.",
+   "note": "Google Ads vertical video safe-area template (YouTube Shorts ads). ADS ONLY; YouTube publishes no organic Shorts zone."
+  },
+  "youtube-ads-horizontal-16x9": {
+   "id": "youtube-ads-horizontal-16x9",
+   "context": "ad",
+   "basis": "official",
+   "source": "google-ads-answer-13547298",
+   "reference_canvas": {
+    "width": 1920,
+    "height": 1080
+   },
+   "safe_rect": [
+    0.019792,
+    0.169444,
+    0.914583,
+    0.640741
+   ],
+   "unsafe": [
+    {
+     "name": "top",
+     "rect": [
+      0,
+      0,
+      1,
+      0.169444
+     ]
+    },
+    {
+     "name": "bottom",
+     "rect": [
+      0,
+      0.640741,
+      1,
+      1
+     ]
+    },
+    {
+     "name": "left",
+     "rect": [
+      0,
+      0.169444,
+      0.019792,
+      0.640741
+     ]
+    },
+    {
+     "name": "right",
+     "rect": [
+      0.914583,
+      0.169444,
+      1,
+      0.640741
+     ]
+    }
+   ],
+   "applies_to": [
+    "youtube-video-fullhd"
+   ],
+   "derivation": "Researcher measurement of the official 1920x1080 PNG: sides x 38-1756, y 183-692; the centre tract rises to y 39.",
+   "note": "Google Ads horizontal video safe-area template. ADS ONLY. Conservative common rectangle of a stepped area."
+  },
+  "youtube-banner-text-safe": {
+   "id": "youtube-banner-text-safe",
+   "context": "organic",
+   "basis": "official",
+   "source": "youtube-answer-10456525",
+   "reference_canvas": {
+    "width": 2048,
+    "height": 1152
+   },
+   "safe_rect": [
+    0.198486,
+    0.353299,
+    0.801514,
+    0.646701
+   ],
+   "unsafe": [
+    {
+     "name": "top",
+     "rect": [
+      0,
+      0,
+      1,
+      0.353299
+     ]
+    },
+    {
+     "name": "bottom",
+     "rect": [
+      0,
+      0.646701,
+      1,
+      1
+     ]
+    },
+    {
+     "name": "left",
+     "rect": [
+      0,
+      0.353299,
+      0.198486,
+      0.646701
+     ]
+    },
+    {
+     "name": "right",
+     "rect": [
+      0.801514,
+      0.353299,
+      1,
+      0.646701
+     ]
+    }
+   ],
+   "applies_to": [
+    "youtube-channel-banner"
+   ],
+   "derivation": "Official size 1235x338 px at the minimum 2048x1152. The centred position is INFERRED; YouTube gives no coordinates and no figure for 2560x1440.",
+   "note": "YouTube channel banner: area for text and logos visible on every device."
+  }
+ },
+ "presets": [
+  {
+   "id": "youtube-shorts",
+   "name": "YouTube Shorts",
+   "platform": "youtube",
+   "placement": "shorts",
+   "content_type": "video",
+   "context": "organic",
+   "aspect_ratio": "9:16",
+   "orientation": "portrait",
+   "recommended_resolution": {
+    "width": 1080,
+    "height": 1920,
+    "class": "trazo_preset",
+    "source": "google-ads-answer-13547298",
+    "note": "Google Ads publishes 1080x1920 as the vertical video spec; the organic Shorts pages only state a 1080p maximum"
+   },
+   "alternative_resolutions": [
+    {
+     "width": 720,
+     "height": 1280,
+     "class": "trazo_preset",
+     "source": "google-ads-answer-13547298",
+     "note": "Google Ads minimum for vertical video; not an organic requirement"
+    }
+   ],
+   "max_dimensions": {
+    "width": 1080,
+    "height": 1920,
+    "class": "official_required",
+    "source": "youtube-answer-10059070",
+    "note": "\"maximum resolution of 1080p\"; read as 1080x1920 for vertical video"
+   },
+   "file_formats": {
+    "value": [
+     "mov",
+     "mpeg-1",
+     "mpeg-2",
+     "mp4",
+     "mpg",
+     "avi",
+     "wmv",
+     "mpegps",
+     "flv",
+     "3gpp",
+     "webm",
+     "dnxhr",
+     "prores",
+     "cineform",
+     "hevc"
+    ],
+    "class": "official_supported",
+    "source": "youtube-troubleshooter-2888402"
+   },
+   "duration_s": {
+    "min": null,
+    "max": 180,
+    "class": "official_required",
+    "source": "youtube-answer-12779649",
+    "note": "up to 3 minutes; confirmed by answer/12921536 and answer/10059070"
+   },
+   "fps": {
+    "recommended": "keep the recording frame rate",
+    "supported": [
+     24,
+     25,
+     30,
+     48,
+     50,
+     60
+    ],
+    "class": "official_recommended",
+    "source": "youtube-answer-1722171",
+    "note": "common rates; other rates are acceptable"
+   },
+   "max_file_size_mb": {
+    "value": 262144,
+    "class": "official_required",
+    "source": "youtube-answer-71673",
+    "note": "general upload limit 256 GB or 12 h; Shorts has no specific limit"
+   },
+   "safe_zones": [
+    "trazo-vertical-9x16-conservative",
+    "youtube-ads-vertical-9x16"
+   ],
+   "constraints": [
+    "Official organic requirement: \"square or vertical aspect ratio\" (answer/12779649)",
+    "Maximum resolution 1080p (answer/10059070)",
+    "No official organic safe zone exists; the TrazoStudio zone is a recommendation",
+    "The Google Ads Shorts ad spec limits feed playback to 60 s; that is advertising, not organic"
+   ],
+   "aliases": [
+    "youtube shorts",
+    "yt shorts",
+    "short de youtube",
+    "shorts de youtube",
+    "youtube short",
+    "shorts"
+   ],
+   "verification_status": "partially_verified",
+   "accepted_orientations": {
+    "value": [
+     "portrait",
+     "square"
+    ],
+    "class": "official_required",
+    "source": "youtube-answer-12779649",
+    "note": "\"With a square or vertical aspect ratio\""
+   }
+  },
+  {
+   "id": "youtube-video-hd",
+   "name": "YouTube video HD 720p",
+   "platform": "youtube",
+   "placement": "video",
+   "content_type": "video",
+   "context": "organic",
+   "aspect_ratio": "16:9",
+   "orientation": "landscape",
+   "recommended_resolution": {
+    "width": 1280,
+    "height": 720,
+    "class": "official_recommended",
+    "source": "youtube-answer-6375112",
+    "note": "resolution listed by YouTube for the default 16:9 aspect ratio"
+   },
+   "file_formats": {
+    "value": [
+     "mov",
+     "mpeg-1",
+     "mpeg-2",
+     "mp4",
+     "mpg",
+     "avi",
+     "wmv",
+     "mpegps",
+     "flv",
+     "3gpp",
+     "webm",
+     "dnxhr",
+     "prores",
+     "cineform",
+     "hevc"
+    ],
+    "class": "official_supported",
+    "source": "youtube-troubleshooter-2888402"
+   },
+   "duration_s": {
+    "min": null,
+    "max": 43200,
+    "class": "official_required",
+    "source": "youtube-answer-71673",
+    "note": "maximum 12 h or 256 GB; 15 minutes by default for unverified accounts"
+   },
+   "fps": {
+    "recommended": "keep the recording frame rate",
+    "supported": [
+     24,
+     25,
+     30,
+     48,
+     50,
+     60
+    ],
+    "class": "official_recommended",
+    "source": "youtube-answer-1722171",
+    "note": "common rates; other rates are acceptable"
+   },
+   "max_file_size_mb": {
+    "value": 262144,
+    "class": "official_required",
+    "source": "youtube-answer-71673",
+    "note": "256 GB or 12 hours, whichever is less"
+   },
+   "safe_zones": [],
+   "constraints": [
+    "16:9 is the standard aspect ratio on computers; other ratios are accepted and the player adapts",
+    "Avoid adding padding or black bars directly to the video (answer/6375112)",
+    "MP4, H.264 High Profile, progressive, 4:2:0 recommended (answer/1722171)"
+   ],
+   "aliases": [
+    "youtube hd",
+    "youtube 720p"
+   ],
+   "verification_status": "verified",
+   "resolution_family": "hd"
+  },
+  {
+   "id": "youtube-video-fullhd",
+   "name": "YouTube video Full HD 1080p",
+   "platform": "youtube",
+   "placement": "video",
+   "content_type": "video",
+   "context": "organic",
+   "aspect_ratio": "16:9",
+   "orientation": "landscape",
+   "recommended_resolution": {
+    "width": 1920,
+    "height": 1080,
+    "class": "official_recommended",
+    "source": "youtube-answer-6375112",
+    "note": "resolution listed by YouTube for the default 16:9 aspect ratio"
+   },
+   "alternative_resolutions": [
+    {
+     "width": 3840,
+     "height": 2160,
+     "class": "official_recommended",
+     "source": "youtube-answer-6375112"
+    },
+    {
+     "width": 2560,
+     "height": 1440,
+     "class": "official_recommended",
+     "source": "youtube-answer-6375112"
+    },
+    {
+     "width": 1280,
+     "height": 720,
+     "class": "official_recommended",
+     "source": "youtube-answer-6375112"
+    },
+    {
+     "width": 854,
+     "height": 480,
+     "class": "official_recommended",
+     "source": "youtube-answer-6375112",
+     "ratio_exception": true,
+     "note": "official value; rounded 16:9"
+    },
+    {
+     "width": 640,
+     "height": 360,
+     "class": "official_recommended",
+     "source": "youtube-answer-6375112"
+    },
+    {
+     "width": 426,
+     "height": 240,
+     "class": "official_recommended",
+     "source": "youtube-answer-6375112",
+     "ratio_exception": true,
+     "note": "official value; rounded 16:9"
+    },
+    {
+     "width": 7680,
+     "height": 4320,
+     "class": "official_recommended",
+     "source": "youtube-answer-6375112"
+    }
+   ],
+   "file_formats": {
+    "value": [
+     "mov",
+     "mpeg-1",
+     "mpeg-2",
+     "mp4",
+     "mpg",
+     "avi",
+     "wmv",
+     "mpegps",
+     "flv",
+     "3gpp",
+     "webm",
+     "dnxhr",
+     "prores",
+     "cineform",
+     "hevc"
+    ],
+    "class": "official_supported",
+    "source": "youtube-troubleshooter-2888402"
+   },
+   "duration_s": {
+    "min": null,
+    "max": 43200,
+    "class": "official_required",
+    "source": "youtube-answer-71673",
+    "note": "maximum 12 h or 256 GB; 15 minutes by default for unverified accounts"
+   },
+   "fps": {
+    "recommended": "keep the recording frame rate",
+    "supported": [
+     24,
+     25,
+     30,
+     48,
+     50,
+     60
+    ],
+    "class": "official_recommended",
+    "source": "youtube-answer-1722171",
+    "note": "common rates; other rates are acceptable"
+   },
+   "max_file_size_mb": {
+    "value": 262144,
+    "class": "official_required",
+    "source": "youtube-answer-71673",
+    "note": "256 GB or 12 hours, whichever is less"
+   },
+   "safe_zones": [
+    "trazo-margin-5pct",
+    "youtube-ads-horizontal-16x9"
+   ],
+   "constraints": [
+    "16:9 is the standard aspect ratio on computers; other ratios are accepted and the player adapts",
+    "Avoid adding padding or black bars directly to the video (answer/6375112)",
+    "MP4, H.264 High Profile, progressive, 4:2:0 recommended (answer/1722171)"
+   ],
+   "aliases": [
+    "youtube full hd",
+    "youtube 1080p",
+    "video de youtube",
+    "youtube video",
+    "video horizontal de youtube",
+    "youtube horizontal"
+   ],
+   "verification_status": "verified",
+   "resolution_family": "fullhd"
+  },
+  {
+   "id": "youtube-video-qhd",
+   "name": "YouTube video QHD 1440p",
+   "platform": "youtube",
+   "placement": "video",
+   "content_type": "video",
+   "context": "organic",
+   "aspect_ratio": "16:9",
+   "orientation": "landscape",
+   "recommended_resolution": {
+    "width": 2560,
+    "height": 1440,
+    "class": "official_recommended",
+    "source": "youtube-answer-6375112",
+    "note": "resolution listed by YouTube for the default 16:9 aspect ratio"
+   },
+   "file_formats": {
+    "value": [
+     "mov",
+     "mpeg-1",
+     "mpeg-2",
+     "mp4",
+     "mpg",
+     "avi",
+     "wmv",
+     "mpegps",
+     "flv",
+     "3gpp",
+     "webm",
+     "dnxhr",
+     "prores",
+     "cineform",
+     "hevc"
+    ],
+    "class": "official_supported",
+    "source": "youtube-troubleshooter-2888402"
+   },
+   "duration_s": {
+    "min": null,
+    "max": 43200,
+    "class": "official_required",
+    "source": "youtube-answer-71673",
+    "note": "maximum 12 h or 256 GB; 15 minutes by default for unverified accounts"
+   },
+   "fps": {
+    "recommended": "keep the recording frame rate",
+    "supported": [
+     24,
+     25,
+     30,
+     48,
+     50,
+     60
+    ],
+    "class": "official_recommended",
+    "source": "youtube-answer-1722171",
+    "note": "common rates; other rates are acceptable"
+   },
+   "max_file_size_mb": {
+    "value": 262144,
+    "class": "official_required",
+    "source": "youtube-answer-71673",
+    "note": "256 GB or 12 hours, whichever is less"
+   },
+   "safe_zones": [],
+   "constraints": [
+    "16:9 is the standard aspect ratio on computers; other ratios are accepted and the player adapts",
+    "Avoid adding padding or black bars directly to the video (answer/6375112)",
+    "MP4, H.264 High Profile, progressive, 4:2:0 recommended (answer/1722171)"
+   ],
+   "aliases": [
+    "youtube qhd",
+    "youtube 1440p"
+   ],
+   "verification_status": "verified",
+   "resolution_family": "qhd"
+  },
+  {
+   "id": "youtube-video-4k",
+   "name": "YouTube video 4K 2160p",
+   "platform": "youtube",
+   "placement": "video",
+   "content_type": "video",
+   "context": "organic",
+   "aspect_ratio": "16:9",
+   "orientation": "landscape",
+   "recommended_resolution": {
+    "width": 3840,
+    "height": 2160,
+    "class": "official_recommended",
+    "source": "youtube-answer-6375112",
+    "note": "resolution listed by YouTube for the default 16:9 aspect ratio"
+   },
+   "file_formats": {
+    "value": [
+     "mov",
+     "mpeg-1",
+     "mpeg-2",
+     "mp4",
+     "mpg",
+     "avi",
+     "wmv",
+     "mpegps",
+     "flv",
+     "3gpp",
+     "webm",
+     "dnxhr",
+     "prores",
+     "cineform",
+     "hevc"
+    ],
+    "class": "official_supported",
+    "source": "youtube-troubleshooter-2888402"
+   },
+   "duration_s": {
+    "min": null,
+    "max": 43200,
+    "class": "official_required",
+    "source": "youtube-answer-71673",
+    "note": "maximum 12 h or 256 GB; 15 minutes by default for unverified accounts"
+   },
+   "fps": {
+    "recommended": "keep the recording frame rate",
+    "supported": [
+     24,
+     25,
+     30,
+     48,
+     50,
+     60
+    ],
+    "class": "official_recommended",
+    "source": "youtube-answer-1722171",
+    "note": "common rates; other rates are acceptable"
+   },
+   "max_file_size_mb": {
+    "value": 262144,
+    "class": "official_required",
+    "source": "youtube-answer-71673",
+    "note": "256 GB or 12 hours, whichever is less"
+   },
+   "safe_zones": [],
+   "constraints": [
+    "16:9 is the standard aspect ratio on computers; other ratios are accepted and the player adapts",
+    "Avoid adding padding or black bars directly to the video (answer/6375112)",
+    "MP4, H.264 High Profile, progressive, 4:2:0 recommended (answer/1722171)",
+    "Viewing 4K in 4K needs a browser or device with VP9"
+   ],
+   "aliases": [
+    "youtube 4k",
+    "youtube 2160p"
+   ],
+   "verification_status": "verified",
+   "resolution_family": "4k"
+  },
+  {
+   "id": "youtube-thumbnail",
+   "name": "YouTube video thumbnail",
+   "platform": "youtube",
+   "placement": "thumbnail",
+   "content_type": "image",
+   "context": "organic",
+   "aspect_ratio": "16:9",
+   "orientation": "landscape",
+   "recommended_resolution": {
+    "width": 3840,
+    "height": 2160,
+    "class": "official_recommended",
+    "source": "youtube-answer-72431"
+   },
+   "min_dimensions": {
+    "width": 640,
+    "height": null,
+    "class": "official_recommended",
+    "source": "youtube-answer-72431",
+    "note": "minimum width 640 px for videos"
+   },
+   "file_formats": {
+    "value": [
+     "jpg",
+     "png"
+    ],
+    "class": "official_recommended",
+    "source": "youtube-answer-72431",
+    "note": "\"image formats such as JPG or PNG\"; not a closed list"
+   },
+   "max_file_size_mb": {
+    "value": 50,
+    "class": "official_recommended",
+    "source": "youtube-answer-72431",
+    "note": "50 MB for video thumbnails"
+   },
+   "safe_zones": [],
+   "constraints": [
+    "16:9 aspect ratio recommended",
+    "Requires a verified account; a daily upload limit applies",
+    "The Google Ads thumbnail spec differs (1280x720, under 2 MB) and is advertising only"
+   ],
+   "aliases": [
+    "miniatura de youtube",
+    "thumbnail",
+    "youtube thumbnail"
+   ],
+   "verification_status": "verified"
+  },
+  {
+   "id": "youtube-thumbnail-shorts",
+   "name": "YouTube Shorts thumbnail",
+   "platform": "youtube",
+   "placement": "thumbnail-shorts",
+   "content_type": "image",
+   "context": "organic",
+   "aspect_ratio": "9:16",
+   "orientation": "portrait",
+   "recommended_resolution": {
+    "width": 2160,
+    "height": 3840,
+    "class": "official_recommended",
+    "source": "youtube-answer-72431"
+   },
+   "min_dimensions": {
+    "width": null,
+    "height": 640,
+    "class": "official_recommended",
+    "source": "youtube-answer-72431",
+    "note": "minimum height 640 px for Shorts"
+   },
+   "file_formats": {
+    "value": [
+     "jpg",
+     "png"
+    ],
+    "class": "official_recommended",
+    "source": "youtube-answer-72431"
+   },
+   "max_file_size_mb": {
+    "value": 50,
+    "class": "official_recommended",
+    "source": "youtube-answer-72431",
+    "note": "desktop; the page gives mobile limits only for video and podcasts"
+   },
+   "safe_zones": [],
+   "constraints": [],
+   "aliases": [
+    "miniatura de short",
+    "miniatura de shorts",
+    "shorts thumbnail",
+    "youtube shorts thumbnail"
+   ],
+   "verification_status": "verified"
+  },
+  {
+   "id": "youtube-channel-banner",
+   "name": "YouTube channel banner",
+   "platform": "youtube",
+   "placement": "channel-banner",
+   "content_type": "image",
+   "context": "organic",
+   "aspect_ratio": "16:9",
+   "orientation": "landscape",
+   "recommended_resolution": {
+    "width": 2560,
+    "height": 1440,
+    "class": "official_recommended",
+    "source": "youtube-answer-10456525",
+    "note": "recommended especially for TV"
+   },
+   "min_dimensions": {
+    "width": 2048,
+    "height": 1152,
+    "class": "official_recommended",
+    "source": "youtube-answer-10456525"
+   },
+   "file_formats": {
+    "value": [
+     "jpg",
+     "png"
+    ],
+    "class": "unverified",
+    "source": "youtube-answer-10456525",
+    "note": "file formats are not listed on the official page"
+   },
+   "max_file_size_mb": {
+    "value": 6,
+    "class": "official_recommended",
+    "source": "youtube-answer-10456525",
+    "note": "6 MB or smaller (the Spanish page words it as a recommendation)"
+   },
+   "safe_zones": [
+    "youtube-banner-text-safe"
+   ],
+   "constraints": [
+    "Cropped on certain views and devices",
+    "Safe area for text and logos is 1235x338 px at 2048x1152; no figure is published for 2560x1440",
+    "Maximum dimensions are not documented"
+   ],
+   "aliases": [
+    "banner de youtube",
+    "banner de canal",
+    "cabecera de youtube",
+    "youtube banner",
+    "channel art"
+   ],
+   "verification_status": "partially_verified"
+  },
+  {
+   "id": "youtube-channel-avatar",
+   "name": "YouTube channel profile picture",
+   "platform": "youtube",
+   "placement": "channel-avatar",
+   "content_type": "image",
+   "context": "organic",
+   "aspect_ratio": "1:1",
+   "orientation": "square",
+   "recommended_resolution": null,
+   "file_formats": {
+    "value": [
+     "jpg",
+     "gif",
+     "bmp",
+     "png"
+    ],
+    "class": "official_required",
+    "source": "youtube-answer-10456525",
+    "note": "animated GIFs are not allowed"
+   },
+   "max_file_size_mb": {
+    "value": 15,
+    "class": "official_required",
+    "source": "youtube-answer-10456525"
+   },
+   "safe_zones": [],
+   "constraints": [
+    "Renders at 98x98 px; a square or round image is recommended",
+    "No recommended upload resolution is documented (800x800, common in third-party sites, is not official)"
+   ],
+   "aliases": [
+    "foto de perfil de youtube",
+    "avatar de youtube",
+    "logo de canal de youtube",
+    "youtube avatar"
+   ],
+   "verification_status": "partially_verified"
+  },
+  {
+   "id": "vimeo-video",
+   "name": "Vimeo video",
+   "platform": "vimeo",
+   "placement": "video",
+   "content_type": "video",
+   "context": "organic",
+   "aspect_ratio": "16:9",
+   "orientation": "landscape",
+   "recommended_resolution": {
+    "width": 1920,
+    "height": 1080,
+    "class": "official_recommended",
+    "source": "vimeo-33169-video-and-audio-compression-guidelines"
+   },
+   "alternative_resolutions": [
+    {
+     "width": 1280,
+     "height": 720,
+     "class": "official_recommended",
+     "source": "vimeo-33169-video-and-audio-compression-guidelines"
+    },
+    {
+     "width": 2560,
+     "height": 1440,
+     "class": "official_recommended",
+     "source": "vimeo-33169-video-and-audio-compression-guidelines"
+    },
+    {
+     "width": 3840,
+     "height": 2160,
+     "class": "official_recommended",
+     "source": "vimeo-33169-video-and-audio-compression-guidelines"
+    }
+   ],
+   "file_formats": {
+    "value": [
+     "mp4",
+     "mov"
+    ],
+    "class": "official_supported",
+    "source": "vimeo-107409-about-preparing-video-file-for-upload",
+    "note": "a variety of types; MP4 and MOV preferred"
+   },
+   "duration_s": {
+    "min": null,
+    "max": 86400,
+    "class": "official_required",
+    "source": "vimeo-8774922216721-how-to-upload-a-video-to-vimeo",
+    "note": "uploads longer than 24 hours are not supported"
+   },
+   "fps": {
+    "recommended": "native constant frame rate",
+    "supported": [
+     23.98,
+     24,
+     25,
+     29.97,
+     30,
+     50,
+     59.94,
+     60
+    ],
+    "class": "official_recommended",
+    "source": "vimeo-33169-video-and-audio-compression-guidelines",
+    "note": "above 60 fps Vimeo reduces the rate"
+   },
+   "max_file_size_mb": {
+    "value": 204800,
+    "class": "official_recommended",
+    "source": "vimeo-107409-about-preparing-video-file-for-upload",
+    "note": "advisory: keep files under 200 GB; not a hard limit"
+   },
+   "safe_zones": [],
+   "constraints": [
+    "Other documented shapes: 4:3 640x480, 17:9 4096x2160 and 8192x4320, 2:1 4096x2048",
+    "H.264 supports up to 4K; H.265 up to 8K",
+    "Square pixels (1:1) recommended",
+    "Every video is displayed at its correct aspect ratio"
+   ],
+   "aliases": [
+    "video de vimeo",
+    "vimeo video"
+   ],
+   "verification_status": "verified"
+  },
+  {
+   "id": "vimeo-video-vertical",
+   "name": "Vimeo vertical video",
+   "platform": "vimeo",
+   "placement": "video-vertical",
+   "content_type": "video",
+   "context": "organic",
+   "aspect_ratio": "9:16",
+   "orientation": "portrait",
+   "recommended_resolution": {
+    "width": 1080,
+    "height": 1920,
+    "class": "official_supported",
+    "source": "vimeo-change-my-video-s-aspect-ratio-in-the-editor",
+    "note": "aspect option of the Vimeo editor, not an upload requirement"
+   },
+   "alternative_resolutions": [
+    {
+     "width": 720,
+     "height": 1280,
+     "class": "official_supported",
+     "source": "vimeo-change-my-video-s-aspect-ratio-in-the-editor"
+    }
+   ],
+   "file_formats": {
+    "value": [
+     "mp4",
+     "mov"
+    ],
+    "class": "official_supported",
+    "source": "vimeo-107409-about-preparing-video-file-for-upload"
+   },
+   "safe_zones": [
+    "trazo-vertical-9x16-conservative"
+   ],
+   "constraints": [
+    "The Vimeo upload help lists no vertical specification; 9:16 appears only in the editor aspect-ratio options"
+   ],
+   "aliases": [
+    "vimeo vertical",
+    "vimeo 9:16"
+   ],
+   "verification_status": "partially_verified"
+  },
+  {
+   "id": "vimeo-thumbnail",
+   "name": "Vimeo video thumbnail",
+   "platform": "vimeo",
+   "placement": "thumbnail",
+   "content_type": "image",
+   "context": "organic",
+   "aspect_ratio": "16:9",
+   "orientation": "landscape",
+   "recommended_resolution": {
+    "width": 1920,
+    "height": 1080,
+    "class": "trazo_preset",
+    "source": "vimeo-w-to-change-the-thumbnail-image-for-my-video",
+    "note": "Vimeo recommends the exact dimensions of the video; 1920x1080 assumes a Full HD video"
+   },
+   "file_formats": {
+    "value": [
+     "jpg",
+     "jpeg",
+     "gif",
+     "bmp",
+     "tiff",
+     "png"
+    ],
+    "class": "official_supported",
+    "source": "vimeo-w-to-change-the-thumbnail-image-for-my-video",
+    "note": "animated GIFs are not supported"
+   },
+   "safe_zones": [],
+   "constraints": [
+    "At least 80% of the image must have alpha above 250 (opaque)",
+    "Maximum size and minimum dimensions are not documented"
+   ],
+   "aliases": [
+    "miniatura de vimeo",
+    "vimeo thumbnail"
+   ],
+   "verification_status": "partially_verified"
+  },
+  {
+   "id": "instagram-reels",
+   "name": "Instagram Reels",
+   "platform": "instagram",
+   "placement": "reels",
+   "content_type": "video",
+   "context": "organic",
+   "aspect_ratio": "9:16",
+   "orientation": "portrait",
+   "recommended_resolution": {
+    "width": 1080,
+    "height": 1920,
+    "class": "trazo_preset",
+    "source": "meta-ig-user-media",
+    "note": "API recommends 9:16 and a maximum width of 1920; Meta documents 1440x2560 only for ads"
+   },
+   "min_dimensions": {
+    "width": 720,
+    "height": null,
+    "class": "official_recommended",
+    "source": "instagram-1038071743007909",
+    "note": "minimum resolution 720 px"
+   },
+   "max_dimensions": {
+    "width": 1920,
+    "height": null,
+    "class": "official_required",
+    "source": "meta-ig-user-media",
+    "note": "maximum width when publishing through the API"
+   },
+   "file_formats": {
+    "value": [
+     "mp4",
+     "mov"
+    ],
+    "class": "official_supported",
+    "source": "meta-ig-user-media",
+    "note": "publishing API"
+   },
+   "duration_s": {
+    "min": 3,
+    "max": 1200,
+    "class": "official_supported",
+    "source": "instagram-2720958398006062",
+    "note": "app up to 20 minutes; API 3 s-15 min; over 3 minutes is not recommended to new audiences"
+   },
+   "fps": {
+    "recommended": 30,
+    "supported": {
+     "min": 23,
+     "max": 60
+    },
+    "class": "official_recommended",
+    "source": "instagram-1038071743007909",
+    "note": "help asks for at least 30 fps; the publishing API accepts 23-60"
+   },
+   "max_file_size_mb": {
+    "value": 300,
+    "class": "official_required",
+    "source": "meta-ig-user-media",
+    "note": "API upload limit; the app limit is not documented"
+   },
+   "safe_zones": [
+    "trazo-vertical-9x16-conservative",
+    "meta-ads-vertical-9x16"
+   ],
+   "constraints": [
+    "Accepted aspect ratio 1.91:1 to 9:16 (help.instagram.com/1038071743007909)",
+    "No organic safe zone is published; the 14/35/6 % figures belong to ads",
+    "Cover photo recommended 420x654 px (1:1.55); a non-9:16 cover is cropped"
+   ],
+   "aliases": [
+    "instagram reels",
+    "reel de instagram",
+    "reels de instagram",
+    "ig reels",
+    "ig reel",
+    "reel instagram"
+   ],
+   "verification_status": "partially_verified"
+  },
+  {
+   "id": "instagram-stories",
+   "name": "Instagram Stories",
+   "platform": "instagram",
+   "placement": "stories",
+   "content_type": "video",
+   "context": "organic",
+   "aspect_ratio": "9:16",
+   "orientation": "portrait",
+   "recommended_resolution": {
+    "width": 1080,
+    "height": 1920,
+    "class": "trazo_preset",
+    "source": "meta-instagram-platform-content-publishing",
+    "note": "API recommends 9:16; organic pixel sizes are not documented"
+   },
+   "max_dimensions": {
+    "width": 1920,
+    "height": null,
+    "class": "official_required",
+    "source": "meta-ig-user-media",
+    "note": "maximum video width through the API"
+   },
+   "file_formats": {
+    "value": [
+     "mp4",
+     "mov",
+     "jpg"
+    ],
+    "class": "official_supported",
+    "source": "meta-instagram-platform-content-publishing",
+    "note": "publishing API: JPEG images, MOV/MP4 video"
+   },
+   "duration_s": {
+    "min": 3,
+    "max": 60,
+    "class": "official_required",
+    "source": "meta-instagram-platform-content-publishing",
+    "note": "publishing API; the in-app limit is not documented"
+   },
+   "fps": {
+    "recommended": null,
+    "supported": {
+     "min": 23,
+     "max": 60
+    },
+    "class": "official_supported",
+    "source": "meta-instagram-platform-content-publishing"
+   },
+   "max_file_size_mb": {
+    "value": 100,
+    "class": "official_required",
+    "source": "meta-instagram-platform-content-publishing",
+    "note": "API video limit; images 8 MB"
+   },
+   "safe_zones": [
+    "trazo-vertical-9x16-conservative",
+    "meta-ads-vertical-9x16"
+   ],
+   "constraints": [
+    "No organic safe zone is published; the 14/35/6 % figures belong to ads"
+   ],
+   "aliases": [
+    "historia de instagram",
+    "historias de instagram",
+    "instagram stories",
+    "instagram story",
+    "story de instagram",
+    "stories de instagram",
+    "ig stories"
+   ],
+   "verification_status": "partially_verified"
+  },
+  {
+   "id": "instagram-feed-square",
+   "name": "Instagram feed 1:1",
+   "platform": "instagram",
+   "placement": "feed-square",
+   "content_type": "image",
+   "context": "organic",
+   "aspect_ratio": "1:1",
+   "orientation": "square",
+   "recommended_resolution": {
+    "width": 1080,
+    "height": 1080,
+    "class": "official_supported",
+    "source": "instagram-1631821640426723",
+    "note": "photos are shared up to 1080 px wide"
+   },
+   "min_dimensions": {
+    "width": 320,
+    "height": null,
+    "class": "official_supported",
+    "source": "instagram-1631821640426723",
+    "note": "narrower photos are enlarged to 320 px"
+   },
+   "max_dimensions": {
+    "width": 1080,
+    "height": null,
+    "class": "official_supported",
+    "source": "instagram-1631821640426723",
+    "note": "wider photos are reduced to 1080 px (the API accepts up to 1440)"
+   },
+   "file_formats": {
+    "value": [
+     "jpg",
+     "png",
+     "heic"
+    ],
+    "class": "official_supported",
+    "source": "instagram-269314186824048",
+    "note": "the publishing API accepts JPEG only (8 MB)"
+   },
+   "safe_zones": [
+    "trazo-margin-5pct"
+   ],
+   "constraints": [
+    "Photo aspect ratio range 1.91:1 to 3:4 in the help; 4:5 to 1.91:1 through the API"
+   ],
+   "aliases": [
+    "feed cuadrado",
+    "instagram cuadrado",
+    "post cuadrado de instagram",
+    "publicacion cuadrada de instagram"
+   ],
+   "verification_status": "verified"
+  },
+  {
+   "id": "instagram-feed-portrait",
+   "name": "Instagram feed 4:5",
+   "platform": "instagram",
+   "placement": "feed-portrait",
+   "content_type": "image",
+   "context": "organic",
+   "aspect_ratio": "4:5",
+   "orientation": "portrait",
+   "recommended_resolution": {
+    "width": 1080,
+    "height": 1350,
+    "class": "trazo_preset",
+    "source": "instagram-1631821640426723",
+    "note": "inside the official 1080-wide range (566-1440 px tall)"
+   },
+   "min_dimensions": {
+    "width": 320,
+    "height": null,
+    "class": "official_supported",
+    "source": "instagram-1631821640426723"
+   },
+   "max_dimensions": {
+    "width": 1080,
+    "height": null,
+    "class": "official_supported",
+    "source": "instagram-1631821640426723"
+   },
+   "file_formats": {
+    "value": [
+     "jpg",
+     "png",
+     "heic"
+    ],
+    "class": "official_supported",
+    "source": "instagram-269314186824048"
+   },
+   "safe_zones": [
+    "trazo-margin-5pct"
+   ],
+   "constraints": [
+    "4:5 is the tallest ratio the publishing API accepts"
+   ],
+   "aliases": [
+    "feed vertical de instagram",
+    "instagram 4:5",
+    "instagram vertical",
+    "feed vertical"
+   ],
+   "verification_status": "partially_verified"
+  },
+  {
+   "id": "instagram-feed-portrait-3x4",
+   "name": "Instagram feed 3:4",
+   "platform": "instagram",
+   "placement": "feed-portrait-3x4",
+   "content_type": "image",
+   "context": "organic",
+   "aspect_ratio": "3:4",
+   "orientation": "portrait",
+   "recommended_resolution": {
+    "width": 1080,
+    "height": 1440,
+    "class": "official_supported",
+    "source": "instagram-1631821640426723",
+    "note": "upper limit of the help range; not accepted through the API"
+   },
+   "file_formats": {
+    "value": [
+     "jpg",
+     "png",
+     "heic"
+    ],
+    "class": "official_supported",
+    "source": "instagram-269314186824048"
+   },
+   "safe_zones": [
+    "trazo-margin-5pct"
+   ],
+   "constraints": [],
+   "aliases": [
+    "instagram 3:4",
+    "feed 3:4 de instagram"
+   ],
+   "verification_status": "partially_verified"
+  },
+  {
+   "id": "instagram-feed-landscape",
+   "name": "Instagram feed 1.91:1",
+   "platform": "instagram",
+   "placement": "feed-landscape",
+   "content_type": "image",
+   "context": "organic",
+   "aspect_ratio": "191:100",
+   "orientation": "landscape",
+   "recommended_resolution": {
+    "width": 1080,
+    "height": 566,
+    "class": "official_supported",
+    "source": "instagram-1631821640426723",
+    "ratio_exception": true,
+    "note": "official example height 566 px for the 1.91:1 limit (rounded)"
+   },
+   "file_formats": {
+    "value": [
+     "jpg",
+     "png",
+     "heic"
+    ],
+    "class": "official_supported",
+    "source": "instagram-269314186824048"
+   },
+   "safe_zones": [
+    "trazo-margin-5pct"
+   ],
+   "constraints": [
+    "16:9 (1.78:1) lies inside the range but no official pixel size is published"
+   ],
+   "aliases": [
+    "feed horizontal de instagram",
+    "instagram horizontal",
+    "instagram 1.91:1",
+    "feed horizontal"
+   ],
+   "verification_status": "verified"
+  },
+  {
+   "id": "instagram-carousel",
+   "name": "Instagram carousel",
+   "platform": "instagram",
+   "placement": "carousel",
+   "content_type": "image",
+   "context": "organic",
+   "aspect_ratio": "4:5",
+   "orientation": "portrait",
+   "recommended_resolution": {
+    "width": 1080,
+    "height": 1350,
+    "class": "trazo_preset",
+    "source": "instagram-1631821640426723",
+    "note": "4:5 uses the most feed space"
+   },
+   "alternative_resolutions": [
+    {
+     "width": 1080,
+     "height": 1080,
+     "class": "official_supported",
+     "source": "instagram-1631821640426723",
+     "aspect_ratio": "1:1"
+    }
+   ],
+   "file_formats": {
+    "value": [
+     "jpg",
+     "png",
+     "heic"
+    ],
+    "class": "official_supported",
+    "source": "instagram-269314186824048"
+   },
+   "safe_zones": [
+    "trazo-margin-5pct"
+   ],
+   "constraints": [
+    "Up to 20 items",
+    "All items must share the same orientation (required)",
+    "Through the API items are cropped to the first image (1:1 by default)"
+   ],
+   "aliases": [
+    "carrusel de instagram",
+    "instagram carousel",
+    "carrusel",
+    "carousel",
+    "carrusel de fotos"
+   ],
+   "verification_status": "partially_verified"
+  },
+  {
+   "id": "facebook-reels",
+   "name": "Facebook Reels",
+   "platform": "facebook",
+   "placement": "reels",
+   "content_type": "video",
+   "context": "organic",
+   "aspect_ratio": "9:16",
+   "orientation": "portrait",
+   "recommended_resolution": {
+    "width": 1080,
+    "height": 1920,
+    "class": "official_recommended",
+    "source": "meta-guides-reels-publishing",
+    "note": "API recommended size; the help only says 1080p"
+   },
+   "min_dimensions": {
+    "width": 540,
+    "height": 960,
+    "class": "official_required",
+    "source": "meta-guides-reels-publishing",
+    "note": "API"
+   },
+   "file_formats": {
+    "value": [
+     "mp4"
+    ],
+    "class": "official_recommended",
+    "source": "meta-help-1197310377458196",
+    "note": "H.264/H.265 (VP9 and AV1 also accepted)"
+   },
+   "duration_s": {
+    "min": 3,
+    "max": 90,
+    "class": "official_required",
+    "source": "meta-guides-reels-publishing",
+    "note": "publishing API; the app accepts any duration"
+   },
+   "fps": {
+    "recommended": null,
+    "supported": {
+     "min": 24,
+     "max": 60
+    },
+    "class": "official_recommended",
+    "source": "meta-help-1197310377458196"
+   },
+   "safe_zones": [
+    "trazo-vertical-9x16-conservative",
+    "meta-ads-vertical-9x16"
+   ],
+   "constraints": [
+    "Vertical is recommended",
+    "No organic safe zone is published"
+   ],
+   "aliases": [
+    "facebook reels",
+    "reel de facebook",
+    "reels de facebook",
+    "fb reels"
+   ],
+   "verification_status": "partially_verified"
+  },
+  {
+   "id": "facebook-stories",
+   "name": "Facebook Stories",
+   "platform": "facebook",
+   "placement": "stories",
+   "content_type": "video",
+   "context": "organic",
+   "aspect_ratio": "9:16",
+   "orientation": "portrait",
+   "recommended_resolution": {
+    "width": 1080,
+    "height": 1920,
+    "class": "official_required",
+    "source": "meta-video-api-page-stories-api",
+    "note": "Page Stories API video"
+   },
+   "min_dimensions": {
+    "width": 540,
+    "height": 960,
+    "class": "official_required",
+    "source": "meta-video-api-page-stories-api"
+   },
+   "file_formats": {
+    "value": [
+     "mp4",
+     "jpeg",
+     "bmp",
+     "png",
+     "gif",
+     "tiff"
+    ],
+    "class": "official_required",
+    "source": "meta-video-api-page-stories-api",
+    "note": "video MP4 recommended; photos 10 MB"
+   },
+   "duration_s": {
+    "min": null,
+    "max": 60,
+    "class": "official_required",
+    "source": "meta-video-api-page-stories-api"
+   },
+   "fps": {
+    "recommended": null,
+    "supported": {
+     "min": 24,
+     "max": 60
+    },
+    "class": "official_required",
+    "source": "meta-video-api-page-stories-api"
+   },
+   "max_file_size_mb": {
+    "value": 10,
+    "class": "official_required",
+    "source": "meta-video-api-page-stories-api",
+    "note": "photos"
+   },
+   "safe_zones": [
+    "trazo-vertical-9x16-conservative",
+    "meta-ads-vertical-9x16"
+   ],
+   "constraints": [
+    "Organic Page Stories are documented only for the API"
+   ],
+   "aliases": [
+    "historia de facebook",
+    "historias de facebook",
+    "facebook stories",
+    "facebook story",
+    "story de facebook"
+   ],
+   "verification_status": "partially_verified"
+  },
+  {
+   "id": "facebook-feed",
+   "name": "Facebook feed",
+   "platform": "facebook",
+   "placement": "feed",
+   "content_type": "image",
+   "context": "organic",
+   "aspect_ratio": "4:5",
+   "orientation": "portrait",
+   "recommended_resolution": {
+    "width": 1080,
+    "height": 1350,
+    "class": "trazo_preset",
+    "source": "meta-image-facebook-feed",
+    "note": "Meta documents 1440x1800 4:5 only for feed ads; no organic ratio or size is published"
+   },
+   "safe_zones": [
+    "trazo-margin-5pct"
+   ],
+   "constraints": [
+    "Organic feed specifications were not found on official pages",
+    "The ad spec (4:5, 1440x1800, 30 MB) is not applied to organic posts"
+   ],
+   "aliases": [
+    "feed de facebook",
+    "publicacion de facebook",
+    "facebook post",
+    "post de facebook",
+    "facebook feed"
+   ],
+   "verification_status": "unverified"
+  },
+  {
+   "id": "facebook-cover",
+   "name": "Facebook Page cover",
+   "platform": "facebook",
+   "placement": "cover",
+   "content_type": "image",
+   "context": "organic",
+   "aspect_ratio": "16:9",
+   "orientation": "landscape",
+   "recommended_resolution": {
+    "width": 851,
+    "height": 315,
+    "class": "official_recommended",
+    "source": "meta-help-125379114252045-51458f",
+    "ratio_exception": true,
+    "note": "official example 851x315 px; it is 2.70:1 and contradicts the 16:9 desktop ratio on the same page"
+   },
+   "min_dimensions": {
+    "width": 400,
+    "height": 150,
+    "class": "official_recommended",
+    "source": "meta-help-125379114252045-51458f"
+   },
+   "file_formats": {
+    "value": [
+     "jpg",
+     "png"
+    ],
+    "class": "official_recommended",
+    "source": "meta-help-125379114252045-51458f",
+    "note": "sRGB JPG; PNG when it has a logo or text"
+   },
+   "max_file_size_mb": {
+    "value": 0.1,
+    "class": "official_recommended",
+    "source": "meta-help-125379114252045-51458f",
+    "note": "under 100 KB loads fastest"
+   },
+   "safe_zones": [],
+   "constraints": [
+    "The official page states 16:9 on desktop and 2.4:1 on mobile",
+    "The profile picture overlaps the cover by about 40 px on mobile",
+    "Personal-profile covers must be at least 720 px wide"
+   ],
+   "aliases": [
+    "portada de facebook",
+    "facebook cover",
+    "cover de facebook",
+    "portada de pagina de facebook"
+   ],
+   "verification_status": "partially_verified"
+  },
+  {
+   "id": "tiktok-video",
+   "name": "TikTok vertical video",
+   "platform": "tiktok",
+   "placement": "video",
+   "content_type": "video",
+   "context": "organic",
+   "aspect_ratio": "9:16",
+   "orientation": "portrait",
+   "recommended_resolution": {
+    "width": 1080,
+    "height": 1920,
+    "class": "trazo_preset",
+    "source": "tiktok-article-creative-best-practices",
+    "note": "no organic recommendation exists; TikTok ads recommend 9:16 at 540x960 or more"
+   },
+   "alternative_resolutions": [
+    {
+     "width": 720,
+     "height": 1280,
+     "class": "trazo_preset",
+     "source": "tiktok-article-creative-best-practices"
+    }
+   ],
+   "min_dimensions": {
+    "width": 360,
+    "height": 360,
+    "class": "official_supported",
+    "source": "tiktok-en-content-posting-api-media-transfer-guide",
+    "note": "API"
+   },
+   "max_dimensions": {
+    "width": 4096,
+    "height": 4096,
+    "class": "official_supported",
+    "source": "tiktok-en-content-posting-api-media-transfer-guide",
+    "note": "API"
+   },
+   "file_formats": {
+    "value": [
+     "mp4",
+     "webm",
+     "mov"
+    ],
+    "class": "official_supported",
+    "source": "tiktok-en-content-posting-api-media-transfer-guide",
+    "note": "MP4 recommended; H.264 recommended"
+   },
+   "duration_s": {
+    "min": null,
+    "max": 3600,
+    "class": "official_supported",
+    "source": "tiktok-creating-videos-camera-tools",
+    "note": "app upload up to 60 minutes; API 3-10 minutes depending on the account"
+   },
+   "fps": {
+    "recommended": null,
+    "supported": {
+     "min": 23,
+     "max": 60
+    },
+    "class": "official_supported",
+    "source": "tiktok-en-content-posting-api-media-transfer-guide"
+   },
+   "max_file_size_mb": {
+    "value": 4096,
+    "class": "official_supported",
+    "source": "tiktok-en-content-posting-api-media-transfer-guide",
+    "note": "API 4 GB; TikTok Studio web 30 GB; the mobile app limit is not documented"
+   },
+   "safe_zones": [
+    "trazo-vertical-9x16-conservative",
+    "tiktok-ads-infeed-9x16"
+   ],
+   "constraints": [
+    "TikTok publishes no organic safe zone; ad zones are reference only",
+    "TikTok Studio on the web also accepts horizontal video"
+   ],
+   "aliases": [
+    "video de tiktok",
+    "tiktok video"
+   ],
+   "verification_status": "partially_verified"
+  },
+  {
+   "id": "tiktok-photo-post",
+   "name": "TikTok photo post",
+   "platform": "tiktok",
+   "placement": "photo-post",
+   "content_type": "image",
+   "context": "organic",
+   "aspect_ratio": "9:16",
+   "orientation": "portrait",
+   "recommended_resolution": {
+    "width": 1080,
+    "height": 1920,
+    "class": "trazo_preset",
+    "source": "tiktok-en-content-posting-api-media-transfer-guide",
+    "note": "API maximum is 1080p; no organic aspect ratios are published"
+   },
+   "file_formats": {
+    "value": [
+     "jpeg",
+     "webp"
+    ],
+    "class": "official_supported",
+    "source": "tiktok-en-content-posting-api-media-transfer-guide",
+    "note": "documented for the API"
+   },
+   "max_file_size_mb": {
+    "value": 20,
+    "class": "official_supported",
+    "source": "tiktok-en-content-posting-api-media-transfer-guide",
+    "note": "per image, API"
+   },
+   "safe_zones": [
+    "trazo-vertical-9x16-conservative"
+   ],
+   "constraints": [
+    "Up to 35 photos per post",
+    "The carousel-ad specs (1200x628, 640x640, 720x1280) are advertising only"
+   ],
+   "aliases": [
+    "fotos de tiktok",
+    "publicacion de fotos de tiktok",
+    "tiktok photo",
+    "carrusel de tiktok"
+   ],
+   "verification_status": "partially_verified"
+  },
+  {
+   "id": "tiktok-cover",
+   "name": "TikTok video cover",
+   "platform": "tiktok",
+   "placement": "cover",
+   "content_type": "image",
+   "context": "organic",
+   "aspect_ratio": "9:16",
+   "orientation": "portrait",
+   "recommended_resolution": {
+    "width": 1080,
+    "height": 1920,
+    "class": "official_recommended",
+    "source": "tiktok-article-high-quality-video-covers"
+   },
+   "safe_zones": [
+    "trazo-vertical-9x16-conservative"
+   ],
+   "constraints": [
+    "Minimum size, format and weight are not published",
+    "Creator Academy only advises keeping the subject centred"
+   ],
+   "aliases": [
+    "portada de tiktok",
+    "tiktok cover",
+    "cover de tiktok"
+   ],
+   "verification_status": "partially_verified"
+  },
+  {
+   "id": "linkedin-image-post",
+   "name": "LinkedIn image post",
+   "platform": "linkedin",
+   "placement": "image-post",
+   "content_type": "image",
+   "context": "organic",
+   "aspect_ratio": "1:1",
+   "orientation": "square",
+   "recommended_resolution": {
+    "width": 1080,
+    "height": 1080,
+    "class": "official_recommended",
+    "source": "linkedin-answer-a527229",
+    "note": "recommended width 1080 px"
+   },
+   "alternative_resolutions": [
+    {
+     "width": 1080,
+     "height": 1350,
+     "class": "official_required",
+     "source": "linkedin-answer-a527229",
+     "aspect_ratio": "4:5",
+     "note": "4:5 is the tallest ratio"
+    },
+    {
+     "width": 1200,
+     "height": 627,
+     "class": "official_recommended",
+     "source": "linkedin-answer-a570368",
+     "ratio_exception": true,
+     "note": "link image 1.91:1"
+    }
+   ],
+   "min_dimensions": {
+    "width": 552,
+    "height": 276,
+    "class": "official_required",
+    "source": "linkedin-answer-a527229"
+   },
+   "file_formats": {
+    "value": [
+     "jpeg",
+     "png",
+     "gif",
+     "webp",
+     "heic"
+    ],
+    "class": "official_supported",
+    "source": "linkedin-answer-a570128",
+    "note": "HEIF/HEIC only on iOS"
+   },
+   "max_file_size_mb": {
+    "value": 5,
+    "class": "official_required",
+    "source": "linkedin-answer-a527229"
+   },
+   "safe_zones": [
+    "trazo-margin-5pct"
+   ],
+   "constraints": [
+    "Aspect ratio range 3:1 to 4:5",
+    "Up to 20 images; multi-image posts are limited to 4:5",
+    "Maximum resolution 36 megapixels"
+   ],
+   "aliases": [
+    "publicacion de linkedin",
+    "post de linkedin",
+    "imagen de linkedin",
+    "linkedin post",
+    "linkedin image"
+   ],
+   "verification_status": "verified"
+  },
+  {
+   "id": "linkedin-video-horizontal",
+   "name": "LinkedIn horizontal video",
+   "platform": "linkedin",
+   "placement": "video-horizontal",
+   "content_type": "video",
+   "context": "organic",
+   "aspect_ratio": "16:9",
+   "orientation": "landscape",
+   "recommended_resolution": {
+    "width": 1920,
+    "height": 1080,
+    "class": "trazo_preset",
+    "source": "linkedin-answer-a7486279",
+    "note": "LinkedIn publishes ranges only, no recommended resolution"
+   },
+   "alternative_resolutions": [
+    {
+     "width": 1280,
+     "height": 720,
+     "class": "trazo_preset",
+     "source": "linkedin-answer-a7486279"
+    }
+   ],
+   "min_dimensions": {
+    "width": 256,
+    "height": 144,
+    "class": "official_required",
+    "source": "linkedin-answer-a7486279"
+   },
+   "max_dimensions": {
+    "width": 4096,
+    "height": 2304,
+    "class": "official_required",
+    "source": "linkedin-answer-a7486279"
+   },
+   "file_formats": {
+    "value": [
+     "mp4",
+     "mov",
+     "webm",
+     "mkv"
+    ],
+    "class": "official_supported",
+    "source": "linkedin-answer-a570128",
+    "note": "WebM not on iOS; MKV desktop only"
+   },
+   "duration_s": {
+    "min": 3,
+    "max": 900,
+    "class": "official_required",
+    "source": "linkedin-answer-a7486279",
+    "note": "3 s minimum on desktop, 2 s on mobile"
+   },
+   "fps": {
+    "recommended": null,
+    "supported": {
+     "min": 10,
+     "max": 60
+    },
+    "class": "official_required",
+    "source": "linkedin-answer-a7486279"
+   },
+   "max_file_size_mb": {
+    "value": 5120,
+    "class": "official_required",
+    "source": "linkedin-answer-a7486279",
+    "note": "5 GB maximum, 75 KB minimum"
+   },
+   "safe_zones": [
+    "trazo-margin-5pct"
+   ],
+   "constraints": [
+    "Accepted aspect ratio range 1:2.4 to 2.4:1"
+   ],
+   "aliases": [
+    "video de linkedin",
+    "video horizontal de linkedin",
+    "linkedin video"
+   ],
+   "verification_status": "partially_verified"
+  },
+  {
+   "id": "linkedin-video-square",
+   "name": "LinkedIn square video",
+   "platform": "linkedin",
+   "placement": "video-square",
+   "content_type": "video",
+   "context": "organic",
+   "aspect_ratio": "1:1",
+   "orientation": "square",
+   "recommended_resolution": {
+    "width": 1080,
+    "height": 1080,
+    "class": "trazo_preset",
+    "source": "linkedin-answer-a7486279",
+    "note": "no recommended resolution is published"
+   },
+   "min_dimensions": {
+    "width": 256,
+    "height": 144,
+    "class": "official_required",
+    "source": "linkedin-answer-a7486279"
+   },
+   "max_dimensions": {
+    "width": 4096,
+    "height": 2304,
+    "class": "official_required",
+    "source": "linkedin-answer-a7486279"
+   },
+   "file_formats": {
+    "value": [
+     "mp4",
+     "mov",
+     "webm",
+     "mkv"
+    ],
+    "class": "official_supported",
+    "source": "linkedin-answer-a570128",
+    "note": "WebM not on iOS; MKV desktop only"
+   },
+   "duration_s": {
+    "min": 3,
+    "max": 900,
+    "class": "official_required",
+    "source": "linkedin-answer-a7486279",
+    "note": "3 s minimum on desktop, 2 s on mobile"
+   },
+   "fps": {
+    "recommended": null,
+    "supported": {
+     "min": 10,
+     "max": 60
+    },
+    "class": "official_required",
+    "source": "linkedin-answer-a7486279"
+   },
+   "max_file_size_mb": {
+    "value": 5120,
+    "class": "official_required",
+    "source": "linkedin-answer-a7486279",
+    "note": "5 GB maximum, 75 KB minimum"
+   },
+   "safe_zones": [
+    "trazo-margin-5pct"
+   ],
+   "constraints": [],
+   "aliases": [
+    "video cuadrado de linkedin",
+    "linkedin video cuadrado"
+   ],
+   "verification_status": "partially_verified"
+  },
+  {
+   "id": "linkedin-video-vertical",
+   "name": "LinkedIn vertical video",
+   "platform": "linkedin",
+   "placement": "video-vertical",
+   "content_type": "video",
+   "context": "organic",
+   "aspect_ratio": "9:16",
+   "orientation": "portrait",
+   "recommended_resolution": {
+    "width": 1080,
+    "height": 1920,
+    "class": "trazo_preset",
+    "source": "linkedin-answer-a7486279",
+    "note": "the official safe-zone diagram uses a 1080x1920 canvas; no recommendation is written"
+   },
+   "min_dimensions": {
+    "width": 256,
+    "height": 144,
+    "class": "official_required",
+    "source": "linkedin-answer-a7486279"
+   },
+   "max_dimensions": {
+    "width": 4096,
+    "height": 2304,
+    "class": "official_required",
+    "source": "linkedin-answer-a7486279"
+   },
+   "file_formats": {
+    "value": [
+     "mp4",
+     "mov",
+     "webm",
+     "mkv"
+    ],
+    "class": "official_supported",
+    "source": "linkedin-answer-a570128",
+    "note": "WebM not on iOS; MKV desktop only"
+   },
+   "duration_s": {
+    "min": 3,
+    "max": 900,
+    "class": "official_required",
+    "source": "linkedin-answer-a7486279",
+    "note": "3 s minimum on desktop, 2 s on mobile"
+   },
+   "fps": {
+    "recommended": null,
+    "supported": {
+     "min": 10,
+     "max": 60
+    },
+    "class": "official_required",
+    "source": "linkedin-answer-a7486279"
+   },
+   "max_file_size_mb": {
+    "value": 5120,
+    "class": "official_required",
+    "source": "linkedin-answer-a7486279",
+    "note": "5 GB maximum, 75 KB minimum"
+   },
+   "safe_zones": [
+    "linkedin-vertical-video-9x16"
+   ],
+   "constraints": [
+    "Vertical down to 1:2.4 is accepted"
+   ],
+   "aliases": [
+    "video vertical de linkedin",
+    "linkedin video vertical"
+   ],
+   "verification_status": "partially_verified"
+  },
+  {
+   "id": "linkedin-banner-profile",
+   "name": "LinkedIn personal profile banner",
+   "platform": "linkedin",
+   "placement": "banner-profile",
+   "content_type": "image",
+   "context": "organic",
+   "aspect_ratio": "4:1",
+   "orientation": "landscape",
+   "recommended_resolution": {
+    "width": 1584,
+    "height": 396,
+    "class": "official_recommended",
+    "source": "linkedin-answer-a568217"
+   },
+   "file_formats": {
+    "value": [
+     "jpg",
+     "png"
+    ],
+    "class": "official_required",
+    "source": "linkedin-answer-a549049",
+    "note": "no GIF"
+   },
+   "max_file_size_mb": {
+    "value": 8,
+    "class": "official_required",
+    "source": "linkedin-answer-a549049"
+   },
+   "safe_zones": [],
+   "constraints": [
+    "The display varies with browser and screen",
+    "No official safe-zone figures are published"
+   ],
+   "aliases": [
+    "banner de linkedin",
+    "portada de linkedin",
+    "linkedin banner",
+    "linkedin cover"
+   ],
+   "verification_status": "partially_verified"
+  },
+  {
+   "id": "linkedin-banner-company",
+   "name": "LinkedIn company Page banner",
+   "platform": "linkedin",
+   "placement": "banner-company",
+   "content_type": "image",
+   "context": "organic",
+   "aspect_ratio": "189:32",
+   "orientation": "landscape",
+   "recommended_resolution": {
+    "width": 1512,
+    "height": 256,
+    "class": "official_recommended",
+    "source": "linkedin-answer-a570368",
+    "note": "official size, 5.906:1"
+   },
+   "min_dimensions": {
+    "width": 1512,
+    "height": 256,
+    "class": "official_recommended",
+    "source": "linkedin-answer-a570368"
+   },
+   "file_formats": {
+    "value": [
+     "png",
+     "jpeg"
+    ],
+    "class": "official_required",
+    "source": "linkedin-answer-a570368"
+   },
+   "max_file_size_mb": {
+    "value": 3,
+    "class": "official_required",
+    "source": "linkedin-answer-a570368"
+   },
+   "safe_zones": [],
+   "constraints": [
+    "Official guidance is qualitative: avoid the edges, especially the bottom-right corner; centre key content"
+   ],
+   "aliases": [
+    "banner de empresa de linkedin",
+    "portada de pagina de empresa de linkedin",
+    "linkedin company banner"
+   ],
+   "verification_status": "partially_verified"
+  },
+  {
+   "id": "pinterest-pin-image",
+   "name": "Pinterest image Pin",
+   "platform": "pinterest",
+   "placement": "pin-image",
+   "content_type": "image",
+   "context": "organic",
+   "aspect_ratio": "2:3",
+   "orientation": "portrait",
+   "recommended_resolution": {
+    "width": 1000,
+    "height": 1500,
+    "class": "official_recommended",
+    "source": "pinterest-article-pinterest-product-specs"
+   },
+   "file_formats": {
+    "value": [
+     "bmp",
+     "jpeg",
+     "png",
+     "tiff",
+     "webp"
+    ],
+    "class": "official_supported",
+    "source": "pinterest-article-review-pin-specs"
+   },
+   "max_file_size_mb": {
+    "value": 20,
+    "class": "official_required",
+    "source": "pinterest-article-review-pin-specs",
+    "note": "web 20 MB; apps 1 GB recommended"
+   },
+   "safe_zones": [],
+   "constraints": [
+    "Pins taller than 2:3 may be cropped in the feed",
+    "Pinterest converts uploads to 8-bit RGB JPEG; PNG sRGB recommended",
+    "A faint overlay is applied to near-white and near-black backgrounds (review-pin-specs)"
+   ],
+   "aliases": [
+    "pin de pinterest",
+    "pinterest pin",
+    "pin de imagen"
+   ],
+   "verification_status": "verified"
+  },
+  {
+   "id": "pinterest-pin-video",
+   "name": "Pinterest video Pin",
+   "platform": "pinterest",
+   "placement": "pin-video",
+   "content_type": "video",
+   "context": "organic",
+   "aspect_ratio": "9:16",
+   "orientation": "portrait",
+   "recommended_resolution": {
+    "width": 1080,
+    "height": 1920,
+    "class": "official_recommended",
+    "source": "pinterest-article-review-pin-specs",
+    "note": "full-screen 9:16; other ratios 1:2, 2:3, 3:4, 4:5, 1:1"
+   },
+   "file_formats": {
+    "value": [
+     "mp4",
+     "m4v",
+     "mov"
+    ],
+    "class": "official_supported",
+    "source": "pinterest-article-review-pin-specs",
+    "note": "web MP4/M4V; Android and iOS also MOV"
+   },
+   "duration_s": {
+    "min": 4,
+    "max": 300,
+    "class": "official_required",
+    "source": "pinterest-article-review-pin-specs"
+   },
+   "safe_zones": [
+    "pinterest-pin-fullscreen-9x16"
+   ],
+   "constraints": [
+    "H.264 or H.265",
+    "No organic fps, resolution limits or file size are published"
+   ],
+   "aliases": [
+    "pin de video",
+    "pinterest video"
+   ],
+   "verification_status": "verified"
+  },
+  {
+   "id": "reddit-post",
+   "name": "Reddit post (image or video)",
+   "platform": "reddit",
+   "placement": "post",
+   "content_type": "image",
+   "context": "organic",
+   "aspect_ratio": "1:1",
+   "orientation": "square",
+   "recommended_resolution": {
+    "width": 1080,
+    "height": 1080,
+    "class": "trazo_preset",
+    "source": "reddit-60422572-how-do-i-post-and-comment-on-reddit",
+    "note": "no organic specification was found on official pages"
+   },
+   "safe_zones": [
+    "trazo-margin-5pct"
+   ],
+   "constraints": [
+    "Organic post formats, size, duration and resolution are not documented on the pages consulted",
+    "Comment videos: 2 s to 3 min, under 1 GB (official, but not a post)"
+   ],
+   "aliases": [
+    "post de reddit",
+    "reddit post",
+    "publicacion de reddit"
+   ],
+   "verification_status": "unverified"
+  },
+  {
+   "id": "reddit-ad-image",
+   "name": "Reddit ad image",
+   "platform": "reddit",
+   "placement": "ad-image",
+   "content_type": "image",
+   "context": "ad",
+   "aspect_ratio": "4:5",
+   "orientation": "portrait",
+   "recommended_resolution": {
+    "width": 1080,
+    "height": 1350,
+    "class": "official_recommended",
+    "source": "reddit-articles-reddit-image-ad-specs"
+   },
+   "alternative_resolutions": [
+    {
+     "width": 1080,
+     "height": 1080,
+     "class": "official_recommended",
+     "source": "reddit-articles-reddit-image-ad-specs",
+     "aspect_ratio": "1:1"
+    },
+    {
+     "width": 1920,
+     "height": 1080,
+     "class": "official_recommended",
+     "source": "reddit-articles-reddit-image-ad-specs",
+     "aspect_ratio": "16:9"
+    },
+    {
+     "width": 1440,
+     "height": 1080,
+     "class": "official_recommended",
+     "source": "reddit-articles-reddit-image-ad-specs",
+     "aspect_ratio": "4:3"
+    }
+   ],
+   "file_formats": {
+    "value": [
+     "jpg",
+     "png",
+     "gif"
+    ],
+    "class": "official_supported",
+    "source": "reddit-articles-reddit-image-ad-specs",
+    "note": "GIF is shown static"
+   },
+   "max_file_size_mb": {
+    "value": 3,
+    "class": "official_required",
+    "source": "reddit-articles-reddit-image-ad-specs"
+   },
+   "safe_zones": [],
+   "constraints": [
+    "ADVERTISING spec; not an organic post requirement"
+   ],
+   "aliases": [
+    "anuncio de imagen de reddit",
+    "reddit ad image"
+   ],
+   "verification_status": "verified"
+  },
+  {
+   "id": "reddit-ad-video",
+   "name": "Reddit ad video",
+   "platform": "reddit",
+   "placement": "ad-video",
+   "content_type": "video",
+   "context": "ad",
+   "aspect_ratio": "16:9",
+   "orientation": "landscape",
+   "recommended_resolution": {
+    "width": 1920,
+    "height": 1080,
+    "class": "official_recommended",
+    "source": "reddit-article-video-ad-specifications"
+   },
+   "alternative_resolutions": [
+    {
+     "width": 1440,
+     "height": 1080,
+     "class": "official_recommended",
+     "source": "reddit-article-video-ad-specifications",
+     "aspect_ratio": "4:3"
+    }
+   ],
+   "file_formats": {
+    "value": [
+     "mp4",
+     "mov"
+    ],
+    "class": "official_required",
+    "source": "reddit-knowledge-video-ad-specifications",
+    "note": "ProRes not supported"
+   },
+   "duration_s": {
+    "min": 2,
+    "max": 900,
+    "class": "official_required",
+    "source": "reddit-knowledge-video-ad-specifications",
+    "note": "recommended 5-30 s"
+   },
+   "fps": {
+    "recommended": null,
+    "supported": {
+     "max": 30
+    },
+    "class": "official_required",
+    "source": "reddit-knowledge-video-ad-specifications"
+   },
+   "max_file_size_mb": {
+    "value": 1024,
+    "class": "official_required",
+    "source": "reddit-knowledge-video-ad-specifications"
+   },
+   "safe_zones": [],
+   "constraints": [
+    "ADVERTISING spec; not an organic post requirement"
+   ],
+   "aliases": [
+    "anuncio de video de reddit",
+    "reddit ad video"
+   ],
+   "verification_status": "verified"
+  },
+  {
+   "id": "x-post-image",
+   "name": "X post with image",
+   "platform": "x",
+   "placement": "post-image",
+   "content_type": "image",
+   "context": "organic",
+   "aspect_ratio": "16:9",
+   "orientation": "landscape",
+   "recommended_resolution": {
+    "width": 1600,
+    "height": 900,
+    "class": "trazo_preset",
+    "source": "x-quickstart-best-practices-md",
+    "note": "X publishes no recommended ratio or pixel size for images"
+   },
+   "file_formats": {
+    "value": [
+     "jpg",
+     "png",
+     "gif",
+     "webp"
+    ],
+    "class": "official_supported",
+    "source": "x-quickstart-best-practices-md"
+   },
+   "max_file_size_mb": {
+    "value": 5,
+    "class": "official_required",
+    "source": "x-quickstart-best-practices-md"
+   },
+   "safe_zones": [
+    "trazo-margin-5pct"
+   ],
+   "constraints": [
+    "Up to 4 photos, 1 GIF or 1 video per post"
+   ],
+   "aliases": [
+    "post de x",
+    "publicacion de x",
+    "tuit con imagen",
+    "x image post"
+   ],
+   "verification_status": "partially_verified"
+  },
+  {
+   "id": "x-post-video",
+   "name": "X post with video",
+   "platform": "x",
+   "placement": "post-video",
+   "content_type": "video",
+   "context": "organic",
+   "aspect_ratio": "16:9",
+   "orientation": "landscape",
+   "recommended_resolution": {
+    "width": 1280,
+    "height": 720,
+    "class": "official_recommended",
+    "source": "x-quickstart-best-practices-md"
+   },
+   "alternative_resolutions": [
+    {
+     "width": 720,
+     "height": 1280,
+     "class": "official_recommended",
+     "source": "x-quickstart-best-practices-md",
+     "aspect_ratio": "9:16"
+    },
+    {
+     "width": 720,
+     "height": 720,
+     "class": "official_recommended",
+     "source": "x-quickstart-best-practices-md",
+     "aspect_ratio": "1:1"
+    }
+   ],
+   "min_dimensions": {
+    "width": 32,
+    "height": 32,
+    "class": "official_required",
+    "source": "x-quickstart-best-practices-md"
+   },
+   "max_dimensions": {
+    "width": 1280,
+    "height": 1024,
+    "class": "official_required",
+    "source": "x-quickstart-best-practices-md"
+   },
+   "file_formats": {
+    "value": [
+     "mp4"
+    ],
+    "class": "official_supported",
+    "source": "x-quickstart-best-practices-md",
+    "note": "H.264 High; the page does not enumerate containers"
+   },
+   "duration_s": {
+    "min": 0.5,
+    "max": 1200,
+    "class": "official_required",
+    "source": "x-quickstart-best-practices-md",
+    "note": "default accounts 20 min; Premium/verified 125 min"
+   },
+   "fps": {
+    "recommended": 30,
+    "supported": {
+     "max": 60
+    },
+    "class": "official_required",
+    "source": "x-quickstart-best-practices-md",
+    "note": "30 or 60 fps recommended; 60 fps maximum"
+   },
+   "max_file_size_mb": {
+    "value": 8192,
+    "class": "official_required",
+    "source": "x-quickstart-best-practices-md",
+    "note": "default accounts 8 GB; Premium 16 GB"
+   },
+   "safe_zones": [
+    "trazo-margin-5pct"
+   ],
+   "constraints": [
+    "Accepted aspect ratio 1:3 to 3:1; 16:9 or 1:1 recommended",
+    "YUV 4:2:0 required",
+    "Audio AAC LC"
+   ],
+   "aliases": [
+    "video de x",
+    "tuit con video",
+    "x video"
+   ],
+   "verification_status": "verified"
+  },
+  {
+   "id": "x-post-gif",
+   "name": "X post with animated GIF",
+   "platform": "x",
+   "placement": "post-gif",
+   "content_type": "animation",
+   "context": "organic",
+   "aspect_ratio": "16:9",
+   "orientation": "landscape",
+   "recommended_resolution": {
+    "width": 1280,
+    "height": 720,
+    "class": "trazo_preset",
+    "source": "x-quickstart-best-practices-md",
+    "note": "documented maximum is 1280x1080"
+   },
+   "max_dimensions": {
+    "width": 1280,
+    "height": 1080,
+    "class": "official_recommended",
+    "source": "x-quickstart-best-practices-md"
+   },
+   "file_formats": {
+    "value": [
+     "gif"
+    ],
+    "class": "official_supported",
+    "source": "x-quickstart-best-practices-md"
+   },
+   "max_file_size_mb": {
+    "value": 15,
+    "class": "official_required",
+    "source": "x-quickstart-best-practices-md"
+   },
+   "safe_zones": [],
+   "constraints": [
+    "At most 350 frames and 300 million pixels (recommended)"
+   ],
+   "aliases": [
+    "gif de x",
+    "x gif",
+    "tuit con gif"
+   ],
+   "verification_status": "partially_verified"
+  },
+  {
+   "id": "whatsapp-status",
+   "name": "WhatsApp Status",
+   "platform": "whatsapp",
+   "placement": "status",
+   "content_type": "video",
+   "context": "organic",
+   "aspect_ratio": "9:16",
+   "orientation": "portrait",
+   "recommended_resolution": {
+    "width": 1080,
+    "height": 1920,
+    "class": "trazo_preset",
+    "source": "whatsapp-root",
+    "note": "no official specification was found"
+   },
+   "safe_zones": [
+    "trazo-vertical-9x16-conservative"
+   ],
+   "constraints": [
+    "Duration, formats, size, ratio and resolution of Status are not documented on the pages found; third-party blogs were not used"
+   ],
+   "aliases": [
+    "estado de whatsapp",
+    "whatsapp status",
+    "estado whatsapp"
+   ],
+   "verification_status": "unverified"
+  },
+  {
+   "id": "snapchat-story",
+   "name": "Snapchat Snap / Story",
+   "platform": "snapchat",
+   "placement": "story",
+   "content_type": "video",
+   "context": "organic",
+   "aspect_ratio": "9:16",
+   "orientation": "portrait",
+   "recommended_resolution": {
+    "width": 1080,
+    "height": 1920,
+    "class": "trazo_preset",
+    "source": "snap-public-profile-api-profileassetmanagement",
+    "note": "no organic recommended resolution; the web uploader needs 9:16 at 540x960 or more"
+   },
+   "min_dimensions": {
+    "width": 540,
+    "height": 960,
+    "class": "official_required",
+    "source": "snap-how-to-post-a-snap-to-my-story-from-the-web",
+    "note": "web uploader"
+   },
+   "file_formats": {
+    "value": [
+     "mp4"
+    ],
+    "class": "official_required",
+    "source": "snap-how-to-post-a-snap-to-my-story-from-the-web"
+   },
+   "duration_s": {
+    "min": 5,
+    "max": 300,
+    "class": "official_required",
+    "source": "snap-public-profile-api-profileassetmanagement",
+    "note": "web uploader 5-60 s; API 5-300 s"
+   },
+   "max_file_size_mb": {
+    "value": 1024,
+    "class": "official_supported",
+    "source": "snap-public-profile-api-profileassetmanagement",
+    "note": "API 1 GB"
+   },
+   "safe_zones": [
+    "trazo-vertical-9x16-conservative",
+    "snap-ads-9x16"
+   ],
+   "constraints": [
+    "9:16 is required when a link or captions are used (API)"
+   ],
+   "aliases": [
+    "historia de snapchat",
+    "snapchat story",
+    "story de snapchat",
+    "snap de snapchat"
+   ],
+   "verification_status": "partially_verified"
+  },
+  {
+   "id": "snapchat-spotlight",
+   "name": "Snapchat Spotlight",
+   "platform": "snapchat",
+   "placement": "spotlight",
+   "content_type": "video",
+   "context": "organic",
+   "aspect_ratio": "9:16",
+   "orientation": "portrait",
+   "recommended_resolution": {
+    "width": 1080,
+    "height": 1920,
+    "class": "trazo_preset",
+    "source": "snap-public-profile-api-profileassetmanagement",
+    "note": "no organic recommended resolution"
+   },
+   "min_dimensions": {
+    "width": 540,
+    "height": 960,
+    "class": "official_required",
+    "source": "snap-how-to-post-a-snap-to-my-story-from-the-web",
+    "note": "web uploader"
+   },
+   "file_formats": {
+    "value": [
+     "mp4"
+    ],
+    "class": "official_required",
+    "source": "snap-public-profile-api-profileassetmanagement"
+   },
+   "duration_s": {
+    "min": 5,
+    "max": 300,
+    "class": "official_required",
+    "source": "snap-public-profile-api-profileassetmanagement"
+   },
+   "max_file_size_mb": {
+    "value": 1024,
+    "class": "official_supported",
+    "source": "snap-public-profile-api-profileassetmanagement",
+    "note": "API 1 GB"
+   },
+   "safe_zones": [
+    "trazo-vertical-9x16-conservative",
+    "snap-ads-9x16"
+   ],
+   "constraints": [
+    "Description up to 160 characters (API)"
+   ],
+   "aliases": [
+    "spotlight",
+    "snapchat spotlight"
+   ],
+   "verification_status": "partially_verified"
+  },
+  {
+   "id": "presentation-16x9",
+   "name": "Presentation 16:9",
+   "platform": "presentations",
+   "placement": "slide-16x9",
+   "content_type": "document",
+   "context": "organic",
+   "aspect_ratio": "16:9",
+   "orientation": "landscape",
+   "recommended_resolution": {
+    "width": 1920,
+    "height": 1080,
+    "class": "trazo_preset",
+    "source": "microsoft-nt-change-the-size-of-your-powerpoint-slides",
+    "note": "pixel size chosen by TrazoStudio; Microsoft states inches"
+   },
+   "physical_size": {
+    "width_in": 13.333,
+    "height_in": 7.5,
+    "class": "official_supported",
+    "source": "microsoft-nt-change-the-size-of-your-powerpoint-slides",
+    "note": "PowerPoint Widescreen default; On-screen Show 16:9 is 10 x 5.625 in"
+   },
+   "safe_zones": [
+    "trazo-margin-5pct"
+   ],
+   "constraints": [
+    "Google Slides offers Standard (4:3), Widescreen (16:9), Widescreen (16:10) and Custom; its pixel sizes were not verified",
+    "PowerPoint custom sizes range from 1 to 56 in"
+   ],
+   "aliases": [
+    "presentacion",
+    "presentacion 16:9",
+    "diapositiva",
+    "powerpoint",
+    "slides"
+   ],
+   "verification_status": "partially_verified"
+  },
+  {
+   "id": "presentation-4x3",
+   "name": "Presentation 4:3",
+   "platform": "presentations",
+   "placement": "slide-4x3",
+   "content_type": "document",
+   "context": "organic",
+   "aspect_ratio": "4:3",
+   "orientation": "landscape",
+   "recommended_resolution": {
+    "width": 1440,
+    "height": 1080,
+    "class": "trazo_preset",
+    "source": "microsoft-nt-change-the-size-of-your-powerpoint-slides",
+    "note": "pixel size chosen by TrazoStudio; Microsoft states inches"
+   },
+   "physical_size": {
+    "width_in": 10,
+    "height_in": 7.5,
+    "class": "official_supported",
+    "source": "microsoft-nt-change-the-size-of-your-powerpoint-slides",
+    "note": "PowerPoint Standard (4:3)"
+   },
+   "safe_zones": [
+    "trazo-margin-5pct"
+   ],
+   "constraints": [],
+   "aliases": [
+    "presentacion 4:3",
+    "presentacion estandar",
+    "diapositiva 4:3"
+   ],
+   "verification_status": "partially_verified"
+  },
+  {
+   "id": "whiteboard-animation",
+   "name": "Whiteboard animation",
+   "platform": "whiteboard",
+   "placement": "animation",
+   "content_type": "video",
+   "context": "any",
+   "aspect_ratio": "16:9",
+   "orientation": "landscape",
+   "recommended_resolution": {
+    "width": 1920,
+    "height": 1080,
+    "class": "trazo_preset",
+    "source": "trazo-internal",
+    "note": "internal preset; no external specification was researched for a specific tool"
+   },
+   "file_formats": {
+    "value": [
+     "mp4",
+     "gif",
+     "svg"
+    ],
+    "class": "trazo_preset",
+    "source": "trazo-internal"
+   },
+   "safe_zones": [
+    "trazo-margin-5pct"
+   ],
+   "constraints": [
+    "Internal TrazoStudio preset; VideoScribe import and animation remain unverified"
+   ],
+   "aliases": [
+    "whiteboard",
+    "pizarra animada",
+    "animacion de pizarra",
+    "whiteboard animation",
+    "videoscribe"
+   ],
+   "verification_status": "unverified"
+  },
+  {
+   "id": "svg-illustration",
+   "name": "SVG illustration",
+   "platform": "file-format",
+   "placement": "svg",
+   "content_type": "vector",
+   "context": "any",
+   "aspect_ratio": "1:1",
+   "orientation": "square",
+   "recommended_resolution": {
+    "width": 1200,
+    "height": 1200,
+    "class": "trazo_preset",
+    "source": "trazo-internal",
+    "note": "nominal viewBox; SVG is resolution independent"
+   },
+   "file_formats": {
+    "value": [
+     "svg"
+    ],
+    "class": "official_supported",
+    "source": "w3c-tr-svg11"
+   },
+   "safe_zones": [],
+   "constraints": [
+    "W3C SVG 1.1 (Second Edition) and the SVG 2 candidate recommendation are the normative references",
+    "Final resolution does not apply to a vector file"
+   ],
+   "aliases": [
+    "svg",
+    "ilustracion svg",
+    "ilustracion vectorial"
+   ],
+   "verification_status": "partially_verified"
+  },
+  {
+   "id": "png-image",
+   "name": "PNG image",
+   "platform": "file-format",
+   "placement": "png",
+   "content_type": "image",
+   "context": "any",
+   "aspect_ratio": "1:1",
+   "orientation": "square",
+   "recommended_resolution": {
+    "width": 1200,
+    "height": 1200,
+    "class": "trazo_preset",
+    "source": "trazo-internal",
+    "note": "matches the formatos-boceto arithmetic example"
+   },
+   "file_formats": {
+    "value": [
+     "png"
+    ],
+    "class": "official_supported",
+    "source": "w3c-tr-png-3"
+   },
+   "safe_zones": [],
+   "constraints": [
+    "W3C PNG Third Edition is the normative reference"
+   ],
+   "aliases": [
+    "png",
+    "imagen png"
+   ],
+   "verification_status": "partially_verified"
+  },
+  {
+   "id": "gif-animation",
+   "name": "GIF animation",
+   "platform": "file-format",
+   "placement": "gif",
+   "content_type": "animation",
+   "context": "any",
+   "aspect_ratio": "1:1",
+   "orientation": "square",
+   "recommended_resolution": {
+    "width": 480,
+    "height": 480,
+    "class": "trazo_preset",
+    "source": "trazo-internal",
+    "note": "chosen to match the exporter 480 px option"
+   },
+   "max_dimensions": {
+    "width": 65535,
+    "height": 65535,
+    "class": "official_required",
+    "source": "w3c-gif-spec-gif89a-txt",
+    "note": "derived from the unsigned 16-bit width/height fields"
+   },
+   "file_formats": {
+    "value": [
+     "gif"
+    ],
+    "class": "official_supported",
+    "source": "w3c-gif-spec-gif89a-txt"
+   },
+   "fps": {
+    "recommended": 10,
+    "supported": {
+     "min": 1,
+     "max": 20
+    },
+    "class": "trazo_preset",
+    "source": "trazo-internal",
+    "note": "TrazoStudio exporter: fixed 10 fps in the UI, 1-20 accepted by the server"
+   },
+   "safe_zones": [],
+   "constraints": [
+    "GIF89a allows at most 256 colours per colour table"
+   ],
+   "aliases": [
+    "gif",
+    "animacion gif",
+    "gif animado"
+   ],
+   "verification_status": "partially_verified"
+  },
+  {
+   "id": "generic-vertical",
+   "name": "Vertical for mobile (9:16)",
+   "platform": "generic",
+   "placement": "vertical",
+   "content_type": "any",
+   "context": "any",
+   "aspect_ratio": "9:16",
+   "orientation": "portrait",
+   "recommended_resolution": {
+    "width": 1080,
+    "height": 1920,
+    "class": "trazo_preset",
+    "source": "trazo-internal",
+    "note": "generic TrazoStudio preset"
+   },
+   "safe_zones": [
+    "trazo-vertical-9x16-conservative"
+   ],
+   "constraints": [
+    "Not tied to a platform"
+   ],
+   "aliases": [
+    "vertical",
+    "vertical para movil",
+    "formato vertical",
+    "para movil",
+    "para celular",
+    "mobile vertical"
+   ],
+   "verification_status": "internal"
+  },
+  {
+   "id": "generic-square",
+   "name": "Square (1:1)",
+   "platform": "generic",
+   "placement": "square",
+   "content_type": "any",
+   "context": "any",
+   "aspect_ratio": "1:1",
+   "orientation": "square",
+   "recommended_resolution": {
+    "width": 1080,
+    "height": 1080,
+    "class": "trazo_preset",
+    "source": "trazo-internal",
+    "note": "generic TrazoStudio preset"
+   },
+   "safe_zones": [
+    "trazo-margin-5pct"
+   ],
+   "constraints": [
+    "Not tied to a platform"
+   ],
+   "aliases": [
+    "cuadrado",
+    "formato cuadrado",
+    "en formato cuadrado",
+    "square",
+    "cuadrada"
+   ],
+   "verification_status": "internal"
+  },
+  {
+   "id": "generic-horizontal",
+   "name": "Horizontal (16:9)",
+   "platform": "generic",
+   "placement": "horizontal",
+   "content_type": "any",
+   "context": "any",
+   "aspect_ratio": "16:9",
+   "orientation": "landscape",
+   "recommended_resolution": {
+    "width": 1920,
+    "height": 1080,
+    "class": "trazo_preset",
+    "source": "trazo-internal",
+    "note": "generic TrazoStudio preset"
+   },
+   "safe_zones": [
+    "trazo-margin-5pct"
+   ],
+   "constraints": [
+    "Not tied to a platform"
+   ],
+   "aliases": [
+    "horizontal",
+    "formato horizontal",
+    "panoramico",
+    "landscape",
+    "widescreen"
+   ],
+   "verification_status": "internal"
+  },
+  {
+   "id": "generic-video-hd",
+   "name": "Video HD 720p (16:9, any platform)",
+   "platform": "generic",
+   "placement": "video-hd",
+   "content_type": "video",
+   "context": "any",
+   "aspect_ratio": "16:9",
+   "orientation": "landscape",
+   "recommended_resolution": {
+    "width": 1280,
+    "height": 720,
+    "class": "trazo_preset",
+    "source": "trazo-internal",
+    "note": "conventional 16:9 size for this resolution name; not re-verified against a standard in this operation"
+   },
+   "safe_zones": [
+    "trazo-margin-5pct"
+   ],
+   "constraints": [
+    "Not tied to a platform: no platform rule is applied unless a platform is named",
+    "An orientation word (vertical) swaps width and height"
+   ],
+   "aliases": [
+    "hd",
+    "video hd",
+    "720p",
+    "hd horizontal",
+    "hd 720p"
+   ],
+   "verification_status": "internal",
+   "resolution_family": "hd"
+  },
+  {
+   "id": "generic-video-fullhd",
+   "name": "Video Full HD 1080p (16:9, any platform)",
+   "platform": "generic",
+   "placement": "video-fullhd",
+   "content_type": "video",
+   "context": "any",
+   "aspect_ratio": "16:9",
+   "orientation": "landscape",
+   "recommended_resolution": {
+    "width": 1920,
+    "height": 1080,
+    "class": "trazo_preset",
+    "source": "trazo-internal",
+    "note": "conventional 16:9 size for this resolution name; not re-verified against a standard in this operation"
+   },
+   "safe_zones": [
+    "trazo-margin-5pct"
+   ],
+   "constraints": [
+    "Not tied to a platform: no platform rule is applied unless a platform is named",
+    "An orientation word (vertical) swaps width and height"
+   ],
+   "aliases": [
+    "full hd",
+    "fullhd",
+    "fhd",
+    "1080p",
+    "hd completo",
+    "video full hd",
+    "mp4 full hd"
+   ],
+   "verification_status": "internal",
+   "resolution_family": "fullhd"
+  },
+  {
+   "id": "generic-video-qhd",
+   "name": "Video QHD 1440p (16:9, any platform)",
+   "platform": "generic",
+   "placement": "video-qhd",
+   "content_type": "video",
+   "context": "any",
+   "aspect_ratio": "16:9",
+   "orientation": "landscape",
+   "recommended_resolution": {
+    "width": 2560,
+    "height": 1440,
+    "class": "trazo_preset",
+    "source": "trazo-internal",
+    "note": "conventional 16:9 size for this resolution name; not re-verified against a standard in this operation"
+   },
+   "safe_zones": [
+    "trazo-margin-5pct"
+   ],
+   "constraints": [
+    "Not tied to a platform: no platform rule is applied unless a platform is named",
+    "An orientation word (vertical) swaps width and height"
+   ],
+   "aliases": [
+    "qhd",
+    "2k",
+    "1440p",
+    "video qhd"
+   ],
+   "verification_status": "internal",
+   "resolution_family": "qhd"
+  },
+  {
+   "id": "generic-video-4k",
+   "name": "Video 4K UHD 2160p (16:9, any platform)",
+   "platform": "generic",
+   "placement": "video-4k",
+   "content_type": "video",
+   "context": "any",
+   "aspect_ratio": "16:9",
+   "orientation": "landscape",
+   "recommended_resolution": {
+    "width": 3840,
+    "height": 2160,
+    "class": "trazo_preset",
+    "source": "trazo-internal",
+    "note": "conventional 16:9 size for this resolution name; not re-verified against a standard in this operation"
+   },
+   "safe_zones": [
+    "trazo-margin-5pct"
+   ],
+   "constraints": [
+    "Not tied to a platform: no platform rule is applied unless a platform is named",
+    "An orientation word (vertical) swaps width and height"
+   ],
+   "aliases": [
+    "4k",
+    "uhd",
+    "2160p",
+    "ultra hd",
+    "video 4k"
+   ],
+   "verification_status": "internal",
+   "resolution_family": "4k"
+  }
+ ]
+}

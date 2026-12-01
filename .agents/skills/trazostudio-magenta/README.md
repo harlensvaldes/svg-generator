@@ -1,8 +1,8 @@
-# trazostudio-magenta · 1.0.0-rc.1
+# trazostudio-magenta · 1.0.0-rc.2
 
-Release candidate instalada documentalmente mediante AGENT-INTEGRATION-001; conserva su condición candidata hasta superar pruebas integradas y recibir la decisión del Owner. Versión definitiva propuesta: **1.0.0**, únicamente tras evaluación del arquitecto y decisión del Owner. C0/C1 son tratamientos experimentales, no versiones semánticas anteriores; el skill previo a esta instalación no declaraba versión semántica.
+Release candidate propuesta para FINAL-INTEGRATION-001; sin aprobación funcional. Versión definitiva únicamente tras evaluación del arquitecto y decisión del Owner. C0/C1 son tratamientos experimentales, no versiones semánticas anteriores.
 
-Conserva byte a byte `common-prompt.md`, `basic-variant.md` y `advanced-variant.md` del skill anterior a la instalación, y el texto de sus cinco invariantes. No habilita MARK sólidos, no relaja blanco/magenta, cierres, grosores ni prohibiciones pendientes de comprobación. La reorganización aprobada documentalmente de planificación, inspección y delegación al validador queda instalada como candidata, sin aprobación funcional.
+Conserva los prompts comunes y variantes: solicitan magenta y blanco exactos. La aceptación cromática se evalúa por finalidad con evidencia suficiente, sin tolerancias universales ni relajar cierres, grosores, separación o prohibiciones de relleno. No habilita MARK sólidos.
 
 Se distribuye con `validacion-boceto` en carpeta hermana; el enlace relativo permite su uso si está disponible. Si se transporta únicamente esta carpeta, la referencia local de validación cubre la inspección mínima y exige declarar límites; no fingir que se usó el validador ausente. Visión, píxeles y recortes requieren herramientas disponibles; el proveedor de IA es intercambiable. Las referencias positivas no son dependencias obligatorias ni se cargan automáticamente.
 

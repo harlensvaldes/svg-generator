@@ -1,16 +1,15 @@
 # Adaptación conservadora del lienzo
 
 ## Disponibilidad y alcance
-El skill puede proponer geometría sin herramientas externas. Para operar sobre
-un archivo debe existir una herramienta ejecutable que implemente la operación
-y permita comprobar conservación de píxeles. Verifica sus capacidades y permisos.
-No basta con que haya una biblioteca de imagen o primitivas de copia y recorte.
-Este paquete no incluye un adaptador; sin herramienta, declara «no ejecutado».
+El skill incluye `scripts/canvas_adapter.py` para ampliar un PNG con blanco opaco y verificar la copia; requiere Python y Pillow. Invoca `python scripts/canvas_adapter.py origen.png derivado-nuevo.png p q --max-pixels N`, con N entero positivo fijado según los recursos disponibles. El límite se comprueba antes de reservar el lienzo de salida; si se supera, no genera derivado. Si falta capacidad, declara «no ejecutado».
 
-Perfil inicial: RGB y RGBA con alfa completamente opaco. Si el modo no está
-soportado, declara la limitación. No conviertas modos ni aplanes transparencia.
+Perfil inicial del adaptador: PNG de una imagen RGB o RGBA con alfa completamente opaco, sin orientación no trivial ni metadatos de transparencia o gestión cromática. Si el modo no está soportado, declara la limitación. No convierte modos ni aplana transparencia; no garantiza otros metadatos.
 Respeta los límites comprobados de las herramientas conectadas; no inventes
 límites del proveedor ni los supongas iguales entre entornos.
+Este adaptador fija la proporción del lienzo de trabajo; no escala. La resolución final de
+publicación se trata como una operación posterior sobre un derivado, nunca como modificación del
+original (véase [formatos de publicación](publication-formats.md)). `resolve_format.py resolve --image`
+llama a este adaptador sin duplicar su algoritmo.
 
 ## Operaciones admisibles sobre derivados
 - Ampliación: añadir blanco exacto opaco y copiar el raster sin interpolación.

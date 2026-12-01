@@ -1,8 +1,8 @@
-# validacion-boceto · v0.1.1
+# validacion-boceto · v0.1.2-rc.1
 
 Skill documental independiente para inspeccionar bocetos de TrazoStudio. Entrada: [SKILL.md](SKILL.md). Implementado para revisión; **sin aprobación funcional del skill**. No registra ni modifica `dibujante-bocetos` y no incluye algoritmos, ejecutables, assets o generadores.
 
-v0.1.1 incorpora únicamente la aclaración G04 sobre obligatoriedad/daño funcional y las modalidades de documentación experimental y ordinaria. La evidencia favorable con reservas de VALIDACION-BOCETO-TEST-001 corresponde a v0.1.0; no se presenta como nueva prueba de comportamiento de v0.1.1. El contrato de calidad de referencia conserva su identificador v0.1.0 y sus criterios.
+v0.1.2-rc.1 propone la evaluación cromática por finalidad, con evidencia y sin tolerancias universales, y el uso de renderer aprobado. La evidencia favorable previa corresponde a v0.1.0; no se presenta como prueba de comportamiento de esta candidata. El contrato de calidad se actualiza sin modificar dictámenes históricos.
 
 ## Uso y portabilidad
 

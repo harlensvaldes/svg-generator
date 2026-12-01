@@ -2,7 +2,7 @@
 name: trazostudio-magenta
 description: Generate clean magenta-only technical line art for TrazoStudio stroke extraction. Use when the user requests TrazoStudio sketches, magenta outlines, basic or advanced variants, or comparable line-art illustrations. Do not use for coloring existing illustrations or exporting SVGs.
 metadata:
-  version: "1.0.0-rc.1"
+  version: "1.0.0-rc.2"
 ---
 
 # TrazoStudio — Boceto en tinta magenta
@@ -21,8 +21,8 @@ metadata:
 Interpretar los parámetros en cualquier idioma y redactar las instrucciones de generación en inglés. Preguntar únicamente si falta el sujeto o existe una contradicción material no resoluble. Respetar formato, encuadre y requisitos explícitos; no imponer una resolución o margen universal.
 
 ## Reglas invariantes
-- Tinta de todos los trazos: #FF00FF (255, 0, 255).
-- Fondo e interiores: #FFFFFF (255, 255, 255).
+- Solicitar tinta #FF00FF (255, 0, 255) y fondo e interiores #FFFFFF (255, 255, 255). Medir el resultado: la diferencia RGB exacta por sí sola no bloquea la aceptación si hay evidencia suficiente para la finalidad evaluada; no establecer tolerancias universales.
+- Comprobar identificación de tinta y fondo, detalles, separación de superficies y continuidad. Sin evidencia suficiente, la finalidad afectada queda NO VERIFICADA; conservar los originales y no normalizar la paleta.
 - Ningún relleno magenta, negro ni de otro color. Pupilas, fosas nasales y cavidades bucales huecas.
 - Los contornos de regiones cerradas deben cerrarse; las líneas intencionalmente abiertas pueden permanecer abiertas.
 - Ninguna variante puede anular estas reglas.
@@ -42,4 +42,4 @@ Mismos parámetros de sujeto, encuadre, pose y expresión; un prompt por variant
 
 ## Alcance técnico
 
-La selección magenta tolerante de TrazoStudio y su SVG negro previsto no certifican RGB exactos, fidelidad local ni superficies editables. Extracción estática solo mediante comprobación autorizada y herramienta existente; sin prueba, NO VERIFICADA. No ejecutar pintura E2E, animación ni certificación de VideoScribe desde este flujo. Una obligación gráfica sigue vigente aunque su necesidad técnica universal no esté demostrada.
+La selección magenta tolerante y el SVG negro previsto no certifican fidelidad local ni superficies editables. Separar identificación, extracción estática y protección para coloreado; sin prueba requerida, NO VERIFICADA. Usar renderizadores aprobados y disponibles, también secuenciales; sin render no declarar verificado el SVG. No desactivar el sandbox como solución ordinaria. No ejecutar ni certificar coloreado, animación o VideoScribe desde este flujo. Un requisito explícito de RGB exacto del usuario sigue siendo vinculante.

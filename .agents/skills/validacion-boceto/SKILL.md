@@ -2,7 +2,7 @@
 name: validacion-boceto
 description: Use when inspecting generated TrazoStudio sketches for brief fidelity, basic or advanced drawing technique, framing, ink, relevant regions and static extraction quality. Separates graphic conformity from functional quality; does not generate images or certify coloring or animation.
 metadata:
-  version: "0.1.1"
+  version: "0.1.2-rc.1"
 ---
 
 # Validación de bocetos
@@ -14,7 +14,7 @@ Evalúa si un boceto sirve a la petición, conserva sus rasgos y permite una ext
 1. Recoge petición/brief versionado, sujeto, pose, expresión, variante, formato, encuadre, extremos protegidos, finalidad estática y requisitos explícitos. Identifica contrato gráfico aplicable y presupuesto de corrección ya autorizado. Lee [contrato de calidad](references/quality-contract.md). Si falta una intención material, deja pendiente esa decisión y continúa las comprobaciones independientes.
 2. Identifica original y derivados por archivo/hash. Reutiliza evidencia cuya fuente y configuración coincidan; conserva el original. Inventaría herramientas disponibles: visión, acceso a píxeles, recorte determinista, extracción y render. Una herramienta ausente deja su comprobación **NO VERIFICADA**, sin fingir resultados.
 3. Inspecciona globalmente a escala de uso y planifica regiones críticas según sujeto y variante. Lee [inspección adaptativa](references/adaptive-visual-inspection.md); examina recortes y ampliaciones deterministas cuando el detalle lo necesite, y vuelve al contexto global. Evalúa fidelidad, técnica, formato, márgenes, tinta y regiones relevantes. Las métricas acompañan la inspección; no la sustituyen.
-4. Comprueba extracción estática según [validación técnica](references/technical-validation.md): original → máscara real → SVG renderizado. Usa el motor existente o evidencia compatible identificada, sin ajustar el motor para hacer pasar el dibujo. Diferencia defecto original, defecto de extracción y origen indeterminado.
+4. Comprueba extracción estática según [validación técnica](references/technical-validation.md): original → máscara real → SVG renderizado. Usa renderer aprobado disponible, incluso secuencial, sin desactivar sandbox ordinariamente; si falta, SVG NO VERIFICADO. Usa el motor existente o evidencia compatible identificada, sin ajustar el motor para hacer pasar el dibujo. Diferencia defecto original, defecto de extracción y origen indeterminado.
 5. Clasifica y decide con [clasificación de defectos](references/defect-classification.md). Registra también riesgos posteriores C/A, con sus consecuencias observadas separadas de hipótesis. No ejecutes coloreado E2E, animación ni certificación de VideoScribe.
 6. Entrega el registro siguiente y una recomendación delimitada. Propón la mínima corrección útil de la etapa responsable; no inicies generaciones. Las correcciones ordinarias comprendidas en la autorización y presupuesto del agente no necesitan aprobación individual. Si exceden ese alcance, agotan el presupuesto o requieren cambiar el contrato, detén esa vía y solicita decisión humana. Revalidar una corrección exige evidencia nueva de las comprobaciones afectadas.
 

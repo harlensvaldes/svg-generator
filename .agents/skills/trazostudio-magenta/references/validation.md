@@ -12,7 +12,7 @@ Mantener las comprobaciones gráficas obligatorias:
 - Básica: grosor uniforme y detalles esenciales; avanzada: jerarquía, detalles pertinentes y separación.
 - Fidelidad al usuario y ausencia de recortes involuntarios. Márgenes compositivos experimentales no son umbrales universales de rechazo.
 
-Con acceso a píxeles, medir dimensiones, aspecto, RGB y opacidad; distinguir exactitud, antialiasing y relleno real. Sin acceso, no certificar RGB exacto. No inventar tolerancias para convertir un incumplimiento en conforme.
+Con acceso a píxeles, medir dimensiones, aspecto, RGB y opacidad; distinguir solicitud, color obtenido, antialiasing y relleno real. La falta de RGB exacto no bloquea por sí sola si existe evidencia suficiente para la finalidad evaluada; no inventar tolerancias universales. Si el usuario exige RGB exacto, comprobarlo como requisito vinculante. La detección no acredita por sí sola fidelidad, fondo o superficies. Si falta evidencia, declarar NO VERIFICADA la comprobación correspondiente.
 
 ## Dictámenes y acción
 
@@ -22,4 +22,4 @@ Una obligación incumplida puede bloquear entrega sin demostrar por sí sola da�
 
 Una preferencia no vinculante sin daño significativo no obliga a regenerar. Una obligación vigente o daño bloqueante requieren corrección proporcionada dentro de autoridad/presupuesto, o declaración del límite; techo de dos intentos adicionales, ninguno iniciado por el validador. Corregir etapa responsable y revalidar evidencias afectadas. No modificar motor ni disimular pérdidas de extracción regenerando el original.
 
-Si se autoriza comprobar extracción con el motor existente o evidencia compatible, comparar original → máscara real → SVG renderizado y registrar origen de defectos. Sin esa prueba, extracción NO VERIFICADA. No ejecutar ni certificar coloreado E2E, animación o VideoScribe. Trabajo ordinario: informe compacto relevante; evaluación experimental: expediente exhaustivo solo cuando el mandato lo pida. Ambas modalidades conservan igual exigencia técnica.
+Si se autoriza comprobar extracción con el motor existente o evidencia compatible, comparar original → máscara real → SVG renderizado y registrar origen de defectos. Usar renderer aprobado disponible, incluso secuencial; sin render, SVG NO VERIFICADO. No desactivar sandbox como solución ordinaria. No ejecutar ni certificar coloreado E2E, animación o VideoScribe. Trabajo ordinario: informe compacto relevante; evaluación experimental: expediente exhaustivo solo cuando el mandato lo pida. Ambas modalidades conservan igual exigencia técnica.

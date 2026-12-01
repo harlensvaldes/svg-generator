@@ -1,6 +1,6 @@
-# Contrato operativo de calidad · v0.1.0
+# Contrato operativo de calidad · v0.1.2-rc.1
 
-Consolidación operativa de QUALITY-CONTRACT-DESIGN-001, con el alcance TS-DB-VALIDATION-SKILL-IMPLEMENTATION-001: perfeccionar el dibujante, evaluar el boceto y la extracción estática. No desarrollar ni certificar colorista, animador o motor. No altera reglas de generación.
+Consolidación de QUALITY-CONTRACT-DESIGN-001, actualizada para FINAL-INTEGRATION-001: evaluar boceto y extracción estática, separando la solicitud RGB del criterio de aceptación. No desarrollar ni certificar colorista, animador o motor. Los prompts siguen solicitando colores exactos.
 
 ## Obligaciones y dictámenes
 
@@ -16,11 +16,11 @@ Clasifica cada regla por fuente/versión, clase, obligatoriedad, ámbito y méto
 
 El contrato gráfico aplicable puede declarar reglas obligatorias de entrega: no las rebajes a preferencias por falta de daño funcional demostrado. Separa su NO CONFORME de la aptitud estática observada. Si la obligatoriedad no puede resolverse documentalmente, registra el conflicto y pide decisión; no cambies el contrato.
 
-La técnica básica exige simplificación legible y el tratamiento de grosor indicado por su contrato; avanzada exige detalle significativo, jerarquía y separación. El contrato magenta vigente exige tinta #FF00FF, blanco #FFFFFF, sin rellenos y cavidades huecas en ambas variantes; básica uniforme y avanzada jerarquizada. No importar automáticamente permisos experimentales de C1 al contrato vigente. RGB exacto requiere lectura de píxeles; una inspección visual no lo certifica.
+La técnica básica exige simplificación legible y el tratamiento de grosor indicado por su contrato; avanzada exige detalle significativo, jerarquía y separación. Se solicita al generador tinta #FF00FF y blanco #FFFFFF; la falta de RGB exacto no bloquea por sí sola si la evidencia acredita la finalidad evaluada. Si el usuario exige RGB exacto, es vinculante. Exigir identificación de tinta y fondo, conservación de detalles, continuidad, superficies separadas, ausencia de rellenos indebidos y cavidades huecas. No importar permisos C1 ni establecer tolerancias cromáticas universales. Una inspección visual no certifica RGB exacto y la máscara por sí sola no acredita fidelidad ni editabilidad.
 
 ## Referencia S/C/A
 
-| Perfil arquitectónico | Alcance de v0.1.0 |
+| Perfil arquitectónico | Alcance de esta candidata |
 |---|---|
 | S — SVG estático | Evaluar utilidad/legibilidad a escala y fidelidad local; comprobar extracción y render cuando existan herramientas. Sin prueba requerida, S NO VERIFICADO; informar por separado el juicio del original |
 | C — Coloreado y superficies editables | Identificar interiores ausentes, comunicación entre superficies requeridas y riesgos de protección. No ejecutar pintura/exportación E2E ni declarar C apto |
