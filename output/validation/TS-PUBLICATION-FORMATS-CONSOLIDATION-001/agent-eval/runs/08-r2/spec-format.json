@@ -1,0 +1,10 @@
+﻿{
+ "request": "Una ilustración de un búho lector con formato personalizado 7:5",
+ "preset_id": "custom",
+ "aspect_ratio": "7:5 (user_preference, horizontal)",
+ "working_canvas_proposed": {"width": 1400, "height": 1000, "k": 200, "status": "propuesto, no obligatorio", "check": "1400*5 == 1000*7"},
+ "fallback_if_generator_not_native_7x5": "generar en el modo nativo confirmado más cercano y ampliar con blanco via canvas_adapter.py (W=7k,H=5k mínimo que contenga el original; p.ej. 1536x1024 -> 1540x1100)",
+ "margins_target": {"outer_lr_px": 70, "outer_tb_px": 50, "separation_px": 30, "basis": "5%/3% experimentales sobre 1400x1000"},
+ "protected": ["cabeza y ojos del búho", "orejas/penachos", "libro completo", "alas/garras que sujetan el libro", "patas/rama si se dibuja cuerpo completo"],
+ "export": {"assumed_format": ["svg", "png"], "achievable_now": "SVG vectorial; PNG al tamaño del boceto de trabajo"}
+}

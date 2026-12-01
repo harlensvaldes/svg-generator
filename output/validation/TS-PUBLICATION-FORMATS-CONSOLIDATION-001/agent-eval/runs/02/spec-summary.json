@@ -1,0 +1,22 @@
+﻿{
+  "request": "Una jirafa para Instagram",
+  "preset_id": "instagram-reels",
+  "platform": "instagram (placement: reels, organic, video)",
+  "aspect_ratio": "9:16",
+  "orientation": "portrait",
+  "working_canvas": {
+    "request_to_generator": "1080x1920 px (9:16 exacto: 1080*16 = 1920*9), lienzo blanco, solo tinta magenta",
+    "why": "Relación del destino resuelta por catálogo; 1080x1920 coincide con export.target y deja resolución de sobra para extracción de trazos. Las capacidades nativas del generador son 'unknown': el prompt no prueba soporte; medir la salida y, si no es 9:16 exacto, adaptar con canvas_adapter.py (solo relleno blanco, sin recorte/escala/deformación).",
+    "native_capabilities": "unknown",
+    "generated_dimensions": "no medido",
+    "margins_target": {"outer_lr_px": 54, "outer_tb_px": 96, "separation_px": 33, "basis": "5%/5%/3% experimental, no umbral"},
+    "internal_zone_px": {"rect_norm": [0.11, 0.14, 0.89, 0.65], "px": [118.8, 268.8, 961.2, 1248.0], "basis": "trazo_preset, no vinculante"},
+    "max_upload_bytes": 12582912
+  },
+  "export_target": {"format": "mp4", "width": 1080, "height": 1920, "basis": "trazo_preset", "fps_platform": "30 recomendado (23-60)", "duration_s": "12 (trazo_preset); plataforma 3-1200"},
+  "achievable_now": {"format": "mp4", "width": 360, "height": 640, "limit": "max side 640 px", "fps": "30 solicitado, no garantizado", "audio": false},
+  "obligations_status": "meets",
+  "environment_status": "partial",
+  "data_verification_status": "partially_verified",
+  "composition_warnings": []
+}

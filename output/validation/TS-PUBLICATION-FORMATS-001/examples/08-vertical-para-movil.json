@@ -1,0 +1,113 @@
+{
+ "contract_version": "1.0",
+ "resolver_version": "0.2.0-rc.1",
+ "catalog_version": "2026.12.01-rc.1",
+ "request": {
+  "text": "Vertical para móvil",
+  "explicit": {}
+ },
+ "resolution": {
+  "status": "resolved",
+  "method": "alias_match",
+  "preset_id": "generic-vertical",
+  "candidates": [
+   "generic-vertical"
+  ],
+  "notes": [],
+  "conflicts": []
+ },
+ "destination": {
+  "preset": "generic-vertical",
+  "name": "Vertical for mobile (9:16)",
+  "platform": "generic",
+  "placement": "vertical",
+  "content_type": "any",
+  "context": "any",
+  "verification_status": "internal",
+  "sources": []
+ },
+ "composition": {
+  "aspect_ratio": "9:16",
+  "ratio_terms": [
+   9,
+   16
+  ],
+  "orientation": "portrait",
+  "destination_aspect_ratio": "9:16",
+  "canvas_policy": {
+   "preserve_original": true,
+   "allow_canvas_padding": true,
+   "allow_crop": false,
+   "allow_distortion": false,
+   "allow_master_scaling": false
+  },
+  "safe_zones": {
+   "applied": [
+    {
+     "id": "trazo-vertical-9x16-conservative",
+     "context": "organic",
+     "basis": "trazo_recommendation",
+     "source": "trazo-internal",
+     "safe_rect": [
+      0.11,
+      0.14,
+      0.89,
+      0.65
+     ],
+     "note": "TrazoStudio recommendation, NOT an official platform rule. Keep the essential subject and any text inside this rectangle for 9:16 organic video that has no official zone."
+    }
+   ],
+   "effective_safe_rect": [
+    0.11,
+    0.14,
+    0.89,
+    0.65
+   ],
+   "reference_only_ads": [],
+   "official_organic_zone": false,
+   "rule": "Ad zones are reference only and are never applied to organic posts. A trazo_recommendation is not an official rule."
+  },
+  "margins": "agent decides; 5% outer and 3% separation remain experimental targets of formatos-y-composicion"
+ },
+ "generator": {
+  "requested_dimensions": null,
+  "native_capabilities": "unknown",
+  "note": "Fill after confirming the generator; a prompt does not prove native support."
+ },
+ "generated": {
+  "dimensions": null,
+  "measured": false
+ },
+ "adapted_canvas": {
+  "status": "not_executed",
+  "tool": "scripts/canvas_adapter.py"
+ },
+ "export": {
+  "format": null,
+  "target": {
+   "width": 1080,
+   "height": 1920,
+   "basis": "trazo_preset"
+  },
+  "achievable_now": null,
+  "fps": {},
+  "duration_s": {}
+ },
+ "constraints": [
+  "Not tied to a platform"
+ ],
+ "environment": {
+  "exporter_capabilities_source": "Static inspection of studio/static/animation-export.js, studio/animation.py, studio/app.py and studio/static/index.html at repository commit 0864536, plus one real MP4 export on 2026-12-01",
+  "exporter_capabilities_verified_on": "2026-12-01"
+ },
+ "compliance": {
+  "status": "unverified",
+  "checks": [
+   {
+    "id": "catalog_verification",
+    "status": "unverified",
+    "detail": "preset is internal; see the class of each field"
+   }
+  ]
+ }
+}

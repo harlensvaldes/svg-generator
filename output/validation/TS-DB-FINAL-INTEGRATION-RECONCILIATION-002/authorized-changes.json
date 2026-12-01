@@ -1,0 +1,45 @@
+{
+  "changed_since_rc2": {
+    ".agents/skills/formatos-boceto/README.md": {
+      "before": "b39356f1b199432e17f0b163c52566c31568789d632ce4c2fd5e8a4463dbb2d6",
+      "now": "e1ad12d93b77c7327d64fc415c854a8cbe12f92c396ca9c66b3debe9eacb9ad5"
+    },
+    ".agents/skills/formatos-boceto/references/adaptacion-lienzo.md": {
+      "before": "98dedb07db4f4ccb2c50fbf1a69263ef254bb2218dff091fce793e641e8cfa35",
+      "now": "bc2dd12970b08718f91a6c0bc0d09fb55fc4eb4450b1c19f52bfc8a9fd6da08d"
+    },
+    ".agents/skills/formatos-boceto/SKILL.md": {
+      "before": "99bfacf6845fdb43b6d0be383de28b38f058a958d492392d0b1512d810d23b8d",
+      "now": "5b2382ad93dccf23fa790ce040db9da716277130dad059f057111e363ecdff1a"
+    },
+    ".codex/agents/dibujante-bocetos.toml": {
+      "before": "929fd007b3226d4385f8e52f4c8c8d2403a9676797b161ad40fc1725958fdfc8",
+      "now": "19442f24a7aff1f85612245048dfd7cb6d83227804f0584ab36c6fefc6b757f5"
+    }
+  },
+  "new_format_files": [
+    ".agents/skills/formatos-boceto/assets/exporter-capabilities.json",
+    ".agents/skills/formatos-boceto/assets/platform-sources.json",
+    ".agents/skills/formatos-boceto/assets/publication-presets.json",
+    ".agents/skills/formatos-boceto/assets/safe-zones/linkedin-vertical-video-9x16.svg",
+    ".agents/skills/formatos-boceto/assets/safe-zones/meta-ads-vertical-9x16.svg",
+    ".agents/skills/formatos-boceto/assets/safe-zones/pinterest-pin-fullscreen-9x16.svg",
+    ".agents/skills/formatos-boceto/assets/safe-zones/snap-ads-9x16.svg",
+    ".agents/skills/formatos-boceto/assets/safe-zones/tiktok-ads-infeed-9x16.svg",
+    ".agents/skills/formatos-boceto/assets/safe-zones/trazo-margin-5pct.svg",
+    ".agents/skills/formatos-boceto/assets/safe-zones/trazo-vertical-9x16-conservative.svg",
+    ".agents/skills/formatos-boceto/assets/safe-zones/youtube-ads-horizontal-16x9.svg",
+    ".agents/skills/formatos-boceto/assets/safe-zones/youtube-ads-vertical-9x16.svg",
+    ".agents/skills/formatos-boceto/assets/safe-zones/youtube-banner-text-safe.svg",
+    ".agents/skills/formatos-boceto/references/output-contract.md",
+    ".agents/skills/formatos-boceto/references/publication-formats.md",
+    ".agents/skills/formatos-boceto/references/safe-zones.md",
+    ".agents/skills/formatos-boceto/scripts/canvas_adapter.py",
+    ".agents/skills/formatos-boceto/scripts/render_safe_zones.py",
+    ".agents/skills/formatos-boceto/scripts/resolve_format.py",
+    ".agents/skills/formatos-boceto/tests/test_canvas_adapter.py",
+    ".agents/skills/formatos-boceto/tests/test_publication_formats.py"
+  ],
+  "adoption_manifest_verified": true,
+  "adapter_sha256": "91c4e9a7b0100dcc2ba17d22eee8e02a1fcb9d841b83b162d95226e613507b7b"
+}

@@ -1,0 +1,1907 @@
+{
+  "method": "experimental; thresholds are not a production contract",
+  "versions": {
+    "Pillow": "13.0.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-image": "0.26.0"
+  },
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "cases": [
+    {
+      "id": "P01-01",
+      "source": "output/validation/TS-DB-INTEGRATED-PRODUCTION-TEST-001/P01/candidate-01-original.png",
+      "source_sha256": "43b2e7d1b08d8d690433c450b40c2b9d6a411dbf52cfb4622759e02025860f0a",
+      "original_unchanged": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "before_color": {
+        "distinct": 22753,
+        "exact_white": 30300,
+        "exact_magenta": 0,
+        "dominant": [
+          [
+            [
+              254,
+              254,
+              254
+            ],
+            434574
+          ],
+          [
+            [
+              253,
+              253,
+              253
+            ],
+            201233
+          ],
+          [
+            [
+              254,
+              254,
+              253
+            ],
+            190857
+          ],
+          [
+            [
+              253,
+              253,
+              254
+            ],
+            120226
+          ],
+          [
+            [
+              254,
+              253,
+              253
+            ],
+            60676
+          ],
+          [
+            [
+              254,
+              253,
+              254
+            ],
+            47526
+          ],
+          [
+            [
+              253,
+              254,
+              254
+            ],
+            35399
+          ],
+          [
+            [
+              253,
+              254,
+              253
+            ],
+            32889
+          ]
+        ]
+      },
+      "after_color": {
+        "distinct": 181,
+        "exact_white": 1350826,
+        "exact_magenta": 176835,
+        "dominant": [
+          [
+            [
+              255,
+              255,
+              255
+            ],
+            1350826
+          ],
+          [
+            [
+              255,
+              0,
+              255
+            ],
+            176835
+          ],
+          [
+            [
+              255,
+              254,
+              255
+            ],
+            1687
+          ],
+          [
+            [
+              255,
+              253,
+              255
+            ],
+            1538
+          ],
+          [
+            [
+              255,
+              252,
+              255
+            ],
+            1274
+          ],
+          [
+            [
+              255,
+              251,
+              255
+            ],
+            1173
+          ],
+          [
+            [
+              255,
+              250,
+              255
+            ],
+            997
+          ],
+          [
+            [
+              255,
+              249,
+              255
+            ],
+            880
+          ]
+        ]
+      },
+      "ink_before": 207740,
+      "ink_after": 207740,
+      "mask_xor": 0,
+      "direct_mask_xor": 0,
+      "before_components": {
+        "foreground_8": 12,
+        "closed_background_4": 34
+      },
+      "after_components": {
+        "foreground_8": 12,
+        "closed_background_4": 34
+      },
+      "svg_before_sha256": "bc40103d5795af2301e0de304acd9dd9261f43b247cf936b06365db805ca49a3",
+      "svg_after_sha256": "a33a4cb03ca694745fd504fa228d218bb0e5b6c877264b8a978c059a049cc21b",
+      "svg_identical": false,
+      "normalized_sha256": "a985a95dc729dbc0f1a75c9adf57b972f2e4bd8cceb488f73ef061f591288cc5",
+      "repeat_sha256": "a985a95dc729dbc0f1a75c9adf57b972f2e4bd8cceb488f73ef061f591288cc5",
+      "repeat_identical": true,
+      "historical_notes": "Friendly mouse, greeting and full-body silhouette preserved. Hollow eye/nose and relevant interiors readable. Strict #FF00FF/#FFFFFF absent in solid cores/flat interiors. Whisker thickness differs from helmet/panel; basic uniform-stroke obligation not fully met. Top/bottom margins are narrow; no accidental crop seen. 5% goal is experimental, not pass/fail. Small local angular/branch artifacts in SVG cheeks/hair; not a significant change of expression at inspected global scale."
+    },
+    {
+      "id": "P01-02",
+      "source": "output/validation/TS-DB-INTEGRATED-PRODUCTION-TEST-001/P01/candidate-02-original.png",
+      "source_sha256": "3d42db462c7572e63ccb95d92b09c35a4a5327f8a605ed8668060149f674dd4f",
+      "original_unchanged": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "before_color": {
+        "distinct": 19777,
+        "exact_white": 26836,
+        "exact_magenta": 0,
+        "dominant": [
+          [
+            [
+              254,
+              254,
+              254
+            ],
+            413816
+          ],
+          [
+            [
+              254,
+              254,
+              253
+            ],
+            207829
+          ],
+          [
+            [
+              253,
+              253,
+              253
+            ],
+            188526
+          ],
+          [
+            [
+              253,
+              253,
+              254
+            ],
+            143461
+          ],
+          [
+            [
+              254,
+              253,
+              253
+            ],
+            49677
+          ],
+          [
+            [
+              254,
+              253,
+              254
+            ],
+            48074
+          ],
+          [
+            [
+              253,
+              254,
+              253
+            ],
+            35718
+          ],
+          [
+            [
+              253,
+              254,
+              254
+            ],
+            32837
+          ]
+        ]
+      },
+      "after_color": {
+        "distinct": 181,
+        "exact_white": 1341288,
+        "exact_magenta": 188460,
+        "dominant": [
+          [
+            [
+              255,
+              255,
+              255
+            ],
+            1341288
+          ],
+          [
+            [
+              255,
+              0,
+              255
+            ],
+            188460
+          ],
+          [
+            [
+              255,
+              254,
+              255
+            ],
+            1720
+          ],
+          [
+            [
+              255,
+              253,
+              255
+            ],
+            1466
+          ],
+          [
+            [
+              255,
+              252,
+              255
+            ],
+            1293
+          ],
+          [
+            [
+              255,
+              251,
+              255
+            ],
+            1090
+          ],
+          [
+            [
+              255,
+              250,
+              255
+            ],
+            1075
+          ],
+          [
+            [
+              255,
+              249,
+              255
+            ],
+            878
+          ]
+        ]
+      },
+      "ink_before": 217819,
+      "ink_after": 217819,
+      "mask_xor": 0,
+      "direct_mask_xor": 0,
+      "before_components": {
+        "foreground_8": 14,
+        "closed_background_4": 35
+      },
+      "after_components": {
+        "foreground_8": 14,
+        "closed_background_4": 35
+      },
+      "svg_before_sha256": "fc00d0319a5b328985173457fb7c247f6c338b00df595e1fbeff46ce70dd0e4c",
+      "svg_after_sha256": "3340eb969c4d80ce39ff4c6dd0876aae1a3f4c0991021e6baec3b8797cb582bf",
+      "svg_identical": false,
+      "normalized_sha256": "fea225958f1bd378a7011dfe2e2dcd24cf520f089583cc0554cc73237a421b4d",
+      "repeat_sha256": "fea225958f1bd378a7011dfe2e2dcd24cf520f089583cc0554cc73237a421b4d",
+      "repeat_identical": true,
+      "historical_notes": "Friendly mouse, greeting and full-body silhouette preserved. Hollow eye/nose and relevant interiors readable. Strict #FF00FF/#FFFFFF absent in solid cores/flat interiors. Whisker thickness differs from helmet/panel; basic uniform-stroke obligation not fully met. Top/bottom margins are narrow; no accidental crop seen. 5% goal is experimental, not pass/fail. Small local angular/branch artifacts in SVG cheeks/hair; not a significant change of expression at inspected global scale."
+    },
+    {
+      "id": "P02-01",
+      "source": "output/validation/TS-DB-INTEGRATED-PRODUCTION-TEST-001/P02/candidate-01-original.png",
+      "source_sha256": "600eabdeea5c886985a3baf4731afc85ae77a12ad106c69d0017b2b933b4f5cf",
+      "original_unchanged": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "before_color": {
+        "distinct": 33115,
+        "exact_white": 62109,
+        "exact_magenta": 0,
+        "dominant": [
+          [
+            [
+              254,
+              254,
+              254
+            ],
+            524020
+          ],
+          [
+            [
+              254,
+              254,
+              253
+            ],
+            211723
+          ],
+          [
+            [
+              253,
+              253,
+              253
+            ],
+            179466
+          ],
+          [
+            [
+              255,
+              255,
+              254
+            ],
+            76085
+          ],
+          [
+            [
+              253,
+              253,
+              254
+            ],
+            64837
+          ],
+          [
+            [
+              255,
+              255,
+              255
+            ],
+            62109
+          ],
+          [
+            [
+              255,
+              255,
+              253
+            ],
+            19133
+          ],
+          [
+            [
+              254,
+              253,
+              254
+            ],
+            16525
+          ]
+        ]
+      },
+      "after_color": {
+        "distinct": 181,
+        "exact_white": 1386753,
+        "exact_magenta": 112857,
+        "dominant": [
+          [
+            [
+              255,
+              255,
+              255
+            ],
+            1386753
+          ],
+          [
+            [
+              255,
+              0,
+              255
+            ],
+            112857
+          ],
+          [
+            [
+              255,
+              254,
+              255
+            ],
+            2746
+          ],
+          [
+            [
+              255,
+              253,
+              255
+            ],
+            2161
+          ],
+          [
+            [
+              255,
+              252,
+              255
+            ],
+            1940
+          ],
+          [
+            [
+              255,
+              251,
+              255
+            ],
+            1761
+          ],
+          [
+            [
+              255,
+              250,
+              255
+            ],
+            1491
+          ],
+          [
+            [
+              255,
+              249,
+              255
+            ],
+            1446
+          ]
+        ]
+      },
+      "ink_before": 164353,
+      "ink_after": 164353,
+      "mask_xor": 0,
+      "direct_mask_xor": 0,
+      "before_components": {
+        "foreground_8": 48,
+        "closed_background_4": 210
+      },
+      "after_components": {
+        "foreground_8": 48,
+        "closed_background_4": 210
+      },
+      "svg_before_sha256": "dd3e8f868166cb30f96c830aa23f647a843f7fd4a33ae60782fe67ceadcf9ca4",
+      "svg_after_sha256": "ad3475bcd1eb9e1fde76d8b85727434721a1c45797c92de3d8e563431d7a39c6",
+      "svg_identical": false,
+      "normalized_sha256": "9628788c2513addb2c317ce161e53f6b9d7b72e9d07e32d3dfb12cc0bc6191ea",
+      "repeat_sha256": "9628788c2513addb2c317ce161e53f6b9d7b72e9d07e32d3dfb12cc0bc6191ea",
+      "repeat_identical": true,
+      "historical_notes": "Exact magenta and flat exact white not achieved. Solid helmet vents corrected in C02."
+    },
+    {
+      "id": "P02-02",
+      "source": "output/validation/TS-DB-INTEGRATED-PRODUCTION-TEST-001/P02/candidate-02-original.png",
+      "source_sha256": "7329208958a789f376bcb8203f05e708de150be22ed174b6bc0def03b39c7f68",
+      "original_unchanged": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "before_color": {
+        "distinct": 31747,
+        "exact_white": 48479,
+        "exact_magenta": 0,
+        "dominant": [
+          [
+            [
+              254,
+              254,
+              254
+            ],
+            486801
+          ],
+          [
+            [
+              254,
+              254,
+              253
+            ],
+            192827
+          ],
+          [
+            [
+              253,
+              253,
+              253
+            ],
+            191018
+          ],
+          [
+            [
+              253,
+              253,
+              254
+            ],
+            65868
+          ],
+          [
+            [
+              255,
+              255,
+              254
+            ],
+            56816
+          ],
+          [
+            [
+              255,
+              255,
+              255
+            ],
+            48479
+          ],
+          [
+            [
+              254,
+              253,
+              253
+            ],
+            34651
+          ],
+          [
+            [
+              254,
+              253,
+              254
+            ],
+            28614
+          ]
+        ]
+      },
+      "after_color": {
+        "distinct": 181,
+        "exact_white": 1375115,
+        "exact_magenta": 125156,
+        "dominant": [
+          [
+            [
+              255,
+              255,
+              255
+            ],
+            1375115
+          ],
+          [
+            [
+              255,
+              0,
+              255
+            ],
+            125156
+          ],
+          [
+            [
+              255,
+              254,
+              255
+            ],
+            2765
+          ],
+          [
+            [
+              255,
+              253,
+              255
+            ],
+            2162
+          ],
+          [
+            [
+              255,
+              252,
+              255
+            ],
+            2040
+          ],
+          [
+            [
+              255,
+              251,
+              255
+            ],
+            1711
+          ],
+          [
+            [
+              255,
+              250,
+              255
+            ],
+            1564
+          ],
+          [
+            [
+              255,
+              249,
+              255
+            ],
+            1387
+          ]
+        ]
+      },
+      "ink_before": 175870,
+      "ink_after": 175870,
+      "mask_xor": 0,
+      "direct_mask_xor": 0,
+      "before_components": {
+        "foreground_8": 51,
+        "closed_background_4": 219
+      },
+      "after_components": {
+        "foreground_8": 51,
+        "closed_background_4": 219
+      },
+      "svg_before_sha256": "69b0adc06d6dc725976cba46314b6ac6329ef708d23ffd9c1bed99b7074448db",
+      "svg_after_sha256": "5fed40c25d1b69286ef45fc8814fc64da8a908f23613e07cc652f36f886d602f",
+      "svg_identical": false,
+      "normalized_sha256": "444a6f803c3813584fab3d09192490f2721ebc8b84cafcb6a0ffbd82c9771cbe",
+      "repeat_sha256": "444a6f803c3813584fab3d09192490f2721ebc8b84cafcb6a0ffbd82c9771cbe",
+      "repeat_identical": true,
+      "historical_notes": "Exact magenta and flat exact white not achieved. Helmet vents hollow."
+    },
+    {
+      "id": "P02-03",
+      "source": "output/validation/TS-DB-INTEGRATED-PRODUCTION-TEST-001/P02/candidate-03-original.png",
+      "source_sha256": "ea2b4336318778aeea44d385b9639599ad2b3055bea688d2e4186f5aea0455cb",
+      "original_unchanged": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "before_color": {
+        "distinct": 32446,
+        "exact_white": 50754,
+        "exact_magenta": 0,
+        "dominant": [
+          [
+            [
+              254,
+              254,
+              254
+            ],
+            485574
+          ],
+          [
+            [
+              254,
+              254,
+              253
+            ],
+            218268
+          ],
+          [
+            [
+              253,
+              253,
+              253
+            ],
+            168478
+          ],
+          [
+            [
+              255,
+              255,
+              254
+            ],
+            71626
+          ],
+          [
+            [
+              253,
+              253,
+              254
+            ],
+            66810
+          ],
+          [
+            [
+              255,
+              255,
+              255
+            ],
+            50754
+          ],
+          [
+            [
+              254,
+              253,
+              253
+            ],
+            24894
+          ],
+          [
+            [
+              254,
+              253,
+              254
+            ],
+            23541
+          ]
+        ]
+      },
+      "after_color": {
+        "distinct": 181,
+        "exact_white": 1367110,
+        "exact_magenta": 134069,
+        "dominant": [
+          [
+            [
+              255,
+              255,
+              255
+            ],
+            1367110
+          ],
+          [
+            [
+              255,
+              0,
+              255
+            ],
+            134069
+          ],
+          [
+            [
+              255,
+              254,
+              255
+            ],
+            2776
+          ],
+          [
+            [
+              255,
+              253,
+              255
+            ],
+            2157
+          ],
+          [
+            [
+              255,
+              252,
+              255
+            ],
+            1950
+          ],
+          [
+            [
+              255,
+              251,
+              255
+            ],
+            1713
+          ],
+          [
+            [
+              255,
+              250,
+              255
+            ],
+            1498
+          ],
+          [
+            [
+              255,
+              249,
+              255
+            ],
+            1375
+          ]
+        ]
+      },
+      "ink_before": 183875,
+      "ink_after": 183875,
+      "mask_xor": 0,
+      "direct_mask_xor": 0,
+      "before_components": {
+        "foreground_8": 56,
+        "closed_background_4": 226
+      },
+      "after_components": {
+        "foreground_8": 56,
+        "closed_background_4": 226
+      },
+      "svg_before_sha256": "ca92610aa63b73e4a77dd6cdb9f8d8d69eb3134d71991ac5dba621358fb328c2",
+      "svg_after_sha256": "adc10675f0245a0d9744fa5394170ec1ffdafba5f1ce5efe4d216d579520d05d",
+      "svg_identical": false,
+      "normalized_sha256": "c44a7204682b24d6f4e0813ad14d067a83501d38505c50dcc8cacba7a133bf1e",
+      "repeat_sha256": "c44a7204682b24d6f4e0813ad14d067a83501d38505c50dcc8cacba7a133bf1e",
+      "repeat_identical": true,
+      "historical_notes": "Exact magenta and flat exact white not achieved. Helmet vents hollow."
+    },
+    {
+      "id": "P03-01",
+      "source": "output/validation/TS-DB-INTEGRATED-PRODUCTION-TEST-001/P03/candidate-01-original.png",
+      "source_sha256": "b7d02645714ed0c0ddc0c648b4bf8501d73d1719a30746f1ec63b35c39bc266c",
+      "original_unchanged": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "before_color": {
+        "distinct": 52061,
+        "exact_white": 43934,
+        "exact_magenta": 0,
+        "dominant": [
+          [
+            [
+              254,
+              254,
+              254
+            ],
+            240546
+          ],
+          [
+            [
+              254,
+              254,
+              253
+            ],
+            192072
+          ],
+          [
+            [
+              253,
+              253,
+              253
+            ],
+            163960
+          ],
+          [
+            [
+              253,
+              253,
+              254
+            ],
+            94498
+          ],
+          [
+            [
+              253,
+              254,
+              253
+            ],
+            53938
+          ],
+          [
+            [
+              255,
+              255,
+              255
+            ],
+            43934
+          ],
+          [
+            [
+              253,
+              254,
+              254
+            ],
+            36346
+          ],
+          [
+            [
+              254,
+              253,
+              254
+            ],
+            35987
+          ]
+        ]
+      },
+      "after_color": {
+        "distinct": 181,
+        "exact_white": 1246720,
+        "exact_magenta": 170548,
+        "dominant": [
+          [
+            [
+              255,
+              255,
+              255
+            ],
+            1246720
+          ],
+          [
+            [
+              255,
+              0,
+              255
+            ],
+            170548
+          ],
+          [
+            [
+              255,
+              254,
+              255
+            ],
+            4810
+          ],
+          [
+            [
+              255,
+              253,
+              255
+            ],
+            4176
+          ],
+          [
+            [
+              255,
+              252,
+              255
+            ],
+            3664
+          ],
+          [
+            [
+              255,
+              251,
+              255
+            ],
+            3354
+          ],
+          [
+            [
+              255,
+              250,
+              255
+            ],
+            3255
+          ],
+          [
+            [
+              255,
+              249,
+              255
+            ],
+            2859
+          ]
+        ]
+      },
+      "ink_before": 282159,
+      "ink_after": 282159,
+      "mask_xor": 0,
+      "direct_mask_xor": 0,
+      "before_components": {
+        "foreground_8": 118,
+        "closed_background_4": 565
+      },
+      "after_components": {
+        "foreground_8": 118,
+        "closed_background_4": 565
+      },
+      "svg_before_sha256": "fb79da03ae297d0ab770396da754702888a794305096cddf34c5efc50a94fc4c",
+      "svg_after_sha256": "b8c6e3fe9eb813dc5306f8adf5c9c07a2a073effab5340c7342eaf052c6501fc",
+      "svg_identical": false,
+      "normalized_sha256": "3fc7cbf779117a4bd2dce07ab3945586a23e3e58bfcaa2d6caf57b4b042656e7",
+      "repeat_sha256": "3fc7cbf779117a4bd2dce07ab3945586a23e3e58bfcaa2d6caf57b4b042656e7",
+      "repeat_identical": true,
+      "historical_notes": "Mandatory exact ink/white palette failed; no significant functional harm demonstrated from this norm violation"
+    },
+    {
+      "id": "P03-02",
+      "source": "output/validation/TS-DB-INTEGRATED-PRODUCTION-TEST-001/P03/candidate-02-original.png",
+      "source_sha256": "20e35c04cc05e77af1bda01586f292097b804fca782ddb1bb7f22185e3bf5a49",
+      "original_unchanged": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "before_color": {
+        "distinct": 45799,
+        "exact_white": 42964,
+        "exact_magenta": 0,
+        "dominant": [
+          [
+            [
+              254,
+              254,
+              254
+            ],
+            250894
+          ],
+          [
+            [
+              254,
+              254,
+              253
+            ],
+            159950
+          ],
+          [
+            [
+              253,
+              253,
+              253
+            ],
+            134377
+          ],
+          [
+            [
+              253,
+              253,
+              254
+            ],
+            90177
+          ],
+          [
+            [
+              253,
+              254,
+              253
+            ],
+            67474
+          ],
+          [
+            [
+              253,
+              254,
+              254
+            ],
+            53272
+          ],
+          [
+            [
+              255,
+              255,
+              255
+            ],
+            42964
+          ],
+          [
+            [
+              254,
+              253,
+              254
+            ],
+            39651
+          ]
+        ]
+      },
+      "after_color": {
+        "distinct": 181,
+        "exact_white": 1225252,
+        "exact_magenta": 176000,
+        "dominant": [
+          [
+            [
+              255,
+              255,
+              255
+            ],
+            1225252
+          ],
+          [
+            [
+              255,
+              0,
+              255
+            ],
+            176000
+          ],
+          [
+            [
+              255,
+              254,
+              255
+            ],
+            4880
+          ],
+          [
+            [
+              255,
+              253,
+              255
+            ],
+            4044
+          ],
+          [
+            [
+              255,
+              252,
+              255
+            ],
+            3578
+          ],
+          [
+            [
+              255,
+              251,
+              255
+            ],
+            3318
+          ],
+          [
+            [
+              255,
+              250,
+              255
+            ],
+            3035
+          ],
+          [
+            [
+              255,
+              249,
+              255
+            ],
+            2878
+          ]
+        ]
+      },
+      "ink_before": 304476,
+      "ink_after": 304476,
+      "mask_xor": 0,
+      "direct_mask_xor": 0,
+      "before_components": {
+        "foreground_8": 70,
+        "closed_background_4": 561
+      },
+      "after_components": {
+        "foreground_8": 70,
+        "closed_background_4": 561
+      },
+      "svg_before_sha256": "96cc8158d43153e55a0a352b0590269372363e277da0fb27bf7751e9f3e8b12d",
+      "svg_after_sha256": "3ba0477ce5f25ae765cc2f8782e31a5bc1b9397cef80fa80feb04f5afc4ba9a8",
+      "svg_identical": false,
+      "normalized_sha256": "5a966c0fc16d46be0d59e0c8fa958bc39aa7dbb42dcb73976eef9fa99309860e",
+      "repeat_sha256": "5a966c0fc16d46be0d59e0c8fa958bc39aa7dbb42dcb73976eef9fa99309860e",
+      "repeat_identical": true,
+      "historical_notes": "Mandatory exact ink/white palette failed; no significant functional harm demonstrated from this norm violation"
+    },
+    {
+      "id": "P04-01",
+      "source": "output/validation/TS-DB-INTEGRATED-PRODUCTION-TEST-001/P04/candidate-initial-original.png",
+      "source_sha256": "decfa930024b41e02371799b7ecb1807c884e127c32630bfacde830bb80f43f7",
+      "original_unchanged": true,
+      "size": [
+        1448,
+        1086
+      ],
+      "before_color": {
+        "distinct": 22619,
+        "exact_white": 24958,
+        "exact_magenta": 0,
+        "dominant": [
+          [
+            [
+              254,
+              254,
+              254
+            ],
+            384325
+          ],
+          [
+            [
+              254,
+              254,
+              253
+            ],
+            245042
+          ],
+          [
+            [
+              253,
+              253,
+              253
+            ],
+            219801
+          ],
+          [
+            [
+              253,
+              253,
+              254
+            ],
+            170599
+          ],
+          [
+            [
+              254,
+              253,
+              254
+            ],
+            38824
+          ],
+          [
+            [
+              253,
+              254,
+              253
+            ],
+            34828
+          ],
+          [
+            [
+              254,
+              253,
+              253
+            ],
+            32884
+          ],
+          [
+            [
+              253,
+              254,
+              254
+            ],
+            29477
+          ]
+        ]
+      },
+      "after_color": {
+        "distinct": 181,
+        "exact_white": 1372394,
+        "exact_magenta": 146693,
+        "dominant": [
+          [
+            [
+              255,
+              255,
+              255
+            ],
+            1372394
+          ],
+          [
+            [
+              255,
+              0,
+              255
+            ],
+            146693
+          ],
+          [
+            [
+              255,
+              254,
+              255
+            ],
+            2033
+          ],
+          [
+            [
+              255,
+              253,
+              255
+            ],
+            1634
+          ],
+          [
+            [
+              255,
+              252,
+              255
+            ],
+            1504
+          ],
+          [
+            [
+              255,
+              251,
+              255
+            ],
+            1357
+          ],
+          [
+            [
+              255,
+              250,
+              255
+            ],
+            1245
+          ],
+          [
+            [
+              255,
+              249,
+              255
+            ],
+            1031
+          ]
+        ]
+      },
+      "ink_before": 184128,
+      "ink_after": 184128,
+      "mask_xor": 0,
+      "direct_mask_xor": 0,
+      "before_components": {
+        "foreground_8": 27,
+        "closed_background_4": 80
+      },
+      "after_components": {
+        "foreground_8": 27,
+        "closed_background_4": 80
+      },
+      "svg_before_sha256": "e01c3a729f7d63d4b43a068b573fe231c0a695590f67c048277d0e1e71717b80",
+      "svg_after_sha256": "e07d074758476806da7ef577b4bf28f8399fcec8fb1953b052010e4c7df017f1",
+      "svg_identical": false,
+      "normalized_sha256": "b02435a219ca79dfe640c1cde6819b8c214048d8619dfdea4c00fd1d14e93b18",
+      "repeat_sha256": "b02435a219ca79dfe640c1cde6819b8c214048d8619dfdea4c00fd1d14e93b18",
+      "repeat_identical": true,
+      "historical_notes": "RGB exactos incumplidos: no hay píxeles #FF00FF; blancos planos generalmente 254/254/254 o 254/254/253. Pequeña acumulación de tinta en soporte de manilla; principal interior de manilla permanece hueco. Laterales estrechos (26/30 px) con coche completo sin cortes observados; 5% es objetivo experimental. Original/máscara conservan faros, ruedas, ventanillas y silueta. No hay SVG renderizado verificable. Playwright en uso y Chrome headless GPU fallido; ausencia de render es limitación del entorno. No quedan correcciones asignadas a P04. Sin retoque raster ni cambio de proveedor. Render añadido por el controlador después del cierre P04; no cambia el dictamen histórico NO VERIFICADO del especialista. Suplemento limitado: lectura estática global conservada, manilla con irregularidades locales."
+    },
+    {
+      "id": "P05-01",
+      "source": "output/validation/TS-DB-INTEGRATED-PRODUCTION-TEST-001/P05/dragon-basic-original.png",
+      "source_sha256": "cd44905600c9a9b2e0ac06d4dda9af4eb0c0436a575504319382293a48096e8d",
+      "original_unchanged": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "before_color": {
+        "distinct": 25510,
+        "exact_white": 49707,
+        "exact_magenta": 0,
+        "dominant": [
+          [
+            [
+              254,
+              254,
+              254
+            ],
+            500200
+          ],
+          [
+            [
+              254,
+              254,
+              253
+            ],
+            186113
+          ],
+          [
+            [
+              253,
+              253,
+              253
+            ],
+            185492
+          ],
+          [
+            [
+              253,
+              253,
+              254
+            ],
+            64131
+          ],
+          [
+            [
+              255,
+              255,
+              254
+            ],
+            54332
+          ],
+          [
+            [
+              255,
+              255,
+              255
+            ],
+            49707
+          ],
+          [
+            [
+              254,
+              253,
+              253
+            ],
+            39329
+          ],
+          [
+            [
+              254,
+              253,
+              254
+            ],
+            32774
+          ]
+        ]
+      },
+      "after_color": {
+        "distinct": 181,
+        "exact_white": 1368743,
+        "exact_magenta": 147982,
+        "dominant": [
+          [
+            [
+              255,
+              255,
+              255
+            ],
+            1368743
+          ],
+          [
+            [
+              255,
+              0,
+              255
+            ],
+            147982
+          ],
+          [
+            [
+              255,
+              254,
+              255
+            ],
+            2318
+          ],
+          [
+            [
+              255,
+              253,
+              255
+            ],
+            1798
+          ],
+          [
+            [
+              255,
+              252,
+              255
+            ],
+            1559
+          ],
+          [
+            [
+              255,
+              251,
+              255
+            ],
+            1406
+          ],
+          [
+            [
+              255,
+              250,
+              255
+            ],
+            1239
+          ],
+          [
+            [
+              255,
+              249,
+              255
+            ],
+            1026
+          ]
+        ]
+      },
+      "ink_before": 186795,
+      "ink_after": 186795,
+      "mask_xor": 0,
+      "direct_mask_xor": 0,
+      "before_components": {
+        "foreground_8": 10,
+        "closed_background_4": 84
+      },
+      "after_components": {
+        "foreground_8": 10,
+        "closed_background_4": 84
+      },
+      "svg_before_sha256": "c97bad7780265e12c0891a3d800d6b069c3b88af99a3c7868b6b815996cdeaa1",
+      "svg_after_sha256": "13dc8757fece6bcc1fa241bc24cc6711c7d15c6579e843d0d58befecf99f71cd",
+      "svg_identical": false,
+      "normalized_sha256": "86b7f0f21ab40f1742dfde33aaf0a2a83dbf48392d257369f34b74676931e64f",
+      "repeat_sha256": "86b7f0f21ab40f1742dfde33aaf0a2a83dbf48392d257369f34b74676931e64f",
+      "repeat_identical": true,
+      "historical_notes": "Vistas comparativas en columnas original / máscara / render. Cabeza ampliada confirma ojo blanco y fosa sólida. Garras legibles; raíces alares y membranas conservadas, sin atribuir líneas anatómicas abiertas a pérdidas de extracción. Vista global retomada antes del dictamen."
+    },
+    {
+      "id": "P05-02",
+      "source": "output/validation/TS-DB-INTEGRATED-PRODUCTION-TEST-001/P05/dragon-advanced-original.png",
+      "source_sha256": "c0894aca4b6460353e57c3bb15cd67a5e76c2ed4ab6b76a7d079a60d2778e480",
+      "original_unchanged": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "before_color": {
+        "distinct": 37711,
+        "exact_white": 54291,
+        "exact_magenta": 0,
+        "dominant": [
+          [
+            [
+              254,
+              254,
+              254
+            ],
+            417783
+          ],
+          [
+            [
+              254,
+              254,
+              253
+            ],
+            177734
+          ],
+          [
+            [
+              253,
+              253,
+              253
+            ],
+            159405
+          ],
+          [
+            [
+              253,
+              253,
+              254
+            ],
+            68355
+          ],
+          [
+            [
+              255,
+              255,
+              255
+            ],
+            54291
+          ],
+          [
+            [
+              255,
+              255,
+              254
+            ],
+            49508
+          ],
+          [
+            [
+              253,
+              254,
+              253
+            ],
+            40961
+          ],
+          [
+            [
+              254,
+              253,
+              254
+            ],
+            30838
+          ]
+        ]
+      },
+      "after_color": {
+        "distinct": 181,
+        "exact_white": 1335212,
+        "exact_magenta": 138375,
+        "dominant": [
+          [
+            [
+              255,
+              255,
+              255
+            ],
+            1335212
+          ],
+          [
+            [
+              255,
+              0,
+              255
+            ],
+            138375
+          ],
+          [
+            [
+              255,
+              254,
+              255
+            ],
+            3810
+          ],
+          [
+            [
+              255,
+              253,
+              255
+            ],
+            2912
+          ],
+          [
+            [
+              255,
+              252,
+              255
+            ],
+            2582
+          ],
+          [
+            [
+              255,
+              251,
+              255
+            ],
+            2253
+          ],
+          [
+            [
+              255,
+              250,
+              255
+            ],
+            2088
+          ],
+          [
+            [
+              255,
+              249,
+              255
+            ],
+            1744
+          ]
+        ]
+      },
+      "ink_before": 208799,
+      "ink_after": 208799,
+      "mask_xor": 0,
+      "direct_mask_xor": 0,
+      "before_components": {
+        "foreground_8": 26,
+        "closed_background_4": 284
+      },
+      "after_components": {
+        "foreground_8": 26,
+        "closed_background_4": 284
+      },
+      "svg_before_sha256": "2a5b51e36167c7c58933a8183fd21c26692c2a517643bb5b010a9f2c4a607df5",
+      "svg_after_sha256": "645d37cce88a0b40d46b809443ecd87f711708d74f5e0c00b3e7762257a3fc5c",
+      "svg_identical": false,
+      "normalized_sha256": "dec7da407fea500a4674d88ede53838a6399f8f0a5c9a9eaafe68109e1a88829",
+      "repeat_sha256": "dec7da407fea500a4674d88ede53838a6399f8f0a5c9a9eaafe68109e1a88829",
+      "repeat_identical": true,
+      "historical_notes": "Vistas comparativas en columnas original / máscara / render. Cabeza ampliada confirma ojo blanco y fosa sólida. Garras legibles; raíces alares y membranas conservadas, sin atribuir líneas anatómicas abiertas a pérdidas de extracción. Vista global retomada antes del dictamen."
+    },
+    {
+      "id": "P06-01",
+      "source": "output/validation/TS-DB-INTEGRATED-PRODUCTION-TEST-001/P06/original-initial.png",
+      "source_sha256": "b1f030e688bd60369201c3be49c97d6f05fbdb97bb7f0b387b31bf495afee3c9",
+      "original_unchanged": true,
+      "size": [
+        941,
+        1672
+      ],
+      "before_color": {
+        "distinct": 50467,
+        "exact_white": 94996,
+        "exact_magenta": 0,
+        "dominant": [
+          [
+            [
+              254,
+              254,
+              254
+            ],
+            479806
+          ],
+          [
+            [
+              253,
+              253,
+              253
+            ],
+            150360
+          ],
+          [
+            [
+              254,
+              254,
+              253
+            ],
+            139291
+          ],
+          [
+            [
+              255,
+              255,
+              255
+            ],
+            94996
+          ],
+          [
+            [
+              255,
+              255,
+              254
+            ],
+            62907
+          ],
+          [
+            [
+              253,
+              253,
+              254
+            ],
+            42379
+          ],
+          [
+            [
+              254,
+              253,
+              254
+            ],
+            24503
+          ],
+          [
+            [
+              254,
+              255,
+              255
+            ],
+            18107
+          ]
+        ]
+      },
+      "after_color": {
+        "distinct": 181,
+        "exact_white": 1309589,
+        "exact_magenta": 137672,
+        "dominant": [
+          [
+            [
+              255,
+              255,
+              255
+            ],
+            1309589
+          ],
+          [
+            [
+              255,
+              0,
+              255
+            ],
+            137672
+          ],
+          [
+            [
+              255,
+              254,
+              255
+            ],
+            3802
+          ],
+          [
+            [
+              255,
+              253,
+              255
+            ],
+            3031
+          ],
+          [
+            [
+              255,
+              76,
+              255
+            ],
+            2960
+          ],
+          [
+            [
+              255,
+              77,
+              255
+            ],
+            2656
+          ],
+          [
+            [
+              255,
+              252,
+              255
+            ],
+            2624
+          ],
+          [
+            [
+              255,
+              78,
+              255
+            ],
+            2515
+          ]
+        ]
+      },
+      "ink_before": 234826,
+      "ink_after": 234826,
+      "mask_xor": 0,
+      "direct_mask_xor": 0,
+      "before_components": {
+        "foreground_8": 32,
+        "closed_background_4": 249
+      },
+      "after_components": {
+        "foreground_8": 32,
+        "closed_background_4": 249
+      },
+      "svg_before_sha256": "e548cbcd3e08700b4539626a680058e3ac0b9074485416fbd81a7056eb0909e6",
+      "svg_after_sha256": "16555a927c2fc50aea21a8b80a479d46a11b05d75f4c8dd556b73faf26edbaea",
+      "svg_identical": false,
+      "normalized_sha256": "415e89b174b7a6428228fb1a694df7a7d19f248a0662bdb254b2dd8c6c415820",
+      "repeat_sha256": "415e89b174b7a6428228fb1a694df7a7d19f248a0662bdb254b2dd8c6c415820",
+      "repeat_identical": true,
+      "historical_notes": "Tinta RGB distinta de #FF00FF, blanco no exacto, labios rellenos. 9:16 casi exacto pero incumplido. Máscara real, render y reproducibilidad comprobados.",
+      "padding": {
+        "file": "P06-padding.png",
+        "source_region_pixels_identical": true,
+        "white_padding": true,
+        "translation_xy": [
+          2,
+          4
+        ],
+        "ratio_exact": true,
+        "mask_xor": 0,
+        "sha256": "f2f742cf8dcf7ac17e196ba8e34e76ab93fd3f038bf2f3c2701ae401bdb70c3b",
+        "repeat_identical": true
+      }
+    }
+  ]
+}

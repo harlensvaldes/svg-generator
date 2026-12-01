@@ -1,0 +1,5 @@
+﻿Especificación final: ver respuesta del agente. Contrato del resolvedor en contract.json (sin modificar).
+Correcciones manuales declaradas (no aplicadas al JSON): compliance.preferences vacío pese a preferencias explícitas
+("full hd", "mp4"); export.target.basis=trazo_preset aunque la resolución la pidió el usuario (user_preference
+materializada con el tamaño convencional del preset). Revisión del exportador no re-verificada con git hash-object
+(prohibido consultar el resto del repositorio).

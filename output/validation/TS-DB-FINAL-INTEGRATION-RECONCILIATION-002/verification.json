@@ -1,0 +1,34 @@
+{
+  "state": "STAGED; Owner approval pending",
+  "versions": {
+    "formatos-boceto": "0.3.0-rc.1",
+    "trazostudio-magenta": "1.0.0-rc.2",
+    "validacion-boceto": "0.1.2-rc.1"
+  },
+  "agent": "1.0.0-rc.2",
+  "adoption_manifest_files_verified": 25,
+  "authorized_changed": [
+    ".agents/skills/formatos-boceto/README.md",
+    ".agents/skills/formatos-boceto/SKILL.md",
+    ".agents/skills/formatos-boceto/references/adaptacion-lienzo.md",
+    ".codex/agents/dibujante-bocetos.toml"
+  ],
+  "adapter_identical": true,
+  "protected_files": 161,
+  "tests_exit": 0,
+  "test_summary": [
+    "----------------------------------------------------------------------",
+    "Ran 60 tests in 0.780s",
+    "",
+    "OK (skipped=2)"
+  ],
+  "skill_validators": {
+    "formatos-boceto": "Skill is valid!\n",
+    "trazostudio-magenta": "Skill is valid!\n",
+    "validacion-boceto": "Skill is valid!\n"
+  },
+  "catalog_validation_exit": 0,
+  "package_entries": 39,
+  "package_sha256": "17bc6c8e151ca609f1e428e3c931f2c1d10f2f959c23530d8f935ea071ece335",
+  "package_verified": true
+}

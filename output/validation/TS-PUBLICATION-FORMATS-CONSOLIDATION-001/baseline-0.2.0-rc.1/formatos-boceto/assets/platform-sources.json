@@ -1,0 +1,2575 @@
+{
+ "schema_version": "1.0",
+ "catalog_version": "2026.12.01-rc.1",
+ "accessed": "2026-12-01",
+ "note": "Claims and quotes are copied from the archived research (research-raw); agent_class is the classification given by the researcher.",
+ "research_archive_sha256": {
+  "meta.json": "44f341752a52f32991a2de996d5749fa0acccaeacd212d5c8d75ccf5e352109d",
+  "others-pro.json": "4a5ec1409357ca24ab0bb8c17d03959cc38ee354ded6e6e11395bf28419c35c3",
+  "tiktok-linkedin-snap.json": "64344078d1cac42c26abd1987f89c2fec634fccb2569d60d48aea8ca83e56eb2",
+  "youtube-vimeo.json": "8de4409b12b9bfaa0ecd6c563e2ffaf97c9870c4a41cd8e22df761b1d4bbf663"
+ },
+ "sources": [
+  {
+   "url": "https://ffmpeg.org/ffmpeg-filters.html",
+   "publisher": "FFmpeg",
+   "claims": [
+    {
+     "field": "ffmpeg: scale con -n",
+     "value": "scale=-2:H da un valor divisible por 2",
+     "quote": "make sure that the calculated dimension is divisible by n and adjust the value if necessary.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    }
+   ],
+   "archive": "others-pro.json",
+   "kind": "implementation",
+   "id": "ffmpeg-ffmpeg-filters-html",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://support.google.com/google-ads/answer/13547298",
+   "publisher": "Google Ads",
+   "claims": [
+    {
+     "field": "resolucion_recomendada (SOLO ANUNCIOS)",
+     "value": "1920x1080 horizontal, 1080x1920 vertical, 1080x1080 cuadrado; minimos 1280x720, 720x1280, 480x480",
+     "quote": "1080 x 1920px (vertical)",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "zona segura (SOLO ANUNCIOS, vertical 1080x1920)",
+     "value": "La plantilla PNG oficial vertical (1080x1920) marca un area segura. MEDICION PROPIA sobre la plantilla descargada: x 48 a 886 px, y 289 a 1246 px (margen izq ~4",
+     "quote": "ensure important elements like your logo, product, supers, and others are within the red safe area",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "zona segura horizontal (SOLO ANUNCIOS)",
+     "value": "Plantilla PNG oficial 1920x1080. MEDICION PROPIA: area en escalon, x 38 a 1756 px y y 183 a 692 px en los laterales; el tramo central x 496 a 1442 sube hasta y ",
+     "quote": "Overlays, call-to-actions, and buttons may appear in different places depending on the format, campaign type, and screen.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "PUBLICIDAD: resolucion y peso",
+     "value": "recomendado 1280x720; minimo 1280x640; JPG, GIF o PNG; <2 MB videos, <10 MB pódcast",
+     "quote": "File size <2MB for videos; <10MB for podcasts",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    }
+   ],
+   "archive": "youtube-vimeo.json",
+   "kind": "official_doc",
+   "id": "google-ads-answer-13547298",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://support.google.com/google-ads/answer/16041697",
+   "publisher": "Google Ads",
+   "claims": [
+    {
+     "field": "aspecto recomendado Shorts (SOLO ANUNCIOS)",
+     "value": "9:16 vertical preferido; horizontal y cuadrado tambien soportados. Los horizontales se muestran con arriba y abajo desenfocados",
+     "quote": "Vertical videos, with a 9:16 aspect ratio, are best suited for the Shorts format",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "duracion anuncios Shorts (SOLO ANUNCIOS)",
+     "value": "hasta 180 s; en el feed solo se reproducen 60 s; recomendado <60 s",
+     "quote": "Video ads can be up to 3 minutes long, though only the first 60 seconds will play on the Shorts feed",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    }
+   ],
+   "archive": "youtube-vimeo.json",
+   "kind": "official_doc",
+   "id": "google-ads-answer-16041697",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://support.google.com/docs/answer/3447672",
+   "publisher": "Google Docs Editors",
+   "claims": [
+    {
+     "field": "presets disponibles",
+     "value": "Standard (4:3), Widescreen (16:9), Widescreen (16:10), Custom (in, cm, pt, px)",
+     "quote": "Standard (4:3) Widescreen (16:9) Widescreen (16:10) Custom: Below \"Custom,\" enter a size and pick a unit of measurement",
+     "agent_class": "OFICIAL_ADMITIDO"
+    },
+    {
+     "field": "dimensiones de presets",
+     "value": "searched, not found",
+     "quote": null,
+     "agent_class": "NO_VERIFICADO"
+    }
+   ],
+   "archive": "others-pro.json",
+   "kind": "official_doc",
+   "id": "google-docs-editors-answer-3447672",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://help.instagram.com/1038071743007909",
+   "publisher": "Instagram",
+   "claims": [
+    {
+     "field": "relacion_aspecto",
+     "value": "1.91:1 a 9:16",
+     "quote": "You can upload a reel with an aspect ratio between 1.91:1 and 9:16.",
+     "agent_class": "OFICIAL_ADMITIDO"
+    },
+    {
+     "field": "min_dims/fps",
+     "value": "720 px minimo, 30 fps minimo",
+     "quote": "Reels should have a minimum frame rate of 30 FPS (frames per second) and minimum resolution of 720 pixels.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "portada",
+     "value": "420x654 px (1:1.55), png o jpg",
+     "quote": "The recommended size for cover photos is 420px by 654px (or 1:1.55 ratio).",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "codec",
+     "value": "High profile, 2 B-frames, closed GOP (mitad del fps), CABAC, 4:2:0",
+     "quote": "Closed GOP. GOP of half the frame rate.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "zonas_seguras organico",
+     "value": "searched, not found",
+     "quote": null,
+     "agent_class": "NO_VERIFICADO"
+    }
+   ],
+   "archive": "meta.json",
+   "kind": "official_doc",
+   "id": "instagram-1038071743007909",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://help.instagram.com/1631821640426723",
+   "publisher": "Instagram",
+   "claims": [
+    {
+     "field": "resolucion",
+     "value": "hasta 1080 px de ancho; se mantiene si el ratio esta entre 1.91:1 y 3:4",
+     "quote": "we keep that photo at its original resolution as long as the photo's aspect ratio is between 1.91:1 and 3:4",
+     "agent_class": "OFICIAL_ADMITIDO"
+    },
+    {
+     "field": "alturas",
+     "value": "ancho 1080, altura 566-1440",
+     "quote": "a width of 1080 pixels with a height between 566 and 1440 pixels",
+     "agent_class": "OFICIAL_ADMITIDO"
+    },
+    {
+     "field": "ratio horizontal",
+     "value": "1.91:1 -> 1080x566",
+     "quote": "between 1.91:1 and 3:4 (a width of 1080 pixels with a height between 566 and 1440 pixels)",
+     "agent_class": "OFICIAL_ADMITIDO"
+    },
+    {
+     "field": "cuadricula 3:4",
+     "value": "searched, not found",
+     "quote": null,
+     "agent_class": "NO_VERIFICADO"
+    }
+   ],
+   "archive": "meta.json",
+   "kind": "official_doc",
+   "id": "instagram-1631821640426723",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://help.instagram.com/1660923094227526",
+   "publisher": "Instagram",
+   "claims": [
+    {
+     "field": "video >60 s en app",
+     "value": "se puede recortar (indirecto)",
+     "quote": "If you share a video longer than 60 seconds, you can edit it using the video trimmer at the bottom.",
+     "agent_class": "NO_VERIFICADO"
+    },
+    {
+     "field": "zonas_seguras organico",
+     "value": "searched, not found",
+     "quote": null,
+     "agent_class": "NO_VERIFICADO"
+    }
+   ],
+   "archive": "meta.json",
+   "kind": "official_doc",
+   "id": "instagram-1660923094227526",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://help.instagram.com/269314186824048",
+   "publisher": "Instagram",
+   "claims": [
+    {
+     "field": "1:1 como orientacion",
+     "value": "square",
+     "quote": "the orientation you choose (square, portrait or landscape) affects all of the photos or videos in your post",
+     "agent_class": "OFICIAL_ADMITIDO"
+    },
+    {
+     "field": "numero",
+     "value": "hasta 20",
+     "quote": "You can share a post with up to 20 photos and videos as a single post",
+     "agent_class": "OFICIAL_ADMITIDO"
+    },
+    {
+     "field": "misma orientacion",
+     "value": "obligatoria",
+     "quote": "You can't select a different orientation for each photo or video.",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    }
+   ],
+   "archive": "meta.json",
+   "kind": "official_doc",
+   "id": "instagram-269314186824048",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://help.instagram.com/2720958398006062",
+   "publisher": "Instagram",
+   "claims": [
+    {
+     "field": "duracion_max_s",
+     "value": "1200 (20 min) grabando/editando en la app",
+     "quote": "You can record and edit videos up to 20 minutes with Instagram Reels.",
+     "agent_class": "OFICIAL_ADMITIDO"
+    },
+    {
+     "field": "alcance",
+     "value": "mas de 3 min no se recomienda a audiencias nuevas",
+     "quote": "Reels over 3 minutes won't be recommended to new audiences.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    }
+   ],
+   "archive": "meta.json",
+   "kind": "official_doc",
+   "id": "instagram-2720958398006062",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://help.instagram.com/557544397610546",
+   "publisher": "Instagram",
+   "claims": [
+    {
+     "field": "tamano foto perfil",
+     "value": "searched, not found",
+     "quote": null,
+     "agent_class": "NO_VERIFICADO"
+    }
+   ],
+   "archive": "meta.json",
+   "kind": "official_doc",
+   "id": "instagram-557544397610546",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://www.linkedin.com/help/linkedin/answer/a518909",
+   "publisher": "LinkedIn",
+   "claims": [
+    {
+     "field": "peso_paginas_formatos",
+     "value": "100 MB, 300 paginas; PPT, PPTX, DOC, DOCX, PDF",
+     "quote": "The file size cannot exceed 100MB and 300 pages. The following file types are supported: PPT, PPTX, DOC, DOCX, and PDF.",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    }
+   ],
+   "archive": "tiktok-linkedin-snap.json",
+   "kind": "official_doc",
+   "id": "linkedin-answer-a518909",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://www.linkedin.com/help/linkedin/answer/a527229",
+   "publisher": "LinkedIn",
+   "claims": [
+    {
+     "field": "peso_max",
+     "value": "5 MB",
+     "quote": "The size limit for an upload is 5 MB.",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "min_dims_y_ancho_recomendado",
+     "value": "min 552x276; ancho 1080 recomendado",
+     "quote": "Photo must be at least 552 (w) x 276 (h) pixels, but we recommend 1080 (w) pixels",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "rango_relacion",
+     "value": "3:1 a 4:5",
+     "quote": "The photo's aspect ratio can range from 3:1 to 4:5 (width:height).",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "max_imagenes",
+     "value": "20",
+     "quote": "You can upload a maximum of 20 photos in a multi-photo post.",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "ratio_max_multiimagen",
+     "value": "4:5 (p.ej. 640x800)",
+     "quote": "Images will render a max ratio of 4:5 (e.g., 640 (w) x 800 (h) pixels)",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    }
+   ],
+   "archive": "tiktok-linkedin-snap.json",
+   "kind": "official_doc",
+   "id": "linkedin-answer-a527229",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://www.linkedin.com/help/linkedin/answer/a549049",
+   "publisher": "LinkedIn",
+   "claims": [
+    {
+     "field": "peso_formato_alt",
+     "value": "8 MB; PNG o JPG; sin GIF",
+     "quote": "Maximum file size is 8MB. ... File type must be PNG or JPG. Note: We don't support GIFs.",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "tamano_pixeles",
+     "value": "400x400 a 7680x4320",
+     "quote": "Pixel size is between 400 (w) x 400 (h) pixels and 7680 (w) x 4320 (h) pixels.",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "peso_formato",
+     "value": "8 MB, PNG o JPG",
+     "quote": "Maximum file size is 8MB. ... File type must be PNG or JPG.",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    }
+   ],
+   "archive": "tiktok-linkedin-snap.json",
+   "kind": "official_doc",
+   "id": "linkedin-answer-a549049",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://www.linkedin.com/help/linkedin/answer/a568217",
+   "publisher": "LinkedIn",
+   "claims": [
+    {
+     "field": "especificaciones",
+     "value": "JPG/PNG, <8 MB, 1584x396 recomendado",
+     "quote": "JPG or PNG file; Lesser than 8MB; 1584 (w) x 396 (h) pixels (recommended)",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "aviso_visualizacion",
+     "value": "el aspecto cambia segun navegador y pantalla",
+     "quote": "How your image appears may change based on the size of your web browser window and screen resolution",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    }
+   ],
+   "archive": "tiktok-linkedin-snap.json",
+   "kind": "official_doc",
+   "id": "linkedin-answer-a568217",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://www.linkedin.com/help/linkedin/answer/a570128",
+   "publisher": "LinkedIn",
+   "claims": [
+    {
+     "field": "formatos",
+     "value": "GIF, JPEG, PNG, WEBP (desktop/iOS/Android); HEIF/HEIC solo iOS; max resolucion 36 MP",
+     "quote": "The maximum resolution for images is 36 mega pixels.",
+     "agent_class": "OFICIAL_ADMITIDO"
+    },
+    {
+     "field": "formatos",
+     "value": "MP4, MOV, WEBM (no iOS), MKV (solo desktop)",
+     "quote": "MP4 MOV WEBM MKV (tabla de compatibilidad Desktop/iOS/Android)",
+     "agent_class": "OFICIAL_ADMITIDO"
+    },
+    {
+     "field": "limite_palabras",
+     "value": "1.000.000",
+     "quote": "The word count limit is one million words.",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    }
+   ],
+   "archive": "tiktok-linkedin-snap.json",
+   "kind": "official_doc",
+   "id": "linkedin-answer-a570128",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://www.linkedin.com/help/linkedin/answer/a570368",
+   "publisher": "LinkedIn",
+   "claims": [
+    {
+     "field": "imagen_de_enlace_pagina",
+     "value": "1.91:1 (1200x627), ancho >200 px",
+     "quote": "Use a 1.91:1 ratio (1200 x 627 pixels). Image must be more than 200 pixels wide.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "dimensiones_portada",
+     "value": "minimo 1512x256, recomendado 1512x256",
+     "quote": "Page | Cover image | 1512 (w) x 256 (h) pixels | 1512 (w) x 256 (h) pixels",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "formato_peso",
+     "value": "PNG o JPEG, max 3 MB",
+     "quote": "All images must be PNG or JPEG files and have a maximum size of 3MB.",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "zona_segura_cualitativa",
+     "value": "no poner detalles clave en bordes, sobre todo esquina inferior derecha",
+     "quote": "You should place key details away from the edges of your cover photo, especially in the lower-right corner.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "dimensiones_logo",
+     "value": "min 268x268; recomendado 400x400",
+     "quote": "Page | Logo image | 268 (w) x 268 (h) pixels | 400 (w) x 400 (h) pixels",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "formato_peso",
+     "value": "PNG o JPEG, max 3 MB",
+     "quote": "All images must be PNG or JPEG files and have a maximum size of 3MB.",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "fondos",
+     "value": "se muestra en claro y oscuro",
+     "quote": "Your logo image will be displayed on both light and dark backgrounds.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    }
+   ],
+   "archive": "tiktok-linkedin-snap.json",
+   "kind": "official_doc",
+   "id": "linkedin-answer-a570368",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://www.linkedin.com/help/linkedin/answer/a7486279",
+   "publisher": "LinkedIn",
+   "claims": [
+    {
+     "field": "requisitos_video",
+     "value": "5 GB max; 75 KB min; 15 min max; 3 s min (desktop) / 2 s (movil); 256x144 a 4096x2304; ratio 1:2.4-2.4:1; 10-60 fps; 192 Kbps-30 Mbps",
+     "quote": "Maximum video duration: 15 minutes ... Resolution range: 256x144 to 4096x2304 ... Aspect ratio: 1:2.4 - 2.4:1",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "requisitos_comunes",
+     "value": "ver linkedin_video_horizontal",
+     "quote": "Aspect ratio: 1:2.4 - 2.4:1",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "zona_segura_texto",
+     "value": "mantener bordes libres de elementos clave",
+     "quote": "Keep the edges (top, bottom, and sides) of your video free of key elements, text, and logos",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "zona_segura_pixeles",
+     "value": "sup 260, inf 560, izq 112, der 210 sobre 1080x1920",
+     "quote": "Video safe zones (diagrama con cotas 260, 112, 210, 560, 1080 y 1920)",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "ratio_vertical_admitido",
+     "value": "hasta 1:2.4 (9:16 = 1:1.78 esta dentro)",
+     "quote": "Aspect ratio: 1:2.4 - 2.4:1",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    }
+   ],
+   "archive": "tiktok-linkedin-snap.json",
+   "kind": "official_doc",
+   "id": "linkedin-answer-a7486279",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://www.facebook.com/business/ads-guide/update/carousel/facebook-feed",
+   "publisher": "Meta",
+   "claims": [
+    {
+     "field": "carrusel",
+     "value": "1:1, >=1080x1080",
+     "quote": "Ratio: 1:1 Resolution: At least 1080 x 1080 pixels",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    }
+   ],
+   "archive": "meta.json",
+   "kind": "official_doc",
+   "id": "meta-carousel-facebook-feed",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://www.facebook.com/business/ads-guide/update/carousel/instagram-feed",
+   "publisher": "Meta",
+   "claims": [
+    {
+     "field": "carrusel anuncio",
+     "value": "2-10 tarjetas; imagenes 4:5, videos solo 1:1; >=1080x1080; video 1 s-2 min",
+     "quote": "Currently, for carousels containing videos, only 1:1 is supported.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    }
+   ],
+   "archive": "meta.json",
+   "kind": "official_doc",
+   "id": "meta-carousel-instagram-feed",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://www.facebook.com/business/ads-guide/update/carousel/instagram-story",
+   "publisher": "Meta",
+   "claims": [
+    {
+     "field": "carrusel story",
+     "value": "2-10 tarjetas, video 1-15 s, >=1080x1920",
+     "quote": "Number of Carousel Cards: 2 to 10 ... Video Duration: 1 second to 15 seconds",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    }
+   ],
+   "archive": "meta.json",
+   "kind": "official_doc",
+   "id": "meta-carousel-instagram-story",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://developers.facebook.com/documentation/video-api/guides/reels-publishing",
+   "publisher": "Meta",
+   "claims": [
+    {
+     "field": "API",
+     "value": "9:16, 1080x1920 recomendado, minimo 540x960, 3-90 s",
+     "quote": "1080 x 1920 pixels (recommended). Minimum is 540 x 960 pixels",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    }
+   ],
+   "archive": "meta.json",
+   "kind": "official_doc",
+   "id": "meta-guides-reels-publishing",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://www.facebook.com/business/help/1197310377458196",
+   "publisher": "Meta",
+   "claims": [
+    {
+     "field": "requisitos tecnicos",
+     "value": "1080p, mp4, H.264/H.265, 24-60 fps",
+     "quote": "Recommended resolution: 1080p",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "zonas_seguras organico",
+     "value": "searched, not found",
+     "quote": null,
+     "agent_class": "NO_VERIFICADO"
+    }
+   ],
+   "archive": "meta.json",
+   "kind": "official_doc",
+   "id": "meta-help-1197310377458196",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://www.facebook.com/help/125379114252045",
+   "publisher": "Meta",
+   "claims": [
+    {
+     "field": "escritorio",
+     "value": "16:9, min 400x150, 851x315 JPG sRGB <100 KB",
+     "quote": "Loads fastest as an sRGB JPG file that's 851 pixels wide, 315 pixels tall and less than 100 kilobytes.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "escritorio ratio",
+     "value": "16:9",
+     "quote": "Left aligns with a full bleed and a 16:9 aspect ratio.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "movil",
+     "value": "2.4:1",
+     "quote": "Left aligns with a full bleed and a 2.4:1 aspect ratio.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "solape perfil",
+     "value": "~40 px en movil",
+     "quote": "The profile picture overlaps the cover photo by approximately 40 pixels on mobile devices.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "tamano",
+     "value": "320x320",
+     "quote": "Should be 320 pixels wide and 320 pixels tall for best quality.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "visualizacion",
+     "value": "176/196/36 px, circulo",
+     "quote": "Displays at 176x176 pixels on your Page on computers, 196x196 pixels on smartphones",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    }
+   ],
+   "archive": "meta.json",
+   "kind": "official_doc",
+   "id": "meta-help-125379114252045-51458f",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://www.facebook.com/business/help/125379114252045",
+   "publisher": "Meta",
+   "claims": [
+    {
+     "field": "820x312 / 640x360",
+     "value": "searched, not found",
+     "quote": null,
+     "agent_class": "NO_VERIFICADO"
+    }
+   ],
+   "archive": "meta.json",
+   "kind": "official_doc",
+   "id": "meta-help-125379114252045-e14f92",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://www.facebook.com/help/166707406722029",
+   "publisher": "Meta",
+   "claims": [
+    {
+     "field": "ratios feed organico",
+     "value": "None",
+     "quote": "Reels on Facebook are now unified videos—any length, any aspect ratio, and can combine multiple clips.",
+     "agent_class": "NO_VERIFICADO"
+    }
+   ],
+   "archive": "meta.json",
+   "kind": "official_doc",
+   "id": "meta-help-166707406722029",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://www.facebook.com/business/help/1708053352711643",
+   "publisher": "Meta",
+   "claims": [
+    {
+     "field": "vertical",
+     "value": "recomendado",
+     "quote": "Use vertical video and avoid horizontal videos that are typically not as easy to recreate.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    }
+   ],
+   "archive": "meta.json",
+   "kind": "official_doc",
+   "id": "meta-help-1708053352711643",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://www.facebook.com/help/220070894714080",
+   "publisher": "Meta",
+   "claims": [
+    {
+     "field": "portada perfil personal",
+     "value": "ancho min 720 px",
+     "quote": "Your cover image has to be at least 720 pixels wide.",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    }
+   ],
+   "archive": "meta.json",
+   "kind": "official_doc",
+   "id": "meta-help-220070894714080",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://www.facebook.com/business/help/581040529926114",
+   "publisher": "Meta",
+   "claims": [
+    {
+     "field": "duracion/orientacion",
+     "value": "cualquiera",
+     "quote": "There is no minimum or maximum length requirement. Your reel can be any length of time you want.",
+     "agent_class": "OFICIAL_ADMITIDO"
+    }
+   ],
+   "archive": "meta.json",
+   "kind": "official_doc",
+   "id": "meta-help-581040529926114",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://www.facebook.com/business/help/980593475366490",
+   "publisher": "Meta",
+   "claims": [
+    {
+     "field": "40% con descargos",
+     "value": "dejar libre 40% inferior",
+     "quote": "you should leave the bottom 40% of your ad free from text, logos and other key creative elements.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    }
+   ],
+   "archive": "meta.json",
+   "kind": "official_doc",
+   "id": "meta-help-980593475366490",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media",
+   "publisher": "Meta",
+   "claims": [
+    {
+     "field": "API specs",
+     "value": "MP4/MOV, 23-60 fps, ancho max 1920, ratio 0.01:1-10:1, 9:16 recomendado, 3 s-15 min, 300 MB",
+     "quote": "Required aspect ratio is between 0.01:1 and 10:1 but we recommend 9:16 to avoid cropping or blank space.",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "aspecto",
+     "value": "9:16 recomendado; video 0.1:1-10:1 admitido",
+     "quote": "We recommended 9:16 to avoid cropping or blank space",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "duracion",
+     "value": "3-60 s, 100 MB (API)",
+     "quote": "Duration: 60 seconds maximum, 3 seconds minimum",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "rango API",
+     "value": "4:5 a 1.91:1",
+     "quote": "Aspect ratio: Must be within a 4:5 to 1.91:1 range",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    }
+   ],
+   "archive": "meta.json",
+   "kind": "official_doc",
+   "id": "meta-ig-user-media",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://www.facebook.com/business/ads-guide/update/image/facebook-feed",
+   "publisher": "Meta",
+   "claims": [
+    {
+     "field": "imagen",
+     "value": "4:5, 1440x1800, 30 MB",
+     "quote": "Ratio: 4:5 Resolution: 1440 x 1800 pixels",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    }
+   ],
+   "archive": "meta.json",
+   "kind": "official_doc",
+   "id": "meta-image-facebook-feed",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://www.facebook.com/business/ads-guide/update/image/facebook-story",
+   "publisher": "Meta",
+   "claims": [
+    {
+     "field": "imagen",
+     "value": "9:16, 1440x2560, 30 MB",
+     "quote": "Ratio: 9:16 Resolution: 1440 x 2560 pixels",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    }
+   ],
+   "archive": "meta.json",
+   "kind": "official_doc",
+   "id": "meta-image-facebook-story",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://www.facebook.com/business/ads-guide/update/image/instagram-feed",
+   "publisher": "Meta",
+   "claims": [
+    {
+     "field": "ads feed imagen",
+     "value": "1440x1800 4:5 recomendado; 1:1 no recomendado como principal",
+     "quote": "Ratio: 4:5 Resolution: 1440 x 1800 pixels",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "anuncio feed",
+     "value": "4:5, 1440x1800, min 400x500, max 191x100, JPG/PNG 30 MB",
+     "quote": "Minimum Aspect Ratio: 400 x 500 Maximum Aspect Ratio: 191 x 100",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    }
+   ],
+   "archive": "meta.json",
+   "kind": "official_doc",
+   "id": "meta-image-instagram-feed",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://www.facebook.com/business/ads-guide/update/image/instagram-reels",
+   "publisher": "Meta",
+   "claims": [
+    {
+     "field": "imagen",
+     "value": "9:16, 1440x2560, JPG/PNG, 30 MB, ancho min 500",
+     "quote": "Ratio: 9:16 Resolution: 1440 x 2560 pixels",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    }
+   ],
+   "archive": "meta.json",
+   "kind": "official_doc",
+   "id": "meta-image-instagram-reels",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://www.facebook.com/business/ads-guide/update/image/instagram-story",
+   "publisher": "Meta",
+   "claims": [
+    {
+     "field": "imagen story ad",
+     "value": "9:16, 1440x2560, 30 MB, ancho min 500",
+     "quote": "Ratio: 9:16 Resolution: 1440 x 2560 pixels",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    }
+   ],
+   "archive": "meta.json",
+   "kind": "official_doc",
+   "id": "meta-image-instagram-story",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://developers.facebook.com/documentation/instagram-platform/content-publishing",
+   "publisher": "Meta",
+   "claims": [
+    {
+     "field": "API recorte",
+     "value": "se recorta segun la primera imagen, 1:1 por defecto",
+     "quote": "Carousel images are all cropped based on the first image in the carousel, with the default being a 1:1 aspect ratio.",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    }
+   ],
+   "archive": "meta.json",
+   "kind": "official_doc",
+   "id": "meta-instagram-platform-content-publishing",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://developers.facebook.com/documentation/video-api/page-stories-api",
+   "publisher": "Meta",
+   "claims": [
+    {
+     "field": "video story",
+     "value": "9:16, 1080x1920, 24-60 fps, max 60 s",
+     "quote": "A video story can not exceed 60 seconds",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "foto",
+     "value": ".jpeg/.bmp/.png/.gif/.tiff, 10 MB",
+     "quote": "Files can not exceed 10MB.",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    }
+   ],
+   "archive": "meta.json",
+   "kind": "official_doc",
+   "id": "meta-video-api-page-stories-api",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://www.facebook.com/business/ads-guide/update/video/facebook-feed",
+   "publisher": "Meta",
+   "claims": [
+    {
+     "field": "video",
+     "value": "4:5, 1440x1800, 1 s a 241 min, 4 GB",
+     "quote": "Video Duration: 1 second to 241 minutes",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    }
+   ],
+   "archive": "meta.json",
+   "kind": "official_doc",
+   "id": "meta-video-facebook-feed",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://www.facebook.com/business/ads-guide/update/video/facebook-story",
+   "publisher": "Meta",
+   "claims": [
+    {
+     "field": "video",
+     "value": "9:16, 1440x2560, 1 s-3 min, 4 GB",
+     "quote": "Video Duration: 1 second to 3 minutes",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "zona segura",
+     "value": "14/35/6",
+     "quote": "leaving roughly 14% of the top, 35% of the bottom and 6% on each side of your asset free from text",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    }
+   ],
+   "archive": "meta.json",
+   "kind": "official_doc",
+   "id": "meta-video-facebook-story",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://www.facebook.com/business/ads-guide/update/video/instagram-feed",
+   "publisher": "Meta",
+   "claims": [
+    {
+     "field": "video ads feed",
+     "value": "9:16, 1080x1920, 1 s a 60 min, 4 GB",
+     "quote": "Ratio: 9:16 Resolution: 1080 x 1920 pixels",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    }
+   ],
+   "archive": "meta.json",
+   "kind": "official_doc",
+   "id": "meta-video-instagram-feed",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://www.facebook.com/business/ads-guide/update/video/instagram-reels",
+   "publisher": "Meta",
+   "claims": [
+    {
+     "field": "relacion/resolucion",
+     "value": "9:16, 1440x2560",
+     "quote": "Ratio: 9:16 ... Resolution: 1440 x 2560 pixels",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "zona segura anuncio",
+     "value": "14% sup, 35% inf, 6% cada lado",
+     "quote": "leaving at least 14% of the top, 35% of the bottom, and 6% on each side of your asset free from text",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "duracion",
+     "value": "0 s a 15 min",
+     "quote": "Video Duration: 0 seconds to 15 minutes",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    }
+   ],
+   "archive": "meta.json",
+   "kind": "official_doc",
+   "id": "meta-video-instagram-reels",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://www.facebook.com/business/ads-guide/update/video/instagram-story",
+   "publisher": "Meta",
+   "claims": [
+    {
+     "field": "video story ad",
+     "value": "9:16, 1440x2560, 1 s a 60 min, 4 GB",
+     "quote": "Ratio: 9:16 ... Resolution: 1440 x 2560 pixels",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "zona segura",
+     "value": "14/35/6",
+     "quote": "leaving roughly 14% of the top, 35% of the bottom, and 6% on each side of your asset free from text",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    }
+   ],
+   "archive": "meta.json",
+   "kind": "official_doc",
+   "id": "meta-video-instagram-story",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://support.microsoft.com/en-gb/powerpoint/change-the-size-of-your-powerpoint-slides",
+   "publisher": "Microsoft",
+   "claims": [
+    {
+     "field": "dimensiones Widescreen",
+     "value": "13.333 in x 7.5 in = 33.867 x 19.05 cm",
+     "quote": "Widescreen | 13.333 in / 33.867 cm | 7.5 in / 19.05 cm",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "dimensiones On-screen Show 16:9",
+     "value": "10 in x 5.625 in = 25.4 x 14.288 cm",
+     "quote": "On-screen Show (16:9) sets the slide dimensions to 10 in x 5.625 in.",
+     "agent_class": "OFICIAL_ADMITIDO"
+    },
+    {
+     "field": "valor predeterminado",
+     "value": "16:9",
+     "quote": "The 16:9 widescreen setting is the default value for new presentations you create.",
+     "agent_class": "OFICIAL_ADMITIDO"
+    },
+    {
+     "field": "límites personalizados",
+     "value": "mín. 1 in / 2.54 cm / 120 px; máx. 56 in / 142.24 cm / 720 px",
+     "quote": "Minimum: 1 in 2.54 cm 120 px Maximum: 56 in 142.24 cm 720 px",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "dimensiones 4:3",
+     "value": "10 in x 7.5 in = 25.4 x 19.05 cm",
+     "quote": "On-screen Show (4:3) | 10 in / 25.4 cm | 7.5 in / 19.05 cm",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "etiqueta en menú",
+     "value": "Standard (4:3)",
+     "quote": "select either Standard (4:3) or Widescreen (16:9).",
+     "agent_class": "OFICIAL_ADMITIDO"
+    }
+   ],
+   "archive": "others-pro.json",
+   "kind": "official_doc",
+   "id": "microsoft-nt-change-the-size-of-your-powerpoint-slides",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://help.pinterest.com/en/article/edit-a-board",
+   "publisher": "Pinterest",
+   "claims": [
+    {
+     "field": "especificaciones de portada",
+     "value": "NO_VERIFICADO",
+     "quote": "Board cover: The largest image when viewing the board from your profile.",
+     "agent_class": "NO_VERIFICADO"
+    }
+   ],
+   "archive": "others-pro.json",
+   "kind": "official_doc",
+   "id": "pinterest-article-edit-a-board",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://help.pinterest.com/en/business/article/pinterest-product-specs",
+   "publisher": "Pinterest",
+   "claims": [
+    {
+     "field": "relacion_aspecto/resolucion_recomendada",
+     "value": "2:3, 1000x1500 px",
+     "quote": "We recommend using a 2:3 aspect ratio, or 1000 x 1500 pixels.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "recorte por relación mayor que 2:3",
+     "value": "puede cortarse en el feed",
+     "quote": "Pins with an aspect ratio greater than 2:3 might get cut off in people's feeds.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "formatos_archivo (anuncio de imagen estándar)",
+     "value": ".PNG o .JPEG",
+     "quote": ".PNG or .JPEG",
+     "agent_class": "OFICIAL_ADMITIDO"
+    },
+    {
+     "field": "peso_max (anuncio de imagen estándar)",
+     "value": "Escritorio 20 MB, in-app 32 MB",
+     "quote": "Desktop 20 MB, In-app 32 MB",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "conversión a JPEG 8-bit RGB",
+     "value": "todas las imágenes se convierten",
+     "quote": "All uploaded images are converted to standard 8-bit RGB JPEGs before being turned into Pins and ads.",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "perfil de color",
+     "value": "no se admiten perfiles personalizados; usar PNG sRGB",
+     "quote": "Custom color profiles are not supported on Pinterest",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "anuncio de video estándar: peso, duración, ratio",
+     "value": "hasta 2 GB; 4 s a 15 min; ancho:alto entre 1:2 y 1.91:1; se recomienda 1:1, 2:3, 4:5 o 9:16. Es un anuncio, no un Pin orgánico.",
+     "quote": "Shorter than 1:2 (width:height), taller than 1.91:1. We recommend making your videos square (1:1) or vertical (2:3, 4:5, or 9:16).",
+     "agent_class": "OFICIAL_ADMITIDO"
+    },
+    {
+     "field": "peso_max (anuncio de video estándar)",
+     "value": "Hasta 2 GB",
+     "quote": "Up to 2GB",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "resolucion/ratio",
+     "value": "1080x1920 (9:16); sin restricciones de ratio",
+     "quote": "we recommend using 1080x1920 pixel size (9:16 ratio)",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "duracion_max_s",
+     "value": "300 s (5 min)",
+     "quote": "The maximum duration is 5 minutes.",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "peso_max",
+     "value": "Android/iOS 2 GB; Web 100 MB",
+     "quote": "Android and iOS: 2GB max Web: 100MB max",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "zonas_seguras",
+     "value": "top 270, left 65, right 195, bottom 440 px",
+     "quote": "Top: 270 px Left: 65 px Right: 195 px Bottom: 440 px",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "ratio hero",
+     "value": "1:1 o 2:3",
+     "quote": "The hero creative must have either a 1:1 or 2:3 aspect ratio",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "peso imágenes",
+     "value": "10 MB",
+     "quote": "10MB",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "video hero",
+     "value": "4 s a 15 min; ≤2 GB; H.264/H.265",
+     "quote": "Minimum 4 seconds, maximum 15 minutes",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "resolución",
+     "value": "searched, not found",
+     "quote": null,
+     "agent_class": "NO_VERIFICADO"
+    }
+   ],
+   "archive": "others-pro.json",
+   "kind": "official_doc",
+   "id": "pinterest-article-pinterest-product-specs",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://help.pinterest.com/en/article/review-pin-specs",
+   "publisher": "Pinterest",
+   "claims": [
+    {
+     "field": "formatos_archivo (Pin orgánico)",
+     "value": "BMP, JPEG, PNG, TIFF, WEBP",
+     "quote": "BMP, .JPEG, .PNG, .TIFF, .WEBP",
+     "agent_class": "OFICIAL_ADMITIDO"
+    },
+    {
+     "field": "peso_max (Pin orgánico)",
+     "value": "Web 20 MB máx.; Android/iOS 1 GB recomendado",
+     "quote": "Web: 20 MB maximum. Android and iOS: 1 GB recommended",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "capa en fondos blanco/negro",
+     "value": "negro #000 al 4 % (modo claro, fondo casi blanco); blanco #FFF al 10 % (modo oscuro, fondo casi negro)",
+     "quote": "A faint black layer (#000000 at 4% opacity) is automatically applied on top of creative.",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "zonas_seguras (Pin orgánico)",
+     "value": "top 270, left 65, right 195, bottom 790 px",
+     "quote": "Top: 270 px Left: 65 px Right: 195 px Bottom: 790 px",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "min_dims / max_dims",
+     "value": "searched, not found",
+     "quote": null,
+     "agent_class": "NO_VERIFICADO"
+    },
+    {
+     "field": "relacion/resolucion",
+     "value": "9:16 o 1080x1920 para pantalla completa; otras opciones 1:2, 2:3, 3:4, 4:5, 1:1",
+     "quote": "we recommend using a 9:16 ratio or 1080x1920 pixel size. Other options include: 1:2, 2:3, 3:4, 4:5, or 1:1.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "duracion",
+     "value": "mín. 4 s, máx. 5 min (300 s)",
+     "quote": "Minimum 4 seconds, maximum 5 minutes",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "formatos_archivo",
+     "value": "Web: .MP4, .M4V. Android/iOS: .MP4, .MOV, .M4V",
+     "quote": "Web: .MP4, .M4V Android and iOS: .MP4, .MOV, .M4V",
+     "agent_class": "OFICIAL_ADMITIDO"
+    },
+    {
+     "field": "codec",
+     "value": "H.264 o H.265",
+     "quote": "H.264 or H.265",
+     "agent_class": "OFICIAL_ADMITIDO"
+    },
+    {
+     "field": "zonas_seguras",
+     "value": "top 270, left 65, right 195, bottom 790 px",
+     "quote": "Put text and other elements within the dimensions below so users can easily see on any device when viewing.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "fps; resolución mínima/máxima; peso del Pin orgánico",
+     "value": "searched, not found",
+     "quote": null,
+     "agent_class": "NO_VERIFICADO"
+    }
+   ],
+   "archive": "others-pro.json",
+   "kind": "official_doc",
+   "id": "pinterest-article-review-pin-specs",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://community.pinterest.biz/t/pin-creation-announcement-and-faq/1847",
+   "publisher": "Pinterest",
+   "claims": [
+    {
+     "field": "vigencia de Idea Pins como formato propio",
+     "value": "Idea Pins pasaron a ser Pins estándar (comunicado de 2023). Pinterest Business Community se obtuvo solo por snippet de buscador; no se abrió la página.",
+     "quote": "Idea Pins are now Pins: we’re bringing the best of our new formats to all Pins.",
+     "agent_class": "OFICIAL_ADMITIDO"
+    }
+   ],
+   "archive": "others-pro.json",
+   "kind": "official_doc",
+   "id": "pinterest-pin-creation-announcement-and-faq-1847",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://support.reddithelp.com/hc/en-us/articles/360060422572-How-do-I-post-and-comment-on-Reddit",
+   "publisher": "Reddit",
+   "claims": [
+    {
+     "field": "formatos, peso, duración y resolución de posts orgánicos",
+     "value": "searched, not found",
+     "quote": null,
+     "agent_class": "NO_VERIFICADO"
+    }
+   ],
+   "archive": "others-pro.json",
+   "kind": "official_doc",
+   "id": "reddit-60422572-how-do-i-post-and-comment-on-reddit",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://support.reddithelp.com/hc/en-us/articles/48109333836692-How-do-I-add-video-in-comments",
+   "publisher": "Reddit",
+   "claims": [
+    {
+     "field": "video en COMENTARIOS (no es un post). Dato oficial parcial, solo por snippet de buscador.",
+     "value": "mín. 2 s; hasta 3 min; <1 GB (recomendado <300 MB); mín. 50x50 px",
+     "quote": "Select or record a video from your device, with a max length of 3 minutes. File size must be less than 1 GB",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    }
+   ],
+   "archive": "others-pro.json",
+   "kind": "official_doc",
+   "id": "reddit-8109333836692-how-do-i-add-video-in-comments",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://business.reddithelp.com/s/article/video-ad-specifications",
+   "publisher": "Reddit",
+   "claims": [
+    {
+     "field": "resoluciones",
+     "value": "Landscape 4:3 1440x1080; Landscape 16:9 1920x1080. Los 1:1, 3:4 y 4:5 de blogs de terceros no se pudieron confirmar.",
+     "quote": "Landscape 4:3 | 1440 x 1080 px Landscape 16:9 | 1920 x 1080 px",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    }
+   ],
+   "archive": "others-pro.json",
+   "kind": "official_doc",
+   "id": "reddit-article-video-ad-specifications",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://www.business.reddit.com/learning-hub/articles/reddit-image-ad-specs",
+   "publisher": "Reddit",
+   "claims": [
+    {
+     "field": "ratios y resoluciones",
+     "value": "1:1, 4:5, 4:3, 16:9; 1080x1080, 1080x1350, 1440x1080, 1920x1080",
+     "quote": "4:5 → 1080 × 1350",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "formatos",
+     "value": "JPG, PNG, GIF (mostrado estático)",
+     "quote": "JPG, PNG, GIF (*Note: GIFs will be converted to still images*)",
+     "agent_class": "OFICIAL_ADMITIDO"
+    },
+    {
+     "field": "peso_max",
+     "value": "3 MB",
+     "quote": "Your ad’s image file can be up to 3 MB.",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "miniatura",
+     "value": "400x300 px, <500 KB",
+     "quote": "400 × 300 px (aka 4:3 ratio) - Under 500 KB",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    }
+   ],
+   "archive": "others-pro.json",
+   "kind": "official_doc",
+   "id": "reddit-articles-reddit-image-ad-specs",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://business.reddithelp.com/articles/Knowledge/video-ad-specifications",
+   "publisher": "Reddit",
+   "claims": [
+    {
+     "field": "formatos/peso/fps/duración",
+     "value": "MP4 o MOV (sin ProRes); 1 GB; máx. 30 FPS; 2 s–15 min",
+     "quote": "MP4 or MOV (ProRes not supported)Maximum file size1 GBMaximum frame rate30 FPS",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "duración",
+     "value": "2 s a 15 min; recomendado 5–30 s",
+     "quote": "Length 2 seconds to 15 minutes Recommended: 5–30 seconds",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    }
+   ],
+   "archive": "others-pro.json",
+   "kind": "official_doc",
+   "id": "reddit-knowledge-video-ad-specifications",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://help.snapchat.com/hc/en-us/articles/7012288096532-How-do-I-post-Snaps-to-Spotlight",
+   "publisher": "Snap",
+   "claims": [
+    {
+     "field": "duracion_min",
+     "value": "5 s",
+     "quote": "Create a video Snap that's 5 seconds or longer",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    }
+   ],
+   "archive": "tiktok-linkedin-snap.json",
+   "kind": "official_doc",
+   "id": "snap-12288096532-how-do-i-post-snaps-to-spotlight",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://businesshelp.snapchat.com/s/article/commercial-specs",
+   "publisher": "Snap",
+   "claims": [
+    {
+     "field": "zona_segura_commercials",
+     "value": "150 px superior e inferior",
+     "quote": "Snapchat suggests avoiding placement of logos or other graphic elements within 150px of the top and bottom of creative",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    }
+   ],
+   "archive": "tiktok-linkedin-snap.json",
+   "kind": "official_doc",
+   "id": "snap-article-commercial-specs",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://businesshelp.snapchat.com/s/article/public-profiles-content-web",
+   "publisher": "Snap",
+   "claims": [
+    {
+     "field": "web_publica_formato",
+     "value": ".mp4, 5-60 s, >=540x960",
+     "quote": "Select a file from your computer within the parameters of .mp4 video, 5-60 seconds, at least 540x960px.",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    }
+   ],
+   "archive": "tiktok-linkedin-snap.json",
+   "kind": "official_doc",
+   "id": "snap-article-public-profiles-content-web",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://businesshelp.snapchat.com/s/article/safe-zones",
+   "publisher": "Snap",
+   "claims": [
+    {
+     "field": "zona_segura_pct",
+     "value": "10% sup, 6% laterales, 35% inf (45% y 15% en la zona de iconos derecha), segun diagrama",
+     "quote": "Each format has defined top, bottom, and side buffers that help keep critical elements visible. (diagrama: 6%, 6%, 10%, 35%, 45%, 15%)",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    }
+   ],
+   "archive": "tiktok-linkedin-snap.json",
+   "kind": "official_doc",
+   "id": "snap-article-safe-zones",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://businesshelp.snapchat.com/s/article/snap-ads-practices",
+   "publisher": "Snap",
+   "claims": [
+    {
+     "field": "duracion_hasta_30min",
+     "value": "3 s a 30 min (hasta 1 GB)",
+     "quote": "You can begin with a vertical video that is up to 30 minutes long.",
+     "agent_class": "OFICIAL_ADMITIDO"
+    },
+    {
+     "field": "zona_segura_px_best_practices",
+     "value": "150 px superior, 330 px inferior",
+     "quote": "Keep the top 150px and the bottom 330px of your canvas clear graphics or logos",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    }
+   ],
+   "archive": "tiktok-linkedin-snap.json",
+   "kind": "official_doc",
+   "id": "snap-article-snap-ads-practices",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://businesshelp.snapchat.com/s/article/top-snap-specs",
+   "publisher": "Snap",
+   "claims": [
+    {
+     "field": "canvas",
+     "value": "1080x1920, 9:16",
+     "quote": "Full Screen Canvas 1080 x 1920px 9:16 aspect ratio Scaled proportionally to original asset",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "formatos_y_peso",
+     "value": "mp4/mov H.264; jpg/png; video 1 GB; imagen 5 MB; Dynamic 6 MB",
+     "quote": "Video: .mp4 or .mov and H.264 encoded ... File Size Video: 1 GB or less Image: 5 MB",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "imagen_min",
+     "value": "720x1280, 9:16, max 5 MB, PNG/JPEG",
+     "quote": "Minimum image size: 720x1280px ... Required Image Ratio: 9:16 Maximum file size: 5MB",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    }
+   ],
+   "archive": "tiktok-linkedin-snap.json",
+   "kind": "official_doc",
+   "id": "snap-article-top-snap-specs",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://help.snapchat.com/hc/en-us/articles/7012310003348-How-to-Post-a-Snap-to-My-Story-from-the-Web",
+   "publisher": "Snap",
+   "claims": [
+    {
+     "field": "web_duracion_resolucion",
+     "value": "5-60 s, minimo 540x960, 9:16 con autocrop",
+     "quote": "Videos must be 5 to 60 seconds long with a 540x960 minimum resolution.",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "web_relacion",
+     "value": "9:16, recorte automatico",
+     "quote": "Snapchat content has a 9:16 aspect ratio, so we automatically crop your video",
+     "agent_class": "OFICIAL_ADMITIDO"
+    },
+    {
+     "field": "web_my_story_mismos_limites",
+     "value": "5-60 s y >=540x960 en uploader web",
+     "quote": "Videos must be 5 to 60 seconds long with a 540x960 minimum resolution.",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    }
+   ],
+   "archive": "tiktok-linkedin-snap.json",
+   "kind": "official_doc",
+   "id": "snap-how-to-post-a-snap-to-my-story-from-the-web",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://newsroom.snap.com/new-creative-and-personalization-features",
+   "publisher": "Snap",
+   "claims": [
+    {
+     "field": "app_crear_subir",
+     "value": "crear hasta 3 min; subir hasta 5 min",
+     "quote": "you can now create longer videos (up to three minutes) and upload longer videos (up to five minutes) for Chats, Stories and Spotlight.",
+     "agent_class": "OFICIAL_ADMITIDO"
+    }
+   ],
+   "archive": "tiktok-linkedin-snap.json",
+   "kind": "official_doc",
+   "id": "snap-new-creative-and-personalization-features",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://developers.snap.com/marketing-api/Public-Profile-API/ProfileAssetManagement",
+   "publisher": "Snap",
+   "claims": [
+    {
+     "field": "API_story",
+     "value": ".mp4; 5-300 s; cualquier resolucion/ratio; 9:16 si hay link o captions",
+     "quote": "Video should be in .mp4 format Video Duration : 5-300 seconds ... With link or captions, the video must be vertical 9:16",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "API_peso",
+     "value": "hasta 1 GB, chunks de 32 MB",
+     "quote": "A file of upto 1 GB can be uploaded through the multipart upload API.",
+     "agent_class": "OFICIAL_ADMITIDO"
+    },
+    {
+     "field": "API_spotlight",
+     "value": ".mp4; 5-300 s; cualquier resolucion/ratio; 9:16 con link o captions; descripcion <=160",
+     "quote": "Video should be in .mp4 format Video Duration : 5-300 seconds ... description can be up to a 160 characters",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    }
+   ],
+   "archive": "tiktok-linkedin-snap.json",
+   "kind": "official_doc",
+   "id": "snap-public-profile-api-profileassetmanagement",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://ads.tiktok.com/resources/help/article/creative-best-practices",
+   "publisher": "TikTok",
+   "claims": [
+    {
+     "field": "referencia_anuncios_no_trasladable",
+     "value": "Anuncios: 9:16 recomendado, 540x960 o mas; resolucion de produccion 720p o mas",
+     "quote": "orienting vertically at 9:16, shooting at least 720P resolution",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    }
+   ],
+   "archive": "tiktok-linkedin-snap.json",
+   "kind": "official_doc",
+   "id": "tiktok-article-creative-best-practices",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://www.tiktok.com/creator-academy/article/high-quality-video-covers",
+   "publisher": "TikTok",
+   "claims": [
+    {
+     "field": "relacion_y_resolucion",
+     "value": "9:16, 1080x1920",
+     "quote": "Position your subject in the middle of the frame using a 9:16 aspect ratio at 1080x1920px resolution.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    }
+   ],
+   "archive": "tiktok-linkedin-snap.json",
+   "kind": "official_doc",
+   "id": "tiktok-article-high-quality-video-covers",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://www.tiktok.com/creator-academy/article/photo-posting",
+   "publisher": "TikTok",
+   "claims": [
+    {
+     "field": "max_fotos_creator_academy",
+     "value": "35",
+     "quote": "Users can post up to 35 images in a single post.",
+     "agent_class": "OFICIAL_ADMITIDO"
+    }
+   ],
+   "archive": "tiktok-linkedin-snap.json",
+   "kind": "official_doc",
+   "id": "tiktok-article-photo-posting",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://www.tiktok.com/creator-academy/article/power-of-tiktok-studio-web",
+   "publisher": "TikTok",
+   "claims": [
+    {
+     "field": "Studio_web",
+     "value": "60 min, 1080p/2K/4K, 30 GB, horizontal o vertical",
+     "quote": "Whether opting for landscape or vertical, you can upload videos up to 60 minutes long in 1080p,2k and 4k resolution, up to a size of 30GB.",
+     "agent_class": "OFICIAL_ADMITIDO"
+    }
+   ],
+   "archive": "tiktok-linkedin-snap.json",
+   "kind": "official_doc",
+   "id": "tiktok-article-power-of-tiktok-studio-web",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://ads.tiktok.com/resources/help/article/specifications-for-carousel-ads",
+   "publisher": "TikTok",
+   "claims": [
+    {
+     "field": "carrusel_ANUNCIOS_no_trasladable",
+     "value": "Standard Carousel: 2-35 imagenes, JPG/PNG, <=100 KB sugerido, 1200x628 / 640x640 / 720x1280",
+     "quote": "min 2 - max 35 images; JPG/.JPEG or .PNG; Horizontal 1200*628px | Square 640*640px | Vertical 720*1280px",
+     "agent_class": "OFICIAL_ADMITIDO"
+    }
+   ],
+   "archive": "tiktok-linkedin-snap.json",
+   "kind": "official_doc",
+   "id": "tiktok-article-specifications-for-carousel-ads",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads",
+   "publisher": "TikTok",
+   "claims": [
+    {
+     "field": "perfil_ANUNCIOS_no_trasladable",
+     "value": "98x98 px 1:1, jpg/jpeg/png, <50 KB, elemento clave en centro 66x66",
+     "quote": "Dimension: 98x98px, Square 1:1. File formats: .jpg, .jpeg, .png. File size: less than 50 KB.",
+     "agent_class": "OFICIAL_ADMITIDO"
+    },
+    {
+     "field": "dimensiones",
+     "value": "9:16 >=540x960 (recomendado); 16:9 >=960x540; 1:1 >=640x640",
+     "quote": "Vertical (recommended): 9:16, more than or equal to 540*960px.",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "formatos_duracion_peso",
+     "value": ".mp4,.mov,.mpeg,.3gp,.avi; hasta 10 min; <=500 MB",
+     "quote": "Video duration: up to 10 minutes. File size: Less than or equal to 500 MB.",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "zona_segura_texto",
+     "value": "la zona depende de dimension, caption y formatos extra; se descarga en zip",
+     "quote": "The safe zone size is determined by the dimension (vertical, horizontal, or square), ad caption length, and any additional formats used.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    }
+   ],
+   "archive": "tiktok-linkedin-snap.json",
+   "kind": "official_doc",
+   "id": "tiktok-article-tiktok-auction-in-feed-ads",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://ads.tiktok.com/resources/help/article/tiktok-reservation-topview",
+   "publisher": "TikTok",
+   "claims": [
+    {
+     "field": "TopView_specs",
+     "value": "9:16 >=540x960; 5-60 s; <=500 MB; >=2500 kbps",
+     "quote": "Dimension: Vertical 9:16, >=540*960px; Video Duration: 5-60s, recommend 9-15s; File Size: <=500 MB",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    }
+   ],
+   "archive": "tiktok-linkedin-snap.json",
+   "kind": "official_doc",
+   "id": "tiktok-article-tiktok-reservation-topview",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://support.tiktok.com/en/using-tiktok/creating-videos/camera-tools",
+   "publisher": "TikTok",
+   "claims": [
+    {
+     "field": "duracion_max_subida_app",
+     "value": "60 min",
+     "quote": "Videos you upload in TikTok can be up to 60 minutes long.",
+     "agent_class": "OFICIAL_ADMITIDO"
+    }
+   ],
+   "archive": "tiktok-linkedin-snap.json",
+   "kind": "official_doc",
+   "id": "tiktok-creating-videos-camera-tools",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://support.tiktok.com/en/using-tiktok/creating-videos/editing-posting-and-deleting",
+   "publisher": "TikTok",
+   "claims": [
+    {
+     "field": "definicion_portada",
+     "value": "miniatura del video en perfil y busqueda",
+     "quote": "A video cover is the thumbnail that previews your video in places like your profile or search results.",
+     "agent_class": "OFICIAL_ADMITIDO"
+    }
+   ],
+   "archive": "tiktok-linkedin-snap.json",
+   "kind": "official_doc",
+   "id": "tiktok-creating-videos-editing-posting-and-deleting",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://support.tiktok.com/en/using-tiktok/creating-videos/making-a-post",
+   "publisher": "TikTok",
+   "claims": [
+    {
+     "field": "max_fotos",
+     "value": "35",
+     "quote": "Tap Photo, then tap Upload to select photos from your device. You can add up to 35 photos.",
+     "agent_class": "OFICIAL_ADMITIDO"
+    }
+   ],
+   "archive": "tiktok-linkedin-snap.json",
+   "kind": "official_doc",
+   "id": "tiktok-creating-videos-making-a-post",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://developers.tiktok.com/docs/en/content-posting-api-media-transfer-guide",
+   "publisher": "TikTok",
+   "claims": [
+    {
+     "field": "duracion_API",
+     "value": "3 min para todos; 5 o 10 min en algunas cuentas; maximo 10 min por API",
+     "quote": "All TikTok creators can post 3-minute videos, while some have access to post 5-minute or 10-minute videos.",
+     "agent_class": "OFICIAL_ADMITIDO"
+    },
+    {
+     "field": "formatos_API",
+     "value": "MP4 (recomendado), WebM, MOV; codecs H.264 (recomendado), H.265, VP8, VP9",
+     "quote": "MP4 (recommended) WebM MOV ... H.264 (recommended) H.265 VP8 VP9",
+     "agent_class": "OFICIAL_ADMITIDO"
+    },
+    {
+     "field": "fps",
+     "value": "23-60",
+     "quote": "Minimum of 23 FPS; Maximum of 60 FPS",
+     "agent_class": "OFICIAL_ADMITIDO"
+    },
+    {
+     "field": "dimensiones_min_max",
+     "value": "min 360 px; max 4096 px (alto y ancho)",
+     "quote": "Minimum of 360 pixels for both height and width; Maximum of 4096 pixels",
+     "agent_class": "OFICIAL_ADMITIDO"
+    },
+    {
+     "field": "peso_max_API",
+     "value": "4 GB",
+     "quote": "Maximum of 4GB",
+     "agent_class": "OFICIAL_ADMITIDO"
+    },
+    {
+     "field": "formatos_imagen_API",
+     "value": "WebP, JPEG",
+     "quote": "Supported media formats WebP JPEG",
+     "agent_class": "OFICIAL_ADMITIDO"
+    },
+    {
+     "field": "dims_API",
+     "value": "maximo 1080p",
+     "quote": "Picture size restrictions Maximum 1080p",
+     "agent_class": "OFICIAL_ADMITIDO"
+    },
+    {
+     "field": "peso_API",
+     "value": "20 MB por imagen",
+     "quote": "Maximum of 20MB for each image",
+     "agent_class": "OFICIAL_ADMITIDO"
+    }
+   ],
+   "archive": "tiktok-linkedin-snap.json",
+   "kind": "official_doc",
+   "id": "tiktok-en-content-posting-api-media-transfer-guide",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://lf-tt4b.tiktokcdn.com/obj/i18nblog/tt4b_cms/en-US/5jqet0ab9qci-10e7f5Vig4uhAscNP8XPB0.zip",
+   "publisher": "TikTok",
+   "claims": [
+    {
+     "field": "zona_segura_pixeles",
+     "value": "sup 240, inf 660, izq 120, der 120 (derivado del PNG oficial a 1080x1920)",
+     "quote": "In-Feed-Standard Version LTR .zip (descarga oficial enlazada en la pagina); cifras medidas del PNG, no texto",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    }
+   ],
+   "archive": "tiktok-linkedin-snap.json",
+   "kind": "official_doc",
+   "id": "tiktok-n-us-5jqet0ab9qci-10e7f5vig4uhascnp8xpb0-zip",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://www.tiktok.com/support/faq_detail",
+   "publisher": "TikTok",
+   "claims": [
+    {
+     "field": "duracion_max_grabacion_app",
+     "value": "10 min",
+     "quote": "Videos you record in TikTok can be up to 10 minutes long.",
+     "agent_class": "OFICIAL_ADMITIDO"
+    }
+   ],
+   "archive": "tiktok-linkedin-snap.json",
+   "kind": "official_doc",
+   "id": "tiktok-support-faq-detail",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://support.tiktok.com/en/getting-started/setting-up-your-profile/adding-a-profile-photo-or-video",
+   "publisher": "TikTok",
+   "claims": [
+    {
+     "field": "min_dims",
+     "value": "20x20 px",
+     "quote": "Photos must be at least 20x20 pixels to upload.",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "recorte",
+     "value": "se recorta en la app al subir",
+     "quote": "Crop your selected photo or video, then tap Save.",
+     "agent_class": "OFICIAL_ADMITIDO"
+    }
+   ],
+   "archive": "tiktok-linkedin-snap.json",
+   "kind": "official_doc",
+   "id": "tiktok-your-profile-adding-a-profile-photo-or-video",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://help.vimeo.com/hc/en-us/articles/12426058107409-About-preparing-video-file-for-upload",
+   "publisher": "Vimeo",
+   "claims": [
+    {
+     "field": "formatos_archivo",
+     "value": "variedad de tipos; MP4 y MOV preferidos; formato no soportado da 'Invalid File error'",
+     "quote": "Vimeo accepts a variety of video file types, though common formats such as MP4 and MOV are preferred.",
+     "agent_class": "OFICIAL_ADMITIDO"
+    },
+    {
+     "field": "aspecto en la reproduccion",
+     "value": "cualquier formato se muestra con la relacion correcta",
+     "quote": "Regardless of format, all videos will be displayed at the correct aspect ratio.",
+     "agent_class": "OFICIAL_ADMITIDO"
+    },
+    {
+     "field": "peso y duracion",
+     "value": "<=200 GB aconsejado; no se admiten videos de mas de 24 h",
+     "quote": "It is advisable to keep files under 200 GB for a successful upload. We also do not support uploads of videos longer than 24 hours.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    }
+   ],
+   "archive": "youtube-vimeo.json",
+   "kind": "official_doc",
+   "id": "vimeo-107409-about-preparing-video-file-for-upload",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://help.vimeo.com/hc/en-us/articles/12426043233169-Video-and-audio-compression-guidelines",
+   "publisher": "Vimeo",
+   "claims": [
+    {
+     "field": "codecs recomendados",
+     "value": "H.264, Apple ProRes 422 (HQ), H.265 (HEVC)",
+     "quote": "Video Codecs: H.264, Apple ProRes 422 (HQ), or H.265 (HEVC)",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "limites de codec por resolucion",
+     "value": "H.264 hasta 4K; H.265 hasta 8K",
+     "quote": "the H.264 video codec only supports resolutions up to 4K",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "resoluciones",
+     "value": "SD 640x480 (4:3), SD 640x360, 1280x720, 1920x1080, 2560x1440, 3840x2160 (16:9); DCI 4K 4096x2160 y 8K 8192x4320 (17:9); 360 4096x2048 (2:1)",
+     "quote": "Below are some of the most common formats",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "pixel aspect ratio",
+     "value": "1:1 (pixeles cuadrados)",
+     "quote": "We recommend compressing your video with a pixel aspect ratio of 1:1, or square pixels.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "fps",
+     "value": "nativo y constante; si supera 60 fps se reduce",
+     "quote": "If your footage exceeds 60 FPS, we will automatically reduce the frame rate.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "audio",
+     "value": "AAC-LC, 320 kb/s CBR, 48 kHz",
+     "quote": "we recommend using AAC-LC (Low Complexity AAC) for the audio codec.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    }
+   ],
+   "archive": "youtube-vimeo.json",
+   "kind": "official_doc",
+   "id": "vimeo-33169-video-and-audio-compression-guidelines",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://help.vimeo.com/hc/en-us/articles/18774922216721-How-to-upload-a-video-to-Vimeo",
+   "publisher": "Vimeo",
+   "claims": [
+    {
+     "field": "duracion_max_s (24 h)",
+     "value": "86400",
+     "quote": "We also do not support uploads of videos longer than 24 hours.",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    }
+   ],
+   "archive": "youtube-vimeo.json",
+   "kind": "official_doc",
+   "id": "vimeo-8774922216721-how-to-upload-a-video-to-vimeo",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://help.vimeo.com/hc/en-us/articles/12426488754449-How-do-I-change-my-video-s-aspect-ratio-in-the-editor",
+   "publisher": "Vimeo",
+   "claims": [
+    {
+     "field": "aspectos del editor Vimeo (NO es subida)",
+     "value": "16:9 (1920x1080, 1280x720), 9:16 (1080x1920, 720x1280), 1:1 (1080x1080, 720x720)",
+     "quote": "Portrait - 9:16 (1080x1920, 720x1280, etc.)",
+     "agent_class": "OFICIAL_ADMITIDO"
+    }
+   ],
+   "archive": "youtube-vimeo.json",
+   "kind": "official_doc",
+   "id": "vimeo-change-my-video-s-aspect-ratio-in-the-editor",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://help.vimeo.com/hc/en-us/articles/12426471350289-How-to-change-the-thumbnail-image-for-my-video",
+   "publisher": "Vimeo",
+   "claims": [
+    {
+     "field": "formatos",
+     "value": "JPG, JPEG, GIF, BMP, TIFF, PNG; GIF animado no",
+     "quote": "Supported file types include: JPG, JPEG, GIF, BMP, TIFF, and PNG.",
+     "agent_class": "OFICIAL_ADMITIDO"
+    },
+    {
+     "field": "dimensiones recomendadas",
+     "value": "las exactas del video",
+     "quote": "we recommend uploading an image with the exact dimensions of your video.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "transparencia",
+     "value": "80% del area con alfa >250",
+     "quote": "At a minimum, 80% of the image must have an alpha (transparency) level above 250.",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "peso_max y dimensiones minimas",
+     "value": "searched, not found",
+     "quote": null,
+     "agent_class": "NO_VERIFICADO"
+    }
+   ],
+   "archive": "youtube-vimeo.json",
+   "kind": "official_doc",
+   "id": "vimeo-w-to-change-the-thumbnail-image-for-my-video",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://www.w3.org/Graphics/GIF/spec-gif89a.txt",
+   "publisher": "W3C",
+   "claims": [
+    {
+     "field": "ancho/alto lógicos",
+     "value": "campo sin signo de 2 bytes → máx. 65535 px (derivado)",
+     "quote": "Logical Screen Width Unsigned … Logical Screen Height Unsigned",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "tamaño de imagen por fotograma",
+     "value": "Image Width / Image Height: campos sin signo de 2 bytes",
+     "quote": "Image Width - Width of the image in pixels.",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "colores por tabla",
+     "value": "256 máx. (derivado: 3 bits de tamaño → 2^(7+1))",
+     "quote": "To determine that actual size of the color table, raise 2 to [the value of the field + 1].",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "tamaño en bytes de la Global Color Table",
+     "value": "3 x 2^(Size+1)",
+     "quote": "3 x 2^(Size of Global Color Table+1).",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    }
+   ],
+   "archive": "others-pro.json",
+   "kind": "standard",
+   "id": "w3c-gif-spec-gif89a-txt",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://www.w3.org/TR/png-3",
+   "publisher": "W3C",
+   "claims": [
+    {
+     "field": "PNG",
+     "value": "Portable Network Graphics (PNG) Specification (Third Edition), W3C Recommendation 24 June 2025",
+     "quote": "W3C Recommendation 24 June 2025",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    }
+   ],
+   "archive": "others-pro.json",
+   "kind": "standard",
+   "id": "w3c-tr-png-3",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://www.w3.org/TR/SVG11",
+   "publisher": "W3C",
+   "claims": [
+    {
+     "field": "SVG 1.1",
+     "value": "Scalable Vector Graphics (SVG) 1.1 (Second Edition), W3C Recommendation 16 August 2011",
+     "quote": "W3C Recommendation 16 August 2011",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    }
+   ],
+   "archive": "others-pro.json",
+   "kind": "standard",
+   "id": "w3c-tr-svg11",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://www.w3.org/TR/SVG2",
+   "publisher": "W3C",
+   "claims": [
+    {
+     "field": "SVG 2",
+     "value": "W3C Candidate Recommendation Snapshot 06 October 2026",
+     "quote": "W3C Candidate Recommendation Snapshot 06 October 2026",
+     "agent_class": "OFICIAL_ADMITIDO"
+    }
+   ],
+   "archive": "others-pro.json",
+   "kind": "standard",
+   "id": "w3c-tr-svg2",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://faq.whatsapp.com/",
+   "publisher": "WhatsApp",
+   "claims": [
+    {
+     "field": "duración, formatos, peso, ratio, resolución de Status",
+     "value": "searched, not found",
+     "quote": null,
+     "agent_class": "NO_VERIFICADO"
+    }
+   ],
+   "archive": "others-pro.json",
+   "kind": "official_doc",
+   "id": "whatsapp-root",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://docs.x.com/x-api/media/quickstart/best-practices.md",
+   "publisher": "X",
+   "claims": [
+    {
+     "field": "formatos",
+     "value": "JPG, PNG, GIF, WEBP",
+     "quote": "Supported image media types: JPG, PNG, GIF, WEBP",
+     "agent_class": "OFICIAL_ADMITIDO"
+    },
+    {
+     "field": "peso_max",
+     "value": "5 MB (cuentas default y Premium)",
+     "quote": "Image size: <= 5 MB",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "máximo por Post",
+     "value": "4 fotos / 1 GIF / 1 video",
+     "quote": "You may attach up to 4 photos, 1 animated GIF or 1 video in a Post.",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "duración/peso default",
+     "value": "0.5 s–20 min, 8 GB",
+     "quote": "Video on a Post | tweet_video, amplify_video | 0.5 seconds–20 minutes | 8 GB",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "duración/peso Premium/verificada",
+     "value": "0.5 s–125 min, 16 GB",
+     "quote": "Video on a Post | tweet_video, amplify_video | 0.5 seconds–125 minutes | 16 GB",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "codec/fps/resolución recomendados",
+     "value": "H264 High; 30 o 60 FPS; 1280x720, 720x1280, 720x720; 1080p para suscritos",
+     "quote": "Video Resolution: 1280x720 (landscape), 720x1280 (portrait), 720x720 (square).",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "ratio recomendado",
+     "value": "16:9 o 1:1",
+     "quote": "Aspect Ratio: 16:9 (landscape or portrait), 1:1 (square)",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "ratio admitido",
+     "value": "entre 1:3 y 3:1",
+     "quote": "Aspect ratio: must be between 1:3 and 3:1",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "min/max dims",
+     "value": "32x32 a 1280x1024",
+     "quote": "Dimensions: must be between 32x32 and 1280x1024",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "fps máx.",
+     "value": "60",
+     "quote": "Frame rate: must be 60 FPS or less",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "pixel format",
+     "value": "YUV 4:2:0",
+     "quote": "Pixel format: Only YUV 4:2:0 is supported",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "audio",
+     "value": "AAC LC, mono o estéreo",
+     "quote": "Audio must be AAC with Low Complexity profile. (High-Efficiency AAC is not supported)",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "bitrates mínimos recomendados",
+     "value": "video 5000 kbps; audio 128 kbps",
+     "quote": "Minimum Video Bitrate: 5,000 kbps",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "peso_max",
+     "value": "15 MB",
+     "quote": "Animated GIF size: <= 15 MB",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "resolución",
+     "value": "≤1280x1080",
+     "quote": "Resolution: <= 1280x1080 (width x height)",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "fotogramas y píxeles totales",
+     "value": "≤350 fotogramas; ≤300 millones de píxeles",
+     "quote": "Number of frames: <= 350",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    }
+   ],
+   "archive": "others-pro.json",
+   "kind": "official_doc",
+   "id": "x-quickstart-best-practices-md",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://help.x.com/en/using-x/x-videos",
+   "publisher": "X",
+   "claims": [
+    {
+     "field": "relacion_aspecto recomendada / px recomendados",
+     "value": "searched, not found",
+     "quote": null,
+     "agent_class": "NO_VERIFICADO"
+    },
+    {
+     "field": "perfil y cabecera",
+     "value": "searched, not found",
+     "quote": null,
+     "agent_class": "NO_VERIFICADO"
+    }
+   ],
+   "archive": "others-pro.json",
+   "kind": "official_doc",
+   "id": "x-using-x-x-videos",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://github.com/mirror/x264/blob/master/encoder/encoder.c",
+   "publisher": "x264 (mirror)",
+   "claims": [
+    {
+     "field": "comprobación de ancho/alto en x264",
+     "value": "el codificador rechaza ancho o alto no divisibles por 2 en 4:2:0 (w_mod/h_mod). Encoder.c, líneas 516-532, del espejo GitHub de x264.",
+     "quote": "width not divisible by %d (%dx%d)",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    }
+   ],
+   "archive": "others-pro.json",
+   "kind": "implementation",
+   "id": "x264-mirror-encoder-encoder-c",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://support.google.com/youtube/answer/10059070",
+   "publisher": "YouTube",
+   "claims": [
+    {
+     "field": "duracion_max_s (confirmacion, pagina de creacion)",
+     "value": "180",
+     "quote": "short-form videos that are up to 3 minutes long with our multi-segment camera",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "resolucion maxima",
+     "value": "1080p",
+     "quote": "You can upload Short videos with a maximum resolution of 1080p.",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    }
+   ],
+   "archive": "youtube-vimeo.json",
+   "kind": "official_doc",
+   "id": "youtube-answer-10059070",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://support.google.com/youtube/answer/10456525",
+   "publisher": "YouTube",
+   "claims": [
+    {
+     "field": "dimension_minima",
+     "value": "2048x1152, 16:9",
+     "quote": "Minimum dimension for upload: 2048 x 1152 px with an aspect ratio of 16:9.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "zona_segura",
+     "value": "1235x338 px a la dimension minima",
+     "quote": "At the minimum dimension, the safe area for text and logos: 1235 x 338 px.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "dimension_recomendada",
+     "value": "2560x1440 (sobre todo para TV)",
+     "quote": "Recommended dimension (especially for TV): 2560 x 1440 px.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "recorte",
+     "value": "se recorta en ciertas vistas y dispositivos",
+     "quote": "will get cropped on certain views and devices.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "peso_max (EN)",
+     "value": "6 MB o menos",
+     "quote": "File size: 6 MB or smaller.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "peso_max (ES)",
+     "value": "6 MB como maximo, formulado como recomendacion",
+     "quote": "Tamaño de archivo: se recomienda que sea de 6 MB como máximo.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "dimensiones maximas y formatos de archivo",
+     "value": "searched, not found",
+     "quote": null,
+     "agent_class": "NO_VERIFICADO"
+    },
+    {
+     "field": "formatos",
+     "value": "JPG, GIF, BMP o PNG; GIF animados no",
+     "quote": "JPG, GIF, BMP, or PNG file (no animated GIFs)",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "peso_max",
+     "value": "15 MB",
+     "quote": "Image size should not exceed 15 MB.",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "tamano renderizado",
+     "value": "98x98 px",
+     "quote": "Image that renders at 98 X 98 px.",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "resolucion de subida recomendada",
+     "value": "searched, not found",
+     "quote": null,
+     "agent_class": "NO_VERIFICADO"
+    }
+   ],
+   "archive": "youtube-vimeo.json",
+   "kind": "official_doc",
+   "id": "youtube-answer-10456525",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://support.google.com/youtube/answer/12779649",
+   "publisher": "YouTube",
+   "claims": [
+    {
+     "field": "duracion_max_s",
+     "value": "180 (3 min)",
+     "quote": "Select a short-video file: Up to 3 minutes. With a square or vertical aspect ratio.",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "relacion_aspecto admitida",
+     "value": "cuadrada o vertical",
+     "quote": "With a square or vertical aspect ratio.",
+     "agent_class": "OFICIAL_ADMITIDO"
+    }
+   ],
+   "archive": "youtube-vimeo.json",
+   "kind": "official_doc",
+   "id": "youtube-answer-12779649",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://support.google.com/youtube/answer/12921536",
+   "publisher": "YouTube",
+   "claims": [
+    {
+     "field": "duracion_max_s (confirmacion)",
+     "value": "180",
+     "quote": "YouTube's Shorts are vertical videos up to 3 minutes long",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "zona segura Shorts organico",
+     "value": "searched, not found",
+     "quote": null,
+     "agent_class": "NO_VERIFICADO"
+    }
+   ],
+   "archive": "youtube-vimeo.json",
+   "kind": "official_doc",
+   "id": "youtube-answer-12921536",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://support.google.com/youtube/answer/12950272",
+   "publisher": "YouTube",
+   "claims": [
+    {
+     "field": "consejo adicional",
+     "value": "al menos 2560x1440 para mejor visualizacion en todos los dispositivos",
+     "quote": "We recommend that your banner image be at least 2560x1440 px to achieve the best display on all devices.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "forma",
+     "value": "cuadrada o redonda",
+     "quote": "It’s best to upload a square or round image.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    }
+   ],
+   "archive": "youtube-vimeo.json",
+   "kind": "official_doc",
+   "id": "youtube-answer-12950272",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://support.google.com/youtube/answer/1722171",
+   "publisher": "YouTube",
+   "claims": [
+    {
+     "field": "fps (norma general de subida)",
+     "value": "mantener el fps de grabacion; comunes 24, 25, 30, 48, 50, 60; otros aceptables",
+     "quote": "Content should be encoded and uploaded in the same frame rate it was recorded.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "fps",
+     "value": "24, 25, 30, 48, 50, 60 comunes; otros aceptables",
+     "quote": "Common frame rates include: 24, 25, 30, 48, 50, 60 frames per second (other frame rates are also acceptable).",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "codec/contenedor",
+     "value": "MP4, H.264 High Profile, progresivo; audio AAC-LC u Opus, 48 kHz",
+     "quote": "Container: MP4",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "nota VP9",
+     "value": "4K requiere VP9 para verse en 4K",
+     "quote": "To view new 4K uploads in 4K, use a browser or device that supports VP9.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    }
+   ],
+   "archive": "youtube-vimeo.json",
+   "kind": "official_doc",
+   "id": "youtube-answer-1722171",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://support.google.com/youtube/answer/6375112",
+   "publisher": "YouTube",
+   "claims": [
+    {
+     "field": "relacion_aspecto estandar",
+     "value": "16:9",
+     "quote": "The standard aspect ratio for YouTube on a computer is 16:9.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "otras relaciones",
+     "value": "admitidas; el reproductor se ajusta. Vertical en navegador puede llevar relleno blanco (gris oscuro en tema oscuro)",
+     "quote": "If your video has a different aspect ratio, the player will automatically change to the ideal size",
+     "agent_class": "OFICIAL_ADMITIDO"
+    },
+    {
+     "field": "no anadir barras",
+     "value": "evitar padding o barras negras",
+     "quote": "avoid adding padding or black bars directly to your video",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "resoluciones 16:9",
+     "value": "7680x4320, 3840x2160, 2560x1440, 1920x1080, 1280x720, 854x480, 640x360, 426x240",
+     "quote": "For the default 16:9 aspect ratio, encode at these resolutions",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "5K y similares",
+     "value": "soporte de reproduccion entre 4K y 8K retirado desde 2022",
+     "quote": "we may no longer support playback at 5K",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "dimensiones",
+     "value": "1280x720",
+     "quote": "720p (HD): 1280x720",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "dimensiones",
+     "value": "1920x1080",
+     "quote": "1080p (HD): 1920x1080",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "dimensiones",
+     "value": "2560x1440",
+     "quote": "1440p (2k): 2560x1440",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "dimensiones",
+     "value": "3840x2160",
+     "quote": "2160p (4K): 3840x2160",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    }
+   ],
+   "archive": "youtube-vimeo.json",
+   "kind": "official_doc",
+   "id": "youtube-answer-6375112",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://support.google.com/youtube/answer/71673",
+   "publisher": "YouTube",
+   "claims": [
+    {
+     "field": "duracion por defecto",
+     "value": "15 min (cuentas sin verificar)",
+     "quote": "By default, you can upload videos that are up to 15 minutes long.",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    },
+    {
+     "field": "duracion y peso maximos",
+     "value": "256 GB o 12 h, lo menor",
+     "quote": "The maximum file size you can upload is 256 GB or 12 hours, whichever is less.",
+     "agent_class": "OFICIAL_OBLIGATORIO"
+    }
+   ],
+   "archive": "youtube-vimeo.json",
+   "kind": "official_doc",
+   "id": "youtube-answer-71673",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://support.google.com/youtube/answer/72431",
+   "publisher": "YouTube",
+   "claims": [
+    {
+     "field": "resolucion_recomendada",
+     "value": "3840x2160 (video); ancho minimo 640",
+     "quote": "Have a resolution of 3840 x 2160 pixels for videos and 2160 x 3840 for Shorts, with a minimum width of 640 pixels for videos",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "formatos",
+     "value": "JPG o PNG (formatos \"como\" JPG o PNG; no es lista cerrada)",
+     "quote": "Be uploaded in image formats such as JPG or PNG.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "peso_max",
+     "value": "50 MB (video, ordenador y movil)",
+     "quote": "Mobile: 50 MB for video thumbnails or 10 MB for podcasts.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "relacion_aspecto",
+     "value": "16:9",
+     "quote": "For videos, try to upload a thumbnail with an aspect ratio of 16:9.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "resolucion",
+     "value": "2160x3840; alto minimo 640",
+     "quote": "2160 x 3840 for Shorts, with a minimum width of 640 pixels for videos and a minimum height of 640 pixels for Shorts.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "aspecto",
+     "value": "9:16",
+     "quote": "For Shorts, try to upload a thumbnail with an aspect ratio of 9:16.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    },
+    {
+     "field": "peso_max",
+     "value": "50 MB en ordenador",
+     "quote": "Desktop: 50 MB for video, Shorts, and podcast thumbnails.",
+     "agent_class": "OFICIAL_RECOMENDADO"
+    }
+   ],
+   "archive": "youtube-vimeo.json",
+   "kind": "official_doc",
+   "id": "youtube-answer-72431",
+   "accessed": "2026-12-01"
+  },
+  {
+   "url": "https://support.google.com/youtube/troubleshooter/2888402",
+   "publisher": "YouTube",
+   "claims": [
+    {
+     "field": "formatos_archivo",
+     "value": "MOV, MPEG-1, MPEG-2, MPEG4, MP4, MPG, AVI, WMV, MPEGPS, FLV, 3GPP, WebM, DNxHR, ProRes, CineForm, HEVC (H.265). Audio solo (MP3, WAV, PCM) no se admite",
+     "quote": "make sure that you’re using one of the following formats: .MOV .MPEG-1 .MPEG-2 .MPEG4 .MP4",
+     "agent_class": "OFICIAL_ADMITIDO"
+    },
+    {
+     "field": "formatos_archivo",
+     "value": "lista de 16 formatos (ver campo formatos_archivo)",
+     "quote": "make sure that you’re using one of the following formats",
+     "agent_class": "OFICIAL_ADMITIDO"
+    }
+   ],
+   "archive": "youtube-vimeo.json",
+   "kind": "official_doc",
+   "id": "youtube-troubleshooter-2888402",
+   "accessed": "2026-12-01"
+  },
+  {
+   "id": "trazo-internal",
+   "kind": "internal",
+   "publisher": "TrazoStudio",
+   "url": null,
+   "accessed": "2026-12-01",
+   "claims": [],
+   "note": "Marker for TrazoStudio recommendations and presets"
+  }
+ ]
+}

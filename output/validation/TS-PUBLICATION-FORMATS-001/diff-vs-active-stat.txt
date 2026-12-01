@@ -1,0 +1,54 @@
+﻿git : warning: in the working copy of 
+'output\validation\TS-PUBLICATION-FORMATS-001/candidate/formatos-boceto/README.md', CRLF will be replaced by LF the 
+next time Git touches it
+Au caractère Ligne:3 : 1
++ git --no-pager diff --no-index --stat -- .agents/skills/formatos-boce ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: in the... Git touches it:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+warning: in the working copy of 'output\validation\TS-PUBLICATION-FORMATS-001/candidate/formatos-boceto/SKILL.md', 
+CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 
+'output\validation\TS-PUBLICATION-FORMATS-001/candidate/formatos-boceto/references/output-contract.md', CRLF will be 
+replaced by LF the next time Git touches it
+warning: in the working copy of 
+'output\validation\TS-PUBLICATION-FORMATS-001/candidate/formatos-boceto/references/publication-formats.md', CRLF will 
+be replaced by LF the next time Git touches it
+warning: in the working copy of 
+'output\validation\TS-PUBLICATION-FORMATS-001/candidate/formatos-boceto/references/safe-zones.md', CRLF will be 
+replaced by LF the next time Git touches it
+warning: in the working copy of 
+'output\validation\TS-PUBLICATION-FORMATS-001/candidate/formatos-boceto/scripts/render_safe_zones.py', CRLF will be 
+replaced by LF the next time Git touches it
+warning: in the working copy of 
+'output\validation\TS-PUBLICATION-FORMATS-001/candidate/formatos-boceto/scripts/resolve_format.py', CRLF will be 
+replaced by LF the next time Git touches it
+warning: in the working copy of 
+'output\validation\TS-PUBLICATION-FORMATS-001/candidate/formatos-boceto/tests/test_publication_formats.py', CRLF will 
+be replaced by LF the next time Git touches it
+ .../candidate/formatos-boceto/README.md"           |  107 +-
+ .../candidate/formatos-boceto/SKILL.md"            |   40 +-
+ .../assets/exporter-capabilities.json"             |   56 +
+ .../formatos-boceto/assets/platform-sources.json"  | 2575 ++++++++++++++
+ .../assets/publication-presets.json"               | 3714 ++++++++++++++++++++
+ .../safe-zones/linkedin-vertical-video-9x16.svg"   |   16 +
+ .../assets/safe-zones/meta-ads-vertical-9x16.svg"  |   15 +
+ .../safe-zones/pinterest-pin-fullscreen-9x16.svg"  |   16 +
+ .../assets/safe-zones/snap-ads-9x16.svg"           |   15 +
+ .../assets/safe-zones/tiktok-ads-infeed-9x16.svg"  |   16 +
+ .../assets/safe-zones/trazo-margin-5pct.svg"       |   15 +
+ .../trazo-vertical-9x16-conservative.svg"          |   15 +
+ .../safe-zones/youtube-ads-horizontal-16x9.svg"    |   16 +
+ .../safe-zones/youtube-ads-vertical-9x16.svg"      |   16 +
+ .../safe-zones/youtube-banner-text-safe.svg"       |   16 +
+ .../references/adaptacion-lienzo.md"               |   13 +-
+ .../formatos-boceto/references/output-contract.md" |   46 +
+ .../references/publication-formats.md"             |   67 +
+ .../formatos-boceto/references/safe-zones.md"      |   41 +
+ .../formatos-boceto/scripts/canvas_adapter.py"     |   87 +
+ .../formatos-boceto/scripts/render_safe_zones.py"  |   75 +
+ .../formatos-boceto/scripts/resolve_format.py"     |  639 ++++
+ .../formatos-boceto/tests/test_canvas_adapter.py"  |   80 +
+ .../tests/test_publication_formats.py"             |  397 +++
+ 24 files changed, 8023 insertions(+), 70 deletions(-)

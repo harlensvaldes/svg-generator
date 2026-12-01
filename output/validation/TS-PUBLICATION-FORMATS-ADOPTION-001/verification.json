@@ -1,0 +1,60 @@
+{
+ "agent": {
+  "toml_parses": true,
+  "version": "1.0.0-rc.1",
+  "declared_dependencies": {
+   "formatos-boceto": "0.3.0-rc.1",
+   "trazostudio-magenta": "1.0.0-rc.1",
+   "validacion-boceto": "0.1.1"
+  },
+  "installed_metadata_versions": {
+   "formatos-boceto": "0.3.0-rc.1",
+   "trazostudio-magenta": "1.0.0-rc.1",
+   "validacion-boceto": "0.1.1"
+  },
+  "dependencies_match": {
+   "formatos-boceto": true,
+   "trazostudio-magenta": true,
+   "validacion-boceto": true
+  }
+ },
+ "quick_validate": {
+  "formatos-boceto": "Skill is valid!",
+  "trazostudio-magenta": "Skill is valid!",
+  "validacion-boceto": "Skill is valid!"
+ },
+ "markdown_links": {
+  "checked": 30,
+  "broken": []
+ },
+ "exporter_revision": {
+  "declared_commit": "086453633ee22e446eb502bc59dcc395d0536303",
+  "head": "086453633ee22e446eb502bc59dcc395d0536303",
+  "files_match": {
+   "studio/static/animation-export.js": true,
+   "studio/animation.py": true,
+   "studio/static/index.html": true,
+   "studio/app.py": true
+  }
+ },
+ "installed_tests": {
+  "returncode": 0,
+  "tail": [
+   "Ran 60 tests in 0.563s",
+   "",
+   "OK (skipped=2)"
+  ],
+  "skipped": [
+   "test_archive_hashes_match_the_registry_when_the_archive_is_present",
+   "test_exporter_capabilities_are_bound_to_a_revision"
+  ]
+ },
+ "catalog_validate": {
+  "ok": true,
+  "errors": [],
+  "presets": 56,
+  "sources": 99,
+  "safe_zones": 10
+ },
+ "pycache_in_installed_skill": []
+}

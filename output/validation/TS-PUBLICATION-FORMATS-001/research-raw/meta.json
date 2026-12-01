@@ -1,0 +1,997 @@
+[
+ {
+  "id_sugerido": "ig_reel_organico",
+  "plataforma": "instagram",
+  "emplazamiento": "reels",
+  "tipo_contenido": "video (organico, publicado desde la app)",
+  "relacion_aspecto": "admitido 1.91:1 a 9:16; la API recomienda 9:16",
+  "orientacion": "vertical (9:16 es el limite mas alto admitido)",
+  "resolucion_recomendada": null,
+  "resoluciones_alternativas": [
+   "NO_VERIFICADO organico: ninguna pagina oficial dio un tamano en pixeles recomendado para Reels organicos. 1440x2560 es el valor recomendado SOLO para anuncios Reels. 1080x1920 no aparece en ninguna pagina oficial que lei."
+  ],
+  "min_dims": "720 px de resolucion minima (la pagina no dice si es ancho o lado corto); API: 0.01:1 a 10:1 admitido",
+  "max_dims": "API: ancho maximo 1920 px (solo publicacion via API)",
+  "formatos_archivo": "Ayuda de Instagram: no lista contenedor. API: MOV o MP4. Portada: png o jpg (ayuda) / JPEG (API).",
+  "duracion_max_s": 1200,
+  "fps": "minimo 30 (ayuda de Instagram); API 23-60",
+  "peso_max": "app: NO_VERIFICADO (la ayuda no da limite). API: 300 MB. Portada API: 8 MB.",
+  "zonas_seguras": {
+   "contexto": "organico",
+   "valores": null,
+   "nota": "No hay zona segura organica oficial en ninguna pagina que lei. Los porcentajes 14/35/6 son solo para anuncios (ver ig_reel_anuncio)."
+  },
+  "restricciones": [
+   "Reels de mas de 3 minutos no se recomiendan a audiencias nuevas.",
+   "Portada recomendada 420x654 (1:1.55). Una portada que no sea 9:16 se recorta al 9:16 central; si se comparte al feed se usa el cuadrado 1:1 central (API).",
+   "Codec (ayuda, 'Additional technical details'): progresivo, perfil High, 2 B-frames consecutivos, GOP cerrado de la mitad del fps, CABAC, 4:2:0. Audio estereo o estereo+5.1, 96 kHz o 48 kHz.",
+   "API: video HEVC o H264, audio AAC 48 kHz max, 25 Mbps VBR max, 3 s minimo, 15 min maximo."
+  ],
+  "datos": [
+   {
+    "campo": "relacion_aspecto",
+    "valor": "1.91:1 a 9:16",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://help.instagram.com/1038071743007909",
+    "cita": "You can upload a reel with an aspect ratio between 1.91:1 and 9:16.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "min_dims/fps",
+    "valor": "720 px minimo, 30 fps minimo",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://help.instagram.com/1038071743007909",
+    "cita": "Reels should have a minimum frame rate of 30 FPS (frames per second) and minimum resolution of 720 pixels.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "duracion_max_s",
+    "valor": "1200 (20 min) grabando/editando en la app",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://help.instagram.com/2720958398006062",
+    "cita": "You can record and edit videos up to 20 minutes with Instagram Reels.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "alcance",
+    "valor": "mas de 3 min no se recomienda a audiencias nuevas",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://help.instagram.com/2720958398006062",
+    "cita": "Reels over 3 minutes won't be recommended to new audiences.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "portada",
+    "valor": "420x654 px (1:1.55), png o jpg",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://help.instagram.com/1038071743007909",
+    "cita": "The recommended size for cover photos is 420px by 654px (or 1:1.55 ratio).",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "codec",
+    "valor": "High profile, 2 B-frames, closed GOP (mitad del fps), CABAC, 4:2:0",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://help.instagram.com/1038071743007909",
+    "cita": "Closed GOP. GOP of half the frame rate.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "API specs",
+    "valor": "MP4/MOV, 23-60 fps, ancho max 1920, ratio 0.01:1-10:1, 9:16 recomendado, 3 s-15 min, 300 MB",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media",
+    "cita": "Required aspect ratio is between 0.01:1 and 10:1 but we recommend 9:16 to avoid cropping or blank space.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "zonas_seguras organico",
+    "valor": null,
+    "clase": "NO_VERIFICADO",
+    "url": "https://help.instagram.com/1038071743007909",
+    "cita": "(sin cita) Busque en help.instagram.com 1038071743007909 y 2720958398006062, y en developers.facebook.com (ig-user/media). Ninguna da zona segura organica.",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "ig_reel_anuncio",
+  "plataforma": "instagram",
+  "emplazamiento": "reels (ANUNCIO)",
+  "tipo_contenido": "video e imagen de anuncio",
+  "relacion_aspecto": "9:16 (tolerancia 1% en imagen)",
+  "orientacion": "vertical",
+  "resolucion_recomendada": [
+   1440,
+   2560
+  ],
+  "resoluciones_alternativas": [],
+  "min_dims": "ancho min 250 px (video <30 s), 500 px (video >=30 s); imagen 500 px de ancho",
+  "max_dims": null,
+  "formatos_archivo": "video MP4, MOV; imagen JPG o PNG",
+  "duracion_max_s": 900,
+  "fps": "'fixed frame rate', valor no especificado",
+  "peso_max": "video 4 GB; imagen 30 MB",
+  "zonas_seguras": {
+   "contexto": "anuncio",
+   "superior_pct": 14,
+   "inferior_pct": 35,
+   "laterales_pct_cada_lado": 6,
+   "pixeles_sobre_1080x1920": "derivado por aritmetica (no es cifra oficial): sup 268.8, inf 672, lat 64.8",
+   "nota": "Solo anuncios. La pagina de ayuda de Meta sobre zona segura no da porcentajes; con descargos legales en anuncios Reels recomienda dejar libre el 40% inferior."
+  },
+  "restricciones": [
+   "Los anuncios Reels no deben contener: licensed music, face/camera effect, GIF, product tags, edit lists.",
+   "Video H.264, square pixels, progresivo, AAC estereo 128kbps+.",
+   "Texto principal 44 caracteres."
+  ],
+  "datos": [
+   {
+    "campo": "relacion/resolucion",
+    "valor": "9:16, 1440x2560",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://www.facebook.com/business/ads-guide/update/video/instagram-reels",
+    "cita": "Ratio: 9:16 ... Resolution: 1440 x 2560 pixels",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "zona segura anuncio",
+    "valor": "14% sup, 35% inf, 6% cada lado",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://www.facebook.com/business/ads-guide/update/video/instagram-reels",
+    "cita": "leaving at least 14% of the top, 35% of the bottom, and 6% on each side of your asset free from text",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "duracion",
+    "valor": "0 s a 15 min",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://www.facebook.com/business/ads-guide/update/video/instagram-reels",
+    "cita": "Video Duration: 0 seconds to 15 minutes",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "imagen",
+    "valor": "9:16, 1440x2560, JPG/PNG, 30 MB, ancho min 500",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://www.facebook.com/business/ads-guide/update/image/instagram-reels",
+    "cita": "Ratio: 9:16 Resolution: 1440 x 2560 pixels",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "40% con descargos",
+    "valor": "dejar libre 40% inferior",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://www.facebook.com/business/help/980593475366490",
+    "cita": "you should leave the bottom 40% of your ad free from text, logos and other key creative elements.",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "ig_story_organica",
+  "plataforma": "instagram",
+  "emplazamiento": "stories",
+  "tipo_contenido": "imagen o video (organico)",
+  "relacion_aspecto": "9:16 recomendado SOLO por la documentacion de API",
+  "orientacion": "vertical",
+  "resolucion_recomendada": null,
+  "resoluciones_alternativas": [
+   "NO_VERIFICADO: ninguna pagina oficial da pixeles recomendados para stories organicas. 1440x2560 es solo anuncios."
+  ],
+  "min_dims": "API video: ratio 0.1:1 a 10:1",
+  "max_dims": "API video: ancho max 1920 px",
+  "formatos_archivo": "API: imagen JPEG; video MOV o MP4, HEVC o H264, AAC",
+  "duracion_max_s": 60,
+  "fps": "API 23-60",
+  "peso_max": "API: imagen 8 MB, video 100 MB. App: NO_VERIFICADO.",
+  "zonas_seguras": {
+   "contexto": "organico",
+   "valores": null,
+   "nota": "No hay zona segura organica oficial. Los porcentajes oficiales son de anuncios (ver ig_story_anuncio)."
+  },
+  "restricciones": [
+   "La ayuda de Instagram indica que un video de mas de 60 s en historia se puede recortar con el trimmer (solo iOS); es indirecto, no declara un limite.",
+   "Las historias duran 24 h.",
+   "El limite de 60 s y 3 s es de la API, no se confirmo en la ayuda de la app."
+  ],
+  "datos": [
+   {
+    "campo": "aspecto",
+    "valor": "9:16 recomendado; video 0.1:1-10:1 admitido",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media",
+    "cita": "We recommended 9:16 to avoid cropping or blank space",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "duracion",
+    "valor": "3-60 s, 100 MB (API)",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media",
+    "cita": "Duration: 60 seconds maximum, 3 seconds minimum",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "video >60 s en app",
+    "valor": "se puede recortar (indirecto)",
+    "clase": "NO_VERIFICADO",
+    "url": "https://help.instagram.com/1660923094227526",
+    "cita": "If you share a video longer than 60 seconds, you can edit it using the video trimmer at the bottom.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "zonas_seguras organico",
+    "valor": null,
+    "clase": "NO_VERIFICADO",
+    "url": "https://help.instagram.com/1660923094227526",
+    "cita": "(sin cita) Revise el hub Stories y el articulo 'Tips for uploading, recording and editing your Instagram story'. Sin ratio ni zona segura.",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "ig_story_anuncio",
+  "plataforma": "instagram",
+  "emplazamiento": "stories (ANUNCIO)",
+  "tipo_contenido": "imagen, video, carrusel",
+  "relacion_aspecto": "9:16 (tolerancia 1%)",
+  "orientacion": "vertical",
+  "resolucion_recomendada": [
+   1440,
+   2560
+  ],
+  "resoluciones_alternativas": [
+   "carrusel en stories: al menos 1080x1920"
+  ],
+  "min_dims": "ancho min 250 px (video) / 500 px (imagen)",
+  "max_dims": null,
+  "formatos_archivo": "video MP4, MOV o GIF; imagen JPG o PNG",
+  "duracion_max_s": 3600,
+  "fps": "'fixed frame rate'",
+  "peso_max": "video 4 GB; imagen 30 MB",
+  "zonas_seguras": {
+   "contexto": "anuncio",
+   "superior_pct": 14,
+   "inferior_pct": 35,
+   "laterales_pct_cada_lado": 6,
+   "pixeles_sobre_1080x1920": "derivado (no oficial): 268.8 / 672 / 64.8",
+   "nota": "Solo anuncios; la redaccion es 'roughly'."
+  },
+  "restricciones": [
+   "Carrusel en stories: 2-10 tarjetas, video 1-15 s.",
+   "Las paginas de Ads Guide de Facebook Stories dicen igual 14/35/6."
+  ],
+  "datos": [
+   {
+    "campo": "video story ad",
+    "valor": "9:16, 1440x2560, 1 s a 60 min, 4 GB",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://www.facebook.com/business/ads-guide/update/video/instagram-story",
+    "cita": "Ratio: 9:16 ... Resolution: 1440 x 2560 pixels",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "zona segura",
+    "valor": "14/35/6",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://www.facebook.com/business/ads-guide/update/video/instagram-story",
+    "cita": "leaving roughly 14% of the top, 35% of the bottom, and 6% on each side of your asset free from text",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "imagen story ad",
+    "valor": "9:16, 1440x2560, 30 MB, ancho min 500",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://www.facebook.com/business/ads-guide/update/image/instagram-story",
+    "cita": "Ratio: 9:16 Resolution: 1440 x 2560 pixels",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "carrusel story",
+    "valor": "2-10 tarjetas, video 1-15 s, >=1080x1920",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://www.facebook.com/business/ads-guide/update/carousel/instagram-story",
+    "cita": "Number of Carousel Cards: 2 to 10 ... Video Duration: 1 second to 15 seconds",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "ig_feed_cuadrado_1x1",
+  "plataforma": "instagram",
+  "emplazamiento": "feed",
+  "tipo_contenido": "foto (organico)",
+  "relacion_aspecto": "1:1 (cae dentro del rango admitido 1.91:1-3:4; la ayuda de Instagram nombra 'square' como orientacion)",
+  "orientacion": "cuadrada",
+  "resolucion_recomendada": [
+   1080,
+   1080
+  ],
+  "resoluciones_alternativas": [],
+  "min_dims": "ancho 320 px (si es menor se amplia a 320)",
+  "max_dims": "ancho 1080 px (si es mayor se reduce a 1080); API: ancho 320-1440",
+  "formatos_archivo": "ayuda (computadora): jpg, png, heic/heif; API: solo JPEG",
+  "duracion_max_s": null,
+  "fps": null,
+  "peso_max": "API: 8 MB; app: NO_VERIFICADO",
+  "zonas_seguras": {
+   "contexto": "organico",
+   "valores": null,
+   "nota": "No hay zona segura oficial. Para anuncios de feed no 9:16 (1:1, 4:5) Meta pide mantener libres los bordes inferior y laterales, sin porcentajes."
+  },
+  "restricciones": [
+   "La altura 1080 es aritmetica (1:1 x 1080 de ancho); la pagina oficial solo da 1080 de ancho y alturas 566-1440."
+  ],
+  "datos": [
+   {
+    "campo": "resolucion",
+    "valor": "hasta 1080 px de ancho; se mantiene si el ratio esta entre 1.91:1 y 3:4",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://help.instagram.com/1631821640426723",
+    "cita": "we keep that photo at its original resolution as long as the photo's aspect ratio is between 1.91:1 and 3:4",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "1:1 como orientacion",
+    "valor": "square",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://help.instagram.com/269314186824048",
+    "cita": "the orientation you choose (square, portrait or landscape) affects all of the photos or videos in your post",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "ads feed imagen",
+    "valor": "1440x1800 4:5 recomendado; 1:1 no recomendado como principal",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://www.facebook.com/business/ads-guide/update/image/instagram-feed",
+    "cita": "Ratio: 4:5 Resolution: 1440 x 1800 pixels",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "ig_feed_vertical_4x5",
+  "plataforma": "instagram",
+  "emplazamiento": "feed",
+  "tipo_contenido": "foto / video (organico)",
+  "relacion_aspecto": "4:5",
+  "orientacion": "vertical",
+  "resolucion_recomendada": [
+   1080,
+   1350
+  ],
+  "resoluciones_alternativas": [
+   [
+    1080,
+    1440
+   ]
+  ],
+  "min_dims": "ancho 320 px",
+  "max_dims": "ancho 1080 (app); API 1440",
+  "formatos_archivo": "jpg/png/heic (ayuda); API JPEG",
+  "duracion_max_s": null,
+  "fps": null,
+  "peso_max": "API 8 MB",
+  "zonas_seguras": {
+   "contexto": "organico",
+   "valores": null
+  },
+  "restricciones": [
+   "4:5 no se nombra en la ayuda de la app; esta dentro del rango 1.91:1-3:4. 1080x1350 es aritmetica.",
+   "La API fija 4:5 como limite vertical de publicacion."
+  ],
+  "datos": [
+   {
+    "campo": "rango API",
+    "valor": "4:5 a 1.91:1",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media",
+    "cita": "Aspect ratio: Must be within a 4:5 to 1.91:1 range",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "anuncio feed",
+    "valor": "4:5, 1440x1800, min 400x500, max 191x100, JPG/PNG 30 MB",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://www.facebook.com/business/ads-guide/update/image/instagram-feed",
+    "cita": "Minimum Aspect Ratio: 400 x 500 Maximum Aspect Ratio: 191 x 100",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "ig_feed_vertical_3x4",
+  "plataforma": "instagram",
+  "emplazamiento": "feed",
+  "tipo_contenido": "foto (organico, app)",
+  "relacion_aspecto": "3:4",
+  "orientacion": "vertical",
+  "resolucion_recomendada": [
+   1080,
+   1440
+  ],
+  "resoluciones_alternativas": [],
+  "min_dims": "ancho 320",
+  "max_dims": "1080 x 1440 (3:4 es el limite alto del rango)",
+  "formatos_archivo": "jpg, png, heic/heif",
+  "duracion_max_s": null,
+  "fps": null,
+  "peso_max": "NO_VERIFICADO (app)",
+  "zonas_seguras": {
+   "contexto": "organico",
+   "valores": null
+  },
+  "restricciones": [
+   "DISCREPANCIA: la API no admite 3:4 (limite 4:5)."
+  ],
+  "datos": [
+   {
+    "campo": "alturas",
+    "valor": "ancho 1080, altura 566-1440",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://help.instagram.com/1631821640426723",
+    "cita": "a width of 1080 pixels with a height between 566 and 1440 pixels",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "ig_feed_horizontal_191x1",
+  "plataforma": "instagram",
+  "emplazamiento": "feed",
+  "tipo_contenido": "foto / video (organico)",
+  "relacion_aspecto": "1.91:1 (limite horizontal)",
+  "orientacion": "horizontal",
+  "resolucion_recomendada": [
+   1080,
+   566
+  ],
+  "resoluciones_alternativas": [
+   "16:9 (1.78:1) esta dentro del rango pero la pagina oficial no lo nombra; 1080x608 seria aritmetica, NO oficial"
+  ],
+  "min_dims": "ancho 320",
+  "max_dims": "ancho 1080",
+  "formatos_archivo": "jpg/png/heic",
+  "duracion_max_s": null,
+  "fps": null,
+  "peso_max": "NO_VERIFICADO",
+  "zonas_seguras": {
+   "contexto": "organico",
+   "valores": null
+  },
+  "restricciones": [
+   "Video en feed: Instagram ya trata videos publicados como Reels; para video usar los limites de ig_reel_organico (1.91:1 a 9:16)."
+  ],
+  "datos": [
+   {
+    "campo": "ratio horizontal",
+    "valor": "1.91:1 -> 1080x566",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://help.instagram.com/1631821640426723",
+    "cita": "between 1.91:1 and 3:4 (a width of 1080 pixels with a height between 566 and 1440 pixels)",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "video ads feed",
+    "valor": "9:16, 1080x1920, 1 s a 60 min, 4 GB",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://www.facebook.com/business/ads-guide/update/video/instagram-feed",
+    "cita": "Ratio: 9:16 Resolution: 1080 x 1920 pixels",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "ig_carrusel",
+  "plataforma": "instagram",
+  "emplazamiento": "feed (carrusel)",
+  "tipo_contenido": "foto y video mixtos (organico)",
+  "relacion_aspecto": "una sola orientacion para todo el carrusel; rango por foto 1.91:1-3:4 (ayuda) o 4:5-1.91:1 (API)",
+  "orientacion": "misma para todos los elementos",
+  "resolucion_recomendada": null,
+  "resoluciones_alternativas": [],
+  "min_dims": "ver feed",
+  "max_dims": "max 20 elementos",
+  "formatos_archivo": "fotos jpg/png/heic; API JPEG",
+  "duracion_max_s": null,
+  "fps": null,
+  "peso_max": "NO_VERIFICADO",
+  "zonas_seguras": {
+   "contexto": "organico",
+   "valores": null
+  },
+  "restricciones": [
+   "Hasta 20 fotos y videos; la API recorta todos segun la primera imagen, por defecto 1:1.",
+   "Videos en carrusel no son reels."
+  ],
+  "datos": [
+   {
+    "campo": "numero",
+    "valor": "hasta 20",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://help.instagram.com/269314186824048",
+    "cita": "You can share a post with up to 20 photos and videos as a single post",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "misma orientacion",
+    "valor": "obligatoria",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://help.instagram.com/269314186824048",
+    "cita": "You can't select a different orientation for each photo or video.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "API recorte",
+    "valor": "se recorta segun la primera imagen, 1:1 por defecto",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://developers.facebook.com/documentation/instagram-platform/content-publishing/",
+    "cita": "Carousel images are all cropped based on the first image in the carousel, with the default being a 1:1 aspect ratio.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "carrusel anuncio",
+    "valor": "2-10 tarjetas; imagenes 4:5, videos solo 1:1; >=1080x1080; video 1 s-2 min",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://www.facebook.com/business/ads-guide/update/carousel/instagram-feed",
+    "cita": "Currently, for carousels containing videos, only 1:1 is supported.",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "ig_cuadricula_perfil",
+  "plataforma": "instagram",
+  "emplazamiento": "cuadricula de perfil",
+  "tipo_contenido": "miniatura de publicaciones",
+  "relacion_aspecto": null,
+  "orientacion": null,
+  "resolucion_recomendada": null,
+  "resoluciones_alternativas": [],
+  "min_dims": null,
+  "max_dims": null,
+  "formatos_archivo": null,
+  "duracion_max_s": null,
+  "fps": null,
+  "peso_max": null,
+  "zonas_seguras": {
+   "contexto": "organico",
+   "valores": null
+  },
+  "restricciones": [
+   "NO_VERIFICADO: no halle documentacion oficial de Meta/Instagram (help.instagram.com, creators.instagram.com, developers.facebook.com) que declare 3:4 para la cuadricula. Las fuentes que dicen 3:4 (enero 2025) son de terceros; no consulte la publicacion oficial de Instagram/Mosseri."
+  ],
+  "datos": [
+   {
+    "campo": "cuadricula 3:4",
+    "valor": null,
+    "clase": "NO_VERIFICADO",
+    "url": "https://help.instagram.com/1631821640426723",
+    "cita": "(sin cita) La pagina de resolucion solo habla de fotos 1.91:1-3:4 y no menciona la cuadricula.",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "ig_foto_perfil",
+  "plataforma": "instagram",
+  "emplazamiento": "foto de perfil",
+  "tipo_contenido": "imagen",
+  "relacion_aspecto": null,
+  "orientacion": null,
+  "resolucion_recomendada": null,
+  "resoluciones_alternativas": [],
+  "min_dims": null,
+  "max_dims": null,
+  "formatos_archivo": null,
+  "duracion_max_s": null,
+  "fps": null,
+  "peso_max": null,
+  "zonas_seguras": {
+   "contexto": "organico",
+   "valores": null
+  },
+  "restricciones": [
+   "NO_VERIFICADO: la pagina oficial 'Add a profile picture or change your current picture' (557544397610546) no contiene dimensiones. Las cifras 320x320 / 110 px son de terceros."
+  ],
+  "datos": [
+   {
+    "campo": "tamano foto perfil",
+    "valor": null,
+    "clase": "NO_VERIFICADO",
+    "url": "https://help.instagram.com/557544397610546",
+    "cita": "(sin cita) Busque 'pixel/size' en esa pagina y en 583107688369069; sin resultados.",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "fb_reel_organico",
+  "plataforma": "facebook",
+  "emplazamiento": "reels (todo video es reel desde sept. 2025)",
+  "tipo_contenido": "video",
+  "relacion_aspecto": "cualquiera en app; API: 9:16 (la ayuda de Meta recomienda vertical)",
+  "orientacion": "vertical recomendada; horizontal permitido",
+  "resolucion_recomendada": [
+   1080,
+   1920
+  ],
+  "resoluciones_alternativas": [
+   "La ayuda dice solo '1080p'; 1080x1920 viene de la doc de API"
+  ],
+  "min_dims": "540x960 (API)",
+  "max_dims": null,
+  "formatos_archivo": "mp4 recomendado; codec H.264/H.265 (VP9, AV1 admitidos)",
+  "duracion_max_s": null,
+  "fps": "24-60",
+  "peso_max": "NO_VERIFICADO",
+  "zonas_seguras": {
+   "contexto": "organico",
+   "valores": null,
+   "nota": "No hay zona segura organica oficial. Los porcentajes de anuncios se aplican a 'Facebook in-stream reels' ads, no a organico."
+  },
+  "restricciones": [
+   "En app no hay minimo ni maximo de duracion. API: 3-90 s, 30 reels/24 h; como story de Pagina max 60 s.",
+   "GOP cerrado 2-5 s, 4:2:0, square pixels, progresivo.",
+   "Audio AAC-LC estereo, 44.1 o 48 kHz, 128 kbps+.",
+   "Meta recomienda evitar horizontal, bordes y marcas de agua."
+  ],
+  "datos": [
+   {
+    "campo": "duracion/orientacion",
+    "valor": "cualquiera",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://www.facebook.com/business/help/581040529926114",
+    "cita": "There is no minimum or maximum length requirement. Your reel can be any length of time you want.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "requisitos tecnicos",
+    "valor": "1080p, mp4, H.264/H.265, 24-60 fps",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://www.facebook.com/business/help/1197310377458196",
+    "cita": "Recommended resolution: 1080p",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "API",
+    "valor": "9:16, 1080x1920 recomendado, minimo 540x960, 3-90 s",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://developers.facebook.com/documentation/video-api/guides/reels-publishing",
+    "cita": "1080 x 1920 pixels (recommended). Minimum is 540 x 960 pixels",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "vertical",
+    "valor": "recomendado",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://www.facebook.com/business/help/1708053352711643",
+    "cita": "Use vertical video and avoid horizontal videos that are typically not as easy to recreate.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "zonas_seguras organico",
+    "valor": null,
+    "clase": "NO_VERIFICADO",
+    "url": "https://www.facebook.com/business/help/1197310377458196",
+    "cita": "(sin cita) Busque en requirements, about, best practices y developers.facebook.com.",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "fb_story_anuncio",
+  "plataforma": "facebook",
+  "emplazamiento": "stories (ANUNCIO)",
+  "tipo_contenido": "imagen y video de anuncio",
+  "relacion_aspecto": "9:16 (tolerancia 1%)",
+  "orientacion": "vertical",
+  "resolucion_recomendada": [
+   1440,
+   2560
+  ],
+  "resoluciones_alternativas": [],
+  "min_dims": "ancho min 250 (video) / 500 (imagen)",
+  "max_dims": null,
+  "formatos_archivo": "video MP4, MOV o GIF; imagen JPG o PNG",
+  "duracion_max_s": 180,
+  "fps": "'fixed frame rate'",
+  "peso_max": "video 4 GB; imagen 30 MB",
+  "zonas_seguras": {
+   "contexto": "anuncio",
+   "superior_pct": 14,
+   "inferior_pct": 35,
+   "laterales_pct_cada_lado": 6,
+   "nota": "Solo anuncios."
+  },
+  "restricciones": [
+   "Duracion video 1 s-3 min (vs 60 min en Instagram Stories ads)."
+  ],
+  "datos": [
+   {
+    "campo": "video",
+    "valor": "9:16, 1440x2560, 1 s-3 min, 4 GB",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://www.facebook.com/business/ads-guide/update/video/facebook-story",
+    "cita": "Video Duration: 1 second to 3 minutes",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "zona segura",
+    "valor": "14/35/6",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://www.facebook.com/business/ads-guide/update/video/facebook-story",
+    "cita": "leaving roughly 14% of the top, 35% of the bottom and 6% on each side of your asset free from text",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "imagen",
+    "valor": "9:16, 1440x2560, 30 MB",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://www.facebook.com/business/ads-guide/update/image/facebook-story",
+    "cita": "Ratio: 9:16 Resolution: 1440 x 2560 pixels",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "fb_story_organica_pagina_api",
+  "plataforma": "facebook",
+  "emplazamiento": "stories de Pagina (solo via API)",
+  "tipo_contenido": "foto o video",
+  "relacion_aspecto": "9:16 (video)",
+  "orientacion": "vertical",
+  "resolucion_recomendada": [
+   1080,
+   1920
+  ],
+  "resoluciones_alternativas": [],
+  "min_dims": "540x960 (video)",
+  "max_dims": null,
+  "formatos_archivo": "foto .jpeg, .bmp, .png, .gif, .tiff; video .mp4 recomendado",
+  "duracion_max_s": 60,
+  "fps": "24-60",
+  "peso_max": "foto 10 MB (PNG recomendado <1 MB); video NO_VERIFICADO",
+  "zonas_seguras": {
+   "contexto": "organico",
+   "valores": null
+  },
+  "restricciones": [
+   "Las specs de la app de Facebook para historias organicas: NO_VERIFICADO. Solo hallei la doc de API."
+  ],
+  "datos": [
+   {
+    "campo": "video story",
+    "valor": "9:16, 1080x1920, 24-60 fps, max 60 s",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://developers.facebook.com/documentation/video-api/page-stories-api",
+    "cita": "A video story can not exceed 60 seconds",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "foto",
+    "valor": ".jpeg/.bmp/.png/.gif/.tiff, 10 MB",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://developers.facebook.com/documentation/video-api/page-stories-api",
+    "cita": "Files can not exceed 10MB.",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "fb_feed_organico",
+  "plataforma": "facebook",
+  "emplazamiento": "feed",
+  "tipo_contenido": "imagen y video (organico)",
+  "relacion_aspecto": null,
+  "orientacion": null,
+  "resolucion_recomendada": null,
+  "resoluciones_alternativas": [],
+  "min_dims": null,
+  "max_dims": null,
+  "formatos_archivo": null,
+  "duracion_max_s": null,
+  "fps": null,
+  "peso_max": null,
+  "zonas_seguras": {
+   "contexto": "organico",
+   "valores": null
+  },
+  "restricciones": [
+   "NO_VERIFICADO: no halle pagina oficial de Meta con ratios de imagen/video organicos en feed. Todo video publicado es un Reel (sept. 2025)."
+  ],
+  "datos": [
+   {
+    "campo": "ratios feed organico",
+    "valor": null,
+    "clase": "NO_VERIFICADO",
+    "url": "https://www.facebook.com/help/166707406722029",
+    "cita": "Reels on Facebook are now unified videos—any length, any aspect ratio, and can combine multiple clips.",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "fb_feed_anuncio",
+  "plataforma": "facebook",
+  "emplazamiento": "feed (ANUNCIO)",
+  "tipo_contenido": "imagen, video, carrusel",
+  "relacion_aspecto": "4:5 imagen y video; carrusel 1:1",
+  "orientacion": "vertical / cuadrada",
+  "resolucion_recomendada": [
+   1440,
+   1800
+  ],
+  "resoluciones_alternativas": [
+   "carrusel: al menos 1080x1080"
+  ],
+  "min_dims": "imagen ancho 600, alto 750 (4:5), tolerancia 3%; video min 120x120",
+  "max_dims": null,
+  "formatos_archivo": "imagen JPG o PNG; video MP4, MOV o GIF",
+  "duracion_max_s": 14460,
+  "fps": "'fixed frame rate'",
+  "peso_max": "imagen 30 MB; video 4 GB",
+  "zonas_seguras": {
+   "contexto": "anuncio",
+   "valores": null,
+   "nota": "La pagina de ayuda pide dejar libres bordes inferior y laterales en feed no 9:16 (sin porcentajes), y reservar el borde en 9:16."
+  },
+  "restricciones": [
+   "Carrusel: 2-10 tarjetas, video 1 s-240 min, tolerancia 3%."
+  ],
+  "datos": [
+   {
+    "campo": "imagen",
+    "valor": "4:5, 1440x1800, 30 MB",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://www.facebook.com/business/ads-guide/update/image/facebook-feed",
+    "cita": "Ratio: 4:5 Resolution: 1440 x 1800 pixels",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "video",
+    "valor": "4:5, 1440x1800, 1 s a 241 min, 4 GB",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://www.facebook.com/business/ads-guide/update/video/facebook-feed",
+    "cita": "Video Duration: 1 second to 241 minutes",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "carrusel",
+    "valor": "1:1, >=1080x1080",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://www.facebook.com/business/ads-guide/update/carousel/facebook-feed",
+    "cita": "Ratio: 1:1 Resolution: At least 1080 x 1080 pixels",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "fb_portada_pagina",
+  "plataforma": "facebook",
+  "emplazamiento": "portada de Pagina",
+  "tipo_contenido": "imagen",
+  "relacion_aspecto": "escritorio 16:9 (full bleed, alineado izquierda); movil 2.4:1",
+  "orientacion": "horizontal",
+  "resolucion_recomendada": [
+   851,
+   315
+  ],
+  "resoluciones_alternativas": [
+   "820x312 escritorio / 640x360 movil: NO_VERIFICADO (solo terceros)"
+  ],
+  "min_dims": "400x150",
+  "max_dims": null,
+  "formatos_archivo": "sRGB JPG (PNG si tiene logo o texto)",
+  "duracion_max_s": null,
+  "fps": null,
+  "peso_max": "<100 KB para carga mas rapida",
+  "zonas_seguras": {
+   "contexto": "organico",
+   "valores": null,
+   "nota": "Sin porcentajes oficiales. La ayuda dice que la foto de perfil tapa parte del lado izquierdo y que la portada puede recortarse y reescalarse."
+  },
+  "restricciones": [
+   "En movil la foto de perfil solapa la portada ~40 px.",
+   "Foto de portada de perfil personal: ancho minimo 720 px."
+  ],
+  "datos": [
+   {
+    "campo": "escritorio",
+    "valor": "16:9, min 400x150, 851x315 JPG sRGB <100 KB",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://www.facebook.com/help/125379114252045",
+    "cita": "Loads fastest as an sRGB JPG file that's 851 pixels wide, 315 pixels tall and less than 100 kilobytes.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "escritorio ratio",
+    "valor": "16:9",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://www.facebook.com/help/125379114252045",
+    "cita": "Left aligns with a full bleed and a 16:9 aspect ratio.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "movil",
+    "valor": "2.4:1",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://www.facebook.com/help/125379114252045",
+    "cita": "Left aligns with a full bleed and a 2.4:1 aspect ratio.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "solape perfil",
+    "valor": "~40 px en movil",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://www.facebook.com/help/125379114252045",
+    "cita": "The profile picture overlaps the cover photo by approximately 40 pixels on mobile devices.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "portada perfil personal",
+    "valor": "ancho min 720 px",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://www.facebook.com/help/220070894714080",
+    "cita": "Your cover image has to be at least 720 pixels wide.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "820x312 / 640x360",
+    "valor": null,
+    "clase": "NO_VERIFICADO",
+    "url": "https://www.facebook.com/business/help/125379114252045",
+    "cita": "(sin cita) La version Business Help no renderizo cuerpo; la version Help Center no contiene esas cifras.",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "fb_foto_perfil_pagina",
+  "plataforma": "facebook",
+  "emplazamiento": "foto de perfil de Pagina",
+  "tipo_contenido": "imagen",
+  "relacion_aspecto": "1:1 (recortada a circulo)",
+  "orientacion": "cuadrada",
+  "resolucion_recomendada": [
+   320,
+   320
+  ],
+  "resoluciones_alternativas": [
+   "se muestra a 176x176 (escritorio), 196x196 (smartphone), 36x36 (feature phones)"
+  ],
+  "min_dims": null,
+  "max_dims": null,
+  "formatos_archivo": "PNG recomendado si lleva logo o texto",
+  "duracion_max_s": null,
+  "fps": null,
+  "peso_max": null,
+  "zonas_seguras": {
+   "contexto": "organico",
+   "valores": null,
+   "nota": "Recorte circular."
+  },
+  "restricciones": [
+   "Foto de perfil personal de Facebook: NO_VERIFICADO (no halle pagina oficial con tamanos)."
+  ],
+  "datos": [
+   {
+    "campo": "tamano",
+    "valor": "320x320",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://www.facebook.com/help/125379114252045",
+    "cita": "Should be 320 pixels wide and 320 pixels tall for best quality.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "visualizacion",
+    "valor": "176/196/36 px, circulo",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://www.facebook.com/help/125379114252045",
+    "cita": "Displays at 176x176 pixels on your Page on computers, 196x196 pixels on smartphones",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ }
+]

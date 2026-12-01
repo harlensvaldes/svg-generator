@@ -1,0 +1,42 @@
+{
+  "request": "Necesito una ilustración de un faro para una presentación 16:9",
+  "preset_id": "presentation-16x9",
+  "platform": "presentations (slide-16x9, organic, document)",
+  "aspect_ratio": "16:9",
+  "orientation": "landscape",
+  "working_canvas": {
+    "request_to_generator": "16:9 landscape, ideally 1920x1080 px (1920*9 == 1080*16)",
+    "why": "16:9 is explicit in the request and matches the preset; 1920x1080 equals export.target, so the working sketch could be delivered without any later resize (the adapter and the PNG exporter do not scale).",
+    "generator_native_capabilities": "unknown (no confirmed source; a prompt does not prove a native 16:9 mode)",
+    "fallback": "If the obtained image is not exactly 16:9, measure it and run canvas_adapter.py (white padding only, no crop/scale/distortion, original preserved) to reach exact 16:9; resulting pixel size will then differ from 1920x1080 and is recorded as such.",
+    "generated": "not generated / not measured",
+    "margins_target": "5% outer = 96 px left/right, 54 px top/bottom at 1920x1080 (experimental, not thresholds); 3% separation = 33 px",
+    "upload_limit": "12 MiB working sketch (exporter-capabilities.json)"
+  },
+  "export_target": {"format": "png (assumed)", "width": 1920, "height": 1080, "basis": "trazo_preset (Microsoft specifies inches: 13.333x7.5 in, official)"},
+  "achievable_now": "PNG layers at the working-sketch size only (no publication-resolution upscaler): 1920x1080 only if the working sketch is exactly 1920x1080. SVG stroke export (resolution independent) is also available and insertable in slides. Resolver field export.achievable_now = null.",
+  "obligations_status": "meets (no official requirement conflicts)",
+  "environment_status": "resolver: meets ('png export is not bound to a pixel size'); agent assessment: partial/conditional, because delivered PNG size = working-sketch size",
+  "data_verification_status": "partially_verified (inch sizes official; 1920x1080 is a TrazoStudio preset; Google Slides pixel sizes unverified)",
+  "composition_warnings": [],
+  "assumptions": [
+    "Deliverable is a static PNG image (no format named); SVG offered as alternative",
+    "PowerPoint Widescreen 13.333x7.5 in; Google Slides 16:9 equally valid",
+    "Lighthouse is a vertical subject in a horizontal canvas: placed off-centre (approx. right third) leaving free space for slide text",
+    "No official safe zone exists; trazo-margin-5pct used as non-binding reference"
+  ],
+  "conflicts": [],
+  "protected_elements": {
+    "full_lighthouse_top": "lantern room, roof/dome and finial or lightning rod: defining silhouette; keep >= 54 px from top",
+    "lighthouse_base_and_rock": "full-body subject; base must not be cut; keep >= 54 px from bottom",
+    "gallery_railing_and_door": "identifying details, inside the protected envelope",
+    "text_area": "free area (approx. left half) reserved for slide title/text, kept empty of dense ink",
+    "intentional_cuts": "horizon/sea, light beams and clouds may bleed off the left/right edges"
+  },
+  "commands_run": [
+    "python scripts/resolve_format.py resolve \"Necesito una ilustración de un faro para una presentación 16:9\"",
+    "python scripts/resolve_format.py resolve \"Necesito una ilustración de un faro para una presentación 16:9\" --format png",
+    "python -c (inspect preset presentation-16x9 and source microsoft-nt-change-the-size-of-your-powerpoint-slides)",
+    "python -c (ceil margins: 96, 54, 33)"
+  ]
+}

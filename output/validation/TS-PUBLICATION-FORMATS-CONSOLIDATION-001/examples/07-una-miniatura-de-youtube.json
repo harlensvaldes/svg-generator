@@ -1,0 +1,163 @@
+{
+ "contract_version": "2.0",
+ "resolver_version": "0.3.0-rc.1",
+ "catalog_version": "2026.12.01-rc.2",
+ "request": {
+  "text": "Una miniatura de YouTube",
+  "explicit": {}
+ },
+ "resolution": {
+  "status": "resolved",
+  "method": "alias_match",
+  "preset_id": "youtube-thumbnail",
+  "candidates": [
+   "youtube-thumbnail"
+  ],
+  "notes": [],
+  "conflicts": []
+ },
+ "destination": {
+  "preset": "youtube-thumbnail",
+  "name": "YouTube video thumbnail",
+  "platform": "youtube",
+  "placement": "thumbnail",
+  "content_type": "image",
+  "context": "organic",
+  "verification_status": "verified",
+  "sources": [
+   "youtube-answer-72431"
+  ]
+ },
+ "composition": {
+  "aspect_ratio": "16:9",
+  "ratio_terms": [
+   16,
+   9
+  ],
+  "orientation": "landscape",
+  "destination_aspect_ratio": "16:9",
+  "canvas_policy": {
+   "preserve_original": true,
+   "allow_canvas_padding": true,
+   "allow_crop": false,
+   "allow_distortion": false,
+   "allow_master_scaling": false
+  },
+  "layers": {
+   "canvas_bounds": {
+    "rect": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "binding": true,
+    "rule": "Physical limit of the canvas. The master raster is never cropped, scaled or deformed."
+   },
+   "compositional_margins": {
+    "outer_fraction": 0.05,
+    "separation_fraction": 0.03,
+    "binding": false,
+    "basis": "experimental objectives of formatos-y-composicion, not approval thresholds"
+   },
+   "official_safe_zones": {
+    "organic": [],
+    "organic_rect": null,
+    "binding": false,
+    "ads_reference_only": [],
+    "rule": "Published by the platform for organic posts; keep what must stay readable inside. Ad zones are reference only and are never applied to organic posts."
+   },
+   "internal_recommendations": {
+    "zones": [],
+    "rect": null,
+    "binding": false,
+    "rule": "TrazoStudio conservative reference, not a platform rule. Exceeding it is a warning."
+   },
+   "essential_regions": {
+    "regions": [],
+    "decided_by": "agent",
+    "rule": "The agent declares which elements need protection for this commission (e.g. face, text, key action). Anatomy, accessories or the whole ink envelope are not required to fit a zone."
+   },
+   "ink_envelope": null
+  }
+ },
+ "generator": {
+  "requested_dimensions": null,
+  "native_capabilities": "unknown",
+  "note": "Fill after confirming the generator; a prompt does not prove native support."
+ },
+ "generated": {
+  "dimensions": null,
+  "measured": false
+ },
+ "adapted_canvas": {
+  "status": "not_executed",
+  "tool": "scripts/canvas_adapter.py"
+ },
+ "export": {
+  "format": "png",
+  "target": {
+   "width": 3840,
+   "height": 2160,
+   "basis": "official_recommended"
+  },
+  "achievable_now": {
+   "width": null,
+   "height": null,
+   "limit": "working-sketch size; no resize at export"
+  },
+  "fps": {
+   "production_now": null
+  },
+  "duration_s": {
+   "production_options": null
+  },
+  "exporter_status": "implemented"
+ },
+ "constraints": [
+  "16:9 aspect ratio recommended",
+  "Requires a verified account; a daily upload limit applies",
+  "The Google Ads thumbnail spec differs (1280x720, under 2 MB) and is advertising only"
+ ],
+ "environment": {
+  "exporter_revision": "086453633ee22e446eb502bc59dcc395d0536303",
+  "exporter_capabilities_verified_on": "2026-12-01"
+ },
+ "compliance": {
+  "obligations": {
+   "status": "meets",
+   "checks": [],
+   "scope": "platform requirements and accepted limits, and technical file-format requirements"
+  },
+  "environment": {
+   "status": "unverified",
+   "checks": [
+    {
+     "id": "export_resolution",
+     "status": "unverified",
+     "detail": "png is exported at the working-sketch size: 3840x2160 is met only if the adapted sketch measures exactly that; there is no publication-resolution exporter"
+    }
+   ],
+   "scope": "what the current TrazoStudio revision can execute",
+   "exporter_revision": "086453633ee22e446eb502bc59dcc395d0536303"
+  },
+  "data_verification": {
+   "status": "verified",
+   "checks": [
+    {
+     "id": "catalog_verification",
+     "status": "verified",
+     "detail": "see the class of each field"
+    },
+    {
+     "id": "official_organic_safe_zone",
+     "status": "not_published",
+     "detail": "no official organic zone; internal recommendations, if any, are non-binding"
+    }
+   ],
+   "scope": "how the catalog data behind this contract was verified"
+  },
+  "composition_warnings": [],
+  "preferences": []
+ }
+}

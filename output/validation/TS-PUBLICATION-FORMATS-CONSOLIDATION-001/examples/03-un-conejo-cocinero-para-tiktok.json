@@ -1,0 +1,234 @@
+{
+ "contract_version": "2.0",
+ "resolver_version": "0.3.0-rc.1",
+ "catalog_version": "2026.12.01-rc.2",
+ "request": {
+  "text": "Un conejo cocinero para TikTok",
+  "explicit": {}
+ },
+ "resolution": {
+  "status": "resolved_with_assumption",
+  "method": "alias_match",
+  "preset_id": "tiktok-video",
+  "candidates": [
+   "tiktok-video",
+   "tiktok-photo-post",
+   "tiktok-cover"
+  ],
+  "notes": [
+   "only the platform tiktok was named; assumed tiktok-video"
+  ],
+  "conflicts": []
+ },
+ "destination": {
+  "preset": "tiktok-video",
+  "name": "TikTok vertical video",
+  "platform": "tiktok",
+  "placement": "video",
+  "content_type": "video",
+  "context": "organic",
+  "verification_status": "partially_verified",
+  "sources": [
+   "tiktok-article-creative-best-practices",
+   "tiktok-creating-videos-camera-tools",
+   "tiktok-en-content-posting-api-media-transfer-guide"
+  ]
+ },
+ "composition": {
+  "aspect_ratio": "9:16",
+  "ratio_terms": [
+   9,
+   16
+  ],
+  "orientation": "portrait",
+  "destination_aspect_ratio": "9:16",
+  "canvas_policy": {
+   "preserve_original": true,
+   "allow_canvas_padding": true,
+   "allow_crop": false,
+   "allow_distortion": false,
+   "allow_master_scaling": false
+  },
+  "layers": {
+   "canvas_bounds": {
+    "rect": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "binding": true,
+    "rule": "Physical limit of the canvas. The master raster is never cropped, scaled or deformed."
+   },
+   "compositional_margins": {
+    "outer_fraction": 0.05,
+    "separation_fraction": 0.03,
+    "binding": false,
+    "basis": "experimental objectives of formatos-y-composicion, not approval thresholds"
+   },
+   "official_safe_zones": {
+    "organic": [],
+    "organic_rect": null,
+    "binding": false,
+    "ads_reference_only": [
+     {
+      "id": "tiktok-ads-infeed-9x16",
+      "context": "ad",
+      "basis": "official",
+      "source": "tiktok-n-us-5jqet0ab9qci-10e7f5vig4uhascnp8xpb0-zip",
+      "safe_rect": [
+       0.111111,
+       0.125,
+       0.888889,
+       0.65625
+      ],
+      "note": "TikTok In-Feed ads safe zone. ADS ONLY. TikTok publishes no organic safe zone."
+     }
+    ],
+    "rule": "Published by the platform for organic posts; keep what must stay readable inside. Ad zones are reference only and are never applied to organic posts."
+   },
+   "internal_recommendations": {
+    "zones": [
+     {
+      "id": "trazo-vertical-9x16-conservative",
+      "context": "organic",
+      "basis": "trazo_recommendation",
+      "source": "trazo-internal",
+      "safe_rect": [
+       0.11,
+       0.14,
+       0.89,
+       0.65
+      ],
+      "note": "TrazoStudio recommendation, NOT an official platform rule. Conservative, non-binding reference for 9:16 organic video without an official zone. The agent decides which elements need protection (usually face, text, key action); anatomy, accessories or the whole ink envelope may extend beyond it. Exceeding it is a warning, never a reason to crop."
+     }
+    ],
+    "rect": [
+     0.11,
+     0.14,
+     0.89,
+     0.65
+    ],
+    "binding": false,
+    "rule": "TrazoStudio conservative reference, not a platform rule. Exceeding it is a warning."
+   },
+   "essential_regions": {
+    "regions": [],
+    "decided_by": "agent",
+    "rule": "The agent declares which elements need protection for this commission (e.g. face, text, key action). Anatomy, accessories or the whole ink envelope are not required to fit a zone."
+   },
+   "ink_envelope": null
+  }
+ },
+ "generator": {
+  "requested_dimensions": null,
+  "native_capabilities": "unknown",
+  "note": "Fill after confirming the generator; a prompt does not prove native support."
+ },
+ "generated": {
+  "dimensions": null,
+  "measured": false
+ },
+ "adapted_canvas": {
+  "status": "not_executed",
+  "tool": "scripts/canvas_adapter.py"
+ },
+ "export": {
+  "format": "mp4",
+  "target": {
+   "width": 1080,
+   "height": 1920,
+   "basis": "trazo_preset"
+  },
+  "achievable_now": {
+   "width": 360,
+   "height": 640,
+   "limit": "max side 640 px"
+  },
+  "fps": {
+   "production_now": {
+    "capture_request": 30,
+    "guaranteed": false,
+    "note": "30 fps is requested from captureStream; the delivered rate was not measured"
+   },
+   "production_default": 30,
+   "platform": {
+    "recommended": null,
+    "supported": {
+     "min": 23,
+     "max": 60
+    },
+    "class": "official_supported",
+    "source": "tiktok-en-content-posting-api-media-transfer-guide"
+   }
+  },
+  "duration_s": {
+   "production_options": [
+    6,
+    12,
+    20
+   ],
+   "production_default": 12,
+   "platform": {
+    "min": null,
+    "max": 3600,
+    "class": "official_supported",
+    "source": "tiktok-creating-videos-camera-tools"
+   }
+  },
+  "exporter_status": "implemented"
+ },
+ "constraints": [
+  "TikTok publishes no organic safe zone; ad zones are reference only",
+  "TikTok Studio on the web also accepts horizontal video"
+ ],
+ "environment": {
+  "exporter_revision": "086453633ee22e446eb502bc59dcc395d0536303",
+  "exporter_capabilities_verified_on": "2026-12-01"
+ },
+ "compliance": {
+  "obligations": {
+   "status": "meets",
+   "checks": [],
+   "scope": "platform requirements and accepted limits, and technical file-format requirements"
+  },
+  "environment": {
+   "status": "partial",
+   "checks": [
+    {
+     "id": "export_resolution",
+     "status": "partial",
+     "detail": "target 1080x1920 exceeds the current exporter; achievable 360x640"
+    }
+   ],
+   "scope": "what the current TrazoStudio revision can execute",
+   "exporter_revision": "086453633ee22e446eb502bc59dcc395d0536303"
+  },
+  "data_verification": {
+   "status": "partially_verified",
+   "checks": [
+    {
+     "id": "catalog_verification",
+     "status": "partially_verified",
+     "detail": "see the class of each field"
+    },
+    {
+     "id": "official_organic_safe_zone",
+     "status": "not_published",
+     "detail": "no official organic zone; internal recommendations, if any, are non-binding"
+    }
+   ],
+   "scope": "how the catalog data behind this contract was verified"
+  },
+  "composition_warnings": [],
+  "preferences": [
+   {
+    "id": "assumption",
+    "status": "assumed",
+    "detail": [
+     "only the platform tiktok was named; assumed tiktok-video"
+    ]
+   }
+  ]
+ }
+}

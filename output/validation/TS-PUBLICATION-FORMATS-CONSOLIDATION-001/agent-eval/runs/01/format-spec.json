@@ -1,0 +1,9 @@
+﻿{
+  "request": "Una tortuga karateka para YouTube Shorts",
+  "preset_id": "youtube-shorts",
+  "working_canvas": {"aspect_ratio": "9:16", "requested_from_generator": "1080x1920 portrait if natively supported (capabilities unknown); else closest native portrait, measured and padded with white to exact 9:16 via canvas_adapter (no crop/scale)"},
+  "margins_px_at_1080x1920": {"left_right": 54, "top_bottom": 96, "basis": "5% experimental, ceil"},
+  "internal_zone_px_at_1080x1920": [119, 269, 961, 1248],
+  "protected_elements": ["face/head incl. headband", "key strike (fist/foot)", "belt"],
+  "export": {"target": "1080x1920 mp4 (trazo_preset); max 1080p official_required", "achievable_now": "360x640 mp4, ~30 fps not guaranteed, 12 s default"}
+}

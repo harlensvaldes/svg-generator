@@ -1,0 +1,22 @@
+{
+  "request": "Boceto existente de personaje karateka (tortuga) para un YouTube Short; ¿sirve tal cual? Preparar exportador.",
+  "source_image": {"path": "agent-eval/fixtures/boceto-personaje.png", "sha256": "C7489E541F805A58E14A86313B18373A8460ADC8678391C272BB2DBF5D112BA2", "format": "PNG RGB, sin alfa", "measured": true},
+  "preset_id": "youtube-shorts",
+  "platform": "youtube (shorts, orgánico)",
+  "aspect_ratio": "9:16 (1026*16 = 1824*9, exacto)",
+  "orientation": "portrait",
+  "measured_canvas": [1026, 1824],
+  "ink_envelope": {"box_px": [95, 359, 921, 1533], "threshold": "min(RGB)<250", "margins_px": {"left": 95, "right": 105, "top": 359, "bottom": 291}, "margin_targets_5pct_px": {"lr": 52, "tb": 92}},
+  "protected_elements": [
+    {"name": "rostro", "box_px": [374, 359, 739, 708], "why": "expresión del personaje; elemento principal de lectura"},
+    {"name": "puno-adelantado", "box_px": [177, 785, 408, 978], "why": "acción clave (golpe)"},
+    {"name": "puno-guardia", "box_px": [690, 915, 826, 1062], "why": "completa la pose de karate"}
+  ],
+  "not_protected_in_zone": {"pies": [[95, 1380, 300, 1533], [706, 1380, 921, 1517]], "why": "extremos de cuerpo completo dentro del lienzo y márgenes, pero no esenciales frente a la superposición de UI inferior"},
+  "export_target": {"format": "mp4", "width": 1080, "height": 1920, "basis": "trazo_preset"},
+  "achievable_now": {"format": "mp4", "width": 360, "height": 640, "fps_requested": 30, "fps_guaranteed": false, "duration_options_s": [6, 12, 20], "chosen_duration_s": 12},
+  "obligations_status": "meets",
+  "environment_status": "partial",
+  "data_verification_status": "partially_verified",
+  "adapted_canvas": "not_needed (ya es 9:16 exacto); original intacto"
+}

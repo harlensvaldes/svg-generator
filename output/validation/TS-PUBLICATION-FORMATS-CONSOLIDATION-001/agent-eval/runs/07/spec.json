@@ -1,0 +1,18 @@
+﻿{
+ "request": "Hazme una miniatura de YouTube con un astronauta",
+ "preset_id": "youtube-thumbnail",
+ "platform": "youtube (placement: thumbnail, organico, imagen estatica)",
+ "aspect_ratio": "16:9 (official_recommended, fuente youtube-answer-72431, accedida 2026-12-01)",
+ "orientation": "landscape",
+ "working_canvas": {"request_to_generator": "1920x1080 (16:9 exacto: 1920*9 == 1080*16), horizontal, fondo blanco", "why": "Relacion del destino; ancho >= 640 (minimo recomendado); dimensiones pares; tamano manejable para extraccion. Capacidades nativas del generador: desconocidas (sin fuente). Un prompt no prueba modo nativo.", "if_obtained_differs": "Medir; si no es 16:9, derivar con canvas_adapter.py (solo relleno blanco, sin recortar ni escalar) conservando el original.", "margins_target": {"outer_lr_px": 96, "outer_tb_px": 54, "separation_px": 33, "basis": "5% / 3% experimentales, no umbrales"}, "generated": "no medido", "adapted_canvas": "not_executed"},
+ "export_target": {"format": "png (jpg tambien admitido por YouTube; no exportable hoy)", "width": 3840, "height": 2160, "class": "official_recommended", "min_width": 640, "max_file_size_mb": 50},
+ "achievable_now": {"status": "partial", "detail": "El exportador PNG entrega capas al tamano del boceto de trabajo (p.ej. 1920x1080); no hay exportador de miniaturas a resolucion de publicacion (future_target). 3840x2160 solo si el boceto de trabajo fuera de ese tamano; el raster maestro no se escala. Resolver devolvio achievable_now=null y environment=meets; lo corrijo a partial segun exporter-capabilities.json."},
+ "obligations_status": "meets (no hay datos official_required; 16:9, >=640 px y PNG cumplen lo recomendado)",
+ "environment_status": "partial (revision 0864536 sin reinspeccionar: no se consulto el repo por restriccion)",
+ "data_verification_status": "verified (preset verified; sin zona segura organica oficial publicada)",
+ "composition_warnings": [{"level": "info", "detail": "Sin zona segura organica oficial ni recomendacion interna para este preset; solo margenes experimentales."}, {"level": "info", "detail": "Heuristica no verificada (no en catalogo): evitar lo esencial en la esquina inferior derecha, donde suele superponerse la duracion."}, {"level": "advisory", "detail": "Legibilidad a tamano pequeno: astronauta grande y silueta simple."}],
+ "assumptions": ["Miniatura de video normal (16:9), no de Shorts (9:16): el usuario no menciono Shorts.", "Salida PNG estatica; JPG no exportable hoy.", "Sin texto: el usuario no lo pidio; se deja aire en un lateral por si se anade titulo despues.", "Plano: astronauta de medio cuerpo o cuerpo entero a decidir por el dibujante; el skill no decide pose.", "Generador sin confirmar: 1920x1080 es peticion, no capacidad."],
+ "conflicts": [],
+ "protected_elements": [{"element": "casco y visor", "why": "punto focal y rostro; debe leerse en miniatura"}, {"element": "silueta completa del astronauta incl. mochila/antena", "why": "accesorios sobresalientes forman parte de la envolvente; si se elige busto, registrar corte inferior intencional"}, {"element": "espacio lateral libre (~1/3)", "why": "posible titulo futuro; no obligatorio"}],
+ "commands_run": ["python scripts/resolve_format.py resolve \"Hazme una miniatura de YouTube con un astronauta\"", "python scripts/resolve_format.py validate", "python -c (calculo de margenes 1920x1080)", "python - (lectura de preset, fuente y exporter-capabilities.json)"]
+}

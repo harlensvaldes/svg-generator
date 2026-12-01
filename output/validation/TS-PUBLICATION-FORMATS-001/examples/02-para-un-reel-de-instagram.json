@@ -1,0 +1,172 @@
+{
+ "contract_version": "1.0",
+ "resolver_version": "0.2.0-rc.1",
+ "catalog_version": "2026.12.01-rc.1",
+ "request": {
+  "text": "Para un Reel de Instagram",
+  "explicit": {}
+ },
+ "resolution": {
+  "status": "resolved",
+  "method": "alias_match",
+  "preset_id": "instagram-reels",
+  "candidates": [
+   "instagram-reels"
+  ],
+  "notes": [],
+  "conflicts": []
+ },
+ "destination": {
+  "preset": "instagram-reels",
+  "name": "Instagram Reels",
+  "platform": "instagram",
+  "placement": "reels",
+  "content_type": "video",
+  "context": "organic",
+  "verification_status": "partially_verified",
+  "sources": [
+   "instagram-1038071743007909",
+   "instagram-2720958398006062",
+   "meta-ig-user-media"
+  ]
+ },
+ "composition": {
+  "aspect_ratio": "9:16",
+  "ratio_terms": [
+   9,
+   16
+  ],
+  "orientation": "portrait",
+  "destination_aspect_ratio": "9:16",
+  "canvas_policy": {
+   "preserve_original": true,
+   "allow_canvas_padding": true,
+   "allow_crop": false,
+   "allow_distortion": false,
+   "allow_master_scaling": false
+  },
+  "safe_zones": {
+   "applied": [
+    {
+     "id": "trazo-vertical-9x16-conservative",
+     "context": "organic",
+     "basis": "trazo_recommendation",
+     "source": "trazo-internal",
+     "safe_rect": [
+      0.11,
+      0.14,
+      0.89,
+      0.65
+     ],
+     "note": "TrazoStudio recommendation, NOT an official platform rule. Keep the essential subject and any text inside this rectangle for 9:16 organic video that has no official zone."
+    }
+   ],
+   "effective_safe_rect": [
+    0.11,
+    0.14,
+    0.89,
+    0.65
+   ],
+   "reference_only_ads": [
+    {
+     "id": "meta-ads-vertical-9x16",
+     "context": "ad",
+     "basis": "official",
+     "source": "meta-video-instagram-reels",
+     "safe_rect": [
+      0.06,
+      0.14,
+      0.94,
+      0.65
+     ],
+     "note": "Meta Ads Guide safe zone for 9:16 placements (Reels and Stories ads). ADS ONLY; reference, do not apply to organic posts."
+    }
+   ],
+   "official_organic_zone": false,
+   "rule": "Ad zones are reference only and are never applied to organic posts. A trazo_recommendation is not an official rule."
+  },
+  "margins": "agent decides; 5% outer and 3% separation remain experimental targets of formatos-y-composicion"
+ },
+ "generator": {
+  "requested_dimensions": null,
+  "native_capabilities": "unknown",
+  "note": "Fill after confirming the generator; a prompt does not prove native support."
+ },
+ "generated": {
+  "dimensions": null,
+  "measured": false
+ },
+ "adapted_canvas": {
+  "status": "not_executed",
+  "tool": "scripts/canvas_adapter.py"
+ },
+ "export": {
+  "format": "mp4",
+  "target": {
+   "width": 1080,
+   "height": 1920,
+   "basis": "trazo_preset"
+  },
+  "achievable_now": {
+   "width": 360,
+   "height": 640,
+   "limit": "max side 640 px"
+  },
+  "fps": {
+   "production_now": {
+    "capture_request": 30,
+    "guaranteed": false,
+    "note": "30 fps is requested from captureStream; the delivered rate was not measured"
+   },
+   "production_default": 30,
+   "platform": {
+    "recommended": 30,
+    "supported": {
+     "min": 23,
+     "max": 60
+    },
+    "class": "official_recommended",
+    "source": "instagram-1038071743007909"
+   }
+  },
+  "duration_s": {
+   "production_options": [
+    6,
+    12,
+    20
+   ],
+   "production_default": 12,
+   "platform": {
+    "min": 3,
+    "max": 1200,
+    "class": "official_supported",
+    "source": "instagram-2720958398006062"
+   }
+  },
+  "exporter_status": "implemented"
+ },
+ "constraints": [
+  "Accepted aspect ratio 1.91:1 to 9:16 (help.instagram.com/1038071743007909)",
+  "No organic safe zone is published; the 14/35/6 % figures belong to ads",
+  "Cover photo recommended 420x654 px (1:1.55); a non-9:16 cover is cropped"
+ ],
+ "environment": {
+  "exporter_capabilities_source": "Static inspection of studio/static/animation-export.js, studio/animation.py, studio/app.py and studio/static/index.html at repository commit 0864536, plus one real MP4 export on 2026-12-01",
+  "exporter_capabilities_verified_on": "2026-12-01"
+ },
+ "compliance": {
+  "status": "partial",
+  "checks": [
+   {
+    "id": "export_resolution",
+    "status": "partial",
+    "detail": "target 1080x1920 exceeds the current exporter; achievable 360x640"
+   },
+   {
+    "id": "catalog_verification",
+    "status": "unverified",
+    "detail": "preset is partially_verified; see the class of each field"
+   }
+  ]
+ }
+}

@@ -1,0 +1,1147 @@
+[
+ {
+  "id_sugerido": "pinterest_pin_imagen_2x3",
+  "plataforma": "Pinterest",
+  "emplazamiento": "Pin estándar (orgánico; las mismas reglas figuran en la ficha de anuncios)",
+  "tipo_contenido": "imagen",
+  "relacion_aspecto": "2:3",
+  "orientacion": "vertical",
+  "resolucion_recomendada": [
+   1000,
+   1500
+  ],
+  "resoluciones_alternativas": [],
+  "min_dims": null,
+  "max_dims": null,
+  "formatos_archivo": [
+   "BMP",
+   "JPEG",
+   "PNG",
+   "TIFF",
+   "WEBP"
+  ],
+  "duracion_max_s": null,
+  "fps": null,
+  "peso_max": "Web: 20 MB. App Android/iOS: 1 GB recomendado (Pin orgánico). Anuncio de imagen estándar: escritorio 20 MB, in-app 32 MB.",
+  "zonas_seguras": {
+   "contexto": "Pin orgánico (ficha 'Review Pin specs'). La fuente no declara el lienzo base; para Pins a pantalla completa se cita 1080x1920.",
+   "top_px": 270,
+   "left_px": 65,
+   "right_px": 195,
+   "bottom_px": 790
+  },
+  "restricciones": [
+   "Pinterest convierte todo lo subido a JPEG RGB de 8 bits; recomienda PNG sRGB para evitar pérdida de calidad.",
+   "No admite perfiles de color personalizados.",
+   "Pins más altos que 2:3 pueden recortarse en el feed.",
+   "Pinterest aplica una capa tenue (negro 4 % o blanco 10 %) a fondos casi blancos o casi negros en el feed."
+  ],
+  "datos": [
+   {
+    "campo": "relacion_aspecto/resolucion_recomendada",
+    "valor": "2:3, 1000x1500 px",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://help.pinterest.com/en/business/article/pinterest-product-specs",
+    "cita": "We recommend using a 2:3 aspect ratio, or 1000 x 1500 pixels.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "recorte por relación mayor que 2:3",
+    "valor": "puede cortarse en el feed",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://help.pinterest.com/en/business/article/pinterest-product-specs",
+    "cita": "Pins with an aspect ratio greater than 2:3 might get cut off in people's feeds.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "formatos_archivo (Pin orgánico)",
+    "valor": "BMP, JPEG, PNG, TIFF, WEBP",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://help.pinterest.com/en/article/review-pin-specs",
+    "cita": "BMP, .JPEG, .PNG, .TIFF, .WEBP",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "formatos_archivo (anuncio de imagen estándar)",
+    "valor": ".PNG o .JPEG",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://help.pinterest.com/en/business/article/pinterest-product-specs",
+    "cita": ".PNG or .JPEG",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "peso_max (Pin orgánico)",
+    "valor": "Web 20 MB máx.; Android/iOS 1 GB recomendado",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://help.pinterest.com/en/article/review-pin-specs",
+    "cita": "Web: 20 MB maximum. Android and iOS: 1 GB recommended",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "peso_max (anuncio de imagen estándar)",
+    "valor": "Escritorio 20 MB, in-app 32 MB",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://help.pinterest.com/en/business/article/pinterest-product-specs",
+    "cita": "Desktop 20 MB, In-app 32 MB",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "conversión a JPEG 8-bit RGB",
+    "valor": "todas las imágenes se convierten",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://help.pinterest.com/en/business/article/pinterest-product-specs",
+    "cita": "All uploaded images are converted to standard 8-bit RGB JPEGs before being turned into Pins and ads.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "perfil de color",
+    "valor": "no se admiten perfiles personalizados; usar PNG sRGB",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://help.pinterest.com/en/business/article/pinterest-product-specs",
+    "cita": "Custom color profiles are not supported on Pinterest",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "capa en fondos blanco/negro",
+    "valor": "negro #000 al 4 % (modo claro, fondo casi blanco); blanco #FFF al 10 % (modo oscuro, fondo casi negro)",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://help.pinterest.com/en/article/review-pin-specs",
+    "cita": "A faint black layer (#000000 at 4% opacity) is automatically applied on top of creative.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "zonas_seguras (Pin orgánico)",
+    "valor": "top 270, left 65, right 195, bottom 790 px",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://help.pinterest.com/en/article/review-pin-specs",
+    "cita": "Top: 270 px Left: 65 px Right: 195 px Bottom: 790 px",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "min_dims / max_dims",
+    "valor": "NO_VERIFICADO",
+    "clase": "NO_VERIFICADO",
+    "url": "https://help.pinterest.com/en/article/review-pin-specs",
+    "cita": "(sin cita: no hay dimensiones mínimas ni máximas publicadas en las páginas consultadas)",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "pinterest_pin_video_vertical",
+  "plataforma": "Pinterest",
+  "emplazamiento": "Pin de video (orgánico)",
+  "tipo_contenido": "video",
+  "relacion_aspecto": "9:16",
+  "orientacion": "vertical",
+  "resolucion_recomendada": [
+   1080,
+   1920
+  ],
+  "resoluciones_alternativas": [
+   "Relaciones alternativas citadas: 1:2, 2:3, 3:4, 4:5, 1:1 (sin píxeles oficiales)"
+  ],
+  "min_dims": null,
+  "max_dims": null,
+  "formatos_archivo": [
+   "MP4",
+   "M4V (web)",
+   "MP4/MOV/M4V (Android e iOS)"
+  ],
+  "duracion_max_s": 300,
+  "fps": null,
+  "peso_max": "NO_VERIFICADO para Pin de video orgánico. Los anuncios de video estándar indican hasta 2 GB.",
+  "zonas_seguras": {
+   "contexto": "Pin de video orgánico, pantalla completa (ficha 'Review Pin specs')",
+   "top_px": 270,
+   "left_px": 65,
+   "right_px": 195,
+   "bottom_px": 790
+  },
+  "restricciones": [
+   "Duración mínima 4 s.",
+   "Codificación H.264 o H.265.",
+   "Los videos no reciben la capa tenue de fondo blanco o negro."
+  ],
+  "datos": [
+   {
+    "campo": "relacion/resolucion",
+    "valor": "9:16 o 1080x1920 para pantalla completa; otras opciones 1:2, 2:3, 3:4, 4:5, 1:1",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://help.pinterest.com/en/article/review-pin-specs",
+    "cita": "we recommend using a 9:16 ratio or 1080x1920 pixel size. Other options include: 1:2, 2:3, 3:4, 4:5, or 1:1.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "duracion",
+    "valor": "mín. 4 s, máx. 5 min (300 s)",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://help.pinterest.com/en/article/review-pin-specs",
+    "cita": "Minimum 4 seconds, maximum 5 minutes",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "formatos_archivo",
+    "valor": "Web: .MP4, .M4V. Android/iOS: .MP4, .MOV, .M4V",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://help.pinterest.com/en/article/review-pin-specs",
+    "cita": "Web: .MP4, .M4V Android and iOS: .MP4, .MOV, .M4V",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "codec",
+    "valor": "H.264 o H.265",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://help.pinterest.com/en/article/review-pin-specs",
+    "cita": "H.264 or H.265",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "zonas_seguras",
+    "valor": "top 270, left 65, right 195, bottom 790 px",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://help.pinterest.com/en/article/review-pin-specs",
+    "cita": "Put text and other elements within the dimensions below so users can easily see on any device when viewing.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "anuncio de video estándar: peso, duración, ratio",
+    "valor": "hasta 2 GB; 4 s a 15 min; ancho:alto entre 1:2 y 1.91:1; se recomienda 1:1, 2:3, 4:5 o 9:16. Es un anuncio, no un Pin orgánico.",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://help.pinterest.com/en/business/article/pinterest-product-specs",
+    "cita": "Shorter than 1:2 (width:height), taller than 1.91:1. We recommend making your videos square (1:1) or vertical (2:3, 4:5, or 9:16).",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "peso_max (anuncio de video estándar)",
+    "valor": "Hasta 2 GB",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://help.pinterest.com/en/business/article/pinterest-product-specs",
+    "cita": "Up to 2GB",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "fps; resolución mínima/máxima; peso del Pin orgánico",
+    "valor": "NO_VERIFICADO",
+    "clase": "NO_VERIFICADO",
+    "url": "https://help.pinterest.com/en/article/review-pin-specs",
+    "cita": "(sin cita: no publicado en review-pin-specs ni en pinterest-product-specs)",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "pinterest_idea_ad_9x16",
+  "plataforma": "Pinterest",
+  "emplazamiento": "ANUNCIO. Idea ads (vigente). Idea Pins como formato propio se fusionó con los Pins estándar.",
+  "tipo_contenido": "imagen/video multi-página",
+  "relacion_aspecto": "9:16",
+  "orientacion": "vertical",
+  "resolucion_recomendada": [
+   1080,
+   1920
+  ],
+  "resoluciones_alternativas": [],
+  "min_dims": null,
+  "max_dims": null,
+  "formatos_archivo": [
+   "BMP",
+   "JPEG",
+   "PNG",
+   "TIFF",
+   "WEBP",
+   "MP4/M4V/MOV (solo iOS y Android)"
+  ],
+  "duracion_max_s": 300,
+  "fps": null,
+  "peso_max": "Android/iOS 2 GB; Web 100 MB",
+  "zonas_seguras": {
+   "contexto": "Idea ads a pantalla completa (anuncio)",
+   "top_px": 270,
+   "left_px": 65,
+   "right_px": 195,
+   "bottom_px": 440
+  },
+  "restricciones": [
+   "Título máx. 100 caracteres; texto en página máx. 250 caracteres.",
+   "Códec H.264 o H.265."
+  ],
+  "datos": [
+   {
+    "campo": "resolucion/ratio",
+    "valor": "1080x1920 (9:16); sin restricciones de ratio",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://help.pinterest.com/en/business/article/pinterest-product-specs",
+    "cita": "we recommend using 1080x1920 pixel size (9:16 ratio)",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "duracion_max_s",
+    "valor": "300 s (5 min)",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://help.pinterest.com/en/business/article/pinterest-product-specs",
+    "cita": "The maximum duration is 5 minutes.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "peso_max",
+    "valor": "Android/iOS 2 GB; Web 100 MB",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://help.pinterest.com/en/business/article/pinterest-product-specs",
+    "cita": "Android and iOS: 2GB max Web: 100MB max",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "zonas_seguras",
+    "valor": "top 270, left 65, right 195, bottom 440 px",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://help.pinterest.com/en/business/article/pinterest-product-specs",
+    "cita": "Top: 270 px Left: 65 px Right: 195 px Bottom: 440 px",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "vigencia de Idea Pins como formato propio",
+    "valor": "Idea Pins pasaron a ser Pins estándar (comunicado de 2023). Pinterest Business Community se obtuvo solo por snippet de buscador; no se abrió la página.",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://community.pinterest.biz/t/pin-creation-announcement-and-faq/1847",
+    "cita": "Idea Pins are now Pins: we’re bringing the best of our new formats to all Pins.",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "pinterest_collection_hero",
+  "plataforma": "Pinterest",
+  "emplazamiento": "Collections (hero 1:1 o 2:3). La ficha dice que pueden usarse en campañas de pago o generar impresiones orgánicas.",
+  "tipo_contenido": "imagen hero + secundarias",
+  "relacion_aspecto": "1:1 o 2:3",
+  "orientacion": "cuadrada o vertical",
+  "resolucion_recomendada": null,
+  "resoluciones_alternativas": [],
+  "min_dims": null,
+  "max_dims": null,
+  "formatos_archivo": [
+   "PNG",
+   "JPEG",
+   "video hero: MP4/MOV/M4V"
+  ],
+  "duracion_max_s": 900,
+  "fps": null,
+  "peso_max": "Imágenes 10 MB; video hero hasta 2 GB",
+  "zonas_seguras": null,
+  "restricciones": [
+   "1 hero obligatorio.",
+   "Mínimo 3 secundarias recomendadas; máximo 24.",
+   "Las secundarias deben compartir ratio (1:1 o 2:3); se recomienda 1:1.",
+   "Si la imagen no es 1:1, el recorte se hace desde el centro."
+  ],
+  "datos": [
+   {
+    "campo": "ratio hero",
+    "valor": "1:1 o 2:3",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://help.pinterest.com/en/business/article/pinterest-product-specs",
+    "cita": "The hero creative must have either a 1:1 or 2:3 aspect ratio",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "peso imágenes",
+    "valor": "10 MB",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://help.pinterest.com/en/business/article/pinterest-product-specs",
+    "cita": "10MB",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "video hero",
+    "valor": "4 s a 15 min; ≤2 GB; H.264/H.265",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://help.pinterest.com/en/business/article/pinterest-product-specs",
+    "cita": "Minimum 4 seconds, maximum 15 minutes",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "resolución",
+    "valor": "NO_VERIFICADO",
+    "clase": "NO_VERIFICADO",
+    "url": "https://help.pinterest.com/en/business/article/pinterest-product-specs",
+    "cita": "(sin cita: no publica píxeles para collections)",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "pinterest_board_cover",
+  "plataforma": "Pinterest",
+  "emplazamiento": "Portada de tablero",
+  "tipo_contenido": "imagen",
+  "relacion_aspecto": null,
+  "orientacion": null,
+  "resolucion_recomendada": null,
+  "resoluciones_alternativas": [],
+  "min_dims": null,
+  "max_dims": null,
+  "formatos_archivo": null,
+  "duracion_max_s": null,
+  "fps": null,
+  "peso_max": null,
+  "zonas_seguras": null,
+  "restricciones": [
+   "NO_VERIFICADO: la ayuda oficial describe cómo cambiar la portada y la imagen de cabecera, pero no publica dimensiones, ratio ni peso."
+  ],
+  "datos": [
+   {
+    "campo": "especificaciones de portada",
+    "valor": "NO_VERIFICADO",
+    "clase": "NO_VERIFICADO",
+    "url": "https://help.pinterest.com/en/article/edit-a-board",
+    "cita": "Board cover: The largest image when viewing the board from your profile.",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "reddit_post_imagen_video_organico",
+  "plataforma": "Reddit",
+  "emplazamiento": "Publicación orgánica (imagen, galería, video)",
+  "tipo_contenido": "imagen/video",
+  "relacion_aspecto": null,
+  "orientacion": null,
+  "resolucion_recomendada": null,
+  "resoluciones_alternativas": [],
+  "min_dims": null,
+  "max_dims": null,
+  "formatos_archivo": null,
+  "duracion_max_s": null,
+  "fps": null,
+  "peso_max": null,
+  "zonas_seguras": null,
+  "restricciones": [
+   "NO_VERIFICADO: support.reddithelp.com devolvió 403 en todos los intentos de fetch. Solo se localizaron blogs de terceros, que no se usan como oficiales."
+  ],
+  "datos": [
+   {
+    "campo": "formatos, peso, duración y resolución de posts orgánicos",
+    "valor": "NO_VERIFICADO",
+    "clase": "NO_VERIFICADO",
+    "url": "https://support.reddithelp.com/hc/en-us/articles/360060422572-How-do-I-post-and-comment-on-Reddit",
+    "cita": "(página inaccesible: HTTP 403; el snippet del buscador no incluía límites)",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "video en COMENTARIOS (no es un post). Dato oficial parcial, solo por snippet de buscador.",
+    "valor": "mín. 2 s; hasta 3 min; <1 GB (recomendado <300 MB); mín. 50x50 px",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://support.reddithelp.com/hc/en-us/articles/48109333836692-How-do-I-add-video-in-comments",
+    "cita": "Select or record a video from your device, with a max length of 3 minutes. File size must be less than 1 GB",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "reddit_anuncio_imagen",
+  "plataforma": "Reddit",
+  "emplazamiento": "ANUNCIO. Reddit Ads, imagen (no es post orgánico)",
+  "tipo_contenido": "imagen",
+  "relacion_aspecto": "1:1, 4:5, 4:3 o 16:9",
+  "orientacion": "cuadrada, vertical u horizontal según ratio",
+  "resolucion_recomendada": [
+   1080,
+   1350
+  ],
+  "resoluciones_alternativas": [
+   "1:1 → 1080x1080",
+   "4:3 → 1440x1080",
+   "16:9 → 1920x1080"
+  ],
+  "min_dims": null,
+  "max_dims": null,
+  "formatos_archivo": [
+   "JPG",
+   "PNG",
+   "GIF (se convierte en imagen estática)"
+  ],
+  "duracion_max_s": null,
+  "fps": null,
+  "peso_max": "3 MB",
+  "zonas_seguras": null,
+  "restricciones": [
+   "Miniatura para conversation placement: 400x300 px, JPEG o PNG, <500 KB.",
+   "Titular máx. 300 caracteres (conviene <100); URL de destino máx. 268 caracteres."
+  ],
+  "datos": [
+   {
+    "campo": "ratios y resoluciones",
+    "valor": "1:1, 4:5, 4:3, 16:9; 1080x1080, 1080x1350, 1440x1080, 1920x1080",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://www.business.reddit.com/learning-hub/articles/reddit-image-ad-specs",
+    "cita": "4:5 → 1080 × 1350",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "formatos",
+    "valor": "JPG, PNG, GIF (mostrado estático)",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://www.business.reddit.com/learning-hub/articles/reddit-image-ad-specs",
+    "cita": "JPG, PNG, GIF (*Note: GIFs will be converted to still images*)",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "peso_max",
+    "valor": "3 MB",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://www.business.reddit.com/learning-hub/articles/reddit-image-ad-specs",
+    "cita": "Your ad’s image file can be up to 3 MB.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "miniatura",
+    "valor": "400x300 px, <500 KB",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://www.business.reddit.com/learning-hub/articles/reddit-image-ad-specs",
+    "cita": "400 × 300 px (aka 4:3 ratio) - Under 500 KB",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "reddit_anuncio_video",
+  "plataforma": "Reddit",
+  "emplazamiento": "ANUNCIO. Reddit Ads, video (no es post orgánico)",
+  "tipo_contenido": "video",
+  "relacion_aspecto": "varios; 16:9 y 4:3 confirmados en la ficha oficial",
+  "orientacion": "horizontal confirmada; vertical/cuadrado no confirmados en la fuente",
+  "resolucion_recomendada": [
+   1920,
+   1080
+  ],
+  "resoluciones_alternativas": [
+   "4:3 → 1440x1080"
+  ],
+  "min_dims": null,
+  "max_dims": null,
+  "formatos_archivo": [
+   "MP4",
+   "MOV (ProRes no admitido)"
+  ],
+  "duracion_max_s": 900,
+  "fps": 30,
+  "peso_max": "1 GB",
+  "zonas_seguras": null,
+  "restricciones": [
+   "Duración 2 s a 15 min; recomendado 5–30 s.",
+   "Cualquier ratio es posible, pero puede provocar letterboxing.",
+   "Evidencia obtenida solo por snippet de buscador: la página business.reddithelp.com devuelve contenido vacío o 'Loading' al hacer fetch."
+  ],
+  "datos": [
+   {
+    "campo": "formatos/peso/fps/duración",
+    "valor": "MP4 o MOV (sin ProRes); 1 GB; máx. 30 FPS; 2 s–15 min",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://business.reddithelp.com/articles/Knowledge/video-ad-specifications",
+    "cita": "MP4 or MOV (ProRes not supported)Maximum file size1 GBMaximum frame rate30 FPS",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "duración",
+    "valor": "2 s a 15 min; recomendado 5–30 s",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://business.reddithelp.com/articles/Knowledge/video-ad-specifications",
+    "cita": "Length 2 seconds to 15 minutes Recommended: 5–30 seconds",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "resoluciones",
+    "valor": "Landscape 4:3 1440x1080; Landscape 16:9 1920x1080. Los 1:1, 3:4 y 4:5 de blogs de terceros no se pudieron confirmar.",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://business.reddithelp.com/s/article/video-ad-specifications",
+    "cita": "Landscape 4:3 | 1440 x 1080 px Landscape 16:9 | 1920 x 1080 px",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "x_post_imagen",
+  "plataforma": "X (Twitter)",
+  "emplazamiento": "Post con imagen",
+  "tipo_contenido": "imagen",
+  "relacion_aspecto": "NO_VERIFICADO (oficial)",
+  "orientacion": null,
+  "resolucion_recomendada": null,
+  "resoluciones_alternativas": [],
+  "min_dims": null,
+  "max_dims": null,
+  "formatos_archivo": [
+   "JPG",
+   "PNG",
+   "GIF",
+   "WEBP"
+  ],
+  "duracion_max_s": null,
+  "fps": null,
+  "peso_max": "5 MB",
+  "zonas_seguras": null,
+  "restricciones": [
+   "Hasta 4 fotos, 1 GIF animado o 1 video por Post.",
+   "Los límites de subida y de creación de Post se aplican por separado.",
+   "Regla de ratio 2:1 a 3:4 'se muestra completa' atribuida a help.x.com solo por blogs de terceros. help.x.com devolvió 403; es NO_VERIFICADO."
+  ],
+  "datos": [
+   {
+    "campo": "formatos",
+    "valor": "JPG, PNG, GIF, WEBP",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://docs.x.com/x-api/media/quickstart/best-practices.md",
+    "cita": "Supported image media types: JPG, PNG, GIF, WEBP",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "peso_max",
+    "valor": "5 MB (cuentas default y Premium)",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://docs.x.com/x-api/media/quickstart/best-practices.md",
+    "cita": "Image size: <= 5 MB",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "máximo por Post",
+    "valor": "4 fotos / 1 GIF / 1 video",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://docs.x.com/x-api/media/quickstart/best-practices.md",
+    "cita": "You may attach up to 4 photos, 1 animated GIF or 1 video in a Post.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "relacion_aspecto recomendada / px recomendados",
+    "valor": "NO_VERIFICADO",
+    "clase": "NO_VERIFICADO",
+    "url": "https://help.x.com/en/using-x/x-videos",
+    "cita": "(página inaccesible: HTTP 403 en help.x.com; docs.x.com no publica px para imágenes)",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "x_post_video",
+  "plataforma": "X (Twitter)",
+  "emplazamiento": "Post con video (media_category tweet_video; amplify_video para anuncios)",
+  "tipo_contenido": "video",
+  "relacion_aspecto": "16:9 (horizontal o vertical) o 1:1 recomendados; admitido entre 1:3 y 3:1",
+  "orientacion": "horizontal, vertical o cuadrado",
+  "resolucion_recomendada": [
+   1280,
+   720
+  ],
+  "resoluciones_alternativas": [
+   "720x1280 (vertical)",
+   "720x720 (cuadrado)",
+   "Premium: 1080p"
+  ],
+  "min_dims": [
+   32,
+   32
+  ],
+  "max_dims": [
+   1280,
+   1024
+  ],
+  "formatos_archivo": [
+   "MP4/H.264 (los contenedores no se enumeran en la fuente; el tipo MIME de la guía es video/mp4)"
+  ],
+  "duracion_max_s": 1200,
+  "fps": 60,
+  "peso_max": "Cuenta default 8 GB; Premium/verificada 16 GB",
+  "zonas_seguras": null,
+  "restricciones": [
+   "Duración mín. 0.5 s. Máx.: cuenta default 20 min (1200 s); Premium/verificada 125 min (7500 s).",
+   "Vídeo en DM: 0.5–140 s y 512 MB (default); 10 min y 1 GB (Premium).",
+   "Códec recomendado H264 High Profile; audio AAC LC (HE-AAC no admitido), mono o estéreo.",
+   "Solo YUV 4:2:0; pixel aspect ratio 1:1; sin open GOP; escaneo progresivo; máx. 60 FPS.",
+   "Bitrate mínimo recomendado: video 5000 kbps; audio 128 kbps.",
+   "Subir por chunked upload. Un media_id válido puede ser rechazado al crear el Post."
+  ],
+  "datos": [
+   {
+    "campo": "duración/peso default",
+    "valor": "0.5 s–20 min, 8 GB",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://docs.x.com/x-api/media/quickstart/best-practices.md",
+    "cita": "Video on a Post | tweet_video, amplify_video | 0.5 seconds–20 minutes | 8 GB",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "duración/peso Premium/verificada",
+    "valor": "0.5 s–125 min, 16 GB",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://docs.x.com/x-api/media/quickstart/best-practices.md",
+    "cita": "Video on a Post | tweet_video, amplify_video | 0.5 seconds–125 minutes | 16 GB",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "codec/fps/resolución recomendados",
+    "valor": "H264 High; 30 o 60 FPS; 1280x720, 720x1280, 720x720; 1080p para suscritos",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://docs.x.com/x-api/media/quickstart/best-practices.md",
+    "cita": "Video Resolution: 1280x720 (landscape), 720x1280 (portrait), 720x720 (square).",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "ratio recomendado",
+    "valor": "16:9 o 1:1",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://docs.x.com/x-api/media/quickstart/best-practices.md",
+    "cita": "Aspect Ratio: 16:9 (landscape or portrait), 1:1 (square)",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "ratio admitido",
+    "valor": "entre 1:3 y 3:1",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://docs.x.com/x-api/media/quickstart/best-practices.md",
+    "cita": "Aspect ratio: must be between 1:3 and 3:1",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "min/max dims",
+    "valor": "32x32 a 1280x1024",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://docs.x.com/x-api/media/quickstart/best-practices.md",
+    "cita": "Dimensions: must be between 32x32 and 1280x1024",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "fps máx.",
+    "valor": "60",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://docs.x.com/x-api/media/quickstart/best-practices.md",
+    "cita": "Frame rate: must be 60 FPS or less",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "pixel format",
+    "valor": "YUV 4:2:0",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://docs.x.com/x-api/media/quickstart/best-practices.md",
+    "cita": "Pixel format: Only YUV 4:2:0 is supported",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "audio",
+    "valor": "AAC LC, mono o estéreo",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://docs.x.com/x-api/media/quickstart/best-practices.md",
+    "cita": "Audio must be AAC with Low Complexity profile. (High-Efficiency AAC is not supported)",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "bitrates mínimos recomendados",
+    "valor": "video 5000 kbps; audio 128 kbps",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://docs.x.com/x-api/media/quickstart/best-practices.md",
+    "cita": "Minimum Video Bitrate: 5,000 kbps",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "x_post_gif_animado",
+  "plataforma": "X (Twitter)",
+  "emplazamiento": "Post con GIF animado (tweet_gif)",
+  "tipo_contenido": "gif",
+  "relacion_aspecto": null,
+  "orientacion": null,
+  "resolucion_recomendada": null,
+  "resoluciones_alternativas": [],
+  "min_dims": null,
+  "max_dims": [
+   1280,
+   1080
+  ],
+  "formatos_archivo": [
+   "GIF"
+  ],
+  "duracion_max_s": null,
+  "fps": null,
+  "peso_max": "15 MB",
+  "zonas_seguras": null,
+  "restricciones": [
+   "Máx. 350 fotogramas.",
+   "Ancho × alto × fotogramas ≤ 300 millones de píxeles.",
+   "El máx. de 1280x1080 se presenta como recomendación para mejorar la tasa de éxito, no como regla estricta.",
+   "Para GIF grandes: chunked upload con media_category=tweet_gif."
+  ],
+  "datos": [
+   {
+    "campo": "peso_max",
+    "valor": "15 MB",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://docs.x.com/x-api/media/quickstart/best-practices.md",
+    "cita": "Animated GIF size: <= 15 MB",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "resolución",
+    "valor": "≤1280x1080",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://docs.x.com/x-api/media/quickstart/best-practices.md",
+    "cita": "Resolution: <= 1280x1080 (width x height)",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "fotogramas y píxeles totales",
+    "valor": "≤350 fotogramas; ≤300 millones de píxeles",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://docs.x.com/x-api/media/quickstart/best-practices.md",
+    "cita": "Number of frames: <= 350",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "x_cabecera_perfil",
+  "plataforma": "X (Twitter)",
+  "emplazamiento": "Foto de cabecera (header) y foto de perfil",
+  "tipo_contenido": "imagen",
+  "relacion_aspecto": "NO_VERIFICADO",
+  "orientacion": null,
+  "resolucion_recomendada": null,
+  "resoluciones_alternativas": [],
+  "min_dims": null,
+  "max_dims": null,
+  "formatos_archivo": null,
+  "duracion_max_s": null,
+  "fps": null,
+  "peso_max": null,
+  "zonas_seguras": null,
+  "restricciones": [
+   "NO_VERIFICADO: help.x.com devuelve 403 y business.x.com devuelve 403.",
+   "Cifras citadas por blogs de terceros, como atribuidas a la ayuda de X: perfil 400x400, 2 MB, JPG/GIF/PNG; cabecera 1500x500, recorte de hasta 60 px arriba y abajo. No se verificaron en fuente oficial."
+  ],
+  "datos": [
+   {
+    "campo": "perfil y cabecera",
+    "valor": "NO_VERIFICADO",
+    "clase": "NO_VERIFICADO",
+    "url": "https://help.x.com/en/using-x/x-videos",
+    "cita": "(sin cita: HTTP 403; docs.x.com solo cubre media de Posts/DM)",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "whatsapp_status_imagen_video",
+  "plataforma": "WhatsApp",
+  "emplazamiento": "Estado (Status)",
+  "tipo_contenido": "imagen/video",
+  "relacion_aspecto": "NO_VERIFICADO",
+  "orientacion": null,
+  "resolucion_recomendada": null,
+  "resoluciones_alternativas": [],
+  "min_dims": null,
+  "max_dims": null,
+  "formatos_archivo": null,
+  "duracion_max_s": null,
+  "fps": null,
+  "peso_max": null,
+  "zonas_seguras": null,
+  "restricciones": [
+   "NO_VERIFICADO: las páginas de faq.whatsapp.com se redirigen a error o devuelven error genérico.",
+   "Las duraciones de 60 y 90 s que dan blogs de terceros no coinciden entre sí. No se usan como oficiales."
+  ],
+  "datos": [
+   {
+    "campo": "duración, formatos, peso, ratio, resolución de Status",
+    "valor": "NO_VERIFICADO",
+    "clase": "NO_VERIFICADO",
+    "url": "https://faq.whatsapp.com/",
+    "cita": "(sin cita: faq.whatsapp.com/general/chats/about-status redirigió a faq.whatsapp.com/error; el ID 1301106540630543 también falló)",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "powerpoint_16x9_widescreen",
+  "plataforma": "Microsoft PowerPoint",
+  "emplazamiento": "Diapositiva Widescreen 16:9 (predeterminada)",
+  "tipo_contenido": "diapositiva",
+  "relacion_aspecto": "16:9",
+  "orientacion": "horizontal",
+  "resolucion_recomendada": null,
+  "resoluciones_alternativas": [
+   "On-screen Show (16:9): 10 x 5.625 in (25.4 x 14.288 cm)"
+  ],
+  "min_dims": null,
+  "max_dims": null,
+  "formatos_archivo": null,
+  "duracion_max_s": null,
+  "fps": null,
+  "peso_max": null,
+  "zonas_seguras": null,
+  "restricciones": [
+   "Widescreen 13.333 x 7.5 in (33.867 x 19.05 cm). Predeterminado en presentaciones nuevas.",
+   "No hay píxeles oficiales para Widescreen. Para tamaño personalizado, la tabla de la página da mín. 1 in / 2.54 cm / 120 px y máx. 56 in / 142.24 cm / 720 px; la relación pulgadas-px de esa tabla parece inconsistente."
+  ],
+  "datos": [
+   {
+    "campo": "dimensiones Widescreen",
+    "valor": "13.333 in x 7.5 in = 33.867 x 19.05 cm",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://support.microsoft.com/en-gb/powerpoint/change-the-size-of-your-powerpoint-slides",
+    "cita": "Widescreen | 13.333 in / 33.867 cm | 7.5 in / 19.05 cm",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "dimensiones On-screen Show 16:9",
+    "valor": "10 in x 5.625 in = 25.4 x 14.288 cm",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://support.microsoft.com/en-gb/powerpoint/change-the-size-of-your-powerpoint-slides",
+    "cita": "On-screen Show (16:9) sets the slide dimensions to 10 in x 5.625 in.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "valor predeterminado",
+    "valor": "16:9",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://support.microsoft.com/en-gb/powerpoint/change-the-size-of-your-powerpoint-slides",
+    "cita": "The 16:9 widescreen setting is the default value for new presentations you create.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "límites personalizados",
+    "valor": "mín. 1 in / 2.54 cm / 120 px; máx. 56 in / 142.24 cm / 720 px",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://support.microsoft.com/en-gb/powerpoint/change-the-size-of-your-powerpoint-slides",
+    "cita": "Minimum: 1 in 2.54 cm 120 px Maximum: 56 in 142.24 cm 720 px",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "powerpoint_4x3_estandar",
+  "plataforma": "Microsoft PowerPoint",
+  "emplazamiento": "Diapositiva Standard / On-screen Show 4:3",
+  "tipo_contenido": "diapositiva",
+  "relacion_aspecto": "4:3",
+  "orientacion": "horizontal",
+  "resolucion_recomendada": null,
+  "resoluciones_alternativas": [],
+  "min_dims": null,
+  "max_dims": null,
+  "formatos_archivo": null,
+  "duracion_max_s": null,
+  "fps": null,
+  "peso_max": null,
+  "zonas_seguras": null,
+  "restricciones": [
+   "10 x 7.5 in (25.4 x 19.05 cm). Sin píxeles oficiales."
+  ],
+  "datos": [
+   {
+    "campo": "dimensiones 4:3",
+    "valor": "10 in x 7.5 in = 25.4 x 19.05 cm",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://support.microsoft.com/en-gb/powerpoint/change-the-size-of-your-powerpoint-slides",
+    "cita": "On-screen Show (4:3) | 10 in / 25.4 cm | 7.5 in / 19.05 cm",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "etiqueta en menú",
+    "valor": "Standard (4:3)",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://support.microsoft.com/en-gb/powerpoint/change-the-size-of-your-powerpoint-slides",
+    "cita": "select either Standard (4:3) or Widescreen (16:9).",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "google_slides_16x9_y_4x3",
+  "plataforma": "Google Slides",
+  "emplazamiento": "Diapositiva Widescreen 16:9 y Standard 4:3",
+  "tipo_contenido": "diapositiva",
+  "relacion_aspecto": "16:9 y 4:3 (también 16:10 y Custom)",
+  "orientacion": "horizontal",
+  "resolucion_recomendada": null,
+  "resoluciones_alternativas": [],
+  "min_dims": null,
+  "max_dims": null,
+  "formatos_archivo": null,
+  "duracion_max_s": null,
+  "fps": null,
+  "peso_max": null,
+  "zonas_seguras": null,
+  "restricciones": [
+   "La página oficial de Google lista las opciones, pero no muestra pulgadas ni píxeles de los presets.",
+   "Blogs de terceros dan 10 x 5.625 in (16:9) y 10 x 7.5 in (4:3). Los ejemplos de la Slides API en repositorios de GitHub de terceros dan 9144000 x 5143500 EMU. Ninguno es oficial."
+  ],
+  "datos": [
+   {
+    "campo": "presets disponibles",
+    "valor": "Standard (4:3), Widescreen (16:9), Widescreen (16:10), Custom (in, cm, pt, px)",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://support.google.com/docs/answer/3447672?hl=en",
+    "cita": "Standard (4:3) Widescreen (16:9) Widescreen (16:10) Custom: Below \"Custom,\" enter a size and pick a unit of measurement",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "dimensiones de presets",
+    "valor": "NO_VERIFICADO",
+    "clase": "NO_VERIFICADO",
+    "url": "https://support.google.com/docs/answer/3447672?hl=en",
+    "cita": "(sin cita: la página no muestra pulgadas ni píxeles de los presets; developers.google.com/workspace/slides/api/guides/presentations tampoco)",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "estandar_gif89a",
+  "plataforma": "Estándar (GIF)",
+  "emplazamiento": "GIF89a, formato de archivo",
+  "tipo_contenido": "gif",
+  "relacion_aspecto": null,
+  "orientacion": null,
+  "resolucion_recomendada": null,
+  "resoluciones_alternativas": [],
+  "min_dims": null,
+  "max_dims": [
+   65535,
+   65535
+  ],
+  "formatos_archivo": [
+   "GIF"
+  ],
+  "duracion_max_s": null,
+  "fps": null,
+  "peso_max": null,
+  "zonas_seguras": null,
+  "restricciones": [
+   "El 65535 y el 256 se derivan del tamaño de los campos y de la fórmula; el texto de la especificación no incluye esos números literales.",
+   "Color Table: 3 x 2^(N+1) bytes, con N de 3 bits (0–7), es decir, máx. 256 colores por tabla (global o local)."
+  ],
+  "datos": [
+   {
+    "campo": "ancho/alto lógicos",
+    "valor": "campo sin signo de 2 bytes → máx. 65535 px (derivado)",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://www.w3.org/Graphics/GIF/spec-gif89a.txt",
+    "cita": "Logical Screen Width Unsigned … Logical Screen Height Unsigned",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "tamaño de imagen por fotograma",
+    "valor": "Image Width / Image Height: campos sin signo de 2 bytes",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://www.w3.org/Graphics/GIF/spec-gif89a.txt",
+    "cita": "Image Width - Width of the image in pixels.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "colores por tabla",
+    "valor": "256 máx. (derivado: 3 bits de tamaño → 2^(7+1))",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://www.w3.org/Graphics/GIF/spec-gif89a.txt",
+    "cita": "To determine that actual size of the color table, raise 2 to [the value of the field + 1].",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "tamaño en bytes de la Global Color Table",
+    "valor": "3 x 2^(Size+1)",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://www.w3.org/Graphics/GIF/spec-gif89a.txt",
+    "cita": "3 x 2^(Size of Global Color Table+1).",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "estandar_mp4_h264_dimensiones_pares",
+  "plataforma": "Estándar (MP4/H.264)",
+  "emplazamiento": "H.264 con yuv420p (4:2:0)",
+  "tipo_contenido": "video",
+  "relacion_aspecto": null,
+  "orientacion": null,
+  "resolucion_recomendada": null,
+  "resoluciones_alternativas": [],
+  "min_dims": null,
+  "max_dims": null,
+  "formatos_archivo": [
+   "MP4",
+   "H.264/AVC"
+  ],
+  "duracion_max_s": null,
+  "fps": null,
+  "peso_max": null,
+  "zonas_seguras": null,
+  "restricciones": [
+   "Ancho y alto pares con yuv420p. Con ffmpeg use scale=-2:H para mantener la relación y obtener un valor par.",
+   "No se consultó la especificación ITU-T H.264 ni ISO/IEC 14496-10. La fuente es el código de x264 y la documentación de ffmpeg."
+  ],
+  "datos": [
+   {
+    "campo": "comprobación de ancho/alto en x264",
+    "valor": "el codificador rechaza ancho o alto no divisibles por 2 en 4:2:0 (w_mod/h_mod). Encoder.c, líneas 516-532, del espejo GitHub de x264.",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://github.com/mirror/x264/blob/master/encoder/encoder.c",
+    "cita": "width not divisible by %d (%dx%d)",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "ffmpeg: scale con -n",
+    "valor": "scale=-2:H da un valor divisible por 2",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://ffmpeg.org/ffmpeg-filters.html",
+    "cita": "make sure that the calculated dimension is divisible by n and adjust the value if necessary.",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "estandar_svg_png_w3c",
+  "plataforma": "Estándares W3C (SVG, PNG)",
+  "emplazamiento": "Referencia normativa",
+  "tipo_contenido": "vector/raster",
+  "relacion_aspecto": null,
+  "orientacion": null,
+  "resolucion_recomendada": null,
+  "resoluciones_alternativas": [],
+  "min_dims": null,
+  "max_dims": null,
+  "formatos_archivo": [
+   "SVG",
+   "PNG"
+  ],
+  "duracion_max_s": null,
+  "fps": null,
+  "peso_max": null,
+  "zonas_seguras": null,
+  "restricciones": [
+   "SVG 2 está como Candidate Recommendation Snapshot, no como Recommendation."
+  ],
+  "datos": [
+   {
+    "campo": "PNG",
+    "valor": "Portable Network Graphics (PNG) Specification (Third Edition), W3C Recommendation 24 June 2025",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://www.w3.org/TR/png-3/",
+    "cita": "W3C Recommendation 24 June 2025",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "SVG 1.1",
+    "valor": "Scalable Vector Graphics (SVG) 1.1 (Second Edition), W3C Recommendation 16 August 2011",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://www.w3.org/TR/SVG11/",
+    "cita": "W3C Recommendation 16 August 2011",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "SVG 2",
+    "valor": "W3C Candidate Recommendation Snapshot 06 October 2026",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://www.w3.org/TR/SVG2/",
+    "cita": "W3C Candidate Recommendation Snapshot 06 October 2026",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ }
+]

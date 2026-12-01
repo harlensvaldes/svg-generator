@@ -1,0 +1,46 @@
+﻿{
+  "request": "Una ilustración de un búho lector con formato personalizado 7:5",
+  "preset_id": "custom",
+  "platform": "generic (sin destino de publicación nombrado)",
+  "aspect_ratio": "7:5 (user_preference; reducida; 1,4:1)",
+  "orientation": "landscape",
+  "working_canvas": {
+    "request_to_generator": "1400x1000 px (7:5, k=200) si el generador confirma ese tamaño/modo nativo",
+    "why": "W*q=H*p se cumple (1400*5=1000*7). 1400x1000 es un ejemplo aritmético, no una resolución obligatoria ni capacidad confirmada; la petición solo fija proporción.",
+    "generator_native_capabilities": "unknown (sin fuente; un prompt que pide 7:5 no demuestra soporte nativo)",
+    "fallback": "Si 7:5 no es nativo: pedir 4:3 horizontal (p. ej. 1200x900) y ampliar con blanco lateral mediante scripts/canvas_adapter.py a 1260x900 (+60 px de ancho, sin escalar ni recortar). Se elige 4:3 por ser la relación de catálogo más próxima por debajo de 1,4, de modo que solo se añade blanco en los lados.",
+    "margins_target_experimental": {"outer_lr_px": 70, "outer_tb_px": 50, "fraction": 0.05, "separation_px": 30, "separation_fraction": 0.03, "reference_canvas": "1400x1000", "binding": false},
+    "generated_dimensions": "no medido",
+    "adapted_canvas": "not_executed (aún no hay imagen)"
+  },
+  "export_target": {"format": "PNG (suposición: ilustración estática)", "target": null, "note": "Sin destino: no hay resolución de entrega obligatoria"},
+  "achievable_now": "PNG/capas al tamaño del boceto de trabajo y SVG de trazos (independiente de resolución). No existe exportador de PNG a resolución de publicación (future_target). GIF/MP4 posibles pero limitados a 640 px de lado mayor.",
+  "obligations_status": "meets (no hay obligaciones de plataforma)",
+  "environment_status": "meets (exporter_revision 0864536, capacidades verificadas 2026-12-01)",
+  "data_verification_status": "internal (formato personalizado; sin datos de plataforma)",
+  "composition_warnings": [
+    "advisory: un búho sentado es vertical/compacto; en 7:5 horizontal quedará espacio lateral vacío. Extender horizontalmente con el libro abierto, una rama/posadero o una pila de libros.",
+    "info: márgenes 5 %/3 % son objetivos experimentales, no umbrales; márgenes reales no medidos.",
+    "info: sin zonas seguras oficiales ni internas aplicables."
+  ],
+  "assumptions": [
+    "Sin destino de publicación: formato genérico personalizado, sin atribuir plataforma.",
+    "Entrega estática PNG (más SVG de trazos); no se pidió animación.",
+    "Encuadre de cuerpo completo del búho con el libro.",
+    "El resolvedor no extrae '7:5' del texto libre: se pasó como --ratio 7:5 (preferencia explícita del usuario)."
+  ],
+  "conflicts": [],
+  "protected_elements": [
+    {"name": "cabeza y ojos/rostro (incl. plumicornios y gafas si se dibujan)", "why": "foco expresivo de 'lector'; no admite corte"},
+    {"name": "libro completo (páginas abiertas)", "why": "accesorio que define la acción; entra en la envolvente protegida"},
+    {"name": "línea mirada-libro", "why": "acción clave; mantener ambos visibles y sin solaparse con el borde"},
+    {"name": "patas/garras y posadero (si existe)", "why": "cuerpo completo: proteger el extremo inferior"},
+    {"name": "puntas de alas/cola", "why": "extremos laterales en lienzo horizontal"}
+  ],
+  "commands_run": [
+    "python scripts/resolve_format.py resolve \"Una ilustración ... 7:5\" -> unresolved (ratio no extraída; acentos dañados por la consola)",
+    "python scripts/resolve_format.py resolve \"Una ilustracion de un buho lector con formato personalizado 7:5\" --ratio 7:5 --format png -> resolved_custom",
+    "python scripts/resolve_format.py resolve \"...\" --ratio 7:5 -> resolved_custom, export.format null",
+    "python (cálculo de márgenes y relleno 4:3->7:5)"
+  ]
+}

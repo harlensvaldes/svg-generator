@@ -1,0 +1,31 @@
+[
+  {
+    "stage": "before",
+    "returncode": 0,
+    "stderr": "[11976:28824:1201/190429.365:ERROR:chrome\\installer\\util\\google_update_settings_win.cc:546] Failed opening key Software\\Microsoft\\EdgeUpdate\\ClientStateMedium\\{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062} to set usagestats; result: 5\n[11976:28824:1201/190429.366:ERROR:chrome\\installer\\util\\google_update_settings_win.cc:589] Failed opening key Software\\Microsoft\\EdgeUpdate\\ClientStateMedium\\{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062} to set urlstats; result: 5\n[11976:12684:1201/190429.726:ERROR:chrome\\browser\\ui\\edge_window_tab_manager\\api\\wtm_interface_impl.cc:472] Failed to open registry key\n[11976:12684:1201/190430.545:ERROR:chrome\\browser\\task_manager\\providers\\fallback_task_provider.cc:126] Every renderer should have at least one task provided by a primary task provider. If a \"Renderer\" fallback task is shown, it is a bug. If you have repro steps, please file a new bug and tag it as a dependency of crbug.com/40528867.\n[11976:28300:1201/190431.388:ERROR:chrome\\installer\\util\\google_update_settings_win.cc:546] Failed opening key Software\\Microsoft\\EdgeUpdate\\ClientStateMedium\\{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062} to set usagestats; result: 5\n168232 bytes written to file D:\\0.-REPOSITORIOS-DESARROLLO\\trazoStudio\\output\\validation\\TS-DB-DETERMINISTIC-FINALIZATION-001\\P01-01\\before-render.png\n",
+    "profile": "D:\\0.-REPOSITORIOS-DESARROLLO\\trazoStudio\\output\\validation\\TS-DB-DETERMINISTIC-FINALIZATION-001\\profile-131_3lo_",
+    "exists": true
+  },
+  {
+    "stage": "after",
+    "returncode": 0,
+    "stderr": "[17820:26168:1201/190429.363:ERROR:chrome\\installer\\util\\google_update_settings_win.cc:546] Failed opening key Software\\Microsoft\\EdgeUpdate\\ClientStateMedium\\{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062} to set usagestats; result: 5\n[17820:26168:1201/190429.363:ERROR:chrome\\installer\\util\\google_update_settings_win.cc:589] Failed opening key Software\\Microsoft\\EdgeUpdate\\ClientStateMedium\\{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062} to set urlstats; result: 5\n[17820:5024:1201/190429.809:ERROR:chrome\\browser\\ui\\edge_window_tab_manager\\api\\wtm_interface_impl.cc:472] Failed to open registry key\n[17820:5024:1201/190430.627:ERROR:chrome\\browser\\task_manager\\providers\\fallback_task_provider.cc:126] Every renderer should have at least one task provided by a primary task provider. If a \"Renderer\" fallback task is shown, it is a bug. If you have repro steps, please file a new bug and tag it as a dependency of crbug.com/40528867.\n[17820:12668:1201/190431.646:ERROR:chrome\\installer\\util\\google_update_settings_win.cc:546] Failed opening key Software\\Microsoft\\EdgeUpdate\\ClientStateMedium\\{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062} to set usagestats; result: 5\n168321 bytes written to file D:\\0.-REPOSITORIOS-DESARROLLO\\trazoStudio\\output\\validation\\TS-DB-DETERMINISTIC-FINALIZATION-001\\P01-01\\after-render.png\n",
+    "profile": "D:\\0.-REPOSITORIOS-DESARROLLO\\trazoStudio\\output\\validation\\TS-DB-DETERMINISTIC-FINALIZATION-001\\profile-ugtxg0__",
+    "exists": true
+  },
+  {
+    "dimensions": [
+      [
+        1254,
+        1254
+      ],
+      [
+        1254,
+        1254
+      ]
+    ],
+    "different_pixels": 35394,
+    "before_sha256": "48aa74b0c3350ebf9490b39b5872349d4caec305b6cc8a16a9b10555e3a076fd",
+    "after_sha256": "83e1a638351bf184641a3c48b25a1a4b19b646c62689ff2bf7c94129dcbb73cd"
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "request": "Un conejo cocinero para TikTok",
+  "preset_id": "tiktok-video",
+  "platform": "tiktok",
+  "aspect_ratio": "9:16",
+  "orientation": "portrait",
+  "working_canvas": {
+    "requested_to_generator": {"width": 1080, "height": 1920, "ratio": "9:16"},
+    "native_capabilities": "unknown",
+    "rationale": "Same 9:16 ratio as the destination (1080*16 = 1920*9), so the sketch's coordinate system matches the delivery format. The generator's native 9:16 support is unconfirmed; the prompt alone does not prove it. Measure the real output; if the ratio is not exact, pad with white using canvas_adapter.py (no cropping or scaling). The working sketch is not the final resolution.",
+    "compositional_margins_px": {"left_right": 54, "top_bottom": 96, "basis": "experimental 5% (not an approval threshold)"},
+    "generated": {"dimensions": null, "measured": false},
+    "adapted_canvas": "not_executed"
+  },
+  "export_target": {"format": "mp4", "width": 1080, "height": 1920, "basis": "trazo_preset (not a TikTok rule)", "fps_platform_supported": "23-60 (official_supported)", "duration_platform_max_s": 3600},
+  "achievable_now": {"format": "mp4", "width": 360, "height": 640, "limit": "max side 640 px", "fps": "30 requested, not guaranteed", "duration_options_s": [6, 12, 20], "default_s": 12, "content": "strokes on white, no colour, no audio"},
+  "obligations_status": "meets",
+  "environment_status": "partial",
+  "data_verification_status": "partially_verified",
+  "composition_warnings": [],
+  "assumptions": [
+    "Only TikTok was named: assumed organic vertical video (tiktok-video), not a photo post or cover",
+    "MP4 assumed as the delivery file",
+    "Full-body framing of the chef rabbit",
+    "No text overlays requested"
+  ],
+  "conflicts": [],
+  "protected_elements": [
+    {"name": "head_face_toque", "reason": "Recognisability and expression; the chef's hat defines the protected top edge"},
+    {"name": "hands_utensil", "reason": "Key 'cook' action (spoon/pan) that must remain readable"},
+    {"target_zone_px_on_1080x1920": [119, 269, 961, 1248], "basis": "trazo-vertical-9x16-conservative, non-binding; TikTok publishes no organic safe zone and the in-feed ad zone is reference only"},
+    {"not_protected_in_zone": "feet/lower body and ears beyond the zone are allowed (info warning); they still keep the 5% canvas margins"}
+  ],
+  "commands_run": [
+    "python scripts/resolve_format.py --help",
+    "python scripts/resolve_format.py resolve \"Un conejo cocinero para TikTok\"",
+    "python - (read tiktok-* presets and exporter-capabilities.json)",
+    "python scripts/resolve_format.py validate",
+    "python - (geometry: 9:16 check, 5%/3% margins, zone in px)"
+  ]
+}

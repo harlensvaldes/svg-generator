@@ -1,0 +1,25 @@
+{
+  "installed_agent": "1.0.0-rc.2",
+  "skills": {
+    "formatos-boceto": "0.3.0-rc.1",
+    "trazostudio-magenta": "1.0.0-rc.2",
+    "validacion-boceto": "0.1.2-rc.1"
+  },
+  "manifest_files_verified": 39,
+  "protected_inventory_verified": 161,
+  "agent_registered_config": "agents/dibujante-bocetos.toml",
+  "native_role_invocation": "NOT VERIFIED; available collaboration API has no agent_type parameter",
+  "quick_validate": {
+    "formatos-boceto": "Skill is valid!",
+    "trazostudio-magenta": "Skill is valid!",
+    "validacion-boceto": "Skill is valid!"
+  },
+  "tests_exit": 0,
+  "test_summary": [
+    "----------------------------------------------------------------------",
+    "Ran 60 tests in 0.544s",
+    "",
+    "OK (skipped=2)"
+  ],
+  "functional_approval": false
+}

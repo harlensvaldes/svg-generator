@@ -1,0 +1,116 @@
+{
+ "contract_version": "1.0",
+ "resolver_version": "0.2.0-rc.1",
+ "catalog_version": "2026.12.01-rc.1",
+ "request": {
+  "text": "Para una presentación",
+  "explicit": {}
+ },
+ "resolution": {
+  "status": "resolved",
+  "method": "alias_match",
+  "preset_id": "presentation-16x9",
+  "candidates": [
+   "presentation-16x9"
+  ],
+  "notes": [],
+  "conflicts": []
+ },
+ "destination": {
+  "preset": "presentation-16x9",
+  "name": "Presentation 16:9",
+  "platform": "presentations",
+  "placement": "slide-16x9",
+  "content_type": "document",
+  "context": "organic",
+  "verification_status": "partially_verified",
+  "sources": [
+   "microsoft-nt-change-the-size-of-your-powerpoint-slides"
+  ]
+ },
+ "composition": {
+  "aspect_ratio": "16:9",
+  "ratio_terms": [
+   16,
+   9
+  ],
+  "orientation": "landscape",
+  "destination_aspect_ratio": "16:9",
+  "canvas_policy": {
+   "preserve_original": true,
+   "allow_canvas_padding": true,
+   "allow_crop": false,
+   "allow_distortion": false,
+   "allow_master_scaling": false
+  },
+  "safe_zones": {
+   "applied": [
+    {
+     "id": "trazo-margin-5pct",
+     "context": "organic",
+     "basis": "trazo_recommendation",
+     "source": "trazo-internal",
+     "safe_rect": [
+      0.05,
+      0.05,
+      0.95,
+      0.95
+     ],
+     "note": "TrazoStudio recommendation, NOT an official rule: the experimental 5% outer margin of formatos-y-composicion, used where no zone is published."
+    }
+   ],
+   "effective_safe_rect": [
+    0.05,
+    0.05,
+    0.95,
+    0.95
+   ],
+   "reference_only_ads": [],
+   "official_organic_zone": false,
+   "rule": "Ad zones are reference only and are never applied to organic posts. A trazo_recommendation is not an official rule."
+  },
+  "margins": "agent decides; 5% outer and 3% separation remain experimental targets of formatos-y-composicion"
+ },
+ "generator": {
+  "requested_dimensions": null,
+  "native_capabilities": "unknown",
+  "note": "Fill after confirming the generator; a prompt does not prove native support."
+ },
+ "generated": {
+  "dimensions": null,
+  "measured": false
+ },
+ "adapted_canvas": {
+  "status": "not_executed",
+  "tool": "scripts/canvas_adapter.py"
+ },
+ "export": {
+  "format": null,
+  "target": {
+   "width": 1920,
+   "height": 1080,
+   "basis": "trazo_preset"
+  },
+  "achievable_now": null,
+  "fps": {},
+  "duration_s": {}
+ },
+ "constraints": [
+  "Google Slides offers Standard (4:3), Widescreen (16:9), Widescreen (16:10) and Custom; its pixel sizes were not verified",
+  "PowerPoint custom sizes range from 1 to 56 in"
+ ],
+ "environment": {
+  "exporter_capabilities_source": "Static inspection of studio/static/animation-export.js, studio/animation.py, studio/app.py and studio/static/index.html at repository commit 0864536, plus one real MP4 export on 2026-12-01",
+  "exporter_capabilities_verified_on": "2026-12-01"
+ },
+ "compliance": {
+  "status": "unverified",
+  "checks": [
+   {
+    "id": "catalog_verification",
+    "status": "unverified",
+    "detail": "preset is partially_verified; see the class of each field"
+   }
+  ]
+ }
+}

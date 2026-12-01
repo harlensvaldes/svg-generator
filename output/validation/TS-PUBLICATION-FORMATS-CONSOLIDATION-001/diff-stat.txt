@@ -1,0 +1,11 @@
+﻿ {baseline-0.2.0-rc.1 => candidate}/formatos-boceto/README.md                         |  15 +-
+ {baseline-0.2.0-rc.1 => candidate}/formatos-boceto/SKILL.md                          |  50 +++---
+ {baseline-0.2.0-rc.1 => candidate}/formatos-boceto/assets/exporter-capabilities.json |  13 ++
+ {baseline-0.2.0-rc.1 => candidate}/formatos-boceto/assets/platform-sources.json      |   2 +-
+ {baseline-0.2.0-rc.1 => candidate}/formatos-boceto/assets/publication-presets.json   | 189 +++++++++++++++++---
+ {baseline-0.2.0-rc.1 => candidate}/formatos-boceto/references/output-contract.md     |  42 +++--
+ {baseline-0.2.0-rc.1 => candidate}/formatos-boceto/references/publication-formats.md |  29 +--
+ {baseline-0.2.0-rc.1 => candidate}/formatos-boceto/references/safe-zones.md          |  62 +++----
+ {baseline-0.2.0-rc.1 => candidate}/formatos-boceto/scripts/resolve_format.py         | 451 +++++++++++++++++++++++++++++++++--------------
+ {baseline-0.2.0-rc.1 => candidate}/formatos-boceto/tests/test_publication_formats.py | 207 ++++++++++++++++++----
+ 10 files changed, 775 insertions(+), 285 deletions(-)

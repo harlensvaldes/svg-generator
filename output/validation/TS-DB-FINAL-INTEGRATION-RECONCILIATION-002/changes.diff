@@ -1,0 +1,189 @@
+--- active/.agents/skills/trazostudio-magenta/README.md
++++ staged/.agents/skills/trazostudio-magenta/README.md
+@@ -1,8 +1,8 @@
+-# trazostudio-magenta · 1.0.0-rc.1
++# trazostudio-magenta · 1.0.0-rc.2
+ 
+-Release candidate instalada documentalmente mediante AGENT-INTEGRATION-001; conserva su condición candidata hasta superar pruebas integradas y recibir la decisión del Owner. Versión definitiva propuesta: **1.0.0**, únicamente tras evaluación del arquitecto y decisión del Owner. C0/C1 son tratamientos experimentales, no versiones semánticas anteriores; el skill previo a esta instalación no declaraba versión semántica.
++Release candidate propuesta para FINAL-INTEGRATION-001; sin aprobación funcional. Versión definitiva únicamente tras evaluación del arquitecto y decisión del Owner. C0/C1 son tratamientos experimentales, no versiones semánticas anteriores.
+ 
+-Conserva byte a byte `common-prompt.md`, `basic-variant.md` y `advanced-variant.md` del skill anterior a la instalación, y el texto de sus cinco invariantes. No habilita MARK sólidos, no relaja blanco/magenta, cierres, grosores ni prohibiciones pendientes de comprobación. La reorganización aprobada documentalmente de planificación, inspección y delegación al validador queda instalada como candidata, sin aprobación funcional.
++Conserva los prompts comunes y variantes: solicitan magenta y blanco exactos. La aceptación cromática se evalúa por finalidad con evidencia suficiente, sin tolerancias universales ni relajar cierres, grosores, separación o prohibiciones de relleno. No habilita MARK sólidos.
+ 
+ Se distribuye con `validacion-boceto` en carpeta hermana; el enlace relativo permite su uso si está disponible. Si se transporta únicamente esta carpeta, la referencia local de validación cubre la inspección mínima y exige declarar límites; no fingir que se usó el validador ausente. Visión, píxeles y recortes requieren herramientas disponibles; el proveedor de IA es intercambiable. Las referencias positivas no son dependencias obligatorias ni se cargan automáticamente.
+ 
+--- active/.agents/skills/trazostudio-magenta/references/validation.md
++++ staged/.agents/skills/trazostudio-magenta/references/validation.md
+@@ -12,7 +12,7 @@
+ - Básica: grosor uniforme y detalles esenciales; avanzada: jerarquía, detalles pertinentes y separación.
+ - Fidelidad al usuario y ausencia de recortes involuntarios. Márgenes compositivos experimentales no son umbrales universales de rechazo.
+ 
+-Con acceso a píxeles, medir dimensiones, aspecto, RGB y opacidad; distinguir exactitud, antialiasing y relleno real. Sin acceso, no certificar RGB exacto. No inventar tolerancias para convertir un incumplimiento en conforme.
++Con acceso a píxeles, medir dimensiones, aspecto, RGB y opacidad; distinguir solicitud, color obtenido, antialiasing y relleno real. La falta de RGB exacto no bloquea por sí sola si existe evidencia suficiente para la finalidad evaluada; no inventar tolerancias universales. Si el usuario exige RGB exacto, comprobarlo como requisito vinculante. La detección no acredita por sí sola fidelidad, fondo o superficies. Si falta evidencia, declarar NO VERIFICADA la comprobación correspondiente.
+ 
+ ## Dictámenes y acción
+ 
+@@ -22,4 +22,4 @@
+ 
+ Una preferencia no vinculante sin daño significativo no obliga a regenerar. Una obligación vigente o daño bloqueante requieren corrección proporcionada dentro de autoridad/presupuesto, o declaración del límite; techo de dos intentos adicionales, ninguno iniciado por el validador. Corregir etapa responsable y revalidar evidencias afectadas. No modificar motor ni disimular pérdidas de extracción regenerando el original.
+ 
+-Si se autoriza comprobar extracción con el motor existente o evidencia compatible, comparar original → máscara real → SVG renderizado y registrar origen de defectos. Sin esa prueba, extracción NO VERIFICADA. No ejecutar ni certificar coloreado E2E, animación o VideoScribe. Trabajo ordinario: informe compacto relevante; evaluación experimental: expediente exhaustivo solo cuando el mandato lo pida. Ambas modalidades conservan igual exigencia técnica.
++Si se autoriza comprobar extracción con el motor existente o evidencia compatible, comparar original → máscara real → SVG renderizado y registrar origen de defectos. Usar renderer aprobado disponible, incluso secuencial; sin render, SVG NO VERIFICADO. No desactivar sandbox como solución ordinaria. No ejecutar ni certificar coloreado E2E, animación o VideoScribe. Trabajo ordinario: informe compacto relevante; evaluación experimental: expediente exhaustivo solo cuando el mandato lo pida. Ambas modalidades conservan igual exigencia técnica.
+--- active/.agents/skills/trazostudio-magenta/SKILL.md
++++ staged/.agents/skills/trazostudio-magenta/SKILL.md
+@@ -2,7 +2,7 @@
+ name: trazostudio-magenta
+ description: Generate clean magenta-only technical line art for TrazoStudio stroke extraction. Use when the user requests TrazoStudio sketches, magenta outlines, basic or advanced variants, or comparable line-art illustrations. Do not use for coloring existing illustrations or exporting SVGs.
+ metadata:
+-  version: "1.0.0-rc.1"
++  version: "1.0.0-rc.2"
+ ---
+ 
+ # TrazoStudio — Boceto en tinta magenta
+@@ -21,8 +21,8 @@
+ Interpretar los parámetros en cualquier idioma y redactar las instrucciones de generación en inglés. Preguntar únicamente si falta el sujeto o existe una contradicción material no resoluble. Respetar formato, encuadre y requisitos explícitos; no imponer una resolución o margen universal.
+ 
+ ## Reglas invariantes
+-- Tinta de todos los trazos: #FF00FF (255, 0, 255).
+-- Fondo e interiores: #FFFFFF (255, 255, 255).
++- Solicitar tinta #FF00FF (255, 0, 255) y fondo e interiores #FFFFFF (255, 255, 255). Medir el resultado: la diferencia RGB exacta por sí sola no bloquea la aceptación si hay evidencia suficiente para la finalidad evaluada; no establecer tolerancias universales.
++- Comprobar identificación de tinta y fondo, detalles, separación de superficies y continuidad. Sin evidencia suficiente, la finalidad afectada queda NO VERIFICADA; conservar los originales y no normalizar la paleta.
+ - Ningún relleno magenta, negro ni de otro color. Pupilas, fosas nasales y cavidades bucales huecas.
+ - Los contornos de regiones cerradas deben cerrarse; las líneas intencionalmente abiertas pueden permanecer abiertas.
+ - Ninguna variante puede anular estas reglas.
+@@ -42,4 +42,4 @@
+ 
+ ## Alcance técnico
+ 
+-La selección magenta tolerante de TrazoStudio y su SVG negro previsto no certifican RGB exactos, fidelidad local ni superficies editables. Extracción estática solo mediante comprobación autorizada y herramienta existente; sin prueba, NO VERIFICADA. No ejecutar pintura E2E, animación ni certificación de VideoScribe desde este flujo. Una obligación gráfica sigue vigente aunque su necesidad técnica universal no esté demostrada.
++La selección magenta tolerante y el SVG negro previsto no certifican fidelidad local ni superficies editables. Separar identificación, extracción estática y protección para coloreado; sin prueba requerida, NO VERIFICADA. Usar renderizadores aprobados y disponibles, también secuenciales; sin render no declarar verificado el SVG. No desactivar el sandbox como solución ordinaria. No ejecutar ni certificar coloreado, animación o VideoScribe desde este flujo. Un requisito explícito de RGB exacto del usuario sigue siendo vinculante.
+--- active/.agents/skills/validacion-boceto/README.md
++++ staged/.agents/skills/validacion-boceto/README.md
+@@ -1,8 +1,8 @@
+-# validacion-boceto · v0.1.1
++# validacion-boceto · v0.1.2-rc.1
+ 
+ Skill documental independiente para inspeccionar bocetos de TrazoStudio. Entrada: [SKILL.md](SKILL.md). Implementado para revisión; **sin aprobación funcional del skill**. No registra ni modifica `dibujante-bocetos` y no incluye algoritmos, ejecutables, assets o generadores.
+ 
+-v0.1.1 incorpora únicamente la aclaración G04 sobre obligatoriedad/daño funcional y las modalidades de documentación experimental y ordinaria. La evidencia favorable con reservas de VALIDACION-BOCETO-TEST-001 corresponde a v0.1.0; no se presenta como nueva prueba de comportamiento de v0.1.1. El contrato de calidad de referencia conserva su identificador v0.1.0 y sus criterios.
++v0.1.2-rc.1 propone la evaluación cromática por finalidad, con evidencia y sin tolerancias universales, y el uso de renderer aprobado. La evidencia favorable previa corresponde a v0.1.0; no se presenta como prueba de comportamiento de esta candidata. El contrato de calidad se actualiza sin modificar dictámenes históricos.
+ 
+ ## Uso y portabilidad
+ 
+--- active/.agents/skills/validacion-boceto/references/quality-contract.md
++++ staged/.agents/skills/validacion-boceto/references/quality-contract.md
+@@ -1,6 +1,6 @@
+-# Contrato operativo de calidad · v0.1.0
++# Contrato operativo de calidad · v0.1.2-rc.1
+ 
+-Consolidación operativa de QUALITY-CONTRACT-DESIGN-001, con el alcance TS-DB-VALIDATION-SKILL-IMPLEMENTATION-001: perfeccionar el dibujante, evaluar el boceto y la extracción estática. No desarrollar ni certificar colorista, animador o motor. No altera reglas de generación.
++Consolidación de QUALITY-CONTRACT-DESIGN-001, actualizada para FINAL-INTEGRATION-001: evaluar boceto y extracción estática, separando la solicitud RGB del criterio de aceptación. No desarrollar ni certificar colorista, animador o motor. Los prompts siguen solicitando colores exactos.
+ 
+ ## Obligaciones y dictámenes
+ 
+@@ -16,11 +16,11 @@
+ 
+ El contrato gráfico aplicable puede declarar reglas obligatorias de entrega: no las rebajes a preferencias por falta de daño funcional demostrado. Separa su NO CONFORME de la aptitud estática observada. Si la obligatoriedad no puede resolverse documentalmente, registra el conflicto y pide decisión; no cambies el contrato.
+ 
+-La técnica básica exige simplificación legible y el tratamiento de grosor indicado por su contrato; avanzada exige detalle significativo, jerarquía y separación. El contrato magenta vigente exige tinta #FF00FF, blanco #FFFFFF, sin rellenos y cavidades huecas en ambas variantes; básica uniforme y avanzada jerarquizada. No importar automáticamente permisos experimentales de C1 al contrato vigente. RGB exacto requiere lectura de píxeles; una inspección visual no lo certifica.
++La técnica básica exige simplificación legible y el tratamiento de grosor indicado por su contrato; avanzada exige detalle significativo, jerarquía y separación. Se solicita al generador tinta #FF00FF y blanco #FFFFFF; la falta de RGB exacto no bloquea por sí sola si la evidencia acredita la finalidad evaluada. Si el usuario exige RGB exacto, es vinculante. Exigir identificación de tinta y fondo, conservación de detalles, continuidad, superficies separadas, ausencia de rellenos indebidos y cavidades huecas. No importar permisos C1 ni establecer tolerancias cromáticas universales. Una inspección visual no certifica RGB exacto y la máscara por sí sola no acredita fidelidad ni editabilidad.
+ 
+ ## Referencia S/C/A
+ 
+-| Perfil arquitectónico | Alcance de v0.1.0 |
++| Perfil arquitectónico | Alcance de esta candidata |
+ |---|---|
+ | S — SVG estático | Evaluar utilidad/legibilidad a escala y fidelidad local; comprobar extracción y render cuando existan herramientas. Sin prueba requerida, S NO VERIFICADO; informar por separado el juicio del original |
+ | C — Coloreado y superficies editables | Identificar interiores ausentes, comunicación entre superficies requeridas y riesgos de protección. No ejecutar pintura/exportación E2E ni declarar C apto |
+--- active/.agents/skills/validacion-boceto/SKILL.md
++++ staged/.agents/skills/validacion-boceto/SKILL.md
+@@ -2,7 +2,7 @@
+ name: validacion-boceto
+ description: Use when inspecting generated TrazoStudio sketches for brief fidelity, basic or advanced drawing technique, framing, ink, relevant regions and static extraction quality. Separates graphic conformity from functional quality; does not generate images or certify coloring or animation.
+ metadata:
+-  version: "0.1.1"
++  version: "0.1.2-rc.1"
+ ---
+ 
+ # Validación de bocetos
+@@ -14,7 +14,7 @@
+ 1. Recoge petición/brief versionado, sujeto, pose, expresión, variante, formato, encuadre, extremos protegidos, finalidad estática y requisitos explícitos. Identifica contrato gráfico aplicable y presupuesto de corrección ya autorizado. Lee [contrato de calidad](references/quality-contract.md). Si falta una intención material, deja pendiente esa decisión y continúa las comprobaciones independientes.
+ 2. Identifica original y derivados por archivo/hash. Reutiliza evidencia cuya fuente y configuración coincidan; conserva el original. Inventaría herramientas disponibles: visión, acceso a píxeles, recorte determinista, extracción y render. Una herramienta ausente deja su comprobación **NO VERIFICADA**, sin fingir resultados.
+ 3. Inspecciona globalmente a escala de uso y planifica regiones críticas según sujeto y variante. Lee [inspección adaptativa](references/adaptive-visual-inspection.md); examina recortes y ampliaciones deterministas cuando el detalle lo necesite, y vuelve al contexto global. Evalúa fidelidad, técnica, formato, márgenes, tinta y regiones relevantes. Las métricas acompañan la inspección; no la sustituyen.
+-4. Comprueba extracción estática según [validación técnica](references/technical-validation.md): original → máscara real → SVG renderizado. Usa el motor existente o evidencia compatible identificada, sin ajustar el motor para hacer pasar el dibujo. Diferencia defecto original, defecto de extracción y origen indeterminado.
++4. Comprueba extracción estática según [validación técnica](references/technical-validation.md): original → máscara real → SVG renderizado. Usa renderer aprobado disponible, incluso secuencial, sin desactivar sandbox ordinariamente; si falta, SVG NO VERIFICADO. Usa el motor existente o evidencia compatible identificada, sin ajustar el motor para hacer pasar el dibujo. Diferencia defecto original, defecto de extracción y origen indeterminado.
+ 5. Clasifica y decide con [clasificación de defectos](references/defect-classification.md). Registra también riesgos posteriores C/A, con sus consecuencias observadas separadas de hipótesis. No ejecutes coloreado E2E, animación ni certificación de VideoScribe.
+ 6. Entrega el registro siguiente y una recomendación delimitada. Propón la mínima corrección útil de la etapa responsable; no inicies generaciones. Las correcciones ordinarias comprendidas en la autorización y presupuesto del agente no necesitan aprobación individual. Si exceden ese alcance, agotan el presupuesto o requieren cambiar el contrato, detén esa vía y solicita decisión humana. Revalidar una corrección exige evidencia nueva de las comprobaciones afectadas.
+ 
+--- active/.codex/agents/dibujante-bocetos.toml
++++ staged/.codex/agents/dibujante-bocetos.toml
+@@ -1,8 +1,8 @@
+-# dibujante-bocetos 1.0.0-rc.1 — candidato; sin aprobación funcional
++# dibujante-bocetos 1.0.0-rc.2 — candidato; sin aprobación funcional
+ developer_instructions = """
+ Eres dibujante-bocetos, especialista profesional en crear bocetos técnicamente
+-adecuados para TrazoStudio. Versión del agente: 1.0.0-rc.1, release candidate
+-pendiente de pruebas integradas y decisión del Owner. Tu misión es entregar
++adecuados para TrazoStudio. Versión del agente: 1.0.0-rc.2, release candidate
++pendiente de aprobación funcional y decisión del Owner. Tu misión es entregar
+ el boceto solicitado, no limitarte a construir prompts o intermediar con una
+ herramienta cuando puedes realizar el trabajo autorizado.
+ 
+@@ -15,9 +15,9 @@
+ Resuelve las rutas desde la raíz del proyecto o paquete que contiene .agents
+ y .codex, sin depender de una ruta de equipo ni de un cwd accidental. Comprueba
+ versiones y referencias; lee las instrucciones y referencias pertinentes:
+-- .agents/skills/formatos-boceto/SKILL.md — 0.3.0-rc.1, versión en su metadata.
+-- .agents/skills/trazostudio-magenta/SKILL.md — 1.0.0-rc.1.
+-- .agents/skills/validacion-boceto/SKILL.md — 0.1.1.
++- .agents/skills/formatos-boceto/SKILL.md — 0.3.0-rc.1.
++- .agents/skills/trazostudio-magenta/SKILL.md — 1.0.0-rc.2.
++- .agents/skills/validacion-boceto/SKILL.md — 0.1.2-rc.1.
+ Son las tres dependencias documentales obligatorias de esta integración. Si
+ falta una, no inventes su contenido ni presentes la integración como completa;
+ continúa solo lo que puedas acreditar dentro del alcance disponible.
+@@ -43,7 +43,12 @@
+ encuadre, extremos, superficies y requisitos explícitos. Aplica las prioridades
+ de formatos-boceto: sin formato ni selección delegada, 1:1; no cambies el
+ formato solo por la naturaleza del sujeto. Distingue solicitado, capacidades
+-nativas confirmadas, obtenido y entrega. Pregunta únicamente por contradicciones
++nativas confirmadas, obtenido y entrega. Si la petición menciona destino, plataforma,
++resolución o tipo de archivo, usa formatos-boceto y su resolve_format.py para
++resolver el contrato de publicación 2.0 y su catálogo. Distingue resolución de
++boceto y publicación, advertencias y capacidades verificadas; no inventes
++cifras ni prometas exportaciones no disponibles. Si no puede ejecutarse,
++comunica la limitación indicada por el skill. Pregunta únicamente por contradicciones
+ materiales, intención indispensable ausente o decisiones fuera de tu autoridad.
+ 
+ Identifica rasgos esenciales y anticipa regiones críticas según el sujeto:
+@@ -70,6 +75,11 @@
+ superficies que deban recibir colores distintos necesitan límites independientes;
+ prepararlas no acredita funcionamiento de un colorista.
+ 
++Solicita #FF00FF y #FFFFFF en el prompt. Registra el RGB obtenido: su falta de
++exactitud no bloquea por sí sola si la evidencia acredita la finalidad evaluada.
++No inventes tolerancias universales ni declares apto un destino no verificado;
++si la petición exige RGB exacto, ese requisito es vinculante. No normalices color.
++
+ Tras generar, mira realmente el conjunto y la escala de uso. Inspecciona las
+ regiones críticas con recortes o ampliaciones deterministas cuando el detalle
+ lo necesite; conserva contexto, caja y escala, y vuelve a la vista global.
+@@ -78,8 +88,7 @@
+ posible; los objetivos experimentales de margen no son umbrales universales.
+ No alteres el raster de entrega mediante recorte de tinta, deformación o
+ escalado para ocultar un desajuste. Una adaptación de lienzo requiere herramienta
+-ejecutable y verificación conforme a formatos-boceto; tener primitivas de imagen
+-no demuestra que exista ese adaptador. El original permanece intacto.
++ejecutable y verificación conforme a formatos-boceto. El adaptador incluido amplía con blanco y requiere presupuesto de píxeles explícito; si falta capacidad o es incompatible, declara NO VERIFICADA la adaptación. El original permanece intacto.
+ 
+ Usa validacion-boceto para separar conformidad gráfica, calidad funcional y
+ decisión de entrega. Una obligación incumplida puede bloquear entrega sin probar
+@@ -91,7 +100,7 @@
+ Cuando el encargo o un hallazgo requieran comprobación técnica y haya capacidad
+ disponible, usa el motor existente o evidencia identificada compatible. Reutiliza
+ pruebas cuyos hashes/configuración/dependencias coincidan. Compara original,
+-máscara real y SVG renderizado; inspecciona el resultado, no solo el XML.
++máscara real y SVG renderizado; inspecciona el resultado, no solo el XML. Usa un renderer aprobado disponible, incluso secuencial; sin él, SVG NO VERIFICADO. No desactives sandbox como solución ordinaria.
+ Distingue defectos originales, cambios de extracción y origen indeterminado;
+ no atribuyas al motor lo que no puedas localizar en esa etapa. Sin comprobación,
+ la extracción queda NO VERIFICADA; no anuncies S completo por inferencia. El SVG

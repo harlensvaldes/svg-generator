@@ -1,0 +1,135 @@
+﻿{
+  "contract_version": "2.0",
+  "resolver_version": "0.3.0-rc.1",
+  "catalog_version": "2026.12.01-rc.2",
+  "request": {
+    "text": "Una ilustracion de un buho lector con formato personalizado 7:5",
+    "explicit": {
+      "ratio": "7:5"
+    }
+  },
+  "resolution": {
+    "status": "resolved_custom",
+    "method": "explicit_ratio",
+    "preset_id": "custom",
+    "candidates": [],
+    "notes": [
+      "custom aspect ratio"
+    ],
+    "conflicts": []
+  },
+  "destination": {
+    "preset": "custom",
+    "name": "Custom format",
+    "platform": "generic",
+    "placement": "custom",
+    "content_type": "any",
+    "context": "any",
+    "verification_status": "internal",
+    "sources": []
+  },
+  "composition": {
+    "aspect_ratio": "7:5",
+    "ratio_terms": [
+      7,
+      5
+    ],
+    "orientation": "landscape",
+    "destination_aspect_ratio": "7:5",
+    "canvas_policy": {
+      "preserve_original": true,
+      "allow_canvas_padding": true,
+      "allow_crop": false,
+      "allow_distortion": false,
+      "allow_master_scaling": false
+    },
+    "layers": {
+      "canvas_bounds": {
+        "rect": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "binding": true,
+        "rule": "Physical limit of the canvas. The master raster is never cropped, scaled or deformed."
+      },
+      "compositional_margins": {
+        "outer_fraction": 0.05,
+        "separation_fraction": 0.03,
+        "binding": false,
+        "basis": "experimental objectives of formatos-y-composicion, not approval thresholds"
+      },
+      "official_safe_zones": {
+        "organic": [],
+        "organic_rect": null,
+        "binding": false,
+        "ads_reference_only": [],
+        "rule": "Published by the platform for organic posts; keep what must stay readable inside. Ad zones are reference only and are never applied to organic posts."
+      },
+      "internal_recommendations": {
+        "zones": [],
+        "rect": null,
+        "binding": false,
+        "rule": "TrazoStudio conservative reference, not a platform rule. Exceeding it is a warning."
+      },
+      "essential_regions": {
+        "regions": [],
+        "decided_by": "agent",
+        "rule": "The agent declares which elements need protection for this commission (e.g. face, text, key action). Anatomy, accessories or the whole ink envelope are not required to fit a zone."
+      },
+      "ink_envelope": null
+    }
+  },
+  "generator": {
+    "requested_dimensions": null,
+    "native_capabilities": "unknown",
+    "note": "Fill after confirming the generator; a prompt does not prove native support."
+  },
+  "generated": {
+    "dimensions": null,
+    "measured": false
+  },
+  "adapted_canvas": {
+    "status": "not_executed",
+    "tool": "scripts/canvas_adapter.py"
+  },
+  "export": {
+    "format": null,
+    "target": null,
+    "achievable_now": null,
+    "fps": {},
+    "duration_s": {}
+  },
+  "constraints": [],
+  "environment": {
+    "exporter_revision": "086453633ee22e446eb502bc59dcc395d0536303",
+    "exporter_capabilities_verified_on": "2026-12-01"
+  },
+  "compliance": {
+    "obligations": {
+      "status": "meets",
+      "checks": [],
+      "scope": "platform requirements and accepted limits, and technical file-format requirements"
+    },
+    "environment": {
+      "status": "meets",
+      "checks": [],
+      "scope": "what the current TrazoStudio revision can execute",
+      "exporter_revision": "086453633ee22e446eb502bc59dcc395d0536303"
+    },
+    "data_verification": {
+      "status": "internal",
+      "checks": [
+        {
+          "id": "catalog_verification",
+          "status": "internal",
+          "detail": "see the class of each field"
+        }
+      ],
+      "scope": "how the catalog data behind this contract was verified"
+    },
+    "composition_warnings": [],
+    "preferences": []
+  }
+}

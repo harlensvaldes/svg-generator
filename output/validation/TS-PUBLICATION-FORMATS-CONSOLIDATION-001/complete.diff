@@ -1,0 +1,1651 @@
+﻿diff --git a/baseline-0.2.0-rc.1/formatos-boceto/README.md b/candidate/formatos-boceto/README.md
+index 08b85e4..32629d0 100644
+--- a/baseline-0.2.0-rc.1/formatos-boceto/README.md
++++ b/candidate/formatos-boceto/README.md
+@@ -1,10 +1,12 @@
+ # formatos-boceto
+ 
+-Versión: **0.2.0-rc.1** (candidata). Estado: **experimental**, sin aprobación funcional.
++Versión: **0.3.0-rc.1** (candidata). Estado: **experimental**, sin aprobación funcional.
++Sustituye al candidato `0.2.0-rc.1` (catálogo de publicación) y al staging previo del mismo número
++(adaptador); el adaptador conserva su número interno `0.2.0-rc.1` porque no ha cambiado.
+ 
+ ## Responsabilidad
+ Resolver geometría del lienzo y composición espacial de bocetos raster: relación de aspecto,
+-orientación, dimensiones, encuadre y márgenes, y —desde esta versión— los **destinos de publicación**
++orientación, dimensiones, encuadre y márgenes, y los **destinos de publicación**
+ (plataformas, formatos de archivo y resoluciones) mediante un catálogo verificable.
+ La interpretación del sujeto, estilo, pose y expresión corresponde al agente. Las variantes básica y
+ avanzada pertenecen a trazostudio-magenta. La política de evaluación pertenece al consumidor y el
+@@ -34,6 +36,7 @@ python scripts/resolve_format.py validate
+ python scripts/resolve_format.py list
+ python scripts/resolve_format.py resolve "Quiero una tortuga karateka en formato YouTube Shorts" --format mp4 --duration 20
+ python scripts/resolve_format.py resolve "Para YouTube Shorts" --image boceto.png --adapted-out boceto-9x16.png --max-pixels 4000000
++python scripts/resolve_format.py resolve "Para YouTube Shorts" --canvas 1026,1824 --ink-bbox 95,360,921,1532 --essential rostro=375,360,735,700
+ python -m unittest discover -s tests
+ ```
+ El catálogo se actualiza editando los JSON; no requiere cambiar `SKILL.md` ni el código. Los scripts
+@@ -55,8 +58,10 @@ TrazoStudio, un proveedor de IA, un runtime de agentes ni una ubicación de disc
+   recomendada, relaciones): esos valores son presets TrazoStudio o `unverified` y así se marcan.
+ - Las zonas seguras oficiales de anuncios son solo referencia; las cifras en píxeles tomadas de
+   plantillas o diagramas se midieron con tolerancia de unos píxeles.
+-- El exportador actual limita GIF y MP4 a 640 px en el lado mayor, 6/12/20 s y 10 fps (GIF) o 30 fps
+-  solicitados (MP4); las resoluciones de publicación mayores son objetivo futuro, no capacidad.
+-- Los objetivos del 5 % y 3 % siguen pendientes de evaluación empírica.
++- El exportador de la revisión registrada en `exporter-capabilities.json` limita GIF y MP4 a 640 px en el
++  lado mayor, 6/12/20 s y 10 fps (GIF) o 30 fps solicitados (MP4); las resoluciones de publicación mayores
++  son objetivo futuro, no capacidad. Si los archivos del exportador cambian, hay que reinspeccionarlo.
++- La recomendación interna de zona vertical y los objetivos del 5 % y 3 % son referencias no vinculantes
++  pendientes de evaluación empírica.
+ - El adaptador solo admite PNG RGB o RGBA opaco, no escala y no recorta tinta.
+ - No está funcionalmente aprobado ni validado en otros entornos.
+diff --git a/baseline-0.2.0-rc.1/formatos-boceto/SKILL.md b/candidate/formatos-boceto/SKILL.md
+index 72bafd0..f65ba90 100644
+--- a/baseline-0.2.0-rc.1/formatos-boceto/SKILL.md
++++ b/candidate/formatos-boceto/SKILL.md
+@@ -2,7 +2,7 @@
+ name: formatos-boceto
+ description: Use when resolving canvas geometry, aspect ratio, orientation, dimensions, framing or safety margins for raster sketches, or when the request names a publication destination such as YouTube Shorts, Reels, TikTok, LinkedIn, a presentation or an MP4/GIF/SVG/PNG deliverable.
+ metadata:
+-  version: "0.2.0-rc.1"
++  version: "0.3.0-rc.1"
+ ---
+ 
+ # Formatos de boceto
+@@ -31,37 +31,39 @@ separación del 3 % son objetivos experimentales, no umbrales de aprobación.
+ ## Destinos de publicación
+ Si la petición nombra una plataforma, emplazamiento, resolución o tipo de archivo,
+ entiende la intención y resuélvela con el catálogo, nunca de memoria:
+-`python scripts/resolve_format.py resolve "<petición>" [--preset id] [--format mp4] [--duration s] [--fps n]`.
+-La política (alias, ambigüedad, conflictos, preferencias) está en
+-[formatos de publicación](references/publication-formats.md); el resultado, en
+-[contrato de salida](references/output-contract.md); las zonas, en [zonas seguras](references/safe-zones.md).
++`python scripts/resolve_format.py resolve "<petición>" [--preset id] [--format mp4] [--duration s] [--fps n]`;
++con un boceto medido, añade `--canvas W,H --ink-bbox x0,y0,x1,y1 --essential nombre=x0,y0,x1,y1`.
++Política en [formatos de publicación](references/publication-formats.md); resultado en
++[contrato de salida](references/output-contract.md); capas y zonas en [zonas seguras](references/safe-zones.md).
+ 
+ - Los datos viven en `assets/publication-presets.json` y se actualizan sin tocar este archivo.
+   Cada dato lleva clase: oficial obligatorio, admitido o recomendado; preset TrazoStudio;
+   preferencia del usuario; no verificado. Un preset TrazoStudio nunca se presenta como norma de la plataforma.
+-- Los anuncios no se trasladan a publicaciones orgánicas. Sin zona oficial orgánica,
+-  usa la recomendación TrazoStudio declarándola como tal.
+-- Resolución del boceto de trabajo ≠ resolución final de publicación. Declara también lo que
+-  el exportador actual puede entregar (`export.achievable_now`); no declares implementada
+-  una capacidad que no existe.
+-- La composición se adapta al destino; el criterio artístico sigue siendo del agente.
++- Una resolución sin plataforma («MP4 Full HD», «4K») es un formato genérico: no atribuyas una plataforma
++  no solicitada. Si se nombra una plataforma, se aplican sus restricciones.
++- Los anuncios no se trasladan a publicaciones orgánicas. Sin zona oficial orgánica, la recomendación
++  TrazoStudio es una referencia conservadora no vinculante.
++- Tú decides qué elementos necesitan protección según la finalidad (rostro, texto, acción clave). No se exige
++  que toda la anatomía, los accesorios o la envolvente de tinta quepan en una zona; un exceso es una
++  advertencia. Nunca recortes ni deformes el raster maestro para satisfacer una zona.
++- El contrato separa obligaciones, capacidades del entorno, verificación de datos, advertencias compositivas
++  y preferencias: informa cada una por separado y mantén los conflictos reales explícitos.
++- Resolución del boceto de trabajo ≠ resolución final. Declara lo que el exportador actual puede entregar
++  (`export.achievable_now`); no declares implementada una capacidad que no existe.
+ - Sin Python, lee el JSON directamente y declara el contrato «no ejecutado».
+ 
+ ## Adaptación condicionada
+-Conserva siempre el original. Si procede estudiar un derivado, lee
+-[adaptación del lienzo](references/adaptacion-lienzo.md).
+-Para ampliar a proporción exacta, usa si está disponible [el adaptador](scripts/canvas_adapter.py)
+-con presupuesto explícito de píxeles (`resolve_format.py resolve ... --image ... --adapted-out ... --max-pixels ...`
+-lo invoca y registra su evidencia). Requiere Python y Pillow; sin ellos o ante entradas no
+-soportadas, entrega la propuesta geométrica y declara la operación no ejecutada. Nunca sobrescribas el original.
++Conserva siempre el original. Si procede estudiar un derivado, lee [adaptación del lienzo](references/adaptacion-lienzo.md).
++Para ampliar a proporción exacta, usa si está disponible [el adaptador](scripts/canvas_adapter.py) con presupuesto
++explícito de píxeles (`resolve ... --image ... --adapted-out ... --max-pixels ...` lo invoca y registra su evidencia).
++Requiere Python y Pillow; sin ellos o ante entradas no soportadas, entrega la propuesta geométrica y declara la
++operación no ejecutada. Nunca sobrescribas el original.
+ 
+ ## Salida
+-Registra formato solicitado, destino, capacidades confirmadas y su fuente, dimensiones
+-obtenidas y de entrega, encuadre, bordes protegidos, márgenes objetivo y medidos,
+-y limitaciones. Usa «desconocido» o «no medido» cuando falte evidencia.
+-Para un derivado, añade original padre, hashes, operaciones, transformación y
++Registra formato solicitado, destino, capacidades confirmadas y su fuente, dimensiones obtenidas y de entrega,
++encuadre, bordes protegidos, márgenes objetivo y medidos, y limitaciones. Usa «desconocido» o «no medido»
++cuando falte evidencia. Para un derivado, añade original padre, hashes, operaciones, transformación y
+ resultado comprobado de conservación. No declares una verificación no ejecutada.
+ 
+-Producción y diagnóstico tienen la misma exigencia de calidad y comprobaciones;
+-solo cambia el detalle documental. La interpretación artística, las variantes,
+-la política de evaluación y el coloreado son responsabilidades externas.
++Producción y diagnóstico tienen la misma exigencia de calidad y comprobaciones; solo cambia el detalle
++documental. La interpretación artística, las variantes, la política de evaluación y el coloreado son externas.
+diff --git a/baseline-0.2.0-rc.1/formatos-boceto/assets/exporter-capabilities.json b/candidate/formatos-boceto/assets/exporter-capabilities.json
+index 2f47fbf..fe9ec21 100644
+--- a/baseline-0.2.0-rc.1/formatos-boceto/assets/exporter-capabilities.json
++++ b/candidate/formatos-boceto/assets/exporter-capabilities.json
+@@ -1,5 +1,16 @@
+ {
+   "schema_version": "1.0",
++  "exporter_revision": {
++    "repository": "harlensvaldes/trazoStudio",
++    "git_commit": "086453633ee22e446eb502bc59dcc395d0536303",
++    "git_blob_ids": {
++      "studio/static/animation-export.js": "01a269c0b5cc510f1afa9a110d63b3a16c25ebfa",
++      "studio/animation.py": "56e33ef355c266c54c4f10d8ecd9b79921dd552f",
++      "studio/static/index.html": "c4893be5c29a0fdaf32e5dcc381169b9b9f4162c",
++      "studio/app.py": "cbd1fb8239e8d6f1eade1cea51fec6c64ce07a8f"
++    },
++    "rule": "These capabilities are valid only for this revision. If `git hash-object` of any listed file differs, re-inspect the exporter before relying on this file."
++  },
+   "source": "Static inspection of studio/static/animation-export.js, studio/animation.py, studio/app.py and studio/static/index.html at repository commit 0864536, plus one real MP4 export on 2026-12-01",
+   "verified_on": "2026-12-01",
+   "note": "Describes what the TrazoStudio exporter does today. Anything not listed under formats is NOT implemented. future_targets are objectives, never capabilities.",
+@@ -31,12 +42,14 @@
+     },
+     "svg": {
+       "status": "implemented",
++      "resolution_policy": "vector",
+       "engine": "Server-side vector export of the stroke layer (resolution independent)",
+       "content": "stroke geometry with order, direction, width and canvas of the project",
+       "evidence": "docs and organizador-estudio references/exportacion.md; index.html download buttons"
+     },
+     "png": {
+       "status": "implemented",
++      "resolution_policy": "working_sketch_size",
+       "engine": "Colour and layer PNGs inside the ZIP exports and single-file downloads",
+       "content": "layers at the working-sketch size; this is not a publication-resolution image exporter",
+       "evidence": "index.html lines 116; studio/app.py export-edited and export-strokes routes"
+diff --git a/baseline-0.2.0-rc.1/formatos-boceto/assets/platform-sources.json b/candidate/formatos-boceto/assets/platform-sources.json
+index 1778d9c..5bce6aa 100644
+--- a/baseline-0.2.0-rc.1/formatos-boceto/assets/platform-sources.json
++++ b/candidate/formatos-boceto/assets/platform-sources.json
+@@ -1,6 +1,6 @@
+ {
+  "schema_version": "1.0",
+- "catalog_version": "2026.12.01-rc.1",
++ "catalog_version": "2026.12.01-rc.2",
+  "accessed": "2026-12-01",
+  "note": "Claims and quotes are copied from the archived research (research-raw); agent_class is the classification given by the researcher.",
+  "research_archive_sha256": {
+diff --git a/baseline-0.2.0-rc.1/formatos-boceto/assets/publication-presets.json b/candidate/formatos-boceto/assets/publication-presets.json
+index 52a6515..336bd2d 100644
+--- a/baseline-0.2.0-rc.1/formatos-boceto/assets/publication-presets.json
++++ b/candidate/formatos-boceto/assets/publication-presets.json
+@@ -1,6 +1,6 @@
+ {
+  "schema_version": "1.0",
+- "catalog_version": "2026.12.01-rc.1",
++ "catalog_version": "2026.12.01-rc.2",
+  "verified_through": "2026-12-01",
+  "description": "Publication-format presets for TrazoStudio. Data only: update this file and platform-sources.json without touching SKILL.md.",
+  "fact_classes": {
+@@ -303,7 +303,7 @@
+     "vimeo-video-vertical"
+    ],
+    "derivation": "Union of the published official vertical-video zones: top 14% (Meta ads 14%; Pinterest 270/1920), bottom 35% (Meta and Snap ads 35%; TikTok ads 660/1920 = 34.4%), symmetric sides 11% (TikTok ads 120/1080). Pinterest and LinkedIn publish larger right or bottom margins for their own interface.",
+-   "note": "TrazoStudio recommendation, NOT an official platform rule. Keep the essential subject and any text inside this rectangle for 9:16 organic video that has no official zone."
++   "note": "TrazoStudio recommendation, NOT an official platform rule. Conservative, non-binding reference for 9:16 organic video without an official zone. The agent decides which elements need protection (usually face, text, key action); anatomy, accessories or the whole ink envelope may extend beyond it. Exceeding it is a warning, never a reason to crop."
+   },
+   "trazo-margin-5pct": {
+    "id": "trazo-margin-5pct",
+@@ -362,7 +362,7 @@
+     "instagram-feed-square"
+    ],
+    "derivation": "Experimental objective already used by formatos-y-composicion (5% of each side); not a validated threshold.",
+-   "note": "TrazoStudio recommendation, NOT an official rule: the experimental 5% outer margin of formatos-y-composicion, used where no zone is published."
++   "note": "TrazoStudio recommendation, NOT an official rule: the experimental 5% outer margin of formatos-y-composicion, used where no zone is published. Non-binding; exceeding it is a warning, never a reason to crop."
+   },
+   "meta-ads-vertical-9x16": {
+    "id": "meta-ads-vertical-9x16",
+@@ -935,7 +935,16 @@
+     "youtube short",
+     "shorts"
+    ],
+-   "verification_status": "partially_verified"
++   "verification_status": "partially_verified",
++   "accepted_orientations": {
++    "value": [
++     "portrait",
++     "square"
++    ],
++    "class": "official_required",
++    "source": "youtube-answer-12779649",
++    "note": "\"With a square or vertical aspect ratio\""
++   }
+   },
+   {
+    "id": "youtube-video-hd",
+@@ -1008,12 +1017,11 @@
+     "MP4, H.264 High Profile, progressive, 4:2:0 recommended (answer/1722171)"
+    ],
+    "aliases": [
+-    "hd",
+     "youtube hd",
+-    "video hd",
+-    "720p"
++    "youtube 720p"
+    ],
+-   "verification_status": "verified"
++   "verification_status": "verified",
++   "resolution_family": "hd"
+   },
+   {
+    "id": "youtube-video-fullhd",
+@@ -1137,18 +1145,15 @@
+     "MP4, H.264 High Profile, progressive, 4:2:0 recommended (answer/1722171)"
+    ],
+    "aliases": [
+-    "full hd",
+-    "fullhd",
+-    "fhd",
+-    "1080p",
+     "youtube full hd",
+-    "hd completo",
++    "youtube 1080p",
+     "video de youtube",
+     "youtube video",
+     "video horizontal de youtube",
+     "youtube horizontal"
+    ],
+-   "verification_status": "verified"
++   "verification_status": "verified",
++   "resolution_family": "fullhd"
+   },
+   {
+    "id": "youtube-video-qhd",
+@@ -1221,12 +1226,11 @@
+     "MP4, H.264 High Profile, progressive, 4:2:0 recommended (answer/1722171)"
+    ],
+    "aliases": [
+-    "qhd",
+-    "2k",
+-    "1440p",
+-    "youtube qhd"
++    "youtube qhd",
++    "youtube 1440p"
+    ],
+-   "verification_status": "verified"
++   "verification_status": "verified",
++   "resolution_family": "qhd"
+   },
+   {
+    "id": "youtube-video-4k",
+@@ -1300,13 +1304,11 @@
+     "Viewing 4K in 4K needs a browser or device with VP9"
+    ],
+    "aliases": [
+-    "4k",
+-    "uhd",
+-    "2160p",
+-    "ultra hd",
+-    "youtube 4k"
++    "youtube 4k",
++    "youtube 2160p"
+    ],
+-   "verification_status": "verified"
++   "verification_status": "verified",
++   "resolution_family": "4k"
+   },
+   {
+    "id": "youtube-thumbnail",
+@@ -3403,7 +3405,7 @@
+    "physical_size": {
+     "width_in": 13.333,
+     "height_in": 7.5,
+-    "class": "official_required",
++    "class": "official_supported",
+     "source": "microsoft-nt-change-the-size-of-your-powerpoint-slides",
+     "note": "PowerPoint Widescreen default; On-screen Show 16:9 is 10 x 5.625 in"
+    },
+@@ -3442,7 +3444,7 @@
+    "physical_size": {
+     "width_in": 10,
+     "height_in": 7.5,
+-    "class": "official_required",
++    "class": "official_supported",
+     "source": "microsoft-nt-change-the-size-of-your-powerpoint-slides",
+     "note": "PowerPoint Standard (4:3)"
+    },
+@@ -3709,6 +3711,139 @@
+     "widescreen"
+    ],
+    "verification_status": "internal"
++  },
++  {
++   "id": "generic-video-hd",
++   "name": "Video HD 720p (16:9, any platform)",
++   "platform": "generic",
++   "placement": "video-hd",
++   "content_type": "video",
++   "context": "any",
++   "aspect_ratio": "16:9",
++   "orientation": "landscape",
++   "recommended_resolution": {
++    "width": 1280,
++    "height": 720,
++    "class": "trazo_preset",
++    "source": "trazo-internal",
++    "note": "conventional 16:9 size for this resolution name; not re-verified against a standard in this operation"
++   },
++   "safe_zones": [
++    "trazo-margin-5pct"
++   ],
++   "constraints": [
++    "Not tied to a platform: no platform rule is applied unless a platform is named",
++    "An orientation word (vertical) swaps width and height"
++   ],
++   "aliases": [
++    "hd",
++    "video hd",
++    "720p",
++    "hd horizontal",
++    "hd 720p"
++   ],
++   "verification_status": "internal",
++   "resolution_family": "hd"
++  },
++  {
++   "id": "generic-video-fullhd",
++   "name": "Video Full HD 1080p (16:9, any platform)",
++   "platform": "generic",
++   "placement": "video-fullhd",
++   "content_type": "video",
++   "context": "any",
++   "aspect_ratio": "16:9",
++   "orientation": "landscape",
++   "recommended_resolution": {
++    "width": 1920,
++    "height": 1080,
++    "class": "trazo_preset",
++    "source": "trazo-internal",
++    "note": "conventional 16:9 size for this resolution name; not re-verified against a standard in this operation"
++   },
++   "safe_zones": [
++    "trazo-margin-5pct"
++   ],
++   "constraints": [
++    "Not tied to a platform: no platform rule is applied unless a platform is named",
++    "An orientation word (vertical) swaps width and height"
++   ],
++   "aliases": [
++    "full hd",
++    "fullhd",
++    "fhd",
++    "1080p",
++    "hd completo",
++    "video full hd",
++    "mp4 full hd"
++   ],
++   "verification_status": "internal",
++   "resolution_family": "fullhd"
++  },
++  {
++   "id": "generic-video-qhd",
++   "name": "Video QHD 1440p (16:9, any platform)",
++   "platform": "generic",
++   "placement": "video-qhd",
++   "content_type": "video",
++   "context": "any",
++   "aspect_ratio": "16:9",
++   "orientation": "landscape",
++   "recommended_resolution": {
++    "width": 2560,
++    "height": 1440,
++    "class": "trazo_preset",
++    "source": "trazo-internal",
++    "note": "conventional 16:9 size for this resolution name; not re-verified against a standard in this operation"
++   },
++   "safe_zones": [
++    "trazo-margin-5pct"
++   ],
++   "constraints": [
++    "Not tied to a platform: no platform rule is applied unless a platform is named",
++    "An orientation word (vertical) swaps width and height"
++   ],
++   "aliases": [
++    "qhd",
++    "2k",
++    "1440p",
++    "video qhd"
++   ],
++   "verification_status": "internal",
++   "resolution_family": "qhd"
++  },
++  {
++   "id": "generic-video-4k",
++   "name": "Video 4K UHD 2160p (16:9, any platform)",
++   "platform": "generic",
++   "placement": "video-4k",
++   "content_type": "video",
++   "context": "any",
++   "aspect_ratio": "16:9",
++   "orientation": "landscape",
++   "recommended_resolution": {
++    "width": 3840,
++    "height": 2160,
++    "class": "trazo_preset",
++    "source": "trazo-internal",
++    "note": "conventional 16:9 size for this resolution name; not re-verified against a standard in this operation"
++   },
++   "safe_zones": [
++    "trazo-margin-5pct"
++   ],
++   "constraints": [
++    "Not tied to a platform: no platform rule is applied unless a platform is named",
++    "An orientation word (vertical) swaps width and height"
++   ],
++   "aliases": [
++    "4k",
++    "uhd",
++    "2160p",
++    "ultra hd",
++    "video 4k"
++   ],
++   "verification_status": "internal",
++   "resolution_family": "4k"
+   }
+  ]
+ }
+diff --git a/baseline-0.2.0-rc.1/formatos-boceto/references/output-contract.md b/candidate/formatos-boceto/references/output-contract.md
+index 5201735..7e40be0 100644
+--- a/baseline-0.2.0-rc.1/formatos-boceto/references/output-contract.md
++++ b/candidate/formatos-boceto/references/output-contract.md
+@@ -8,39 +8,47 @@ se deja `null`/«unknown»; nunca se rellena por inferencia.
+ ## Capas que no deben confundirse
+ | Sección | Contenido |
+ |---|---|
+-| `request` | Texto original y preferencias explícitas extraídas (dimensiones, formato, duración, fps) |
+-| `resolution` | Estado de la resolución, método, preset, candidatos, suposiciones, conflictos |
++| `request` | Texto original y preferencias explícitas extraídas (dimensiones, orientación, resolución, formato, duración, fps) |
++| `resolution` | Estado, método, preset, candidatos, suposiciones y conflictos reales |
+ | `destination` | Preset, plataforma, emplazamiento, contexto (orgánico o anuncio), verificación y fuentes |
+-| `composition` | Relación (la efectiva y la del destino), orientación, política de lienzo, zonas seguras |
++| `composition` | Relación efectiva y del destino, orientación, política de lienzo y las seis [capas](safe-zones.md) |
+ | `generator` | Dimensiones pedidas al generador y capacidades nativas **confirmadas** (por defecto «unknown») |
+ | `generated` | Dimensiones realmente obtenidas y si se midieron |
+ | `adapted_canvas` | Lienzo adaptado: estado y evidencia del adaptador (hashes, relleno, comprobaciones) |
+-| `export` | Destino de entrega: formato, `target`, `achievable_now`, duración y fps de plataforma y de producción |
++| `export` | Formato, `target`, `achievable_now`, duración y fps de plataforma y de producción |
+ | `constraints` | Restricciones particulares del destino |
+-| `environment` | Origen y fecha de las capacidades del exportador |
+-| `compliance` | Estado global y comprobaciones |
++| `environment` | Revisión del exportador y fecha de inspección de sus capacidades |
++| `compliance` | Estados separados (abajo) |
+ 
+ `composition.canvas_policy` fija: conservar el original, permitir relleno blanco, no recortar, no
+ deformar y no escalar el raster maestro.
+ 
+-## Estado de cumplimiento
+-Cada comprobación es `meets`, `unverified`, `partial`, `conflict` o `blocked`; el estado global es el
+-peor presente (`blocked` > `conflict` > `partial` > `unverified` > `meets`), o `unresolved` si no hay
+-formato. `partial` significa que el objetivo supera lo que el exportador actual produce;
+-`conflict`, que una preferencia contradice el destino; `blocked`, que algo no puede ejecutarse.
++## Estados separados (`compliance`)
++| Dimensión | Valores | Qué la determina |
++|---|---|---|
++| `obligations` | `meets`, `conflict`, `blocked` | Requisitos y límites que la plataforma exige o declara admitir, y requisitos técnicos del formato de archivo |
++| `environment` | `meets`, `partial`, `unverified`, `blocked` | Lo que la revisión actual del exportador puede ejecutar (`exporter_revision`) |
++| `data_verification` | `verified`, `partially_verified`, `unverified`, `internal` | Clase de los datos del catálogo usados |
++| `composition_warnings` | lista: `info`, `advisory`, `warning` | Márgenes, zonas, regiones esenciales y envolvente; nunca obligaciones |
++| `preferences` | lista | Preferencias aplicadas, suposiciones y desviaciones de presets o recomendaciones |
++
++Un límite de clase `official_required` u `official_supported` superado es un conflicto en
++`obligations`. Un valor recomendado o un preset TrazoStudio superado va a `preferences` y no degrada
++las obligaciones. No hay estado global único: comunica cada dimensión por separado. Sin formato
++resuelto, todas valen `not_evaluated`. Un PNG se exporta al tamaño del boceto de trabajo: su
++`export_resolution` queda `unverified` hasta que el lienzo adaptado mida el objetivo.
+ 
+ ## Quién usa qué
+-- **Dibujante de bocetos:** `composition`, `generator`, `generated`, `adapted_canvas`.
++- **Dibujante de bocetos:** `composition`, `generator`, `generated`, `adapted_canvas`, `composition_warnings`.
+ - **Organizador de trazos:** `composition.aspect_ratio`, `adapted_canvas` (el sistema de coordenadas del
+   formato de trabajo se conserva) y el encargo.
+ - **Colorista:** dimensiones y alineación de capas del formato de trabajo.
+-- **Animador y exportador (futuros):** `export` (resolución final, duración, fps, formato) y `constraints`.
++- **Animador y exportador (futuros):** `export`, `constraints` y `compliance.environment`.
+ 
+ ## Cómo rellenar
+ 1. `resolve` con la petición y las preferencias; revisa `resolution` y `compliance`.
+-2. Tras confirmar el generador y medir la imagen, anota `generator` y `generated` (lo realmente obtenido).
++2. Tras confirmar el generador y medir la imagen, anota `generator` y `generated`.
+ 3. Con una imagen en disco, `--image`, `--adapted-out` y `--max-pixels` ejecutan el adaptador sin
+    modificarlo y registran su evidencia en `adapted_canvas`.
+-4. Declara en la entrega la diferencia entre `export.target` y `export.achievable_now`.
+-
+-Ejemplos de peticiones y contratos resueltos: expediente de TS-PUBLICATION-FORMATS-001 (`examples/`).
++4. Con el boceto medido, `--canvas`, `--ink-bbox` y `--essential` registran la composición.
++5. Declara en la entrega la diferencia entre `export.target` y `export.achievable_now`.
+diff --git a/baseline-0.2.0-rc.1/formatos-boceto/references/publication-formats.md b/candidate/formatos-boceto/references/publication-formats.md
+index a76dd2f..026bcfe 100644
+--- a/baseline-0.2.0-rc.1/formatos-boceto/references/publication-formats.md
++++ b/candidate/formatos-boceto/references/publication-formats.md
+@@ -27,25 +27,30 @@ no la reduce a una: el preset da una resolución recomendada y alternativas, cad
+ 2. En otro caso el resolvedor compara alias sin distinguir acentos ni mayúsculas, con la coincidencia
+    más larga. Estados: `resolved`, `resolved_with_assumption` (solo se nombró la plataforma o un alias
+    compartido: declara la suposición, no preguntes), `ambiguous`, `resolved_custom` y `unresolved`.
+-3. Dimensiones explícitas («ancho por alto»), razón («4:5»), palabra de resolución («4K») y archivo
+-   («MP4») son preferencias del usuario y se aplican sobre el preset.
+-4. «Elige el formato más adecuado» es delegación: usa la preferencia de `formatos-y-composicion`
++3. Dimensiones explícitas («ancho por alto»), razón («4:5»), orientación («horizontal»), palabra de
++   resolución («4K») y archivo («MP4») son preferencias del usuario y se aplican sobre el preset.
++4. Una palabra de resolución u orientación **sin plataforma** resuelve a un preset genérico
++   (`generic-video-*`, `generic-vertical`…): no se atribuye una plataforma que el usuario no pidió. Si se
++   nombra una plataforma, gana su preset (de la misma resolución si existe) y se aplican sus restricciones;
++   la palabra genérica queda como preferencia.
++5. «Elige el formato más adecuado» es delegación: usa la preferencia de `formatos-y-composicion`
+    (compacto 1:1, vertical 3:4, horizontal 4:3) y justifica cualquier formato más extremo.
+-5. Destino desconocido: no inventes un preset. Razona si equivale a uno existente y pásalo con
++6. Destino desconocido: no inventes un preset. Razona si equivale a uno existente y pásalo con
+    `--preset`; si no, formato personalizado o, sin ningún dato, 1:1.
+ 
+-## Conflictos
+-Prevalece la petición explícita (regla de `formatos-y-composicion`), pero el conflicto se declara en
+-`resolution.conflicts` y `compliance`; nunca se corrige en silencio. Casos: dimensiones que no
+-cumplen la relación del destino, resolución por encima del máximo oficial, duración o fps fuera de
+-rango, formato de archivo no admitido por el destino, dimensiones impares para MP4.
++## Conflictos y preferencias
++Prevalece la petición explícita (regla de `formatos-y-composicion`), pero nada se corrige en silencio.
++Es **conflicto** (en `resolution.conflicts` y `compliance.obligations`) solo una incompatibilidad real con
++un dato `official_required` u `official_supported`: orientación o dimensiones no admitidas, resolución por
++encima del máximo oficial, duración o fps fuera del rango admitido, formato de archivo no admitido;
++también las dimensiones impares para MP4. Apartarse de un preset TrazoStudio o de un valor solo
++recomendado se registra en `compliance.preferences` y no degrada las obligaciones.
+ 
+ ## Composición adaptativa
+ El destino influye en encuadre, tamaño relativo del sujeto, márgenes, orientación, legibilidad en
+ pantalla pequeña, espacio reservado para texto y posición de lo esencial. Úsalo como restricción
+-técnica, no como plantilla: cada sujeto conserva su razonamiento artístico. En vídeo vertical
+-organiza lo esencial dentro del rectángulo efectivo de [zonas seguras](safe-zones.md); en formatos
+-con recorte conocido, evita lo importante en los bordes.
++técnica, no como plantilla: cada sujeto conserva su razonamiento artístico. Tú decides qué necesita
++protección; las capas de [zonas seguras](safe-zones.md) orientan y sus excesos son advertencias.
+ 
+ ## Boceto de trabajo frente a entrega
+ El boceto de trabajo (lo que pide el generador y lo que se mide) no es la resolución final. La
+diff --git a/baseline-0.2.0-rc.1/formatos-boceto/references/safe-zones.md b/candidate/formatos-boceto/references/safe-zones.md
+index 45e9e8f..0901095 100644
+--- a/baseline-0.2.0-rc.1/formatos-boceto/references/safe-zones.md
++++ b/candidate/formatos-boceto/references/safe-zones.md
+@@ -1,41 +1,43 @@
+-# Zonas seguras de publicación
++# Zonas seguras y capas de composición
+ 
+ Las plataformas superponen botones, descripciones, nombre de usuario, subtítulos, controles de
+-reproducción o elementos publicitarios. Las zonas del catálogo indican dónde colocar lo esencial.
++reproducción o elementos publicitarios. El contrato separa seis capas que no deben confundirse.
++
++| Capa (`composition.layers`) | Vinculante | Quién la define |
++|---|---|---|
++| `canvas_bounds` | Sí: límite físico; el raster maestro nunca se recorta, escala ni deforma | El lienzo |
++| `compositional_margins` | No: objetivos experimentales de `formatos-y-composicion` | Este skill |
++| `official_safe_zones.organic` | No vinculante, pero publicada por la plataforma para publicaciones orgánicas | Plataforma |
++| `official_safe_zones.ads_reference_only` | Nunca se aplica a publicaciones orgánicas | Plataforma (anuncios) |
++| `internal_recommendations` | No: referencia conservadora de TrazoStudio, declarada como tal | TrazoStudio |
++| `essential_regions` | Las declara el agente según la finalidad del encargo | Agente |
++| `ink_envelope` | Medida, no objetivo: la envolvente completa de tinta | Medición |
+ 
+ ## Representación
+ `safe_zone_library` de `assets/publication-presets.json` guarda cada zona como rectángulos
+-normalizados `[x0, y0, x1, y1]` sobre el lienzo completo (origen arriba a la izquierda, 0 a 1), por
+-tanto independientes de la resolución. `safe_rect` es el área segura y `unsafe` las franjas ocupadas.
+-Si la fuente dio píxeles, `reference_canvas` registra el lienzo sobre el que se declararon.
+-
+-## Qué zona se aplica
+-| Campo | Regla |
+-|---|---|
+-| `context: organic` | Se aplica a la publicación orgánica |
+-| `context: ad` | Referencia únicamente; nunca se aplica a una publicación orgánica |
+-| `basis: official` | La plataforma la publica (texto, diagrama o plantilla); `source` la identifica |
+-| `basis: trazo_recommendation` | Recomendación de TrazoStudio, declarada como tal; no es norma de la plataforma |
+-
+-El contrato (`composition.safe_zones`) separa `applied`, `reference_only_ads` y
+-`effective_safe_rect` (intersección de las zonas orgánicas aplicadas). `official_organic_zone` indica
+-si alguna zona aplicada es oficial. Sin zona oficial orgánica el agente puede usar la recomendación
+-interna y debe decir que lo es. Las plantillas de anuncios solo sirven para entender el riesgo.
++normalizados `[x0, y0, x1, y1]` sobre el lienzo completo (origen arriba a la izquierda, 0 a 1),
++independientes de la resolución. `safe_rect` es el área segura y `unsafe` las franjas ocupadas.
++Si la fuente dio píxeles, `reference_canvas` registra el lienzo sobre el que se declararon y
++`derivation` cómo se obtuvieron (texto, diagrama o plantilla medida).
+ 
+ ## Uso
+-- Coloca el sujeto esencial, el texto y los rasgos que no pueden taparse dentro de `effective_safe_rect`.
+-- Combínalo con los márgenes experimentales de `formatos-y-composicion`; no son umbrales de aprobación.
+-- Los extremos protegidos del encuadre (cabeza, pies, accesorios) deben caber en el área segura, o
+-  declararse como corte intencional. Si no caben, reduce el sujeto antes de recortar.
+-- Las zonas reales varían con dispositivo, versión de la aplicación y subtítulos; una zona no garantiza
+-  que nada se tape.
++- Decide qué necesita protección según la finalidad: normalmente rostro, texto y acción clave. No se exige
++  que toda la anatomía, los accesorios ni la envolvente de tinta quepan en una zona.
++- `--essential nombre=x0,y0,x1,y1` registra esas regiones; `--ink-bbox` registra la envolvente medida.
++  Ambas se comparan con cada capa y solo producen `composition_warnings`:
++  - `info`: la envolvente supera márgenes o zonas (es normal cuando hay extremidades o accesorios);
++  - `advisory`: una región esencial supera la recomendación interna;
++  - `warning`: una región esencial supera una zona oficial orgánica.
++- Una advertencia nunca degrada obligaciones, entorno ni verificación de datos.
++- No recortes contenido para satisfacer una zona. Si un elemento esencial debe quedar visible y no cabe,
++  la alternativa es recomponer en un nuevo boceto (posición o escala del sujeto) o aceptar el riesgo declarado.
++- Las zonas reales varían con dispositivo, versión de la aplicación y subtítulos; ninguna garantiza que nada se tape.
+ 
+ ## Referencias visuales
+-`scripts/render_safe_zones.py` genera un SVG por zona en `assets/safe-zones/` (rojo: no seguro;
+-verde continuo: orgánica; naranja discontinuo: solo anuncios). Son dibujos deterministas del
+-catálogo, no imágenes generadas, y se regeneran cuando cambia la zona.
++`scripts/render_safe_zones.py` genera un SVG por zona en `assets/safe-zones/` (rojo: no seguro; verde
++continuo: orgánica; naranja discontinuo: solo anuncios). Son dibujos deterministas del catálogo.
+ 
+ ## Límites
+-Varias cifras en píxeles se midieron sobre plantillas o diagramas oficiales (`derivation` lo indica,
+-con tolerancia de unos pocos píxeles). Si una fuente no declara el lienzo, la zona lo anota como
+-supuesto. No se publicó zona orgánica oficial para la mayoría de plataformas verticales.
++Varias cifras en píxeles se midieron sobre plantillas o diagramas oficiales (tolerancia de unos píxeles).
++Si una fuente no declara el lienzo, la zona lo anota como supuesto. La mayoría de plataformas verticales no
++publican zona orgánica oficial; la recomendación interna está pendiente de evaluación empírica.
+diff --git a/baseline-0.2.0-rc.1/formatos-boceto/scripts/resolve_format.py b/candidate/formatos-boceto/scripts/resolve_format.py
+index 69b3622..17b8f9a 100644
+--- a/baseline-0.2.0-rc.1/formatos-boceto/scripts/resolve_format.py
++++ b/candidate/formatos-boceto/scripts/resolve_format.py
+@@ -7,6 +7,7 @@ images. Standard library only (Pillow is needed solely by canvas_adapter.py, use
+     python resolve_format.py validate
+     python resolve_format.py list
+     python resolve_format.py resolve "Quiero una tortuga karateka para YouTube Shorts" --format mp4
++    python resolve_format.py resolve "YouTube Shorts" --canvas 1026,1824 --ink-bbox 95,360,921,1532 --essential face=375,360,735,700
+ """
+ import argparse
+ import json
+@@ -16,26 +17,33 @@ import sys
+ import unicodedata
+ from pathlib import Path
+ 
+-VERSION = '0.2.0-rc.1'
+-CONTRACT_VERSION = '1.0'
++VERSION = '0.3.0-rc.1'
++CONTRACT_VERSION = '2.0'
+ ASSETS = Path(__file__).resolve().parents[1] / 'assets'
+ FACT_CLASSES = ('official_required', 'official_supported', 'official_recommended',
+                 'trazo_preset', 'user_preference', 'unverified')
+ OFFICIAL = FACT_CLASSES[:3]
++BINDING = ('official_required', 'official_supported')  # exceeding what the platform requires or accepts is a real incompatibility
+ SOURCE_KINDS = ('official_doc', 'standard', 'implementation', 'internal')
+ STATUSES = ('verified', 'partially_verified', 'unverified', 'internal')
+ CONTEXTS = ('organic', 'ad', 'any')
++ORIENTATIONS = ('portrait', 'landscape', 'square')
+ DELEGATED_RATIO = {'compact': (1, 1), 'vertical': (3, 4), 'horizontal': (4, 3)}
+-KEYWORD_PRESETS = (('vertical', 'generic-vertical'), ('square', 'generic-square'), ('horizontal', 'generic-horizontal'))
+-RESOLUTION_WORDS = {'4k': (3840, 2160), 'uhd': (3840, 2160), '2160p': (3840, 2160), 'qhd': (2560, 1440),
+-                    '2k': (2560, 1440), '1440p': (2560, 1440), 'full hd': (1920, 1080), 'fullhd': (1920, 1080),
+-                    'fhd': (1920, 1080), '1080p': (1920, 1080), '720p': (1280, 720)}
++FAMILY_SIZES = {'hd': (1280, 720), 'fullhd': (1920, 1080), 'qhd': (2560, 1440), '4k': (3840, 2160)}
++RESOLUTION_WORDS = {'4k': '4k', 'uhd': '4k', '2160p': '4k', 'ultra hd': '4k', 'qhd': 'qhd', '2k': 'qhd', '1440p': 'qhd',
++                    'full hd': 'fullhd', 'fullhd': 'fullhd', 'fhd': 'fullhd', '1080p': 'fullhd', 'hd completo': 'fullhd',
++                    '720p': 'hd', 'hd': 'hd'}
++ORIENTATION_WORDS = {'vertical': 'portrait', 'portrait': 'portrait', 'horizontal': 'landscape', 'apaisado': 'landscape',
++                     'landscape': 'landscape', 'cuadrado': 'square', 'cuadrada': 'square', 'square': 'square'}
+ FORMAT_WORDS = ('mp4', 'gif', 'png', 'svg')
+ DELEGATION = ('escoge el formato', 'elige el formato', 'el formato mas adecuado', 'el mas adecuado',
+               'mejor formato', 'choose the best format', 'pick the best format')
+ DIM_RE = re.compile(r'\b(\d{2,5})\s*(?:x|por|by)\s*(\d{2,5})\b')
++RATIO_RE = re.compile(r'(?<![\d.])(\d{1,3}):(\d{1,3})(?![\d.])')
+ DATUM_KEYS = ('recommended_resolution', 'min_dimensions', 'max_dimensions', 'file_formats', 'duration_s', 'fps',
+-              'max_file_size_mb', 'physical_size')
++              'max_file_size_mb', 'physical_size', 'accepted_orientations')
++MARGIN_TARGET, SEPARATION_TARGET = 0.05, 0.03  # experimental objectives of formatos-y-composicion
++NO_CROP = 'Cropping or deforming the master raster is not allowed; decide whether the element needs protection.'
+ 
+ 
+ def load_json(path):
+@@ -127,6 +135,9 @@ def validate_catalog(catalog, sources, capabilities):
+         shared.add(key)
+         if item['default'] not in item['candidates'] or any(c not in ids for c in item['candidates']):
+             errors.append(f"ambiguous alias {item['alias']!r}: invalid candidates or default")
++    revision = capabilities.get('exporter_revision') or {}
++    if not re.fullmatch(r'[0-9a-f]{40}', revision.get('git_commit', '')) or not revision.get('git_blob_ids'):
++        errors.append('exporter-capabilities: exporter_revision must identify a git commit and file blob ids')
+     return errors
+ 
+ 
+@@ -154,16 +165,13 @@ def _check_preset(preset, registry, library, platforms, capabilities, owners):
+             errors.append(f'{pid}.{field}: unknown source {source}')
+         elif klass in OFFICIAL and registry[source]['kind'] not in ('official_doc', 'standard'):
+             errors.append(f'{pid}.{field}: {klass} needs an official or standard source, got {registry[source]["kind"]}')
+-        elif klass in ('trazo_preset', 'unverified') and klass == 'trazo_preset' and source is None:
+-            errors.append(f'{pid}.{field}: missing source')
+-        if 'width' in node:
++        if 'width' in node and (field == 'recommended_resolution' or field.startswith('alternative')):
+             ratio = parse_ratio(node['aspect_ratio']) if node.get('aspect_ratio') else (p, q)
+             w, h = node['width'], node['height']
+-            if field in ('recommended_resolution',) or field.startswith('alternative'):
+-                if not exact_ratio(w, h, *ratio) and not node.get('ratio_exception'):
+-                    errors.append(f'{pid}.{field}: {w}x{h} does not match {ratio[0]}:{ratio[1]}')
+-                elif exact_ratio(w, h, *ratio) and node.get('ratio_exception'):
+-                    errors.append(f'{pid}.{field}: ratio_exception set on an exact ratio')
++            if not exact_ratio(w, h, *ratio) and not node.get('ratio_exception'):
++                errors.append(f'{pid}.{field}: {w}x{h} does not match {ratio[0]}:{ratio[1]}')
++            elif exact_ratio(w, h, *ratio) and node.get('ratio_exception'):
++                errors.append(f'{pid}.{field}: ratio_exception set on an exact ratio')
+     rec = preset.get('recommended_resolution')
+     if rec:
+         for label, op in (('min_dimensions', lambda a, b: a < b), ('max_dimensions', lambda a, b: a > b)):
+@@ -171,15 +179,24 @@ def _check_preset(preset, registry, library, platforms, capabilities, owners):
+             for axis in ('width', 'height'):
+                 if bound and bound.get(axis) is not None and op(rec[axis], bound[axis]):
+                     errors.append(f'{pid}: recommended {axis} violates {label}')
++    family = preset.get('resolution_family')
++    if family is not None:
++        if family not in FAMILY_SIZES:
++            errors.append(f'{pid}: unknown resolution_family {family}')
++        elif not rec or (rec['width'], rec['height']) != FAMILY_SIZES[family]:
++            errors.append(f'{pid}: recommended resolution does not match resolution_family {family}')
++    accepted = (preset.get('accepted_orientations') or {}).get('value')
++    if accepted is not None and (set(accepted) - set(ORIENTATIONS) or preset['orientation'] not in accepted):
++        errors.append(f'{pid}: accepted_orientations invalid or excludes the preset orientation')
+     for zid in preset.get('safe_zones', []):
+         if zid not in library:
+             errors.append(f'{pid}: unknown safe zone {zid}')
+     formats = (preset.get('file_formats') or {}).get('value', [])
+     known = set(capabilities['formats']) | set(capabilities.get('not_exportable_known', []))
+-    ytlike = {'mov', 'mpeg-1', 'mpeg-2', 'mpg', 'avi', 'wmv', 'mpegps', 'flv', '3gpp', 'dnxhr', 'prores', 'cineform', 'hevc',
++    tokens = {'mov', 'mpeg-1', 'mpeg-2', 'mpg', 'avi', 'wmv', 'mpegps', 'flv', '3gpp', 'dnxhr', 'prores', 'cineform', 'hevc',
+               'webm', 'm4v', 'mkv', 'heic', 'bmp', 'tiff', 'jpeg', 'jpg', 'webp', 'mp4', 'gif', 'png', 'svg'}
+     for fmt in formats:
+-        if fmt not in ytlike | known:
++        if fmt not in tokens | known:
+             errors.append(f'{pid}: unknown file format token {fmt}')
+     if preset.get('verification_status') == 'verified':
+         weak = [f for f, n in _datums(preset) if n.get('class') in ('trazo_preset', 'unverified')]
+@@ -187,6 +204,8 @@ def _check_preset(preset, registry, library, platforms, capabilities, owners):
+             errors.append(f'{pid}: marked verified but has trazo_preset/unverified data in {weak}')
+     for alias in preset.get('aliases', []):
+         key = normalize(alias)
++        if preset['platform'] != 'generic' and key in RESOLUTION_WORDS:
++            errors.append(f'{pid}: bare resolution alias {alias!r} would attribute a platform the user did not name')
+         if owners.setdefault(key, pid) != pid:
+             errors.append(f'alias {alias!r} shared by {owners[key]} and {pid}')
+     return errors
+@@ -247,6 +266,9 @@ def match_text(text, catalog):
+             for a, kind, ids, plat, default in _index(catalog) if _contains(tokens, a)]
+     platforms = sorted({h[4] for h in hits if h[2] == 'platform'})
+     specific = [h for h in hits if h[2] in ('preset', 'shared')]
++    # A platform-specific match outranks generic words (orientation, resolution); those become preferences.
++    if any(h[2] == 'shared' or by_id[h[3][0]]['platform'] != 'generic' for h in specific):
++        specific = [h for h in specific if h[2] == 'shared' or by_id[h[3][0]]['platform'] != 'generic']
+     if specific:
+         best = max((h[0], h[1]) for h in specific)
+         top = [h for h in specific if (h[0], h[1]) == best]
+@@ -254,6 +276,8 @@ def match_text(text, catalog):
+         if len(candidates) > 1 and platforms:
+             narrowed = [i for i in candidates if by_id[i]['platform'] in platforms]
+             candidates = narrowed or candidates
++        if len(candidates) == 1 and by_id[candidates[0]]['platform'] == 'generic' and len(platforms) == 1:
++            return _generic_on_platform(by_id[candidates[0]], platforms[0], catalog)
+         if len(candidates) == 1:
+             return 'resolved', candidates[0], candidates, []
+         defaults = [h[5] for h in top if h[2] == 'shared' and h[5] in candidates]
+@@ -274,8 +298,22 @@ def match_text(text, catalog):
+     return 'unresolved', None, [], []
+ 
+ 
++def _generic_on_platform(generic, platform, catalog):
++    """A generic word plus a named platform: use the platform preset of the same family, else its default."""
++    same = [p['id'] for p in catalog['presets'] if p['platform'] == platform and generic.get('resolution_family')
++            and p.get('resolution_family') == generic['resolution_family']]
++    if len(same) == 1:
++        return 'resolved', same[0], same, [f"{generic['id']} mapped to the {platform} preset of the same resolution"]
++    default = catalog['platforms'][platform].get('default_preset')
++    candidates = [p['id'] for p in catalog['presets'] if p['platform'] == platform]
++    if default:
++        return 'resolved_with_assumption', default, candidates, [
++            f"platform {platform} named with a generic word; assumed {default} and kept the word as a preference"]
++    return 'ambiguous', None, candidates, ['generic word and platform without a matching preset']
++
++
+ def parse_explicit(text):
+-    """Explicit dimensions, resolution words and file-format words found in free text."""
++    """Explicit dimensions, resolution words, orientation words and file-format words found in free text."""
+     norm = normalize(text)
+     out = {}
+     m = DIM_RE.search(norm)
+@@ -285,9 +323,16 @@ def parse_explicit(text):
+         if re.search(rf'\b{re.escape(word)}\b', norm):
+             out['resolution_word'] = word
+             break
++    for word, orientation in ORIENTATION_WORDS.items():
++        if re.search(rf'\b{word}\b', norm):
++            out['orientation'] = orientation
++            break
+     for word in FORMAT_WORDS:
+         if re.search(rf'\b{word}\b', norm):
+             out['format'] = word
++    ratio = RATIO_RE.search(norm)
++    if ratio and int(ratio[1]) > 0 and int(ratio[2]) > 0:
++        out['ratio'] = f'{ratio[1]}:{ratio[2]}'
+     return out
+ 
+ 
+@@ -318,11 +363,8 @@ def resolve(text='', catalog=None, sources=None, capabilities=None, preset_id=No
+         method = 'alias_match' if chosen or candidates else 'none'
+         if not chosen and not candidates:
+             norm = normalize(text)
+-            keyword = next((preset for word, preset in KEYWORD_PRESETS if re.search(rf'\b{word}\b', norm)), None)
+-            if keyword is None and re.search(r'\b(cuadrad\w*)\b', norm):
+-                keyword = 'generic-square'
+-            if keyword is None and re.search(r'\b(movil|celular|mobile)\b', norm):
+-                keyword = 'generic-vertical'
++            keyword = 'generic-square' if re.search(r'\bcuadrad\w*\b', norm) else \
++                'generic-vertical' if re.search(r'\b(movil|celular|mobile)\b', norm) else None
+             if keyword:
+                 status, chosen, method = 'resolved_with_assumption', keyword, 'orientation_keyword'
+                 notes.append(f'orientation word mapped to the generic preset {keyword}')
+@@ -344,10 +386,6 @@ def _custom_geometry(explicit, delegated, geometry):
+                 'ratio': reduce_ratio(explicit['width'], explicit['height']), 'note': 'custom format from explicit dimensions'}
+     if 'ratio' in explicit:
+         return {'method': 'explicit_ratio', 'ratio': parse_ratio(explicit['ratio']), 'note': 'custom aspect ratio'}
+-    if 'resolution_word' in explicit:
+-        w, h = RESOLUTION_WORDS[explicit['resolution_word']]
+-        return {'method': 'resolution_word', 'width': w, 'height': h, 'ratio': reduce_ratio(w, h),
+-                'note': f"resolution word {explicit['resolution_word']!r} read as the 16:9 landscape size"}
+     if delegated:
+         ratio = DELEGATED_RATIO[geometry or 'compact']
+         return {'method': 'delegated_selection', 'ratio': ratio,
+@@ -366,58 +404,124 @@ def _custom_preset(custom):
+     return preset
+ 
+ 
++def _section(status, checks=None, **extra):
++    return dict({'status': status, 'checks': checks or []}, **extra)
++
++
+ def _unresolved(text, explicit, status, method, candidates, notes, catalog):
++    detail = ('No preset matched. Interpret the destination semantically and pass --preset, or give dimensions or a '
++              'ratio. Without any format the formatos-boceto default is 1:1.' if status == 'unresolved' else
++              'Several presets fit; choose one with --preset or state the placement.')
+     return {'contract_version': CONTRACT_VERSION, 'resolver_version': VERSION, 'catalog_version': catalog.get('catalog_version'),
+             'request': {'text': text, 'explicit': explicit},
+-            'resolution': {'status': status, 'method': method, 'preset_id': None, 'candidates': candidates, 'notes': notes},
+-            'compliance': {'status': 'unresolved', 'checks': [{
+-                'id': 'destination', 'status': 'unresolved',
+-                'detail': 'No preset matched. Interpret the destination semantically and pass --preset, or give dimensions or a ratio. '
+-                          'Without any format the formatos-boceto default is 1:1.' if status == 'unresolved' else
+-                          'Several presets fit; choose one with --preset or state the placement.'}]}}
++            'resolution': {'status': status, 'method': method, 'preset_id': None, 'candidates': candidates,
++                           'notes': notes + [detail], 'conflicts': []},
++            'compliance': {'obligations': _section('not_evaluated'), 'environment': _section('not_evaluated'),
++                           'data_verification': _section('not_evaluated'), 'composition_warnings': [], 'preferences': []}}
+ 
+ 
+-def _zone_view(preset, library):
+-    applied, reference = [], []
++def _layers(preset, library):
++    organic, ads, internal = [], [], []
+     for zid in preset.get('safe_zones', []):
+         zone = library[zid]
+         entry = {k: zone[k] for k in ('id', 'context', 'basis', 'source', 'safe_rect', 'note')}
+-        (applied if zone['context'] == 'organic' else reference).append(entry)
+-    effective = None
+-    if applied:
+-        rects = [z['safe_rect'] for z in applied]
+-        effective = [max(r[0] for r in rects), max(r[1] for r in rects), min(r[2] for r in rects), min(r[3] for r in rects)]
+-    return {'applied': applied, 'effective_safe_rect': effective, 'reference_only_ads': reference,
+-            'official_organic_zone': any(z['basis'] == 'official' for z in applied),
+-            'rule': 'Ad zones are reference only and are never applied to organic posts. A trazo_recommendation is not an official rule.'}
++        if zone['context'] == 'ad':
++            ads.append(entry)
++        elif zone['basis'] == 'official':
++            organic.append(entry)
++        else:
++            internal.append(entry)
++
++    def intersect(zones):
++        if not zones:
++            return None
++        rects = [z['safe_rect'] for z in zones]
++        return [max(r[0] for r in rects), max(r[1] for r in rects), min(r[2] for r in rects), min(r[3] for r in rects)]
++
++    return {
++        'canvas_bounds': {'rect': [0, 0, 1, 1], 'binding': True,
++                          'rule': 'Physical limit of the canvas. The master raster is never cropped, scaled or deformed.'},
++        'compositional_margins': {'outer_fraction': MARGIN_TARGET, 'separation_fraction': SEPARATION_TARGET, 'binding': False,
++                                  'basis': 'experimental objectives of formatos-y-composicion, not approval thresholds'},
++        'official_safe_zones': {'organic': organic, 'organic_rect': intersect(organic), 'binding': False,
++                                'ads_reference_only': ads,
++                                'rule': 'Published by the platform for organic posts; keep what must stay readable inside. '
++                                        'Ad zones are reference only and are never applied to organic posts.'},
++        'internal_recommendations': {'zones': internal, 'rect': intersect(internal), 'binding': False,
++                                     'rule': 'TrazoStudio conservative reference, not a platform rule. Exceeding it is a warning.'},
++        'essential_regions': {'regions': [], 'decided_by': 'agent',
++                              'rule': 'The agent declares which elements need protection for this commission (e.g. face, text, '
++                                      'key action). Anatomy, accessories or the whole ink envelope are not required to fit a zone.'},
++        'ink_envelope': None}
+ 
+ 
+ def _contract(text, explicit, resolution, preset, catalog, capabilities):
+     p, q = parse_ratio(preset['aspect_ratio'])
+-    checks, conflicts = [], []
++    obligations, environment, data, warnings, preferences = [], [], [], [], []
++    conflicts = []
+     rec = preset.get('recommended_resolution')
+     target = (rec['width'], rec['height']) if rec else None
+     basis = rec['class'] if rec else None
++    explicit = dict(explicit)
+     word = explicit.get('resolution_word')
+-    if word and not (preset['id'].startswith('youtube-video-') or preset.get('custom')):
+-        w, h = RESOLUTION_WORDS[word]
+-        explicit = dict(explicit)
++    orientation = explicit.get('orientation')
++    if word and RESOLUTION_WORDS[word] != preset.get('resolution_family') and not preset.get('custom'):
++        w, h = FAMILY_SIZES[RESOLUTION_WORDS[word]]
+         explicit.setdefault('width', w if q <= p else h)
+         explicit.setdefault('height', h if q <= p else w)
++        preferences.append({'id': 'resolution_word', 'status': 'applied',
++                            'detail': f'{word!r} read as {explicit["width"]}x{explicit["height"]} in the preset orientation'})
++    accepted = preset.get('accepted_orientations')
++    if orientation and orientation != preset['orientation']:
++        if accepted and orientation not in accepted['value']:
++            conflicts.append({'kind': 'orientation_not_accepted', 'requested': orientation, 'accepted': accepted['value'],
++                              'class': accepted['class'], 'source': accepted['source']})
++        elif preset['platform'] == 'generic' and target and orientation != 'square' and p != q and 'width' not in explicit:
++            target, p, q = (target[1], target[0]), q, p
++            preferences.append({'id': 'orientation', 'status': 'applied', 'detail': f'{orientation} applied to the generic preset'})
++        else:
++            preferences.append({'id': 'orientation', 'status': 'differs_from_preset',
++                                'detail': f'{orientation} requested; the preset is {preset["orientation"]}. Choose an accepted '
++                                          'ratio for the destination or keep the preset.'})
++    if explicit.get('ratio') and not preset.get('custom') and 'width' not in explicit and parse_ratio(explicit['ratio']) != (p, q):
++        rp = parse_ratio(explicit['ratio'])
++        if accepted and orientation_of(*rp) not in accepted['value']:
++            conflicts.append({'kind': 'explicit_ratio_vs_destination', 'requested': f'{rp[0]}:{rp[1]}', 'accepted': accepted['value'],
++                              'class': accepted['class'], 'source': accepted['source']})
++        else:
++            preferences.append({'id': 'explicit_ratio', 'status': 'overrides_preset',
++                                'detail': f'{rp[0]}:{rp[1]} replaces the preset ratio {p}:{q}; no target size is assumed'})
++        p, q, target, basis = rp[0], rp[1], None, None
+     if 'width' in explicit and 'height' in explicit:
+         requested = (explicit['width'], explicit['height'])
+         if not preset.get('custom') and not exact_ratio(*requested, p, q):
+-            conflicts.append({'kind': 'explicit_dimensions_vs_destination', 'explicit': f'{requested[0]}x{requested[1]}',
+-                              'destination_ratio': f'{p}:{q}',
+-                              'precedence': 'explicit request (formatos-y-composicion); the destination ratio is not met'})
++            req_orientation = orientation_of(*reduce_ratio(*requested))
++            if accepted and req_orientation not in accepted['value']:
++                conflicts.append({'kind': 'explicit_dimensions_vs_destination', 'explicit': f'{requested[0]}x{requested[1]}',
++                                  'destination_ratio': f'{p}:{q}', 'class': accepted['class'], 'source': accepted['source'],
++                                  'detail': f'{req_orientation} is not accepted by the destination'})
++            else:
++                preferences.append({'id': 'explicit_dimensions', 'status': 'overrides_preset',
++                                    'detail': f'{requested[0]}x{requested[1]} differs from the preset ratio {p}:{q}; '
++                                              f'the preset ratio is a {basis} value, not an obligation'})
+         target, basis = requested, 'user_preference'
+-    ratio = (p, q) if (preset.get('custom') or not target or exact_ratio(*target, p, q)) else reduce_ratio(*target)
++    # A preset size flagged ratio_exception is an official rounding of the destination ratio: keep the ratio.
++    keep = preset.get('custom') or not target or exact_ratio(*target, p, q) or basis != 'user_preference'
++    ratio = (p, q) if keep else reduce_ratio(*target)
+     if target:
+         bound = preset.get('max_dimensions') or {}
+-        for axis, value in zip(('width', 'height'), target):
+-            if bound.get(axis) is not None and value > bound[axis]:
+-                conflicts.append({'kind': 'target_exceeds_platform_maximum', 'axis': axis, 'target': value,
+-                                  'maximum': bound[axis], 'class': bound['class']})
++        if bound.get('width') is not None and bound.get('height') is not None:
++            # A maximum such as "1080p" limits the short and the long side whatever the orientation.
++            for label, value, limit in (('short_side', min(target), min(bound['width'], bound['height'])),
++                                        ('long_side', max(target), max(bound['width'], bound['height']))):
++                if value > limit:
++                    conflicts.append({'kind': 'target_exceeds_platform_maximum', 'axis': label, 'target': value,
++                                      'maximum': limit, 'class': bound['class'], 'source': bound.get('source')})
++        else:
++            for axis, value in zip(('width', 'height'), target):
++                if bound.get(axis) is not None and value > bound[axis]:
++                    conflicts.append({'kind': 'target_exceeds_platform_maximum', 'axis': axis, 'target': value,
++                                      'maximum': bound[axis], 'class': bound['class'], 'source': bound.get('source')})
+     contract = {'contract_version': CONTRACT_VERSION, 'resolver_version': VERSION, 'catalog_version': catalog.get('catalog_version'),
+                 'request': {'text': text, 'explicit': explicit}, 'resolution': resolution}
+     contract['destination'] = {'preset': preset['id'], 'name': preset['name'], 'platform': preset['platform'],
+@@ -426,57 +530,76 @@ def _contract(text, explicit, resolution, preset, catalog, capabilities):
+                                'sources': sorted({n['source'] for _, n in _datums(preset) if n.get('source') not in (None, 'trazo-internal')})}
+     contract['composition'] = {
+         'aspect_ratio': f'{ratio[0]}:{ratio[1]}', 'ratio_terms': list(ratio), 'orientation': orientation_of(*ratio),
+-        'destination_aspect_ratio': f'{p}:{q}',
++        'destination_aspect_ratio': preset['aspect_ratio'],
+         'canvas_policy': {'preserve_original': True, 'allow_canvas_padding': True, 'allow_crop': False,
+                           'allow_distortion': False, 'allow_master_scaling': False},
+-        'safe_zones': _zone_view(preset, catalog.get('safe_zone_library', {})),
+-        'margins': 'agent decides; 5% outer and 3% separation remain experimental targets of formatos-y-composicion'}
++        'layers': _layers(preset, catalog.get('safe_zone_library', {}))}
+     contract['generator'] = {'requested_dimensions': None, 'native_capabilities': 'unknown',
+                              'note': 'Fill after confirming the generator; a prompt does not prove native support.'}
+     contract['generated'] = {'dimensions': None, 'measured': False}
+     contract['adapted_canvas'] = {'status': 'not_executed', 'tool': 'scripts/canvas_adapter.py'}
+-    contract['export'] = _export_section(preset, explicit, target, basis, capabilities, checks, ratio, catalog)
++    contract['export'] = _export_section(preset, explicit, target, basis, capabilities, obligations, environment,
++                                         preferences, conflicts, ratio, catalog)
+     contract['constraints'] = list(preset.get('constraints', []))
+-    contract['environment'] = {'exporter_capabilities_source': capabilities.get('source'),
++    contract['environment'] = {'exporter_revision': (capabilities.get('exporter_revision') or {}).get('git_commit'),
+                                'exporter_capabilities_verified_on': capabilities.get('verified_on')}
++    for conflict in conflicts:
++        obligations.append({'id': conflict['kind'], 'status': 'conflict', 'detail': conflict})
+     status = preset['verification_status']
+-    checks.append({'id': 'catalog_verification', 'status': 'meets' if status == 'verified' else 'unverified',
+-                   'detail': f'preset is {status}; see the class of each field'})
++    data.append({'id': 'catalog_verification', 'status': status, 'detail': 'see the class of each field'})
+     if preset.get('context') == 'ad':
+-        checks.append({'id': 'advertising_spec', 'status': 'partial',
+-                       'detail': 'this preset documents an advertising placement, not an organic post'})
+-    if not contract['composition']['safe_zones']['applied'] and preset['content_type'] in ('video', 'image'):
+-        checks.append({'id': 'organic_safe_zone', 'status': 'unverified', 'detail': 'no organic safe zone is published or recommended'})
+-    for conflict in conflicts:
+-        checks.append({'id': conflict['kind'], 'status': 'conflict', 'detail': conflict})
++        data.append({'id': 'advertising_spec', 'status': 'note', 'detail': 'advertising placement, not an organic post'})
++    layers = contract['composition']['layers']
++    if preset['content_type'] in ('video', 'image') and not layers['official_safe_zones']['organic']:
++        data.append({'id': 'official_organic_safe_zone', 'status': 'not_published',
++                     'detail': 'no official organic zone; internal recommendations, if any, are non-binding'})
+     resolution['conflicts'] = conflicts
+-    contract['compliance'] = {'status': _overall(checks), 'checks': checks}
++    if resolution['status'] == 'resolved_with_assumption':
++        preferences.append({'id': 'assumption', 'status': 'assumed', 'detail': resolution['notes']})
++    contract['compliance'] = {
++        'obligations': _section(_worst(obligations, ('blocked', 'conflict'), 'meets'), obligations,
++                                scope='platform requirements and accepted limits, and technical file-format requirements'),
++        'environment': _section(_worst(environment, ('blocked', 'partial', 'unverified'), 'meets'), environment,
++                                scope='what the current TrazoStudio revision can execute',
++                                exporter_revision=contract['environment']['exporter_revision']),
++        'data_verification': _section(status, data, scope='how the catalog data behind this contract was verified'),
++        'composition_warnings': warnings, 'preferences': preferences}
+     return contract
+ 
+ 
+-def _overall(checks):
+-    order = ('blocked', 'conflict', 'partial', 'unverified', 'meets')
+-    states = {c['status'] for c in checks} or {'meets'}
+-    return next(s for s in order if s in states)
++def _worst(checks, order, default):
++    states = {c['status'] for c in checks}
++    return next((s for s in order if s in states), default)
+ 
+ 
+ def _default_format(content):
+-    return {'video': 'mp4', 'animation': 'gif', 'image': 'png', 'vector': 'svg'}.get(content)
++    return {'video': 'mp4', 'animation': 'gif', 'image': 'png', 'vector': 'svg', 'document': 'png'}.get(content)
++
++
++def _limit_kind(node):
++    return 'obligation' if node and node.get('class') in BINDING else 'recommendation'
+ 
+ 
+-def _export_section(preset, explicit, target, basis, capabilities, checks, ratio, catalog):
+-    supported = (preset.get('file_formats') or {}).get('value', [])
++def _export_section(preset, explicit, target, basis, capabilities, obligations, environment, preferences, conflicts, ratio, catalog):
++    fmt_node = preset.get('file_formats') or {}
++    supported = fmt_node.get('value', [])
+     fmt = explicit.get('format') or _default_format(preset['content_type'])
+     section = {'format': fmt, 'target': None, 'achievable_now': None, 'fps': {}, 'duration_s': {}}
+     if target:
+         section['target'] = {'width': target[0], 'height': target[1], 'basis': basis}
+         if fmt == 'mp4' and (target[0] % 2 or target[1] % 2):
+-            checks.append({'id': 'even_dimensions', 'status': 'blocked', 'detail': 'H.264 4:2:0 MP4 needs even width and height'})
+-    if fmt and supported and fmt not in supported and not (preset['platform'] == 'generic'):
+-        checks.append({'id': 'file_format', 'status': 'conflict', 'detail': f'{fmt} is not among the destination formats {supported}'})
++            obligations.append({'id': 'even_dimensions', 'status': 'blocked', 'detail': 'H.264 4:2:0 MP4 needs even width and height'})
++    if fmt and supported and fmt not in supported and preset['platform'] != 'generic':
++        item = {'kind': 'file_format_not_accepted', 'format': fmt, 'accepted': supported, 'class': fmt_node.get('class')}
++        if _limit_kind(fmt_node) == 'obligation':
++            conflicts.append(item)
++        else:
++            preferences.append({'id': 'file_format', 'status': 'outside_recommendation', 'detail': item})
+     cap = capabilities['formats'].get(fmt) if fmt else None
+-    if fmt and cap is None:
+-        checks.append({'id': 'exporter', 'status': 'blocked', 'detail': f'the current TrazoStudio has no {fmt} exporter'})
++    if not fmt:
++        environment.append({'id': 'export_format', 'status': 'unverified', 'detail': 'no delivery format was requested or implied; state one (--format)'})
++    elif cap is None:
++        environment.append({'id': 'exporter', 'status': 'blocked', 'detail': f'the current TrazoStudio has no {fmt} exporter'})
+     elif cap:
+         section['exporter_status'] = cap['status']
+         limit = cap.get('max_side_px')
+@@ -485,54 +608,72 @@ def _export_section(preset, explicit, target, basis, capabilities, checks, ratio
+             section['achievable_now'] = {'width': got[0], 'height': got[1], 'limit': f'max side {limit} px'}
+             if got != tuple(target):
+                 drift = '' if exact_ratio(*got, *ratio) else ' (even rounding changes the ratio slightly)'
+-                checks.append({'id': 'export_resolution', 'status': 'partial',
+-                               'detail': f'target {target[0]}x{target[1]} exceeds the current exporter; achievable {got[0]}x{got[1]}{drift}'})
++                environment.append({'id': 'export_resolution', 'status': 'partial',
++                                    'detail': f'target {target[0]}x{target[1]} exceeds the current exporter; achievable {got[0]}x{got[1]}{drift}'})
++            else:
++                environment.append({'id': 'export_resolution', 'status': 'meets', 'detail': 'target within the exporter limit'})
++        elif target and cap.get('resolution_policy') == 'working_sketch_size':
++            section['achievable_now'] = {'width': None, 'height': None, 'limit': 'working-sketch size; no resize at export'}
++            environment.append({'id': 'export_resolution', 'status': 'unverified', 'detail':
++                                f'{fmt} is exported at the working-sketch size: {target[0]}x{target[1]} is met only if the '
++                                'adapted sketch measures exactly that; there is no publication-resolution exporter'})
+         elif target and not limit:
+-            checks.append({'id': 'export_resolution', 'status': 'meets', 'detail': f'{fmt} export is not bound to a pixel size'})
++            environment.append({'id': 'export_resolution', 'status': 'meets', 'detail': f'{fmt} export is not bound to a pixel size'})
+         production = catalog.get('production_defaults', {}).get(preset['content_type']) or {}
+         section['fps']['production_now'] = cap.get('fps')
+         section['duration_s']['production_options'] = cap.get('duration_options_s')
+         if production:
+             section['duration_s']['production_default'] = production.get('duration_s')
+             section['fps']['production_default'] = production.get('fps')
+-        _check_fps(section, explicit, cap, preset, checks)
++        _check_fps(section, explicit, cap, preset, environment, preferences, conflicts)
+     dur = preset.get('duration_s')
+     if dur:
+         section['duration_s']['platform'] = {k: dur.get(k) for k in ('min', 'max', 'class', 'source')}
+     if 'duration_s' in explicit:
+-        _check_duration(section, explicit['duration_s'], dur, cap, checks)
++        _check_duration(section, explicit['duration_s'], dur, cap, environment, preferences, conflicts)
+     fps = preset.get('fps')
+     if fps:
+         section['fps']['platform'] = {k: fps.get(k) for k in ('recommended', 'supported', 'class', 'source')}
+     return section
+ 
+ 
+-def _check_duration(section, value, dur, cap, checks):
++def _platform_limit(item, node, preferences, conflicts):
++    if _limit_kind(node) == 'obligation':
++        conflicts.append(item)
++    else:
++        preferences.append({'id': item['kind'], 'status': 'outside_recommendation', 'detail': item})
++
++
++def _check_duration(section, value, dur, cap, environment, preferences, conflicts):
+     section['duration_s']['requested'] = value
+     if dur and dur.get('max') is not None and value > dur['max']:
+-        checks.append({'id': 'duration_platform', 'status': 'conflict', 'detail': f'requested {value} s exceeds the platform maximum {dur["max"]} s'})
++        _platform_limit({'kind': 'duration_above_platform_maximum', 'requested': value, 'maximum': dur['max'],
++                         'class': dur['class'], 'source': dur.get('source')}, dur, preferences, conflicts)
+     if dur and dur.get('min') is not None and value < dur['min']:
+-        checks.append({'id': 'duration_platform', 'status': 'conflict', 'detail': f'requested {value} s is below the platform minimum {dur["min"]} s'})
++        _platform_limit({'kind': 'duration_below_platform_minimum', 'requested': value, 'minimum': dur['min'],
++                         'class': dur['class'], 'source': dur.get('source')}, dur, preferences, conflicts)
+     options = (cap or {}).get('duration_options_s')
+     if options and value not in options:
+-        checks.append({'id': 'duration_exporter', 'status': 'partial', 'detail': f'the current exporter offers only {options} s'})
++        environment.append({'id': 'duration_exporter', 'status': 'partial', 'detail': f'the current exporter offers only {options} s'})
+ 
+ 
+-def _check_fps(section, explicit, cap, preset, checks):
++def _check_fps(section, explicit, cap, preset, environment, preferences, conflicts):
+     if 'fps' not in explicit:
+         return
+     value = explicit['fps']
+     section['fps']['requested'] = value
+-    node = (preset.get('fps') or {}).get('supported')
+-    if isinstance(node, dict) and not node.get('min', value) <= value <= node.get('max', value):
+-        checks.append({'id': 'fps_platform', 'status': 'conflict', 'detail': f'{value} fps is outside the platform range {node}'})
+-    elif isinstance(node, list) and value not in node and (preset.get('fps') or {}).get('class') in OFFICIAL[:1]:
+-        checks.append({'id': 'fps_platform', 'status': 'conflict', 'detail': f'{value} fps is not in {node}'})
++    node = preset.get('fps') or {}
++    supported = node.get('supported')
++    outside = (isinstance(supported, dict) and not supported.get('min', value) <= value <= supported.get('max', value)) or \
++              (isinstance(supported, list) and value not in supported)
++    if outside:
++        _platform_limit({'kind': 'fps_outside_platform_range', 'requested': value, 'range': supported,
++                         'class': node.get('class'), 'source': node.get('source')}, node, preferences, conflicts)
+     fixed = (cap.get('fps') or {}).get('fixed') or (cap.get('fps') or {}).get('capture_request')
+     if fixed and value != fixed:
+-        checks.append({'id': 'fps_exporter', 'status': 'partial', 'detail': f'the current exporter works at {fixed} fps'})
++        environment.append({'id': 'fps_exporter', 'status': 'partial', 'detail': f'the current exporter works at {fixed} fps'})
+     elif fixed and not (cap.get('fps') or {}).get('fixed'):
+-        checks.append({'id': 'fps_exporter', 'status': 'partial', 'detail': 'the exporter requests the rate but does not guarantee it'})
++        environment.append({'id': 'fps_exporter', 'status': 'unverified', 'detail': 'the exporter requests the rate but does not guarantee it'})
+ 
+ 
+ # ----------------------------------------------------------------- adaptation
+@@ -546,51 +687,85 @@ def attach_adaptation(contract, image, destination, max_pixels):
+     contract['generated'] = {'dimensions': report['original_size'], 'measured': True}
+     contract['adapted_canvas'] = {'status': 'executed', 'tool': 'scripts/canvas_adapter.py', **report}
+     ok = all(report[k] for k in ('exact_ratio_verified', 'pixels_verified', 'padding_verified', 'source_hash_unchanged'))
+-    contract['compliance']['checks'].append({'id': 'canvas_adaptation', 'status': 'meets' if ok else 'blocked',
+-                                             'detail': 'exact ratio, pixel, padding and source-hash checks of the adapter'})
+-    contract['compliance']['status'] = _overall(contract['compliance']['checks'])
++    env = contract['compliance']['environment']
++    env['checks'].append({'id': 'canvas_adaptation', 'status': 'meets' if ok else 'blocked',
++                          'detail': 'exact ratio, pixel, padding and source-hash checks of the adapter'})
++    env['status'] = _worst(env['checks'], ('blocked', 'partial', 'unverified'), 'meets')
+     return contract
+ 
+ 
+-# ----------------------------------------------------------------- envelope
++# ------------------------------------------------------- composition evidence
+ 
+-def envelope_check(safe_rect, bbox, canvas):
+-    """Compare a measured ink envelope (pixels, x0 y0 x1 y1 on the canvas) with a normalised safe rectangle."""
++def _normalized_box(box, canvas):
+     width, height = canvas
+-    x0, y0, x1, y1 = bbox
++    x0, y0, x1, y1 = box
+     if not (0 <= x0 < x1 <= width and 0 <= y0 < y1 <= height):
+-        raise ValueError('The envelope must lie inside the canvas')
+-    norm = [x0 / width, y0 / height, x1 / width, y1 / height]
+-    over = {'left': max(0.0, safe_rect[0] - norm[0]), 'top': max(0.0, safe_rect[1] - norm[1]),
+-            'right': max(0.0, norm[2] - safe_rect[2]), 'bottom': max(0.0, norm[3] - safe_rect[3])}
+-    return {'envelope_normalized': [round(v, 4) for v in norm], 'inside': all(v <= 1e-9 for v in over.values()),
+-            'overflow_fraction': {k: round(v, 4) for k, v in over.items()},
++        raise ValueError('The box must lie inside the canvas')
++    return [x0 / width, y0 / height, x1 / width, y1 / height]
++
++
++def box_vs_rect(rect, box, canvas):
++    """Compare a box (pixels on the canvas) with a normalised rectangle; report any overflow per side."""
++    width, height = canvas
++    norm = _normalized_box(box, canvas)
++    over = {'left': max(0.0, rect[0] - norm[0]), 'top': max(0.0, rect[1] - norm[1]),
++            'right': max(0.0, norm[2] - rect[2]), 'bottom': max(0.0, norm[3] - rect[3])}
++    return {'box_normalized': [round(v, 4) for v in norm], 'inside': all(v <= 1e-9 for v in over.values()),
+             'overflow_px': {'left': round(over['left'] * width), 'right': round(over['right'] * width),
+                             'top': round(over['top'] * height), 'bottom': round(over['bottom'] * height)}}
+ 
+ 
+-def attach_envelope(contract, bbox, canvas):
+-    """Record whether the measured ink envelope fits the effective organic safe rectangle."""
+-    zones = contract['composition']['safe_zones']
+-    rect = zones['effective_safe_rect']
+-    if rect is None:
+-        result = {'status': 'unverified', 'detail': 'no organic safe zone applies'}
+-        contract['composition']['envelope_check'] = result
+-        contract['compliance']['checks'].append({'id': 'envelope_in_safe_zone', 'status': 'unverified', 'detail': result['detail']})
+-    else:
+-        result = envelope_check(rect, bbox, canvas)
+-        result['safe_rect_basis'] = [z['basis'] for z in zones['applied']]
+-        contract['composition']['envelope_check'] = result
+-        contract['compliance']['checks'].append({
+-            'id': 'envelope_in_safe_zone', 'status': 'meets' if result['inside'] else 'partial',
+-            'detail': 'ink envelope inside the safe rectangle' if result['inside'] else
+-            f"ink envelope exceeds the safe rectangle by {result['overflow_px']} px; reduce or move the subject, or declare an intentional cut"})
+-    contract['compliance']['status'] = _overall(contract['compliance']['checks'])
++def attach_composition(contract, canvas, ink_bbox=None, essential=None):
++    """Record the measured ink envelope and agent-declared essential regions against every layer.
++
++    Results are composition warnings only: they never change obligations, environment or data status.
++    """
++    if contract['resolution'].get('preset_id') is None:
++        raise ValueError('cannot evaluate composition without a resolved format')
++    layers = contract['composition']['layers']
++    warnings = contract['compliance']['composition_warnings']
++    references = [('official_organic_zone', layers['official_safe_zones']['organic_rect']),
++                  ('internal_recommendation', layers['internal_recommendations']['rect'])]
++    m = MARGIN_TARGET
++    margin_rect = [m, m, 1 - m, 1 - m]
++    if ink_bbox is not None:
++        envelope = {'box_px': list(ink_bbox), 'canvas': list(canvas),
++                    'compositional_margins': box_vs_rect(margin_rect, ink_bbox, canvas)}
++        for name, rect in references:
++            if rect is not None:
++                envelope[name] = box_vs_rect(rect, ink_bbox, canvas)
++        layers['ink_envelope'] = envelope
++        if not envelope['compositional_margins']['inside']:
++            warnings.append({'id': 'ink_envelope_vs_margins', 'severity': 'info', 'detail':
++                             f"the ink envelope enters the experimental {m:.0%} margin by {envelope['compositional_margins']['overflow_px']} px"})
++        for name, _ in references:
++            if name in envelope and not envelope[name]['inside']:
++                warnings.append({'id': f'ink_envelope_vs_{name}', 'severity': 'info', 'detail':
++                                 f"the full ink envelope exceeds the {name.replace('_', ' ')} by {envelope[name]['overflow_px']} px. "
++                                 'This is expected when anatomy or accessories extend beyond it; check essential regions instead. ' + NO_CROP})
++    for label, box in (essential or {}).items():
++        region = {'name': label, 'box_px': list(box), 'box_normalized': [round(v, 4) for v in _normalized_box(box, canvas)]}
++        for name, rect in references:
++            if rect is not None:
++                region[name] = box_vs_rect(rect, box, canvas)
++                if not region[name]['inside']:
++                    severity = 'warning' if name == 'official_organic_zone' else 'advisory'
++                    warnings.append({'id': f'essential_{label}_vs_{name}', 'severity': severity, 'detail':
++                                     f"essential region {label!r} exceeds the {name.replace('_', ' ')} by {region[name]['overflow_px']} px; "
++                                     'it may be covered by the interface. Recompose in a new sketch if it must stay visible. ' + NO_CROP})
++        layers['essential_regions']['regions'].append(region)
+     return contract
+ 
+ 
+ # ------------------------------------------------------------------------ CLI
+ 
++def _box(text):
++    values = [int(v) for v in text.split(',')]
++    if len(values) != 4:
++        raise argparse.ArgumentTypeError('expected x0,y0,x1,y1')
++    return values
++
++
+ def main(argv=None):
+     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+     sub = parser.add_subparsers(dest='command', required=True)
+@@ -604,9 +779,13 @@ def main(argv=None):
+     r.add_argument('--fps', type=int); r.add_argument('--delegated', action='store_true')
+     r.add_argument('--geometry', choices=sorted(DELEGATED_RATIO))
+     r.add_argument('--image'); r.add_argument('--adapted-out'); r.add_argument('--max-pixels', type=int)
+-    r.add_argument('--ink-bbox', help='x0,y0,x1,y1 of the measured ink on the final canvas, in pixels')
+-    r.add_argument('--canvas', help='W,H of the final canvas the bbox refers to')
++    r.add_argument('--canvas', help='W,H of the final canvas that --ink-bbox and --essential refer to')
++    r.add_argument('--ink-bbox', type=_box, help='x0,y0,x1,y1 of the measured ink, in pixels')
++    r.add_argument('--essential', action='append', default=[], metavar='NAME=x0,y0,x1,y1',
++                   help='region the agent decided must stay visible (repeatable)')
+     args = parser.parse_args(argv)
++    if hasattr(sys.stdout, 'reconfigure'):
++        sys.stdout.reconfigure(encoding='utf-8')  # JSON may contain non-ASCII text; Windows consoles default to a legacy code page
+     catalog, sources, capabilities = load_assets(args.catalog, args.sources, args.capabilities)
+     if args.command == 'validate':
+         errors = validate_catalog(catalog, sources, capabilities)
+@@ -625,12 +804,16 @@ def main(argv=None):
+         if contract['resolution'].get('preset_id') is None:
+             parser.error('cannot adapt without a resolved format')
+         attach_adaptation(contract, args.image, args.adapted_out, args.max_pixels)
+-    if args.ink_bbox:
++    if args.ink_bbox or args.essential:
+         if not args.canvas:
+-            parser.error('--ink-bbox needs --canvas')
++            parser.error('--ink-bbox and --essential need --canvas')
+         if contract['resolution'].get('preset_id') is None:
+-            parser.error('cannot check an envelope without a resolved format')
+-        attach_envelope(contract, [int(v) for v in args.ink_bbox.split(',')], [int(v) for v in args.canvas.split(',')])
++            parser.error('cannot evaluate composition without a resolved format')
++        essential = {}
++        for item in args.essential:
++            name, _, box = item.partition('=')
++            essential[name] = _box(box)
++        attach_composition(contract, [int(v) for v in args.canvas.split(',')], args.ink_bbox, essential)
+     print(json.dumps(contract, indent=2, ensure_ascii=False))
+     return 0
+ 
+diff --git a/baseline-0.2.0-rc.1/formatos-boceto/tests/test_publication_formats.py b/candidate/formatos-boceto/tests/test_publication_formats.py
+index edb5d3a..d71bbce 100644
+--- a/baseline-0.2.0-rc.1/formatos-boceto/tests/test_publication_formats.py
++++ b/candidate/formatos-boceto/tests/test_publication_formats.py
+@@ -7,6 +7,8 @@ import copy
+ import hashlib
+ import json
+ import re
++import shutil
++import subprocess
+ import sys
+ import tempfile
+ import unittest
+@@ -27,7 +29,13 @@ def contract(text, **kw):
+ 
+ 
+ def checks(c):
+-    return {k['id']: k['status'] for k in c['compliance']['checks']}
++    """Flatten every status dimension of the contract into {check id: status or severity}."""
++    comp, out = c['compliance'], {}
++    for section in ('obligations', 'environment', 'data_verification'):
++        out.update({k['id']: k['status'] for k in comp[section]['checks']})
++    out.update({w['id']: w['severity'] for w in comp['composition_warnings']})
++    out.update({p['id']: p['status'] for p in comp['preferences']})
++    return out
+ 
+ 
+ class CatalogIntegrity(unittest.TestCase):
+@@ -82,8 +90,10 @@ class CatalogIntegrity(unittest.TestCase):
+         self.assertEqual(BY_ID['youtube-shorts']['duration_s']['class'], 'official_required')
+ 
+     def test_archive_hashes_match_the_registry_when_the_archive_is_present(self):
+-        archive = SKILL.parent.parent / 'research-raw'
+-        if not archive.exists():
++        archives = [SKILL.parent.parent / 'research-raw',
++                    SKILL.parent.parent.parent / 'TS-PUBLICATION-FORMATS-001' / 'research-raw']
++        archive = next((a for a in archives if a.exists()), None)
++        if archive is None:
+             self.skipTest('research archive is not part of the portable package')
+         for name, digest in SOURCES['research_archive_sha256'].items():
+             self.assertEqual(hashlib.sha256((archive / name).read_bytes()).hexdigest(), digest)
+@@ -99,16 +109,17 @@ class SafeZones(unittest.TestCase):
+ 
+     def test_ads_are_never_applied_to_organic_presets(self):
+         c = contract('Para un Reel de Instagram')
+-        zones = c['composition']['safe_zones']
+-        self.assertEqual([z['context'] for z in zones['applied']], ['organic'])
+-        self.assertEqual(zones['applied'][0]['basis'], 'trazo_recommendation')
+-        self.assertEqual([z['id'] for z in zones['reference_only_ads']], ['meta-ads-vertical-9x16'])
+-        self.assertFalse(zones['official_organic_zone'])
++        layers = c['composition']['layers']
++        self.assertEqual(layers['official_safe_zones']['organic'], [])
++        self.assertEqual([z['id'] for z in layers['internal_recommendations']['zones']], ['trazo-vertical-9x16-conservative'])
++        self.assertEqual(layers['internal_recommendations']['zones'][0]['basis'], 'trazo_recommendation')
++        self.assertEqual([z['id'] for z in layers['official_safe_zones']['ads_reference_only']], ['meta-ads-vertical-9x16'])
++        self.assertEqual(checks(c)['official_organic_safe_zone'], 'not_published')
+ 
+     def test_official_organic_zone_is_reported_as_official(self):
+-        zones = contract('video vertical de linkedin')['composition']['safe_zones']
+-        self.assertTrue(zones['official_organic_zone'])
+-        self.assertEqual(zones['applied'][0]['id'], 'linkedin-vertical-video-9x16')
++        zones = contract('video vertical de linkedin')['composition']['layers']['official_safe_zones']
++        self.assertEqual(zones['organic'][0]['id'], 'linkedin-vertical-video-9x16')
++        self.assertEqual(zones['organic_rect'], zones['organic'][0]['safe_rect'])
+ 
+     def test_internal_recommendations_are_labelled_and_use_the_internal_source(self):
+         for zone in CATALOG['safe_zone_library'].values():
+@@ -141,8 +152,8 @@ class NaturalLanguage(unittest.TestCase):
+         ('presentación 4:3', 'presentation-4x3', 'resolved'),
+         ('En formato cuadrado', 'generic-square', 'resolved'),
+         ('Vertical para móvil', 'generic-vertical', 'resolved'),
+-        ('Quiero un MP4 Full HD', 'youtube-video-fullhd', 'resolved'),
+-        ('En 4K', 'youtube-video-4k', 'resolved'),
++        ('Quiero un MP4 Full HD', 'generic-video-fullhd', 'resolved'),
++        ('En 4K', 'generic-video-4k', 'resolved'),
+         ('historia de snapchat', 'snapchat-story', 'resolved'),
+         ('story de facebook', 'facebook-stories', 'resolved'),
+         ('para Pinterest', 'pinterest-pin-image', 'resolved_with_assumption'),
+@@ -184,7 +195,7 @@ class NaturalLanguage(unittest.TestCase):
+ 
+     def test_unknown_destination_is_unresolved_not_guessed(self):
+         c = contract('Para Mastodon')
+-        self.assertEqual((c['resolution']['status'], c['compliance']['status']), ('unresolved', 'unresolved'))
++        self.assertEqual((c['resolution']['status'], c['compliance']['obligations']['status']), ('unresolved', 'not_evaluated'))
+         self.assertIsNone(c['resolution']['preset_id'])
+ 
+     def test_ambiguous_platform_combinations_are_reported(self):
+@@ -210,7 +221,7 @@ class NaturalLanguage(unittest.TestCase):
+ class Conflicts(unittest.TestCase):
+     def test_explicit_dimensions_that_contradict_the_destination_are_declared(self):
+         c = contract('Para YouTube Shorts 1920x1080')
+-        self.assertEqual(c['compliance']['status'], 'conflict')
++        self.assertEqual(c['compliance']['obligations']['status'], 'conflict')
+         self.assertEqual(c['resolution']['conflicts'][0]['kind'], 'explicit_dimensions_vs_destination')
+         self.assertEqual(c['composition']['aspect_ratio'], '16:9')
+         self.assertEqual(c['composition']['destination_aspect_ratio'], '9:16')
+@@ -222,13 +233,18 @@ class Conflicts(unittest.TestCase):
+         self.assertEqual((c['export']['target']['width'], c['export']['target']['height']), (2160, 3840))
+ 
+     def test_platform_duration_and_fps_limits(self):
+-        self.assertEqual(checks(contract('YouTube Shorts', duration_s=200))['duration_platform'], 'conflict')
+-        self.assertNotIn('duration_platform', checks(contract('YouTube Shorts', duration_s=20)))
+-        self.assertEqual(checks(contract('instagram reels', fps=120))['fps_platform'], 'conflict')
+-        self.assertEqual(checks(contract('instagram stories', duration_s=90))['duration_platform'], 'conflict')
++        self.assertEqual(checks(contract('YouTube Shorts', duration_s=200))['duration_above_platform_maximum'], 'conflict')
++        self.assertNotIn('duration_above_platform_maximum', checks(contract('YouTube Shorts', duration_s=20)))
++        reels = contract('instagram reels', fps=120)
++        self.assertEqual(checks(reels)['fps_outside_platform_range'], 'outside_recommendation')
++        self.assertEqual(reels['compliance']['obligations']['status'], 'meets')
++        self.assertEqual(checks(contract('instagram stories', duration_s=90))['duration_above_platform_maximum'], 'conflict')
+ 
+     def test_file_format_not_accepted_by_the_destination(self):
+-        self.assertEqual(checks(contract('youtube banner', file_format='gif'))['file_format'], 'conflict')
++        self.assertEqual(checks(contract('youtube shorts', file_format='gif'))['file_format_not_accepted'], 'conflict')
++        banner = contract('youtube banner', file_format='gif')
++        self.assertEqual(checks(banner)['file_format'], 'outside_recommendation')
++        self.assertEqual(banner['compliance']['obligations']['status'], 'meets')
+ 
+     def test_odd_dimensions_block_mp4(self):
+         self.assertEqual(checks(contract('', width=1081, height=1921, file_format='mp4'))['even_dimensions'], 'blocked')
+@@ -240,7 +256,8 @@ class ExporterReality(unittest.TestCase):
+         self.assertEqual((c['export']['target']['width'], c['export']['target']['height']), (1080, 1920))
+         self.assertEqual(c['export']['achievable_now'], {'width': 360, 'height': 640, 'limit': 'max side 640 px'})
+         self.assertEqual(checks(c)['export_resolution'], 'partial')
+-        self.assertEqual(c['compliance']['status'], 'partial')
++        self.assertEqual(c['compliance']['environment']['status'], 'partial')
++        self.assertEqual(c['compliance']['obligations']['status'], 'meets')
+ 
+     def test_exporter_model_matches_the_real_export_of_session_2026_12_01(self):
+         self.assertEqual(rf.exporter_size(1026, 1824, 640), (360, 640))
+@@ -284,7 +301,7 @@ class CatalogIndependence(unittest.TestCase):
+             catalog, sources, caps = rf.load_assets(catalog=path)
+             c = rf.resolve('yt vertical', catalog, sources, caps, duration_s=90)
+             self.assertEqual(c['resolution']['preset_id'], 'youtube-shorts')
+-            self.assertEqual(checks(c)['duration_platform'], 'conflict')
++            self.assertEqual(checks(c)['duration_above_platform_maximum'], 'conflict')
+             self.assertEqual(rf.validate_catalog(catalog, sources, caps), [])
+ 
+     def test_contract_distinguishes_every_required_layer(self):
+@@ -303,21 +320,26 @@ class CatalogIndependence(unittest.TestCase):
+ class AdapterCompatibility(unittest.TestCase):
+     def test_envelope_check_against_the_effective_safe_rectangle(self):
+         c = contract('YouTube Shorts')
+-        inside = rf.attach_envelope(copy.deepcopy(c), [300, 400, 700, 900], [1000, 1778])
+-        self.assertTrue(inside['composition']['envelope_check']['inside'])
+-        self.assertEqual(checks(inside)['envelope_in_safe_zone'], 'meets')
+-        low = rf.attach_envelope(copy.deepcopy(c), [300, 400, 700, 1500], [1000, 1778])
+-        self.assertFalse(low['composition']['envelope_check']['inside'])
+-        self.assertGreater(low['composition']['envelope_check']['overflow_px']['bottom'], 0)
+-        self.assertEqual(checks(low)['envelope_in_safe_zone'], 'partial')
++        inside = rf.attach_composition(copy.deepcopy(c), [1000, 1778], ink_bbox=[300, 400, 700, 900])
++        self.assertTrue(inside['composition']['layers']['ink_envelope']['internal_recommendation']['inside'])
++        self.assertNotIn('ink_envelope_vs_internal_recommendation', checks(inside))
++        low = rf.attach_composition(copy.deepcopy(c), [1000, 1778], ink_bbox=[300, 400, 700, 1500])
++        envelope = low['composition']['layers']['ink_envelope']['internal_recommendation']
++        self.assertFalse(envelope['inside'])
++        self.assertGreater(envelope['overflow_px']['bottom'], 0)
++        self.assertEqual(checks(low)['ink_envelope_vs_internal_recommendation'], 'info')
+         with self.assertRaises(ValueError):
+-            rf.envelope_check([0.1, 0.1, 0.9, 0.9], [0, 0, 1100, 100], [1000, 1000])
+-        margin_only = rf.attach_envelope(contract('youtube video'), [10, 10, 90, 90], [100, 100])
+-        self.assertEqual(checks(margin_only)['envelope_in_safe_zone'], 'meets')
++            rf.box_vs_rect([0.1, 0.1, 0.9, 0.9], [0, 0, 1100, 100], [1000, 1000])
++        margin_only = rf.attach_composition(contract('youtube video'), [100, 100], ink_bbox=[10, 10, 90, 90])
++        self.assertTrue(margin_only['composition']['layers']['ink_envelope']['compositional_margins']['inside'])
+ 
+     def test_envelope_without_an_organic_zone_is_unverified_not_assumed(self):
+-        c = rf.attach_envelope(contract('', preset_id='youtube-video-4k'), [10, 10, 90, 90], [100, 100])
+-        self.assertEqual(checks(c)['envelope_in_safe_zone'], 'unverified')
++        c = rf.attach_composition(contract('', preset_id='youtube-video-4k'), [100, 100], ink_bbox=[10, 10, 90, 90])
++        envelope = c['composition']['layers']['ink_envelope']
++        self.assertNotIn('official_organic_zone', envelope)
++        self.assertNotIn('internal_recommendation', envelope)
++        self.assertEqual(c['compliance']['composition_warnings'], [])
++
+     def test_adapter_is_the_unchanged_staged_candidate(self):
+         digest = hashlib.sha256((SKILL / 'scripts' / 'canvas_adapter.py').read_bytes()).hexdigest()
+         self.assertEqual(digest, ADAPTER_SHA256)
+@@ -375,7 +397,8 @@ class Portability(unittest.TestCase):
+         text = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
+         self.assertLess(len(text.splitlines()), 70)
+         self.assertRegex(text, r'(?m)^name: formatos-boceto$')
+-        self.assertRegex(text, r'version: "0\.2\.0-rc\.1"')
++        self.assertRegex(text, r'version: "0\.3\.0-rc\.1"')
++        self.assertEqual(rf.VERSION, '0.3.0-rc.1')
+         for target in re.findall(r'\]\(([^)#]+)\)', text):
+             self.assertTrue((SKILL / target).exists(), target)
+ 
+@@ -393,5 +416,119 @@ class Portability(unittest.TestCase):
+                 self.assertNotIn(number, text, (name, number))
+ 
+ 
++class ConsolidationAdjustments(unittest.TestCase):
++    """Only the checks needed for the architect's adjustments of PUBLICATION-FORMATS-CONSOLIDATION-001."""
++
++    def test_generic_resolutions_do_not_attribute_a_platform(self):
++        for text, expected, size in (('MP4 Full HD', 'generic-video-fullhd', (1920, 1080)),
++                                     ('Vídeo 4K', 'generic-video-4k', (3840, 2160)),
++                                     ('QHD', 'generic-video-qhd', (2560, 1440)),
++                                     ('HD horizontal', 'generic-video-hd', (1280, 720))):
++            with self.subTest(text=text):
++                c = contract(text)
++                self.assertEqual((c['resolution']['status'], c['resolution']['preset_id']), ('resolved', expected))
++                self.assertEqual(c['destination']['platform'], 'generic')
++                self.assertEqual((c['export']['target']['width'], c['export']['target']['height']), size)
++        self.assertEqual(contract('Full HD vertical')['export']['target'], {'width': 1080, 'height': 1920, 'basis': 'trazo_preset'})
++
++    def test_a_named_platform_applies_its_own_preset_and_restrictions(self):
++        self.assertEqual(contract('MP4 Full HD para YouTube')['resolution']['preset_id'], 'youtube-video-fullhd')
++        self.assertEqual(contract('un vídeo 4K para YouTube')['resolution']['preset_id'], 'youtube-video-4k')
++        shorts_4k = contract('YouTube Shorts en 4K')
++        self.assertEqual(shorts_4k['resolution']['preset_id'], 'youtube-shorts')
++        self.assertIn('target_exceeds_platform_maximum', checks(shorts_4k))
++        reel = contract('Reel de Instagram en Full HD')
++        self.assertEqual(reel['resolution']['preset_id'], 'instagram-reels')
++        self.assertEqual((reel['export']['target']['width'], reel['export']['target']['height']), (1080, 1920))
++
++    def test_validator_rejects_bare_resolution_aliases_on_platform_presets(self):
++        broken = copy.deepcopy(CATALOG)
++        next(p for p in broken['presets'] if p['id'] == 'youtube-video-4k')['aliases'].append('8k uhd')
++        next(p for p in broken['presets'] if p['id'] == 'youtube-video-qhd')['aliases'].append('1440p')
++        errors = rf.validate_catalog(broken, SOURCES, CAPS)
++        self.assertTrue(any('bare resolution alias' in e and '1440p' in e for e in errors))
++
++    def test_existing_preset_dimensions_are_unchanged(self):
++        expected = {'youtube-shorts': (1080, 1920), 'youtube-video-hd': (1280, 720), 'youtube-video-fullhd': (1920, 1080),
++                    'youtube-video-qhd': (2560, 1440), 'youtube-video-4k': (3840, 2160), 'instagram-reels': (1080, 1920),
++                    'linkedin-image-post': (1080, 1080), 'presentation-16x9': (1920, 1080), 'facebook-cover': (851, 315)}
++        for pid, size in expected.items():
++            rec = BY_ID[pid]['recommended_resolution']
++            self.assertEqual((rec['width'], rec['height']), size, pid)
++
++    def test_real_incompatibility_stays_an_obligation_conflict(self):
++        c = contract('Un personaje para YouTube Shorts en formato horizontal 1920×1080')
++        self.assertEqual(c['resolution']['preset_id'], 'youtube-shorts')
++        kinds = {x['kind'] for x in c['resolution']['conflicts']}
++        self.assertEqual(kinds, {'orientation_not_accepted', 'explicit_dimensions_vs_destination'})
++        self.assertEqual(c['compliance']['obligations']['status'], 'conflict')
++
++    def test_preset_preferences_never_degrade_obligations(self):
++        c = contract('Para un Reel de Instagram 1080x1080')
++        self.assertEqual(checks(c)['explicit_dimensions'], 'overrides_preset')
++        self.assertEqual(c['compliance']['obligations']['status'], 'meets')
++        self.assertEqual(c['resolution']['conflicts'], [])
++
++    def test_composition_layers_are_separate_and_non_binding_except_the_canvas(self):
++        layers = contract('YouTube Shorts')['composition']['layers']
++        self.assertEqual(set(layers), {'canvas_bounds', 'compositional_margins', 'official_safe_zones',
++                                       'internal_recommendations', 'essential_regions', 'ink_envelope'})
++        self.assertTrue(layers['canvas_bounds']['binding'])
++        for name in ('compositional_margins', 'official_safe_zones', 'internal_recommendations'):
++            self.assertFalse(layers[name]['binding'], name)
++        self.assertEqual(layers['internal_recommendations']['rect'], [0.11, 0.14, 0.89, 0.65])
++
++    def test_face_inside_feet_outside_is_a_warning_and_never_suggests_cropping(self):
++        base = contract('YouTube Shorts', file_format='mp4')
++        before = {k: base['compliance'][k]['status'] for k in ('obligations', 'environment', 'data_verification')}
++        c = rf.attach_composition(base, [1026, 1824], ink_bbox=[95, 360, 921, 1532],
++                                  essential={'face': [375, 360, 735, 700], 'feet': [95, 1380, 921, 1532]})
++        after = {k: c['compliance'][k]['status'] for k in ('obligations', 'environment', 'data_verification')}
++        self.assertEqual(before, after)
++        found = checks(c)
++        self.assertNotIn('essential_face_vs_internal_recommendation', found)
++        self.assertEqual(found['essential_feet_vs_internal_recommendation'], 'advisory')
++        self.assertEqual(found['ink_envelope_vs_internal_recommendation'], 'info')
++        regions = {r['name']: r for r in c['composition']['layers']['essential_regions']['regions']}
++        self.assertTrue(regions['face']['internal_recommendation']['inside'])
++        self.assertFalse(regions['feet']['internal_recommendation']['inside'])
++        for warning in c['compliance']['composition_warnings']:
++            self.assertIn('not allowed', warning['detail'])
++            self.assertNotRegex(warning['detail'].lower(), r'\b(crop it|crop the|recorta)\b')
++
++    def test_agent_eval_findings(self):
++        # PNG is exported at the working-sketch size: never report the publication size as met.
++        for text in ('Una miniatura de YouTube', 'Una ilustración para una presentación 16:9'):
++            c = contract(text)
++            self.assertEqual(checks(c)['export_resolution'], 'unverified', text)
++            self.assertEqual(c['compliance']['environment']['status'], 'unverified', text)
++        self.assertEqual(checks(contract('svg'))['export_resolution'], 'meets')
++        # A ratio written in the request is read without --ratio, also next to a preset alias.
++        custom = contract('Una ilustración con formato personalizado 7:5')
++        self.assertEqual((custom['resolution']['status'], custom['composition']['aspect_ratio']), ('resolved_custom', '7:5'))
++        self.assertEqual(contract('feed horizontal de instagram 1.91:1')['composition']['aspect_ratio'], '191:100')
++        reel = contract('Reel de Instagram en 1:1')
++        self.assertEqual((reel['composition']['aspect_ratio'], checks(reel)['explicit_ratio']), ('1:1', 'overrides_preset'))
++        self.assertEqual(reel['compliance']['obligations']['status'], 'meets')
++        self.assertIn('explicit_ratio_vs_destination', checks(contract('YouTube Shorts 16:9')))
++        # The CLI prints UTF-8 whatever the console code page is.
++        env = dict(__import__('os').environ, PYTHONIOENCODING='cp1252')
++        out = subprocess.run([sys.executable, str(SKILL / 'scripts' / 'resolve_format.py'), 'resolve', 'animación ≥ 4K'],
++                             capture_output=True, env=env)
++        self.assertEqual(out.returncode, 0, out.stderr.decode('utf-8', 'replace')[-300:])
++        self.assertEqual(json.loads(out.stdout.decode('utf-8'))['resolution']['preset_id'], 'generic-video-4k')
++
++    def test_exporter_capabilities_are_bound_to_a_revision(self):
++        revision = CAPS['exporter_revision']
++        self.assertRegex(revision['git_commit'], r'^[0-9a-f]{40}$')
++        self.assertEqual(contract('YouTube Shorts')['compliance']['environment']['exporter_revision'], revision['git_commit'])
++        repo = SKILL.parents[4] if len(SKILL.parents) > 4 else None
++        if repo is None or not (repo / '.git').exists() or shutil.which('git') is None:
++            self.skipTest('TrazoStudio repository not available; revision cannot be compared')
++        for path, blob in revision['git_blob_ids'].items():
++            current = subprocess.run(['git', 'hash-object', path], cwd=repo, capture_output=True, text=True).stdout.strip()
++            self.assertEqual(current, blob, f'{path} changed: re-inspect the exporter before trusting the capabilities')
++
++
+ if __name__ == '__main__':
+     unittest.main()

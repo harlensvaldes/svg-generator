@@ -1,0 +1,191 @@
+{
+ "contract_version": "1.0",
+ "resolver_version": "0.2.0-rc.1",
+ "catalog_version": "2026.12.01-rc.1",
+ "request": {
+  "text": "Quiero una tortuga karateka en formato YouTube Shorts",
+  "explicit": {
+   "format": "mp4",
+   "duration_s": 20,
+   "fps": 30
+  }
+ },
+ "resolution": {
+  "status": "resolved",
+  "method": "alias_match",
+  "preset_id": "youtube-shorts",
+  "candidates": [
+   "youtube-shorts"
+  ],
+  "notes": [],
+  "conflicts": []
+ },
+ "destination": {
+  "preset": "youtube-shorts",
+  "name": "YouTube Shorts",
+  "platform": "youtube",
+  "placement": "shorts",
+  "content_type": "video",
+  "context": "organic",
+  "verification_status": "partially_verified",
+  "sources": [
+   "google-ads-answer-13547298",
+   "youtube-answer-10059070",
+   "youtube-answer-12779649",
+   "youtube-answer-1722171",
+   "youtube-answer-71673",
+   "youtube-troubleshooter-2888402"
+  ]
+ },
+ "composition": {
+  "aspect_ratio": "9:16",
+  "ratio_terms": [
+   9,
+   16
+  ],
+  "orientation": "portrait",
+  "destination_aspect_ratio": "9:16",
+  "canvas_policy": {
+   "preserve_original": true,
+   "allow_canvas_padding": true,
+   "allow_crop": false,
+   "allow_distortion": false,
+   "allow_master_scaling": false
+  },
+  "safe_zones": {
+   "applied": [
+    {
+     "id": "trazo-vertical-9x16-conservative",
+     "context": "organic",
+     "basis": "trazo_recommendation",
+     "source": "trazo-internal",
+     "safe_rect": [
+      0.11,
+      0.14,
+      0.89,
+      0.65
+     ],
+     "note": "TrazoStudio recommendation, NOT an official platform rule. Keep the essential subject and any text inside this rectangle for 9:16 organic video that has no official zone."
+    }
+   ],
+   "effective_safe_rect": [
+    0.11,
+    0.14,
+    0.89,
+    0.65
+   ],
+   "reference_only_ads": [
+    {
+     "id": "youtube-ads-vertical-9x16",
+     "context": "ad",
+     "basis": "official",
+     "source": "google-ads-answer-13547298",
+     "safe_rect": [
+      0.044444,
+      0.150521,
+      0.82037,
+      0.648958
+     ],
+     "note": "Google Ads vertical video safe-area template (YouTube Shorts ads). ADS ONLY; YouTube publishes no organic Shorts zone."
+    }
+   ],
+   "official_organic_zone": false,
+   "rule": "Ad zones are reference only and are never applied to organic posts. A trazo_recommendation is not an official rule."
+  },
+  "margins": "agent decides; 5% outer and 3% separation remain experimental targets of formatos-y-composicion"
+ },
+ "generator": {
+  "requested_dimensions": null,
+  "native_capabilities": "unknown",
+  "note": "Fill after confirming the generator; a prompt does not prove native support."
+ },
+ "generated": {
+  "dimensions": null,
+  "measured": false
+ },
+ "adapted_canvas": {
+  "status": "not_executed",
+  "tool": "scripts/canvas_adapter.py"
+ },
+ "export": {
+  "format": "mp4",
+  "target": {
+   "width": 1080,
+   "height": 1920,
+   "basis": "trazo_preset"
+  },
+  "achievable_now": {
+   "width": 360,
+   "height": 640,
+   "limit": "max side 640 px"
+  },
+  "fps": {
+   "production_now": {
+    "capture_request": 30,
+    "guaranteed": false,
+    "note": "30 fps is requested from captureStream; the delivered rate was not measured"
+   },
+   "production_default": 30,
+   "requested": 30,
+   "platform": {
+    "recommended": "keep the recording frame rate",
+    "supported": [
+     24,
+     25,
+     30,
+     48,
+     50,
+     60
+    ],
+    "class": "official_recommended",
+    "source": "youtube-answer-1722171"
+   }
+  },
+  "duration_s": {
+   "production_options": [
+    6,
+    12,
+    20
+   ],
+   "production_default": 12,
+   "platform": {
+    "min": null,
+    "max": 180,
+    "class": "official_required",
+    "source": "youtube-answer-12779649"
+   },
+   "requested": 20
+  },
+  "exporter_status": "implemented"
+ },
+ "constraints": [
+  "Official organic requirement: \"square or vertical aspect ratio\" (answer/12779649)",
+  "Maximum resolution 1080p (answer/10059070)",
+  "No official organic safe zone exists; the TrazoStudio zone is a recommendation",
+  "The Google Ads Shorts ad spec limits feed playback to 60 s; that is advertising, not organic"
+ ],
+ "environment": {
+  "exporter_capabilities_source": "Static inspection of studio/static/animation-export.js, studio/animation.py, studio/app.py and studio/static/index.html at repository commit 0864536, plus one real MP4 export on 2026-12-01",
+  "exporter_capabilities_verified_on": "2026-12-01"
+ },
+ "compliance": {
+  "status": "partial",
+  "checks": [
+   {
+    "id": "export_resolution",
+    "status": "partial",
+    "detail": "target 1080x1920 exceeds the current exporter; achievable 360x640"
+   },
+   {
+    "id": "fps_exporter",
+    "status": "partial",
+    "detail": "the exporter requests the rate but does not guarantee it"
+   },
+   {
+    "id": "catalog_verification",
+    "status": "unverified",
+    "detail": "preset is partially_verified; see the class of each field"
+   }
+  ]
+ }
+}

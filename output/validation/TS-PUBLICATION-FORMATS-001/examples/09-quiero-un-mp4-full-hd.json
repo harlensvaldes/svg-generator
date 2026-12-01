@@ -1,0 +1,180 @@
+{
+ "contract_version": "1.0",
+ "resolver_version": "0.2.0-rc.1",
+ "catalog_version": "2026.12.01-rc.1",
+ "request": {
+  "text": "Quiero un MP4 Full HD",
+  "explicit": {
+   "resolution_word": "full hd",
+   "format": "mp4"
+  }
+ },
+ "resolution": {
+  "status": "resolved",
+  "method": "alias_match",
+  "preset_id": "youtube-video-fullhd",
+  "candidates": [
+   "youtube-video-fullhd"
+  ],
+  "notes": [],
+  "conflicts": []
+ },
+ "destination": {
+  "preset": "youtube-video-fullhd",
+  "name": "YouTube video Full HD 1080p",
+  "platform": "youtube",
+  "placement": "video",
+  "content_type": "video",
+  "context": "organic",
+  "verification_status": "verified",
+  "sources": [
+   "youtube-answer-1722171",
+   "youtube-answer-6375112",
+   "youtube-answer-71673",
+   "youtube-troubleshooter-2888402"
+  ]
+ },
+ "composition": {
+  "aspect_ratio": "16:9",
+  "ratio_terms": [
+   16,
+   9
+  ],
+  "orientation": "landscape",
+  "destination_aspect_ratio": "16:9",
+  "canvas_policy": {
+   "preserve_original": true,
+   "allow_canvas_padding": true,
+   "allow_crop": false,
+   "allow_distortion": false,
+   "allow_master_scaling": false
+  },
+  "safe_zones": {
+   "applied": [
+    {
+     "id": "trazo-margin-5pct",
+     "context": "organic",
+     "basis": "trazo_recommendation",
+     "source": "trazo-internal",
+     "safe_rect": [
+      0.05,
+      0.05,
+      0.95,
+      0.95
+     ],
+     "note": "TrazoStudio recommendation, NOT an official rule: the experimental 5% outer margin of formatos-y-composicion, used where no zone is published."
+    }
+   ],
+   "effective_safe_rect": [
+    0.05,
+    0.05,
+    0.95,
+    0.95
+   ],
+   "reference_only_ads": [
+    {
+     "id": "youtube-ads-horizontal-16x9",
+     "context": "ad",
+     "basis": "official",
+     "source": "google-ads-answer-13547298",
+     "safe_rect": [
+      0.019792,
+      0.169444,
+      0.914583,
+      0.640741
+     ],
+     "note": "Google Ads horizontal video safe-area template. ADS ONLY. Conservative common rectangle of a stepped area."
+    }
+   ],
+   "official_organic_zone": false,
+   "rule": "Ad zones are reference only and are never applied to organic posts. A trazo_recommendation is not an official rule."
+  },
+  "margins": "agent decides; 5% outer and 3% separation remain experimental targets of formatos-y-composicion"
+ },
+ "generator": {
+  "requested_dimensions": null,
+  "native_capabilities": "unknown",
+  "note": "Fill after confirming the generator; a prompt does not prove native support."
+ },
+ "generated": {
+  "dimensions": null,
+  "measured": false
+ },
+ "adapted_canvas": {
+  "status": "not_executed",
+  "tool": "scripts/canvas_adapter.py"
+ },
+ "export": {
+  "format": "mp4",
+  "target": {
+   "width": 1920,
+   "height": 1080,
+   "basis": "official_recommended"
+  },
+  "achievable_now": {
+   "width": 640,
+   "height": 360,
+   "limit": "max side 640 px"
+  },
+  "fps": {
+   "production_now": {
+    "capture_request": 30,
+    "guaranteed": false,
+    "note": "30 fps is requested from captureStream; the delivered rate was not measured"
+   },
+   "production_default": 30,
+   "platform": {
+    "recommended": "keep the recording frame rate",
+    "supported": [
+     24,
+     25,
+     30,
+     48,
+     50,
+     60
+    ],
+    "class": "official_recommended",
+    "source": "youtube-answer-1722171"
+   }
+  },
+  "duration_s": {
+   "production_options": [
+    6,
+    12,
+    20
+   ],
+   "production_default": 12,
+   "platform": {
+    "min": null,
+    "max": 43200,
+    "class": "official_required",
+    "source": "youtube-answer-71673"
+   }
+  },
+  "exporter_status": "implemented"
+ },
+ "constraints": [
+  "16:9 is the standard aspect ratio on computers; other ratios are accepted and the player adapts",
+  "Avoid adding padding or black bars directly to the video (answer/6375112)",
+  "MP4, H.264 High Profile, progressive, 4:2:0 recommended (answer/1722171)"
+ ],
+ "environment": {
+  "exporter_capabilities_source": "Static inspection of studio/static/animation-export.js, studio/animation.py, studio/app.py and studio/static/index.html at repository commit 0864536, plus one real MP4 export on 2026-12-01",
+  "exporter_capabilities_verified_on": "2026-12-01"
+ },
+ "compliance": {
+  "status": "partial",
+  "checks": [
+   {
+    "id": "export_resolution",
+    "status": "partial",
+    "detail": "target 1920x1080 exceeds the current exporter; achievable 640x360"
+   },
+   {
+    "id": "catalog_verification",
+    "status": "meets",
+    "detail": "preset is verified; see the class of each field"
+   }
+  ]
+ }
+}

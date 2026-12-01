@@ -1,0 +1,113 @@
+{
+ "contract_version": "1.0",
+ "resolver_version": "0.2.0-rc.1",
+ "catalog_version": "2026.12.01-rc.1",
+ "request": {
+  "text": "Para una miniatura de YouTube",
+  "explicit": {}
+ },
+ "resolution": {
+  "status": "resolved",
+  "method": "alias_match",
+  "preset_id": "youtube-thumbnail",
+  "candidates": [
+   "youtube-thumbnail"
+  ],
+  "notes": [],
+  "conflicts": []
+ },
+ "destination": {
+  "preset": "youtube-thumbnail",
+  "name": "YouTube video thumbnail",
+  "platform": "youtube",
+  "placement": "thumbnail",
+  "content_type": "image",
+  "context": "organic",
+  "verification_status": "verified",
+  "sources": [
+   "youtube-answer-72431"
+  ]
+ },
+ "composition": {
+  "aspect_ratio": "16:9",
+  "ratio_terms": [
+   16,
+   9
+  ],
+  "orientation": "landscape",
+  "destination_aspect_ratio": "16:9",
+  "canvas_policy": {
+   "preserve_original": true,
+   "allow_canvas_padding": true,
+   "allow_crop": false,
+   "allow_distortion": false,
+   "allow_master_scaling": false
+  },
+  "safe_zones": {
+   "applied": [],
+   "effective_safe_rect": null,
+   "reference_only_ads": [],
+   "official_organic_zone": false,
+   "rule": "Ad zones are reference only and are never applied to organic posts. A trazo_recommendation is not an official rule."
+  },
+  "margins": "agent decides; 5% outer and 3% separation remain experimental targets of formatos-y-composicion"
+ },
+ "generator": {
+  "requested_dimensions": null,
+  "native_capabilities": "unknown",
+  "note": "Fill after confirming the generator; a prompt does not prove native support."
+ },
+ "generated": {
+  "dimensions": null,
+  "measured": false
+ },
+ "adapted_canvas": {
+  "status": "not_executed",
+  "tool": "scripts/canvas_adapter.py"
+ },
+ "export": {
+  "format": "png",
+  "target": {
+   "width": 3840,
+   "height": 2160,
+   "basis": "official_recommended"
+  },
+  "achievable_now": null,
+  "fps": {
+   "production_now": null
+  },
+  "duration_s": {
+   "production_options": null
+  },
+  "exporter_status": "implemented"
+ },
+ "constraints": [
+  "16:9 aspect ratio recommended",
+  "Requires a verified account; a daily upload limit applies",
+  "The Google Ads thumbnail spec differs (1280x720, under 2 MB) and is advertising only"
+ ],
+ "environment": {
+  "exporter_capabilities_source": "Static inspection of studio/static/animation-export.js, studio/animation.py, studio/app.py and studio/static/index.html at repository commit 0864536, plus one real MP4 export on 2026-12-01",
+  "exporter_capabilities_verified_on": "2026-12-01"
+ },
+ "compliance": {
+  "status": "unverified",
+  "checks": [
+   {
+    "id": "export_resolution",
+    "status": "meets",
+    "detail": "png export is not bound to a pixel size"
+   },
+   {
+    "id": "catalog_verification",
+    "status": "meets",
+    "detail": "preset is verified; see the class of each field"
+   },
+   {
+    "id": "organic_safe_zone",
+    "status": "unverified",
+    "detail": "no organic safe zone is published or recommended"
+   }
+  ]
+ }
+}

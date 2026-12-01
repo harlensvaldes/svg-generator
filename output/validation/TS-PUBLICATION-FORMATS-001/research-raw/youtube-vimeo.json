@@ -1,0 +1,934 @@
+[
+ {
+  "id_sugerido": "yt_shorts_9x16",
+  "plataforma": "YouTube",
+  "emplazamiento": "Shorts (organico, subida)",
+  "tipo_contenido": "video vertical corto",
+  "relacion_aspecto": "9:16 (vertical). Oficialmente se admite cuadrada o vertical",
+  "orientacion": "vertical (cuadrado tambien admitido)",
+  "resolucion_recomendada": [
+   1080,
+   1920
+  ],
+  "resoluciones_alternativas": [
+   [
+    1080,
+    1080
+   ],
+   [
+    720,
+    1280
+   ],
+   [
+    480,
+    480
+   ]
+  ],
+  "min_dims": null,
+  "max_dims": "tope oficial 1080p; no se publican w x h exactos para organico",
+  "formatos_archivo": [
+   "MOV",
+   "MPEG-1",
+   "MPEG-2",
+   "MPEG4",
+   "MP4",
+   "MPG",
+   "AVI",
+   "WMV",
+   "MPEGPS",
+   "FLV",
+   "3GPP",
+   "WebM",
+   "DNxHR",
+   "ProRes",
+   "CineForm",
+   "HEVC (H.265)"
+  ],
+  "duracion_max_s": 180,
+  "fps": "sin norma propia para Shorts. Norma general de subida: mantener el fps de grabacion; comunes 24, 25, 30, 48, 50, 60",
+  "peso_max": "sin limite propio para Shorts. Limite general de subida: 256 GB o 12 h, el menor",
+  "zonas_seguras": "Sin documento oficial para Shorts organico (NO_VERIFICADO). Existe una plantilla oficial de zona segura para anuncios de video vertical en Google Ads (ver datos). Aplicala solo como referencia publicitaria.",
+  "restricciones": "Subida desde YouTube Studio: hasta 15 Shorts a la vez. Un video de 16:9 no se trata como Short vertical; el requisito oficial es cuadrado o vertical. El 1080x1920 sale de la especificacion de anuncios, no de una norma organica. Los anuncios Shorts (publicitarios) permiten hasta 3 min pero solo reproducen 60 s en el feed.",
+  "datos": [
+   {
+    "campo": "duracion_max_s",
+    "valor": "180 (3 min)",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://support.google.com/youtube/answer/12779649?hl=en",
+    "cita": "Select a short-video file: Up to 3 minutes. With a square or vertical aspect ratio.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "duracion_max_s (confirmacion)",
+    "valor": "180",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://support.google.com/youtube/answer/12921536?hl=en",
+    "cita": "YouTube's Shorts are vertical videos up to 3 minutes long",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "duracion_max_s (confirmacion, pagina de creacion)",
+    "valor": "180",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://support.google.com/youtube/answer/10059070?hl=en",
+    "cita": "short-form videos that are up to 3 minutes long with our multi-segment camera",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "relacion_aspecto admitida",
+    "valor": "cuadrada o vertical",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://support.google.com/youtube/answer/12779649?hl=en",
+    "cita": "With a square or vertical aspect ratio.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "resolucion maxima",
+    "valor": "1080p",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://support.google.com/youtube/answer/10059070?hl=en",
+    "cita": "You can upload Short videos with a maximum resolution of 1080p.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "resolucion_recomendada (SOLO ANUNCIOS)",
+    "valor": "1920x1080 horizontal, 1080x1920 vertical, 1080x1080 cuadrado; minimos 1280x720, 720x1280, 480x480",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://support.google.com/google-ads/answer/13547298?hl=en",
+    "cita": "1080 x 1920px (vertical)",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "aspecto recomendado Shorts (SOLO ANUNCIOS)",
+    "valor": "9:16 vertical preferido; horizontal y cuadrado tambien soportados. Los horizontales se muestran con arriba y abajo desenfocados",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://support.google.com/google-ads/answer/16041697?hl=en",
+    "cita": "Vertical videos, with a 9:16 aspect ratio, are best suited for the Shorts format",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "duracion anuncios Shorts (SOLO ANUNCIOS)",
+    "valor": "hasta 180 s; en el feed solo se reproducen 60 s; recomendado <60 s",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://support.google.com/google-ads/answer/16041697?hl=en",
+    "cita": "Video ads can be up to 3 minutes long, though only the first 60 seconds will play on the Shorts feed",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "formatos_archivo",
+    "valor": "MOV, MPEG-1, MPEG-2, MPEG4, MP4, MPG, AVI, WMV, MPEGPS, FLV, 3GPP, WebM, DNxHR, ProRes, CineForm, HEVC (H.265). Audio solo (MP3, WAV, PCM) no se admite",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://support.google.com/youtube/troubleshooter/2888402?hl=en",
+    "cita": "make sure that you’re using one of the following formats: .MOV .MPEG-1 .MPEG-2 .MPEG4 .MP4",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "fps (norma general de subida)",
+    "valor": "mantener el fps de grabacion; comunes 24, 25, 30, 48, 50, 60; otros aceptables",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://support.google.com/youtube/answer/1722171?hl=en",
+    "cita": "Content should be encoded and uploaded in the same frame rate it was recorded.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "zona segura (SOLO ANUNCIOS, vertical 1080x1920)",
+    "valor": "La plantilla PNG oficial vertical (1080x1920) marca un area segura. MEDICION PROPIA sobre la plantilla descargada: x 48 a 886 px, y 289 a 1246 px (margen izq ~48, der ~194, sup ~288, inf ~674). Las cifras no estan en texto en la pagina; las medi sobre la imagen.",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://support.google.com/google-ads/answer/13547298?hl=en",
+    "cita": "ensure important elements like your logo, product, supers, and others are within the red safe area",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "zona segura Shorts organico",
+    "valor": "No encontrada",
+    "clase": "NO_VERIFICADO",
+    "url": "https://support.google.com/youtube/answer/12921536?hl=en",
+    "cita": "(sin cita: la pagina de consejos de subida de Shorts no define zonas de interfaz)",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "yt_video_16x9_standard",
+  "plataforma": "YouTube",
+  "emplazamiento": "Video estandar (organico)",
+  "tipo_contenido": "video horizontal largo",
+  "relacion_aspecto": "16:9 (estandar en ordenador). El reproductor se adapta a otras relaciones (vertical, cuadrada)",
+  "orientacion": "horizontal",
+  "resolucion_recomendada": [
+   1920,
+   1080
+  ],
+  "resoluciones_alternativas": [
+   [
+    7680,
+    4320
+   ],
+   [
+    3840,
+    2160
+   ],
+   [
+    2560,
+    1440
+   ],
+   [
+    1280,
+    720
+   ],
+   [
+    854,
+    480
+   ],
+   [
+    640,
+    360
+   ],
+   [
+    426,
+    240
+   ]
+  ],
+  "min_dims": null,
+  "max_dims": "8K 7680x4320 (soporte retirado entre 4K y 8K, ej. 5K)",
+  "formatos_archivo": [
+   "MOV",
+   "MPEG-1",
+   "MPEG-2",
+   "MPEG4",
+   "MP4",
+   "MPG",
+   "AVI",
+   "WMV",
+   "MPEGPS",
+   "FLV",
+   "3GPP",
+   "WebM",
+   "DNxHR",
+   "ProRes",
+   "CineForm",
+   "HEVC (H.265)"
+  ],
+  "duracion_max_s": 43200,
+  "fps": "mantener el fps de grabacion; comunes 24, 25, 30, 48, 50, 60 (otros aceptables)",
+  "peso_max": "256 GB o 12 horas, lo que sea menor",
+  "zonas_seguras": null,
+  "restricciones": "15 min por defecto en cuentas no verificadas; las verificadas suben mas. Contenedor MP4 recomendado, H.264 High Profile, AAC-LC/Opus, progresivo, 4:2:0, BT.709 SDR. No anadir barras negras ni relleno al video. Entrelazado: desentrelazar antes de subir. Bitrates: no solicitados.",
+  "datos": [
+   {
+    "campo": "relacion_aspecto estandar",
+    "valor": "16:9",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://support.google.com/youtube/answer/6375112?hl=en",
+    "cita": "The standard aspect ratio for YouTube on a computer is 16:9.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "otras relaciones",
+    "valor": "admitidas; el reproductor se ajusta. Vertical en navegador puede llevar relleno blanco (gris oscuro en tema oscuro)",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://support.google.com/youtube/answer/6375112?hl=en",
+    "cita": "If your video has a different aspect ratio, the player will automatically change to the ideal size",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "no anadir barras",
+    "valor": "evitar padding o barras negras",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://support.google.com/youtube/answer/6375112?hl=en",
+    "cita": "avoid adding padding or black bars directly to your video",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "resoluciones 16:9",
+    "valor": "7680x4320, 3840x2160, 2560x1440, 1920x1080, 1280x720, 854x480, 640x360, 426x240",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://support.google.com/youtube/answer/6375112?hl=en",
+    "cita": "For the default 16:9 aspect ratio, encode at these resolutions",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "5K y similares",
+    "valor": "soporte de reproduccion entre 4K y 8K retirado desde 2022",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://support.google.com/youtube/answer/6375112?hl=en",
+    "cita": "we may no longer support playback at 5K",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "duracion por defecto",
+    "valor": "15 min (cuentas sin verificar)",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://support.google.com/youtube/answer/71673?hl=en",
+    "cita": "By default, you can upload videos that are up to 15 minutes long.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "duracion y peso maximos",
+    "valor": "256 GB o 12 h, lo menor",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://support.google.com/youtube/answer/71673?hl=en",
+    "cita": "The maximum file size you can upload is 256 GB or 12 hours, whichever is less.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "formatos_archivo",
+    "valor": "lista de 16 formatos (ver campo formatos_archivo)",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://support.google.com/youtube/troubleshooter/2888402?hl=en",
+    "cita": "make sure that you’re using one of the following formats",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "fps",
+    "valor": "24, 25, 30, 48, 50, 60 comunes; otros aceptables",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://support.google.com/youtube/answer/1722171?hl=en",
+    "cita": "Common frame rates include: 24, 25, 30, 48, 50, 60 frames per second (other frame rates are also acceptable).",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "codec/contenedor",
+    "valor": "MP4, H.264 High Profile, progresivo; audio AAC-LC u Opus, 48 kHz",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://support.google.com/youtube/answer/1722171?hl=en",
+    "cita": "Container: MP4",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "yt_720p_16x9",
+  "plataforma": "YouTube",
+  "emplazamiento": "Video estandar 720p HD",
+  "tipo_contenido": "video horizontal",
+  "relacion_aspecto": "16:9",
+  "orientacion": "horizontal",
+  "resolucion_recomendada": [
+   1280,
+   720
+  ],
+  "resoluciones_alternativas": [],
+  "min_dims": null,
+  "max_dims": null,
+  "formatos_archivo": [
+   "ver yt_video_16x9_standard"
+  ],
+  "duracion_max_s": null,
+  "fps": "24, 25, 30, 48, 50, 60 comunes",
+  "peso_max": null,
+  "zonas_seguras": null,
+  "restricciones": "Dimensiones para 16:9 tal como las lista YouTube",
+  "datos": [
+   {
+    "campo": "dimensiones",
+    "valor": "1280x720",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://support.google.com/youtube/answer/6375112?hl=en",
+    "cita": "720p (HD): 1280x720",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "yt_1080p_16x9",
+  "plataforma": "YouTube",
+  "emplazamiento": "Video estandar Full HD 1080p",
+  "tipo_contenido": "video horizontal",
+  "relacion_aspecto": "16:9",
+  "orientacion": "horizontal",
+  "resolucion_recomendada": [
+   1920,
+   1080
+  ],
+  "resoluciones_alternativas": [],
+  "min_dims": null,
+  "max_dims": null,
+  "formatos_archivo": [
+   "ver yt_video_16x9_standard"
+  ],
+  "duracion_max_s": null,
+  "fps": "24, 25, 30, 48, 50, 60 comunes",
+  "peso_max": null,
+  "zonas_seguras": "Anuncios horizontales 1920x1080 (SOLO PUBLICIDAD): ver datos",
+  "restricciones": "",
+  "datos": [
+   {
+    "campo": "dimensiones",
+    "valor": "1920x1080",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://support.google.com/youtube/answer/6375112?hl=en",
+    "cita": "1080p (HD): 1920x1080",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "zona segura horizontal (SOLO ANUNCIOS)",
+    "valor": "Plantilla PNG oficial 1920x1080. MEDICION PROPIA: area en escalon, x 38 a 1756 px y y 183 a 692 px en los laterales; el tramo central x 496 a 1442 sube hasta y 39; el tramo derecho x 1442 a 1756 empieza en y 133.",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://support.google.com/google-ads/answer/13547298?hl=en",
+    "cita": "Overlays, call-to-actions, and buttons may appear in different places depending on the format, campaign type, and screen.",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "yt_1440p_16x9",
+  "plataforma": "YouTube",
+  "emplazamiento": "Video estandar QHD 1440p (2K)",
+  "tipo_contenido": "video horizontal",
+  "relacion_aspecto": "16:9",
+  "orientacion": "horizontal",
+  "resolucion_recomendada": [
+   2560,
+   1440
+  ],
+  "resoluciones_alternativas": [],
+  "min_dims": null,
+  "max_dims": null,
+  "formatos_archivo": [
+   "ver yt_video_16x9_standard"
+  ],
+  "duracion_max_s": null,
+  "fps": "24, 25, 30, 48, 50, 60 comunes",
+  "peso_max": null,
+  "zonas_seguras": null,
+  "restricciones": "",
+  "datos": [
+   {
+    "campo": "dimensiones",
+    "valor": "2560x1440",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://support.google.com/youtube/answer/6375112?hl=en",
+    "cita": "1440p (2k): 2560x1440",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "yt_2160p_16x9",
+  "plataforma": "YouTube",
+  "emplazamiento": "Video estandar 4K UHD 2160p",
+  "tipo_contenido": "video horizontal",
+  "relacion_aspecto": "16:9",
+  "orientacion": "horizontal",
+  "resolucion_recomendada": [
+   3840,
+   2160
+  ],
+  "resoluciones_alternativas": [],
+  "min_dims": null,
+  "max_dims": null,
+  "formatos_archivo": [
+   "ver yt_video_16x9_standard"
+  ],
+  "duracion_max_s": null,
+  "fps": "24, 25, 30, 48, 50, 60 comunes",
+  "peso_max": null,
+  "zonas_seguras": null,
+  "restricciones": "Para ver 4K en reproduccion, navegador o dispositivo con VP9",
+  "datos": [
+   {
+    "campo": "dimensiones",
+    "valor": "3840x2160",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://support.google.com/youtube/answer/6375112?hl=en",
+    "cita": "2160p (4K): 3840x2160",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "nota VP9",
+    "valor": "4K requiere VP9 para verse en 4K",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://support.google.com/youtube/answer/1722171?hl=en",
+    "cita": "To view new 4K uploads in 4K, use a browser or device that supports VP9.",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "yt_thumbnail_video_16x9",
+  "plataforma": "YouTube",
+  "emplazamiento": "Miniatura de video (organico)",
+  "tipo_contenido": "imagen",
+  "relacion_aspecto": "16:9",
+  "orientacion": "horizontal",
+  "resolucion_recomendada": [
+   3840,
+   2160
+  ],
+  "resoluciones_alternativas": [
+   [
+    1280,
+    720
+   ]
+  ],
+  "min_dims": "ancho minimo 640 px",
+  "max_dims": null,
+  "formatos_archivo": [
+   "JPG",
+   "PNG"
+  ],
+  "duracion_max_s": null,
+  "fps": null,
+  "peso_max": "50 MB en ordenador y en movil para miniaturas de video (10 MB en movil para pódcast)",
+  "zonas_seguras": null,
+  "restricciones": "Requiere cuenta verificada para subirla. Hay un limite diario de miniaturas personalizadas. En videos verticales con miniatura 16:9, la portada de inicio/explorar/suscripciones se sustituye por una 4:5 autogenerada. PUBLICIDAD (Google Ads): recomendado 1280x720, minimo 1280x640, JPG/GIF/PNG, <2 MB para videos.",
+  "datos": [
+   {
+    "campo": "resolucion_recomendada",
+    "valor": "3840x2160 (video); ancho minimo 640",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://support.google.com/youtube/answer/72431?hl=en",
+    "cita": "Have a resolution of 3840 x 2160 pixels for videos and 2160 x 3840 for Shorts, with a minimum width of 640 pixels for videos",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "formatos",
+    "valor": "JPG o PNG (formatos \"como\" JPG o PNG; no es lista cerrada)",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://support.google.com/youtube/answer/72431?hl=en",
+    "cita": "Be uploaded in image formats such as JPG or PNG.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "peso_max",
+    "valor": "50 MB (video, ordenador y movil)",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://support.google.com/youtube/answer/72431?hl=en",
+    "cita": "Mobile: 50 MB for video thumbnails or 10 MB for podcasts.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "relacion_aspecto",
+    "valor": "16:9",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://support.google.com/youtube/answer/72431?hl=en",
+    "cita": "For videos, try to upload a thumbnail with an aspect ratio of 16:9.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "PUBLICIDAD: resolucion y peso",
+    "valor": "recomendado 1280x720; minimo 1280x640; JPG, GIF o PNG; <2 MB videos, <10 MB pódcast",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://support.google.com/google-ads/answer/13547298?hl=en",
+    "cita": "File size <2MB for videos; <10MB for podcasts",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "yt_thumbnail_shorts_9x16",
+  "plataforma": "YouTube",
+  "emplazamiento": "Miniatura de Short (organico)",
+  "tipo_contenido": "imagen",
+  "relacion_aspecto": "9:16",
+  "orientacion": "vertical",
+  "resolucion_recomendada": [
+   2160,
+   3840
+  ],
+  "resoluciones_alternativas": [],
+  "min_dims": "alto minimo 640 px",
+  "max_dims": null,
+  "formatos_archivo": [
+   "JPG",
+   "PNG"
+  ],
+  "duracion_max_s": null,
+  "fps": null,
+  "peso_max": "50 MB (ordenador). En movil la pagina solo cita limites para video y pódcast",
+  "zonas_seguras": null,
+  "restricciones": "La subida de miniatura de Short se hace desde Studio (Contenido > Shorts)",
+  "datos": [
+   {
+    "campo": "resolucion",
+    "valor": "2160x3840; alto minimo 640",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://support.google.com/youtube/answer/72431?hl=en",
+    "cita": "2160 x 3840 for Shorts, with a minimum width of 640 pixels for videos and a minimum height of 640 pixels for Shorts.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "aspecto",
+    "valor": "9:16",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://support.google.com/youtube/answer/72431?hl=en",
+    "cita": "For Shorts, try to upload a thumbnail with an aspect ratio of 9:16.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "peso_max",
+    "valor": "50 MB en ordenador",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://support.google.com/youtube/answer/72431?hl=en",
+    "cita": "Desktop: 50 MB for video, Shorts, and podcast thumbnails.",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "yt_channel_banner",
+  "plataforma": "YouTube",
+  "emplazamiento": "Banner de canal",
+  "tipo_contenido": "imagen",
+  "relacion_aspecto": "16:9",
+  "orientacion": "horizontal",
+  "resolucion_recomendada": [
+   2560,
+   1440
+  ],
+  "resoluciones_alternativas": [
+   [
+    2048,
+    1152
+   ]
+  ],
+  "min_dims": [
+   2048,
+   1152
+  ],
+  "max_dims": null,
+  "formatos_archivo": null,
+  "duracion_max_s": null,
+  "fps": null,
+  "peso_max": "6 MB o menos (la version en espanol dice \"se recomienda 6 MB como maximo\")",
+  "zonas_seguras": "Con las dimensiones minimas (2048x1152): area segura para texto y logos de 1235x338 px. YouTube no da tabla por dispositivo ni posicion exacta; el area de 1235x338 centrada sobre 2048x1152 es una INFERENCIA (x 407 a 1641, y 407 a 745). Con 2560x1440 no hay cifra oficial.",
+  "restricciones": "La misma imagen se usa en ordenador, movil y TV pero se recorta segun dispositivo. No anadir sombras, bordes ni marcos. Los formatos de archivo (JPG/PNG) no aparecen en la pagina oficial.",
+  "datos": [
+   {
+    "campo": "dimension_minima",
+    "valor": "2048x1152, 16:9",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://support.google.com/youtube/answer/10456525?hl=en&co=GENIE.Platform%3DDesktop",
+    "cita": "Minimum dimension for upload: 2048 x 1152 px with an aspect ratio of 16:9.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "zona_segura",
+    "valor": "1235x338 px a la dimension minima",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://support.google.com/youtube/answer/10456525?hl=en&co=GENIE.Platform%3DDesktop",
+    "cita": "At the minimum dimension, the safe area for text and logos: 1235 x 338 px.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "dimension_recomendada",
+    "valor": "2560x1440 (sobre todo para TV)",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://support.google.com/youtube/answer/10456525?hl=en&co=GENIE.Platform%3DDesktop",
+    "cita": "Recommended dimension (especially for TV): 2560 x 1440 px.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "recorte",
+    "valor": "se recorta en ciertas vistas y dispositivos",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://support.google.com/youtube/answer/10456525?hl=en&co=GENIE.Platform%3DDesktop",
+    "cita": "will get cropped on certain views and devices.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "peso_max (EN)",
+    "valor": "6 MB o menos",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://support.google.com/youtube/answer/10456525?hl=en&co=GENIE.Platform%3DDesktop",
+    "cita": "File size: 6 MB or smaller.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "peso_max (ES)",
+    "valor": "6 MB como maximo, formulado como recomendacion",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://support.google.com/youtube/answer/10456525?hl=es&co=GENIE.Platform%3DDesktop",
+    "cita": "Tamaño de archivo: se recomienda que sea de 6 MB como máximo.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "dimensiones maximas y formatos de archivo",
+    "valor": "No figuran en la pagina oficial",
+    "clase": "NO_VERIFICADO",
+    "url": "https://support.google.com/youtube/answer/10456525?hl=en&co=GENIE.Platform%3DDesktop",
+    "cita": "(sin cita; busque max dims y formatos en esta pagina y en la de consejos 12950272)",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "consejo adicional",
+    "valor": "al menos 2560x1440 para mejor visualizacion en todos los dispositivos",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://support.google.com/youtube/answer/12950272?hl=en",
+    "cita": "We recommend that your banner image be at least 2560x1440 px to achieve the best display on all devices.",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "yt_channel_avatar",
+  "plataforma": "YouTube",
+  "emplazamiento": "Foto de perfil del canal",
+  "tipo_contenido": "imagen",
+  "relacion_aspecto": "1:1 (recomendada cuadrada o redonda)",
+  "orientacion": "cuadrada",
+  "resolucion_recomendada": null,
+  "resoluciones_alternativas": [],
+  "min_dims": "se renderiza a 98x98 px (no se documenta una resolucion de subida recomendada)",
+  "max_dims": null,
+  "formatos_archivo": [
+   "JPG",
+   "GIF (no animado)",
+   "BMP",
+   "PNG"
+  ],
+  "duracion_max_s": null,
+  "fps": null,
+  "peso_max": "15 MB",
+  "zonas_seguras": null,
+  "restricciones": "El recorte se ajusta en Studio. Debe cumplir las Normas de la Comunidad. No se admiten GIF animados. Los 800x800 que circulan en terceros NO aparecen en la documentacion oficial consultada.",
+  "datos": [
+   {
+    "campo": "formatos",
+    "valor": "JPG, GIF, BMP o PNG; GIF animados no",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://support.google.com/youtube/answer/10456525?hl=en&co=GENIE.Platform%3DDesktop",
+    "cita": "JPG, GIF, BMP, or PNG file (no animated GIFs)",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "peso_max",
+    "valor": "15 MB",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://support.google.com/youtube/answer/10456525?hl=en&co=GENIE.Platform%3DDesktop",
+    "cita": "Image size should not exceed 15 MB.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "tamano renderizado",
+    "valor": "98x98 px",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://support.google.com/youtube/answer/10456525?hl=en&co=GENIE.Platform%3DDesktop",
+    "cita": "Image that renders at 98 X 98 px.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "forma",
+    "valor": "cuadrada o redonda",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://support.google.com/youtube/answer/12950272?hl=en",
+    "cita": "It’s best to upload a square or round image.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "resolucion de subida recomendada",
+    "valor": "No documentada",
+    "clase": "NO_VERIFICADO",
+    "url": "https://support.google.com/youtube/answer/10456525?hl=en&co=GENIE.Platform%3DDesktop",
+    "cita": "(sin cita; busque en las paginas 10456525 y 12950272)",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "vimeo_video_upload_general",
+  "plataforma": "Vimeo",
+  "emplazamiento": "Subida de video a biblioteca/reproductor",
+  "tipo_contenido": "video (cualquier orientacion)",
+  "relacion_aspecto": "16:9 en la tabla recomendada. Tambien 4:3, 17:9 (DCI) y 2:1 (360). Todo video se muestra con su relacion correcta",
+  "orientacion": "horizontal en la tabla; vertical y cuadrado no listados para subida (ver lagunas)",
+  "resolucion_recomendada": [
+   1920,
+   1080
+  ],
+  "resoluciones_alternativas": [
+   [
+    640,
+    480
+   ],
+   [
+    640,
+    360
+   ],
+   [
+    1280,
+    720
+   ],
+   [
+    2560,
+    1440
+   ],
+   [
+    3840,
+    2160
+   ],
+   [
+    4096,
+    2160
+   ],
+   [
+    4096,
+    2048
+   ],
+   [
+    8192,
+    4320
+   ]
+  ],
+  "min_dims": null,
+  "max_dims": "H.264 hasta 4K; H.265 hasta 8K (8192x4320 en la tabla)",
+  "formatos_archivo": [
+   "admite 'variedad de tipos'; MP4 y MOV preferidos; sin lista cerrada en el Help Center"
+  ],
+  "duracion_max_s": 86400,
+  "fps": "mantener el fps nativo y constante; comunes 23.98, 24, 25, 29.97, 30, 50, 59.94, 60; por encima de 60 se reduce automaticamente",
+  "peso_max": "Se aconseja <=200 GB; no es un limite duro y no hay limite por archivo documentado en el Help Center. Los limites de almacenamiento dependen del plan.",
+  "zonas_seguras": null,
+  "restricciones": "Codec recomendado: H.264 High Profile, Apple ProRes 422 (HQ) o H.265 (HEVC). Audio AAC-LC 48 kHz, 320 kb/s. Pixeles cuadrados 1:1. Bit depth 10 o mas recomendado. Progresivo (se convierte a progresivo). Bitrates recomendados: 720p 5-10, 1080p 10-20, 2K 20-30, 4K 30-60 Mbps.",
+  "datos": [
+   {
+    "campo": "codecs recomendados",
+    "valor": "H.264, Apple ProRes 422 (HQ), H.265 (HEVC)",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://help.vimeo.com/hc/en-us/articles/12426043233169-Video-and-audio-compression-guidelines",
+    "cita": "Video Codecs: H.264, Apple ProRes 422 (HQ), or H.265 (HEVC)",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "limites de codec por resolucion",
+    "valor": "H.264 hasta 4K; H.265 hasta 8K",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://help.vimeo.com/hc/en-us/articles/12426043233169-Video-and-audio-compression-guidelines",
+    "cita": "the H.264 video codec only supports resolutions up to 4K",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "resoluciones",
+    "valor": "SD 640x480 (4:3), SD 640x360, 1280x720, 1920x1080, 2560x1440, 3840x2160 (16:9); DCI 4K 4096x2160 y 8K 8192x4320 (17:9); 360 4096x2048 (2:1)",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://help.vimeo.com/hc/en-us/articles/12426043233169-Video-and-audio-compression-guidelines",
+    "cita": "Below are some of the most common formats",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "pixel aspect ratio",
+    "valor": "1:1 (pixeles cuadrados)",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://help.vimeo.com/hc/en-us/articles/12426043233169-Video-and-audio-compression-guidelines",
+    "cita": "We recommend compressing your video with a pixel aspect ratio of 1:1, or square pixels.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "fps",
+    "valor": "nativo y constante; si supera 60 fps se reduce",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://help.vimeo.com/hc/en-us/articles/12426043233169-Video-and-audio-compression-guidelines",
+    "cita": "If your footage exceeds 60 FPS, we will automatically reduce the frame rate.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "formatos_archivo",
+    "valor": "variedad de tipos; MP4 y MOV preferidos; formato no soportado da 'Invalid File error'",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://help.vimeo.com/hc/en-us/articles/12426058107409-About-preparing-video-file-for-upload",
+    "cita": "Vimeo accepts a variety of video file types, though common formats such as MP4 and MOV are preferred.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "aspecto en la reproduccion",
+    "valor": "cualquier formato se muestra con la relacion correcta",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://help.vimeo.com/hc/en-us/articles/12426058107409-About-preparing-video-file-for-upload",
+    "cita": "Regardless of format, all videos will be displayed at the correct aspect ratio.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "peso y duracion",
+    "valor": "<=200 GB aconsejado; no se admiten videos de mas de 24 h",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://help.vimeo.com/hc/en-us/articles/12426058107409-About-preparing-video-file-for-upload",
+    "cita": "It is advisable to keep files under 200 GB for a successful upload. We also do not support uploads of videos longer than 24 hours.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "duracion_max_s (24 h)",
+    "valor": "86400",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://help.vimeo.com/hc/en-us/articles/18774922216721-How-to-upload-a-video-to-Vimeo",
+    "cita": "We also do not support uploads of videos longer than 24 hours.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "audio",
+    "valor": "AAC-LC, 320 kb/s CBR, 48 kHz",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://help.vimeo.com/hc/en-us/articles/12426043233169-Video-and-audio-compression-guidelines",
+    "cita": "we recommend using AAC-LC (Low Complexity AAC) for the audio codec.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "aspectos del editor Vimeo (NO es subida)",
+    "valor": "16:9 (1920x1080, 1280x720), 9:16 (1080x1920, 720x1280), 1:1 (1080x1080, 720x720)",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://help.vimeo.com/hc/en-us/articles/12426488754449-How-do-I-change-my-video-s-aspect-ratio-in-the-editor",
+    "cita": "Portrait - 9:16 (1080x1920, 720x1280, etc.)",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "vimeo_thumbnail",
+  "plataforma": "Vimeo",
+  "emplazamiento": "Miniatura personalizada de video",
+  "tipo_contenido": "imagen",
+  "relacion_aspecto": "igual que el video (recomendado)",
+  "orientacion": "la del video",
+  "resolucion_recomendada": "dimensiones exactas del video (ej. video 1280x720 -> imagen 1280x720)",
+  "resoluciones_alternativas": [],
+  "min_dims": null,
+  "max_dims": null,
+  "formatos_archivo": [
+   "JPG",
+   "JPEG",
+   "GIF (no animado)",
+   "BMP",
+   "TIFF",
+   "PNG"
+  ],
+  "duracion_max_s": null,
+  "fps": null,
+  "peso_max": null,
+  "zonas_seguras": null,
+  "restricciones": "Se aplica una compresion ligera. Al menos el 80% de la imagen debe tener un alfa por encima de 250 (sin transparencias).",
+  "datos": [
+   {
+    "campo": "formatos",
+    "valor": "JPG, JPEG, GIF, BMP, TIFF, PNG; GIF animado no",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://help.vimeo.com/hc/en-us/articles/12426471350289-How-to-change-the-thumbnail-image-for-my-video",
+    "cita": "Supported file types include: JPG, JPEG, GIF, BMP, TIFF, and PNG.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "dimensiones recomendadas",
+    "valor": "las exactas del video",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://help.vimeo.com/hc/en-us/articles/12426471350289-How-to-change-the-thumbnail-image-for-my-video",
+    "cita": "we recommend uploading an image with the exact dimensions of your video.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "transparencia",
+    "valor": "80% del area con alfa >250",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://help.vimeo.com/hc/en-us/articles/12426471350289-How-to-change-the-thumbnail-image-for-my-video",
+    "cita": "At a minimum, 80% of the image must have an alpha (transparency) level above 250.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "peso_max y dimensiones minimas",
+    "valor": "No documentados en esa pagina",
+    "clase": "NO_VERIFICADO",
+    "url": "https://help.vimeo.com/hc/en-us/articles/12426471350289-How-to-change-the-thumbnail-image-for-my-video",
+    "cita": "(sin cita; se busco en la pagina y en resultados del Help Center)",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ }
+]

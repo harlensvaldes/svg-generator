@@ -1,0 +1,22 @@
+python.exe : Traceback (most recent call last):
+Au caractère Ligne:10 : 1
++ & $py $r resolve "Para YouTube Shorts" --image $rgba --adapted-out "$ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "D:\0.-REPOSITORIOS-DESARROLLO\trazoStudio\.agents\skills\formatos-boceto\scripts\resolve_format.py", line 822, 
+in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "D:\0.-REPOSITORIOS-DESARROLLO\trazoStudio\.agents\skills\formatos-boceto\scripts\resolve_format.py", line 806, 
+in main
+    attach_adaptation(contract, args.image, args.adapted_out, args.max_pixels)
+  File "D:\0.-REPOSITORIOS-DESARROLLO\trazoStudio\.agents\skills\formatos-boceto\scripts\resolve_format.py", line 686, 
+in attach_adaptation
+    report = adapt(image, destination, p, q, max_pixels)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\0.-REPOSITORIOS-DESARROLLO\trazoStudio\.agents\skills\formatos-boceto\scripts\canvas_adapter.py", line 36, 
+in adapt
+    raise ValueError('Transparent input is not supported')
+ValueError: Transparent input is not supported

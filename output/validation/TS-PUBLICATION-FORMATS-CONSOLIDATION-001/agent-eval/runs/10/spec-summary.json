@@ -1,0 +1,16 @@
+﻿{
+ "request": "Quiero publicar un gato astronauta en Bluesky",
+ "preset_id": "generic-square",
+ "platform": "Bluesky (sin preset en el catálogo 2026.12.01-rc.2; contrato resuelto como generic, sin atribuir normas de Bluesky)",
+ "aspect_ratio": "1:1",
+ "orientation": "square",
+ "working_canvas": {"request_to_generator": "1:1, 1200x1200 px si el generador lo admite", "native_capabilities": "unknown", "generated": "no medido", "reason": "Destino sin datos en el catálogo y sin formato pedido: predeterminado 1:1. 1200 >= 1080 (objetivo trazo_preset) porque el PNG se exporta al tamaño del boceto de trabajo y no se escala; 1200x1200 es el ejemplo aritmético del skill."},
+ "export_target": {"format": "png (supuesto)", "width": 1080, "height": 1080, "basis": "trazo_preset"},
+ "achievable_now": "PNG al tamaño del boceto de trabajo (sin reescalado a resolución de publicación); resolver devolvió achievable_now=null. Si se quisiera animación: MP4/GIF limitados a 640 px de lado mayor (640x640), 6/12/20 s.",
+ "obligations_status": "meets (vacío: no hay obligaciones de Bluesky en el catálogo; no evaluables)",
+ "environment_status": "meets según resolver para PNG",
+ "data_verification_status": "internal",
+ "composition_warnings": [],
+ "protected_elements": ["rostro del gato dentro del visor del casco", "casco completo con orejas/antena", "cuerpo completo con patas y cola", "mochila/accesorios de traje"],
+ "commands_run": ["resolve_format.py resolve <petición>", "resolve_format.py list", "resolve_format.py resolve <petición> --preset generic-square", "resolve_format.py resolve <petición> --preset generic-square --format png", "resolve_format.py validate"]
+}

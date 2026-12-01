@@ -1,0 +1,43 @@
+﻿{
+  "request": "Un personaje pirata para YouTube Shorts en formato horizontal 1920×1080",
+  "preset_id": "youtube-shorts",
+  "platform": "youtube (Shorts, organic)",
+  "aspect_ratio": "16:9 (explicit user request; destination requires 9:16 or square)",
+  "orientation": "landscape (requested) — destination accepts portrait/square only",
+  "working_canvas": {
+    "request_to_generator": "16:9 landscape, ideally 1920x1080 (1920*9 == 1080*16, exact)",
+    "why": "Explicit format/dimensions have priority 1; conflict declared, not silently corrected",
+    "generator_native_capabilities": "unknown (no confirmed source; prompt does not prove native mode)",
+    "generated_dimensions": "not measured (nothing generated yet)",
+    "if_output_not_exact_16x9": "keep original; derive with scripts/canvas_adapter.py (white padding only, no crop/scale/distortion), explicit --max-pixels",
+    "framing": "full-body pirate, horizontal subject with lateral appendages",
+    "margins_target": {"left_right_px": 96, "top_bottom_px": 54, "percent": "5% W / 5% H", "binding": false},
+    "margins_measured": "not measured",
+    "alternative_if_user_accepts_short": "9:16 1080x1920 (trazo_preset), contract-alt-9x16.json: obligations meets"
+  },
+  "export_target": {"format": "mp4", "width": 1920, "height": 1080, "basis": "user_preference", "fps_production_default": 30, "duration_production_default_s": 12, "platform_duration_max_s": 180},
+  "achievable_now": {"width": 640, "height": 360, "limit": "max side 640 px; 30 fps requested, not guaranteed; no audio"},
+  "obligations_status": "conflict",
+  "environment_status": "partial",
+  "data_verification_status": "partially_verified",
+  "composition_warnings": [
+    "resolver list empty (no sketch measured)",
+    "No official organic Shorts safe zone; listed TrazoStudio and Ads zones are 9:16 and do not apply to a 16:9 canvas"
+  ],
+  "assumptions": [
+    "Organic Short, not an ad",
+    "Proceed with 16:9 as requested; conflict reported to user",
+    "Full-body framing; single character",
+    "MP4 deliverable inferred from video destination"
+  ],
+  "conflicts": [
+    "orientation_not_accepted: landscape vs portrait/square (official_required, youtube-answer-12779649)",
+    "explicit_dimensions_vs_destination: 1920x1080 vs 9:16 (official_required)",
+    "environment: 1920x1080 target vs 640x360 achievable (partial, not an obligation)"
+  ],
+  "protected_elements": {
+    "essential": ["face + tricorn hat (character recognition)"],
+    "protected_edges": ["top of hat", "boots", "sword tip / hook / lateral props"],
+    "intentional_cuts": "none"
+  }
+}

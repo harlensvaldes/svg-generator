@@ -1,0 +1,715 @@
+{
+ "note": "SHA-256 of every expediente file; inventory.json itself excluded",
+ "files": [
+  {
+   "path": "agent-eval/fixtures/boceto-personaje.png",
+   "bytes": 636630,
+   "sha256": "c7489e541f805a58e14a86313b18373a8460adc8678391c272bb2dbf5d112ba2"
+  },
+  {
+   "path": "agent-eval/pkg/formatos-boceto/assets/exporter-capabilities.json",
+   "bytes": 3939,
+   "sha256": "916aa68026409241125f75a76bcef084753aebf0b11d69e641799816160bfc7c"
+  },
+  {
+   "path": "agent-eval/pkg/formatos-boceto/assets/platform-sources.json",
+   "bytes": 88369,
+   "sha256": "5e76aff848eb390753068c29d795677d2e2e943771d94011287c9cee76ae4822"
+  },
+  {
+   "path": "agent-eval/pkg/formatos-boceto/assets/publication-presets.json",
+   "bytes": 96186,
+   "sha256": "e5d6aa71d2190d40c5e13c7f3afba187276648e97c55234e1c81f063d9a16e2d"
+  },
+  {
+   "path": "agent-eval/pkg/formatos-boceto/assets/safe-zones/linkedin-vertical-video-9x16.svg",
+   "bytes": 1140,
+   "sha256": "a540722ab0b55e18cdbadaf1bc006dfcc3281273a037b6c3c5fe69910768e143"
+  },
+  {
+   "path": "agent-eval/pkg/formatos-boceto/assets/safe-zones/meta-ads-vertical-9x16.svg",
+   "bytes": 1103,
+   "sha256": "79191a04c97cdfbefbb2803a4c4ae76c9490eb265a3aa067514bece66b1abd72"
+  },
+  {
+   "path": "agent-eval/pkg/formatos-boceto/assets/safe-zones/pinterest-pin-fullscreen-9x16.svg",
+   "bytes": 1141,
+   "sha256": "88d739b3b6e3842d5dc1c621af6186eb9d47e55de544e549b04f159c1d0395a5"
+  },
+  {
+   "path": "agent-eval/pkg/formatos-boceto/assets/safe-zones/snap-ads-9x16.svg",
+   "bytes": 1085,
+   "sha256": "1c1e2c800aea553d7eb93f4a46eafe6ac298da91d952eec34d2ebcd253ad80a7"
+  },
+  {
+   "path": "agent-eval/pkg/formatos-boceto/assets/safe-zones/tiktok-ads-infeed-9x16.svg",
+   "bytes": 1169,
+   "sha256": "80ad7ad4573878cf61301f77c0ca5621d05985e3ab749bc972c7923c8d9e71bb"
+  },
+  {
+   "path": "agent-eval/pkg/formatos-boceto/assets/safe-zones/trazo-margin-5pct.svg",
+   "bytes": 1062,
+   "sha256": "88df656fbaa88c997d33e403e7bd847727b9c5b4aeaa912c1d97d27abda7b9c9"
+  },
+  {
+   "path": "agent-eval/pkg/formatos-boceto/assets/safe-zones/trazo-vertical-9x16-conservative.svg",
+   "bytes": 1095,
+   "sha256": "35554f2b2917a6daf2e16b1335ca7f7314559a61fbc98d39b308ec31407b2012"
+  },
+  {
+   "path": "agent-eval/pkg/formatos-boceto/assets/safe-zones/youtube-ads-horizontal-16x9.svg",
+   "bytes": 1178,
+   "sha256": "fd0b992df92741deeeae189e4df9e6d8a3a8a3646b8247abf7545d0bf2469a7e"
+  },
+  {
+   "path": "agent-eval/pkg/formatos-boceto/assets/safe-zones/youtube-ads-vertical-9x16.svg",
+   "bytes": 1174,
+   "sha256": "b2fed160c7c499cf81b80c5bfa6cec676352674240170a62af9e66d9ac69efe0"
+  },
+  {
+   "path": "agent-eval/pkg/formatos-boceto/assets/safe-zones/youtube-banner-text-safe.svg",
+   "bytes": 1136,
+   "sha256": "4144c5a12f6da9c0e60a1ca5d57501c66509e8a3a36de416f54b0375afa9226d"
+  },
+  {
+   "path": "agent-eval/pkg/formatos-boceto/README.md",
+   "bytes": 4523,
+   "sha256": "e1ad12d93b77c7327d64fc415c854a8cbe12f92c396ca9c66b3debe9eacb9ad5"
+  },
+  {
+   "path": "agent-eval/pkg/formatos-boceto/references/adaptacion-lienzo.md",
+   "bytes": 4657,
+   "sha256": "bc2dd12970b08718f91a6c0bc0d09fb55fc4eb4450b1c19f52bfc8a9fd6da08d"
+  },
+  {
+   "path": "agent-eval/pkg/formatos-boceto/references/formatos-y-composicion.md",
+   "bytes": 4386,
+   "sha256": "fa756a9b540145d881a9fc520489d5f2b3de46d83b3127e243859588d7b076cc"
+  },
+  {
+   "path": "agent-eval/pkg/formatos-boceto/references/output-contract.md",
+   "bytes": 3877,
+   "sha256": "fca127c9f76b2738b57d80cace01e87ecec16f62bafa31b088b80ce7dab27a80"
+  },
+  {
+   "path": "agent-eval/pkg/formatos-boceto/references/publication-formats.md",
+   "bytes": 5190,
+   "sha256": "17fcd3985b76b3abd3418ed67dde5adb64223c28b1a6b9b6b160a6063ecd48fe"
+  },
+  {
+   "path": "agent-eval/pkg/formatos-boceto/references/safe-zones.md",
+   "bytes": 3166,
+   "sha256": "0ae610ef690b1554b78fd8bab3b908bb208ccea2b5ba1719bed272560bd89046"
+  },
+  {
+   "path": "agent-eval/pkg/formatos-boceto/scripts/canvas_adapter.py",
+   "bytes": 4754,
+   "sha256": "91c4e9a7b0100dcc2ba17d22eee8e02a1fcb9d841b83b162d95226e613507b7b"
+  },
+  {
+   "path": "agent-eval/pkg/formatos-boceto/scripts/render_safe_zones.py",
+   "bytes": 3728,
+   "sha256": "e2582742d8793ed87b4de40b9589afac36a18798f43b6be22067c50c0dc0504f"
+  },
+  {
+   "path": "agent-eval/pkg/formatos-boceto/scripts/resolve_format.py",
+   "bytes": 49932,
+   "sha256": "774d8806794f42283900757c08d6aea81ea901ce0048e4ffe9050d701a4ca507"
+  },
+  {
+   "path": "agent-eval/pkg/formatos-boceto/SKILL.md",
+   "bytes": 4849,
+   "sha256": "5b2382ad93dccf23fa790ce040db9da716277130dad059f057111e363ecdff1a"
+  },
+  {
+   "path": "agent-eval/pkg/formatos-boceto/tests/test_canvas_adapter.py",
+   "bytes": 4449,
+   "sha256": "1a465ac51c94564779a30da776be4155d64a32a0751e36322eb20ec33de1b0e0"
+  },
+  {
+   "path": "agent-eval/pkg/formatos-boceto/tests/test_publication_formats.py",
+   "bytes": 33426,
+   "sha256": "0318209b15a0197543a8e79f455dcfb4afbcdd0add2d4f8427c83f547a41f606"
+  },
+  {
+   "path": "agent-eval/RESULTS.md",
+   "bytes": 5996,
+   "sha256": "9d71f46ad11df52629820d87be9e921b9f2c9bcd5247cc804339ad48551d9035"
+  },
+  {
+   "path": "agent-eval/runs/01/contract.json",
+   "bytes": 7162,
+   "sha256": "e2f8114bf601ffd06eb7417b37c163c138ff35f20ad16840a39e9fdc7e8845f9"
+  },
+  {
+   "path": "agent-eval/runs/01/format-spec.json",
+   "bytes": 752,
+   "sha256": "3c30194526b758ad2af020183de2f4b9421cd62c1ac324024d245f6e29ca303d"
+  },
+  {
+   "path": "agent-eval/runs/02/resolve-default.json",
+   "bytes": 7354,
+   "sha256": "b50e7067a4d3282a3630114be8c739f5e68f1222b36309941fd2f23e442739ae"
+  },
+  {
+   "path": "agent-eval/runs/02/resolve-preset-reels-mp4.json",
+   "bytes": 6878,
+   "sha256": "e1bec87edcbea70fc7ada434cf6e99dc419f78daa65d98a6cb57f7b6834f0c9e"
+  },
+  {
+   "path": "agent-eval/runs/02/spec-summary.json",
+   "bytes": 1574,
+   "sha256": "f9aea788d02f808954cf7cd0d1acc4794633e3531838332778c488a19beeecd6"
+  },
+  {
+   "path": "agent-eval/runs/03/resolve-01.json",
+   "bytes": 14344,
+   "sha256": "0a77f2d8eb9a5b5f738ea5c4fe2f6df8bef97426b971d732753a9c165d56d86a"
+  },
+  {
+   "path": "agent-eval/runs/03/spec-formato.json",
+   "bytes": 2747,
+   "sha256": "efe23e0becc6d74f689822a3c86fbdb1558b80dd39f7d371cc083ec23c904f44"
+  },
+  {
+   "path": "agent-eval/runs/04/contract.json",
+   "bytes": 5767,
+   "sha256": "6bf0f1536d0e2238424c79964b96886124bf6b0ad7f740ba6abac9c2b9b35053"
+  },
+  {
+   "path": "agent-eval/runs/04/spec.md",
+   "bytes": 925,
+   "sha256": "f54b35c31d9a250efa7cc9c09a4fb27d9e73bf72d1a33c51537e125106a58fae"
+  },
+  {
+   "path": "agent-eval/runs/04-r2/contract.json",
+   "bytes": 11526,
+   "sha256": "77c5bd07777a9463e94029fedc16022e576430a27e3d50d387921d65e14e60b2"
+  },
+  {
+   "path": "agent-eval/runs/04-r2/notes.txt",
+   "bytes": 508,
+   "sha256": "91acf5a1d1eb14af690492f027e6145ff193ba3fc74d55ee4321ee6bb8f09590"
+  },
+  {
+   "path": "agent-eval/runs/04-r2/stderr.txt",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "agent-eval/runs/04-r2/validate.txt",
+   "bytes": 190,
+   "sha256": "f2e06de93ae249d0ece2a775f6fa1cef61f59f0c4bee876c39bdec039852b32e"
+  },
+  {
+   "path": "agent-eval/runs/05/contract-png.json",
+   "bytes": 5261,
+   "sha256": "02d5d46806df2536948ce3381a1ffe1d8cd3fa2690a1ce96e1d403bd180a2a2a"
+  },
+  {
+   "path": "agent-eval/runs/05/spec.json",
+   "bytes": 3537,
+   "sha256": "61972925efe23a965ec3c44b0a057c10253157af128b91357eb3c6f95ebee3ff"
+  },
+  {
+   "path": "agent-eval/runs/05-r2/contract.json",
+   "bytes": 5494,
+   "sha256": "19337b1ef4cec254fcb49c8b32f07da19bebd39dd32f007beba569af51ac524f"
+  },
+  {
+   "path": "agent-eval/runs/05-r2/spec-summary.json",
+   "bytes": 912,
+   "sha256": "5ca51bbee065b167adaca6eaad69b244f0bd4136640795fb7d7fe24f07ed77b1"
+  },
+  {
+   "path": "agent-eval/runs/06/contract-alt-9x16.json",
+   "bytes": 7138,
+   "sha256": "f9babadc3802bbf70c3b5a15e65d532a46c625efd1a86925216400aa9f807319"
+  },
+  {
+   "path": "agent-eval/runs/06/contract.json",
+   "bytes": 8716,
+   "sha256": "066f68c09378a32f3012f3df4a14bf09258b20fe00274a2b5e0d51a709153d73"
+  },
+  {
+   "path": "agent-eval/runs/06/format-spec.json",
+   "bytes": 2610,
+   "sha256": "5624bd26213c51ad881f23ec4db03ce593ef904954167b383faa7cc43d4c34a7"
+  },
+  {
+   "path": "agent-eval/runs/07/contract.json",
+   "bytes": 9490,
+   "sha256": "4b67069f85b091e156cf016d0953b65c49c6f8b1a7361b27b12ecab6239e3da3"
+  },
+  {
+   "path": "agent-eval/runs/07/spec.json",
+   "bytes": 3462,
+   "sha256": "3816e49d70f67593af41bcac795f97cee8606d7b75f1c7908298190de06e7e50"
+  },
+  {
+   "path": "agent-eval/runs/07-r2/resolve-plan-sim.json",
+   "bytes": 5615,
+   "sha256": "5a85f75ee5fec44aad120f294301e3772e98ccf0f41ac792c3ddf2a498e0a159"
+  },
+  {
+   "path": "agent-eval/runs/07-r2/resolve.json",
+   "bytes": 4975,
+   "sha256": "de07314b06c5549c2f6d46fcfe3238288425bac486dcaf4a92bdc8fc28a913f1"
+  },
+  {
+   "path": "agent-eval/runs/07-r2/spec.json",
+   "bytes": 2801,
+   "sha256": "df1c1d446884e0d1e1a13c379e8d6aef23a1b17a1fa19d753aabe1a3f239d7f7"
+  },
+  {
+   "path": "agent-eval/runs/08/format-spec.json",
+   "bytes": 3851,
+   "sha256": "fc9efd85798395dc86d703255b3101f7d145cc992d9e20b8fe371b28dd451fb8"
+  },
+  {
+   "path": "agent-eval/runs/08/resolve-7x5-noformat.json",
+   "bytes": 3950,
+   "sha256": "adea5ea2f0569b6fd5aaa6a4d5d9fbdca70ca108fe4554178d4ceffc5f15b357"
+  },
+  {
+   "path": "agent-eval/runs/08/resolve-7x5.json",
+   "bytes": 4090,
+   "sha256": "d2f245196a50bd0d0962066dbfff73144268e94c87dcd1143a26e24a66c837ab"
+  },
+  {
+   "path": "agent-eval/runs/08/resolve.json",
+   "bytes": 1832,
+   "sha256": "5a51cac9b5af55bc9d3d031e8832a09bb2ed75f53a212311c97279d326679ac9"
+  },
+  {
+   "path": "agent-eval/runs/08-r2/resolve-png.json",
+   "bytes": 3947,
+   "sha256": "cf2d0031f12c9668a8c7ef6d498854ea16736bc17e60d0ab65182d839e9920f3"
+  },
+  {
+   "path": "agent-eval/runs/08-r2/resolve-svg.json",
+   "bytes": 3947,
+   "sha256": "9029c65295fb954c5d4a857a6e96c92c5f4d644e9caabd3483a9c4ce5af05304"
+  },
+  {
+   "path": "agent-eval/runs/08-r2/resolve.json",
+   "bytes": 4000,
+   "sha256": "46ec03e555aa10a2c717280ef6bb8baefe2b27cdd32336d16100fbfae3a64a9f"
+  },
+  {
+   "path": "agent-eval/runs/08-r2/spec-format.json",
+   "bytes": 925,
+   "sha256": "3f3b5da1c0a525aadd81acc17259473afc60c324453d745cfbe0dfc6cf5c89de"
+  },
+  {
+   "path": "agent-eval/runs/09/contract.json",
+   "bytes": 10675,
+   "sha256": "dd30fcca3e5b6f21046991512940ed2a454f5d631903e9b18911985f10561cbe"
+  },
+  {
+   "path": "agent-eval/runs/09/export-spec.json",
+   "bytes": 1746,
+   "sha256": "1a7a491c8d1101398a6ebbdf08a533e38bcf4e38c25e69b4b4a9c9741a195deb"
+  },
+  {
+   "path": "agent-eval/runs/10/resolve-generic-square-png.json",
+   "bytes": 4925,
+   "sha256": "0511c932bc3351e73f0caf3d549d83115b775f65d8b4e84f00798b09a6c8285f"
+  },
+  {
+   "path": "agent-eval/runs/10/spec-summary.json",
+   "bytes": 1687,
+   "sha256": "2641f931fc6df04d12dfab975f9dca76a4c1b8069f515d91c575ffef8917b11b"
+  },
+  {
+   "path": "baseline-0.2.0-rc.1/formatos-boceto/assets/exporter-capabilities.json",
+   "bytes": 3198,
+   "sha256": "f2f5fdda9deaca5085d0cbfa077c131671abe75421e2efc67fd5ed4873ecdcc4"
+  },
+  {
+   "path": "baseline-0.2.0-rc.1/formatos-boceto/assets/platform-sources.json",
+   "bytes": 88369,
+   "sha256": "930fe0b66043cfcc292a037afb80530345fdb7e4e1d6d2bed7262255fba3165e"
+  },
+  {
+   "path": "baseline-0.2.0-rc.1/formatos-boceto/assets/publication-presets.json",
+   "bytes": 92006,
+   "sha256": "9dbc3ad36a5a74ead7d3cef31ee1addd6c38cda690fd1b45c825a4485d67140e"
+  },
+  {
+   "path": "baseline-0.2.0-rc.1/formatos-boceto/assets/safe-zones/linkedin-vertical-video-9x16.svg",
+   "bytes": 1140,
+   "sha256": "a540722ab0b55e18cdbadaf1bc006dfcc3281273a037b6c3c5fe69910768e143"
+  },
+  {
+   "path": "baseline-0.2.0-rc.1/formatos-boceto/assets/safe-zones/meta-ads-vertical-9x16.svg",
+   "bytes": 1103,
+   "sha256": "79191a04c97cdfbefbb2803a4c4ae76c9490eb265a3aa067514bece66b1abd72"
+  },
+  {
+   "path": "baseline-0.2.0-rc.1/formatos-boceto/assets/safe-zones/pinterest-pin-fullscreen-9x16.svg",
+   "bytes": 1141,
+   "sha256": "88d739b3b6e3842d5dc1c621af6186eb9d47e55de544e549b04f159c1d0395a5"
+  },
+  {
+   "path": "baseline-0.2.0-rc.1/formatos-boceto/assets/safe-zones/snap-ads-9x16.svg",
+   "bytes": 1085,
+   "sha256": "1c1e2c800aea553d7eb93f4a46eafe6ac298da91d952eec34d2ebcd253ad80a7"
+  },
+  {
+   "path": "baseline-0.2.0-rc.1/formatos-boceto/assets/safe-zones/tiktok-ads-infeed-9x16.svg",
+   "bytes": 1169,
+   "sha256": "80ad7ad4573878cf61301f77c0ca5621d05985e3ab749bc972c7923c8d9e71bb"
+  },
+  {
+   "path": "baseline-0.2.0-rc.1/formatos-boceto/assets/safe-zones/trazo-margin-5pct.svg",
+   "bytes": 1062,
+   "sha256": "88df656fbaa88c997d33e403e7bd847727b9c5b4aeaa912c1d97d27abda7b9c9"
+  },
+  {
+   "path": "baseline-0.2.0-rc.1/formatos-boceto/assets/safe-zones/trazo-vertical-9x16-conservative.svg",
+   "bytes": 1095,
+   "sha256": "35554f2b2917a6daf2e16b1335ca7f7314559a61fbc98d39b308ec31407b2012"
+  },
+  {
+   "path": "baseline-0.2.0-rc.1/formatos-boceto/assets/safe-zones/youtube-ads-horizontal-16x9.svg",
+   "bytes": 1178,
+   "sha256": "fd0b992df92741deeeae189e4df9e6d8a3a8a3646b8247abf7545d0bf2469a7e"
+  },
+  {
+   "path": "baseline-0.2.0-rc.1/formatos-boceto/assets/safe-zones/youtube-ads-vertical-9x16.svg",
+   "bytes": 1174,
+   "sha256": "b2fed160c7c499cf81b80c5bfa6cec676352674240170a62af9e66d9ac69efe0"
+  },
+  {
+   "path": "baseline-0.2.0-rc.1/formatos-boceto/assets/safe-zones/youtube-banner-text-safe.svg",
+   "bytes": 1136,
+   "sha256": "4144c5a12f6da9c0e60a1ca5d57501c66509e8a3a36de416f54b0375afa9226d"
+  },
+  {
+   "path": "baseline-0.2.0-rc.1/formatos-boceto/README.md",
+   "bytes": 4017,
+   "sha256": "ecadb59859ef168f1e1b8a7f640e3bc6ed2ba923a2b1222194b96933450a4392"
+  },
+  {
+   "path": "baseline-0.2.0-rc.1/formatos-boceto/references/adaptacion-lienzo.md",
+   "bytes": 4657,
+   "sha256": "bc2dd12970b08718f91a6c0bc0d09fb55fc4eb4450b1c19f52bfc8a9fd6da08d"
+  },
+  {
+   "path": "baseline-0.2.0-rc.1/formatos-boceto/references/formatos-y-composicion.md",
+   "bytes": 4386,
+   "sha256": "fa756a9b540145d881a9fc520489d5f2b3de46d83b3127e243859588d7b076cc"
+  },
+  {
+   "path": "baseline-0.2.0-rc.1/formatos-boceto/references/output-contract.md",
+   "bytes": 3043,
+   "sha256": "6dcec6e51424a38e987cc692fc5deeb1bd56a1c77c5c5658c5f930ed4cb3a5d4"
+  },
+  {
+   "path": "baseline-0.2.0-rc.1/formatos-boceto/references/publication-formats.md",
+   "bytes": 4612,
+   "sha256": "40db9c2ee6dff1d4c7d4c68844103edf29840d304c2037e621eb6b4a5760208d"
+  },
+  {
+   "path": "baseline-0.2.0-rc.1/formatos-boceto/references/safe-zones.md",
+   "bytes": 2614,
+   "sha256": "1086dbdf69905b2d69054ca593ac6bc36fa002310766ef5e8ab9ed522a69f842"
+  },
+  {
+   "path": "baseline-0.2.0-rc.1/formatos-boceto/scripts/canvas_adapter.py",
+   "bytes": 4754,
+   "sha256": "91c4e9a7b0100dcc2ba17d22eee8e02a1fcb9d841b83b162d95226e613507b7b"
+  },
+  {
+   "path": "baseline-0.2.0-rc.1/formatos-boceto/scripts/render_safe_zones.py",
+   "bytes": 3728,
+   "sha256": "e2582742d8793ed87b4de40b9589afac36a18798f43b6be22067c50c0dc0504f"
+  },
+  {
+   "path": "baseline-0.2.0-rc.1/formatos-boceto/scripts/resolve_format.py",
+   "bytes": 36898,
+   "sha256": "4eb0675e622e1ce5fb54b5eabff4fd8a00a18017bf7c882ddb70b040369aa01c"
+  },
+  {
+   "path": "baseline-0.2.0-rc.1/formatos-boceto/SKILL.md",
+   "bytes": 4244,
+   "sha256": "35eb762ce2be3a010bca95860e3e1a83141122925b7537f024b4a021bcad01f1"
+  },
+  {
+   "path": "baseline-0.2.0-rc.1/formatos-boceto/tests/test_canvas_adapter.py",
+   "bytes": 4449,
+   "sha256": "1a465ac51c94564779a30da776be4155d64a32a0751e36322eb20ec33de1b0e0"
+  },
+  {
+   "path": "baseline-0.2.0-rc.1/formatos-boceto/tests/test_publication_formats.py",
+   "bytes": 23090,
+   "sha256": "7b02e72e66fc65f444dff57519f08616934578e538e45ab77529f78b7565a387"
+  },
+  {
+   "path": "candidate/formatos-boceto/assets/exporter-capabilities.json",
+   "bytes": 3939,
+   "sha256": "916aa68026409241125f75a76bcef084753aebf0b11d69e641799816160bfc7c"
+  },
+  {
+   "path": "candidate/formatos-boceto/assets/platform-sources.json",
+   "bytes": 88369,
+   "sha256": "5e76aff848eb390753068c29d795677d2e2e943771d94011287c9cee76ae4822"
+  },
+  {
+   "path": "candidate/formatos-boceto/assets/publication-presets.json",
+   "bytes": 96188,
+   "sha256": "3a1ac5e3570b3bdb9efede2e33eb23f85b37bf8516190e5fb02766b70b475586"
+  },
+  {
+   "path": "candidate/formatos-boceto/assets/safe-zones/linkedin-vertical-video-9x16.svg",
+   "bytes": 1140,
+   "sha256": "a540722ab0b55e18cdbadaf1bc006dfcc3281273a037b6c3c5fe69910768e143"
+  },
+  {
+   "path": "candidate/formatos-boceto/assets/safe-zones/meta-ads-vertical-9x16.svg",
+   "bytes": 1103,
+   "sha256": "79191a04c97cdfbefbb2803a4c4ae76c9490eb265a3aa067514bece66b1abd72"
+  },
+  {
+   "path": "candidate/formatos-boceto/assets/safe-zones/pinterest-pin-fullscreen-9x16.svg",
+   "bytes": 1141,
+   "sha256": "88d739b3b6e3842d5dc1c621af6186eb9d47e55de544e549b04f159c1d0395a5"
+  },
+  {
+   "path": "candidate/formatos-boceto/assets/safe-zones/snap-ads-9x16.svg",
+   "bytes": 1085,
+   "sha256": "1c1e2c800aea553d7eb93f4a46eafe6ac298da91d952eec34d2ebcd253ad80a7"
+  },
+  {
+   "path": "candidate/formatos-boceto/assets/safe-zones/tiktok-ads-infeed-9x16.svg",
+   "bytes": 1169,
+   "sha256": "80ad7ad4573878cf61301f77c0ca5621d05985e3ab749bc972c7923c8d9e71bb"
+  },
+  {
+   "path": "candidate/formatos-boceto/assets/safe-zones/trazo-margin-5pct.svg",
+   "bytes": 1062,
+   "sha256": "88df656fbaa88c997d33e403e7bd847727b9c5b4aeaa912c1d97d27abda7b9c9"
+  },
+  {
+   "path": "candidate/formatos-boceto/assets/safe-zones/trazo-vertical-9x16-conservative.svg",
+   "bytes": 1095,
+   "sha256": "35554f2b2917a6daf2e16b1335ca7f7314559a61fbc98d39b308ec31407b2012"
+  },
+  {
+   "path": "candidate/formatos-boceto/assets/safe-zones/youtube-ads-horizontal-16x9.svg",
+   "bytes": 1178,
+   "sha256": "fd0b992df92741deeeae189e4df9e6d8a3a8a3646b8247abf7545d0bf2469a7e"
+  },
+  {
+   "path": "candidate/formatos-boceto/assets/safe-zones/youtube-ads-vertical-9x16.svg",
+   "bytes": 1174,
+   "sha256": "b2fed160c7c499cf81b80c5bfa6cec676352674240170a62af9e66d9ac69efe0"
+  },
+  {
+   "path": "candidate/formatos-boceto/assets/safe-zones/youtube-banner-text-safe.svg",
+   "bytes": 1136,
+   "sha256": "4144c5a12f6da9c0e60a1ca5d57501c66509e8a3a36de416f54b0375afa9226d"
+  },
+  {
+   "path": "candidate/formatos-boceto/README.md",
+   "bytes": 4523,
+   "sha256": "e1ad12d93b77c7327d64fc415c854a8cbe12f92c396ca9c66b3debe9eacb9ad5"
+  },
+  {
+   "path": "candidate/formatos-boceto/references/adaptacion-lienzo.md",
+   "bytes": 4657,
+   "sha256": "bc2dd12970b08718f91a6c0bc0d09fb55fc4eb4450b1c19f52bfc8a9fd6da08d"
+  },
+  {
+   "path": "candidate/formatos-boceto/references/formatos-y-composicion.md",
+   "bytes": 4386,
+   "sha256": "fa756a9b540145d881a9fc520489d5f2b3de46d83b3127e243859588d7b076cc"
+  },
+  {
+   "path": "candidate/formatos-boceto/references/output-contract.md",
+   "bytes": 3877,
+   "sha256": "fca127c9f76b2738b57d80cace01e87ecec16f62bafa31b088b80ce7dab27a80"
+  },
+  {
+   "path": "candidate/formatos-boceto/references/publication-formats.md",
+   "bytes": 5190,
+   "sha256": "17fcd3985b76b3abd3418ed67dde5adb64223c28b1a6b9b6b160a6063ecd48fe"
+  },
+  {
+   "path": "candidate/formatos-boceto/references/safe-zones.md",
+   "bytes": 3166,
+   "sha256": "0ae610ef690b1554b78fd8bab3b908bb208ccea2b5ba1719bed272560bd89046"
+  },
+  {
+   "path": "candidate/formatos-boceto/scripts/canvas_adapter.py",
+   "bytes": 4754,
+   "sha256": "91c4e9a7b0100dcc2ba17d22eee8e02a1fcb9d841b83b162d95226e613507b7b"
+  },
+  {
+   "path": "candidate/formatos-boceto/scripts/render_safe_zones.py",
+   "bytes": 3728,
+   "sha256": "e2582742d8793ed87b4de40b9589afac36a18798f43b6be22067c50c0dc0504f"
+  },
+  {
+   "path": "candidate/formatos-boceto/scripts/resolve_format.py",
+   "bytes": 49932,
+   "sha256": "774d8806794f42283900757c08d6aea81ea901ce0048e4ffe9050d701a4ca507"
+  },
+  {
+   "path": "candidate/formatos-boceto/SKILL.md",
+   "bytes": 4849,
+   "sha256": "5b2382ad93dccf23fa790ce040db9da716277130dad059f057111e363ecdff1a"
+  },
+  {
+   "path": "candidate/formatos-boceto/tests/test_canvas_adapter.py",
+   "bytes": 4449,
+   "sha256": "1a465ac51c94564779a30da776be4155d64a32a0751e36322eb20ec33de1b0e0"
+  },
+  {
+   "path": "candidate/formatos-boceto/tests/test_publication_formats.py",
+   "bytes": 33426,
+   "sha256": "0318209b15a0197543a8e79f455dcfb4afbcdd0add2d4f8427c83f547a41f606"
+  },
+  {
+   "path": "catalog-validation.txt",
+   "bytes": 94,
+   "sha256": "1157f7046ab44b50e1be9f1bfe8658a65ca4de6c8a4db8bab0524fcf08c933dc"
+  },
+  {
+   "path": "complete.diff",
+   "bytes": 107664,
+   "sha256": "d86884e1906c459fed7be7a79c5a9d59c4e11c27e043cd4a9cd953756b707541"
+  },
+  {
+   "path": "diff-stat.txt",
+   "bytes": 1115,
+   "sha256": "eadc38ec0e5d6a1c1cbd240965ead6a0f2cb4d3b3aab7ab52b632726d20a0ba8"
+  },
+  {
+   "path": "examples/01-una-tortuga-karateka-para-youtube-shorts.json",
+   "bytes": 6408,
+   "sha256": "d53ffd374ec821785675eda04a5022ff32b124b28f40c61086fb2d9074cbfe69"
+  },
+  {
+   "path": "examples/02-una-jirafa-para-instagram.json",
+   "bytes": 6579,
+   "sha256": "4298e60f256e6bce63440d6c6ebcb80b83db4d234806cd651fa5aed2bc75ed8d"
+  },
+  {
+   "path": "examples/03-un-conejo-cocinero-para-tiktok.json",
+   "bytes": 6413,
+   "sha256": "9b67112e08b61721fde90005d17b9fc5a05ad9bd69e96452b2f3b4fad067da02"
+  },
+  {
+   "path": "examples/04-una-animacion-mp4-full-hd.json",
+   "bytes": 5161,
+   "sha256": "fa1a68523c2d76d85e565aa4ca585fa25b6720d91aa9e8824320e980ac52d60e"
+  },
+  {
+   "path": "examples/05-una-ilustracion-para-una-presentacion-16-9.json",
+   "bytes": 4955,
+   "sha256": "30af57bd92a4e73bfbf79540c47fba11224f1762d3d36a161c80eaf04a9b9c90"
+  },
+  {
+   "path": "examples/06-un-personaje-para-youtube-shorts-en-formato-hori.json",
+   "bytes": 7727,
+   "sha256": "8d5bda492b8e49cdc01634037495397658a37d09f4e5317db8a05f9b1fc6ac94"
+  },
+  {
+   "path": "examples/07-una-miniatura-de-youtube.json",
+   "bytes": 4525,
+   "sha256": "2e8b7bc793c521138104995c53ff8faa1ceb61ac3c0e6dba0d6f73a0a50d569f"
+  },
+  {
+   "path": "examples/08-una-ilustracion-con-formato-personalizado-7-5.json",
+   "bytes": 3759,
+   "sha256": "df41a31cb88fe1076ee4a5e89d954e60a681abb5ae9a6fbfc7622a63fee9a153"
+  },
+  {
+   "path": "examples/09-una-tortuga-karateka-para-youtube-shorts-rostro-.json",
+   "bytes": 8982,
+   "sha256": "62406b5ed82851494fec586ac561e0a85aeaa52c6558d511e9ea7b8d6500055b"
+  },
+  {
+   "path": "examples/10-una-publicacion-para-mastodon.json",
+   "bytes": 818,
+   "sha256": "dceee4d704301d3041a1e1068079679e6cbb37db08d978b87592a30db0a9dff1"
+  },
+  {
+   "path": "examples/11-un-video-4k.json",
+   "bytes": 5104,
+   "sha256": "d5971acb06cfb08d5bf6484f529a96864b0d8f78f4bc0bbf454949b6d2caf0c8"
+  },
+  {
+   "path": "examples/12-mp4-full-hd-para-youtube.json",
+   "bytes": 6249,
+   "sha256": "18e0870c022f22d5b7c8be71d33b9be4722811eea2f78b0df805445646f979ed"
+  },
+  {
+   "path": "examples/13-full-hd-vertical.json",
+   "bytes": 5284,
+   "sha256": "e1a228813e2cafad7fc53852cdaf41861dcf142b15985c179d9c063ccc79e0c7"
+  },
+  {
+   "path": "examples/14-un-reel-de-instagram-1080x1080.json",
+   "bytes": 6404,
+   "sha256": "f8193c7c588519ec22a57ad0f547da7b5a2c7d42176b2b172903d03f7257c7de"
+  },
+  {
+   "path": "examples/README.md",
+   "bytes": 3611,
+   "sha256": "5ba5e5eec512043a5b76524c845dd7fa991b008ceef47f00d1b02781e60c450e"
+  },
+  {
+   "path": "formatos-boceto-0.3.0-rc.1.zip",
+   "bytes": 83397,
+   "sha256": "7476b7d0f92691dec281e22c15e0dbeff47651423dbae991af66736f9fb7f590"
+  },
+  {
+   "path": "formatos-boceto-0.3.0-rc.1.zip.sha256",
+   "bytes": 98,
+   "sha256": "d6fa6559a46355dd93606197cc7601566e7f88ccff28d476c9f613e67d59e3cd"
+  },
+  {
+   "path": "manifest.json",
+   "bytes": 4589,
+   "sha256": "70c3ffe474bddf72ba5f9289dfee387a5278e367889f933059e2d8be2bea4afa"
+  },
+  {
+   "path": "mutation-results.json",
+   "bytes": 3940,
+   "sha256": "80a103e13d3dbfeb8cefa4a8d9d8bc17303372bd2e34984c77b581c497efedc7"
+  },
+  {
+   "path": "protected-compare.json",
+   "bytes": 278,
+   "sha256": "e85fefb1af13d0903269a9ef34993f3178449b97f55885c43779067fea60c8db"
+  },
+  {
+   "path": "PUBLICATION-FORMATS-CONSOLIDATION-001.md",
+   "bytes": 7467,
+   "sha256": "80e9cb80e2f9a588dc8d7f14cf497d0dd9ea9e4efb7c247e84f0887230ad615c"
+  },
+  {
+   "path": "tests-result.txt",
+   "bytes": 9564,
+   "sha256": "f41bf38bc8abbe4355cc741d76f0beb18b9ea9cdfd78b8802647819a82a5eaff"
+  },
+  {
+   "path": "tools/build_catalog.py",
+   "bytes": 54928,
+   "sha256": "94335af4f02868314a7b7660037c2ea259328e8c1af60b629062eff970c2e4e3"
+  },
+  {
+   "path": "tools/package.py",
+   "bytes": 4174,
+   "sha256": "d7bcad7c54c26df24bbb1e4053cbcd228493c101801e6ee522123fb03bf2c61a"
+  },
+  {
+   "path": "tools/run_examples.py",
+   "bytes": 4265,
+   "sha256": "c46407f1da809738609f26360351233b3f5a87b615cda3b2dac48973dcfa9e17"
+  }
+ ]
+}

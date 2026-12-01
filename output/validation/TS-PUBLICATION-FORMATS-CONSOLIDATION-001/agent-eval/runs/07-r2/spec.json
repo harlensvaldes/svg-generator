@@ -1,0 +1,47 @@
+{
+  "request": "Hazme una miniatura de YouTube con un astronauta",
+  "preset_id": "youtube-thumbnail",
+  "platform": "youtube (placement: thumbnail, context: organic)",
+  "aspect_ratio": "16:9 (official_recommended, source youtube-answer-72431)",
+  "orientation": "landscape",
+  "working_canvas": {
+    "request_to_generator": "16:9 horizontal, mayor resolución nativa disponible; referencia aritmética 1600x900",
+    "native_capabilities": "unknown",
+    "fallback": "Si no existe modo 16:9 nativo confirmado: pedir el horizontal nativo más cercano y llevarlo a 16:9 exacto con canvas_adapter.py (solo relleno blanco, sin recorte, escalado ni deformación). Ej.: 1536x1024 -> 1824x1026.",
+    "margins_target": "5% por borde protegido (80 px lateral, 45 px vertical sobre 1600x900); experimental, no umbral",
+    "max_upload_bytes": 12582912,
+    "why": "El preset fija 16:9 recomendado; no hay datos de capacidades del generador, así que no se inventa una resolución obligatoria. 3840x2160 es objetivo de entrega, no de boceto."
+  },
+  "export_target": {
+    "format": "png",
+    "width": 3840,
+    "height": 2160,
+    "class": "official_recommended",
+    "min_width_px": 640,
+    "max_file_size_mb": 50,
+    "accepted_formats": ["jpg", "png"]
+  },
+  "achievable_now": {
+    "format": "png",
+    "size": "tamaño del boceto de trabajo (adaptado a 16:9); sin redimensionado en la exportación",
+    "jpg": "no exportable",
+    "3840x2160": "solo si el boceto adaptado mide exactamente eso; no existe exportador a resolución de publicación"
+  },
+  "obligations_status": "meets",
+  "environment_status": "unverified (resolvedor); en la práctica 'partial' salvo que el generador entregue 3840x2160 nativo",
+  "data_verification_status": "verified (sin zona segura orgánica oficial publicada)",
+  "composition_warnings": [],
+  "assumptions": [
+    "Miniatura de vídeo normal (16:9), no miniatura de Shorts (9:16, preset youtube-thumbnail-shorts)",
+    "Sin texto: el usuario no lo pidió; se deja espacio libre a la izquierda por si se añade título",
+    "Encuadre: astronauta de cuerpo completo o 3/4 en los dos tercios derechos, casco grande y legible",
+    "PNG como formato de entrega (JPG no exportable hoy)"
+  ],
+  "conflicts": [],
+  "protected_elements": [
+    {"name": "casco_visor", "plan_box_px_1600x900": [880, 90, 1280, 450], "why": "Rostro/visor: punto focal legible en tamaño reducido"},
+    {"name": "silueta_lectura", "plan_box_px_1600x900": [640, 45, 1520, 855], "why": "Silueta reconocible dentro del margen del 5%"},
+    {"name": "esquina_inferior_derecha", "why": "YouTube superpone la duración del vídeo ahí (conocimiento general, no catalogado; sin cifras)"}
+  ],
+  "files": ["resolve.json", "resolve-plan-sim.json"]
+}

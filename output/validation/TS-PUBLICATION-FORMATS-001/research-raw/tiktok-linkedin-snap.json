@@ -1,0 +1,1369 @@
+[
+ {
+  "id_sugerido": "tiktok_video_vertical_organico",
+  "plataforma": "TikTok",
+  "emplazamiento": "Feed / For You (publicacion organica de video)",
+  "tipo_contenido": "video",
+  "relacion_aspecto": "9:16 (sin fuente oficial para organico; la unica fuente oficial de 9:16 es de anuncios y Creator Academy para portadas)",
+  "orientacion": "vertical",
+  "resolucion_recomendada": [
+   1080,
+   1920
+  ],
+  "resoluciones_alternativas": [
+   [
+    720,
+    1280
+   ]
+  ],
+  "min_dims": [
+   360,
+   360
+  ],
+  "max_dims": [
+   4096,
+   4096
+  ],
+  "formatos_archivo": [
+   "MP4 (recomendado)",
+   "WebM",
+   "MOV"
+  ],
+  "duracion_max_s": 3600,
+  "fps": {
+   "min": 23,
+   "max": 60
+  },
+  "peso_max": "4 GB (via API); 30 GB (TikTok Studio web); app movil: NO_VERIFICADO",
+  "zonas_seguras": {
+   "contexto": "organico",
+   "valor": null,
+   "nota": "TikTok no publica zona segura oficial para organico. No usar la de anuncios."
+  },
+  "restricciones": [
+   "Help Center: grabado en app hasta 10 min; subido en app hasta 60 min.",
+   "API (Content Posting): todos los creadores 3 min, algunos 5 o 10 min. El maximo por Upload Video es 10 min.",
+   "Studio web: hasta 60 min, 1080p/2K/4K, horizontal o vertical, hasta 30 GB.",
+   "Codecs API: H.264 (recomendado), H.265, VP8, VP9.",
+   "El Help Center NO publica relacion, resolucion, bitrate ni peso para posts organicos.",
+   "1080x1920 y 9:16 NO tienen fuente oficial organica. Son convencion de mercado y recomendacion de anuncios (>=720p)."
+  ],
+  "datos": [
+   {
+    "campo": "duracion_max_subida_app",
+    "valor": "60 min",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://support.tiktok.com/en/using-tiktok/creating-videos/camera-tools (se resuelve a https://www.tiktok.com/support/faq_detail?id=7581821547946580492&category=web_posts)",
+    "cita": "Videos you upload in TikTok can be up to 60 minutes long.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "duracion_max_grabacion_app",
+    "valor": "10 min",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://www.tiktok.com/support/faq_detail?id=7581821547946580492&category=web_posts",
+    "cita": "Videos you record in TikTok can be up to 10 minutes long.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "duracion_API",
+    "valor": "3 min para todos; 5 o 10 min en algunas cuentas; maximo 10 min por API",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://developers.tiktok.com/docs/en/content-posting-api-media-transfer-guide",
+    "cita": "All TikTok creators can post 3-minute videos, while some have access to post 5-minute or 10-minute videos.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "formatos_API",
+    "valor": "MP4 (recomendado), WebM, MOV; codecs H.264 (recomendado), H.265, VP8, VP9",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://developers.tiktok.com/docs/en/content-posting-api-media-transfer-guide",
+    "cita": "MP4 (recommended) WebM MOV ... H.264 (recommended) H.265 VP8 VP9",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "fps",
+    "valor": "23-60",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://developers.tiktok.com/docs/en/content-posting-api-media-transfer-guide",
+    "cita": "Minimum of 23 FPS; Maximum of 60 FPS",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "dimensiones_min_max",
+    "valor": "min 360 px; max 4096 px (alto y ancho)",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://developers.tiktok.com/docs/en/content-posting-api-media-transfer-guide",
+    "cita": "Minimum of 360 pixels for both height and width; Maximum of 4096 pixels",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "peso_max_API",
+    "valor": "4 GB",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://developers.tiktok.com/docs/en/content-posting-api-media-transfer-guide",
+    "cita": "Maximum of 4GB",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "Studio_web",
+    "valor": "60 min, 1080p/2K/4K, 30 GB, horizontal o vertical",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://www.tiktok.com/creator-academy/article/power-of-tiktok-studio-web",
+    "cita": "Whether opting for landscape or vertical, you can upload videos up to 60 minutes long in 1080p,2k and 4k resolution, up to a size of 30GB.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "relacion_resolucion_recomendada_organico",
+    "valor": "9:16 / 1080x1920 para video organico",
+    "clase": "NO_VERIFICADO",
+    "url": "Buscado en support.tiktok.com (camera-tools, making-a-post, editing-posting-and-deleting, tiktok-studio) y creator-academy: ninguna publica relacion ni resolucion para video organico",
+    "cita": "n/a",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "referencia_anuncios_no_trasladable",
+    "valor": "Anuncios: 9:16 recomendado, 540x960 o mas; resolucion de produccion 720p o mas",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://ads.tiktok.com/resources/help/article/creative-best-practices",
+    "cita": "orienting vertically at 9:16, shooting at least 720P resolution",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "peso_max_app_movil",
+    "valor": "sin dato",
+    "clase": "NO_VERIFICADO",
+    "url": "Buscado en support.tiktok.com y creator-academy; solo aparecen cifras de terceros (p.ej. 287.6 MB), no oficiales",
+    "cita": "n/a",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "tiktok_fotos_carrusel_organico",
+  "plataforma": "TikTok",
+  "emplazamiento": "Publicacion de fotos (Photo Mode / carrusel)",
+  "tipo_contenido": "imagen_carrusel",
+  "relacion_aspecto": null,
+  "orientacion": null,
+  "resolucion_recomendada": [
+   1080,
+   1920
+  ],
+  "resoluciones_alternativas": [],
+  "min_dims": null,
+  "max_dims": "1080p (API: 'Maximum 1080p')",
+  "formatos_archivo": [
+   "JPEG",
+   "WebP (solo documentado para API; en app no hay lista oficial)"
+  ],
+  "duracion_max_s": null,
+  "fps": null,
+  "peso_max": "20 MB por imagen (API)",
+  "zonas_seguras": {
+   "contexto": "organico",
+   "valor": null
+  },
+  "restricciones": [
+   "Maximo 35 fotos por publicacion.",
+   "No hay relacion de aspecto, minimo de pixeles ni lista de formatos oficial para la app.",
+   "Las restricciones de carrusel de ANUNCIOS (2-35 imagenes JPG/PNG, 1200x628 / 640x640 / 720x1280, <=100 KB sugerido) son de Ads y no aplican a organico.",
+   "1080x1920 es solo el techo 1080p de la API aplicado a 9:16, no una recomendacion oficial."
+  ],
+  "datos": [
+   {
+    "campo": "max_fotos",
+    "valor": 35,
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://support.tiktok.com/en/using-tiktok/creating-videos/making-a-post (se resuelve a https://www.tiktok.com/support/faq_detail?id=7581826684085606968)",
+    "cita": "Tap Photo, then tap Upload to select photos from your device. You can add up to 35 photos.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "max_fotos_creator_academy",
+    "valor": 35,
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://www.tiktok.com/creator-academy/article/photo-posting",
+    "cita": "Users can post up to 35 images in a single post.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "formatos_imagen_API",
+    "valor": "WebP, JPEG",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://developers.tiktok.com/docs/en/content-posting-api-media-transfer-guide",
+    "cita": "Supported media formats WebP JPEG",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "dims_API",
+    "valor": "maximo 1080p",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://developers.tiktok.com/docs/en/content-posting-api-media-transfer-guide",
+    "cita": "Picture size restrictions Maximum 1080p",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "peso_API",
+    "valor": "20 MB por imagen",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://developers.tiktok.com/docs/en/content-posting-api-media-transfer-guide",
+    "cita": "Maximum of 20MB for each image",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "relaciones_de_aspecto_fotos",
+    "valor": "sin dato",
+    "clase": "NO_VERIFICADO",
+    "url": "Buscado en support.tiktok.com (making-a-post), creator-academy/photo-posting y developers.tiktok.com; ninguna publica relacion",
+    "cita": "n/a",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "carrusel_ANUNCIOS_no_trasladable",
+    "valor": "Standard Carousel: 2-35 imagenes, JPG/PNG, <=100 KB sugerido, 1200x628 / 640x640 / 720x1280",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://ads.tiktok.com/resources/help/article/specifications-for-carousel-ads",
+    "cita": "min 2 - max 35 images; JPG/.JPEG or .PNG; Horizontal 1200*628px | Square 640*640px | Vertical 720*1280px",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "tiktok_portada_video",
+  "plataforma": "TikTok",
+  "emplazamiento": "Portada (cover) de video en perfil / busqueda",
+  "tipo_contenido": "imagen_portada",
+  "relacion_aspecto": "9:16",
+  "orientacion": "vertical",
+  "resolucion_recomendada": [
+   1080,
+   1920
+  ],
+  "resoluciones_alternativas": [],
+  "min_dims": null,
+  "max_dims": null,
+  "formatos_archivo": null,
+  "duracion_max_s": null,
+  "fps": null,
+  "peso_max": null,
+  "zonas_seguras": {
+   "contexto": "organico",
+   "valor": null,
+   "nota": "Solo recomendacion cualitativa: sujeto en el centro del encuadre. La rejilla de perfil recorta, pero no hay cifras oficiales."
+  },
+  "restricciones": [
+   "Fuente: Creator Academy (recomendacion, no obligatoria).",
+   "Help Center: la portada es la miniatura del video; se elige un fotograma o se sube desde el selector de portada. Sin dimensiones."
+  ],
+  "datos": [
+   {
+    "campo": "relacion_y_resolucion",
+    "valor": "9:16, 1080x1920",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://www.tiktok.com/creator-academy/article/high-quality-video-covers",
+    "cita": "Position your subject in the middle of the frame using a 9:16 aspect ratio at 1080x1920px resolution.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "definicion_portada",
+    "valor": "miniatura del video en perfil y busqueda",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://support.tiktok.com/en/using-tiktok/creating-videos/editing-posting-and-deleting (se resuelve a https://www.tiktok.com/support/faq_detail?id=7636670084584479253)",
+    "cita": "A video cover is the thumbnail that previews your video in places like your profile or search results.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "minimos_formato_peso_portada",
+    "valor": "sin dato",
+    "clase": "NO_VERIFICADO",
+    "url": "Buscado en support.tiktok.com y creator-academy; no publican minimo, formato ni peso",
+    "cita": "n/a",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "tiktok_foto_perfil",
+  "plataforma": "TikTok",
+  "emplazamiento": "Foto de perfil",
+  "tipo_contenido": "imagen_perfil",
+  "relacion_aspecto": "1:1 (no oficial; el recorte es en la app)",
+  "orientacion": "cuadrada",
+  "resolucion_recomendada": null,
+  "resoluciones_alternativas": [],
+  "min_dims": [
+   20,
+   20
+  ],
+  "max_dims": null,
+  "formatos_archivo": null,
+  "duracion_max_s": null,
+  "fps": null,
+  "peso_max": null,
+  "zonas_seguras": {
+   "contexto": "organico",
+   "valor": null
+  },
+  "restricciones": [
+   "Solo minimo oficial 20x20 px. La app permite recortar tras subir.",
+   "98x98 px, <50 KB, zona central 66x66 es la foto de perfil de ANUNCIOS (In-Feed/TopView), no organico."
+  ],
+  "datos": [
+   {
+    "campo": "min_dims",
+    "valor": "20x20 px",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://support.tiktok.com/en/getting-started/setting-up-your-profile/adding-a-profile-photo-or-video",
+    "cita": "Photos must be at least 20x20 pixels to upload.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "recorte",
+    "valor": "se recorta en la app al subir",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://support.tiktok.com/en/getting-started/setting-up-your-profile/adding-a-profile-photo-or-video",
+    "cita": "Crop your selected photo or video, then tap Save.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "perfil_ANUNCIOS_no_trasladable",
+    "valor": "98x98 px 1:1, jpg/jpeg/png, <50 KB, elemento clave en centro 66x66",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads",
+    "cita": "Dimension: 98x98px, Square 1:1. File formats: .jpg, .jpeg, .png. File size: less than 50 KB.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "resolucion_recomendada_organico",
+    "valor": "sin dato",
+    "clase": "NO_VERIFICADO",
+    "url": "Buscado en support.tiktok.com (adding-a-profile-photo-or-video)",
+    "cita": "n/a",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "tiktok_anuncio_infeed_vertical",
+  "plataforma": "TikTok",
+  "emplazamiento": "Anuncio In-Feed (Auction, Non-Spark)",
+  "tipo_contenido": "video_anuncio",
+  "relacion_aspecto": "9:16 (recomendado); 16:9 y 1:1 admitidos",
+  "orientacion": "vertical",
+  "resolucion_recomendada": [
+   1080,
+   1920
+  ],
+  "resoluciones_alternativas": [
+   [
+    960,
+    540
+   ],
+   [
+    640,
+    640
+   ]
+  ],
+  "min_dims": [
+   540,
+   960
+  ],
+  "max_dims": null,
+  "formatos_archivo": [
+   ".mp4",
+   ".mov",
+   ".mpeg",
+   ".3gp",
+   ".avi"
+  ],
+  "duracion_max_s": 600,
+  "fps": null,
+  "peso_max": "500 MB",
+  "zonas_seguras": {
+   "contexto": "anuncio",
+   "referencia_canvas": "1080x1920 (el PNG oficial mide 2880x5120, mismo 9:16, reescalado)",
+   "pixeles_derivados_del_PNG_oficial": {
+    "margen_izquierdo": 120,
+    "margen_derecho": 120,
+    "superior": 240,
+    "inferior": 660,
+    "columna_botones_derecha": "x 780-960 desde y=840 hasta y=1260",
+    "area_libre": "x 120-960, y 240-1260 (en la banda y 840-1260 solo x 120-780)"
+   },
+   "fracciones_equivalentes": {
+    "izq": 0.111,
+    "der": 0.111,
+    "sup": 0.125,
+    "inf": 0.344
+   },
+   "advertencia": "Valores medidos por mi sobre el PNG oficial In-Feed/Feed.png (zip oficial). La asignacion de color (azul=laterales, rojo=UI) es inferida, no hay leyenda textual. Cambia con la longitud del caption, anchor y RTL."
+  },
+  "restricciones": [
+   "SOLO ANUNCIOS. No trasladar a organico.",
+   "Bitrate >=516 kbps.",
+   "TopView: 9:16 >=540x960, .mp4/.mov/.mpeg/.3gp, 5-60 s, <=500 MB, bitrate >=2500 kbps; zonas seguras en zip propio (open screen + in-feed), no analizado.",
+   "Spark Ads Pull: sin restriccion de duracion; formato .mp4/.mov."
+  ],
+  "datos": [
+   {
+    "campo": "dimensiones",
+    "valor": "9:16 >=540x960 (recomendado); 16:9 >=960x540; 1:1 >=640x640",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads",
+    "cita": "Vertical (recommended): 9:16, more than or equal to 540*960px.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "formatos_duracion_peso",
+    "valor": ".mp4,.mov,.mpeg,.3gp,.avi; hasta 10 min; <=500 MB",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads",
+    "cita": "Video duration: up to 10 minutes. File size: Less than or equal to 500 MB.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "zona_segura_texto",
+    "valor": "la zona depende de dimension, caption y formatos extra; se descarga en zip",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads",
+    "cita": "The safe zone size is determined by the dimension (vertical, horizontal, or square), ad caption length, and any additional formats used.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "zona_segura_pixeles",
+    "valor": "sup 240, inf 660, izq 120, der 120 (derivado del PNG oficial a 1080x1920)",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://lf-tt4b.tiktokcdn.com/obj/i18nblog/tt4b_cms/en-US/5jqet0ab9qci-10e7f5Vig4uhAscNP8XPB0.zip (In-Feed/Feed.png)",
+    "cita": "In-Feed-Standard Version LTR .zip (descarga oficial enlazada en la pagina); cifras medidas del PNG, no texto",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "TopView_specs",
+    "valor": "9:16 >=540x960; 5-60 s; <=500 MB; >=2500 kbps",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://ads.tiktok.com/resources/help/article/tiktok-reservation-topview",
+    "cita": "Dimension: Vertical 9:16, >=540*960px; Video Duration: 5-60s, recommend 9-15s; File Size: <=500 MB",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "linkedin_imagen_post",
+  "plataforma": "LinkedIn",
+  "emplazamiento": "Publicacion de imagen (feed, perfil o pagina)",
+  "tipo_contenido": "imagen",
+  "relacion_aspecto": "3:1 a 4:5 (ancho:alto)",
+  "orientacion": "horizontal, cuadrada o vertical",
+  "resolucion_recomendada": [
+   1080,
+   1080
+  ],
+  "resoluciones_alternativas": [
+   [
+    1200,
+    627
+   ],
+   [
+    1080,
+    1350
+   ]
+  ],
+  "min_dims": [
+   552,
+   276
+  ],
+  "max_dims": "36 megapixeles",
+  "formatos_archivo": [
+   "JPEG",
+   "PNG",
+   "GIF",
+   "WebP",
+   "HEIF/HEIC (solo iOS)"
+  ],
+  "duracion_max_s": null,
+  "fps": null,
+  "peso_max": "5 MB por subida",
+  "zonas_seguras": {
+   "contexto": "organico",
+   "valor": null
+  },
+  "restricciones": [
+   "Si el ratio excede el maximo, la imagen se centra y recorta.",
+   "Multi-imagen: hasta 20 fotos; se renderiza con ratio maximo 4:5.",
+   "1080x1080, 1200x627 y 1080x1350 son mis ejemplos derivados: la fuente solo recomienda ancho 1080 y ratios 3:1..4:5. 1200x627 (1.91:1) es oficial solo para imagen de enlace de pagina.",
+   "No se puede combinar enlace e imagen en el mismo post."
+  ],
+  "datos": [
+   {
+    "campo": "peso_max",
+    "valor": "5 MB",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://www.linkedin.com/help/linkedin/answer/a527229",
+    "cita": "The size limit for an upload is 5 MB.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "min_dims_y_ancho_recomendado",
+    "valor": "min 552x276; ancho 1080 recomendado",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://www.linkedin.com/help/linkedin/answer/a527229",
+    "cita": "Photo must be at least 552 (w) x 276 (h) pixels, but we recommend 1080 (w) pixels",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "rango_relacion",
+    "valor": "3:1 a 4:5",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://www.linkedin.com/help/linkedin/answer/a527229",
+    "cita": "The photo's aspect ratio can range from 3:1 to 4:5 (width:height).",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "max_imagenes",
+    "valor": "20",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://www.linkedin.com/help/linkedin/answer/a527229",
+    "cita": "You can upload a maximum of 20 photos in a multi-photo post.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "ratio_max_multiimagen",
+    "valor": "4:5 (p.ej. 640x800)",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://www.linkedin.com/help/linkedin/answer/a527229",
+    "cita": "Images will render a max ratio of 4:5 (e.g., 640 (w) x 800 (h) pixels)",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "formatos",
+    "valor": "GIF, JPEG, PNG, WEBP (desktop/iOS/Android); HEIF/HEIC solo iOS; max resolucion 36 MP",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://www.linkedin.com/help/linkedin/answer/a570128",
+    "cita": "The maximum resolution for images is 36 mega pixels.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "imagen_de_enlace_pagina",
+    "valor": "1.91:1 (1200x627), ancho >200 px",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://www.linkedin.com/help/linkedin/answer/a570368?lang=en",
+    "cita": "Use a 1.91:1 ratio (1200 x 627 pixels). Image must be more than 200 pixels wide.",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "linkedin_video_horizontal",
+  "plataforma": "LinkedIn",
+  "emplazamiento": "Video organico en feed (share box / pagina)",
+  "tipo_contenido": "video",
+  "relacion_aspecto": "16:9 (dentro del rango oficial 2.4:1 a 1:2.4)",
+  "orientacion": "horizontal",
+  "resolucion_recomendada": [
+   1920,
+   1080
+  ],
+  "resoluciones_alternativas": [
+   [
+    1280,
+    720
+   ]
+  ],
+  "min_dims": [
+   256,
+   144
+  ],
+  "max_dims": [
+   4096,
+   2304
+  ],
+  "formatos_archivo": [
+   "MP4",
+   "MOV (desktop/iOS/Android)",
+   "WebM (desktop/Android)",
+   "MKV (desktop)"
+  ],
+  "duracion_max_s": 900,
+  "fps": {
+   "min": 10,
+   "max": 60
+  },
+  "peso_max": "5 GB (min 75 KB)",
+  "zonas_seguras": {
+   "contexto": "organico",
+   "valor": null,
+   "nota": "LinkedIn solo publica zona segura con cifras para vertical 1080x1920."
+  },
+  "restricciones": [
+   "Duracion min 3 s en escritorio, 2 s en app movil. Bitrate 192 Kbps-30 Mbps.",
+   "Duracion maxima discrepante entre paginas oficiales (ver DISCREPANCIAS).",
+   "1920x1080 y 1280x720 son ejemplos dentro del rango, no recomendados oficialmente."
+  ],
+  "datos": [
+   {
+    "campo": "requisitos_video",
+    "valor": "5 GB max; 75 KB min; 15 min max; 3 s min (desktop) / 2 s (movil); 256x144 a 4096x2304; ratio 1:2.4-2.4:1; 10-60 fps; 192 Kbps-30 Mbps",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://www.linkedin.com/help/linkedin/answer/a7486279?lang=en",
+    "cita": "Maximum video duration: 15 minutes ... Resolution range: 256x144 to 4096x2304 ... Aspect ratio: 1:2.4 - 2.4:1",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "formatos",
+    "valor": "MP4, MOV, WEBM (no iOS), MKV (solo desktop)",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://www.linkedin.com/help/linkedin/answer/a570128",
+    "cita": "MP4 MOV WEBM MKV (tabla de compatibilidad Desktop/iOS/Android)",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "resolucion_recomendada",
+    "valor": "sin dato oficial",
+    "clase": "NO_VERIFICADO",
+    "url": "Buscado en linkedin.com/help (a7486279, a1311816, a570128); solo rangos, no recomendacion",
+    "cita": "n/a",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "linkedin_video_cuadrado",
+  "plataforma": "LinkedIn",
+  "emplazamiento": "Video organico en feed",
+  "tipo_contenido": "video",
+  "relacion_aspecto": "1:1 (dentro del rango oficial 2.4:1 a 1:2.4)",
+  "orientacion": "cuadrada",
+  "resolucion_recomendada": [
+   1080,
+   1080
+  ],
+  "resoluciones_alternativas": [],
+  "min_dims": [
+   256,
+   144
+  ],
+  "max_dims": [
+   4096,
+   2304
+  ],
+  "formatos_archivo": [
+   "MP4",
+   "MOV",
+   "WebM",
+   "MKV"
+  ],
+  "duracion_max_s": 900,
+  "fps": {
+   "min": 10,
+   "max": 60
+  },
+  "peso_max": "5 GB (min 75 KB)",
+  "zonas_seguras": {
+   "contexto": "organico",
+   "valor": null
+  },
+  "restricciones": [
+   "Mismo conjunto de requisitos que el horizontal.",
+   "1080x1080 es convencion mia, sin fuente oficial.",
+   "Cuando se publica como pagina (Pages): max 10 min."
+  ],
+  "datos": [
+   {
+    "campo": "requisitos_comunes",
+    "valor": "ver linkedin_video_horizontal",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://www.linkedin.com/help/linkedin/answer/a7486279?lang=en",
+    "cita": "Aspect ratio: 1:2.4 - 2.4:1",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "resolucion_recomendada_1x1",
+    "valor": "sin dato oficial",
+    "clase": "NO_VERIFICADO",
+    "url": "Buscado en linkedin.com/help; no publica recomendacion por ratio",
+    "cita": "n/a",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "linkedin_video_vertical",
+  "plataforma": "LinkedIn",
+  "emplazamiento": "Video organico en feed (vertical)",
+  "tipo_contenido": "video",
+  "relacion_aspecto": "9:16 (limite oficial 1:2.4)",
+  "orientacion": "vertical",
+  "resolucion_recomendada": [
+   1080,
+   1920
+  ],
+  "resoluciones_alternativas": [],
+  "min_dims": [
+   256,
+   144
+  ],
+  "max_dims": [
+   4096,
+   2304
+  ],
+  "formatos_archivo": [
+   "MP4",
+   "MOV",
+   "WebM",
+   "MKV"
+  ],
+  "duracion_max_s": 900,
+  "fps": {
+   "min": 10,
+   "max": 60
+  },
+  "peso_max": "5 GB (min 75 KB)",
+  "zonas_seguras": {
+   "contexto": "organico",
+   "referencia_canvas": "1080x1920",
+   "pixeles": {
+    "superior": 260,
+    "inferior": 560,
+    "izquierda": 112,
+    "derecha": 210
+   },
+   "fracciones": {
+    "sup": 0.135,
+    "inf": 0.292,
+    "izq": 0.104,
+    "der": 0.194
+   },
+   "fuente": "Diagrama oficial 'Video safe zones' de la pagina Share videos, con cotas 1080, 1920, 260, 560, 112, 210 leidas del grafico"
+  },
+  "restricciones": [
+   "El texto de la pagina solo dice que se mantengan libres los bordes; las cifras salen del grafico oficial. Las fracciones son calculo mio.",
+   "La pagina indica que no se puede publicar directamente al feed de video inmersivo.",
+   "Es un grafico para 1080x1920, no una tabla por formato."
+  ],
+  "datos": [
+   {
+    "campo": "zona_segura_texto",
+    "valor": "mantener bordes libres de elementos clave",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://www.linkedin.com/help/linkedin/answer/a7486279?lang=en",
+    "cita": "Keep the edges (top, bottom, and sides) of your video free of key elements, text, and logos",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "zona_segura_pixeles",
+    "valor": "sup 260, inf 560, izq 112, der 210 sobre 1080x1920",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://www.linkedin.com/help/linkedin/answer/a7486279?lang=en (imagen 'Video safe zones' https://media.licdn.com/dms/image/v2/D4D08AQEjLAX_kDiCxg/croft-frontend-shrinkToFit1920/croft-frontend-shrinkToFit1920/0/1734493582222)",
+    "cita": "Video safe zones (diagrama con cotas 260, 112, 210, 560, 1080 y 1920)",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "ratio_vertical_admitido",
+    "valor": "hasta 1:2.4 (9:16 = 1:1.78 esta dentro)",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://www.linkedin.com/help/linkedin/answer/a7486279?lang=en",
+    "cita": "Aspect ratio: 1:2.4 - 2.4:1",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "1080x1920_recomendado",
+    "valor": "no se declara como recomendacion textual; el diagrama usa 1080x1920 como canvas",
+    "clase": "NO_VERIFICADO",
+    "url": "Buscado en linkedin.com/help/linkedin/answer/a7486279",
+    "cita": "n/a",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "linkedin_documento_carrusel_pdf",
+  "plataforma": "LinkedIn",
+  "emplazamiento": "Publicacion de documento (carrusel PDF)",
+  "tipo_contenido": "documento",
+  "relacion_aspecto": null,
+  "orientacion": null,
+  "resolucion_recomendada": null,
+  "resoluciones_alternativas": [],
+  "min_dims": null,
+  "max_dims": null,
+  "formatos_archivo": [
+   "PDF",
+   "PPT",
+   "PPTX",
+   "DOC",
+   "DOCX"
+  ],
+  "duracion_max_s": null,
+  "fps": null,
+  "peso_max": "100 MB; 300 paginas; 1 millon de palabras",
+  "zonas_seguras": {
+   "contexto": "organico",
+   "valor": null
+  },
+  "restricciones": [
+   "No hay tamano de pagina ni relacion de aspecto oficiales.",
+   "PDF con paginas de tamanos distintos: ajustar a una sola medida (aparece en snippet de busqueda de la misma URL, no en la copia que lei).",
+   "Los miembros pueden descargar el documento como PDF."
+  ],
+  "datos": [
+   {
+    "campo": "peso_paginas_formatos",
+    "valor": "100 MB, 300 paginas; PPT, PPTX, DOC, DOCX, PDF",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://www.linkedin.com/help/linkedin/answer/a518909",
+    "cita": "The file size cannot exceed 100MB and 300 pages. The following file types are supported: PPT, PPTX, DOC, DOCX, and PDF.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "limite_palabras",
+    "valor": "1.000.000",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://www.linkedin.com/help/linkedin/answer/a570128",
+    "cita": "The word count limit is one million words.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "tamano_pagina_ratio",
+    "valor": "sin dato",
+    "clase": "NO_VERIFICADO",
+    "url": "Buscado en linkedin.com/help (a518909, a570128)",
+    "cita": "n/a",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "linkedin_banner_perfil_personal",
+  "plataforma": "LinkedIn",
+  "emplazamiento": "Imagen de portada del perfil personal",
+  "tipo_contenido": "banner",
+  "relacion_aspecto": "4:1 (1584/396)",
+  "orientacion": "horizontal",
+  "resolucion_recomendada": [
+   1584,
+   396
+  ],
+  "resoluciones_alternativas": [],
+  "min_dims": null,
+  "max_dims": null,
+  "formatos_archivo": [
+   "JPG",
+   "PNG"
+  ],
+  "duracion_max_s": null,
+  "fps": null,
+  "peso_max": "8 MB (menor de 8 MB)",
+  "zonas_seguras": {
+   "contexto": "organico",
+   "valor": null,
+   "nota": "LinkedIn no publica zona segura oficial del banner personal. Solo avisa de que el aspecto cambia segun ventana y resolucion."
+  },
+  "restricciones": [
+   "GIF no admitido en foto de perfil ni de fondo.",
+   "Premium puede crear slideshow; fuera de alcance."
+  ],
+  "datos": [
+   {
+    "campo": "especificaciones",
+    "valor": "JPG/PNG, <8 MB, 1584x396 recomendado",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://www.linkedin.com/help/linkedin/answer/a568217",
+    "cita": "JPG or PNG file; Lesser than 8MB; 1584 (w) x 396 (h) pixels (recommended)",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "peso_formato_alt",
+    "valor": "8 MB; PNG o JPG; sin GIF",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://www.linkedin.com/help/linkedin/answer/a549049",
+    "cita": "Maximum file size is 8MB. ... File type must be PNG or JPG. Note: We don't support GIFs.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "aviso_visualizacion",
+    "valor": "el aspecto cambia segun navegador y pantalla",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://www.linkedin.com/help/linkedin/answer/a568217",
+    "cita": "How your image appears may change based on the size of your web browser window and screen resolution",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "zona_segura_cifras",
+    "valor": "sin dato",
+    "clase": "NO_VERIFICADO",
+    "url": "Buscado en linkedin.com/help (a568217, a549049, a541850); sin cifras",
+    "cita": "n/a",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "linkedin_banner_pagina_empresa",
+  "plataforma": "LinkedIn",
+  "emplazamiento": "Imagen de portada de Pagina de empresa",
+  "tipo_contenido": "banner",
+  "relacion_aspecto": "~5.9:1 (1512/256)",
+  "orientacion": "horizontal",
+  "resolucion_recomendada": [
+   1512,
+   256
+  ],
+  "resoluciones_alternativas": [],
+  "min_dims": [
+   1512,
+   256
+  ],
+  "max_dims": null,
+  "formatos_archivo": [
+   "PNG",
+   "JPEG"
+  ],
+  "duracion_max_s": null,
+  "fps": null,
+  "peso_max": "3 MB",
+  "zonas_seguras": {
+   "contexto": "organico",
+   "valor": null,
+   "nota": "Oficial solo cualitativa: evitar bordes, sobre todo la esquina inferior derecha; colocar lo importante en el centro."
+  },
+  "restricciones": [
+   "La imagen puede recortarse horizontal o verticalmente segun pantalla.",
+   "Se recomienda JPEG de alta resolucion frente a PNG y poco texto.",
+   "Discrepancia 1512x256 vs 4200x700 (ver DISCREPANCIAS)."
+  ],
+  "datos": [
+   {
+    "campo": "dimensiones_portada",
+    "valor": "minimo 1512x256, recomendado 1512x256",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://www.linkedin.com/help/linkedin/answer/a570368?lang=en",
+    "cita": "Page | Cover image | 1512 (w) x 256 (h) pixels | 1512 (w) x 256 (h) pixels",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "formato_peso",
+    "valor": "PNG o JPEG, max 3 MB",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://www.linkedin.com/help/linkedin/answer/a570368?lang=en",
+    "cita": "All images must be PNG or JPEG files and have a maximum size of 3MB.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "zona_segura_cualitativa",
+    "valor": "no poner detalles clave en bordes, sobre todo esquina inferior derecha",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://www.linkedin.com/help/linkedin/answer/a570368?lang=en",
+    "cita": "You should place key details away from the edges of your cover photo, especially in the lower-right corner.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "zona_segura_cifras",
+    "valor": "sin dato",
+    "clase": "NO_VERIFICADO",
+    "url": "Buscado en linkedin.com/help/linkedin/answer/a570368 y a563309; sin cifras",
+    "cita": "n/a",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "linkedin_logo_pagina_empresa",
+  "plataforma": "LinkedIn",
+  "emplazamiento": "Logo de Pagina de empresa",
+  "tipo_contenido": "logo",
+  "relacion_aspecto": "1:1",
+  "orientacion": "cuadrada",
+  "resolucion_recomendada": [
+   400,
+   400
+  ],
+  "resoluciones_alternativas": [],
+  "min_dims": [
+   268,
+   268
+  ],
+  "max_dims": null,
+  "formatos_archivo": [
+   "PNG",
+   "JPEG"
+  ],
+  "duracion_max_s": null,
+  "fps": null,
+  "peso_max": "3 MB",
+  "zonas_seguras": {
+   "contexto": "organico",
+   "valor": null
+  },
+  "restricciones": [
+   "Se muestra sobre fondos claros y oscuros; si es transparente se ve sobre blanco.",
+   "El recorte circular o cuadrado no tiene medidas oficiales."
+  ],
+  "datos": [
+   {
+    "campo": "dimensiones_logo",
+    "valor": "min 268x268; recomendado 400x400",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://www.linkedin.com/help/linkedin/answer/a570368?lang=en",
+    "cita": "Page | Logo image | 268 (w) x 268 (h) pixels | 400 (w) x 400 (h) pixels",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "formato_peso",
+    "valor": "PNG o JPEG, max 3 MB",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://www.linkedin.com/help/linkedin/answer/a570368?lang=en",
+    "cita": "All images must be PNG or JPEG files and have a maximum size of 3MB.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "fondos",
+    "valor": "se muestra en claro y oscuro",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://www.linkedin.com/help/linkedin/answer/a570368?lang=en",
+    "cita": "Your logo image will be displayed on both light and dark backgrounds.",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "linkedin_foto_perfil_personal",
+  "plataforma": "LinkedIn",
+  "emplazamiento": "Foto de perfil personal",
+  "tipo_contenido": "imagen_perfil",
+  "relacion_aspecto": "1:1 (recorte en la app; no oficial)",
+  "orientacion": "cuadrada",
+  "resolucion_recomendada": null,
+  "resoluciones_alternativas": [],
+  "min_dims": [
+   400,
+   400
+  ],
+  "max_dims": [
+   7680,
+   4320
+  ],
+  "formatos_archivo": [
+   "PNG",
+   "JPG"
+  ],
+  "duracion_max_s": null,
+  "fps": null,
+  "peso_max": "8 MB",
+  "zonas_seguras": {
+   "contexto": "organico",
+   "valor": null
+  },
+  "restricciones": [
+   "GIF no admitido.",
+   "Recomienda foto que no requiera mucho recorte."
+  ],
+  "datos": [
+   {
+    "campo": "tamano_pixeles",
+    "valor": "400x400 a 7680x4320",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://www.linkedin.com/help/linkedin/answer/a549049",
+    "cita": "Pixel size is between 400 (w) x 400 (h) pixels and 7680 (w) x 4320 (h) pixels.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "peso_formato",
+    "valor": "8 MB, PNG o JPG",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://www.linkedin.com/help/linkedin/answer/a549049",
+    "cita": "Maximum file size is 8MB. ... File type must be PNG or JPG.",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "snapchat_story_vertical_organico",
+  "plataforma": "Snapchat",
+  "emplazamiento": "Snap / My Story / Public Story (organico)",
+  "tipo_contenido": "video",
+  "relacion_aspecto": "9:16",
+  "orientacion": "vertical",
+  "resolucion_recomendada": [
+   1080,
+   1920
+  ],
+  "resoluciones_alternativas": [
+   [
+    540,
+    960
+   ]
+  ],
+  "min_dims": [
+   540,
+   960
+  ],
+  "max_dims": null,
+  "formatos_archivo": [
+   "MP4"
+  ],
+  "duracion_max_s": 300,
+  "fps": null,
+  "peso_max": "1 GB (API multipart); web/app: NO_VERIFICADO",
+  "zonas_seguras": {
+   "contexto": "organico",
+   "valor": null,
+   "nota": "Snap no publica zona segura organica. La de anuncios es distinta y no se debe trasladar."
+  },
+  "restricciones": [
+   "Web uploader (profile.snapchat.com): 5-60 s, >=540x960; el video se recorta automaticamente a 9:16.",
+   "API Public Profile: mp4, 5-300 s, cualquier resolucion/ratio; con link o captions debe ser 9:16.",
+   "Newsroom 2024 (anuncio, no ficha tecnica): crear hasta 3 min y subir hasta 5 min para Chats, Stories y Spotlight.",
+   "1080x1920 como recomendada es la de anuncios; para organico no hay cifra oficial."
+  ],
+  "datos": [
+   {
+    "campo": "web_duracion_resolucion",
+    "valor": "5-60 s, minimo 540x960, 9:16 con autocrop",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://help.snapchat.com/hc/en-us/articles/7012310003348-How-to-Post-a-Snap-to-My-Story-from-the-Web",
+    "cita": "Videos must be 5 to 60 seconds long with a 540x960 minimum resolution.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "web_relacion",
+    "valor": "9:16, recorte automatico",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://help.snapchat.com/hc/en-us/articles/7012310003348-How-to-Post-a-Snap-to-My-Story-from-the-Web",
+    "cita": "Snapchat content has a 9:16 aspect ratio, so we automatically crop your video",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "web_publica_formato",
+    "valor": ".mp4, 5-60 s, >=540x960",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://businesshelp.snapchat.com/s/article/public-profiles-content-web?language=en_US",
+    "cita": "Select a file from your computer within the parameters of .mp4 video, 5-60 seconds, at least 540x960px.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "API_story",
+    "valor": ".mp4; 5-300 s; cualquier resolucion/ratio; 9:16 si hay link o captions",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://developers.snap.com/marketing-api/Public-Profile-API/ProfileAssetManagement",
+    "cita": "Video should be in .mp4 format Video Duration : 5-300 seconds ... With link or captions, the video must be vertical 9:16",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "API_peso",
+    "valor": "hasta 1 GB, chunks de 32 MB",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://developers.snap.com/marketing-api/Public-Profile-API/ProfileAssetManagement",
+    "cita": "A file of upto 1 GB can be uploaded through the multipart upload API.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "app_crear_subir",
+    "valor": "crear hasta 3 min; subir hasta 5 min",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://newsroom.snap.com/new-creative-and-personalization-features",
+    "cita": "you can now create longer videos (up to three minutes) and upload longer videos (up to five minutes) for Chats, Stories and Spotlight.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "resolucion_recomendada_organico",
+    "valor": "sin dato",
+    "clase": "NO_VERIFICADO",
+    "url": "Buscado en help.snapchat.com, businesshelp.snapchat.com y developers.snap.com",
+    "cita": "n/a",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "snapchat_spotlight_organico",
+  "plataforma": "Snapchat",
+  "emplazamiento": "Spotlight (organico)",
+  "tipo_contenido": "video",
+  "relacion_aspecto": "9:16",
+  "orientacion": "vertical",
+  "resolucion_recomendada": [
+   1080,
+   1920
+  ],
+  "resoluciones_alternativas": [
+   [
+    540,
+    960
+   ]
+  ],
+  "min_dims": [
+   540,
+   960
+  ],
+  "max_dims": null,
+  "formatos_archivo": [
+   "MP4 (web/API)"
+  ],
+  "duracion_max_s": 300,
+  "fps": null,
+  "peso_max": "1 GB (API)",
+  "zonas_seguras": {
+   "contexto": "organico",
+   "valor": null
+  },
+  "restricciones": [
+   "Duracion minima 5 s; no existe maximo oficial en la pagina de Spotlight.",
+   "Descripcion hasta 160 caracteres (API).",
+   "API: 5-300 s, cualquier resolucion/ratio, 9:16 si hay link o captions.",
+   "Para monetizacion hay requisitos aparte, fuera de alcance."
+  ],
+  "datos": [
+   {
+    "campo": "duracion_min",
+    "valor": "5 s",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://help.snapchat.com/hc/en-us/articles/7012288096532-How-do-I-post-Snaps-to-Spotlight",
+    "cita": "Create a video Snap that's 5 seconds or longer",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "API_spotlight",
+    "valor": ".mp4; 5-300 s; cualquier resolucion/ratio; 9:16 con link o captions; descripcion <=160",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://developers.snap.com/marketing-api/Public-Profile-API/ProfileAssetManagement",
+    "cita": "Video should be in .mp4 format Video Duration : 5-300 seconds ... description can be up to a 160 characters",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "web_my_story_mismos_limites",
+    "valor": "5-60 s y >=540x960 en uploader web",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://help.snapchat.com/hc/en-us/articles/7012310003348-How-to-Post-a-Snap-to-My-Story-from-the-Web",
+    "cita": "Videos must be 5 to 60 seconds long with a 540x960 minimum resolution.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "resolucion_formato_peso_en_app",
+    "valor": "sin dato",
+    "clase": "NO_VERIFICADO",
+    "url": "Buscado en help.snapchat.com (7012288096532) y businesshelp; no publica resolucion, formato ni peso para Spotlight en app",
+    "cita": "n/a",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id_sugerido": "snapchat_anuncio_single_image_video",
+  "plataforma": "Snapchat",
+  "emplazamiento": "Snap Ads: Single Image or Video (tambien Story Ads, Collection, Commercials)",
+  "tipo_contenido": "video_o_imagen_anuncio",
+  "relacion_aspecto": "9:16",
+  "orientacion": "vertical",
+  "resolucion_recomendada": [
+   1080,
+   1920
+  ],
+  "resoluciones_alternativas": [],
+  "min_dims": [
+   720,
+   1280
+  ],
+  "max_dims": null,
+  "formatos_archivo": [
+   "video .mp4/.mov H.264",
+   "imagen .jpg/.png (solo Ads Manager)"
+  ],
+  "duracion_max_s": 1800,
+  "fps": null,
+  "peso_max": "video 1 GB; imagen 5 MB; Dynamic Ads 6 MB",
+  "zonas_seguras": {
+   "contexto": "anuncio",
+   "fracciones_oficiales_diagrama": {
+    "superior": 0.1,
+    "izquierda": 0.06,
+    "derecha": 0.06,
+    "inferior": 0.35,
+    "inferior_zona_iconos_derecha": 0.45,
+    "margen_derecho_en_zona_iconos": 0.15
+   },
+   "pixeles_equivalentes_1080x1920": {
+    "superior": 192,
+    "izquierda": 65,
+    "derecha": 65,
+    "inferior": 672,
+    "inferior_zona_iconos_derecha": 864,
+    "margen_derecho_en_zona_iconos": 162
+   },
+   "pixeles_texto_best_practices": {
+    "superior": 150,
+    "inferior": 330
+   },
+   "pixeles_commercials": {
+    "superior": 150,
+    "inferior": 150
+   },
+   "nota": "Tres fuentes oficiales con cifras distintas (ver DISCREPANCIAS). Los pixeles equivalentes son calculo mio. La lectura de 45% y 15% del diagrama es interpretacion mia de las cotas, no hay texto explicativo."
+  },
+  "restricciones": [
+   "SOLO ANUNCIOS. No trasladar a Snap/Story/Spotlight organico.",
+   "Duracion: si dura menos de 3 s se repite en bucle hasta 3 s; hasta 30 min segun best practices.",
+   "SAR 9:16, DAR 9:16, PAR 1:1.",
+   "Imagen se convierte en video de 5 s.",
+   "Commercials: estandar 3-6 s no omitible; Extended Play 7-180 s con solo 6 s no omitibles."
+  ],
+  "datos": [
+   {
+    "campo": "canvas",
+    "valor": "1080x1920, 9:16",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://businesshelp.snapchat.com/s/article/top-snap-specs?language=en_US",
+    "cita": "Full Screen Canvas 1080 x 1920px 9:16 aspect ratio Scaled proportionally to original asset",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "formatos_y_peso",
+    "valor": "mp4/mov H.264; jpg/png; video 1 GB; imagen 5 MB; Dynamic 6 MB",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://businesshelp.snapchat.com/s/article/top-snap-specs?language=en_US",
+    "cita": "Video: .mp4 or .mov and H.264 encoded ... File Size Video: 1 GB or less Image: 5 MB",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "imagen_min",
+    "valor": "720x1280, 9:16, max 5 MB, PNG/JPEG",
+    "clase": "OFICIAL_OBLIGATORIO",
+    "url": "https://businesshelp.snapchat.com/s/article/top-snap-specs?language=en_US",
+    "cita": "Minimum image size: 720x1280px ... Required Image Ratio: 9:16 Maximum file size: 5MB",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "duracion_hasta_30min",
+    "valor": "3 s a 30 min (hasta 1 GB)",
+    "clase": "OFICIAL_ADMITIDO",
+    "url": "https://businesshelp.snapchat.com/s/article/snap-ads-practices?language=en_US",
+    "cita": "You can begin with a vertical video that is up to 30 minutes long.",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "zona_segura_pct",
+    "valor": "10% sup, 6% laterales, 35% inf (45% y 15% en la zona de iconos derecha), segun diagrama",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://businesshelp.snapchat.com/s/article/safe-zones?language=en_US",
+    "cita": "Each format has defined top, bottom, and side buffers that help keep critical elements visible. (diagrama: 6%, 6%, 10%, 35%, 45%, 15%)",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "zona_segura_px_best_practices",
+    "valor": "150 px superior, 330 px inferior",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://businesshelp.snapchat.com/s/article/snap-ads-practices?language=en_US",
+    "cita": "Keep the top 150px and the bottom 330px of your canvas clear graphics or logos",
+    "verificado_en": "2026-12-01"
+   },
+   {
+    "campo": "zona_segura_commercials",
+    "valor": "150 px superior e inferior",
+    "clase": "OFICIAL_RECOMENDADO",
+    "url": "https://businesshelp.snapchat.com/s/article/commercial-specs?language=en_US",
+    "cita": "Snapchat suggests avoiding placement of logos or other graphic elements within 150px of the top and bottom of creative",
+    "verificado_en": "2026-12-01"
+   }
+  ]
+ }
+]

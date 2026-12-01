@@ -1,0 +1,77 @@
+[
+ {
+  "mutation": "bare 4k alias put back on youtube-video-4k",
+  "killed": true,
+  "first_failure": "FAIL: test_catalog_can_be_updated_without_touching_the_skill_or_code (test_publication_formats.CatalogIndependence.test_catalog_can_be_updated_without_touching_the_skill_or_code)"
+ },
+ {
+  "mutation": "generic word + platform not mapped",
+  "killed": true,
+  "first_failure": "FAIL: test_a_named_platform_applies_its_own_preset_and_restrictions (test_publication_formats.ConsolidationAdjustments.test_a_named_platform_applies_its_own_preset_and_restrictions)"
+ },
+ {
+  "mutation": "generic word outranks platform preset",
+  "killed": true,
+  "first_failure": "FAIL: test_real_incompatibility_stays_an_obligation_conflict (test_publication_formats.ConsolidationAdjustments.test_real_incompatibility_stays_an_obligation_conflict)"
+ },
+ {
+  "mutation": "composition warning degrades obligations",
+  "killed": true,
+  "first_failure": "FAIL: test_face_inside_feet_outside_is_a_warning_and_never_suggests_cropping (test_publication_formats.ConsolidationAdjustments.test_face_inside_feet_outside_is_a_warning_and_never_suggests_cropping)"
+ },
+ {
+  "mutation": "internal recommendation escalated",
+  "killed": true,
+  "first_failure": "FAIL: test_face_inside_feet_outside_is_a_warning_and_never_suggests_cropping (test_publication_formats.ConsolidationAdjustments.test_face_inside_feet_outside_is_a_warning_and_never_suggests_cropping)"
+ },
+ {
+  "mutation": "warning recommends cropping",
+  "killed": true,
+  "first_failure": "FAIL: test_face_inside_feet_outside_is_a_warning_and_never_suggests_cropping (test_publication_formats.ConsolidationAdjustments.test_face_inside_feet_outside_is_a_warning_and_never_suggests_cropping)"
+ },
+ {
+  "mutation": "recommended limits become obligations",
+  "killed": true,
+  "first_failure": "FAIL: test_platform_duration_and_fps_limits (test_publication_formats.Conflicts.test_platform_duration_and_fps_limits)"
+ },
+ {
+  "mutation": "real incompatibility hidden",
+  "killed": true,
+  "first_failure": "FAIL: test_explicit_dimensions_that_contradict_the_destination_are_declared (test_publication_formats.Conflicts.test_explicit_dimensions_that_contradict_the_destination_are_declared)"
+ },
+ {
+  "mutation": "exporter revision drift",
+  "killed": true,
+  "first_failure": "FAIL: test_exporter_capabilities_are_bound_to_a_revision (test_publication_formats.ConsolidationAdjustments.test_exporter_capabilities_are_bound_to_a_revision)"
+ },
+ {
+  "mutation": "orientation not applied to generic",
+  "killed": true,
+  "first_failure": "FAIL: test_generic_resolutions_do_not_attribute_a_platform (test_publication_formats.ConsolidationAdjustments.test_generic_resolutions_do_not_attribute_a_platform)"
+ },
+ {
+  "mutation": "1080p maximum compared per axis",
+  "killed": true,
+  "first_failure": "FAIL: test_real_incompatibility_stays_an_obligation_conflict (test_publication_formats.ConsolidationAdjustments.test_real_incompatibility_stays_an_obligation_conflict)"
+ },
+ {
+  "mutation": "PNG reported as size-free (agent-eval finding)",
+  "killed": true,
+  "first_failure": "FAIL: test_agent_eval_findings (test_publication_formats.ConsolidationAdjustments.test_agent_eval_findings)"
+ },
+ {
+  "mutation": "ratio in text ignored (agent-eval finding)",
+  "killed": true,
+  "first_failure": "ERROR: test_agent_eval_findings (test_publication_formats.ConsolidationAdjustments.test_agent_eval_findings)"
+ },
+ {
+  "mutation": "legacy console encoding (agent-eval finding)",
+  "killed": true,
+  "first_failure": "FAIL: test_agent_eval_findings (test_publication_formats.ConsolidationAdjustments.test_agent_eval_findings)"
+ },
+ {
+  "mutation": "rounded official size overrides destination ratio",
+  "killed": true,
+  "first_failure": "FAIL: test_agent_eval_findings (test_publication_formats.ConsolidationAdjustments.test_agent_eval_findings)"
+ }
+]

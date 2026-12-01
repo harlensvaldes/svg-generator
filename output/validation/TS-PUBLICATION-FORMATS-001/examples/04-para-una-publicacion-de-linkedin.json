@@ -1,0 +1,129 @@
+{
+ "contract_version": "1.0",
+ "resolver_version": "0.2.0-rc.1",
+ "catalog_version": "2026.12.01-rc.1",
+ "request": {
+  "text": "Para una publicación de LinkedIn",
+  "explicit": {}
+ },
+ "resolution": {
+  "status": "resolved",
+  "method": "alias_match",
+  "preset_id": "linkedin-image-post",
+  "candidates": [
+   "linkedin-image-post"
+  ],
+  "notes": [],
+  "conflicts": []
+ },
+ "destination": {
+  "preset": "linkedin-image-post",
+  "name": "LinkedIn image post",
+  "platform": "linkedin",
+  "placement": "image-post",
+  "content_type": "image",
+  "context": "organic",
+  "verification_status": "verified",
+  "sources": [
+   "linkedin-answer-a527229",
+   "linkedin-answer-a570128",
+   "linkedin-answer-a570368"
+  ]
+ },
+ "composition": {
+  "aspect_ratio": "1:1",
+  "ratio_terms": [
+   1,
+   1
+  ],
+  "orientation": "square",
+  "destination_aspect_ratio": "1:1",
+  "canvas_policy": {
+   "preserve_original": true,
+   "allow_canvas_padding": true,
+   "allow_crop": false,
+   "allow_distortion": false,
+   "allow_master_scaling": false
+  },
+  "safe_zones": {
+   "applied": [
+    {
+     "id": "trazo-margin-5pct",
+     "context": "organic",
+     "basis": "trazo_recommendation",
+     "source": "trazo-internal",
+     "safe_rect": [
+      0.05,
+      0.05,
+      0.95,
+      0.95
+     ],
+     "note": "TrazoStudio recommendation, NOT an official rule: the experimental 5% outer margin of formatos-y-composicion, used where no zone is published."
+    }
+   ],
+   "effective_safe_rect": [
+    0.05,
+    0.05,
+    0.95,
+    0.95
+   ],
+   "reference_only_ads": [],
+   "official_organic_zone": false,
+   "rule": "Ad zones are reference only and are never applied to organic posts. A trazo_recommendation is not an official rule."
+  },
+  "margins": "agent decides; 5% outer and 3% separation remain experimental targets of formatos-y-composicion"
+ },
+ "generator": {
+  "requested_dimensions": null,
+  "native_capabilities": "unknown",
+  "note": "Fill after confirming the generator; a prompt does not prove native support."
+ },
+ "generated": {
+  "dimensions": null,
+  "measured": false
+ },
+ "adapted_canvas": {
+  "status": "not_executed",
+  "tool": "scripts/canvas_adapter.py"
+ },
+ "export": {
+  "format": "png",
+  "target": {
+   "width": 1080,
+   "height": 1080,
+   "basis": "official_recommended"
+  },
+  "achievable_now": null,
+  "fps": {
+   "production_now": null
+  },
+  "duration_s": {
+   "production_options": null
+  },
+  "exporter_status": "implemented"
+ },
+ "constraints": [
+  "Aspect ratio range 3:1 to 4:5",
+  "Up to 20 images; multi-image posts are limited to 4:5",
+  "Maximum resolution 36 megapixels"
+ ],
+ "environment": {
+  "exporter_capabilities_source": "Static inspection of studio/static/animation-export.js, studio/animation.py, studio/app.py and studio/static/index.html at repository commit 0864536, plus one real MP4 export on 2026-12-01",
+  "exporter_capabilities_verified_on": "2026-12-01"
+ },
+ "compliance": {
+  "status": "meets",
+  "checks": [
+   {
+    "id": "export_resolution",
+    "status": "meets",
+    "detail": "png export is not bound to a pixel size"
+   },
+   {
+    "id": "catalog_verification",
+    "status": "meets",
+    "detail": "preset is verified; see the class of each field"
+   }
+  ]
+ }
+}

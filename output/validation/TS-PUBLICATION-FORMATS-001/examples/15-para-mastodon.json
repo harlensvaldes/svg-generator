@@ -1,0 +1,26 @@
+{
+ "contract_version": "1.0",
+ "resolver_version": "0.2.0-rc.1",
+ "catalog_version": "2026.12.01-rc.1",
+ "request": {
+  "text": "Para Mastodon",
+  "explicit": {}
+ },
+ "resolution": {
+  "status": "unresolved",
+  "method": "none",
+  "preset_id": null,
+  "candidates": [],
+  "notes": []
+ },
+ "compliance": {
+  "status": "unresolved",
+  "checks": [
+   {
+    "id": "destination",
+    "status": "unresolved",
+    "detail": "No preset matched. Interpret the destination semantically and pass --preset, or give dimensions or a ratio. Without any format the formatos-boceto default is 1:1."
+   }
+  ]
+ }
+}
