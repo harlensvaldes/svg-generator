@@ -1,0 +1,51 @@
+{
+  "currentConversationSelector": "unknown agent_type; preserved",
+  "freshNativeSession": {
+    "surface": "Codex CLI0.171.0-alpha.13.2",
+    "sandbox": "read-only",
+    "ephemeral": true,
+    "exitCode": 0,
+    "role": "organizador-trazos",
+    "context": "fork_turns=none",
+    "selectionEvidence": "Fresh-session caller receipt confirms native role accepted; no generic substitution",
+    "receivedBeforeDisk": "Specialist testimony: core1.0.0-rc.1 and exact skill/module versions. Not independent prompt telemetry."
+  },
+  "externalInstallationChecks": {
+    "files": 52,
+    "skillPayloadFiles": 45,
+    "realInstallation": "PASS",
+    "portableInstallation": "PASS",
+    "configuration": "parsed, additive role only",
+    "drawingAgentPreserved": true
+  },
+  "runtimeModule": "rc.3, contract1, E.matches=true",
+  "tools": {
+    "usedBySpecialist": [
+      "exec_command",
+      "PowerShell",
+      "Node identity service"
+    ],
+    "catalogOnly": [
+      "view_image",
+      "CUA",
+      "Playwright",
+      "Node REPL",
+      "graph tools"
+    ],
+    "externalChecks": [
+      "Playwright tabs listing succeeded",
+      "local Studio HTTP200 and inspector asset present"
+    ],
+    "artisticProjectOpened": false
+  },
+  "limits": [
+    "No full selector/injected-prompt internal telemetry in CLI stream",
+    "No artistic campaign or professional competence demonstration",
+    "No full Studio operation, playback or actual project reopen in this initialization",
+    "No other-provider compatibility asserted",
+    "Original conversation registry not proven reloaded"
+  ],
+  "rawEventsSha256": "5f89940e700002cb4bc8129ebba433a8b6e5965ee8a9268731ec1f83bd556b7d",
+  "callerReceiptSha256": "42a60a11e38730071d80e3c2b53e2d777b1929be9920240c2ade0ae235303850",
+  "rawLogs": "Local retained; private paths/session identifiers excluded from review ZIP"
+}

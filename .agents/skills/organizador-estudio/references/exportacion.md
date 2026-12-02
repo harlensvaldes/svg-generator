@@ -1,22 +1,15 @@
-# Exportación y comprobación de entregables
+# Entrega editable y límites de exportación
 
-Matriz de exportaciones del Studio y comprobaciones mínimas antes de declarar un entregable producido. Ninguna exportación certifica el comportamiento en VideoScribe.
+La responsabilidad audiovisual de 1.0.0-rc.1 se retira de este skill en 2.0.0-rc.1. No produce GIF/MP4 ni ZIP de capas, no ajusta color, mano, resolución o exportadores. Una petición de esos productos se deriva a un flujo separado; conserva el proyecto organizado como entrada, sin certificar compatibilidad externa por su vista previa.
 
-## Matriz
+Entrega principal: .trazo organizado con nombre distinto del original de trabajo, acompañado de intención y decisiones relevantes, huellas D0/Df, registro de inversiones y límites pendientes. Usa Archivo → Guardar proyecto, recupera el archivo real, comprueba que existe y que contiene el Df esperado. El mensaje de descarga solo no basta.
 
-| Entregable | Ruta en la interfaz | Contenido | Notas |
-|---|---|---|---|
-| GIF | `Exportar → Vista previa · GIF / MP4` (formato GIF) | Trazos sobre blanco; termina en color editado si se analizaron grupos, si no en color original | 6/12/20 s · 320/480/640 px · mano opcional; generación local a 10 fps, puede tardar |
-| MP4 | misma ruta (formato MP4) | **Solo trazos**, sin color ni sombras | Se graba en tiempo real: mantener la pestaña activa hasta «Grabando MP4: 100 %» |
-| ZIP editado | `Exportar → Resultado editado · ZIP` | Trazos + color simplificado con paleta y margen actuales + sombras si existen | Requiere grupos analizados para incluir color editado |
-| ZIP original | `Exportar capas originales` | Capas del motor sin ediciones | Siempre disponible tras generar |
-| SVG Inkscape | `Exportar → SVG para Inkscape` | Geometría limpia con orden, dirección, grosor y lienzo actuales | No reimporta cambios |
-| Proyecto | `Archivo → Guardar proyecto` | `.trazo` con imagen, ajustes, capas, zonas, pasadas, orden y versiones | Conservarlo siempre que el trabajo deba retomarse |
+La conformidad requiere resultados separados:
 
-## Comprobaciones mínimas
+- **Integridad:** trazos-deterministas compara proyectos D0/Df, identidad, geometría, apariencia, inversiones, referencias, secuencia, orden y contexto protegido. Con documentos/capturas solos, usa documentVerdict sin elevarlo a PASS global. Conservar FAIL e INDETERMINADO y sus causas.
+- **Arte:** reproducción observada y etapas justificadas para el encargo; un PASS técnico no acredita narrativa o naturalidad.
+- **Persistencia:** abrir la copia realmente guardada en una pestaña/sesión aparte sin destruir la sesión vigente, esperar carga y comparar documento restaurado y decisiones organizativas. Leer JSON no prueba esa reapertura. Si no se puede demostrar, entregar como pendiente, conservar archivo y sesión y no afirmar misión completada.
 
-1. El archivo existe en la carpeta de descargas del navegador y su tamaño es plausible (> 100 KB para animaciones de personajes; un archivo de pocos KB indica fallo).
-2. Formato real: un MP4 comienza con la caja `ftyp` (bytes `66 74 79 70` en el offset 4); un GIF comienza con `GIF8`.
-3. La exportación usó la secuencia verificada: no exportar con el aviso «Orden pendiente de actualizar» activo ni con cambios de máscara pendientes de generar.
-4. Si el servidor fue actualizado y el GIF reporta backend desactualizado, guardar el proyecto y reiniciar el servidor antes de reintentar.
-5. Declarar en la entrega qué incluye y qué no incluye cada archivo (p. ej. MP4 sin color; GIF sin sombras; ZIP original sin ediciones).
+Reserva histórica flatColor: al primer guardado actual de un proyecto antiguo puede aparecer una sección antes ausente. Conservar original recibido, primer guardado y comparación que muestra FAIL de contexto. Puede usarse ese primer guardado como D0 explícito de la intervención y contrastar el archivo limpio final contra él, pero se informa además la transición anterior y su FAIL. No normalizar, borrar campos, cambiar la baseline silenciosamente ni etiquetar cualquier cambio protegido como migración aceptable.
+
+Un cambio inesperado de fuente, capas, máscara, opciones, d o apariencia se comunica y bloquea conformidad técnica. La reserva conocida no autoriza ocultarlo. Si validacion-secuencia está instalado puede realizar esta revisión; si no, aplica los mismos servicios y evidencia sin instalar otro skill obligatorio.

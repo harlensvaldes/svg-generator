@@ -1,0 +1,301 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "validacion-secuencia intercambio1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "schema",
+    "skillVersion",
+    "limitations",
+    "d0",
+    "df",
+    "integrity",
+    "artistic",
+    "persistence"
+  ],
+  "properties": {
+    "kind": {
+      "const": "validacion-secuencia"
+    },
+    "schema": {
+      "const": 1
+    },
+    "skillVersion": {
+      "const": "0.1.0-rc.1"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "d0": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": [
+            "fingerprint",
+            "source"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "fingerprint": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "source": {
+              "enum": [
+                "activo",
+                "offline-documento"
+              ]
+            },
+            "artifact": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "df": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": [
+            "fingerprint",
+            "source"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "fingerprint": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "source": {
+              "enum": [
+                "activo",
+                "offline-documento"
+              ]
+            },
+            "artifact": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "integrity": {
+      "type": "object",
+      "required": [
+        "verdict",
+        "documentVerdict",
+        "report"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "verdict": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "INDETERMINADO"
+          ]
+        },
+        "documentVerdict": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "INDETERMINADO"
+          ]
+        },
+        "report": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "report": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "verdict": {
+                "const": "INDETERMINADO"
+              },
+              "documentVerdict": {
+                "const": "INDETERMINADO"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "artistic": {
+      "type": "object",
+      "required": [
+        "verdict",
+        "reason",
+        "stages"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "verdict": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "INDETERMINADO"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "ids",
+              "claim",
+              "basis",
+              "certainty"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "uniqueItems": true
+              },
+              "claim": {
+                "type": "string",
+                "minLength": 1
+              },
+              "basis": {
+                "enum": [
+                  "visual",
+                  "exacta",
+                  "calculada",
+                  "aproximada",
+                  "renderizador",
+                  "interpretacion"
+                ]
+              },
+              "certainty": {
+                "enum": [
+                  "observado",
+                  "inferido",
+                  "pendiente"
+                ]
+              },
+              "evidence": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "persistence": {
+      "type": "object",
+      "required": [
+        "verdict",
+        "mode",
+        "original",
+        "organized",
+        "restoredMatches",
+        "evidence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "verdict": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "INDETERMINADO"
+          ]
+        },
+        "mode": {
+          "enum": [
+            "no-comprobado",
+            "archivo-leido",
+            "reapertura-real"
+          ]
+        },
+        "original": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "organized": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "restoredMatches": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "verdict": {
+                "const": "PASS"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "mode": {
+                "const": "reapertura-real"
+              },
+              "restoredMatches": {
+                "const": true
+              },
+              "original": {
+                "type": "string",
+                "minLength": 1
+              },
+              "organized": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidence": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

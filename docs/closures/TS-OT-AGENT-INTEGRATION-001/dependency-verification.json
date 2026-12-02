@@ -1,0 +1,42 @@
+{
+  "skills": [
+    {
+      "name": "inspeccion-trazos",
+      "version": "0.1.0-rc.1",
+      "individualArchiveSha256": "d22b27921ccbf9c9a93654b55779a95100889f8ae8a26ce7da3007d199a62371",
+      "payloadFiles": 14,
+      "installedPayloadMatches": true
+    },
+    {
+      "name": "organizador-estudio",
+      "version": "2.0.0-rc.1",
+      "individualArchiveSha256": "cae7150fe0a0bd3cdae4667e7857b8f086a464a2d3dae29dae0b86da1f763446",
+      "payloadFiles": 17,
+      "installedPayloadMatches": true
+    },
+    {
+      "name": "validacion-secuencia",
+      "version": "0.1.0-rc.1",
+      "individualArchiveSha256": "8274791aa98fb08b23edcc4fb01e630aa4f394ba2dbe147edbb367e22af46acd",
+      "payloadFiles": 14,
+      "installedPayloadMatches": true
+    }
+  ],
+  "module": {
+    "tool": {
+      "name": "trazos-deterministas",
+      "version": "0.1.0-rc.3",
+      "contract": 1
+    },
+    "editorDocument": {
+      "origin": "repositorio",
+      "path": "studio/static/editor-document.js",
+      "sha256Lf": "54db3247240286926e49d26750517090c37a56610431c9267fcdb2af59d8a355",
+      "pinned": "54db3247240286926e49d26750517090c37a56610431c9267fcdb2af59d8a355",
+      "matches": true
+    }
+  },
+  "coreSha256": "647c5b854d426a1f0145d2c29967d2e97863226c1d072aa462e8d1a8ca93e80f",
+  "adapterSha256": "e4da8b72ccb932051513936795913df4c2c6b561c96525dc04bd8360e63479ae",
+  "professionalSources": "Exactly the45 accepted skill payload files unchanged; dependency code not copied into skills or core."
+}

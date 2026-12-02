@@ -1,0 +1,22 @@
+# Instalación verificable
+
+## Qué contiene el paquete
+
+`organizador-trazos-1.0.0-rc.1.zip` incluye el núcleo en `agents/organizador-trazos/`, un adaptador en `.codex/agents/`, los tres skills completos y exactos bajo `.agents/skills/`, un fragmento de configuración y verificador de solo lectura. No incluye una segunda implementación de trazos-deterministas. Los tres ZIP individuales previos se conservan; el paquete completo reutiliza sus cargas sin alterarlas.
+
+## Instalar sin reemplazar otros agentes
+
+1. Comprobar la suma SHA-256 externa del ZIP antes de extraerlo a una carpeta nueva. Desde su raíz, verificar `SHA256SUMS.txt`, `MANIFEST.json` e `INVENTORY.txt`. Conservar distribuciones e instalaciones anteriores; no mezclar versiones.
+2. Elegir el proyecto destino y respaldar los archivos que se vayan a añadir o la configuración a modificar. Copiar `agents/organizador-trazos/`, `.codex/agents/organizador-trazos.toml` y las tres carpetas `.agents/skills/` incluidas. Si ya hay archivos idénticos, conservarlos; si hay diferencias, no sobrescribir sin revisar alcance/versiones. No copiar otra definición de dibujante-bocetos ni sus skills: este paquete no los incluye.
+3. En `.codex/config.toml` del destino incorporar únicamente la tabla de `adapters/codex/config.fragment.toml`, sin duplicarla ni reemplazar otras tablas. Si no existe configuración, crearla con ese fragmento. El valor `config_file = "agents/organizador-trazos.toml"` se resuelve respecto de `.codex/`. Conservar el resto del archivo byte a byte cuando se añada la tabla. No sustituir toda la configuración por un ejemplo.
+4. Instalar una sola copia compartida de trazos-deterministas rc.3. En este repositorio está en `studio/herramientas/trazos-deterministas/`. Fuera, obtener su ZIP compatible, comprobar el SHA de `dependencies.json`, CRC/sumas y extraer en una carpeta separada del agente y los skills. Leer su INSTALLATION.md. El paquete lleva el EditorDocument fijado en vendor; no copiarlo a cada skill. Node.js20+ y Python3.11+ para el verificador de integración; los skills son documentos y pueden ser usados por otros entornos con capacidades equivalentes.
+5. Desde la raíz de la distribución ejecutar `python verify_install.py --target RUTA_PROYECTO --module RUTA_MODULO`. Las rutas son argumentos locales del instalador, no rutas privadas incorporadas al paquete. El verificador compara bytes de los tres skills y perfil/núcleo, parsea la configuración y consulta la identidad de la dependencia. No modifica archivos ni instala dependencias. Sin módulo o runtime compatible declara fallo/incompleto, sin alterar locks.
+6. Abrir una sesión nativa nueva del entorno con este proyecto. Comprobar que el selector acepta `organizador-trazos`; solicitar inicialización breve, sin campaña: primero qué identidad/versión recibió antes de leer disco, después resolución efectiva de skills, módulo y herramientas. Conservar aceptación del selector, comprobación externa de archivos y resultados, no solo el testimonio del especialista. Una conversación ya iniciada puede tener un registro anterior; un rechazo de nombre no se sustituye por un agente genérico.
+
+## Compatibilidad y límites
+
+Núcleo portable: no impone proveedor, modelo, grafo semántico ni estructura multiescena. Adaptador de esta distribución: perfil TOML y tabla de agentes del entorno Codex. Otros proveedores requieren su adaptador y comprobación propios; no se afirma reconocimiento universal. El modelo usado se hereda de la sesión nativa y sus capacidades de visión/interacción se comprueban; no se supone que todas las herramientas estén habilitadas por instalar archivos.
+
+Para trabajo real hacen falta acceso visual al dibujo, Studio compatible, lectura/escritura de proyectos y herramienta de interacción existente. Descubrir un conector no prueba que una instancia de Studio esté conectada; una comprobación de inicialización no demuestra carga/reapertura de proyectos ni habilidad artística. El informe de integración registra por separado la selección fallida en la conversación original y cualquier prueba posterior en una sesión nueva.
+
+El núcleo es la fuente portable; el adaptador incorpora su contenido y una capa mínima de resolución de rutas/permisos. Si se actualiza, revisar ambas identidades y publicar otro candidato con manifiestos coherentes. No editar skills, contratos, código de Studio o paquetes históricos para hacer pasar la instalación. No se autoriza campaña, commit o push al seguir este procedimiento.

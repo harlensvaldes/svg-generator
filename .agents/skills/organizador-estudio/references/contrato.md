@@ -1,0 +1,7 @@
+# Contrato de organización · 1
+
+Entrada: D0 trazable (huella canónica, fuente activo/offline y archivo preservado), encargo natural, referencia visual, observaciones con IDs y operaciones UI disponibles. No se requiere otro skill; las observaciones pueden obtenerse por este operador con el módulo compartido. La huella solo acredita ese documento y no la calidad de las observaciones.
+
+Salida estructurada: [contrato.schema.json](contrato.schema.json). `phase` distingue **plan** de **aplicado**; un plan no demuestra edición. `intent` y `decisions` explican únicamente elecciones relevantes, con IDs y evidencia. `operations` enumera acciones observadas y su evidencia; no es una lista ejecutable ni una API. Los IDs de zonas/grupos y de trazos se distinguen en la evidencia de cada acción. `d0`/`df` son referencias del documento; `orderStale` es el estado final observado, no una calificación artística; `inversionsArtifact` referencia el registro del módulo o es null si no hubo inversiones.
+
+Para una limpieza sin cambio no inventes una operación aplicada. Para un plan sin modificaciones usa Df=D0, operaciones vacías y `phase: plan`. Si faltan capacidades o algo queda sin verificar, expresa las limitaciones sin simular aplicación. El contrato permite intercambio conciso; no modifica el esquema .trazo ni implementa transformaciones. Cada transición real se valida con la dependencia compartida, no con este esquema de salida. [Ejemplo de plan](example.json), sin operaciones ejecutadas ni una narrativa evaluada.

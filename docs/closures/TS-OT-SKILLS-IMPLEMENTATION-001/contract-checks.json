@@ -1,0 +1,307 @@
+{
+  "scope": "Initial structural and contractual checks using existing fixtures; no artistic campaign or UI operations",
+  "pass": 75,
+  "fail": 0,
+  "checks": [
+    {
+      "name": "inventario: exit",
+      "pass": true
+    },
+    {
+      "name": "inventario-salida: exit",
+      "pass": true
+    },
+    {
+      "name": "six existing IDs",
+      "pass": true
+    },
+    {
+      "name": "vista: exit",
+      "pass": true
+    },
+    {
+      "name": "capturador: exit",
+      "pass": true
+    },
+    {
+      "name": "tecnica-pass: exit",
+      "pass": true
+    },
+    {
+      "name": "technical contract 19rules",
+      "pass": true
+    },
+    {
+      "name": "inversion-sin-registro: exit",
+      "pass": true
+    },
+    {
+      "name": "inversion-registrada: exit",
+      "pass": true
+    },
+    {
+      "name": "geometria-alterada: exit",
+      "pass": true
+    },
+    {
+      "name": "fixture input unchanged",
+      "pass": true
+    },
+    {
+      "name": "inspeccion-trazos: valid exchange",
+      "pass": true
+    },
+    {
+      "name": "inspeccion-trazos: rejects unknown schema",
+      "pass": true
+    },
+    {
+      "name": "inspeccion-trazos: rejects wrong fingerprint",
+      "pass": true
+    },
+    {
+      "name": "inspeccion-trazos: rejects no mutation payload",
+      "pass": true
+    },
+    {
+      "name": "inspeccion-trazos: no sibling dependency",
+      "pass": true
+    },
+    {
+      "name": "inspeccion-trazos: tool docs equal canonical",
+      "pass": true
+    },
+    {
+      "name": "inspeccion-trazos: relative link INSTALLATION.md -> dependencies.json",
+      "pass": true
+    },
+    {
+      "name": "inspeccion-trazos: relative link INSTALLATION.md -> SKILL.md",
+      "pass": true
+    },
+    {
+      "name": "inspeccion-trazos: relative link INSTALLATION.md -> references/herramientas.md",
+      "pass": true
+    },
+    {
+      "name": "inspeccion-trazos: relative link INSTALLATION.md -> references/contrato.md",
+      "pass": true
+    },
+    {
+      "name": "inspeccion-trazos: relative link README.md -> SKILL.md",
+      "pass": true
+    },
+    {
+      "name": "inspeccion-trazos: relative link README.md -> INSTALLATION.md",
+      "pass": true
+    },
+    {
+      "name": "inspeccion-trazos: relative link README.md -> dependencies.json",
+      "pass": true
+    },
+    {
+      "name": "inspeccion-trazos: relative link README.md -> references/contrato.md",
+      "pass": true
+    },
+    {
+      "name": "inspeccion-trazos: relative link SKILL.md -> INSTALLATION.md",
+      "pass": true
+    },
+    {
+      "name": "inspeccion-trazos: relative link SKILL.md -> references/herramientas.md",
+      "pass": true
+    },
+    {
+      "name": "inspeccion-trazos: relative link SKILL.md -> references/criterio-visual.md",
+      "pass": true
+    },
+    {
+      "name": "inspeccion-trazos: relative link SKILL.md -> references/contrato.md",
+      "pass": true
+    },
+    {
+      "name": "inspeccion-trazos: relative link contrato.md -> contrato.schema.json",
+      "pass": true
+    },
+    {
+      "name": "inspeccion-trazos: IDs belong to referenced fixture",
+      "pass": true
+    },
+    {
+      "name": "organizador-estudio: valid exchange",
+      "pass": true
+    },
+    {
+      "name": "organizador-estudio: rejects unknown schema",
+      "pass": true
+    },
+    {
+      "name": "organizador-estudio: rejects wrong fingerprint",
+      "pass": true
+    },
+    {
+      "name": "organizador-estudio: rejects no mutation payload",
+      "pass": true
+    },
+    {
+      "name": "organizador-estudio: rejects no deletion action",
+      "pass": true
+    },
+    {
+      "name": "organizador-estudio: no sibling dependency",
+      "pass": true
+    },
+    {
+      "name": "organizador-estudio: tool docs equal canonical",
+      "pass": true
+    },
+    {
+      "name": "organizador-estudio: relative link INSTALLATION.md -> dependencies.json",
+      "pass": true
+    },
+    {
+      "name": "organizador-estudio: relative link INSTALLATION.md -> SKILL.md",
+      "pass": true
+    },
+    {
+      "name": "organizador-estudio: relative link INSTALLATION.md -> references/herramientas.md",
+      "pass": true
+    },
+    {
+      "name": "organizador-estudio: relative link INSTALLATION.md -> references/contrato.md",
+      "pass": true
+    },
+    {
+      "name": "organizador-estudio: relative link README.md -> SKILL.md",
+      "pass": true
+    },
+    {
+      "name": "organizador-estudio: relative link README.md -> INSTALLATION.md",
+      "pass": true
+    },
+    {
+      "name": "organizador-estudio: relative link README.md -> dependencies.json",
+      "pass": true
+    },
+    {
+      "name": "organizador-estudio: relative link README.md -> references/contrato.md",
+      "pass": true
+    },
+    {
+      "name": "organizador-estudio: relative link SKILL.md -> INSTALLATION.md",
+      "pass": true
+    },
+    {
+      "name": "organizador-estudio: relative link SKILL.md -> references/herramientas.md",
+      "pass": true
+    },
+    {
+      "name": "organizador-estudio: relative link SKILL.md -> references/operacion-studio.md",
+      "pass": true
+    },
+    {
+      "name": "organizador-estudio: relative link SKILL.md -> references/heuristica-orden.md",
+      "pass": true
+    },
+    {
+      "name": "organizador-estudio: relative link SKILL.md -> references/exportacion.md",
+      "pass": true
+    },
+    {
+      "name": "organizador-estudio: relative link SKILL.md -> references/contrato.md",
+      "pass": true
+    },
+    {
+      "name": "organizador-estudio: relative link contrato.md -> contrato.schema.json",
+      "pass": true
+    },
+    {
+      "name": "organizador-estudio: relative link operacion-studio.md -> herramientas.md",
+      "pass": true
+    },
+    {
+      "name": "organizador-estudio: relative link operacion-studio.md -> exportacion.md",
+      "pass": true
+    },
+    {
+      "name": "validacion-secuencia: valid exchange",
+      "pass": true
+    },
+    {
+      "name": "validacion-secuencia: rejects unknown schema",
+      "pass": true
+    },
+    {
+      "name": "validacion-secuencia: rejects wrong fingerprint",
+      "pass": true
+    },
+    {
+      "name": "validacion-secuencia: rejects no mutation payload",
+      "pass": true
+    },
+    {
+      "name": "validacion-secuencia: rejects JSON read cannot be PASS reopen",
+      "pass": true
+    },
+    {
+      "name": "validacion-secuencia: no sibling dependency",
+      "pass": true
+    },
+    {
+      "name": "validacion-secuencia: tool docs equal canonical",
+      "pass": true
+    },
+    {
+      "name": "validacion-secuencia: relative link INSTALLATION.md -> dependencies.json",
+      "pass": true
+    },
+    {
+      "name": "validacion-secuencia: relative link INSTALLATION.md -> SKILL.md",
+      "pass": true
+    },
+    {
+      "name": "validacion-secuencia: relative link INSTALLATION.md -> references/herramientas.md",
+      "pass": true
+    },
+    {
+      "name": "validacion-secuencia: relative link INSTALLATION.md -> references/contrato.md",
+      "pass": true
+    },
+    {
+      "name": "validacion-secuencia: relative link README.md -> SKILL.md",
+      "pass": true
+    },
+    {
+      "name": "validacion-secuencia: relative link README.md -> INSTALLATION.md",
+      "pass": true
+    },
+    {
+      "name": "validacion-secuencia: relative link README.md -> dependencies.json",
+      "pass": true
+    },
+    {
+      "name": "validacion-secuencia: relative link README.md -> references/contrato.md",
+      "pass": true
+    },
+    {
+      "name": "validacion-secuencia: relative link SKILL.md -> INSTALLATION.md",
+      "pass": true
+    },
+    {
+      "name": "validacion-secuencia: relative link SKILL.md -> references/herramientas.md",
+      "pass": true
+    },
+    {
+      "name": "validacion-secuencia: relative link SKILL.md -> references/evidencia.md",
+      "pass": true
+    },
+    {
+      "name": "validacion-secuencia: relative link SKILL.md -> references/contrato.md",
+      "pass": true
+    },
+    {
+      "name": "validacion-secuencia: relative link contrato.md -> contrato.schema.json",
+      "pass": true
+    }
+  ]
+}

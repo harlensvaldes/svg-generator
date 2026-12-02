@@ -1,0 +1,9 @@
+# Contrato de validación · 1
+
+Entrada: D0/Df con huellas canónicas y fuente, archivos inicial/final, registro de inversiones y evidencia de progresión y reapertura disponible. Arte y persistencia se juzgan sobre el encargo real; ausencia de evidencia es un resultado, no un permiso para simularla.
+
+[contrato.schema.json](contrato.schema.json) define el intercambio. Cuando existe informe del módulo, `integrity.verdict` y `documentVerdict` se trasladan literalmente de él y `report` lo referencia. Si faltan D0 o Df, su referencia es **null**, sin inventar huellas; explicar la ausencia en `limitations`. Si no puede ejecutarse la comparación, `report: null` y ambos resultados técnicos INDETERMINADO. Pueden continuar las revisiones artísticas o de persistencia que sí tengan evidencia suficiente. El esquema no implementa ni sustituye las 19 reglas del módulo.
+
+`artistic` contiene veredicto, motivo y etapas observadas con IDs/procedencia. `persistence` distingue no-comprobado, archivo-leido y reapertura-real, referencias a ambos archivos, igualdad observada y evidencia. PASS exige modo reapertura-real, archivos identificados, igualdad y evidencia; el esquema no puede demostrar que una carga haya ocurrido.
+
+Los tres veredictos son independientes; no hay campo de promedio ni PASS global del skill. INDETERMINADO no es FAIL, pero tampoco PASS. Todo resultado debe conservar limitaciones, incluida flatColor cuando aplique. Las huellas de d0/df no son hashes de ZIP; los archivos pueden incorporar referencias SHA-256 separadas en el informe. El contrato solo valida forma y algunos estados imposibles: no reconoce sujetos, no muta documentos ni acredita evidencias declaradas por sí mismo. [Ejemplo contractual](example.json) con PASS técnico del fixture e INDETERMINADO artístico y de persistencia; el informe técnico se obtiene con los ejemplos existentes de la dependencia, no es una reapertura certificada.

@@ -1,0 +1,35 @@
+{
+  "structural": "3 installed skills +3 independent extracted copies valid",
+  "contractChecks": 75,
+  "missingEvidenceChecks": 4,
+  "packageCrcAndInventory": "3 PASS",
+  "sumsVerified": 42,
+  "manifestEntriesVerified": 39,
+  "deterministicPackageRebuilds": "3 byte-identical",
+  "portableSchemasAndExamples": "3 PASS",
+  "sharedModule": {
+    "tool": {
+      "name": "trazos-deterministas",
+      "version": "0.1.0-rc.3",
+      "contract": 1
+    },
+    "editor": {
+      "origin": "repositorio",
+      "path": "studio/static/editor-document.js",
+      "sha256Lf": "54db3247240286926e49d26750517090c37a56610431c9267fcdb2af59d8a355",
+      "pinned": "54db3247240286926e49d26750517090c37a56610431c9267fcdb2af59d8a355",
+      "matches": true
+    }
+  },
+  "duplicateImplementation": "none: no executable code in skill packages",
+  "privatePathsAndCredentialPatternScan": "PASS in3skills",
+  "scopePreservation": "PASS",
+  "baselineFilesChecked": 10680,
+  "historicalEvidenceUnchanged": true,
+  "commitsCreated": 0,
+  "pushPerformed": false,
+  "agentRegistered": false,
+  "artisticCampaign": "NOT EXECUTED",
+  "professionalCompetence": "NOT DEMONSTRATED; initial documentary and contractual checks only",
+  "gitState": "Expected uncommitted changes restricted to3skills, closure documentation and3distributions. Generated evidence/backups/extractions ignored under artifacts. No unrelated pending files."
+}

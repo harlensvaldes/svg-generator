@@ -1,0 +1,23 @@
+{
+  "scope": "schema state tests only; no artistic observation",
+  "checks": [
+    {
+      "name": "missingD0 explicitly represented without fabricated hash/report",
+      "pass": true
+    },
+    {
+      "name": "cannot claim PASS without technical report",
+      "pass": true
+    },
+    {
+      "name": "cannot claim FAIL without technical report",
+      "pass": true
+    },
+    {
+      "name": "independent artistic result representable with missing technical inputs",
+      "pass": true
+    }
+  ],
+  "pass": 4,
+  "fail": 0
+}

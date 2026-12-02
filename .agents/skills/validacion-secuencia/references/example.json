@@ -1,0 +1,36 @@
+{
+  "kind": "validacion-secuencia",
+  "schema": 1,
+  "skillVersion": "0.1.0-rc.1",
+  "limitations": [
+    "Fixture del módulo: PASS técnico no acredita reapertura ni arte."
+  ],
+  "d0": {
+    "fingerprint": "3d7939aacc846c90bca004d4fe09fa9bb5f59f59407debe25fad0870ec2f2178",
+    "source": "offline-documento",
+    "artifact": "original.trazo"
+  },
+  "df": {
+    "fingerprint": "e5dc9fe655a3381f763b49609eb6766ef77504aacee89e24832abc0c9925cf2a",
+    "source": "offline-documento",
+    "artifact": "organizado.trazo"
+  },
+  "integrity": {
+    "verdict": "PASS",
+    "documentVerdict": "PASS",
+    "report": "tecnica-pass.stdout.json"
+  },
+  "artistic": {
+    "verdict": "INDETERMINADO",
+    "reason": "No se observó reproducción.",
+    "stages": []
+  },
+  "persistence": {
+    "verdict": "INDETERMINADO",
+    "mode": "archivo-leido",
+    "original": "original.trazo",
+    "organized": "organizado.trazo",
+    "restoredMatches": null,
+    "evidence": []
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "archive": "output/releases/TS-OT-PROFESSIONAL-PILOT-001/packages/OT-PROFESSIONAL-PILOT-001-evidencias-publicacion.zip",
+  "bytes": 19407237,
+  "sha256": "c734af22cc56408943d1daa478e6fef01153b86c15ceb1246e127b4a745f170f",
+  "entries": 176,
+  "payloadChecks": 174,
+  "sourceArchiveSha256": "3ad74534211857a249c31eed477e461702ffe346c8d6d49ab1fa23df6d924312",
+  "unchangedSourcePayloadFiles": 172,
+  "changes": [
+    {
+      "path": "control/encargo-nativo.txt",
+      "reason": "Sustituir exclusivamente rutas privadas de maquina por <RAIZ_DEL_PROYECTO>.",
+      "originalSha256": "ecc65776b5c8741d474fcbb1d4945a469274db247c0592b0ad5a8a4fb678d99a",
+      "publishedSha256": "ba5c8f7f223f26b1b44f71428d63b031ab94337f6448ea225aa8dfdd51694511"
+    }
+  ],
+  "crc": "PASS",
+  "sums": "PASS",
+  "sensitivityPatternReview": "PASS; revision textual y visual previa, no certificacion universal"
+}

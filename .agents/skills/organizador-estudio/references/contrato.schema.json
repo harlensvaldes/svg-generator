@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "organizador-estudio intercambio1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "schema",
+    "skillVersion",
+    "limitations",
+    "d0",
+    "df",
+    "phase",
+    "intent",
+    "decisions",
+    "operations",
+    "orderStale",
+    "inversionsArtifact"
+  ],
+  "properties": {
+    "kind": {
+      "const": "organizador-estudio"
+    },
+    "schema": {
+      "const": 1
+    },
+    "skillVersion": {
+      "const": "2.0.0-rc.1"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "d0": {
+      "type": "object",
+      "required": [
+        "fingerprint",
+        "source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "fingerprint": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "source": {
+          "enum": [
+            "activo",
+            "offline-documento"
+          ]
+        },
+        "artifact": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "df": {
+      "type": "object",
+      "required": [
+        "fingerprint",
+        "source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "fingerprint": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "source": {
+          "enum": [
+            "activo",
+            "offline-documento"
+          ]
+        },
+        "artifact": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "phase": {
+      "enum": [
+        "plan",
+        "aplicado"
+      ]
+    },
+    "intent": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "ids",
+          "claim",
+          "basis",
+          "certainty"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "claim": {
+            "type": "string",
+            "minLength": 1
+          },
+          "basis": {
+            "enum": [
+              "visual",
+              "exacta",
+              "calculada",
+              "aproximada",
+              "renderizador",
+              "interpretacion"
+            ]
+          },
+          "certainty": {
+            "enum": [
+              "observado",
+              "inferido",
+              "pendiente"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "operations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "action",
+          "ids",
+          "evidence"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "zona",
+              "grupo",
+              "pasada",
+              "orden",
+              "invertir",
+              "deshacer",
+              "rehacer",
+              "pruneEmpty"
+            ]
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "orderStale": {
+      "type": "boolean"
+    },
+    "inversionsArtifact": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

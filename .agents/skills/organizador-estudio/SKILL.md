@@ -1,36 +1,50 @@
 ---
 name: organizador-estudio
-description: Operate the local TrazoStudio editor to organize stroke drawing order like a human artist, prepare the basic color analysis and export deliverables. Use when a generated tracing needs zones, human-like sequencing, pass tuning, animation verification or GIF/MP4/ZIP/.trazo export. Do not use to generate or validate sketches.
+description: Use when an already extracted TrazoStudio drawing needs semantic zones, groups, passes, drawing order or stroke direction organized for a visual narrative. Not for sketch generation, mask editing, coloring or final audiovisual export.
 metadata:
-  version: "1.0.0-rc.1"
+  version: "2.0.0-rc.1"
 ---
 
-# TrazoStudio — Organizador de estudio
+# Organización profesional de secuencias
 
-**Release candidate instalada para integración; no aprobada funcionalmente.** Opera el Studio local sobre un trazado ya generado: organiza el orden de dibujo con criterio de dibujante humano, prepara el análisis básico de color y produce las exportaciones solicitadas. No genera bocetos, no valida originales y no certifica herramientas externas.
+Candidata para evaluación. Organiza un dibujo ya extraído mediante las operaciones actuales de Studio, conservando todos sus recorridos y apariencia. La versión mayor reduce el alcance anterior: preparación de imagen/máscara, generación o regeneración de extracción, color y exportación audiovisual final se derivan fuera de este skill.
 
-## Contrato de entrada
+## Entrar con una intención y un estado identificable
 
-- ENTRADA: obligatoria; imagen apta para el motor o proyecto `.trazo`, con un Studio local accesible.
-- TINTA: modo de selección correcto para la entrada; `Tinta magenta (tonos)` para bocetos magenta.
-- ENTREGABLES: lista solicitada entre orden organizado, análisis de color con margen, GIF, MP4, ZIP editado/original, SVG para Inkscape y proyecto `.trazo`.
-- PARÁMETROS DE EXPORTACIÓN: duración, resolución y mano según petición; valores por defecto 12 s · 640 px · con mano.
+Recibe documento v2, referencia visual, encargo y acceso al Studio compatible. Los otros dos skills no son dependencias obligatorias: puedes consumir observaciones trazables ya disponibles o inspeccionar lo necesario con el módulo compartido. Verifica [instalación](INSTALLATION.md), [herramientas](references/herramientas.md) y [operación](references/operacion-studio.md) antes de usar funciones o controles.
 
-Preguntar únicamente si falta la entrada o existe una contradicción material no resoluble. Un entregable no solicitado no se produce por iniciativa propia.
+Si faltan trazos o hay cambios de máscara/extracción pendientes, conserva el proyecto y deriva esa preparación; no pulses Generar capas para organizarlo. Preserva D0 mediante un archivo de trabajo inicial real y una huella. D0 es el inicio de esta intervención, que puede estar ya editado; no lo presentes automáticamente como extracción original. El título, color o zoom de un proyecto no acreditan su identidad.
 
-## Flujo
+Interpreta el encargo natural: qué debe protagonizar la progresión, qué relaciones conviene revelar y qué restricciones puso el usuario. Pregunta solo por datos ausentes o conflictos materiales que no puedan resolverse con el proyecto y las herramientas. Dentro de la organización autorizada decide nombres, pertenencias, pasadas, precedencias y direcciones sin confirmar cada acción rutinaria. Resume la intención en pocas frases, no repitas el razonamiento en cada lote.
 
-1. Preparar la sesión: cargar imagen o proyecto, fijar la selección de tinta, **Generar capas** y esperar el final del trabajo. Registrar número de trazos y lienzo.
-2. Organizar zonas: **Proponer zonas**, identificar cada zona con evidencia geométrica (pertenencias + cajas de los trazos) y **renombrarlas todas de forma coherente** según el procedimiento de la [heurística de orden](references/heuristica-orden.md): partes reconocibles del sujeto realmente observadas —sea animal, vegetal, mineral u objeto—, lateralidad del espectador y criterio uniforme, sin dejar nombres genéricos `Zona N`. Ordenar su lista según la narrativa de dibujo y aplicar **Por objeto**.
-3. Afinar pasadas: clasificar contornos estructurales como Principal, rasgos como Interior y detalles y texturas como Microdetalle; **Actualizar orden** tras cada cambio. El motor no divide paths entre zonas: un trazo que cruza regiones se corrige por Pasada, no por reasignación de zona.
-4. Verificar la secuencia: inspeccionar el control **Avance** en al menos tres puntos (inicio, mitad, remate) y comparar contra la heurística. **Invariante: los detalles nunca abren el dibujo** — si el arranque muestra texturas, rasgos sueltos o microdetalles antes de una línea estructural, la exportación queda bloqueada hasta reclasificar Pasadas y reaplicar el orden. No exportar una secuencia sin inspeccionar; una desviación significativa se corrige o se declara.
-5. Color básico: con capas generadas, ejecutar **Analizar colores** y ajustar el margen de protección solicitado. La edición de paleta y regiones individuales queda fuera del alcance de esta versión mientras ese hito esté en desarrollo; si se solicita, declararla experimental y no certificada.
-6. Exportar y comprobar: producir los entregables según [exportación](references/exportacion.md), verificar existencia, tamaño y formato de cada archivo y guardar el `.trazo` si el trabajo debe conservarse. Operar la interfaz según [operación del Studio](references/operacion-studio.md).
+## Construir una secuencia deliberada
 
-## Alcance técnico
+Usa [criterio de orden](references/heuristica-orden.md) como guía adaptativa. Reconoce estructura, rasgos, texturas, uniones y remates del sujeto observado. Descompón cuando facilite la construcción, sin imponer una anatomía, un número fijo de zonas, una secuencia idéntica ni umbrales universales de longitud, grosor o aparición temporal de identidad.
 
-- La generación de bocetos corresponde a `trazostudio-magenta` y la validación del original a `validacion-boceto`; este skill no las sustituye.
-- Las zonas son geométricas y no reconocen significado; los nombres y el orden son decisiones del operador basadas en evidencia, no salidas certificadas del motor.
-- No extraer umbrales universales de número de zonas, trazos o tamaños; cada imagen se analiza con su propia evidencia.
-- La vista previa del Studio no reproduce VideoScribe; importación y animación externas quedan NO VERIFICADAS salvo comprobación explícita con la herramienta real.
-- Documentación ordinaria compacta: registrar zonas, decisiones de pasada, puntos de verificación y archivos producidos, sin expedientes exhaustivos salvo mandato experimental.
+Distingue cinco conceptos al decidir:
+
+- **Zona primaria:** una pertenencia principal por path, o ninguna. Las propuestas son geométricas, no reconocimiento semántico. Define nombres cortos útiles, coherentes y basados en contenido observado; declara la lateralidad cuando aplique. Una zona mixta puede tener un nombre descriptivo compuesto.
+- **Grupo:** selección manual reutilizable, con solapamientos permitidos. Agrupar no crea un bloque de animación ni Drawing Units.
+- **Colección calculada:** por ejemplo Silueta exterior o Microdetalles; refleja atributos, no un grupo o zona editable independiente.
+- **Pasada:** `main`, `detail`, `micro` según función en esta construcción. No convierte automáticamente un trazo corto en ruido ni obliga a dibujarlo tarde.
+- **Secuencia efectiva:** orden real de `strokes[]` y dirección de cada path. La lista de zonas y las pasadas solo lo cambian al aplicar la política pertinente; la bandera de orden actualizado no es aprobación artística.
+
+Elige Manual, Por objeto o Por pasadas según la intención. Comprueba qué secuencia resulta; reaplicar una política puede sustituir movimientos manuales. Si el automatismo no permite una excepción narrativa, usa los movimientos manuales existentes, sin reclasificar falsamente la semántica para satisfacer una regla. Mantén al final el orden aplicado y `orderStale=false`.
+
+Un path mixto se asigna entero a una etapa justificable. Examina su inicio, final y regiones atravesadas; puedes ajustar zona primaria, pasada y grupos para expresar relaciones, pero ninguna de esas acciones corta el path. No garantices separar temporalmente sus regiones. Si la limitación impide el encargo, explica la carencia sin dividir, unir, borrar ni redibujar.
+
+La continuidad espacial y los saltos ayudan a escoger entre opciones narrativamente compatibles. Decide inversiones por el gesto y las relaciones visuales, no solo para minimizar distancia. Antes/después se capturan y se registran con el servicio de inversiones existente; si no es posible acreditar la inversión, conserva dirección o declara la limitación. No cambies `d` a mano ni uses `restore` para instalar una copia masiva.
+
+## Inspeccionar y autocorregir
+
+Revisa reproducción y Avance en eventos pertinentes: primer gesto, aparición del foco, soporte de un detalle, transición entre partes y remate. Espera la actualización antes de capturar. Índice de trazo, longitud acumulada, avance y tiempo no son escalas intercambiables. Un detalle prematuro es el que carece del contexto que requiere **para la intención de este encargo**; una apertura deliberada por un ojo o remache puede ser correcta.
+
+Cuando encuentres un error, identifica IDs, efecto visible y corrección autorizada. Corrige por selección/asignación/pasada/orden/inversión e historial existentes; revisa la transición afectada y el impacto posterior, sin repetir comprobaciones completas no invalidadas. Si intervino otra persona o cambió el documento, recaptura y reconcilia antes de aplicar el plan. Si una capacidad no existe, registra la carencia; no fabriques una API ni un script que sustituya herramientas existentes.
+
+## Finalización ordinaria
+
+Si existen zonas sin trazos o grupos sin miembros, aplica explícitamente **Limpiar vacías** como parte del cierre autorizado. Comprueba los recuentos, la conservación de recorridos y su única entrada de historial cuando cambia. Si no existen, no fuerces otra acción; si el documento es inválido, detente y declara el fallo: `pruneEmpty` no es reparación. No uses la limpieza de microdetalles.
+
+Compara D0/Df con trazos-deterministas, incluyendo inversiones acreditadas y contexto protegido; usa el protocolo de [entrega y límites](references/exportacion.md). Guarda el proyecto organizado con nombre distinto y acredita reapertura real cuando la misión incluya entrega terminada. Los resultados técnico, artístico y de persistencia son independientes; pueden comprobarse con `validacion-secuencia` si está disponible o mediante los mismos servicios y criterios documentados. No afirmes conformidad global si alguna dimensión falla o carece de evidencia.
+
+Entrega `.trazo` editable y nota compacta de intención, decisiones y limitaciones, con referencia al original conservado. [Contrato de intercambio](references/contrato.md) para consumidores estructurados. No genera GIF/MP4 ni modifica grosor, color, máscara, lienzo o capas. Conserva la geometría: únicamente cambia el texto `d` para una inversión explícita acreditada como se describe arriba. Conserva evidencias según la política del proyecto y declara el estado Git cuando corresponda.

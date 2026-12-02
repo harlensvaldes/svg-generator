@@ -1,0 +1,38 @@
+{
+  "name": "organizador-trazos",
+  "version": "1.0.0-rc.1",
+  "skills": [
+    {
+      "name": "inspeccion-trazos",
+      "version": "0.1.0-rc.1",
+      "individualArchiveSha256": "d22b27921ccbf9c9a93654b55779a95100889f8ae8a26ce7da3007d199a62371",
+      "payloadFiles": 14,
+      "installedPayloadMatches": true
+    },
+    {
+      "name": "organizador-estudio",
+      "version": "2.0.0-rc.1",
+      "individualArchiveSha256": "cae7150fe0a0bd3cdae4667e7857b8f086a464a2d3dae29dae0b86da1f763446",
+      "payloadFiles": 17,
+      "installedPayloadMatches": true
+    },
+    {
+      "name": "validacion-secuencia",
+      "version": "0.1.0-rc.1",
+      "individualArchiveSha256": "8274791aa98fb08b23edcc4fb01e630aa4f394ba2dbe147edbb367e22af46acd",
+      "payloadFiles": 14,
+      "installedPayloadMatches": true
+    }
+  ],
+  "sharedDependency": {
+    "name": "trazos-deterministas",
+    "version": "0.1.0-rc.3",
+    "contract": 1,
+    "packageSha256": "39627d0400dc4d82ae42daf7db7926a77e075ab06ce371b2af30de49dc80ab15",
+    "editorDocumentSha256Lf": "54db3247240286926e49d26750517090c37a56610431c9267fcdb2af59d8a355",
+    "bundled": false,
+    "installation": "One external shared distribution; see INSTALLATION.md"
+  },
+  "modelSelection": "Inherited from native session; no fixed provider/model in portable core or adapter",
+  "compatibility": "Documentary and native initialization scope only; report lists actual surfaces tested"
+}

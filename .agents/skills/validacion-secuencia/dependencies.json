@@ -1,0 +1,22 @@
+{
+  "skill": "validacion-secuencia",
+  "version": "0.1.0-rc.1",
+  "mandatory": {
+    "trazos-deterministas": {
+      "version": "0.1.0-rc.3",
+      "contract": 1,
+      "documentVersion": 2,
+      "packageSha256": "39627d0400dc4d82ae42daf7db7926a77e075ab06ce371b2af30de49dc80ab15",
+      "editorDocumentSha256Lf": "54db3247240286926e49d26750517090c37a56610431c9267fcdb2af59d8a355",
+      "repositoryLocation": "studio/herramientas/trazos-deterministas",
+      "bundled": false
+    }
+  },
+  "runtime": {
+    "offline": "Node.js20+ for CLI; current browser for independent viewer",
+    "interactive": "Local compatible TrazoStudio and existing browser interaction tool; capability required for organization, playback and real reopen"
+  },
+  "otherSkillsRequired": [],
+  "providerSpecificDependencies": [],
+  "toolsDocumentationSha256": "5e31ee788629275202f01d9432bdff24ba611edffec521335cd9842a054f35e1"
+}

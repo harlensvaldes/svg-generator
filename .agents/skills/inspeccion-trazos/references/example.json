@@ -1,0 +1,26 @@
+{
+  "kind": "inspeccion-trazos",
+  "schema": 1,
+  "skillVersion": "0.1.0-rc.1",
+  "limitations": [
+    "Ejemplo contractual sobre fixture; no interpretación artística ni uso de Studio."
+  ],
+  "document": {
+    "fingerprint": "3d7939aacc846c90bca004d4fe09fa9bb5f59f59407debe25fad0870ec2f2178",
+    "source": "offline-documento",
+    "artifact": "original.trazo"
+  },
+  "visualStatus": "INDETERMINADO",
+  "observations": [
+    {
+      "ids": [
+        "s-cubic"
+      ],
+      "claim": "Recorrido disponible en el inventario; sujeto visual no evaluado.",
+      "basis": "exacta",
+      "certainty": "observado",
+      "evidence": "inventory-fixture.json"
+    }
+  ],
+  "mixedPaths": []
+}
