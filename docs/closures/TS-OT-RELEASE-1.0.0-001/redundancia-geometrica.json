@@ -1,0 +1,75 @@
+{
+  "task": "TS-OT-RELEASE-1.0.0-001",
+  "status": "CONFIRMED",
+  "sources": [
+    {
+      "path": "output/conejo-cocinero.trazo",
+      "sha256": "9df232a79909291e0dd19277b633d48b98f154047bacabadf44e4f31347f8606",
+      "jsonPointer": "/editor/document/strokes",
+      "strokes": [
+        {
+          "id": "stroke-0334",
+          "d": "M 604.5 475.5 C 604.833 476.167 605.167 476.833 605.5 477.5",
+          "width": 1,
+          "color": "#000000"
+        },
+        {
+          "id": "stroke-0335",
+          "d": "M 605.5 477.5 C 605.167 476.833 604.833 476.167 604.5 475.5",
+          "width": 1.031,
+          "color": "#000000"
+        }
+      ]
+    },
+    {
+      "path": "artifacts/evidence/TS-OT-PROFESSIONAL-FINAL-VALIDATION-001/caso2/original.trazo",
+      "sha256": "9df232a79909291e0dd19277b633d48b98f154047bacabadf44e4f31347f8606",
+      "jsonPointer": "/editor/document/strokes",
+      "strokes": [
+        {
+          "id": "stroke-0334",
+          "d": "M 604.5 475.5 C 604.833 476.167 605.167 476.833 605.5 477.5",
+          "width": 1,
+          "color": "#000000"
+        },
+        {
+          "id": "stroke-0335",
+          "d": "M 605.5 477.5 C 605.167 476.833 604.833 476.167 604.5 475.5",
+          "width": 1.031,
+          "color": "#000000"
+        }
+      ]
+    },
+    {
+      "path": "artifacts/evidence/TS-OT-PROFESSIONAL-FINAL-VALIDATION-001/caso2/D0.trazo",
+      "sha256": "1635c6a1e90b57f2a3790dd1898750be8c7e6c9eb36cc5fd5649a2bd0f347c34",
+      "jsonPointer": "/editor/document/strokes",
+      "strokes": [
+        {
+          "id": "stroke-0334",
+          "d": "M 604.5 475.5 C 604.833 476.167 605.167 476.833 605.5 477.5",
+          "width": 1,
+          "color": "#000000"
+        },
+        {
+          "id": "stroke-0335",
+          "d": "M 605.5 477.5 C 605.167 476.833 604.833 476.167 604.5 475.5",
+          "width": 1.031,
+          "color": "#000000"
+        }
+      ]
+    }
+  ],
+  "existingToolComparison": {
+    "reverseFirst": "M 605.5 477.5 C 605.167 476.833 604.833 476.167 604.5 475.5",
+    "reverseSecond": "M 604.5 475.5 C 604.833 476.167 605.167 476.833 605.5 477.5",
+    "firstEqualsReverseSecond": true,
+    "secondEqualsReverseFirst": true
+  },
+  "tool": "EditorDocument.reversePath, existing pinned implementation",
+  "editorDocumentSha256Lf": "fb490ce214052d3dc700c4dd114da8ece72e808f96c229904565697beccff59d",
+  "correctionToMandateTranscription": "stroke-0335 second control point is 604.833 476.167, not 604.833 475.167",
+  "scope": "Coincident centerline geometry in opposite directions, unequal widths; not identical painted area, no exhaustive redundancy audit",
+  "mutations": 0,
+  "futureAudit": "Record source redundancies separately from D0/Df integrity; no removal, merge or splitting authorized"
+}

@@ -1,0 +1,13 @@
+# TS-OT-STRUCTURED-OPERATIONS-001 · seguimiento
+
+Mandato principal y addendum semántico del Owner incorporados. Estado: implementación y comprobaciones completadas; pendiente evaluación, sin commit ni push.
+
+1. Precondición: árbol rastreado inicial limpio en main, HEAD 3aef75b. Archivos locales no rastreados en output conservados. No había cambios concurrentes rastreados; no aparece un cierre de TS-PROJECT-FLATCOLOR-PERSISTENCE-001. La evidencia anterior registra FAIL de flatColor; se mantiene la reserva y se separa documento/proyecto.
+2. Descubrimiento: codebase-memory-mcp/list_projects no respondió y se interrumpió la espera. Se usó lectura directa como alternativa. Revisados EditorDocument, fachada, historial, workspace e inspector oficial y política de artefactos.
+3. Diseño: núcleo sin DOM + adaptador de la fachada viva; una única nueva función de EditorDocument, permute. Lote sobre copia, validación íntegra, control de sesión/revisión/huella, commit único, actualización posterior observable.
+4. Implementación: consulta, selección separada, operaciones semánticas del addendum, aliases tipados, simulación, recibos e idempotencia de sesión. Lock y versión candidata rc.4 actualizados juntos.
+5. Pruebas: unitarias e integración real en Edge headless, con la dependencia Playwright Node ya instalada; sin instalar paquetes. Copias de A/C del paquete publicado del piloto; fixture original del maniquí solo leído. Permutación, reproducción exacta de C, lotes semánticos, undo/redo, guardado/reapertura y fallo de render posterior al commit comprobados.
+6. Reserva confirmada: documento guardado/reabierto idéntico; proyecto completo FAIL únicamente por registros adicionales de flatColor. Se conservan los FAIL. Serpiente 349 no disponible en este checkout.
+7. Entrega: contrato, ejemplo ejecutable, fuentes candidatas, informe, pruebas, versiones, inventario y ZIP SHA-256 conservados bajo la política de artefactos. No se cambian skills, extracción, exportador ni color.
+
+Incidencias de verificación conservadas: primer intento de reproducción no igualaba el orden literal de miembros de grupos de C; el helper de prueba añadió setGroupMembers explícito, sin cambiar el contrato de creación de la UI. Segundo intento no desplegaba Archivo antes de Guardar; corregido el harness de navegador. La ejecución final completa pasa. Un script temporal de preparación se lanzó varias veces al no advertirse sus sesiones activas; dos archivos candidatos quedaron temporalmente vacíos y se recuperaron desde HEAD limpio antes de reaplicar su cambio de versión. Las comprobaciones posteriores de paquete y pruebas usan las fuentes recuperadas; los originales protegidos se verifican por SHA-256.

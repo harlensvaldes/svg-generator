@@ -1,0 +1,114 @@
+{
+  "status": "PASS_WITH_STATED_SCOPE_LIMITS",
+  "localChecks": {
+    "skillAndSchema": 15,
+    "runtimeFixture": 12,
+    "runtimeOperationTypes": 20,
+    "runtimeFixtureOperations": 24,
+    "installedFiles": 53,
+    "portableFiles": 53,
+    "crcArchives": 4,
+    "manifestEntries": 101,
+    "shaEntries": 105,
+    "protectedFiles": 9358,
+    "protectedChanged": []
+  },
+  "native": {
+    "status": "PASS",
+    "scope": "native selection and compact initialization/comprehension only",
+    "freshNativeSession": {
+      "cliVersion": "codex-cli 0.162.0-alpha.17.2",
+      "exitCode": 0,
+      "sandbox": "read-only",
+      "ephemeral": true,
+      "model": "inherited; no override",
+      "genericFallbackAllowed": false
+    },
+    "nativeSelection": {
+      "requestedRole": "organizador-trazos",
+      "accepted": true,
+      "genericFallbackUsed": false
+    },
+    "receivedBeforeDisk": "Specialist testimony: core 1.0.0-rc.2; exact skill versions rc.2 and dependencies rc.2/rc.4. Not independent injected-prompt telemetry.",
+    "installation": "External installed/portable verifier PASS, 53 exact files; specialist reports same verifier PASS",
+    "toolsAndReadEvidence": "Specialist testimony for file reads and verifier execution; caller receipt retained; child tool telemetry not exposed in full raw parent stream",
+    "comprehension": {
+      "cases": 8,
+      "execution": "conceptual review only; actual contract examples tested separately",
+      "result": "PASS based on review of answers a-h against existing descriptor and preserved receipts"
+    },
+    "transientEnvironmentError": "Initial CreateProcessWithLogonW failed 267 retained in stderr; specialist later reported successful read-only verification",
+    "authorization": {
+      "initialNetworkBlocked": true,
+      "initialEscalationRejected": true,
+      "ownerExplicitAuthorizationReceived": true,
+      "authorizedScope": "Send test prompt, core/profile, three skills and necessary technical dependency/receipt files to OpenAI service; read-only, no user projects"
+    },
+    "rawEventsPrivate": "artifacts/private/TS-OT-PROFESSIONAL-ADAPTATION-001/native-connected/",
+    "rawSha256": {
+      "events.jsonl": "d2e5b69a3de7ce703c55c567d6167a8003a5b7fa4c69c54778cbb1e928c76867",
+      "stderr.txt": "5570fcbbc4962c274e7e8c4496db588e921a105c4195917ae8f596922d98aefb",
+      "caller-receipt.json": "885fd66212badc20609a06a8452d4ad5baca3497872480bacb6611aa5fa136ac",
+      "prompt.txt": "fd2ce4e6764a9c8c7950bcfb935271aa367369a0d29a616e1870ac318dceb71e",
+      "process.json": "87701c78459a456420701c73431bba1f8130776160271e002568a99e141ca7bd"
+    },
+    "limits": [
+      "No internal prompt telemetry",
+      "No artistic assignment, project operation, real reopen or competence demonstration",
+      "No live Studio connection proven by offline descriptor",
+      "No fixed model/provider; inheritance preserved",
+      "Original conversation role registry not claimed refreshed"
+    ]
+  },
+  "scope": "initialization and synthetic contract checks only; no artistic campaign or product changes",
+  "detailedEvidence": [
+    "artifacts/evidence/TS-OT-PROFESSIONAL-ADAPTATION-001/skill-contract-checks.json",
+    "artifacts/evidence/TS-OT-PROFESSIONAL-ADAPTATION-001/contract-runtime-checks.json",
+    "artifacts/evidence/TS-OT-PROFESSIONAL-ADAPTATION-001/installed-verification.json",
+    "artifacts/evidence/TS-OT-PROFESSIONAL-ADAPTATION-001/portable-verification.json",
+    "artifacts/evidence/TS-OT-PROFESSIONAL-ADAPTATION-001/package-verification.json",
+    "artifacts/evidence/TS-OT-PROFESSIONAL-ADAPTATION-001/preservation-preflight.json"
+  ],
+  "nativeComprehensionAssessment": [
+    {
+      "case": "a",
+      "status": "PASS",
+      "basis": "Discovery then exact zone IDs, width and centerline bounds; select with current tokens; view-only effect"
+    },
+    {
+      "case": "b",
+      "status": "PASS",
+      "basis": "Current request, agent/user semantic names and memberships, explicit reverseStrokes, full permute, simulate then identical fresh apply"
+    },
+    {
+      "case": "c",
+      "status": "PASS",
+      "basis": "Human change requires reread and intent reconciliation, new request ID and simulation"
+    },
+    {
+      "case": "d",
+      "status": "PASS",
+      "basis": "Typed local aliases cannot be redeclared; delete/prune retire aliases/literals; reserved IDs do not attach to new entity"
+    },
+    {
+      "case": "e",
+      "status": "PASS",
+      "basis": "Applied visual failure retained; replay/conflict distinguished; reload unknown reconciled without blind retry"
+    },
+    {
+      "case": "f",
+      "status": "PASS",
+      "basis": "Batch D0 differs; chronological snapshots and official intervention journal with real undo/redo; no concatenation or parity guess"
+    },
+    {
+      "case": "g",
+      "status": "PASS",
+      "basis": "Document PASS differs from global/project PASS and real reopen; historical flatColor FAIL preserved with protected records"
+    },
+    {
+      "case": "h",
+      "status": "PASS",
+      "basis": "Real counts separated from replay; no invented metrics or transaction count as art quality"
+    }
+  ]
+}

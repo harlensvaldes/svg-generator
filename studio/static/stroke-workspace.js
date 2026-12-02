@@ -202,7 +202,7 @@
       group.setAttribute('stroke','none');
       doc.zones.forEach(zone=>{if(!zone.path)return;const path=document.createElementNS(ns,'path');path.setAttribute('d',zone.path);path.setAttribute('transform',`scale(${doc.width/doc.zoneGrid.width} ${doc.height/doc.zoneGrid.height})`);path.setAttribute('fill',zoneColor(zone.id));path.setAttribute('fill-opacity','.14');path.setAttribute('fill-rule','evenodd');group.append(path);});o.surface.prepend(group);
     }
-    return {renderControls,renderOverlay,geometry,analyze,reset,cancelLasso:lasso.cancel,isLassoActive:lasso.isActive};
+    return {renderControls,renderOverlay,geometry,analyze,reset,cancelLasso:lasso.cancel,isLassoActive:lasso.isActive,isBusy:()=>busy};
   }
   root.StrokeWorkspace={attach};
 })(globalThis);

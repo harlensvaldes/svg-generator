@@ -14,8 +14,8 @@ function populated() {
   return doc;
 }
 
-test('the rc.3 pinned dependency exposes pure pruning without changing the validator contract', () => {
-  assert.equal(kit.tool.version, '0.1.0-rc.3');
+test('the rc.4 pinned dependency preserves pure pruning without changing the validator contract', () => {
+  assert.equal(kit.tool.version, '0.1.0-rc.4');
   assert.equal(kit.tool.contract, 1);
   assert.equal(kit.editorDocument.matches, true);
   assert.equal(typeof E.pruneEmpty, 'function');

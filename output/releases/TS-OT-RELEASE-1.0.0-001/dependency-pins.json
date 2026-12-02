@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "dependencies": [
+    {
+      "name": "trazos-deterministas",
+      "version": "0.1.0-rc.4",
+      "contract": 1,
+      "archive": "artifacts/generated/TS-OT-STRUCTURED-OPERATIONS-001/packages/trazos-deterministas-0.1.0-rc.4.zip",
+      "sha256": "2d297c0ce0aac1a5ff0b332e30506e2742b56e70c56bbd210062c009b49092a2",
+      "crc": "PASS",
+      "bundled": false,
+      "promoted": false
+    },
+    {
+      "name": "studio-organization",
+      "version": "0.1.0-rc.2",
+      "contract": 1,
+      "archive": "artifacts/generated/TS-OT-STRUCTURED-OPERATIONS-HARDENING-001/packages/studio-organization-0.1.0-rc.2.zip",
+      "sha256": "1e5bf3cb8a46ef24e85a8664aa85be3888d1baa7c7b9705fc1da8f79acc5882d",
+      "crc": "PASS",
+      "bundled": false,
+      "promoted": false
+    }
+  ],
+  "sharedSourcesManifest": "installed-payload.json",
+  "sourcesBaseline": "accepted TS-OT-PROFESSIONAL-ADAPTATION-001 manifest, unchanged",
+  "editorDocumentSha256Lf": "fb490ce214052d3dc700c4dd114da8ece72e808f96c229904565697beccff59d"
+}

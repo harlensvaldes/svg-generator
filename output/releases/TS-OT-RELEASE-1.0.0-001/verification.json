@@ -1,0 +1,210 @@
+{
+  "task": "TS-OT-RELEASE-1.0.0-001",
+  "status": "PASS release checks",
+  "packages": {
+    "status": "PASS",
+    "packages": [
+      {
+        "name": "inspeccion-trazos",
+        "version": "0.1.0",
+        "crc": "PASS",
+        "files": 15,
+        "manifestEntries": 13,
+        "shaEntries": 14,
+        "inventoryEntries": 12,
+        "archiveSha256": "bc5f47c8dc97125e3c191d194c9a70b0ecb4e09c2dc5d65e70a57b24ecf5991e"
+      },
+      {
+        "name": "organizador-estudio",
+        "version": "2.0.0",
+        "crc": "PASS",
+        "files": 19,
+        "manifestEntries": 17,
+        "shaEntries": 18,
+        "inventoryEntries": 16,
+        "archiveSha256": "adad829cff7edc5c4e351a93090c05f26da8271de662f4efb8f7073036750734"
+      },
+      {
+        "name": "validacion-secuencia",
+        "version": "0.1.0",
+        "crc": "PASS",
+        "files": 15,
+        "manifestEntries": 13,
+        "shaEntries": 14,
+        "inventoryEntries": 12,
+        "archiveSha256": "0a0a88acfb2d45bb570f9e0a124f5ec7b6b5dce91bf0134974214c507ab85a19"
+      },
+      {
+        "name": "organizador-trazos",
+        "version": "1.0.0",
+        "crc": "PASS",
+        "files": 68,
+        "manifestEntries": 66,
+        "shaEntries": 67,
+        "inventoryEntries": 65,
+        "archiveSha256": "d293ed006cad49a0ff09186920b51d11645876e2e35d77902a1faa6e3b0dd807"
+      }
+    ],
+    "exactSkillReuse": "PASS; three full independent payloads reused byte-for-byte",
+    "installedPayloadEntries": 57,
+    "privateMachinePaths": "none matched in portable textual payloads; local evidence reviewed separately",
+    "nativeRecognition": "separate proof required"
+  },
+  "installation": {
+    "repository": "PASS",
+    "extractedArchive": "PASS",
+    "filesEach": 57,
+    "individualSkills": {
+      "status": "PASS",
+      "skills": [
+        {
+          "skill": "inspeccion-trazos",
+          "independentArchiveExtracted": true,
+          "exactInstalledFiles": 15
+        },
+        {
+          "skill": "organizador-estudio",
+          "independentArchiveExtracted": true,
+          "exactInstalledFiles": 19
+        },
+        {
+          "skill": "validacion-secuencia",
+          "independentArchiveExtracted": true,
+          "exactInstalledFiles": 15
+        }
+      ]
+    }
+  },
+  "contracts": {
+    "status": "PASS",
+    "skills": [
+      {
+        "skill": "inspeccion-trazos",
+        "version": "0.1.0",
+        "frontmatter": "PASS",
+        "dependencies": "PASS",
+        "schemaExample": "PASS",
+        "negativeControls": [
+          "candidate identity rejected"
+        ],
+        "localLinks": 15
+      },
+      {
+        "skill": "organizador-estudio",
+        "version": "2.0.0",
+        "frontmatter": "PASS",
+        "dependencies": "PASS",
+        "schemaExample": "PASS",
+        "negativeControls": [
+          "candidate identity rejected"
+        ],
+        "localLinks": 22
+      },
+      {
+        "skill": "validacion-secuencia",
+        "version": "0.1.0",
+        "frontmatter": "PASS",
+        "dependencies": "PASS",
+        "schemaExample": "PASS",
+        "negativeControls": [
+          "candidate identity rejected",
+          "read-only file does not certify reopen",
+          "PASS requires integrity report"
+        ],
+        "localLinks": 17
+      }
+    ],
+    "agentVersion": "1.0.0",
+    "embeddedCore": "exact",
+    "model": "inherited",
+    "scope": "release identity/schema checks; no artistic or live project operations"
+  },
+  "operationalPreservation": {
+    "status": "PASS",
+    "checks": [
+      {
+        "component": "inspeccion-trazos",
+        "operationalSections": "byte-equivalent UTF-8 text after status paragraph",
+        "referenceContracts": "identical except skillVersion constant/example",
+        "otherReferences": "byte-identical"
+      },
+      {
+        "component": "organizador-estudio",
+        "operationalSections": "byte-equivalent UTF-8 text after status paragraph",
+        "referenceContracts": "identical except skillVersion constant/example",
+        "otherReferences": "byte-identical"
+      },
+      {
+        "component": "validacion-secuencia",
+        "operationalSections": "byte-equivalent UTF-8 text after status paragraph",
+        "referenceContracts": "identical except skillVersion constant/example",
+        "otherReferences": "byte-identical"
+      },
+      {
+        "component": "organizador-trazos",
+        "autonomyOperationsDelivery": "byte-identical",
+        "coreEmbedding": "exact",
+        "installVerifier": "byte-identical",
+        "sharedSourcePins": "identical to accepted rc.2 installation manifest"
+      }
+    ]
+  },
+  "dependencies": {
+    "status": "PASS",
+    "dependencies": [
+      {
+        "name": "trazos-deterministas",
+        "version": "0.1.0-rc.4",
+        "contract": 1,
+        "archive": "artifacts/generated/TS-OT-STRUCTURED-OPERATIONS-001/packages/trazos-deterministas-0.1.0-rc.4.zip",
+        "sha256": "2d297c0ce0aac1a5ff0b332e30506e2742b56e70c56bbd210062c009b49092a2",
+        "crc": "PASS",
+        "bundled": false,
+        "promoted": false
+      },
+      {
+        "name": "studio-organization",
+        "version": "0.1.0-rc.2",
+        "contract": 1,
+        "archive": "artifacts/generated/TS-OT-STRUCTURED-OPERATIONS-HARDENING-001/packages/studio-organization-0.1.0-rc.2.zip",
+        "sha256": "1e5bf3cb8a46ef24e85a8664aa85be3888d1baa7c7b9705fc1da8f79acc5882d",
+        "crc": "PASS",
+        "bundled": false,
+        "promoted": false
+      }
+    ],
+    "sharedSourcesManifest": "installed-payload.json",
+    "sourcesBaseline": "accepted TS-OT-PROFESSIONAL-ADAPTATION-001 manifest, unchanged",
+    "editorDocumentSha256Lf": "fb490ce214052d3dc700c4dd114da8ece72e808f96c229904565697beccff59d"
+  },
+  "nativeRecognition": {
+    "status": "PASS",
+    "selector": "organizador-trazos",
+    "mechanism": "collaboration.spawn_agent native role",
+    "forkTurns": "none",
+    "accepted": true,
+    "genericFallback": false,
+    "newSession": true,
+    "requestedVersionNotSuppliedInBrief": true,
+    "preReadIdentity": "attributed specialist testimony, separated from subsequent disk checks",
+    "specialistResponse": "native-response.md",
+    "nativeConfiguration": "repository .codex registration, preserved config; stable profile installed",
+    "model": "inherited; no model override, effective model unverified",
+    "scope": "native selection and initialization in this Codex Windows environment only; no art or live Studio operation",
+    "callerObservation": "native selector returned a new specialty session and specialist completed; no internal prompt telemetry",
+    "artisticCasesExecuted": 0
+  },
+  "conservation": {
+    "status": "PASS",
+    "filesChecked": 10174,
+    "changed": [],
+    "missing": [],
+    "checkedUtc": "2026-12-02T20:51:25.623436+00:00",
+    "scope": "exact paths in protected-before.json; caches and active browser profiles excluded"
+  },
+  "dibujanteFilesUnchanged": 54,
+  "headAndIndex": "unchanged; no commit/tag/push",
+  "productTests": "not repeated: no product implementation changes",
+  "newArtisticCases": 0,
+  "timestampUtc": "2026-12-02T20:54:42.038252+00:00"
+}

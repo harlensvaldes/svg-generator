@@ -2,12 +2,12 @@
 name: validacion-secuencia
 description: Use when a TrazoStudio sequence needs separate assessment of D0/Df integrity, progressive artistic construction and actual project save/reopen persistence. Not for sketch validation, silent repair or audiovisual export certification.
 metadata:
-  version: "0.1.0-rc.1"
+  version: "0.1.0"
 ---
 
 # Validación profesional de secuencia
 
-Candidata para evaluación. Revisa tres dimensiones independientes: integridad técnica, calidad artística y persistencia. No edita ni repara silenciosamente un trabajo para aprobarlo. Las comprobaciones documentales iniciales no demuestran competencia artística del futuro agente.
+Versión estable; validación obligatoria por encargo. Revisa tres dimensiones independientes: integridad técnica, calidad artística y persistencia. No edita ni repara silenciosamente un trabajo para aprobarlo. La identidad estable no certifica competencia universal.
 
 ## Alcance y referencias
 
@@ -19,11 +19,11 @@ Verifica [instalación](INSTALLATION.md), [herramientas reales](references/herra
 
 Usa **trazos-deterministas** para comparar D0/Df. No dupliques sus algoritmos ni calcules otra equivalencia geométrica por bbox, longitud o muestras. Verifica dependencia fijada y vigencia; conserva el informe completo y sus reglas, con `verdict` global y `documentVerdict` limitado al documento. Una captura viva o un documento aislado no acreditan contexto completo del proyecto guardado.
 
-Comprueba en el resultado identidad/cardinalidad, conjunto de IDs únicos, geometría literal por ID, apariencia, inversiones registradas, lienzo, permutación completa de secuencia y manualOrder cuando exista, referencias válidas, pasadas/fijaciones, campos protegidos y ausencia de orden pendiente. No basta que coincidan cantidades ni que el SVG final parezca igual. Los grupos solapados son válidos; no elimines pertenencias para hacerlos disjuntos.
+Lee recibos y peticiones reales según [evidencia](references/evidencia.md): identidad/contentHash, huellas, IDs afectados, inversiones, integridad y estado real del historial. Distingue rejected, no_change, applied, applied_visualization_failed e indeterminate; un fallo visual después del commit no autoriza repetir. Reconcilia peticiones repetidas/recargadas sin inferir que unknown significa no aplicado. Comprueba en el resultado identidad/cardinalidad, conjunto de IDs únicos, geometría literal por ID, apariencia, inversiones registradas, lienzo, permutación completa de secuencia y manualOrder cuando exista, referencias válidas, pasadas/fijaciones, campos protegidos y ausencia de orden pendiente. No basta que coincidan cantidades ni que el SVG final parezca igual. Los grupos solapados son válidos; no elimines pertenencias para hacerlos disjuntos.
 
 Una inversión debe coincidir exactamente con `reversePath` de la dependencia fijada y con su registro reproducido sobre D0. Undo/redo recuperan el estado correspondiente, no equivalen a invertir de nuevo ni a contar paridad. Si falta registro, no lo inventes retrospectivamente: reporta lo que indique el módulo. No modifiques IDs, geometría o apariencia para resolver un FAIL, ni uses `restore` para instalar una copia reparada.
 
-Conserva la reserva histórica de **flatColor**: original antiguo → primer guardado actual puede dar FAIL de contexto al añadirse esa sección. Mantén ese resultado, ambas referencias y su alcance. Una comparación adicional primer guardado → organizado puede pasar, pero no borra el FAIL anterior. No borres campos, normalices el proyecto, cambies la baseline sin declararlo ni llames migración a cualquier cambio protegido. Fuente, capas, máscara, opciones y atributos gráficos inesperadamente alterados son hallazgos que requieren explicación; la reserva no los autoriza.
+Los FAIL históricos de flatColor se conservan con sus originales y referencias. La corrección actual TS-PROJECT-FLATCOLOR-PERSISTENCE-001 evita crear revisiones cromáticas injustificadas durante restauración; no elimina registros legítimos ni convierte un FAIL previo en PASS. En esta intervención comparar proyectos completos antes/después y al reabrir, incluido flatColor y sus referencias históricas. No aceptar una nueva diferencia protegida como migración, ignorarla, borrar campos, normalizar o cambiar la baseline silenciosamente. Un PASS documental no acredita contexto global.
 
 ## B. Calidad artística
 

@@ -1,0 +1,197 @@
+{
+  "unitTests": [
+    "# tests 334",
+    "# pass 333",
+    "# fail 0",
+    "# skipped 1"
+  ],
+  "studio": {
+    "status": "PASS",
+    "results": [
+      {
+        "case": "goat-permutation",
+        "strokes": 166,
+        "status": "applied",
+        "executionMsObserved": 124.46640000000025,
+        "measurement": "one browser evaluate round trip including validation, commit and synchronous render",
+        "callsToApply": 1,
+        "operations": 1,
+        "historyEntries": 1,
+        "previousMainOrderingUiMoves": 98,
+        "simulationUnchanged": true,
+        "undo": true,
+        "redo": true,
+        "idempotency": true,
+        "noChange": true
+      },
+      {
+        "case": "goat-full",
+        "strokes": 166,
+        "status": "applied",
+        "callsToApply": 1,
+        "operations": 21,
+        "historyEntries": 1,
+        "executionMsObserved": 285.4258000000009,
+        "equalsRecordedC": true,
+        "inversions": [
+          "stroke-0102",
+          "stroke-0052"
+        ],
+        "undo": true,
+        "redo": true,
+        "invalidBatchAtomic": true,
+        "staleRejected": true,
+        "selectionReadOnly": true,
+        "documentReopen": "PASS",
+        "projectReopen": "PASS",
+        "projectAtoFinal": "PASS"
+      },
+      {
+        "case": "maniqui-semantic",
+        "strokes": 138,
+        "status": "applied",
+        "operations": 14,
+        "historyEntries": 1,
+        "integrity": "PASS",
+        "undo": true,
+        "redo": true,
+        "postCommitFailure": "applied_visualization_failed"
+      }
+    ],
+    "identityRegressions": [
+      {
+        "kind": "Group",
+        "removal": "delete",
+        "reference": "alias",
+        "status": "rejected",
+        "documentAndHistoryUnchanged": true
+      },
+      {
+        "kind": "Group",
+        "removal": "delete",
+        "reference": "literal",
+        "status": "rejected",
+        "documentAndHistoryUnchanged": true
+      },
+      {
+        "kind": "Group",
+        "removal": "prune",
+        "reference": "alias",
+        "status": "rejected",
+        "documentAndHistoryUnchanged": true
+      },
+      {
+        "kind": "Group",
+        "removal": "prune",
+        "reference": "literal",
+        "status": "rejected",
+        "documentAndHistoryUnchanged": true
+      },
+      {
+        "kind": "Zone",
+        "removal": "delete",
+        "reference": "alias",
+        "status": "rejected",
+        "documentAndHistoryUnchanged": true
+      },
+      {
+        "kind": "Zone",
+        "removal": "delete",
+        "reference": "literal",
+        "status": "rejected",
+        "documentAndHistoryUnchanged": true
+      },
+      {
+        "kind": "Zone",
+        "removal": "prune",
+        "reference": "alias",
+        "status": "rejected",
+        "documentAndHistoryUnchanged": true
+      },
+      {
+        "kind": "Zone",
+        "removal": "prune",
+        "reference": "literal",
+        "status": "rejected",
+        "documentAndHistoryUnchanged": true
+      }
+    ],
+    "pageErrors": [],
+    "unavailableCase": "Serpiente 349: no project fixture available in this checkout"
+  },
+  "flatColor": {
+    "task": "TS-PROJECT-FLATCOLOR-PERSISTENCE-001",
+    "status": "PASS",
+    "results": [
+      {
+        "reference": "A",
+        "cycle": 1,
+        "recordsBefore": 3,
+        "recordsAfter": 3,
+        "allRecordsLiteral": true,
+        "colorStateLiteral": true,
+        "documentExact": true,
+        "undo": true,
+        "redo": true,
+        "globalIntegrity": "PASS"
+      },
+      {
+        "reference": "A",
+        "cycle": 2,
+        "recordsBefore": 3,
+        "recordsAfter": 3,
+        "allRecordsLiteral": true,
+        "colorStateLiteral": true,
+        "documentExact": true,
+        "undo": true,
+        "redo": true,
+        "globalIntegrity": "PASS"
+      },
+      {
+        "reference": "C",
+        "cycle": 1,
+        "recordsBefore": 5,
+        "recordsAfter": 5,
+        "allRecordsLiteral": true,
+        "colorStateLiteral": true,
+        "documentExact": true,
+        "undo": true,
+        "redo": true,
+        "globalIntegrity": "PASS"
+      },
+      {
+        "reference": "C",
+        "cycle": 2,
+        "recordsBefore": 5,
+        "recordsAfter": 5,
+        "allRecordsLiteral": true,
+        "colorStateLiteral": true,
+        "documentExact": true,
+        "undo": true,
+        "redo": true,
+        "globalIntegrity": "PASS"
+      }
+    ],
+    "legacyWithoutEditor": {
+      "strokes": 166,
+      "colorUnchanged": true,
+      "status": "PASS"
+    },
+    "historicalVersion": {
+      "status": "PASS",
+      "versions": 1,
+      "olderSnapshot": "snapshot-349dfbc6-fd4b-44a9-858d-0026f0ce9fff-4",
+      "records": 5,
+      "versionsAndColorLiteral": true
+    },
+    "pageErrors": []
+  },
+  "preservation": {
+    "files": 9176,
+    "status": "PASS"
+  },
+  "diffCheck": "PASS",
+  "index": "empty",
+  "commits": [],
+  "push": false
+}

@@ -1,4 +1,10 @@
-# trazos-deterministas 0.1.0-rc.3
+# trazos-deterministas 0.1.0-rc.4
+
+Candidata de TS-OT-STRUCTURED-OPERATIONS-001: el lock incorpora la función pura
+`EditorDocument.permute`. La gramática, la inversión y el validador mantienen
+contrato 1. La interfaz de organización del Studio se documenta en
+`docs/organization-api.md` del repositorio; no es un servidor ni parte de esta CLI.
+Los paquetes publicados rc.1–rc.3 permanecen inmutables.
 
 Herramientas deterministas de solo lectura para documentos de trazos de TrazoStudio: **inspector**, **validador de integridad** y **visor auxiliar**. Versión candidata, pendiente de evaluación del arquitecto y del Owner.
 

@@ -1,4 +1,8 @@
-# Contrato de trazos-deterministas 0.1.0-rc.3
+# Contrato de trazos-deterministas 0.1.0-rc.4
+
+Revisión candidata compatible con el contrato 1. Se actualiza el lock de
+EditorDocument porque añade `permute` para la organización local del Studio.
+No se modifica ninguna regla del comparador, gramática ni algoritmo de inversión.
 
 Contrato estructurado, versión `1`. Cada salida lleva `tool: {name, version, contract}`. Los esquemas JSON de [schemas/](schemas/) describen las cuatro formas con nombre propio.
 

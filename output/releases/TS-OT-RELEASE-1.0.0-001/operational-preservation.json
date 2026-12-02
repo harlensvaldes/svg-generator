@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "component": "inspeccion-trazos",
+      "operationalSections": "byte-equivalent UTF-8 text after status paragraph",
+      "referenceContracts": "identical except skillVersion constant/example",
+      "otherReferences": "byte-identical"
+    },
+    {
+      "component": "organizador-estudio",
+      "operationalSections": "byte-equivalent UTF-8 text after status paragraph",
+      "referenceContracts": "identical except skillVersion constant/example",
+      "otherReferences": "byte-identical"
+    },
+    {
+      "component": "validacion-secuencia",
+      "operationalSections": "byte-equivalent UTF-8 text after status paragraph",
+      "referenceContracts": "identical except skillVersion constant/example",
+      "otherReferences": "byte-identical"
+    },
+    {
+      "component": "organizador-trazos",
+      "autonomyOperationsDelivery": "byte-identical",
+      "coreEmbedding": "exact",
+      "installVerifier": "byte-identical",
+      "sharedSourcePins": "identical to accepted rc.2 installation manifest"
+    }
+  ]
+}

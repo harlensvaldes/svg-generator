@@ -16,7 +16,7 @@ from pathlib import Path
 MODULE = Path(__file__).resolve().parents[1]
 REPOSITORY = MODULE.parents[2]
 ROOT_NAME = "trazos-deterministas"
-RELEASE = "TS-OT-STUDIO-INTEGRATION-001"
+RELEASE = "TS-OT-STRUCTURED-OPERATIONS-001"
 EXCLUDED_DIRS = {"vendor", "dist", "node_modules", "__pycache__"}
 EXCLUDED_FILES = {".gitattributes", "MANIFEST.json", "INVENTORY.txt", "SHA256SUMS.txt"}
 TIMESTAMP = (2026, 12, 2, 0, 0, 0)

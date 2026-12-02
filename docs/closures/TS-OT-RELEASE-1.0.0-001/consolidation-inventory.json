@@ -1,0 +1,3666 @@
+{
+  "task": "TS-OT-RELEASE-1.0.0-001",
+  "head": "3aef75b0dfd11fd93362faa551c0024df70a5ee1",
+  "status": "dirty, explicitly inventoried",
+  "counts": {
+    "release-current": 72,
+    "accepted-operation-correlated": 42,
+    "local-generated-or-unrelated": 98,
+    "historical-closure": 15
+  },
+  "entries": [
+    {
+      "path": ".agents/skills/inspeccion-trazos/INSTALLATION.md",
+      "gitStatus": " M",
+      "bytes": 2334,
+      "sha256": "561fb1d94ad4309cd2ccd630f3a1b3ede34fd04be72456becc55777d29b8633e",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".agents/skills/inspeccion-trazos/INVENTORY.txt",
+      "gitStatus": " M",
+      "bytes": 359,
+      "sha256": "abe6189be2e58acd32111759c5f47f0ced9decba906efec7e2f72c85ed710ed2",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".agents/skills/inspeccion-trazos/MANIFEST.json",
+      "gitStatus": " M",
+      "bytes": 2148,
+      "sha256": "47d3dc6f4d1f29e535e9a4c4c04189dd37721b5f0d7c726bfadad45bd0005c59",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".agents/skills/inspeccion-trazos/README.md",
+      "gitStatus": " M",
+      "bytes": 691,
+      "sha256": "0d144a9b81ce1ae63d7d3da0bee37e80f1f989af8312156bc0921163ebf2cfd0",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".agents/skills/inspeccion-trazos/SHA256SUMS.txt",
+      "gitStatus": " M",
+      "bytes": 1179,
+      "sha256": "8597e6e073a0056e4abd90609e324fec43a107e33d478f6bd2696cad692aa9ab",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".agents/skills/inspeccion-trazos/SKILL.md",
+      "gitStatus": " M",
+      "bytes": 5745,
+      "sha256": "ceba01108e22191c7c9da826b06735f69d47ca0b6a9265ba63e8f39b9c38cfa0",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".agents/skills/inspeccion-trazos/dependencies.json",
+      "gitStatus": " M",
+      "bytes": 1248,
+      "sha256": "98cd6379af5bc97de4a2850b01d5781e4e6a291db84f07b432cd0764c334dded",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".agents/skills/inspeccion-trazos/references/contrato.schema.json",
+      "gitStatus": " M",
+      "bytes": 2853,
+      "sha256": "df6638e61a42997460dcb85ff2cd3de2defb3d59c53c9b89e9a7d1bf7b0bbc58",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".agents/skills/inspeccion-trazos/references/example.json",
+      "gitStatus": " M",
+      "bytes": 683,
+      "sha256": "87ed903749245e4f6cca88530c8c0c21ca2414eb24c183b28eee6fd84a12bbb6",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".agents/skills/inspeccion-trazos/references/herramientas.md",
+      "gitStatus": " M",
+      "bytes": 8869,
+      "sha256": "046be4fe635c8c8ca5bbc232781395169aa82a8b23b78256acf8b3085c2e2d9b",
+      "selfReferenceExcluded": false,
+      "category": "accepted-operation-correlated",
+      "decision": "proposed consolidation; review accumulated diff against HEAD before staging",
+      "basis": [
+        "docs/closures/TS-OT-PROFESSIONAL-ADAPTATION-001/modifications.json"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/INSTALLATION.md",
+      "gitStatus": " M",
+      "bytes": 2340,
+      "sha256": "088a0b40ffa2f86d213495b4a26f3821da7e298c0c432aa5ca2ea38501fcbed6",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/INVENTORY.txt",
+      "gitStatus": " M",
+      "bytes": 509,
+      "sha256": "b36e3dd419af922688f314e52052d63f4ddfb0c5d36692abcc92cc76aae4b26c",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/MANIFEST.json",
+      "gitStatus": " M",
+      "bytes": 2791,
+      "sha256": "6369682b82acabe89a8e55ac5f9486df332b7d6a038f7a7520e19ba9a0c40338",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/README.md",
+      "gitStatus": " M",
+      "bytes": 693,
+      "sha256": "2a6f200ce5d282af552a50a13cf85b3e407dbf9a5cfc5e9a930cd30d7c09a008",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/SHA256SUMS.txt",
+      "gitStatus": " M",
+      "bytes": 1549,
+      "sha256": "e167b3ee8c2cdca3096c21075c48fa4ae232a25f4afb721222f6554608077cbb",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/SKILL.md",
+      "gitStatus": " M",
+      "bytes": 8471,
+      "sha256": "e9d322b982c4087400acf7d81086ced2c880e9d60913caf913bad31d2846b007",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/dependencies.json",
+      "gitStatus": " M",
+      "bytes": 1250,
+      "sha256": "7d9756694a68d5267fe2b2e33242a97009f14b46a3420a32fadb1dfb915e5958",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/references/contrato.md",
+      "gitStatus": " M",
+      "bytes": 2032,
+      "sha256": "a39da6f8038205092f057daa456afeeca230f0bb4f5e19b9cebffaac6df36e12",
+      "selfReferenceExcluded": false,
+      "category": "accepted-operation-correlated",
+      "decision": "proposed consolidation; review accumulated diff against HEAD before staging",
+      "basis": [
+        "docs/closures/TS-OT-PROFESSIONAL-ADAPTATION-001/modifications.json"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/references/contrato.schema.json",
+      "gitStatus": " M",
+      "bytes": 3681,
+      "sha256": "d2082a70469c5ec90cd2d9effa67b26c78ed61f886860f23dd5405ac956c30f0",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/references/example.json",
+      "gitStatus": " M",
+      "bytes": 700,
+      "sha256": "ca8cfed8f487ce21e5d0e7dac437c591512d824d908f2edbe76225493dc40f6d",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/references/exportacion.md",
+      "gitStatus": " M",
+      "bytes": 2450,
+      "sha256": "c0559e9814d2a69f0f25ca2a443ff769d4f8065113a8e7f179235d5b9228f2b8",
+      "selfReferenceExcluded": false,
+      "category": "accepted-operation-correlated",
+      "decision": "proposed consolidation; review accumulated diff against HEAD before staging",
+      "basis": [
+        "docs/closures/TS-OT-PROFESSIONAL-ADAPTATION-001/modifications.json"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/references/herramientas.md",
+      "gitStatus": " M",
+      "bytes": 8869,
+      "sha256": "046be4fe635c8c8ca5bbc232781395169aa82a8b23b78256acf8b3085c2e2d9b",
+      "selfReferenceExcluded": false,
+      "category": "accepted-operation-correlated",
+      "decision": "proposed consolidation; review accumulated diff against HEAD before staging",
+      "basis": [
+        "docs/closures/TS-OT-PROFESSIONAL-ADAPTATION-001/modifications.json"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/references/operacion-studio.md",
+      "gitStatus": " M",
+      "bytes": 7895,
+      "sha256": "a37faa3336f2518455b320978dd42c8c2207f35fe438d735ab88b521767cb4f0",
+      "selfReferenceExcluded": false,
+      "category": "accepted-operation-correlated",
+      "decision": "proposed consolidation; review accumulated diff against HEAD before staging",
+      "basis": [
+        "docs/closures/TS-OT-PROFESSIONAL-ADAPTATION-001/modifications.json"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".agents/skills/validacion-secuencia/INSTALLATION.md",
+      "gitStatus": " M",
+      "bytes": 2343,
+      "sha256": "66ad38a92621332bb8e17af427d2055e4d29435381cb22035290b35b6fdab968",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".agents/skills/validacion-secuencia/INVENTORY.txt",
+      "gitStatus": " M",
+      "bytes": 353,
+      "sha256": "7f65bd0a96e35cd9f3b952d18147b242203259927913a62c51610c192bc7dca1",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".agents/skills/validacion-secuencia/MANIFEST.json",
+      "gitStatus": " M",
+      "bytes": 2145,
+      "sha256": "5a6850b3dcb0fcf7fea49122e1db7105bbdce9c3d976613bad0a518d5bf91165",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".agents/skills/validacion-secuencia/README.md",
+      "gitStatus": " M",
+      "bytes": 694,
+      "sha256": "04dab598b806984cbc077a798f999e23c78716cf649cd048ed3404412832d902",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".agents/skills/validacion-secuencia/SHA256SUMS.txt",
+      "gitStatus": " M",
+      "bytes": 1173,
+      "sha256": "8e2e7b812671f7856ea6e3e3dc6c5087d33d5359c68b4050f42a9b2a3f1a7045",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".agents/skills/validacion-secuencia/SKILL.md",
+      "gitStatus": " M",
+      "bytes": 7731,
+      "sha256": "55db19111cf85922bdad9f26c64db781e8f9b6b35b4e7b64d0814d0c3cf7938d",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".agents/skills/validacion-secuencia/dependencies.json",
+      "gitStatus": " M",
+      "bytes": 1251,
+      "sha256": "3274c2d9205017408bdda265a4ae18d78b80877271bbcaa996198c6d272dde85",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".agents/skills/validacion-secuencia/references/contrato.schema.json",
+      "gitStatus": " M",
+      "bytes": 6284,
+      "sha256": "278d7ce9e7058cd92329ba5bd818e67bfdd98fc78005b57434db44f801d604ae",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".agents/skills/validacion-secuencia/references/evidencia.md",
+      "gitStatus": " M",
+      "bytes": 5871,
+      "sha256": "15bb5524ee1b0dce445707d23e571409de876a614b0330c575c84c534fe67ba3",
+      "selfReferenceExcluded": false,
+      "category": "accepted-operation-correlated",
+      "decision": "proposed consolidation; review accumulated diff against HEAD before staging",
+      "basis": [
+        "docs/closures/TS-OT-PROFESSIONAL-ADAPTATION-001/modifications.json"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".agents/skills/validacion-secuencia/references/example.json",
+      "gitStatus": " M",
+      "bytes": 956,
+      "sha256": "8fa137dafd8882aef16ef5f00755ae327b6b5e02d1826b32ac19b23f2bed22d5",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".agents/skills/validacion-secuencia/references/herramientas.md",
+      "gitStatus": " M",
+      "bytes": 8869,
+      "sha256": "046be4fe635c8c8ca5bbc232781395169aa82a8b23b78256acf8b3085c2e2d9b",
+      "selfReferenceExcluded": false,
+      "category": "accepted-operation-correlated",
+      "decision": "proposed consolidation; review accumulated diff against HEAD before staging",
+      "basis": [
+        "docs/closures/TS-OT-PROFESSIONAL-ADAPTATION-001/modifications.json"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".codex/agents/organizador-trazos.toml",
+      "gitStatus": " M",
+      "bytes": 6786,
+      "sha256": "7c5f109f6079805d949474b697271122110a8d301b667c01f4f65dd42701c996",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "agents/organizador-trazos/CHANGE-SCOPE.md",
+      "gitStatus": " M",
+      "bytes": 672,
+      "sha256": "096c989632fc37d1b318c45d40670615e715a504ccec3f6a7ee1150536b7f804",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "agents/organizador-trazos/CORE.md",
+      "gitStatus": " M",
+      "bytes": 6278,
+      "sha256": "bed4de7d2c323b1c0190322481bc55581246f6564bad04920c0383d1735eb14b",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "agents/organizador-trazos/INSTALLATION.md",
+      "gitStatus": " M",
+      "bytes": 3139,
+      "sha256": "db94af02c4caa0d164d3003921e85d6a73e085bb0925d1d799fa33545e980167",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "agents/organizador-trazos/README.md",
+      "gitStatus": " M",
+      "bytes": 769,
+      "sha256": "40862efbf5b2b78eb9ba4e379070491b08d5f1ca5f676b0df988a4495c8eb535",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "agents/organizador-trazos/dependencies.json",
+      "gitStatus": " M",
+      "bytes": 1842,
+      "sha256": "4c4378bab43aafb9d4bb6de7a80074d6e60affeb56d55db699e24091b2dde079",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "agents/organizador-trazos/verify_install.py",
+      "gitStatus": " M",
+      "bytes": 5031,
+      "sha256": "f09e33b25c3bccb054f25006fa70a5cd7e32d6e0a7751966e838f5eee2c0c0a8",
+      "selfReferenceExcluded": false,
+      "category": "accepted-operation-correlated",
+      "decision": "proposed consolidation; review accumulated diff against HEAD before staging",
+      "basis": [
+        "docs/closures/TS-OT-PROFESSIONAL-ADAPTATION-001/modifications.json"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "studio/herramientas/trazos-deterministas/CONTRACT.md",
+      "gitStatus": " M",
+      "bytes": 21365,
+      "sha256": "21f4f2a73286131ba817c93e6abc150dd0fa9d023013ab836e35055f1526e00c",
+      "selfReferenceExcluded": false,
+      "category": "accepted-operation-correlated",
+      "decision": "proposed consolidation; review accumulated diff against HEAD before staging",
+      "basis": [
+        "docs/closures/TS-OT-STRUCTURED-OPERATIONS-001/modifications.json",
+        "accepted dependency source pin (LF)"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "studio/herramientas/trazos-deterministas/INSTALLATION.md",
+      "gitStatus": " M",
+      "bytes": 2929,
+      "sha256": "e6575e1e8cdb7ac9a701724927919eed94735e9cb32079870ba1eb9198b27f55",
+      "selfReferenceExcluded": false,
+      "category": "accepted-operation-correlated",
+      "decision": "proposed consolidation; review accumulated diff against HEAD before staging",
+      "basis": [
+        "docs/closures/TS-OT-STRUCTURED-OPERATIONS-001/modifications.json",
+        "accepted dependency source pin (LF)"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "studio/herramientas/trazos-deterministas/README.md",
+      "gitStatus": " M",
+      "bytes": 11058,
+      "sha256": "7d1610448578c0a2cc698c1133463f0d2d2353f489f3226cede0689afe9794f9",
+      "selfReferenceExcluded": false,
+      "category": "accepted-operation-correlated",
+      "decision": "proposed consolidation; review accumulated diff against HEAD before staging",
+      "basis": [
+        "docs/closures/TS-OT-STRUCTURED-OPERATIONS-001/modifications.json",
+        "accepted dependency source pin (LF)"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "studio/herramientas/trazos-deterministas/editor-document.lock.json",
+      "gitStatus": " M",
+      "bytes": 318,
+      "sha256": "96d7199864e653920d84e5cf533c316bf6a1f04906476bb45d6fee4cc6dc6ce0",
+      "selfReferenceExcluded": false,
+      "category": "accepted-operation-correlated",
+      "decision": "proposed consolidation; review accumulated diff against HEAD before staging",
+      "basis": [
+        "docs/closures/TS-OT-STRUCTURED-OPERATIONS-001/modifications.json",
+        "accepted dependency source pin (LF)"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "studio/herramientas/trazos-deterministas/package.json",
+      "gitStatus": " M",
+      "bytes": 564,
+      "sha256": "71097c25c7405cf26ddd678fc2e36ada1315b9495742468c7ff98898c072181b",
+      "selfReferenceExcluded": false,
+      "category": "accepted-operation-correlated",
+      "decision": "proposed consolidation; review accumulated diff against HEAD before staging",
+      "basis": [
+        "docs/closures/TS-OT-STRUCTURED-OPERATIONS-001/modifications.json",
+        "accepted dependency source pin (LF)"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "studio/herramientas/trazos-deterministas/scripts/build_package.py",
+      "gitStatus": " M",
+      "bytes": 4081,
+      "sha256": "6f8b9540951d7dedb383451d1b05ce030c7ebac38396be3ad5e0c01bc1d01719",
+      "selfReferenceExcluded": false,
+      "category": "accepted-operation-correlated",
+      "decision": "proposed consolidation; review accumulated diff against HEAD before staging",
+      "basis": [
+        "docs/closures/TS-OT-STRUCTURED-OPERATIONS-001/modifications.json",
+        "accepted dependency source pin (LF)"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "studio/herramientas/trazos-deterministas/src/canonical.js",
+      "gitStatus": " M",
+      "bytes": 6453,
+      "sha256": "048f528fb31c5a81f2994029ab3234624fc01d3e06c3e42ad6ffb93ac495eb74",
+      "selfReferenceExcluded": false,
+      "category": "accepted-operation-correlated",
+      "decision": "proposed consolidation; review accumulated diff against HEAD before staging",
+      "basis": [
+        "docs/closures/TS-OT-STRUCTURED-OPERATIONS-001/modifications.json",
+        "accepted dependency source pin (LF)"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "studio/herramientas/trazos-deterministas/tests/prune-compatibility.test.cjs",
+      "gitStatus": " M",
+      "bytes": 5236,
+      "sha256": "d89456f60ad12f6581c7c83a8a17a0f47b7c90b6f0c8b26cddb478ae3112bc67",
+      "selfReferenceExcluded": false,
+      "category": "accepted-operation-correlated",
+      "decision": "proposed consolidation; review accumulated diff against HEAD before staging",
+      "basis": [
+        "docs/closures/TS-OT-STRUCTURED-OPERATIONS-001/modifications.json",
+        "accepted dependency source pin (LF)"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "studio/static/editor-document.js",
+      "gitStatus": " M",
+      "bytes": 15293,
+      "sha256": "f77ef4a969c667448b6eaf746fd85faa146943516625712cca3fce60edb01703",
+      "selfReferenceExcluded": false,
+      "category": "accepted-operation-correlated",
+      "decision": "proposed consolidation; review accumulated diff against HEAD before staging",
+      "basis": [
+        "docs/closures/TS-OT-STRUCTURED-OPERATIONS-001/modifications.json",
+        "accepted Studio source pin (LF)"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "studio/static/index.html",
+      "gitStatus": " M",
+      "bytes": 30379,
+      "sha256": "bbd99f5e90fb6f1a0258eef57091fb6f658d5d61a6d38e70de56d7408eebbcdd",
+      "selfReferenceExcluded": false,
+      "category": "accepted-operation-correlated",
+      "decision": "proposed consolidation; review accumulated diff against HEAD before staging",
+      "basis": [
+        "docs/closures/TS-OT-STRUCTURED-OPERATIONS-HARDENING-001/modifications.json"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "studio/static/stroke-workspace.js",
+      "gitStatus": " M",
+      "bytes": 26102,
+      "sha256": "187f1bd2b4d07cb5a8755760934e24b562dbe45a1e06d216776175b4ceca45fe",
+      "selfReferenceExcluded": false,
+      "category": "accepted-operation-correlated",
+      "decision": "proposed consolidation; review accumulated diff against HEAD before staging",
+      "basis": [
+        "docs/closures/TS-OT-STRUCTURED-OPERATIONS-001/modifications.json"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "studio/static/studio-editor.js",
+      "gitStatus": " M",
+      "bytes": 58047,
+      "sha256": "11337bc4967858deffccb9af106e810b1a7cd45cc886c4456a2fabe35c5fa12e",
+      "selfReferenceExcluded": false,
+      "category": "accepted-operation-correlated",
+      "decision": "proposed consolidation; review accumulated diff against HEAD before staging",
+      "basis": [
+        "docs/closures/TS-OT-STRUCTURED-OPERATIONS-HARDENING-001/modifications.json",
+        "accepted Studio source pin (LF)"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "tests/flat_color_project.test.cjs",
+      "gitStatus": " M",
+      "bytes": 6569,
+      "sha256": "3e167ef9d0e85e4cf58c6637bc0c8881ef3560068b78325565333aed7bc8da47",
+      "selfReferenceExcluded": false,
+      "category": "accepted-operation-correlated",
+      "decision": "proposed consolidation; review accumulated diff against HEAD before staging",
+      "basis": [
+        "docs/closures/TS-OT-STRUCTURED-OPERATIONS-HARDENING-001/modifications.json"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".agents/skills/inspeccion-trazos/LIMITATIONS.md",
+      "gitStatus": "??",
+      "bytes": 1970,
+      "sha256": "fc30175816e119053938591e9e31189cbe9767d7fa76de0172c874a3f4c2f394",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/LIMITATIONS.md",
+      "gitStatus": "??",
+      "bytes": 1970,
+      "sha256": "fc30175816e119053938591e9e31189cbe9767d7fa76de0172c874a3f4c2f394",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/references/lote-ejemplo.json",
+      "gitStatus": "??",
+      "bytes": 1623,
+      "sha256": "4512190121e5f9e7ec8fd7b19f7b1e4fcafcd4293d90ba965919174b3c983052",
+      "selfReferenceExcluded": false,
+      "category": "accepted-operation-correlated",
+      "decision": "proposed consolidation; review accumulated diff against HEAD before staging",
+      "basis": [
+        "docs/closures/TS-OT-PROFESSIONAL-ADAPTATION-001/modifications.json"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".agents/skills/validacion-secuencia/LIMITATIONS.md",
+      "gitStatus": "??",
+      "bytes": 1970,
+      "sha256": "fc30175816e119053938591e9e31189cbe9767d7fa76de0172c874a3f4c2f394",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/Cabra---A-secuencia-inicial-1.trazo",
+      "gitStatus": "??",
+      "bytes": 1346720,
+      "sha256": "c624fdc82c3733993672c23cd7bd54e0ff178159c37703c0448ba98b828d75eb",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/Cabra---A-secuencia-inicial.trazo",
+      "gitStatus": "??",
+      "bytes": 1346720,
+      "sha256": "c624fdc82c3733993672c23cd7bd54e0ff178159c37703c0448ba98b828d75eb",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/Conejo-cocinero---organizado-especialista-1.trazo",
+      "gitStatus": "??",
+      "bytes": 2947561,
+      "sha256": "b0492d758be4d965d546748f62f05b47ce621cd3c19a3c7978a707e64f3e0d44",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/Conejo-cocinero---organizado-especialista-2.trazo",
+      "gitStatus": "??",
+      "bytes": 2947561,
+      "sha256": "b0492d758be4d965d546748f62f05b47ce621cd3c19a3c7978a707e64f3e0d44",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/Conejo-cocinero---organizado-especialista.trazo",
+      "gitStatus": "??",
+      "bytes": 2947561,
+      "sha256": "b0492d758be4d965d546748f62f05b47ce621cd3c19a3c7978a707e64f3e0d44",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/Conejo-cocinero---referencia-inicial.trazo",
+      "gitStatus": "??",
+      "bytes": 2943378,
+      "sha256": "1635c6a1e90b57f2a3790dd1898750be8c7e6c9eb36cc5fd5649a2bd0f347c34",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/Maniqui---referencia-inicial.trazo",
+      "gitStatus": "??",
+      "bytes": 2638096,
+      "sha256": "bf1f4dad978c5c8cdf2bdac429842655c8822de28367a52ec9b03910a11caf21",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/Maniquí-·-construcción-organizada.trazo",
+      "gitStatus": "??",
+      "bytes": 2639395,
+      "sha256": "44994e982cdadaf12a0dbf5ab0aae474b09749c52a017cb27a3bcda64580c808",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/console-2026-12-02T20-05-18-076Z.log",
+      "gitStatus": "??",
+      "bytes": 851,
+      "sha256": "9f0908ee3571d7ee71ce944c17e7e86ece7ca6d8f2224ad215a80e8a786b61c0",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/console-2026-12-02T20-06-35-844Z.log",
+      "gitStatus": "??",
+      "bytes": 851,
+      "sha256": "4e940fd265640ca775a52c8f4ac1aafd29fdd3d663c5e97fc2a05785e6169f29",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/console-2026-12-02T20-10-36-131Z.log",
+      "gitStatus": "??",
+      "bytes": 138,
+      "sha256": "c5b177b1b697e5ae501d2dea71c3a8ae44294d9c4aa134d8b595333cd61d037f",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/console-2026-12-02T20-19-03-112Z.log",
+      "gitStatus": "??",
+      "bytes": 851,
+      "sha256": "8e2b1dfbcb688e6ff18a87a9aa784e2cf7b4b34f92ea3d6af88b2cf933cf931d",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/console-2026-12-02T20-20-03-474Z.log",
+      "gitStatus": "??",
+      "bytes": 851,
+      "sha256": "99c5b78f26d5b3899b30ec59bc66a3a964c192a3fd19e036a0b768d2d425a98c",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T18-57-26-485Z.yml",
+      "gitStatus": "??",
+      "bytes": 7731,
+      "sha256": "8edbe158158cd8707b300c90d509a538d199cba328b7b9064b47213823473f4e",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T18-57-39-720Z.yml",
+      "gitStatus": "??",
+      "bytes": 7900,
+      "sha256": "5c65d59411cb289ce6c0c79a1869b1cddda2e6d339ab1cab3b18a505b2f42f66",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T18-57-53-386Z.yml",
+      "gitStatus": "??",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T18-57-57-786Z.yml",
+      "gitStatus": "??",
+      "bytes": 21480,
+      "sha256": "2d681200fccc2e77e8459921dfca8ae4a498b1cbc4c9a5616315b8217b108022",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T18-59-23-750Z.yml",
+      "gitStatus": "??",
+      "bytes": 19541,
+      "sha256": "e14567ee4bebf2cbb4e15d52fc23f8c7cc41c7923c4af372ab9fd9efe2831a50",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T18-59-35-724Z.yml",
+      "gitStatus": "??",
+      "bytes": 20032,
+      "sha256": "46f364c692d5b06b0083281c7e5c1c3da8d773a0097fd39eba67f87896aa25a8",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T19-01-30-450Z.yml",
+      "gitStatus": "??",
+      "bytes": 21206,
+      "sha256": "75da52d9a758b0e4cc8a89e5c0c501db9d6d19fe63e214c0c0c0ffb645a67f1c",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T19-01-33-313Z.yml",
+      "gitStatus": "??",
+      "bytes": 21212,
+      "sha256": "a79bb873aa93a710814b9f2d0af483e2c47c0f4aae418f3e8e8dfa0e107c4e65",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T19-02-02-879Z.yml",
+      "gitStatus": "??",
+      "bytes": 21532,
+      "sha256": "b90da2c27888e6b7ae3677b9391601aa28ba70e2247cd09ef87f964a255a58f7",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T19-03-01-423Z.yml",
+      "gitStatus": "??",
+      "bytes": 22263,
+      "sha256": "cbe0dd07457596431bd4840f9abe285376dc12df22bff03e48a4b431069b7bfc",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T19-04-51-138Z.yml",
+      "gitStatus": "??",
+      "bytes": 21858,
+      "sha256": "feaedfcb903a76c3ba4281c735204a568e7cf3a5df55ee78f537a16d1220b907",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T19-07-24-747Z.yml",
+      "gitStatus": "??",
+      "bytes": 21233,
+      "sha256": "108dc4743dd154376b7c87c4936b9e7a672c25a5a0845cbb16fdd967a86a316f",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T19-07-38-715Z.yml",
+      "gitStatus": "??",
+      "bytes": 20956,
+      "sha256": "57bcaf3e669957aedff8e582d952dfe2c4bdadbb800dafed28d3a2a8a96c2f17",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T19-07-56-432Z.yml",
+      "gitStatus": "??",
+      "bytes": 7731,
+      "sha256": "8edbe158158cd8707b300c90d509a538d199cba328b7b9064b47213823473f4e",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T19-08-07-175Z.yml",
+      "gitStatus": "??",
+      "bytes": 7900,
+      "sha256": "5c65d59411cb289ce6c0c79a1869b1cddda2e6d339ab1cab3b18a505b2f42f66",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T19-08-19-653Z.yml",
+      "gitStatus": "??",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T19-08-23-482Z.yml",
+      "gitStatus": "??",
+      "bytes": 23067,
+      "sha256": "acfe3ac6596f9c8beab58e0287ca8722c0f69ff9002a521239c6288c4a03fd48",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T19-08-41-366Z.yml",
+      "gitStatus": "??",
+      "bytes": 23281,
+      "sha256": "aa89e5a8a3af282b193593c8065a9308840f2bea1c4405df5b217f046ee8a1b2",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T19-08-44-675Z.yml",
+      "gitStatus": "??",
+      "bytes": 23081,
+      "sha256": "0e5f6dcd7b16e8312fbecab35be0660686a0668e284070312dc973f5017d5942",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T19-09-42-821Z.yml",
+      "gitStatus": "??",
+      "bytes": 19991,
+      "sha256": "e790e646b540a2d0cc3befdc0b657a370b7f8a68784f48608bf677161d9d155f",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T19-12-56-713Z.yml",
+      "gitStatus": "??",
+      "bytes": 20472,
+      "sha256": "9592a01d1060ab4b55ac95b2346a42bd6f6b715d7e2297a3a214c9faa5a863bc",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T19-14-49-499Z.yml",
+      "gitStatus": "??",
+      "bytes": 20251,
+      "sha256": "7aee87d627eda174b2390bfcd73632797690830b3e1a9b457604c61c876b22ca",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T20-02-22-509Z.yml",
+      "gitStatus": "??",
+      "bytes": 7731,
+      "sha256": "8edbe158158cd8707b300c90d509a538d199cba328b7b9064b47213823473f4e",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T20-03-23-109Z.yml",
+      "gitStatus": "??",
+      "bytes": 7900,
+      "sha256": "5c65d59411cb289ce6c0c79a1869b1cddda2e6d339ab1cab3b18a505b2f42f66",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T20-04-09-461Z.yml",
+      "gitStatus": "??",
+      "bytes": 7727,
+      "sha256": "38b4ad825c9cc5dea673eb813676fed996dc0019eae594d1c7bf54dcbcb91d92",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T20-04-44-509Z.yml",
+      "gitStatus": "??",
+      "bytes": 7941,
+      "sha256": "1d5e5fd5771cd4737877367e33ce6c3154b390192155a9ba1b529f59dca6b5e4",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T20-05-08-040Z.yml",
+      "gitStatus": "??",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T20-05-11-716Z.yml",
+      "gitStatus": "??",
+      "bytes": 19482,
+      "sha256": "c98eafa33766c28022129d853cc2ea224b501c9bc6394d8f7f4caff91a522ae2",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T20-06-05-338Z.yml",
+      "gitStatus": "??",
+      "bytes": 7731,
+      "sha256": "8edbe158158cd8707b300c90d509a538d199cba328b7b9064b47213823473f4e",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T20-06-08-751Z.yml",
+      "gitStatus": "??",
+      "bytes": 7900,
+      "sha256": "5c65d59411cb289ce6c0c79a1869b1cddda2e6d339ab1cab3b18a505b2f42f66",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T20-06-27-784Z.yml",
+      "gitStatus": "??",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T20-06-32-195Z.yml",
+      "gitStatus": "??",
+      "bytes": 27823,
+      "sha256": "7f6ee6ea910de6c2dea09820ddd3c20d8bbdb95e9a9277b6a4f01f9fb36d0547",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T20-07-38-678Z.yml",
+      "gitStatus": "??",
+      "bytes": 7731,
+      "sha256": "8edbe158158cd8707b300c90d509a538d199cba328b7b9064b47213823473f4e",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T20-07-58-329Z.yml",
+      "gitStatus": "??",
+      "bytes": 7900,
+      "sha256": "5c65d59411cb289ce6c0c79a1869b1cddda2e6d339ab1cab3b18a505b2f42f66",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T20-08-10-953Z.yml",
+      "gitStatus": "??",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T20-08-14-928Z.yml",
+      "gitStatus": "??",
+      "bytes": 27823,
+      "sha256": "a1deb5b17b3c7b72fb6c379da7c4086edd9c0fe4778956d08c6cf8b32f446c05",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T20-08-52-757Z.yml",
+      "gitStatus": "??",
+      "bytes": 25869,
+      "sha256": "617ff240cbddd1882464ba843e681af1a4872bdd74c500381b537d5880b5ff15",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T20-08-57-794Z.yml",
+      "gitStatus": "??",
+      "bytes": 25946,
+      "sha256": "8edc08bfff235a0f8b4059f91486059991c459b80e8ff8d2e9cdf07f6dc5c6c6",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T20-10-36-395Z.yml",
+      "gitStatus": "??",
+      "bytes": 349,
+      "sha256": "42529da82d47f4cd589f1c7fb8663b38832f223a75d61d928852badd9fc15372",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T20-17-21-794Z.yml",
+      "gitStatus": "??",
+      "bytes": 7731,
+      "sha256": "8edbe158158cd8707b300c90d509a538d199cba328b7b9064b47213823473f4e",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T20-18-12-421Z.yml",
+      "gitStatus": "??",
+      "bytes": 34712,
+      "sha256": "c9c47e687443818c65cec13faacd2fbe692958ec0416e4e4fd21020420c9ac15",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T20-18-40-472Z.yml",
+      "gitStatus": "??",
+      "bytes": 7731,
+      "sha256": "8edbe158158cd8707b300c90d509a538d199cba328b7b9064b47213823473f4e",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T20-18-47-088Z.yml",
+      "gitStatus": "??",
+      "bytes": 23148,
+      "sha256": "7a9e8e7b2e994cb52efeb11f56f6115c7f8506c3d3eddfab4f7e3c09a0c3635f",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T20-19-39-570Z.yml",
+      "gitStatus": "??",
+      "bytes": 7731,
+      "sha256": "8edbe158158cd8707b300c90d509a538d199cba328b7b9064b47213823473f4e",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": ".playwright-cli/page-2026-12-02T20-19-46-237Z.yml",
+      "gitStatus": "??",
+      "bytes": 34712,
+      "sha256": "c9c47e687443818c65cec13faacd2fbe692958ec0416e4e4fd21020420c9ac15",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "agents/organizador-trazos/LIMITATIONS.md",
+      "gitStatus": "??",
+      "bytes": 1970,
+      "sha256": "fc30175816e119053938591e9e31189cbe9767d7fa76de0172c874a3f4c2f394",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "docs/closures/TS-OT-PROFESSIONAL-ADAPTATION-001/TS-OT-PROFESSIONAL-ADAPTATION-001.md",
+      "gitStatus": "??",
+      "bytes": 8660,
+      "sha256": "e2a381f9bd3df771092857494ce2ef5381304b8528eff97e25d553b2d798ed1c",
+      "selfReferenceExcluded": false,
+      "category": "historical-closure",
+      "decision": "proposed documentation consolidation; retain historical verdicts",
+      "basis": [
+        "mandate named by path; authorship not inferred beyond retained closure"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "docs/closures/TS-OT-PROFESSIONAL-ADAPTATION-001/modifications.json",
+      "gitStatus": "??",
+      "bytes": 13460,
+      "sha256": "883b6f76ccda94fc05cdb27f7d1dc78a470bd8152e821199c1cfe643c6f51234",
+      "selfReferenceExcluded": false,
+      "category": "historical-closure",
+      "decision": "proposed documentation consolidation; retain historical verdicts",
+      "basis": [
+        "mandate named by path; authorship not inferred beyond retained closure"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "docs/closures/TS-OT-PROFESSIONAL-ADAPTATION-001/plan.md",
+      "gitStatus": "??",
+      "bytes": 2294,
+      "sha256": "a2b88808c9cf58f43caeb5c083109f14b24d91b0968e02440937cf9302243c58",
+      "selfReferenceExcluded": false,
+      "category": "historical-closure",
+      "decision": "proposed documentation consolidation; retain historical verdicts",
+      "basis": [
+        "mandate named by path; authorship not inferred beyond retained closure"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "docs/closures/TS-OT-PROFESSIONAL-ADAPTATION-001/verification.json",
+      "gitStatus": "??",
+      "bytes": 5268,
+      "sha256": "7150fbb99d487ea8f60a934740d5c30590a21f6af6f0f3b9ab815e21391ebb72",
+      "selfReferenceExcluded": false,
+      "category": "historical-closure",
+      "decision": "proposed documentation consolidation; retain historical verdicts",
+      "basis": [
+        "mandate named by path; authorship not inferred beyond retained closure"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "docs/closures/TS-OT-PROFESSIONAL-ADAPTATION-001/versions.json",
+      "gitStatus": "??",
+      "bytes": 1540,
+      "sha256": "b218db343c38e24bbc1e8e4463544f57587b123401789bee27259b145ac3483d",
+      "selfReferenceExcluded": false,
+      "category": "historical-closure",
+      "decision": "proposed documentation consolidation; retain historical verdicts",
+      "basis": [
+        "mandate named by path; authorship not inferred beyond retained closure"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "docs/closures/TS-OT-PROFESSIONAL-FINAL-VALIDATION-001/TS-OT-PROFESSIONAL-FINAL-VALIDATION-001.md",
+      "gitStatus": "??",
+      "bytes": 2132,
+      "sha256": "4b4a3fac0dad555e2a8fc5db8ea5fd17b9b93ee57ac7564aed014885f1bf7540",
+      "selfReferenceExcluded": false,
+      "category": "historical-closure",
+      "decision": "proposed documentation consolidation; retain historical verdicts",
+      "basis": [
+        "mandate named by path; authorship not inferred beyond retained closure"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "docs/closures/TS-OT-PROFESSIONAL-PILOT-002/TS-OT-PROFESSIONAL-PILOT-002-SOL-HIGH-001.md",
+      "gitStatus": "??",
+      "bytes": 13104,
+      "sha256": "8336b16fb5cfc4ec5f3d463c5e759ecef313252eb7fbd01e02fb7565232771d8",
+      "selfReferenceExcluded": false,
+      "category": "historical-closure",
+      "decision": "proposed documentation consolidation; retain historical verdicts",
+      "basis": [
+        "mandate named by path; authorship not inferred beyond retained closure"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "docs/closures/TS-OT-PROFESSIONAL-PILOT-002/TS-OT-PROFESSIONAL-PILOT-002.md",
+      "gitStatus": "??",
+      "bytes": 6454,
+      "sha256": "25e77c917766212e0630f4e5a027a84fa629966cdf10768fee657d4f0f350cda",
+      "selfReferenceExcluded": false,
+      "category": "historical-closure",
+      "decision": "proposed documentation consolidation; retain historical verdicts",
+      "basis": [
+        "mandate named by path; authorship not inferred beyond retained closure"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "docs/closures/TS-OT-RELEASE-1.0.0-001/OT-RELEASE-1.0.0-001.md",
+      "gitStatus": "??",
+      "bytes": 6522,
+      "sha256": "17e2f2b0db4d074dceaa1dcc40ab5c1fd50d7b66369b3672d83bddc27ad4edab",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "docs/closures/TS-OT-RELEASE-1.0.0-001/backlog-producto.json",
+      "gitStatus": "??",
+      "bytes": 35519,
+      "sha256": "68799862568021aff44135ca4df2ebcdfbb9aab4bb94f458ac981c57f9ae4bf2",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "docs/closures/TS-OT-RELEASE-1.0.0-001/consolidation-inventory.json",
+      "gitStatus": "??",
+      "bytes": null,
+      "sha256": null,
+      "selfReferenceExcluded": true,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "docs/closures/TS-OT-RELEASE-1.0.0-001/plan.md",
+      "gitStatus": "??",
+      "bytes": 931,
+      "sha256": "f9433ec105f2704c2f84acc147d30f3cac5b11da4e0351191786b73200a4d737",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "docs/closures/TS-OT-RELEASE-1.0.0-001/redundancia-geometrica.json",
+      "gitStatus": "??",
+      "bytes": 2850,
+      "sha256": "b8a25128ef69970ddcfbac15e512f557ff7386b14e81a3d3d2ce423f1a1e55f2",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "docs/closures/TS-OT-STRUCTURED-OPERATIONS-001/TS-OT-STRUCTURED-OPERATIONS-001.md",
+      "gitStatus": "??",
+      "bytes": 10604,
+      "sha256": "14a5cee1cab2fae57942d5659f553e4452efb45904046b624bc5c0d75b4f5cfb",
+      "selfReferenceExcluded": false,
+      "category": "accepted-operation-correlated",
+      "decision": "proposed consolidation; review accumulated diff against HEAD before staging",
+      "basis": [
+        "docs/closures/TS-OT-STRUCTURED-OPERATIONS-001/modifications.json"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "docs/closures/TS-OT-STRUCTURED-OPERATIONS-001/modifications.json",
+      "gitStatus": "??",
+      "bytes": 4522,
+      "sha256": "25171b806b059136d05fd159cafdd1c88b1a00f1af6c7a6fdb9070a6c4109f3b",
+      "selfReferenceExcluded": false,
+      "category": "historical-closure",
+      "decision": "proposed documentation consolidation; retain historical verdicts",
+      "basis": [
+        "mandate named by path; authorship not inferred beyond retained closure"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "docs/closures/TS-OT-STRUCTURED-OPERATIONS-001/plan.md",
+      "gitStatus": "??",
+      "bytes": 2753,
+      "sha256": "28fb4fb8657f54bc7a95176ef226359c609782abeaa7e8cc2bd5befbab404e79",
+      "selfReferenceExcluded": false,
+      "category": "accepted-operation-correlated",
+      "decision": "proposed consolidation; review accumulated diff against HEAD before staging",
+      "basis": [
+        "docs/closures/TS-OT-STRUCTURED-OPERATIONS-001/modifications.json"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "docs/closures/TS-OT-STRUCTURED-OPERATIONS-001/verification.json",
+      "gitStatus": "??",
+      "bytes": 1925,
+      "sha256": "faa29b19848b0a8a3e0cba7ccfe123b3ed972d9d55817c6115d85d811dca29d0",
+      "selfReferenceExcluded": false,
+      "category": "accepted-operation-correlated",
+      "decision": "proposed consolidation; review accumulated diff against HEAD before staging",
+      "basis": [
+        "docs/closures/TS-OT-STRUCTURED-OPERATIONS-001/modifications.json"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "docs/closures/TS-OT-STRUCTURED-OPERATIONS-001/versions.json",
+      "gitStatus": "??",
+      "bytes": 1199,
+      "sha256": "f0501e7687d8a806244e984e50e1908df6c5f08fae468cd8d2395c2587e83f5c",
+      "selfReferenceExcluded": false,
+      "category": "accepted-operation-correlated",
+      "decision": "proposed consolidation; review accumulated diff against HEAD before staging",
+      "basis": [
+        "docs/closures/TS-OT-STRUCTURED-OPERATIONS-001/modifications.json"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "docs/closures/TS-OT-STRUCTURED-OPERATIONS-HARDENING-001/TS-OT-STRUCTURED-OPERATIONS-HARDENING-001.md",
+      "gitStatus": "??",
+      "bytes": 9809,
+      "sha256": "9ebc7e3af5d3b13c337f5ecf14e9677fd207a0752587013a713a9425ae0fbc81",
+      "selfReferenceExcluded": false,
+      "category": "historical-closure",
+      "decision": "proposed documentation consolidation; retain historical verdicts",
+      "basis": [
+        "mandate named by path; authorship not inferred beyond retained closure"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "docs/closures/TS-OT-STRUCTURED-OPERATIONS-HARDENING-001/modifications.json",
+      "gitStatus": "??",
+      "bytes": 2286,
+      "sha256": "a1bee3474d5ea5448be1d2a205b85dae9b28c68d0f3c0e0f50af9f0d69581314",
+      "selfReferenceExcluded": false,
+      "category": "historical-closure",
+      "decision": "proposed documentation consolidation; retain historical verdicts",
+      "basis": [
+        "mandate named by path; authorship not inferred beyond retained closure"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "docs/closures/TS-OT-STRUCTURED-OPERATIONS-HARDENING-001/plan.md",
+      "gitStatus": "??",
+      "bytes": 2421,
+      "sha256": "00c851ce0dd7634edbc27cef04f564003e76ea36b78f6e41ee7b0da2b4ff7ebf",
+      "selfReferenceExcluded": false,
+      "category": "historical-closure",
+      "decision": "proposed documentation consolidation; retain historical verdicts",
+      "basis": [
+        "mandate named by path; authorship not inferred beyond retained closure"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "docs/closures/TS-OT-STRUCTURED-OPERATIONS-HARDENING-001/verification.json",
+      "gitStatus": "??",
+      "bytes": 4910,
+      "sha256": "a1a9928da5eeab9f2f86c0d125cc0e381087434595ce06760d8f13c870cb0372",
+      "selfReferenceExcluded": false,
+      "category": "historical-closure",
+      "decision": "proposed documentation consolidation; retain historical verdicts",
+      "basis": [
+        "mandate named by path; authorship not inferred beyond retained closure"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "docs/closures/TS-OT-STRUCTURED-OPERATIONS-HARDENING-001/versions.json",
+      "gitStatus": "??",
+      "bytes": 907,
+      "sha256": "b9f4ebc2a0c58613c20a9d85484990b9ccc37e41fd11c7cef8231de5a2bdd876",
+      "selfReferenceExcluded": false,
+      "category": "historical-closure",
+      "decision": "proposed documentation consolidation; retain historical verdicts",
+      "basis": [
+        "mandate named by path; authorship not inferred beyond retained closure"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "docs/closures/TS-PROJECT-FLATCOLOR-PERSISTENCE-001/TS-PROJECT-FLATCOLOR-PERSISTENCE-001.md",
+      "gitStatus": "??",
+      "bytes": 4644,
+      "sha256": "f9cd969d3062eeca8707d3964db8b9d132f4c48d336e37773ee2718c6c03c855",
+      "selfReferenceExcluded": false,
+      "category": "historical-closure",
+      "decision": "proposed documentation consolidation; retain historical verdicts",
+      "basis": [
+        "mandate named by path; authorship not inferred beyond retained closure"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "docs/organization-api.md",
+      "gitStatus": "??",
+      "bytes": 14229,
+      "sha256": "d276c0f7183922061e882a0697341383717cea649c4b247688bb3b798462feeb",
+      "selfReferenceExcluded": false,
+      "category": "accepted-operation-correlated",
+      "decision": "proposed consolidation; review accumulated diff against HEAD before staging",
+      "basis": [
+        "docs/closures/TS-OT-STRUCTURED-OPERATIONS-HARDENING-001/modifications.json"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "examples/organization/plan-selection.js",
+      "gitStatus": "??",
+      "bytes": 1129,
+      "sha256": "09ffe552aa904666fb7210765b55f0b28364e75ddb2fa5fce1c5dc425803ba93",
+      "selfReferenceExcluded": false,
+      "category": "accepted-operation-correlated",
+      "decision": "proposed consolidation; review accumulated diff against HEAD before staging",
+      "basis": [
+        "docs/closures/TS-OT-STRUCTURED-OPERATIONS-001/modifications.json"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/conejo-cocinero-animacion.gif",
+      "gitStatus": "??",
+      "bytes": 7291756,
+      "sha256": "bf17a0d0ab02a8691c9e156fcfe885d6fdc3f7e28ad97f7539cbe21d3322e45e",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/conejo-cocinero.trazo",
+      "gitStatus": "??",
+      "bytes": 2954799,
+      "sha256": "9df232a79909291e0dd19277b633d48b98f154047bacabadf44e4f31347f8606",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/evidencia-local-producto/image-72c696d4863fb5ce.png",
+      "gitStatus": "??",
+      "bytes": 1918346,
+      "sha256": "a44ff33c578dd678f55bd26b86ae7c3e34db7d21d22ac901d39c7df37cfd6d3a",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/evidencia-local-producto/tortuga-9x16-animacion.mp4",
+      "gitStatus": "??",
+      "bytes": 3458428,
+      "sha256": "eff4dec23bc4f94727ce73c14ef2844d6b89a6ddc84f8a54a40351c0be7f9c48",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/playwright/corregida500.png",
+      "gitStatus": "??",
+      "bytes": 110854,
+      "sha256": "0bea894d57d66d766649a8fcb2a8831032135af6e81bd75af91f23fa9b520c09",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/playwright/corregida750.png",
+      "gitStatus": "??",
+      "bytes": 117042,
+      "sha256": "ba5bade73074fbb79c73a132216ee81dffbde1b4738ec3b6b31093d160868d07",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/playwright/cuerpo.png",
+      "gitStatus": "??",
+      "bytes": 188834,
+      "sha256": "6778cb95f306dfccb5cc9f6b65064e46a83ebc57f1aba7dd9cb041bc901ed2b6",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/playwright/cupula.png",
+      "gitStatus": "??",
+      "bytes": 182663,
+      "sha256": "8e3e26e64e07f5099e91f1eea11884d4e6ad1a737054507c62b02601a21073e1",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/playwright/final250.png",
+      "gitStatus": "??",
+      "bytes": 102094,
+      "sha256": "d4ebc152f7df882133ebfc5733ca93a39f6f14d2425acc04c2050cb9bbdff4cf",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/playwright/final500.png",
+      "gitStatus": "??",
+      "bytes": 110743,
+      "sha256": "813bb565156f5199b87233b3056143354fa79bd39f787b9a641ecc0ad51238c1",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/playwright/final750.png",
+      "gitStatus": "??",
+      "bytes": 116846,
+      "sha256": "356660ddc8f9534304077cbe81ee21cf1071738fc19319f386d416a5bb8acbe3",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/playwright/inicial25.png",
+      "gitStatus": "??",
+      "bytes": 93664,
+      "sha256": "e388705cef5bb603cb75633fe510afe5a03761ba55bf6e9bcd340cac162142a8",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/playwright/inicial250.png",
+      "gitStatus": "??",
+      "bytes": 101667,
+      "sha256": "0d7ef7ace9cced7831b50f625e59d96ed5f26468a84b68b324e07f127512f1c0",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/playwright/inicial50.png",
+      "gitStatus": "??",
+      "bytes": 94448,
+      "sha256": "f4f770e055bd4a1e0812b113ae84d5c332a0f468cb2e605012155340d26de287",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/playwright/inicial500.png",
+      "gitStatus": "??",
+      "bytes": 107856,
+      "sha256": "5fe6840322e4987f89b1f18b9575236acf904bb78e955694c546c580bd9d8099",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/playwright/inicial750.png",
+      "gitStatus": "??",
+      "bytes": 114494,
+      "sha256": "3342f3c0607e634bdc603badfc88561e1d19d0b356b79daf741f7c36ba3b78db",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/playwright/largos.png",
+      "gitStatus": "??",
+      "bytes": 202688,
+      "sha256": "18ed8c9834a967f7cb18bff9fefe24fcfcb41848ac6f9698b71b08028634cdc8",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/playwright/largos2.png",
+      "gitStatus": "??",
+      "bytes": 192321,
+      "sha256": "20ffd2c3540a6fd2f101b094ac12865256389b406957bb87a000429d47346d6e",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/playwright/mapa1.png",
+      "gitStatus": "??",
+      "bytes": 10542,
+      "sha256": "51a0fd7331f033a19685527786db06c62974f3d225a1edc9a54cd3e7bbc649d1",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/playwright/piloto-ids.png",
+      "gitStatus": "??",
+      "bytes": 176692,
+      "sha256": "5492aeac0cc773ba5886bf06b405daad89c2057488345f8c05463af7dcb7178a",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/playwright/piloto002.png",
+      "gitStatus": "??",
+      "bytes": 168040,
+      "sha256": "e3000c22fea093ae3d6db42bbc36bcf0fb63180c65f3c284d54989599606f902",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/playwright/reabierto750-libre.png",
+      "gitStatus": "??",
+      "bytes": 113519,
+      "sha256": "73a79b5f6e8b066b95de05e15f4df01cdf877984d79a73bd262bd66c35d350e6",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/playwright/reabierto750.png",
+      "gitStatus": "??",
+      "bytes": 142728,
+      "sha256": "c751e9f7a79bcdf868cc059f6ef7339373dee53da4d84d16b17e3c3e66e9035c",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/playwright/revisada250.png",
+      "gitStatus": "??",
+      "bytes": 102446,
+      "sha256": "12e1eb52e1680e5d18f3383ee12c40bd8e07e88c548861c68fec6993a6fcc30a",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/playwright/revisada500.png",
+      "gitStatus": "??",
+      "bytes": 110685,
+      "sha256": "435ad02309cd924dafe441918eb7dbd6169298eb0d3e65414c90fccad85b9685",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/playwright/revisada750.png",
+      "gitStatus": "??",
+      "bytes": 117020,
+      "sha256": "4a297c880602075da27366f84c4fe18d8b54361498377c1d229b18330555c759",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/playwright/seleccion12.png",
+      "gitStatus": "??",
+      "bytes": 125272,
+      "sha256": "4fcc6afe7eb104853b9bd01dc7113e263e30974f5f159d8d90ecf9e896fde659",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/playwright/seleccion12b.png",
+      "gitStatus": "??",
+      "bytes": 125437,
+      "sha256": "6d1fdf0abfb51b0fd2853f078efa8b4b55b73b5c427475e6f5f8f136e61e7be9",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/playwright/seleccion12c.png",
+      "gitStatus": "??",
+      "bytes": 175237,
+      "sha256": "6a1347df7104b3d7ae05ea822fde72f65d40033dec217f2205e60059647be148",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/rana-romana/original.png",
+      "gitStatus": "??",
+      "bytes": 1346720,
+      "sha256": "689465a8b81c21490658fd2ab8ee6ecba47a1238755832dfba9a836ff8c1e969",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/rana-romana/rana-9x16.png",
+      "gitStatus": "??",
+      "bytes": 1285769,
+      "sha256": "caa978e5bbddd445584df827fb94889db9f5e14d5c69fbba90564871666c3c13",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/rana-romana/rana-9x16.trazo",
+      "gitStatus": "??",
+      "bytes": 4732559,
+      "sha256": "a769bc8e7e1119ee3218ec80f637be11648857f0665d0a0d86f0bb9aad7b701e",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/rana-romana/rana-romana-shorts.mp4",
+      "gitStatus": "??",
+      "bytes": 1863022,
+      "sha256": "7a54ef266e0603dd8eaac009e3b7aeab933ac971304beed3df405b14acae574e",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/INSTALLATION.md",
+      "gitStatus": "??",
+      "bytes": 3332,
+      "sha256": "f34b5ce4589eaf62a486931bb2731fba2ded9c101fbb8d5601c297cba8a211a9",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/LIMITATIONS.md",
+      "gitStatus": "??",
+      "bytes": 1970,
+      "sha256": "fc30175816e119053938591e9e31189cbe9767d7fa76de0172c874a3f4c2f394",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/NATIVE-RECOGNITION.md",
+      "gitStatus": "??",
+      "bytes": 2389,
+      "sha256": "e7d2bed3acca14e59bffbfdb01dc263c9d7ce507d0086e413830bdcecb573975",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/README.md",
+      "gitStatus": "??",
+      "bytes": 1137,
+      "sha256": "ee6ff1217bbd853e1d1210ef9c756e2feef60d6cba78bbdd243621e45c67d676",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/dependency-pins.json",
+      "gitStatus": "??",
+      "bytes": 1065,
+      "sha256": "6982094b94fd9d7114fbae997615bcb05b25e9a7b77fae18fddd4f5b4e0eab25",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/dibujante-preservation.json",
+      "gitStatus": "??",
+      "bytes": 7494,
+      "sha256": "98efdb628d1a22bda1d67fd452ea62d597c3896d8af9796d3910e9df361910c5",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/environment.json",
+      "gitStatus": "??",
+      "bytes": 459,
+      "sha256": "39d3807daac444641bb05f20b058956c90963b31edb0b3f8aa6f258699fb5fb5",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/extracted-installation.json",
+      "gitStatus": "??",
+      "bytes": 1135,
+      "sha256": "fa8a58dbdbcac1c682c2161e4226ff21755996a598cd2208e7c47fb83ebd9e65",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/individual-installations.json",
+      "gitStatus": "??",
+      "bytes": 438,
+      "sha256": "a957d1c9bfdf87ea45aeb3b7561f16d6e0183cb1156eaf869c529fd463c08e7b",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/installed-contracts.json",
+      "gitStatus": "??",
+      "bytes": 1134,
+      "sha256": "76c2747ceeb7de6d054d46c1469d6124d825d28664edfb64aa465c9945acc102",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/installed-payload.json",
+      "gitStatus": "??",
+      "bytes": 17804,
+      "sha256": "e5665cf96c566178037ed01dc846923dd7c104e45423ae955fb3639d3b5b7d41",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/installed-verification.json",
+      "gitStatus": "??",
+      "bytes": 1135,
+      "sha256": "fa8a58dbdbcac1c682c2161e4226ff21755996a598cd2208e7c47fb83ebd9e65",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/native-recognition.json",
+      "gitStatus": "??",
+      "bytes": 868,
+      "sha256": "e781d576c38db4ffd109af51c9407442daf9653dd6db2a308eaffddb52df2d08",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/operational-preservation.json",
+      "gitStatus": "??",
+      "bytes": 1071,
+      "sha256": "e50bc70fba5620138575379f8b781466f24b29364bfe52a0a2a02723bb2ae4a9",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/package-verification.json",
+      "gitStatus": "??",
+      "bytes": 1518,
+      "sha256": "138c6b2594bbae5f0b60fad87c8235c55fbf9d0a77cec12409aaeea20c72632c",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/packages.json",
+      "gitStatus": "??",
+      "bytes": 817,
+      "sha256": "ae9c8c86aeb89af6ac870c76f52f0f37a6a6be933d8c7972fb4cb2a83a8effbb",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/packages/SHA256SUMS.txt",
+      "gitStatus": "??",
+      "bytes": 382,
+      "sha256": "2a802162f4097522241cd0272f57a259e06c382a65c96f4713e5bff875f3bf07",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/packages/inspeccion-trazos-0.1.0.zip",
+      "gitStatus": "??",
+      "bytes": 17830,
+      "sha256": "bc5f47c8dc97125e3c191d194c9a70b0ecb4e09c2dc5d65e70a57b24ecf5991e",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/packages/inspeccion-trazos-0.1.0.zip.sha256",
+      "gitStatus": "??",
+      "bytes": 95,
+      "sha256": "d49a8ec28402d88525a5ebf6c200613ade63301ca7caad89436e5889bd388c74",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/packages/organizador-estudio-2.0.0.zip",
+      "gitStatus": "??",
+      "bytes": 26938,
+      "sha256": "adad829cff7edc5c4e351a93090c05f26da8271de662f4efb8f7073036750734",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/packages/organizador-estudio-2.0.0.zip.sha256",
+      "gitStatus": "??",
+      "bytes": 97,
+      "sha256": "6ebd0bc37931427a91ca576d525fd3aee59e5d14c3440276b625060f1a07ae4d",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/packages/organizador-trazos-1.0.0.zip",
+      "gitStatus": "??",
+      "bytes": 99932,
+      "sha256": "d293ed006cad49a0ff09186920b51d11645876e2e35d77902a1faa6e3b0dd807",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/packages/organizador-trazos-1.0.0.zip.sha256",
+      "gitStatus": "??",
+      "bytes": 96,
+      "sha256": "a3ea84e92ce8371e091d9edb809d03e4800a7c55e990b0890e51c058e386d21b",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/packages/validacion-secuencia-0.1.0.zip",
+      "gitStatus": "??",
+      "bytes": 20943,
+      "sha256": "0a0a88acfb2d45bb570f9e0a124f5ec7b6b5dce91bf0134974214c507ab85a19",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/packages/validacion-secuencia-0.1.0.zip.sha256",
+      "gitStatus": "??",
+      "bytes": 98,
+      "sha256": "44778674667204996b3dc7d70511d193e36de2a57a72f805cdaa1336988a40b0",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/preservation.json",
+      "gitStatus": "??",
+      "bytes": 238,
+      "sha256": "0e09132d001ca7e5a1b2bdbd802ce6b393d62057cedb4247ca8baf467774e404",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/staging-contracts.json",
+      "gitStatus": "??",
+      "bytes": 1134,
+      "sha256": "76c2747ceeb7de6d054d46c1469d6124d825d28664edfb64aa465c9945acc102",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/verification.json",
+      "gitStatus": "??",
+      "bytes": 7350,
+      "sha256": "b745451cf2a37e7a71ca5261d10fae0e30dd48461901ddeafdecc2404ba0c85d",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/validation/TS-DB-FINAL-INTEGRATION-001/build_evidence.py",
+      "gitStatus": "??",
+      "bytes": 4707,
+      "sha256": "7f6ffe9679cc563d9ffc664e76562a4a1fd65f567b5036e2ff8552dc5b74ec4e",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/validation/TS-DB-FINAL-INTEGRATION-001/dibujante-bocetos-1.0.0-rc.2-staged.zip",
+      "gitStatus": "??",
+      "bytes": 40799,
+      "sha256": "c442be0ead089f1655f3d8b1816d65bf6a4e967676e363f17e14f648fdb25e2f",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/validation/TS-DB-FINAL-INTEGRATION-RECONCILIATION-002/dibujante-bocetos-1.0.0-rc.2-reconciled-staged.zip",
+      "gitStatus": "??",
+      "bytes": 114841,
+      "sha256": "17bc6c8e151ca609f1e428e3c931f2c1d10f2f959c23530d8f935ea071ece335",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/validation/TS-DB-FINAL-INTEGRATION-RECONCILIATION-002/prepare.py",
+      "gitStatus": "??",
+      "bytes": 8654,
+      "sha256": "e77651b4068a5c8bda183fa62b0e882ca830cbedccedb3a5d22ea831fee9ec24",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/validation/TS-DB-FINAL-INTEGRATION-RECONCILIATION-002/verify_install.py",
+      "gitStatus": "??",
+      "bytes": 2573,
+      "sha256": "d40426763514914e21ee7b0c5bf4053714cff35fe1d5e25c49e378b019377eb8",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/validation/TS-PUBLICATION-FORMATS-001/tools/run_examples.py",
+      "gitStatus": "??",
+      "bytes": 5406,
+      "sha256": "114aa798f093f7a130583cf61db019ff33fb98d8f9c0e05a6df5c0816fb0c1c3",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "output/validation/TS-PUBLICATION-FORMATS-ADOPTION-001/real-env/07-no-overwrite.txt",
+      "gitStatus": "??",
+      "bytes": 1613,
+      "sha256": "a283a0bfde5ec1f6188cd0729ce026848a4ec746d4901d143120ff367ab5957f",
+      "selfReferenceExcluded": false,
+      "category": "local-generated-or-unrelated",
+      "decision": "retain locally; not selected for publication; no deletion or ignore-rule change",
+      "basis": [
+        "existing before release; scope/path classification, not artistic authorship"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "scripts/check_organizer_adaptation.cjs",
+      "gitStatus": "??",
+      "bytes": 8983,
+      "sha256": "ff43fedd98ee72548cbc0c47a2cc15433eea5f4ae6aa3b0db1df176b753705a3",
+      "selfReferenceExcluded": false,
+      "category": "accepted-operation-correlated",
+      "decision": "proposed consolidation; review accumulated diff against HEAD before staging",
+      "basis": [
+        "docs/closures/TS-OT-PROFESSIONAL-ADAPTATION-001/modifications.json",
+        "artifacts/evidence/TS-OT-PROFESSIONAL-ADAPTATION-001/tools/check_organizer_adaptation.cjs"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "scripts/check_organizer_adaptation.py",
+      "gitStatus": "??",
+      "bytes": 6774,
+      "sha256": "07efab3e3afa63d486d2a6a316d1321e5518cee460c4f40c635bd73523b4bb55",
+      "selfReferenceExcluded": false,
+      "category": "accepted-operation-correlated",
+      "decision": "proposed consolidation; review accumulated diff against HEAD before staging",
+      "basis": [
+        "docs/closures/TS-OT-PROFESSIONAL-ADAPTATION-001/modifications.json",
+        "artifacts/evidence/TS-OT-PROFESSIONAL-ADAPTATION-001/tools/check_organizer_adaptation.py"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "scripts/check_organizer_native_session.py",
+      "gitStatus": "??",
+      "bytes": 5126,
+      "sha256": "6e41af2465a9ee5d1711c08df7ec601612c5eede9c9e08e2ef32cd581feb1ee9",
+      "selfReferenceExcluded": false,
+      "category": "accepted-operation-correlated",
+      "decision": "proposed consolidation; review accumulated diff against HEAD before staging",
+      "basis": [
+        "docs/closures/TS-OT-PROFESSIONAL-ADAPTATION-001/modifications.json",
+        "artifacts/evidence/TS-OT-PROFESSIONAL-ADAPTATION-001/tools/check_organizer_native_session.py"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "scripts/check_organizer_packages.py",
+      "gitStatus": "??",
+      "bytes": 4260,
+      "sha256": "15a2a5dff20c0f0d4618d9afa06285f18590e52173bf9d9d7b9e89f785dab7c9",
+      "selfReferenceExcluded": false,
+      "category": "accepted-operation-correlated",
+      "decision": "proposed consolidation; review accumulated diff against HEAD before staging",
+      "basis": [
+        "docs/closures/TS-OT-PROFESSIONAL-ADAPTATION-001/modifications.json",
+        "artifacts/evidence/TS-OT-PROFESSIONAL-ADAPTATION-001/tools/check_organizer_packages.py"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "scripts/check_organizer_release.py",
+      "gitStatus": "??",
+      "bytes": 4650,
+      "sha256": "433d9fa8e209222926fa225ceeb03725d81987489cd1ff55d92b15353362e18f",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "scripts/package_organizer_adaptation.py",
+      "gitStatus": "??",
+      "bytes": 15366,
+      "sha256": "b53ddb1a7c707e14644df217b65a64beea90fc35ce37c35c549518856beaeeda",
+      "selfReferenceExcluded": false,
+      "category": "accepted-operation-correlated",
+      "decision": "proposed consolidation; review accumulated diff against HEAD before staging",
+      "basis": [
+        "docs/closures/TS-OT-PROFESSIONAL-ADAPTATION-001/modifications.json",
+        "artifacts/evidence/TS-OT-PROFESSIONAL-ADAPTATION-001/tools/package_organizer_adaptation.py"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "scripts/package_organizer_release.py",
+      "gitStatus": "??",
+      "bytes": 16150,
+      "sha256": "f50c2fe39629fa26917a954ca0cbd9291fb80d0bd29110b25b5c675e3ac40aed",
+      "selfReferenceExcluded": false,
+      "category": "release-current",
+      "decision": "proposed for future Git publication after release audit",
+      "basis": [
+        "TS-OT-RELEASE-1.0.0-001"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "scripts/structured_operations_hardening_evidence.py",
+      "gitStatus": "??",
+      "bytes": 10230,
+      "sha256": "9beb4aa4b2e4c13ceffc285da901035eff886e15be771b9dfac907aab5fd2273",
+      "selfReferenceExcluded": false,
+      "category": "accepted-operation-correlated",
+      "decision": "proposed consolidation; review accumulated diff against HEAD before staging",
+      "basis": [
+        "docs/closures/TS-OT-STRUCTURED-OPERATIONS-HARDENING-001/modifications.json"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "scripts/structured_organization_evidence.py",
+      "gitStatus": "??",
+      "bytes": 11075,
+      "sha256": "6fabd5c599eda8387bafdd14c8047de9e425bdd64dcf949f7741723b67ded520",
+      "selfReferenceExcluded": false,
+      "category": "accepted-operation-correlated",
+      "decision": "proposed consolidation; review accumulated diff against HEAD before staging",
+      "basis": [
+        "docs/closures/TS-OT-STRUCTURED-OPERATIONS-001/modifications.json"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "studio/static/structured-organization.js",
+      "gitStatus": "??",
+      "bytes": 28917,
+      "sha256": "237124148cd74fb81e7297f44f162d7b4f2dcd8ecfa7feee22b9f0f20d0b6523",
+      "selfReferenceExcluded": false,
+      "category": "accepted-operation-correlated",
+      "decision": "proposed consolidation; review accumulated diff against HEAD before staging",
+      "basis": [
+        "docs/closures/TS-OT-STRUCTURED-OPERATIONS-HARDENING-001/modifications.json",
+        "accepted Studio source pin (LF)"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "tests/browser/flat_color_persistence.cjs",
+      "gitStatus": "??",
+      "bytes": 7064,
+      "sha256": "1a4eec281ed357e7159bf19e9e7c27960a957d4e6f4c75f28820fff48870ee45",
+      "selfReferenceExcluded": false,
+      "category": "accepted-operation-correlated",
+      "decision": "proposed consolidation; review accumulated diff against HEAD before staging",
+      "basis": [
+        "docs/closures/TS-OT-STRUCTURED-OPERATIONS-HARDENING-001/modifications.json"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "tests/browser/structured_organization.cjs",
+      "gitStatus": "??",
+      "bytes": 13054,
+      "sha256": "fc68338e669d2822e98b89edd937977a221b4fad7af7ffa02ffd4daabff6acac",
+      "selfReferenceExcluded": false,
+      "category": "accepted-operation-correlated",
+      "decision": "proposed consolidation; review accumulated diff against HEAD before staging",
+      "basis": [
+        "docs/closures/TS-OT-STRUCTURED-OPERATIONS-HARDENING-001/modifications.json"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "tests/helpers/organization_identity_reproduction.cjs",
+      "gitStatus": "??",
+      "bytes": 2009,
+      "sha256": "9f15e60c6d98d578c6f2586988532551d1dac944f65a7cd925fc1d03092e9fc7",
+      "selfReferenceExcluded": false,
+      "category": "accepted-operation-correlated",
+      "decision": "proposed consolidation; review accumulated diff against HEAD before staging",
+      "basis": [
+        "docs/closures/TS-OT-STRUCTURED-OPERATIONS-HARDENING-001/modifications.json"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "tests/helpers/organization_reference.cjs",
+      "gitStatus": "??",
+      "bytes": 1964,
+      "sha256": "4addde6f799ab270d5876fc7dae1321372eba4de50819afefd68c7fef380a805",
+      "selfReferenceExcluded": false,
+      "category": "accepted-operation-correlated",
+      "decision": "proposed consolidation; review accumulated diff against HEAD before staging",
+      "basis": [
+        "docs/closures/TS-OT-STRUCTURED-OPERATIONS-001/modifications.json",
+        "docs/closures/TS-OT-STRUCTURED-OPERATIONS-HARDENING-001/modifications.json"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "tests/structured_organization.test.cjs",
+      "gitStatus": "??",
+      "bytes": 15506,
+      "sha256": "17c0b5f9512a0ce09b581cf9822756bb28273673792f08084a7d93ef0aca4cf9",
+      "selfReferenceExcluded": false,
+      "category": "accepted-operation-correlated",
+      "decision": "proposed consolidation; review accumulated diff against HEAD before staging",
+      "basis": [
+        "docs/closures/TS-OT-STRUCTURED-OPERATIONS-001/modifications.json",
+        "docs/closures/TS-OT-STRUCTURED-OPERATIONS-HARDENING-001/modifications.json"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    },
+    {
+      "path": "tests/structured_organization_identity.test.cjs",
+      "gitStatus": "??",
+      "bytes": 5406,
+      "sha256": "32246766ac7d4778adab8064b27c7ea7de725bbbcc508781f4238b7992d382b6",
+      "selfReferenceExcluded": false,
+      "category": "accepted-operation-correlated",
+      "decision": "proposed consolidation; review accumulated diff against HEAD before staging",
+      "basis": [
+        "docs/closures/TS-OT-STRUCTURED-OPERATIONS-HARDENING-001/modifications.json"
+      ],
+      "sensitivity": "review before publication; generated local records may contain machine paths",
+      "provenance": "current worktree compared with retained receipts",
+      "reproducibility": "source/package/doc or local observation according to category",
+      "conservation": "retain; no removal"
+    }
+  ],
+  "publicationAuthorized": false,
+  "stagedByThisTask": false,
+  "warning": "Attribution by matching hash is evidence of correspondence, not authorship. No blanket addition/exclusion. Inventory records its own file on subsequent refresh; self-hash is not a seal."
+}

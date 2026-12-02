@@ -1,0 +1,61 @@
+{
+  "sourceFiles": {
+    "studio/static/structured-organization.js": {
+      "bytes": 28917,
+      "sha256": "237124148cd74fb81e7297f44f162d7b4f2dcd8ecfa7feee22b9f0f20d0b6523"
+    },
+    "studio/static/studio-editor.js": {
+      "bytes": 58047,
+      "sha256": "11337bc4967858deffccb9af106e810b1a7cd45cc886c4456a2fabe35c5fa12e"
+    },
+    "studio/static/index.html": {
+      "bytes": 30379,
+      "sha256": "bbd99f5e90fb6f1a0258eef57091fb6f658d5d61a6d38e70de56d7408eebbcdd"
+    },
+    "docs/organization-api.md": {
+      "bytes": 14229,
+      "sha256": "d276c0f7183922061e882a0697341383717cea649c4b247688bb3b798462feeb"
+    },
+    "tests/structured_organization.test.cjs": {
+      "bytes": 15506,
+      "sha256": "17c0b5f9512a0ce09b581cf9822756bb28273673792f08084a7d93ef0aca4cf9"
+    },
+    "tests/browser/structured_organization.cjs": {
+      "bytes": 13054,
+      "sha256": "fc68338e669d2822e98b89edd937977a221b4fad7af7ffa02ffd4daabff6acac"
+    },
+    "tests/helpers/organization_reference.cjs": {
+      "bytes": 1964,
+      "sha256": "4addde6f799ab270d5876fc7dae1321372eba4de50819afefd68c7fef380a805"
+    },
+    "tests/flat_color_project.test.cjs": {
+      "bytes": 6569,
+      "sha256": "3e167ef9d0e85e4cf58c6637bc0c8881ef3560068b78325565333aed7bc8da47"
+    },
+    "scripts/structured_operations_hardening_evidence.py": {
+      "bytes": 10230,
+      "sha256": "9beb4aa4b2e4c13ceffc285da901035eff886e15be771b9dfac907aab5fd2273"
+    },
+    "tests/structured_organization_identity.test.cjs": {
+      "bytes": 5406,
+      "sha256": "32246766ac7d4778adab8064b27c7ea7de725bbbcc508781f4238b7992d382b6"
+    },
+    "tests/browser/flat_color_persistence.cjs": {
+      "bytes": 7064,
+      "sha256": "1a4eec281ed357e7159bf19e9e7c27960a957d4e6f4c75f28820fff48870ee45"
+    },
+    "tests/helpers/organization_identity_reproduction.cjs": {
+      "bytes": 2009,
+      "sha256": "9f15e60c6d98d578c6f2586988532551d1dac944f65a7cd925fc1d03092e9fc7"
+    }
+  },
+  "closures": [
+    "TS-OT-STRUCTURED-OPERATIONS-HARDENING-001",
+    "TS-PROJECT-FLATCOLOR-PERSISTENCE-001"
+  ],
+  "previousWorktree": "worktree-before.txt retained; no reverts",
+  "generated": [
+    "artifacts\\evidence\\TS-OT-STRUCTURED-OPERATIONS-HARDENING-001",
+    "artifacts\\generated\\TS-OT-STRUCTURED-OPERATIONS-HARDENING-001"
+  ]
+}

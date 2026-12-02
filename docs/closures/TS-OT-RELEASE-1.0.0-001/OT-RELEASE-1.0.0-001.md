@@ -1,0 +1,32 @@
+# OT-RELEASE-1.0.0-001 · cierre para auditoría
+
+**Organizador y tres skills estables construidos, instalados y verificados. Promoción autorizada por el Owner; pendiente auditoría de release antes de cualquier publicación Git.** No se ejecutaron nuevos encargos artísticos ni se modificaron producto, dibujante o herramientas compartidas.
+
+| Componente | Versión | Distribución |
+|---|---|---|
+| organizador-trazos | 1.0.0 | [ZIP](../../../output/releases/TS-OT-RELEASE-1.0.0-001/packages/organizador-trazos-1.0.0.zip) |
+| inspeccion-trazos | 0.1.0 | [ZIP](../../../output/releases/TS-OT-RELEASE-1.0.0-001/packages/inspeccion-trazos-0.1.0.zip) |
+| organizador-estudio | 2.0.0 | [ZIP](../../../output/releases/TS-OT-RELEASE-1.0.0-001/packages/organizador-estudio-2.0.0.zip) |
+| validacion-secuencia | 0.1.0 | [ZIP](../../../output/releases/TS-OT-RELEASE-1.0.0-001/packages/validacion-secuencia-0.1.0.zip) |
+
+Cada paquete incluye versión, licencia, instalación, inventario, manifiesto SHA-256 y limitaciones. Los tres skills del agente son idénticos byte a byte a sus distribuciones individuales. No contienen implementaciones de Studio ni del módulo determinista. [Sumas externas](../../../output/releases/TS-OT-RELEASE-1.0.0-001/packages/SHA256SUMS.txt) · [Instalación](../../../output/releases/TS-OT-RELEASE-1.0.0-001/INSTALLATION.md).
+
+La decisión arquitectónica recibida acepta la evaluación final: 361 archivos, CRC correcto, 360 sumas y 359 entradas verificadas sin discrepancias; conservación de 138 y 375 recorridos, cinco inversiones acreditadas del maniquí, apariencia conservada, flatColor idéntico desde D0 y reaperturas idénticas. Incorpora la aceptación favorable de la cabra SOL/high. Son antecedentes auditados por el arquitecto, no campañas repetidas en esta release. El FAIL artístico previo y el FAIL original→D0 del maniquí permanecen intactos.
+
+Los cambios de instalación afectan a 37 archivos nuevos o modificados, limitados a identidad de versión, estado de release, metadatos, manifiestos y documentación. Las secciones operativas de los skills y las de autonomía, operación y entrega del núcleo permanecen iguales. Referencias y contratos permanecen byte a byte salvo `skillVersion` en los tres esquemas y ejemplos. El verificador de instalación y la configuración de registro `.codex/config.toml` no cambian. [Diferencias completas](../../../artifacts/evidence/TS-OT-RELEASE-1.0.0-001/candidate-to-stable.diff) · [prueba de conservación operativa](../../../output/releases/TS-OT-RELEASE-1.0.0-001/operational-preservation.json).
+
+Dependencias externas candidatas, **sin promoción**: studio-organization **0.1.0-rc.2** y trazos-deterministas **0.1.0-rc.4**, contratos **1**, EditorDocument **v2**, pin LF `fb490ce214052d3dc700c4dd114da8ece72e808f96c229904565697beccff59d`. Se conservan las listas exactas de fuentes fijadas en la adaptación aceptada. Se comprobaron los SHA-256 y CRC de ambas distribuciones históricas y sus identidades offline. [Fijación exacta](../../../output/releases/TS-OT-RELEASE-1.0.0-001/dependency-pins.json).
+
+Verificación de release: cuatro ZIP correctos; **109 entradas de manifiesto y 113 sumas internas**, inventarios completos; **57 archivos instalados exactos**, también comprobados en una instalación extraída del ZIP. Tres skills extraídos individualmente coinciden con la instalación. Frontmatter, ejemplos/esquemas, enlaces y controles negativos pasan. **10.174 archivos protegidos conservados sin diferencias**, incluidos producto, dibujante, originales y distribuciones históricas. HEAD e índice se mantienen; `git diff --check` pasa. No se repitió la suite artística ni la suite completa del producto, cuya implementación no cambió. [Verificaciones](../../../output/releases/TS-OT-RELEASE-1.0.0-001/verification.json).
+
+Reconocimiento nativo: el selector aceptó una sesión nueva de `organizador-trazos`, sin historial heredado ni sustitución genérica. El especialista declaró las cuatro versiones estables antes de consultar disco, y después obtuvo PASS del verificador. El testimonio prelectura se distingue de la aceptación del selector y de los hashes externos; no hay telemetría interna completa del prompt ni modelo efectivo comprobable. Alcance: inicialización en este entorno Codex sobre Windows; no prueba de otra plataforma, conexión viva ni nuevo mérito artístico. [Evidencia nativa](../../../output/releases/TS-OT-RELEASE-1.0.0-001/NATIVE-RECOGNITION.md).
+
+Se confirmó en el proyecto original y en D0 que `stroke-0335` contiene **604.833 476.167**, corrigiendo la errata de transcripción 475.167. `reversePath` del EditorDocument fijado devuelve exactamente el otro recorrido en ambos sentidos. Grosores: **1** y **1.031 px**; coinciden los ejes geométricos, no se afirma igualdad del área pintada. Ningún recorrido fue modificado. [Evidencia exacta del duplicado](redundancia-geometrica.json).
+
+Las [limitaciones](../../../output/releases/TS-OT-RELEASE-1.0.0-001/LIMITATIONS.md) incluyen variabilidad artística, validación por encargo, discontinuidades locales, recorridos mixtos, redundancias de origen, dependencia de Studio, compatibilidad histórica pendiente, candidatos fijados, miles de recorridos no certificados y alcance nativo limitado. No se certifica competencia universal.
+
+El árbol permanece **modificado**, con cada entrada pendiente clasificada en el [inventario de consolidación](consolidation-inventory.json). Se distinguen release actual, correspondencias por hash con operaciones aceptadas, cierres históricos y artefactos locales/ajenos no seleccionados para publicar. No se borraron archivos ni se ampliaron exclusiones. Quince controles positivos/negativos de la política de artefactos pasan. [Backlog actualizado](backlog-producto.json) conserva el snapshot anterior, reconcilia estados documentales y añade pendientes sin implementarlos. El expediente completo permanece local; las fuentes, cierre y cuatro distribuibles están visibles para revisión. El tamaño máximo de cada ZIP estable es inferior a 100 KB; no requiere LFS por tamaño.
+
+[ZIP de evidencias](../../../artifacts/evidence/TS-OT-RELEASE-1.0.0-001-evidencias.zip) · [SHA-256](../../../artifacts/evidence/TS-OT-RELEASE-1.0.0-001-evidencias.zip.sha256) · [recibo de verificación del expediente](../../../artifacts/evidence/TS-OT-RELEASE-1.0.0-001-package-verification.json).
+
+**Punto de parada:** release preparada e instalada; esperar auditoría. Sin commits, tags ni push.

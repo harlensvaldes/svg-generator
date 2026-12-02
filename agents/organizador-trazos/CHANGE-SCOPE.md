@@ -1,7 +1,5 @@
-# Alcance profesional y operativo
+# Alcance de 1.0.0
 
-Esta integración no añade operaciones al producto. Su conocimiento se resuelve en inspeccion-trazos, organizador-estudio y validacion-secuencia; las herramientas son las ya implementadas en Studio y trazos-deterministas. El núcleo no repite sus manuales ni define otra taxonomía universal.
+Promoción estable autorizada en TS-OT-RELEASE-1.0.0-001. Cambios limitados a versiones, estado de release, metadatos, documentación, manifiestos y empaquetado. Los conocimientos, procedimientos, contratos operativos y verificador de instalación se conservan; solo cambia skillVersion en esquemas y ejemplos. Dependencias candidatas externas sin promoción: studio-organization 0.1.0-rc.2 y trazos-deterministas 0.1.0-rc.4.
 
-Registro ordinario de evolución al cerrar un encargo: herramientas utilizadas; operaciones auxiliares realmente necesarias o ninguna; decisiones creativas relevantes; fricciones/capacidades ausentes; errores y correcciones. Puede compartir la nota de entrega y ser breve. No se inventan porcentajes ni se interpreta ese registro como autorización para desarrollar funciones ausentes.
-
-Se pueden documentar redundancias observadas en la extracción inicial mediante IDs y evidencia visual. No se detectan ni corrigen mediante un algoritmo nuevo, ni se eliminan/duplican/dividen/fusionan recorridos. La igualdad geométrica D0/Df acredita conservación respecto del inicio, no ausencia de redundancias previas.
+No modifica producto, dibujante, extracción, exportador ni implementaciones compartidas. Conserva todos los FAIL históricos. [Limitaciones](LIMITATIONS.md). Validación obligatoria por encargo; no certificación universal.

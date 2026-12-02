@@ -1,5 +1,5 @@
-# inspeccion-trazos · 0.1.0-rc.1
+# inspeccion-trazos · 0.1.0
 
-Candidata de TS-OT-SKILLS-IMPLEMENTATION-001, pendiente de evaluación del arquitecto y del Owner. [Instrucciones](SKILL.md) · [Instalación](INSTALLATION.md) · [Dependencias](dependencies.json) · [Contrato](references/contrato.md).
+Release estable autorizada en TS-OT-RELEASE-1.0.0-001. [Limitaciones](LIMITATIONS.md). [Instrucciones](SKILL.md) · [Instalación](INSTALLATION.md) · [Dependencias](dependencies.json) · [Contrato](references/contrato.md).
 
-No se registra organizador-trazos. Este paquete contiene instrucciones, referencias y esquema de intercambio; no algoritmos de aplicación, geometría o validación. Usa una dependencia determinista compartida. Las comprobaciones iniciales acreditan estructura, contrato y portabilidad documental, no competencia profesional ni una campaña artística. El trabajo requiere capacidades reales de lectura/visión y, según alcance, interacción con Studio. Declarar las carencias y los resultados INDETERMINADOS.
+Paquete independiente de instrucciones, referencias y esquema de intercambio. No instala un agente ni incluye implementaciones del módulo compartido o de Studio. La portabilidad documental, la instalación efectiva y el reconocimiento nativo son comprobaciones distintas. La inicialización no demuestra competencia artística ni guardado/reapertura de una misión. Conservar distribuciones anteriores y declarar capacidades ausentes.

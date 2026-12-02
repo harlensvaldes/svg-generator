@@ -1,22 +1,30 @@
 {
   "skill": "validacion-secuencia",
-  "version": "0.1.0-rc.1",
+  "version": "0.1.0",
   "mandatory": {
     "trazos-deterministas": {
-      "version": "0.1.0-rc.3",
+      "version": "0.1.0-rc.4",
       "contract": 1,
       "documentVersion": 2,
-      "packageSha256": "39627d0400dc4d82ae42daf7db7926a77e075ab06ce371b2af30de49dc80ab15",
-      "editorDocumentSha256Lf": "54db3247240286926e49d26750517090c37a56610431c9267fcdb2af59d8a355",
+      "packageSha256": "2d297c0ce0aac1a5ff0b332e30506e2742b56e70c56bbd210062c009b49092a2",
+      "editorDocumentSha256Lf": "fb490ce214052d3dc700c4dd114da8ece72e808f96c229904565697beccff59d",
       "repositoryLocation": "studio/herramientas/trazos-deterministas",
+      "bundled": false
+    },
+    "studio-organization": {
+      "version": "0.1.0-rc.2",
+      "contract": 1,
+      "packageSha256": "1e5bf3cb8a46ef24e85a8664aa85be3888d1baa7c7b9705fc1da8f79acc5882d",
+      "entryPoint": "StudioEditor.organization",
+      "repositoryLocation": "studio/static/structured-organization.js",
       "bundled": false
     }
   },
   "runtime": {
     "offline": "Node.js20+ for CLI; current browser for independent viewer",
-    "interactive": "Local compatible TrazoStudio and existing browser interaction tool; capability required for organization, playback and real reopen"
+    "interactive": "Compatible running TrazoStudio; discover local JavaScript facade in its page. UI/browser interaction still required for viewing, playback, save and real reopen."
   },
   "otherSkillsRequired": [],
   "providerSpecificDependencies": [],
-  "toolsDocumentationSha256": "5e31ee788629275202f01d9432bdff24ba611edffec521335cd9842a054f35e1"
+  "toolsDocumentationSha256": "046be4fe635c8c8ca5bbc232781395169aa82a8b23b78256acf8b3085c2e2d9b"
 }

@@ -1,0 +1,72 @@
+{
+  "unitTests": [
+    "# tests 313",
+    "# pass 312",
+    "# fail 0",
+    "# skipped 1"
+  ],
+  "studio": {
+    "status": "PASS",
+    "results": [
+      {
+        "case": "goat-permutation",
+        "strokes": 166,
+        "status": "applied",
+        "executionMsObserved": 97.77670000000035,
+        "measurement": "one browser evaluate round trip including validation, commit and synchronous render",
+        "callsToApply": 1,
+        "operations": 1,
+        "historyEntries": 1,
+        "previousMainOrderingUiMoves": 98,
+        "simulationUnchanged": true,
+        "undo": true,
+        "redo": true,
+        "idempotency": true,
+        "noChange": true
+      },
+      {
+        "case": "goat-full",
+        "strokes": 166,
+        "status": "applied",
+        "callsToApply": 1,
+        "operations": 21,
+        "historyEntries": 1,
+        "executionMsObserved": 170.3179,
+        "equalsRecordedC": true,
+        "inversions": [
+          "stroke-0102",
+          "stroke-0052"
+        ],
+        "undo": true,
+        "redo": true,
+        "invalidBatchAtomic": true,
+        "staleRejected": true,
+        "selectionReadOnly": true,
+        "documentReopen": "PASS",
+        "projectReopen": "FAIL",
+        "projectAtoFinal": "FAIL"
+      },
+      {
+        "case": "maniqui-semantic",
+        "strokes": 138,
+        "status": "applied",
+        "operations": 14,
+        "historyEntries": 1,
+        "integrity": "PASS",
+        "undo": true,
+        "redo": true,
+        "postCommitFailure": "applied_visualization_failed"
+      }
+    ],
+    "pageErrors": [],
+    "unavailableCase": "Serpiente 349: no project fixture available in this checkout"
+  },
+  "preservation": {
+    "count": 9044,
+    "status": "PASS"
+  },
+  "diffCheck": "PASS",
+  "index": "empty",
+  "flatColorPrecondition": "No correction closure found; project FAIL remains separately recorded",
+  "publication": "none; no commit or push"
+}

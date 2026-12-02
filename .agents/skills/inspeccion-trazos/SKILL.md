@@ -2,18 +2,18 @@
 name: inspeccion-trazos
 description: Use when an existing TrazoStudio tracing needs visual interpretation, identification of real stroke IDs, inspection of regions or an evidence-based inventory before organization or review. Not for editing the drawing or certifying a sequence.
 metadata:
-  version: "0.1.0-rc.1"
+  version: "0.1.0"
 ---
 
 # Inspección profesional de trazos
 
-Candidata para evaluación. Produce observaciones visuales y geométricas útiles sobre un documento existente, sin editarlo. Las comprobaciones documentales de este skill no demuestran todavía competencia profesional.
+Versión estable; validación obligatoria por encargo. Produce observaciones visuales y geométricas útiles sobre un documento existente, sin editarlo. La identidad estable no certifica competencia universal.
 
 ## Punto de partida y elección de herramientas
 
 Recibe un `.trazo` con documento v2 o una sesión Studio accesible, la referencia visual correspondiente y la pregunta del usuario. Identifica qué documento observas con su huella, fuente y límites de contexto. Si faltan trazos, solicita o deriva su preparación; no generes capas, cambies máscara ni uses otra extracción para inventariarlos.
 
-Localiza y verifica la dependencia según [instalación](INSTALLATION.md) y [herramientas reales](references/herramientas.md). Usa el inventario existente, el visor auxiliar o el inspector integrado según la tarea. No escribas scripts de inspección, geometría o filtros para reemplazar capacidades implementadas. Los datos pueden proceder de otro operador si conservan fuente, huella y evidencia suficiente; no necesitas los otros skills.
+Descubre primero `StudioEditor.organization`: espera `ready`, comprueba `getCapabilities()` y sus schemas, y usa `getDocument()`, `inspect()` y `query()` para el estado y los IDs vigentes. Consulta criterios combinados de zona, grupo, pasada, longitud, grosor, dimensiones, cierre y fijaciones según la pregunta; nombres e interpretación los decide el profesional. Localiza y verifica las dependencias según [instalación](INSTALLATION.md) y [herramientas reales](references/herramientas.md). Usa el inventario existente, el visor auxiliar o el inspector integrado según la tarea. No escribas scripts de inspección, geometría o filtros para reemplazar capacidades implementadas. Los datos pueden proceder de otro operador si conservan fuente, huella y evidencia suficiente; no necesitas los otros skills.
 
 Una captura del documento activo y un archivo guardado son fuentes distintas. Usa `capture-script` para la primera; si no es coherente tras sus intentos acotados, informa y vuelve a obtenerla. No presentes el inventario anterior como vigente. Un resultado offline acredita el archivo, no la sesión actual.
 
@@ -31,7 +31,7 @@ Los recortes y ampliaciones son vistas: conserva la referencia al lienzo complet
 
 ## Solo lectura
 
-El documento, geometría, clasificación, pertenencias y secuencia permanecen iguales. Filtros, IDs, aislamiento y encuadre son visuales. Una selección explícita mediante lista/lienzo o `StudioEditor.select(ids)` es una acción de vista existente, no una edición ni una aprobación; conserva o recupera el contexto de vista previo cuando corresponda. Para una captura estricta sin cambiar ni selección, usa el visor separado y el capturador de solo lectura.
+El documento, geometría, clasificación, pertenencias y secuencia permanecen iguales. Filtros, IDs, aislamiento y encuadre son visuales. Una selección explícita mediante lista/lienzo o `StudioEditor.organization.select({expected, ids})` con tokens vigentes es una acción de vista existente, no una edición ni una aprobación; conserva o recupera el contexto de vista previo cuando corresponda. Para una captura estricta sin cambiar ni selección, usa el visor separado y el capturador de solo lectura.
 
 No invoques Proponer zonas, asignaciones, inversión, políticas, limpieza ni historial desde esta tarea de inspección. Si detectas un problema, descríbelo con sus IDs y consecuencia para que una operación autorizada lo corrija. No alteres el estado para hacer que la observación parezca correcta.
 
@@ -39,4 +39,4 @@ No invoques Proponer zonas, asignaciones, inversión, políticas, limpieza ni hi
 
 Entrega una nota breve de composición, regiones/IDs pertinentes, paths mixtos, posibles fragmentos y dudas, con fuente y huella. Añade solo medidas y vistas que sustentan las observaciones. Usa el formato [contrato](references/contrato.md) cuando el consumidor requiera intercambio estructurado. La evidencia distingue datos exactos, calculados, aproximados y dependientes del navegador. La falta de referencia o visibilidad se declara, no se completa con anatomía supuesta.
 
-No emitas aprobación artística, integridad D0/Df ni persistencia a partir de este inventario. Conserva los artefactos conforme a la política del proyecto y declara el estado Git si el encargo incluye cierre de repositorio.
+Registra de forma compacta consultas y selecciones realmente realizadas, vistas/herramientas auxiliares y dudas; si no mediste una cantidad, dilo. No emitas aprobación artística, integridad D0/Df ni persistencia a partir de este inventario. Conserva los artefactos conforme a la política del proyecto y declara el estado Git si el encargo incluye cierre de repositorio.

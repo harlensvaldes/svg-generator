@@ -410,7 +410,10 @@
   }
   function loaded(){flatReady=flatWorkspace.reset(state.file);animationPreview.close();workspace.reset();strokeInspector?.reset();traceColorVisible=true;history=E.history(E.create(state.width,state.height));selected.clear();versions=[];pendingVersion=null;sourceStrokes=null;appliedMask=[];appliedOptions='';lastSvg='';maskLoaded=false;localMask=null;maskBaseFile=null;maskBaseKey='';maskImageData=null;listLimit=250;maskZoomOffset={x:0,y:0};manualZoom=false;setZoom(1);maskCanvas.width=state.width;maskCanvas.height=state.height;setMode('mask');render();const file=state.file;flatReady.then(()=>{if(file===state.file&&!history.past.length){history.present.flatColorSnapshot=flatWorkspace.getSnapshot();syncStatus();}}).catch(error=>toast(error.message));}
   function generated(data){
-    if(restoring)return;animationPreview.close();workspace.reset();strokeInspector?.reset();const edits=E.clone(doc().maskEdits),next=E.create(data.width,data.height);next.strokes=recordFromSvg(data.files['trazos.svg'].data);next.maskEdits=edits;flatWorkspace.generated();next.flatColorSnapshot=flatWorkspace.getSnapshot();
+    if(restoring)return;animationPreview.close();workspace.reset();strokeInspector?.reset();const edits=E.clone(doc().maskEdits),next=E.create(data.width,data.height);next.strokes=recordFromSvg(data.files['trazos.svg'].data);next.maskEdits=edits;
+    // Saved layers still hydrate legacy projects without editor data. Only an
+    // actual generation may add a color revision; opening a project is a read.
+    if(!state.restoring)flatWorkspace.generated();next.flatColorSnapshot=flatWorkspace.getSnapshot();
     if(pendingVersion)remember(pendingVersion);pendingVersion=null;history=E.history(next);selected.clear();sourceStrokes=data.files['trazos.svg'].data;appliedMask=E.clone(edits);appliedOptions=optionsKey();lastSvg='';maskLoaded=false;setMode('traces');render();
   }
   function restore(data,legacyUi){
@@ -490,6 +493,14 @@
   function refreshStrokes(){lastSvg='';render();if(activeView()==='animation')playAnimation();}
   function setOuterWidth(width){const next=E.clone(doc());for(const stroke of next.strokes)if(stroke.outer)stroke.width=width;change('Cambiar grosor exterior',next);}
   window.StudioEditor={processingSourceFile,flatColorPending,paintExportBlocker,serializeFlatColor:()=>flatWorkspace.serialize(),restoreFlatColor,validateFlatColorProject,flatColorBusy:()=>flatWorkspace.busy(),dockedInspector:true,localMaskPreview:true,refreshMaskPreview,loaded,generated,changedView,maskPreview,layersChanged:syncVisibility,svg,serialize,restore,validateProject:validateEditor,validateResult,refreshStrokes,setOuterWidth,maskEdits:()=>E.clone(doc().maskEdits),hasStrokes:()=>Boolean(doc().strokes.length),geometry:workspace.geometry,analyzeGroups:workspace.analyze,beginGeneration:()=>{flatWorkspace.cancel();workspace.reset();strokeInspector?.reset();pendingVersion=state.result?captureVersion():null;},select,setMode};
+  window.StudioEditor.organization=StructuredOrganization.attach(E,{
+    read:doc,scope:()=>history,revision:()=>state.revision,
+    available:()=>Boolean(state.file&&state.result&&doc().strokes.length&&!state.restoring&&!restoring&&!$('#processing-dialog').open&&!workspace.isBusy()&&!flatWorkspace.busy()),
+    commit:(next,label)=>E.commit(history,label,next),
+    afterCommit:()=>{markDirty();render();if(activeView()==='mask')scheduleLiveMask();},
+    selection:()=>[...selected],select,
+    historyInfo:()=>({past:history.past.length,future:history.future.length,limit:history.limit}),
+  });
   document.body.classList.add('manual-studio');brushCursor.hidden=true;
   if(state.file){loaded();if(state.result)generated(state.result);}else{syncStatus();syncVisibility();}
 })();

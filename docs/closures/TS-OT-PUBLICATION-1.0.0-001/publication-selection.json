@@ -1,0 +1,784 @@
+{
+  "task": "TS-OT-PUBLICATION-1.0.0-001",
+  "base": "3aef75b0dfd11fd93362faa551c0024df70a5ee1",
+  "remote": "origin/main",
+  "authorization": "Owner explicitly requested commit and push of all changes and clean worktree",
+  "selectedFiles": [
+    {
+      "path": ".agents/skills/inspeccion-trazos/INSTALLATION.md",
+      "bytes": 2334,
+      "sha256": "561fb1d94ad4309cd2ccd630f3a1b3ede34fd04be72456becc55777d29b8633e",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": ".agents/skills/inspeccion-trazos/INVENTORY.txt",
+      "bytes": 359,
+      "sha256": "abe6189be2e58acd32111759c5f47f0ced9decba906efec7e2f72c85ed710ed2",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": ".agents/skills/inspeccion-trazos/MANIFEST.json",
+      "bytes": 2148,
+      "sha256": "47d3dc6f4d1f29e535e9a4c4c04189dd37721b5f0d7c726bfadad45bd0005c59",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": ".agents/skills/inspeccion-trazos/README.md",
+      "bytes": 691,
+      "sha256": "0d144a9b81ce1ae63d7d3da0bee37e80f1f989af8312156bc0921163ebf2cfd0",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": ".agents/skills/inspeccion-trazos/SHA256SUMS.txt",
+      "bytes": 1179,
+      "sha256": "8597e6e073a0056e4abd90609e324fec43a107e33d478f6bd2696cad692aa9ab",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": ".agents/skills/inspeccion-trazos/SKILL.md",
+      "bytes": 5745,
+      "sha256": "ceba01108e22191c7c9da826b06735f69d47ca0b6a9265ba63e8f39b9c38cfa0",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": ".agents/skills/inspeccion-trazos/dependencies.json",
+      "bytes": 1248,
+      "sha256": "98cd6379af5bc97de4a2850b01d5781e4e6a291db84f07b432cd0764c334dded",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": ".agents/skills/inspeccion-trazos/references/contrato.schema.json",
+      "bytes": 2853,
+      "sha256": "df6638e61a42997460dcb85ff2cd3de2defb3d59c53c9b89e9a7d1bf7b0bbc58",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": ".agents/skills/inspeccion-trazos/references/example.json",
+      "bytes": 683,
+      "sha256": "87ed903749245e4f6cca88530c8c0c21ca2414eb24c183b28eee6fd84a12bbb6",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": ".agents/skills/inspeccion-trazos/references/herramientas.md",
+      "bytes": 8869,
+      "sha256": "046be4fe635c8c8ca5bbc232781395169aa82a8b23b78256acf8b3085c2e2d9b",
+      "sourceCategory": "accepted-operation-correlated"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/INSTALLATION.md",
+      "bytes": 2340,
+      "sha256": "088a0b40ffa2f86d213495b4a26f3821da7e298c0c432aa5ca2ea38501fcbed6",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/INVENTORY.txt",
+      "bytes": 509,
+      "sha256": "b36e3dd419af922688f314e52052d63f4ddfb0c5d36692abcc92cc76aae4b26c",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/MANIFEST.json",
+      "bytes": 2791,
+      "sha256": "6369682b82acabe89a8e55ac5f9486df332b7d6a038f7a7520e19ba9a0c40338",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/README.md",
+      "bytes": 693,
+      "sha256": "2a6f200ce5d282af552a50a13cf85b3e407dbf9a5cfc5e9a930cd30d7c09a008",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/SHA256SUMS.txt",
+      "bytes": 1549,
+      "sha256": "e167b3ee8c2cdca3096c21075c48fa4ae232a25f4afb721222f6554608077cbb",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/SKILL.md",
+      "bytes": 8471,
+      "sha256": "e9d322b982c4087400acf7d81086ced2c880e9d60913caf913bad31d2846b007",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/dependencies.json",
+      "bytes": 1250,
+      "sha256": "7d9756694a68d5267fe2b2e33242a97009f14b46a3420a32fadb1dfb915e5958",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/references/contrato.md",
+      "bytes": 2032,
+      "sha256": "a39da6f8038205092f057daa456afeeca230f0bb4f5e19b9cebffaac6df36e12",
+      "sourceCategory": "accepted-operation-correlated"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/references/contrato.schema.json",
+      "bytes": 3681,
+      "sha256": "d2082a70469c5ec90cd2d9effa67b26c78ed61f886860f23dd5405ac956c30f0",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/references/example.json",
+      "bytes": 700,
+      "sha256": "ca8cfed8f487ce21e5d0e7dac437c591512d824d908f2edbe76225493dc40f6d",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/references/exportacion.md",
+      "bytes": 2450,
+      "sha256": "c0559e9814d2a69f0f25ca2a443ff769d4f8065113a8e7f179235d5b9228f2b8",
+      "sourceCategory": "accepted-operation-correlated"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/references/herramientas.md",
+      "bytes": 8869,
+      "sha256": "046be4fe635c8c8ca5bbc232781395169aa82a8b23b78256acf8b3085c2e2d9b",
+      "sourceCategory": "accepted-operation-correlated"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/references/operacion-studio.md",
+      "bytes": 7895,
+      "sha256": "a37faa3336f2518455b320978dd42c8c2207f35fe438d735ab88b521767cb4f0",
+      "sourceCategory": "accepted-operation-correlated"
+    },
+    {
+      "path": ".agents/skills/validacion-secuencia/INSTALLATION.md",
+      "bytes": 2343,
+      "sha256": "66ad38a92621332bb8e17af427d2055e4d29435381cb22035290b35b6fdab968",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": ".agents/skills/validacion-secuencia/INVENTORY.txt",
+      "bytes": 353,
+      "sha256": "7f65bd0a96e35cd9f3b952d18147b242203259927913a62c51610c192bc7dca1",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": ".agents/skills/validacion-secuencia/MANIFEST.json",
+      "bytes": 2145,
+      "sha256": "5a6850b3dcb0fcf7fea49122e1db7105bbdce9c3d976613bad0a518d5bf91165",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": ".agents/skills/validacion-secuencia/README.md",
+      "bytes": 694,
+      "sha256": "04dab598b806984cbc077a798f999e23c78716cf649cd048ed3404412832d902",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": ".agents/skills/validacion-secuencia/SHA256SUMS.txt",
+      "bytes": 1173,
+      "sha256": "8e2e7b812671f7856ea6e3e3dc6c5087d33d5359c68b4050f42a9b2a3f1a7045",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": ".agents/skills/validacion-secuencia/SKILL.md",
+      "bytes": 7731,
+      "sha256": "55db19111cf85922bdad9f26c64db781e8f9b6b35b4e7b64d0814d0c3cf7938d",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": ".agents/skills/validacion-secuencia/dependencies.json",
+      "bytes": 1251,
+      "sha256": "3274c2d9205017408bdda265a4ae18d78b80877271bbcaa996198c6d272dde85",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": ".agents/skills/validacion-secuencia/references/contrato.schema.json",
+      "bytes": 6284,
+      "sha256": "278d7ce9e7058cd92329ba5bd818e67bfdd98fc78005b57434db44f801d604ae",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": ".agents/skills/validacion-secuencia/references/evidencia.md",
+      "bytes": 5871,
+      "sha256": "15bb5524ee1b0dce445707d23e571409de876a614b0330c575c84c534fe67ba3",
+      "sourceCategory": "accepted-operation-correlated"
+    },
+    {
+      "path": ".agents/skills/validacion-secuencia/references/example.json",
+      "bytes": 956,
+      "sha256": "8fa137dafd8882aef16ef5f00755ae327b6b5e02d1826b32ac19b23f2bed22d5",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": ".agents/skills/validacion-secuencia/references/herramientas.md",
+      "bytes": 8869,
+      "sha256": "046be4fe635c8c8ca5bbc232781395169aa82a8b23b78256acf8b3085c2e2d9b",
+      "sourceCategory": "accepted-operation-correlated"
+    },
+    {
+      "path": ".codex/agents/organizador-trazos.toml",
+      "bytes": 6786,
+      "sha256": "7c5f109f6079805d949474b697271122110a8d301b667c01f4f65dd42701c996",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "agents/organizador-trazos/CHANGE-SCOPE.md",
+      "bytes": 672,
+      "sha256": "096c989632fc37d1b318c45d40670615e715a504ccec3f6a7ee1150536b7f804",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "agents/organizador-trazos/CORE.md",
+      "bytes": 6278,
+      "sha256": "bed4de7d2c323b1c0190322481bc55581246f6564bad04920c0383d1735eb14b",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "agents/organizador-trazos/INSTALLATION.md",
+      "bytes": 3139,
+      "sha256": "db94af02c4caa0d164d3003921e85d6a73e085bb0925d1d799fa33545e980167",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "agents/organizador-trazos/README.md",
+      "bytes": 769,
+      "sha256": "40862efbf5b2b78eb9ba4e379070491b08d5f1ca5f676b0df988a4495c8eb535",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "agents/organizador-trazos/dependencies.json",
+      "bytes": 1842,
+      "sha256": "4c4378bab43aafb9d4bb6de7a80074d6e60affeb56d55db699e24091b2dde079",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "agents/organizador-trazos/verify_install.py",
+      "bytes": 5031,
+      "sha256": "f09e33b25c3bccb054f25006fa70a5cd7e32d6e0a7751966e838f5eee2c0c0a8",
+      "sourceCategory": "accepted-operation-correlated"
+    },
+    {
+      "path": "studio/herramientas/trazos-deterministas/CONTRACT.md",
+      "bytes": 21365,
+      "sha256": "21f4f2a73286131ba817c93e6abc150dd0fa9d023013ab836e35055f1526e00c",
+      "sourceCategory": "accepted-operation-correlated"
+    },
+    {
+      "path": "studio/herramientas/trazos-deterministas/INSTALLATION.md",
+      "bytes": 2929,
+      "sha256": "e6575e1e8cdb7ac9a701724927919eed94735e9cb32079870ba1eb9198b27f55",
+      "sourceCategory": "accepted-operation-correlated"
+    },
+    {
+      "path": "studio/herramientas/trazos-deterministas/README.md",
+      "bytes": 11058,
+      "sha256": "7d1610448578c0a2cc698c1133463f0d2d2353f489f3226cede0689afe9794f9",
+      "sourceCategory": "accepted-operation-correlated"
+    },
+    {
+      "path": "studio/herramientas/trazos-deterministas/editor-document.lock.json",
+      "bytes": 318,
+      "sha256": "96d7199864e653920d84e5cf533c316bf6a1f04906476bb45d6fee4cc6dc6ce0",
+      "sourceCategory": "accepted-operation-correlated"
+    },
+    {
+      "path": "studio/herramientas/trazos-deterministas/package.json",
+      "bytes": 564,
+      "sha256": "71097c25c7405cf26ddd678fc2e36ada1315b9495742468c7ff98898c072181b",
+      "sourceCategory": "accepted-operation-correlated"
+    },
+    {
+      "path": "studio/herramientas/trazos-deterministas/scripts/build_package.py",
+      "bytes": 4081,
+      "sha256": "6f8b9540951d7dedb383451d1b05ce030c7ebac38396be3ad5e0c01bc1d01719",
+      "sourceCategory": "accepted-operation-correlated"
+    },
+    {
+      "path": "studio/herramientas/trazos-deterministas/src/canonical.js",
+      "bytes": 6453,
+      "sha256": "048f528fb31c5a81f2994029ab3234624fc01d3e06c3e42ad6ffb93ac495eb74",
+      "sourceCategory": "accepted-operation-correlated"
+    },
+    {
+      "path": "studio/herramientas/trazos-deterministas/tests/prune-compatibility.test.cjs",
+      "bytes": 5236,
+      "sha256": "d89456f60ad12f6581c7c83a8a17a0f47b7c90b6f0c8b26cddb478ae3112bc67",
+      "sourceCategory": "accepted-operation-correlated"
+    },
+    {
+      "path": "studio/static/editor-document.js",
+      "bytes": 15293,
+      "sha256": "f77ef4a969c667448b6eaf746fd85faa146943516625712cca3fce60edb01703",
+      "sourceCategory": "accepted-operation-correlated"
+    },
+    {
+      "path": "studio/static/index.html",
+      "bytes": 30379,
+      "sha256": "bbd99f5e90fb6f1a0258eef57091fb6f658d5d61a6d38e70de56d7408eebbcdd",
+      "sourceCategory": "accepted-operation-correlated"
+    },
+    {
+      "path": "studio/static/stroke-workspace.js",
+      "bytes": 26102,
+      "sha256": "187f1bd2b4d07cb5a8755760934e24b562dbe45a1e06d216776175b4ceca45fe",
+      "sourceCategory": "accepted-operation-correlated"
+    },
+    {
+      "path": "studio/static/studio-editor.js",
+      "bytes": 58047,
+      "sha256": "11337bc4967858deffccb9af106e810b1a7cd45cc886c4456a2fabe35c5fa12e",
+      "sourceCategory": "accepted-operation-correlated"
+    },
+    {
+      "path": "tests/flat_color_project.test.cjs",
+      "bytes": 6569,
+      "sha256": "3e167ef9d0e85e4cf58c6637bc0c8881ef3560068b78325565333aed7bc8da47",
+      "sourceCategory": "accepted-operation-correlated"
+    },
+    {
+      "path": ".agents/skills/inspeccion-trazos/LIMITATIONS.md",
+      "bytes": 1970,
+      "sha256": "fc30175816e119053938591e9e31189cbe9767d7fa76de0172c874a3f4c2f394",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/LIMITATIONS.md",
+      "bytes": 1970,
+      "sha256": "fc30175816e119053938591e9e31189cbe9767d7fa76de0172c874a3f4c2f394",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/references/lote-ejemplo.json",
+      "bytes": 1623,
+      "sha256": "4512190121e5f9e7ec8fd7b19f7b1e4fcafcd4293d90ba965919174b3c983052",
+      "sourceCategory": "accepted-operation-correlated"
+    },
+    {
+      "path": ".agents/skills/validacion-secuencia/LIMITATIONS.md",
+      "bytes": 1970,
+      "sha256": "fc30175816e119053938591e9e31189cbe9767d7fa76de0172c874a3f4c2f394",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "agents/organizador-trazos/LIMITATIONS.md",
+      "bytes": 1970,
+      "sha256": "fc30175816e119053938591e9e31189cbe9767d7fa76de0172c874a3f4c2f394",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "docs/closures/TS-OT-PROFESSIONAL-ADAPTATION-001/TS-OT-PROFESSIONAL-ADAPTATION-001.md",
+      "bytes": 8660,
+      "sha256": "e2a381f9bd3df771092857494ce2ef5381304b8528eff97e25d553b2d798ed1c",
+      "sourceCategory": "historical-closure"
+    },
+    {
+      "path": "docs/closures/TS-OT-PROFESSIONAL-ADAPTATION-001/modifications.json",
+      "bytes": 13460,
+      "sha256": "883b6f76ccda94fc05cdb27f7d1dc78a470bd8152e821199c1cfe643c6f51234",
+      "sourceCategory": "historical-closure"
+    },
+    {
+      "path": "docs/closures/TS-OT-PROFESSIONAL-ADAPTATION-001/plan.md",
+      "bytes": 2294,
+      "sha256": "a2b88808c9cf58f43caeb5c083109f14b24d91b0968e02440937cf9302243c58",
+      "sourceCategory": "historical-closure"
+    },
+    {
+      "path": "docs/closures/TS-OT-PROFESSIONAL-ADAPTATION-001/verification.json",
+      "bytes": 5268,
+      "sha256": "7150fbb99d487ea8f60a934740d5c30590a21f6af6f0f3b9ab815e21391ebb72",
+      "sourceCategory": "historical-closure"
+    },
+    {
+      "path": "docs/closures/TS-OT-PROFESSIONAL-ADAPTATION-001/versions.json",
+      "bytes": 1540,
+      "sha256": "b218db343c38e24bbc1e8e4463544f57587b123401789bee27259b145ac3483d",
+      "sourceCategory": "historical-closure"
+    },
+    {
+      "path": "docs/closures/TS-OT-PROFESSIONAL-FINAL-VALIDATION-001/TS-OT-PROFESSIONAL-FINAL-VALIDATION-001.md",
+      "bytes": 2132,
+      "sha256": "4b4a3fac0dad555e2a8fc5db8ea5fd17b9b93ee57ac7564aed014885f1bf7540",
+      "sourceCategory": "historical-closure"
+    },
+    {
+      "path": "docs/closures/TS-OT-PROFESSIONAL-PILOT-002/TS-OT-PROFESSIONAL-PILOT-002-SOL-HIGH-001.md",
+      "bytes": 13104,
+      "sha256": "8336b16fb5cfc4ec5f3d463c5e759ecef313252eb7fbd01e02fb7565232771d8",
+      "sourceCategory": "historical-closure"
+    },
+    {
+      "path": "docs/closures/TS-OT-PROFESSIONAL-PILOT-002/TS-OT-PROFESSIONAL-PILOT-002.md",
+      "bytes": 6454,
+      "sha256": "25e77c917766212e0630f4e5a027a84fa629966cdf10768fee657d4f0f350cda",
+      "sourceCategory": "historical-closure"
+    },
+    {
+      "path": "docs/closures/TS-OT-RELEASE-1.0.0-001/OT-RELEASE-1.0.0-001.md",
+      "bytes": 6522,
+      "sha256": "17e2f2b0db4d074dceaa1dcc40ab5c1fd50d7b66369b3672d83bddc27ad4edab",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "docs/closures/TS-OT-RELEASE-1.0.0-001/backlog-producto.json",
+      "bytes": 35519,
+      "sha256": "68799862568021aff44135ca4df2ebcdfbb9aab4bb94f458ac981c57f9ae4bf2",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "docs/closures/TS-OT-RELEASE-1.0.0-001/consolidation-inventory.json",
+      "bytes": 184259,
+      "sha256": "b2f2acbe2669798425bf93adec8ca6767a8c6b6ddace8dca680e80140c4db225",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "docs/closures/TS-OT-RELEASE-1.0.0-001/plan.md",
+      "bytes": 931,
+      "sha256": "f9433ec105f2704c2f84acc147d30f3cac5b11da4e0351191786b73200a4d737",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "docs/closures/TS-OT-RELEASE-1.0.0-001/redundancia-geometrica.json",
+      "bytes": 2850,
+      "sha256": "b8a25128ef69970ddcfbac15e512f557ff7386b14e81a3d3d2ce423f1a1e55f2",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "docs/closures/TS-OT-STRUCTURED-OPERATIONS-001/TS-OT-STRUCTURED-OPERATIONS-001.md",
+      "bytes": 10604,
+      "sha256": "14a5cee1cab2fae57942d5659f553e4452efb45904046b624bc5c0d75b4f5cfb",
+      "sourceCategory": "accepted-operation-correlated"
+    },
+    {
+      "path": "docs/closures/TS-OT-STRUCTURED-OPERATIONS-001/modifications.json",
+      "bytes": 4522,
+      "sha256": "25171b806b059136d05fd159cafdd1c88b1a00f1af6c7a6fdb9070a6c4109f3b",
+      "sourceCategory": "historical-closure"
+    },
+    {
+      "path": "docs/closures/TS-OT-STRUCTURED-OPERATIONS-001/plan.md",
+      "bytes": 2753,
+      "sha256": "28fb4fb8657f54bc7a95176ef226359c609782abeaa7e8cc2bd5befbab404e79",
+      "sourceCategory": "accepted-operation-correlated"
+    },
+    {
+      "path": "docs/closures/TS-OT-STRUCTURED-OPERATIONS-001/verification.json",
+      "bytes": 1925,
+      "sha256": "faa29b19848b0a8a3e0cba7ccfe123b3ed972d9d55817c6115d85d811dca29d0",
+      "sourceCategory": "accepted-operation-correlated"
+    },
+    {
+      "path": "docs/closures/TS-OT-STRUCTURED-OPERATIONS-001/versions.json",
+      "bytes": 1199,
+      "sha256": "f0501e7687d8a806244e984e50e1908df6c5f08fae468cd8d2395c2587e83f5c",
+      "sourceCategory": "accepted-operation-correlated"
+    },
+    {
+      "path": "docs/closures/TS-OT-STRUCTURED-OPERATIONS-HARDENING-001/TS-OT-STRUCTURED-OPERATIONS-HARDENING-001.md",
+      "bytes": 9809,
+      "sha256": "9ebc7e3af5d3b13c337f5ecf14e9677fd207a0752587013a713a9425ae0fbc81",
+      "sourceCategory": "historical-closure"
+    },
+    {
+      "path": "docs/closures/TS-OT-STRUCTURED-OPERATIONS-HARDENING-001/modifications.json",
+      "bytes": 2286,
+      "sha256": "a1bee3474d5ea5448be1d2a205b85dae9b28c68d0f3c0e0f50af9f0d69581314",
+      "sourceCategory": "historical-closure"
+    },
+    {
+      "path": "docs/closures/TS-OT-STRUCTURED-OPERATIONS-HARDENING-001/plan.md",
+      "bytes": 2421,
+      "sha256": "00c851ce0dd7634edbc27cef04f564003e76ea36b78f6e41ee7b0da2b4ff7ebf",
+      "sourceCategory": "historical-closure"
+    },
+    {
+      "path": "docs/closures/TS-OT-STRUCTURED-OPERATIONS-HARDENING-001/verification.json",
+      "bytes": 4910,
+      "sha256": "a1a9928da5eeab9f2f86c0d125cc0e381087434595ce06760d8f13c870cb0372",
+      "sourceCategory": "historical-closure"
+    },
+    {
+      "path": "docs/closures/TS-OT-STRUCTURED-OPERATIONS-HARDENING-001/versions.json",
+      "bytes": 907,
+      "sha256": "b9f4ebc2a0c58613c20a9d85484990b9ccc37e41fd11c7cef8231de5a2bdd876",
+      "sourceCategory": "historical-closure"
+    },
+    {
+      "path": "docs/closures/TS-PROJECT-FLATCOLOR-PERSISTENCE-001/TS-PROJECT-FLATCOLOR-PERSISTENCE-001.md",
+      "bytes": 4644,
+      "sha256": "f9cd969d3062eeca8707d3964db8b9d132f4c48d336e37773ee2718c6c03c855",
+      "sourceCategory": "historical-closure"
+    },
+    {
+      "path": "docs/organization-api.md",
+      "bytes": 14229,
+      "sha256": "d276c0f7183922061e882a0697341383717cea649c4b247688bb3b798462feeb",
+      "sourceCategory": "accepted-operation-correlated"
+    },
+    {
+      "path": "examples/organization/plan-selection.js",
+      "bytes": 1129,
+      "sha256": "09ffe552aa904666fb7210765b55f0b28364e75ddb2fa5fce1c5dc425803ba93",
+      "sourceCategory": "accepted-operation-correlated"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/INSTALLATION.md",
+      "bytes": 3332,
+      "sha256": "f34b5ce4589eaf62a486931bb2731fba2ded9c101fbb8d5601c297cba8a211a9",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/LIMITATIONS.md",
+      "bytes": 1970,
+      "sha256": "fc30175816e119053938591e9e31189cbe9767d7fa76de0172c874a3f4c2f394",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/NATIVE-RECOGNITION.md",
+      "bytes": 2389,
+      "sha256": "e7d2bed3acca14e59bffbfdb01dc263c9d7ce507d0086e413830bdcecb573975",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/README.md",
+      "bytes": 1137,
+      "sha256": "ee6ff1217bbd853e1d1210ef9c756e2feef60d6cba78bbdd243621e45c67d676",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/dependency-pins.json",
+      "bytes": 1065,
+      "sha256": "6982094b94fd9d7114fbae997615bcb05b25e9a7b77fae18fddd4f5b4e0eab25",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/dibujante-preservation.json",
+      "bytes": 7494,
+      "sha256": "98efdb628d1a22bda1d67fd452ea62d597c3896d8af9796d3910e9df361910c5",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/environment.json",
+      "bytes": 459,
+      "sha256": "39d3807daac444641bb05f20b058956c90963b31edb0b3f8aa6f258699fb5fb5",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/extracted-installation.json",
+      "bytes": 1135,
+      "sha256": "fa8a58dbdbcac1c682c2161e4226ff21755996a598cd2208e7c47fb83ebd9e65",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/individual-installations.json",
+      "bytes": 438,
+      "sha256": "a957d1c9bfdf87ea45aeb3b7561f16d6e0183cb1156eaf869c529fd463c08e7b",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/installed-contracts.json",
+      "bytes": 1134,
+      "sha256": "76c2747ceeb7de6d054d46c1469d6124d825d28664edfb64aa465c9945acc102",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/installed-payload.json",
+      "bytes": 17804,
+      "sha256": "e5665cf96c566178037ed01dc846923dd7c104e45423ae955fb3639d3b5b7d41",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/installed-verification.json",
+      "bytes": 1135,
+      "sha256": "fa8a58dbdbcac1c682c2161e4226ff21755996a598cd2208e7c47fb83ebd9e65",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/native-recognition.json",
+      "bytes": 868,
+      "sha256": "e781d576c38db4ffd109af51c9407442daf9653dd6db2a308eaffddb52df2d08",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/operational-preservation.json",
+      "bytes": 1071,
+      "sha256": "e50bc70fba5620138575379f8b781466f24b29364bfe52a0a2a02723bb2ae4a9",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/package-verification.json",
+      "bytes": 1518,
+      "sha256": "138c6b2594bbae5f0b60fad87c8235c55fbf9d0a77cec12409aaeea20c72632c",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/packages.json",
+      "bytes": 817,
+      "sha256": "ae9c8c86aeb89af6ac870c76f52f0f37a6a6be933d8c7972fb4cb2a83a8effbb",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/packages/SHA256SUMS.txt",
+      "bytes": 382,
+      "sha256": "2a802162f4097522241cd0272f57a259e06c382a65c96f4713e5bff875f3bf07",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/packages/inspeccion-trazos-0.1.0.zip",
+      "bytes": 17830,
+      "sha256": "bc5f47c8dc97125e3c191d194c9a70b0ecb4e09c2dc5d65e70a57b24ecf5991e",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/packages/inspeccion-trazos-0.1.0.zip.sha256",
+      "bytes": 95,
+      "sha256": "d49a8ec28402d88525a5ebf6c200613ade63301ca7caad89436e5889bd388c74",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/packages/organizador-estudio-2.0.0.zip",
+      "bytes": 26938,
+      "sha256": "adad829cff7edc5c4e351a93090c05f26da8271de662f4efb8f7073036750734",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/packages/organizador-estudio-2.0.0.zip.sha256",
+      "bytes": 97,
+      "sha256": "6ebd0bc37931427a91ca576d525fd3aee59e5d14c3440276b625060f1a07ae4d",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/packages/organizador-trazos-1.0.0.zip",
+      "bytes": 99932,
+      "sha256": "d293ed006cad49a0ff09186920b51d11645876e2e35d77902a1faa6e3b0dd807",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/packages/organizador-trazos-1.0.0.zip.sha256",
+      "bytes": 96,
+      "sha256": "a3ea84e92ce8371e091d9edb809d03e4800a7c55e990b0890e51c058e386d21b",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/packages/validacion-secuencia-0.1.0.zip",
+      "bytes": 20943,
+      "sha256": "0a0a88acfb2d45bb570f9e0a124f5ec7b6b5dce91bf0134974214c507ab85a19",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/packages/validacion-secuencia-0.1.0.zip.sha256",
+      "bytes": 98,
+      "sha256": "44778674667204996b3dc7d70511d193e36de2a57a72f805cdaa1336988a40b0",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/preservation.json",
+      "bytes": 238,
+      "sha256": "0e09132d001ca7e5a1b2bdbd802ce6b393d62057cedb4247ca8baf467774e404",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/staging-contracts.json",
+      "bytes": 1134,
+      "sha256": "76c2747ceeb7de6d054d46c1469d6124d825d28664edfb64aa465c9945acc102",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "output/releases/TS-OT-RELEASE-1.0.0-001/verification.json",
+      "bytes": 7350,
+      "sha256": "b745451cf2a37e7a71ca5261d10fae0e30dd48461901ddeafdecc2404ba0c85d",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "scripts/check_organizer_adaptation.cjs",
+      "bytes": 8983,
+      "sha256": "ff43fedd98ee72548cbc0c47a2cc15433eea5f4ae6aa3b0db1df176b753705a3",
+      "sourceCategory": "accepted-operation-correlated"
+    },
+    {
+      "path": "scripts/check_organizer_adaptation.py",
+      "bytes": 6774,
+      "sha256": "07efab3e3afa63d486d2a6a316d1321e5518cee460c4f40c635bd73523b4bb55",
+      "sourceCategory": "accepted-operation-correlated"
+    },
+    {
+      "path": "scripts/check_organizer_native_session.py",
+      "bytes": 5126,
+      "sha256": "6e41af2465a9ee5d1711c08df7ec601612c5eede9c9e08e2ef32cd581feb1ee9",
+      "sourceCategory": "accepted-operation-correlated"
+    },
+    {
+      "path": "scripts/check_organizer_packages.py",
+      "bytes": 4260,
+      "sha256": "15a2a5dff20c0f0d4618d9afa06285f18590e52173bf9d9d7b9e89f785dab7c9",
+      "sourceCategory": "accepted-operation-correlated"
+    },
+    {
+      "path": "scripts/check_organizer_release.py",
+      "bytes": 4650,
+      "sha256": "433d9fa8e209222926fa225ceeb03725d81987489cd1ff55d92b15353362e18f",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "scripts/package_organizer_adaptation.py",
+      "bytes": 15366,
+      "sha256": "b53ddb1a7c707e14644df217b65a64beea90fc35ce37c35c549518856beaeeda",
+      "sourceCategory": "accepted-operation-correlated"
+    },
+    {
+      "path": "scripts/package_organizer_release.py",
+      "bytes": 16150,
+      "sha256": "f50c2fe39629fa26917a954ca0cbd9291fb80d0bd29110b25b5c675e3ac40aed",
+      "sourceCategory": "release-current"
+    },
+    {
+      "path": "scripts/structured_operations_hardening_evidence.py",
+      "bytes": 10230,
+      "sha256": "9beb4aa4b2e4c13ceffc285da901035eff886e15be771b9dfac907aab5fd2273",
+      "sourceCategory": "accepted-operation-correlated"
+    },
+    {
+      "path": "scripts/structured_organization_evidence.py",
+      "bytes": 11075,
+      "sha256": "6fabd5c599eda8387bafdd14c8047de9e425bdd64dcf949f7741723b67ded520",
+      "sourceCategory": "accepted-operation-correlated"
+    },
+    {
+      "path": "studio/static/structured-organization.js",
+      "bytes": 28917,
+      "sha256": "237124148cd74fb81e7297f44f162d7b4f2dcd8ecfa7feee22b9f0f20d0b6523",
+      "sourceCategory": "accepted-operation-correlated"
+    },
+    {
+      "path": "tests/browser/flat_color_persistence.cjs",
+      "bytes": 7064,
+      "sha256": "1a4eec281ed357e7159bf19e9e7c27960a957d4e6f4c75f28820fff48870ee45",
+      "sourceCategory": "accepted-operation-correlated"
+    },
+    {
+      "path": "tests/browser/structured_organization.cjs",
+      "bytes": 13054,
+      "sha256": "fc68338e669d2822e98b89edd937977a221b4fad7af7ffa02ffd4daabff6acac",
+      "sourceCategory": "accepted-operation-correlated"
+    },
+    {
+      "path": "tests/helpers/organization_identity_reproduction.cjs",
+      "bytes": 2009,
+      "sha256": "9f15e60c6d98d578c6f2586988532551d1dac944f65a7cd925fc1d03092e9fc7",
+      "sourceCategory": "accepted-operation-correlated"
+    },
+    {
+      "path": "tests/helpers/organization_reference.cjs",
+      "bytes": 1964,
+      "sha256": "4addde6f799ab270d5876fc7dae1321372eba4de50819afefd68c7fef380a805",
+      "sourceCategory": "accepted-operation-correlated"
+    },
+    {
+      "path": "tests/structured_organization.test.cjs",
+      "bytes": 15506,
+      "sha256": "17c0b5f9512a0ce09b581cf9822756bb28273673792f08084a7d93ef0aca4cf9",
+      "sourceCategory": "accepted-operation-correlated"
+    },
+    {
+      "path": "tests/structured_organization_identity.test.cjs",
+      "bytes": 5406,
+      "sha256": "32246766ac7d4778adab8064b27c7ea7de725bbbcc508781f4238b7992d382b6",
+      "sourceCategory": "accepted-operation-correlated"
+    }
+  ],
+  "localRetainedFiles": 98,
+  "note": "New publication closure files accompany the selected changes. Existing historical dossiers and FAIL remain unchanged."
+}

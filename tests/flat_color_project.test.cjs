@@ -60,3 +60,25 @@ test('se impide exportar capas anteriores después de aplicar otro color',()=>{
   assert.equal(context.canExport(),false);assert.match(messages[0],/Actualiza las capas/);
   context.flatColorPending=()=>false;assert.equal(context.canExport(),true);
 });
+
+test('restaurar una versión interna no entra en el flujo de generación',()=>{
+  const context=vm.createContext({restoring:true,state:{restoring:false},animationPreview:{close(){throw new Error('La restauración no debe entrar en generación');}}});
+  vm.runInContext(source.slice(source.indexOf('  function generated('),source.indexOf('  function restore(data,')),context);
+  assert.doesNotThrow(()=>context.generated({}));
+});
+
+test('una generación real conserva su nueva revisión y el documento apunta a ella',()=>{
+  const E=require('../studio/static/editor-document.js'),events=[];
+  const context=vm.createContext({E,restoring:false,state:{restoring:false},animationPreview:{close(){}},workspace:{reset(){}},strokeInspector:{reset(){}},
+    doc:()=>E.create(64,64),recordFromSvg:()=>[{id:'a',d:'M 1 1 L 20 20',width:2,color:'#000000',outer:false}],
+    flatWorkspace:{generated(){events.push('generated');},getSnapshot:()=>({id:'snapshot-real-generation'})},pendingVersion:null,history:null,selected:new Set(),
+    sourceStrokes:null,appliedMask:null,appliedOptions:null,lastSvg:null,maskLoaded:false,optionsKey:()=>'{generation}',setMode(){},render(){events.push('render');}});
+  vm.runInContext(source.slice(source.indexOf('  function generated('),source.indexOf('  function restore(data,')),context);
+  context.generated({width:64,height:64,files:{'trazos.svg':{data:'source'}}});
+  assert.deepEqual(events,['generated','render']);assert.equal(context.history.present.flatColorSnapshot.id,'snapshot-real-generation');assert.equal(context.history.present.strokes.length,1);
+  // Loading stored layers still hydrates strokes for legacy projects, without
+  // creating a color record or disturbing existing snapshot references.
+  events.length=0;context.state.restoring=true;context.flatWorkspace.getSnapshot=()=>({id:'snapshot-saved'});
+  context.generated({width:64,height:64,files:{'trazos.svg':{data:'source'}}});
+  assert.deepEqual(events,['render']);assert.equal(context.history.present.flatColorSnapshot.id,'snapshot-saved');assert.equal(context.history.present.strokes.length,1);
+});

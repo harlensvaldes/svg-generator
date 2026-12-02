@@ -1,0 +1,24 @@
+{
+  "organization": {
+    "version": "0.1.0-rc.2",
+    "contract": 1
+  },
+  "flatColorPersistence": "20261202-persistence-rc1",
+  "dependency": {
+    "version": "0.1.0-rc.4",
+    "sha256": "2d297c0ce0aac1a5ff0b332e30506e2742b56e70c56bbd210062c009b49092a2",
+    "lock": {
+      "path": "studio/static/editor-document.js",
+      "sha256Lf": "fb490ce214052d3dc700c4dd114da8ece72e808f96c229904565697beccff59d",
+      "bytesLf": 15101,
+      "note": "rc.4 adds strict full permute; grammar, validation, reversal and pruneEmpty unchanged. Deterministic contract 1 compatible. rc.1-rc.3 packages preserved."
+    },
+    "changed": false
+  },
+  "candidate": {
+    "path": "artifacts/generated/TS-OT-STRUCTURED-OPERATIONS-HARDENING-001/packages/studio-organization-0.1.0-rc.2.zip",
+    "sha256": "1e5bf3cb8a46ef24e85a8664aa85be3888d1baa7c7b9705fc1da8f79acc5882d",
+    "bytes": 64543
+  },
+  "stablePromotion": false
+}

@@ -2,12 +2,12 @@
 name: organizador-estudio
 description: Use when an already extracted TrazoStudio drawing needs semantic zones, groups, passes, drawing order or stroke direction organized for a visual narrative. Not for sketch generation, mask editing, coloring or final audiovisual export.
 metadata:
-  version: "2.0.0-rc.1"
+  version: "2.0.0"
 ---
 
 # Organización profesional de secuencias
 
-Candidata para evaluación. Organiza un dibujo ya extraído mediante las operaciones actuales de Studio, conservando todos sus recorridos y apariencia. La versión mayor reduce el alcance anterior: preparación de imagen/máscara, generación o regeneración de extracción, color y exportación audiovisual final se derivan fuera de este skill.
+Versión estable; validación obligatoria por encargo. Organiza un dibujo ya extraído mediante las operaciones actuales de Studio, conservando todos sus recorridos y apariencia. La versión mayor reduce el alcance anterior: preparación de imagen/máscara, generación o regeneración de extracción, color y exportación audiovisual final se derivan fuera de este skill.
 
 ## Entrar con una intención y un estado identificable
 
@@ -29,11 +29,17 @@ Distingue cinco conceptos al decidir:
 - **Pasada:** `main`, `detail`, `micro` según función en esta construcción. No convierte automáticamente un trazo corto en ruido ni obliga a dibujarlo tarde.
 - **Secuencia efectiva:** orden real de `strokes[]` y dirección de cada path. La lista de zonas y las pasadas solo lo cambian al aplicar la política pertinente; la bandera de orden actualizado no es aprobación artística.
 
-Elige Manual, Por objeto o Por pasadas según la intención. Comprueba qué secuencia resulta; reaplicar una política puede sustituir movimientos manuales. Si el automatismo no permite una excepción narrativa, usa los movimientos manuales existentes, sin reclasificar falsamente la semántica para satisfacer una regla. Mantén al final el orden aplicado y `orderStale=false`.
+Elige Manual, Por objeto o Por pasadas según la intención. Comprueba qué secuencia resulta; reaplicar una política puede sustituir movimientos manuales. Cuando ya hayas decidido la secuencia completa, prefiere `permute` con todos los IDs una sola vez por propuesta; si el automatismo no permite una excepción narrativa, usa esa permutación manual, sin reclasificar falsamente la semántica para satisfacer una regla. Mantén al final el orden aplicado y `orderStale=false`.
 
 Un path mixto se asigna entero a una etapa justificable. Examina su inicio, final y regiones atravesadas; puedes ajustar zona primaria, pasada y grupos para expresar relaciones, pero ninguna de esas acciones corta el path. No garantices separar temporalmente sus regiones. Si la limitación impide el encargo, explica la carencia sin dividir, unir, borrar ni redibujar.
 
 La continuidad espacial y los saltos ayudan a escoger entre opciones narrativamente compatibles. Decide inversiones por el gesto y las relaciones visuales, no solo para minimizar distancia. Antes/después se capturan y se registran con el servicio de inversiones existente; si no es posible acreditar la inversión, conserva dirección o declara la limitación. No cambies `d` a mano ni uses `restore` para instalar una copia masiva.
+
+## Ejecutar decisiones por contrato
+
+Sigue [operación estructurada](references/operacion-studio.md): descubrir la fachada real, leer documento/tokens, construir nombres y pertenencias con IDs verificados, simular, examinar resultado y advertencias, aplicar la misma propuesta vigente, conservar recibo y comprobar nueva huella/historial. Una intervención puede necesitar varias etapas con revisión visual y nuevas transacciones; no impongas un lote único para todo el proceso artístico.
+
+Los aliases pertenecen al lote y las entidades eliminadas dejan de ser referenciables; no reutilices aliases ni IDs retirados. Tras intervención humana, undo/redo o recarga, relee y reconcilia antes de decidir otra propuesta. No sobrescribas decisiones externas ni repitas automáticamente un lote aplicado con fallo visual. La selección cambia vista; solo applyOrganization autorizado cambia organización.
 
 ## Inspeccionar y autocorregir
 
@@ -47,4 +53,4 @@ Si existen zonas sin trazos o grupos sin miembros, aplica explícitamente **Limp
 
 Compara D0/Df con trazos-deterministas, incluyendo inversiones acreditadas y contexto protegido; usa el protocolo de [entrega y límites](references/exportacion.md). Guarda el proyecto organizado con nombre distinto y acredita reapertura real cuando la misión incluya entrega terminada. Los resultados técnico, artístico y de persistencia son independientes; pueden comprobarse con `validacion-secuencia` si está disponible o mediante los mismos servicios y criterios documentados. No afirmes conformidad global si alguna dimensión falla o carece de evidencia.
 
-Entrega `.trazo` editable y nota compacta de intención, decisiones y limitaciones, con referencia al original conservado. [Contrato de intercambio](references/contrato.md) para consumidores estructurados. No genera GIF/MP4 ni modifica grosor, color, máscara, lienzo o capas. Conserva la geometría: únicamente cambia el texto `d` para una inversión explícita acreditada como se describe arriba. Conserva evidencias según la política del proyecto y declara el estado Git cuando corresponda.
+Registra consultas, simulaciones, transacciones, operaciones realmente aplicadas y movimientos UI necesarios, además de decisiones creativas, correcciones, auxiliares y fricciones. Cuenta llamadas/replays sin confundirlos con commits; no inventes métricas ni midas calidad por número de transacciones. Entrega `.trazo` editable y nota compacta de intención, decisiones y limitaciones, con referencia al original conservado. [Contrato de intercambio](references/contrato.md) para consumidores estructurados. No genera GIF/MP4 ni modifica grosor, color, máscara, lienzo o capas. Conserva la geometría: únicamente cambia el texto `d` para una inversión explícita acreditada como se describe arriba. Conserva evidencias según la política del proyecto y declara el estado Git cuando corresponda.

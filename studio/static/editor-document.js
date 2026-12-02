@@ -112,6 +112,12 @@
     if(next.manualOrder!==null)next.manualOrder=next.manualOrder.filter(id=>!chosen.has(id));
     return validate(next);
   }
+  function permute(doc,ids){
+    const next=validate(doc),known=new Map(next.strokes.map(s=>[s.id,s]));
+    if(!Array.isArray(ids)||ids.length!==known.size||new Set(ids).size!==known.size||ids.some(id=>typeof id!=='string'||!known.has(id)))fail();
+    next.strokes=ids.map(id=>known.get(id));next.manualOrder=[...ids];next.orderPolicy='manual';next.orderStale=false;
+    return validate(next);
+  }
   function pruneEmpty(doc){
     // Validate before filtering: invalid references must never be repaired by pruning.
     validate(doc);
@@ -182,5 +188,5 @@
     }
     next.orderPolicy=policy;next.orderStale=false;return validate(next);
   }
-  return {clone,create,validate,upgrade:validate,pathSegments,normalizePath,reversePath,history,commit,undo,redo,move,removeStrokes,pruneEmpty,group,ungroup,assignZone,createZone,applyAnalysis,setOrderPolicy,setPass,moveZone};
+  return {clone,create,validate,upgrade:validate,pathSegments,normalizePath,reversePath,history,commit,undo,redo,move,permute,removeStrokes,pruneEmpty,group,ungroup,assignZone,createZone,applyAnalysis,setOrderPolicy,setPass,moveZone};
 });

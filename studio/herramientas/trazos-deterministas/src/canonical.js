@@ -5,7 +5,7 @@
   else (root.TrazosDeterministas = root.TrazosDeterministas || {}).canonical = api;
 })(globalThis, () => {
   'use strict';
-  const TOOL = Object.freeze({name: 'trazos-deterministas', version: '0.1.0-rc.3', contract: 1});
+  const TOOL = Object.freeze({name: 'trazos-deterministas', version: '0.1.0-rc.4', contract: 1});
   const CANONICALIZATION = 'trazos-canonical-json/1';
 
   // Sorted keys, arrays in their own order, numbers in their shortest

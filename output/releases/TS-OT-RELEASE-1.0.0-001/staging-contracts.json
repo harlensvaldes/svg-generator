@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "skills": [
+    {
+      "skill": "inspeccion-trazos",
+      "version": "0.1.0",
+      "frontmatter": "PASS",
+      "dependencies": "PASS",
+      "schemaExample": "PASS",
+      "negativeControls": [
+        "candidate identity rejected"
+      ],
+      "localLinks": 15
+    },
+    {
+      "skill": "organizador-estudio",
+      "version": "2.0.0",
+      "frontmatter": "PASS",
+      "dependencies": "PASS",
+      "schemaExample": "PASS",
+      "negativeControls": [
+        "candidate identity rejected"
+      ],
+      "localLinks": 22
+    },
+    {
+      "skill": "validacion-secuencia",
+      "version": "0.1.0",
+      "frontmatter": "PASS",
+      "dependencies": "PASS",
+      "schemaExample": "PASS",
+      "negativeControls": [
+        "candidate identity rejected",
+        "read-only file does not certify reopen",
+        "PASS requires integrity report"
+      ],
+      "localLinks": 17
+    }
+  ],
+  "agentVersion": "1.0.0",
+  "embeddedCore": "exact",
+  "model": "inherited",
+  "scope": "release identity/schema checks; no artistic or live project operations"
+}
