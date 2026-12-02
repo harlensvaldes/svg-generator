@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "trazos-deterministas/captura-1",
+  "title": "Captura de solo lectura del Studio activo",
+  "type": "object",
+  "required": ["kind", "schema", "capturedAt", "href", "userAgent", "attempts", "editor", "documentBefore", "documentAfter", "envelopeStable", "geometry", "geometryError"],
+  "properties": {
+    "kind": {"const": "trazos-captura"},
+    "schema": {"const": 1},
+    "capturedAt": {"type": ["string", "null"]},
+    "href": {"type": ["string", "null"]},
+    "userAgent": {"type": ["string", "null"]},
+    "attempts": {"type": "integer", "minimum": 1},
+    "editor": {
+      "type": "object",
+      "required": ["version", "title", "mode", "sourceStrokes", "maskApplied", "appliedOptions", "versionCount"],
+      "properties": {"versionCount": {"type": ["integer", "null"]}, "sourceStrokes": {"type": ["string", "null"]}}
+    },
+    "documentBefore": {"type": "object", "description": "Documento de trazos leído antes de medir."},
+    "documentAfter": {"type": "object", "description": "Documento de trazos leído después de medir."},
+    "envelopeStable": {"type": "boolean"},
+    "geometry": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "object",
+        "required": ["id", "length", "start", "end", "closed"],
+        "properties": {
+          "id": {"type": "string"}, "length": {"type": "number"}, "closed": {"type": "boolean"},
+          "start": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+          "end": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+          "width": {"type": "number"}, "pointCount": {"type": "integer"},
+          "points": {"type": "array", "items": {"type": "array", "items": {"type": "number"}}}
+        }
+      }
+    },
+    "geometryError": {"type": ["string", "null"]}
+  }
+}

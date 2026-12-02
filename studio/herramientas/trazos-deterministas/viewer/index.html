@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visor auxiliar de trazos · solo lectura</title>
+<link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+<header>
+  <h1>Visor auxiliar de trazos <span class="tag">solo lectura</span></h1>
+  <label class="file">Abrir proyecto .trazo, captura o documento
+    <input type="file" id="file" accept=".trazo,.json,application/json">
+  </label>
+  <p id="status" role="status" aria-live="polite">Abre un archivo para inspeccionarlo. El visor no modifica el archivo ni la sesión del Studio.</p>
+</header>
+
+<main id="workspace" hidden>
+  <aside aria-label="Selección y presentación">
+    <section>
+      <h2>Seleccionar</h2>
+      <label for="ids">Identificadores</label>
+      <input type="text" id="ids" placeholder="0015, 0042 o stroke-0015" autocomplete="off">
+      <fieldset><legend>Pasada</legend><div id="passes"></div></fieldset>
+      <fieldset><legend>Zona</legend><div id="zones" class="list"></div></fieldset>
+      <fieldset id="groups-box"><legend>Grupo</legend><div id="groups" class="list"></div></fieldset>
+      <div class="row">
+        <button type="button" id="apply">Seleccionar</button>
+        <button type="button" id="add">Añadir</button>
+        <button type="button" id="clear">Quitar selección</button>
+      </div>
+      <p id="selection-count" role="status" aria-live="polite"></p>
+      <p id="filter-error" class="error" role="alert"></p>
+    </section>
+    <section>
+      <h2>Presentación</h2>
+      <label for="color-by">Color</label>
+      <select id="color-by"><option value="stroke">Del trazo</option><option value="zone">Por zona</option><option value="pass">Por pasada</option></select>
+      <label for="rest">Resto del dibujo</label>
+      <select id="rest"><option value="dim">Atenuado</option><option value="hide">Oculto</option><option value="normal">Normal</option></select>
+      <label for="labels">Etiquetas</label>
+      <select id="labels"><option value="none">Ninguna</option><option value="focus">De la selección</option><option value="all">De todos los trazos</option></select>
+      <label for="label-text">Texto de la etiqueta</label>
+      <select id="label-text"><option value="suffix">Sufijo del identificador</option><option value="id">Identificador completo</option><option value="position">Posición y sufijo del identificador</option></select>
+      <label for="per-page">Etiquetas por página</label>
+      <input type="number" id="per-page" min="1" max="400" value="40">
+      <div class="row pager">
+        <button type="button" id="previous" aria-label="Página anterior de etiquetas">◀</button>
+        <span id="page" role="status" aria-live="polite">—</span>
+        <button type="button" id="next" aria-label="Página siguiente de etiquetas">▶</button>
+      </div>
+      <label for="markers">Inicio y final</label>
+      <select id="markers"><option value="">Automático (hasta 12 seleccionados)</option><option value="focus">De la selección</option><option value="all">De todos</option><option value="none">No mostrar</option></select>
+      <label class="check"><input type="checkbox" id="route"> Marcar el sentido del recorrido</label>
+      <label class="check"><input type="checkbox" id="thin"> Trazo fino (eje)</label>
+      <label for="background">Imagen original <span id="background-value">0 %</span></label>
+      <input type="range" id="background" min="0" max="100" step="5" value="0">
+    </section>
+  </aside>
+
+  <section id="stage" aria-label="Vista del dibujo">
+    <div class="row toolbar">
+      <button type="button" id="fit">Lienzo completo</button>
+      <button type="button" id="frame-selection">Encuadrar selección</button>
+      <button type="button" id="zoom-out" aria-label="Alejar">−</button>
+      <button type="button" id="zoom-in" aria-label="Acercar">+</button>
+      <span class="hint">Clic selecciona · Mayús + clic añade o quita · rueda acerca · arrastra para desplazar</span>
+    </div>
+    <div id="view" tabindex="0" aria-label="Dibujo. Usa las flechas para desplazar y + o − para acercar."></div>
+  </section>
+
+  <aside aria-label="Detalle">
+    <section>
+      <h2>Trazo</h2>
+      <div id="detail"><p class="muted">Haz clic en un trazo para ver sus datos.</p></div>
+    </section>
+    <section>
+      <h2>Selección</h2>
+      <div id="selected" class="list"></div>
+      <div class="row">
+        <button type="button" id="copy">Copiar identificadores</button>
+      </div>
+    </section>
+    <section>
+      <h2>Descargar</h2>
+      <div class="row">
+        <button type="button" id="save-view">Vista (SVG)</button>
+        <button type="button" id="save-inventory">Inventario (JSON)</button>
+      </div>
+    </section>
+    <section>
+      <h2>Procedencia de los datos</h2>
+      <dl id="provenance"></dl>
+    </section>
+  </aside>
+</main>
+<script src="boot.js"></script>
+</body>
+</html>

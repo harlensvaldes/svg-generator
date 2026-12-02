@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "trazos-deterministas/inversiones-1",
+  "title": "Registro de inversiones explícitas",
+  "type": "object",
+  "required": ["kind", "schema", "d0Fingerprint", "events"],
+  "properties": {
+    "kind": {"const": "trazos-inversiones"},
+    "schema": {"const": 1},
+    "d0Fingerprint": {"type": ["string", "null"], "description": "Huella del documento inicial al que pertenece el registro."},
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["seq", "action", "ids"],
+        "properties": {
+          "seq": {"type": "integer", "minimum": 1},
+          "action": {"enum": ["invertir", "deshacer", "rehacer"]},
+          "ids": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true},
+          "before": {"type": "object", "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{64}$"}},
+          "after": {"type": "object", "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "trazos-deterministas",
+  "version": "0.1.0-rc.3",
+  "private": true,
+  "description": "Inspector, validador de integridad y visor auxiliar de solo lectura para documentos de trazos de TrazoStudio.",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "src/node.js",
+  "bin": {
+    "trazos": "bin/trazos.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "examples": "node scripts/build-examples.cjs",
+    "package": "python scripts/build_package.py dist"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

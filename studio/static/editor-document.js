@@ -112,6 +112,16 @@
     if(next.manualOrder!==null)next.manualOrder=next.manualOrder.filter(id=>!chosen.has(id));
     return validate(next);
   }
+  function pruneEmpty(doc){
+    // Validate before filtering: invalid references must never be repaired by pruning.
+    validate(doc);
+    if(doc.version!==2)throw new Error('La limpieza requiere un documento versión 2; actualícelo antes de limpiar.');
+    // Keep the stored values, including absent optional fields; validate adds defaults.
+    const next=clone(doc),usedZones=new Set(next.strokes.map(stroke=>stroke.zone));
+    if(next.zones!==undefined)next.zones=next.zones.filter(zone=>usedZones.has(zone.id));
+    next.groups=next.groups.filter(group=>group.members.length>0);
+    return next;
+  }
   function group(doc,ids,name){
     if(typeof name!=='string'||!name.trim()||name.length>100)fail();
     const next=validate(doc),selection=new Set(ids);if(!selection.size||[...selection].some(id=>!next.strokes.some(s=>s.id===id)))fail();
@@ -172,5 +182,5 @@
     }
     next.orderPolicy=policy;next.orderStale=false;return validate(next);
   }
-  return {clone,create,validate,upgrade:validate,pathSegments,normalizePath,reversePath,history,commit,undo,redo,move,removeStrokes,group,ungroup,assignZone,createZone,applyAnalysis,setOrderPolicy,setPass,moveZone};
+  return {clone,create,validate,upgrade:validate,pathSegments,normalizePath,reversePath,history,commit,undo,redo,move,removeStrokes,pruneEmpty,group,ungroup,assignZone,createZone,applyAnalysis,setOrderPolicy,setPass,moveZone};
 });

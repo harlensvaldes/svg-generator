@@ -1,0 +1,166 @@
+{
+ "format": "trazo-studio",
+ "version": 1,
+ "source": {
+  "name": "fixture.png",
+  "type": "image/png",
+  "data": "iVBORw0KGgo="
+ },
+ "options": {
+  "ink-mode": "magenta",
+  "simplify": "3",
+  "show-hand": true,
+  "hand-size": "100"
+ },
+ "result": {
+  "width": 200,
+  "height": 160,
+  "paths": 6,
+  "zip": "UEsDBA==",
+  "files": {
+   "trazos.svg": {
+    "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgd2lkdGg9IjIwMHB4IiBoZWlnaHQ9IjE2MHB4IiB2aWV3Qm94PSIwIDAgMjAwIDE2MCI+PHBhdGggaWQ9InMtbGluZSIgZD0iTSAxMCAxMCBMIDYwIDEwIiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggaWQ9InMtY3ViaWMiIGQ9Ik0gMTAgODAgQyAzMCA2MCA1MCAxMDAgNzAgODAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzExMjIzMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGRhdGEtb3V0bGluZT0ib3V0ZXIiLz48cGF0aCBpZD0icy1wb2x5IiBkPSJNIDIwIDMwIEwgNDAgNTAgTCA2MCAzMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGlkPSJzLXB1cGlsIiBkPSJNIDE1MCA0MCBBIDIwIDIwIDAgMSAwIDExMCA0MCBBIDIwIDIwIDAgMSAwIDE1MCA0MCBaIiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBpZD0icy1lbGxpcHNlIiBkPSJNIDEwMCAxNTAgQSAzMCAxMCAyMCAwIDEgMTUwIDE0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGlkPSJzLWNsb3NlZCIgZD0iTSAxMDAgMTAwIEwgMTQwIDEwMCBMIDE0MCAxMzAgWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==",
+    "type": "image/svg+xml"
+   },
+   "color.png": {
+    "data": "iVBORw0KGgo=",
+    "type": "image/png"
+   }
+  }
+ },
+ "colorEditor": null,
+ "ui": {
+  "view": "result",
+  "zoom": 1
+ },
+ "editor": {
+  "version": 1,
+  "document": {
+   "version": 2,
+   "width": 200,
+   "height": 160,
+   "strokes": [
+    {
+     "id": "s-line",
+     "d": "M 10 10 L 60 10",
+     "width": 2,
+     "color": "#000000",
+     "outer": false,
+     "zone": "zone-user-2",
+     "zonePinned": true,
+     "pass": "main",
+     "exterior": false,
+     "passPinned": true
+    },
+    {
+     "id": "s-cubic",
+     "d": "M 10 80 C 30 60 50 100 70 80",
+     "width": 3,
+     "color": "#112233",
+     "outer": true,
+     "zone": "zone-user-2",
+     "zonePinned": true,
+     "pass": "main",
+     "exterior": false,
+     "passPinned": true
+    },
+    {
+     "id": "s-poly",
+     "d": "M 20 30 L 40 50 L 60 30",
+     "width": 2,
+     "color": "#000000",
+     "outer": false,
+     "zone": "zone-user-2",
+     "zonePinned": true,
+     "pass": "detail",
+     "exterior": false,
+     "passPinned": false
+    },
+    {
+     "id": "s-pupil",
+     "d": "M 150 40 A 20 20 0 1 0 110 40 A 20 20 0 1 0 150 40 Z",
+     "width": 1.5,
+     "color": "#000000",
+     "outer": false,
+     "zone": "zone-user-1",
+     "zonePinned": true,
+     "pass": "detail",
+     "exterior": false,
+     "passPinned": false
+    },
+    {
+     "id": "s-ellipse",
+     "d": "M 100 150 A 30 10 20 0 1 150 140",
+     "width": 2,
+     "color": "#000000",
+     "outer": false,
+     "zone": "zone-user-1",
+     "zonePinned": true,
+     "pass": "micro",
+     "exterior": false,
+     "passPinned": true
+    },
+    {
+     "id": "s-closed",
+     "d": "M 100 100 L 140 100 L 140 130 Z",
+     "width": 2,
+     "color": "#000000",
+     "outer": false,
+     "zone": null,
+     "zonePinned": false,
+     "pass": "detail",
+     "exterior": false,
+     "passPinned": false
+    }
+   ],
+   "groups": [
+    {
+     "id": "group-1",
+     "name": "Trazos rectos",
+     "members": [
+      "s-line",
+      "s-poly"
+     ]
+    },
+    {
+     "id": "group-2",
+     "name": "Con esquinas",
+     "members": [
+      "s-poly",
+      "s-closed"
+     ]
+    }
+   ],
+   "zones": [
+    {
+     "id": "zone-user-2",
+     "name": "Contorno",
+     "manual": true
+    },
+    {
+     "id": "zone-user-1",
+     "name": "Ojo",
+     "manual": true
+    }
+   ],
+   "maskEdits": [],
+   "manualOrder": [
+    "s-line",
+    "s-poly",
+    "s-cubic",
+    "s-pupil",
+    "s-closed",
+    "s-ellipse"
+   ],
+   "orderPolicy": "objects",
+   "orderStale": false,
+   "zoneGrid": null
+  },
+  "sourceStrokes": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgd2lkdGg9IjIwMHB4IiBoZWlnaHQ9IjE2MHB4IiB2aWV3Qm94PSIwIDAgMjAwIDE2MCI+PHBhdGggaWQ9InMtbGluZSIgZD0iTSAxMCAxMCBMIDYwIDEwIiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggaWQ9InMtcG9seSIgZD0iTSAyMCAzMCBMIDQwIDUwIEwgNjAgMzAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBpZD0icy1jdWJpYyIgZD0iTSAxMCA4MCBDIDMwIDYwIDUwIDEwMCA3MCA4MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTEyMjMzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZGF0YS1vdXRsaW5lPSJvdXRlciIvPjxwYXRoIGlkPSJzLXB1cGlsIiBkPSJNIDE1MCA0MCBBIDIwIDIwIDAgMSAwIDExMCA0MCBBIDIwIDIwIDAgMSAwIDE1MCA0MCBaIiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBpZD0icy1jbG9zZWQiIGQ9Ik0gMTAwIDEwMCBMIDE0MCAxMDAgTCAxNDAgMTMwIFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBpZD0icy1lbGxpcHNlIiBkPSJNIDEwMCAxNTAgQSAzMCAxMCAyMCAwIDEgMTUwIDE0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==",
+  "maskApplied": [],
+  "appliedOptions": "{\"simplify\":\"3\"}",
+  "versions": [],
+  "title": "Ejemplo organizado",
+  "mode": "traces"
+ }
+}

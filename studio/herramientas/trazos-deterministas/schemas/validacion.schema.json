@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "trazos-deterministas/validacion-1",
+  "title": "Resultado de la comparación D0/Df",
+  "type": "object",
+  "required": ["kind", "schema", "tool", "d0", "df", "verdict", "documentVerdict", "summary", "rules", "observations"],
+  "$defs": {
+    "status": {"enum": ["PASS", "FAIL", "INDETERMINADO"]},
+    "side": {"type": "object", "required": ["fingerprint", "source"]}
+  },
+  "properties": {
+    "kind": {"const": "trazos-validacion"},
+    "schema": {"const": 1},
+    "tool": {"type": "object", "required": ["name", "version", "contract"]},
+    "d0": {"$ref": "#/$defs/side"},
+    "df": {"$ref": "#/$defs/side"},
+    "verdict": {"$ref": "#/$defs/status"},
+    "documentVerdict": {"$ref": "#/$defs/status"},
+    "summary": {"type": "object", "required": ["PASS", "FAIL", "INDETERMINADO"]},
+    "rules": {
+      "type": "array", "minItems": 19, "maxItems": 19,
+      "items": {
+        "type": "object",
+        "required": ["id", "scope", "title", "status", "detail", "affected"],
+        "properties": {
+          "id": {"enum": ["herramienta.editor-document", "snapshot.vigencia", "estructura.documentos", "identidad.ids-unicos", "identidad.conjunto", "identidad.cardinalidad",
+            "geometria.por-id", "inversiones.registro", "apariencia.atributos", "lienzo.dimensiones", "secuencia.permutacion", "referencias.zonas", "referencias.grupos",
+            "clasificacion.pasadas-fijaciones", "orden.estado-final", "documento.campos-protegidos", "contexto.evidencia", "contexto.protegido", "contexto.trazos-derivados"]},
+          "scope": {"enum": ["herramienta", "documento", "proyecto"]},
+          "status": {"$ref": "#/$defs/status"},
+          "detail": {"type": "string"},
+          "affected": {"type": "array", "items": {"type": "string"}},
+          "cause": {"enum": ["DATOS_INSUFICIENTES", "SNAPSHOT_OBSOLETO", "INVERSION_NO_REGISTRADA", "CONTEXTO_NO_DISPONIBLE", "IDS_AMBIGUOS", null]}
+        }
+      }
+    },
+    "observations": {"type": "array", "items": {"type": "object", "required": ["id", "note"]}}
+  }
+}

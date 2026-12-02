@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "trazos-deterministas/inventario-1",
+  "title": "Inventario de un snapshot de trazos",
+  "type": "object",
+  "required": ["kind", "schema", "tool", "snapshot", "validation", "canvas", "order", "counts", "passes", "zones", "unzoned", "groups", "collections", "sequence", "extraction", "renderer", "provenance", "issues", "strokes"],
+  "$defs": {
+    "point": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+    "box": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4},
+    "fingerprint": {
+      "type": "object", "required": ["algorithm", "canonicalization", "value"],
+      "properties": {"algorithm": {"const": "sha256"}, "canonicalization": {"const": "trazos-canonical-json/1"}, "value": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}
+    },
+    "passes": {"type": "object", "required": ["main", "detail", "micro"], "properties": {"main": {"type": "integer"}, "detail": {"type": "integer"}, "micro": {"type": "integer"}}}
+  },
+  "properties": {
+    "kind": {"const": "trazos-inventario"},
+    "schema": {"const": 1},
+    "tool": {"type": "object", "required": ["name", "version", "contract"]},
+    "snapshot": {
+      "type": "object", "required": ["fingerprint", "validatedFingerprint", "defaultsApplied", "source", "stale", "problems"],
+      "properties": {
+        "fingerprint": {"$ref": "#/$defs/fingerprint"},
+        "validatedFingerprint": {"anyOf": [{"$ref": "#/$defs/fingerprint"}, {"type": "null"}]},
+        "source": {"type": "object", "required": ["type", "container"], "properties": {"type": {"enum": ["activo", "offline-documento", "memoria"]}}}
+      }
+    },
+    "validation": {"type": "object", "required": ["ok", "error"]},
+    "canvas": {"type": "object", "required": ["width", "height", "diagonal"]},
+    "order": {"type": "object", "required": ["policy", "stale", "manualOrder"], "properties": {"manualOrder": {"enum": ["ausente", "igual a la secuencia", "distinto de la secuencia"]}}},
+    "counts": {"type": "object", "required": ["strokes", "zones", "groups", "closed", "unzoned", "emptyZones", "emptyGroups", "pinnedZone", "pinnedPass"]},
+    "passes": {"$ref": "#/$defs/passes"},
+    "zones": {"type": "array", "items": {"type": "object", "required": ["id", "name", "manual", "index", "count", "members", "passes", "pinned", "bounds", "storedBounds", "hasPath", "firstPosition", "lastPosition", "contiguous"]}},
+    "unzoned": {"type": "array", "items": {"type": "string"}},
+    "groups": {"type": "array", "items": {"type": "object", "required": ["id", "name", "index", "count", "members", "contiguous", "zones", "bounds"]}},
+    "collections": {"type": "object", "required": ["exterior", "micro"]},
+    "sequence": {"type": "object", "required": ["inkLength", "travel", "travelPerDiagonal", "largestJumps", "note"]},
+    "extraction": {"type": "object", "required": ["available"]},
+    "renderer": {"type": ["object", "null"]},
+    "provenance": {"type": "object", "required": ["exacta", "calculada", "aproximada", "dependienteDelRenderizador"]},
+    "issues": {"type": "array", "items": {"type": "object", "required": ["code", "ids", "message"]}},
+    "strokes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "index", "position", "d", "width", "color", "outer", "exterior", "zone", "zoneName", "zonePinned", "pass", "passPinned", "groups", "defaulted", "extra", "geometry"],
+        "properties": {
+          "id": {"type": "string"}, "index": {"type": "integer", "minimum": 0}, "position": {"type": "integer", "minimum": 1},
+          "d": {"type": "string"}, "width": {"type": "number"}, "color": {"type": "string"},
+          "zone": {"type": ["string", "null"]}, "pass": {"enum": ["main", "detail", "micro", null]},
+          "groups": {"type": "array", "items": {"type": "string"}},
+          "geometry": {
+            "type": ["object", "null"],
+            "required": ["start", "end", "closed", "commands", "segments", "length", "lengthMethod", "bounds", "inkBounds", "jumpFromPrevious"],
+            "properties": {
+              "start": {"$ref": "#/$defs/point"}, "end": {"$ref": "#/$defs/point"}, "bounds": {"$ref": "#/$defs/box"}, "inkBounds": {"$ref": "#/$defs/box"},
+              "lengthMethod": {"enum": ["suma-de-segmentos", "cuadratura-adaptativa"]}, "jumpFromPrevious": {"type": ["number", "null"]}
+            }
+          },
+          "renderer": {"type": "object", "required": ["length", "start", "end", "closed", "points", "lengthDifference"]}
+        }
+      }
+    }
+  }
+}
