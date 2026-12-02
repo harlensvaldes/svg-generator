@@ -1,0 +1,47 @@
+{
+  "preservedUntrackedFiles": 840,
+  "preservedBytes": 182560169,
+  "existingTrackedFilesUnchangedExceptGitignore": 9835,
+  "deleted": 0,
+  "moved": 0,
+  "untrackedOriginalsHashMatch": true,
+  "exactLocalRulesVerified": 840,
+  "existingExcludeRulesPreserved": true,
+  "negativeControlsVisible": [
+    "studio/new-feature.js",
+    "svg_generator/new_engine.py",
+    "tests/test_new_behavior.py",
+    "tests/fixtures/new-required.svg",
+    ".agents/skills/new-skill/SKILL.md",
+    ".codex/agents/new-agent.toml",
+    "docs/governance/new-policy.md",
+    "docs/closures/new-mandate/report.md",
+    "contracts/new-contract.json",
+    "studio/herramientas/new-tool/CONTRACT.md",
+    "output/implementation/NEW-MANDATE/CONTRACT.md",
+    "output/releases/NEW-RELEASE/packages/release.zip",
+    "output/implementation/TS-OT-STUDIO-INTEGRATION-001/new-test.cjs",
+    "output/releases/DB-RELEASE-1.0.0-001/new-contract.md",
+    "output/new-mandate/report.md"
+  ],
+  "positiveRulesChecked": [
+    "artifacts/generated/NEW-MANDATE/render.svg",
+    "artifacts/evidence/NEW-MANDATE/inventory.json",
+    "artifacts/private/NEW-MANDATE/session.log",
+    "artifacts/backups/NEW-MANDATE/before.zip",
+    "artifacts/tmp/NEW-MANDATE/work.tmp"
+  ],
+  "newSharedRules": 5,
+  "diffCheck": "PASS",
+  "qualityContract": {
+    "pending": false,
+    "commit": "c04b73d7782ab96243a5bf85649c205b802f2687",
+    "change": "? U+003F replaced with ó U+00F3 in versión",
+    "reason": "Previously authorized spelling correction; committed before hygiene mandate",
+    "currentMatchesHead": true,
+    "historicalPackage": "Retains original versi?n. This is a documented one-character documentary divergence; package bytes/manifests are immutable and no new release is authorized here."
+  },
+  "functionalChanges": 0,
+  "sourceTests": "Not rerun: changes limited to artifact policy and ignore rules; verification targets visibility, preservation and Git state.",
+  "finalStatus": "Checked after commit and recorded in local final receipt."
+}
