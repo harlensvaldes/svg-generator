@@ -8,3 +8,11 @@ __pycache__/
 /.pytest_cache/
 /output/**/profile*/
 /output/**/*-profile*/
+
+# Dedicated local artifact storage (TS-REPOSITORY-HYGIENE-001).
+# Reviewed closures, source, tests, contracts and releases belong outside here.
+/artifacts/generated/
+/artifacts/evidence/
+/artifacts/private/
+/artifacts/backups/
+/artifacts/tmp/
