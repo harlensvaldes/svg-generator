@@ -1,0 +1,479 @@
+{
+ "name": "OT-DETERMINISTIC-TOOLS-001",
+ "mandate": "TS-OT-DETERMINISTIC-TOOLS-001",
+ "root": "OT-DETERMINISTIC-TOOLS-001/",
+ "entry": "OT-DETERMINISTIC-TOOLS-001.md",
+ "excluded": "prestate/poststate.json (su comparación está en prestate/preservation.json)",
+ "files": [
+  {
+   "path": "analisis/datos-microtrazos.json",
+   "bytes": 7917,
+   "sha256": "2b050be303070f564f3a9e4236fafacbaeaed1f0cc63b09593d893df79415ded"
+  },
+  {
+   "path": "analisis/escenarios-entidades-vacias.json",
+   "bytes": 8203,
+   "sha256": "6123b14cdcbff4e79521f4e337008029bcd932af8afb633b73f0e767d9030f78"
+  },
+  {
+   "path": "analisis/escenarios.cjs",
+   "bytes": 18207,
+   "sha256": "2bcf8f7e77e042fac20aa686f48536a62e729c9357840d8c051a84a6bbdf64f8"
+  },
+  {
+   "path": "analisis/limpieza-entidades-vacias.md",
+   "bytes": 14706,
+   "sha256": "ffa932552be3afd567a859b916feeebce74b71980d8955914ba5bed6737248a8"
+  },
+  {
+   "path": "analisis/optimizacion-microtrazos.md",
+   "bytes": 18479,
+   "sha256": "442c8f60d1ee15fa018304c72985d6552a394e2897886ca9a6b88b74ff032d8d"
+  },
+  {
+   "path": "backlog/backlog-producto.json",
+   "bytes": 30561,
+   "sha256": "b88a48b5d3cb150dbf4c8bbe99c7ba3054f78e978c85f64e490197435fa95f22"
+  },
+  {
+   "path": "backlog/backlog-producto.md",
+   "bytes": 33568,
+   "sha256": "3bf7f97f9aa9b8b987495b085700db9a89e4fad72f5e157905ff4543d49da60e"
+  },
+  {
+   "path": "backlog/build_backlog.py",
+   "bytes": 3147,
+   "sha256": "729bf0a91f89f9c288904d6855172ccc16bbe759c4a5627b4ae15bf2790d87be"
+  },
+  {
+   "path": "build_evidence_zip.py",
+   "bytes": 2153,
+   "sha256": "0eb8cba7b79e370dde46812d524e64ba4aca792057937a87dbcf3e88a7f1114e"
+  },
+  {
+   "path": "build_inventory.py",
+   "bytes": 7385,
+   "sha256": "a36d19aecaff8bfa8129692e83af10a8dcd62d7fbc3ae979b06471b4509d14cd"
+  },
+  {
+   "path": "ejemplos/build_examples.cjs",
+   "bytes": 14637,
+   "sha256": "e9eec6090055d89c491d49ee910a8563474a353dd64e361d80ca965a9391a03e"
+  },
+  {
+   "path": "ejemplos/cabra/01-completa-por-zonas.png",
+   "bytes": 132523,
+   "sha256": "40f6bc46b9007fccf4bd071ef79f46eef3e239ae69ece80a9ec44f249c88c72d"
+  },
+  {
+   "path": "ejemplos/cabra/01-completa-por-zonas.svg",
+   "bytes": 47442,
+   "sha256": "cece27fbb2ed33e3005b0fd59a3d3b0ef242e387d569cdcc0933c5f1191d4bd8"
+  },
+  {
+   "path": "ejemplos/cabra/02-mapa-de-identificadores-p1.png",
+   "bytes": 149284,
+   "sha256": "fb6ab4cd061d99588c988ee16b189e74291752f146bd296da789b4c2c6c8578a"
+  },
+  {
+   "path": "ejemplos/cabra/02-mapa-de-identificadores-p1.svg",
+   "bytes": 63727,
+   "sha256": "e050629520b456ddff7dea80fa1a34d5e657eb6fb47159a7c41022faca2a0b86"
+  },
+  {
+   "path": "ejemplos/cabra/02-mapa-de-identificadores-p2.svg",
+   "bytes": 63653,
+   "sha256": "8401ded0b077e347ee98cd38fc56c2c3d4689ebf552f7f792dac6722bd99137d"
+  },
+  {
+   "path": "ejemplos/cabra/02-mapa-de-identificadores-p3.svg",
+   "bytes": 63656,
+   "sha256": "96629c79cce6d5353b15440191aecb8d5ffef892b342f1395536d88729c69077"
+  },
+  {
+   "path": "ejemplos/cabra/02-mapa-de-identificadores-p4.svg",
+   "bytes": 62925,
+   "sha256": "7d273179a56d6df8e1fce0f5e4596481abc0ac69905045c33b7247536a164406"
+  },
+  {
+   "path": "ejemplos/cabra/03-zona-ampliada.png",
+   "bytes": 221586,
+   "sha256": "0a266b7962fdebc00fc4d862a2805ffeab6dd745cc17dad029b439246013a386"
+  },
+  {
+   "path": "ejemplos/cabra/03-zona-ampliada.svg",
+   "bytes": 67188,
+   "sha256": "073227b21b2ce5c1d825755feba24f0407bdbf66fe86bfab1e34320810b59c79"
+  },
+  {
+   "path": "ejemplos/cabra/04-pasada-microdetalle.svg",
+   "bytes": 63124,
+   "sha256": "10f0f7abc4ac3a99761386bc01f887f64bf26f537c79abe5a202f9ea75032b64"
+  },
+  {
+   "path": "ejemplos/cabra/05-trazo-individual-recorrido.png",
+   "bytes": 82167,
+   "sha256": "bdfed5176ecac758e5b80779844a6ccce027e6dae63d8b262b9214a4a4cfd892"
+  },
+  {
+   "path": "ejemplos/cabra/05-trazo-individual-recorrido.svg",
+   "bytes": 56531,
+   "sha256": "88b67384310e3c88ae030bc56439efe990adc1cd1658a494b045df4c4a7a40c7"
+  },
+  {
+   "path": "ejemplos/cabra/06-secuencia-por-posicion.svg",
+   "bytes": 63933,
+   "sha256": "5834f62177bebd845cf872077f811741832435a777e931e0284ff94741d583ec"
+  },
+  {
+   "path": "ejemplos/cabra/07-recorte.svg",
+   "bytes": 54173,
+   "sha256": "0cee4620ee1c5c04b03acf351e81d6cae5bd573fd8bf41b0dc85deaec2dc10a0"
+  },
+  {
+   "path": "ejemplos/cabra/08-conjunto-aislado.png",
+   "bytes": 45225,
+   "sha256": "01b6aabf02c611b09e1829c3e132f3c9d024a124972458a0f295db7314aecf3c"
+  },
+  {
+   "path": "ejemplos/cabra/08-conjunto-aislado.svg",
+   "bytes": 7823,
+   "sha256": "b30944839690a666c8ec6ea3b9efb07e490e963db990ac8ae9102cbc9c1721a8"
+  },
+  {
+   "path": "ejemplos/cabra/inventario.csv",
+   "bytes": 27311,
+   "sha256": "e7d4d2e8424c9cb1d207ba652396deff2456265aff0f256106361989ade638b2"
+  },
+  {
+   "path": "ejemplos/cabra/inventario.json",
+   "bytes": 182201,
+   "sha256": "e7a12ec8535316751b4e8a027a65501c2dff65f6378fb10cfd8bac864f89e549"
+  },
+  {
+   "path": "ejemplos/cabra/resumen.json",
+   "bytes": 15001,
+   "sha256": "57eadd88e678efaeb0f1fcb04e4ae6074d5b7ebd4bf6a60f05886dfa92a683e4"
+  },
+  {
+   "path": "ejemplos/indice.json",
+   "bytes": 755,
+   "sha256": "a4884ffa02437fb7642df06fcd9fa8601c574fe9d478d787b16fc2676a14ae43"
+  },
+  {
+   "path": "ejemplos/maniqui/01-completa-por-zonas.png",
+   "bytes": 130243,
+   "sha256": "aa3609986468a372b9fe56fb5842ef61d5444053946f403c1c2e4252d8a9b258"
+  },
+  {
+   "path": "ejemplos/maniqui/01-completa-por-zonas.svg",
+   "bytes": 40768,
+   "sha256": "a671531944f0fd697d3c3b6c5c2170d7442da60bc322f16602d6d46f8d67fc87"
+  },
+  {
+   "path": "ejemplos/maniqui/02-mapa-de-identificadores-p1.svg",
+   "bytes": 56738,
+   "sha256": "61ab897f56fcfbe64851d99d152048547167174d32fe2b26c5f134a31d5a534b"
+  },
+  {
+   "path": "ejemplos/maniqui/02-mapa-de-identificadores-p2.svg",
+   "bytes": 56538,
+   "sha256": "227f06accf266e83a92e4fb8eb40d9ce6253787bc2844ed51fea75bc40afe6b2"
+  },
+  {
+   "path": "ejemplos/maniqui/02-mapa-de-identificadores-p3.svg",
+   "bytes": 56579,
+   "sha256": "73d0768245a43d5c3025e1ef0f9497c724de3e0fb87530ef48e40b742a311f5e"
+  },
+  {
+   "path": "ejemplos/maniqui/02-mapa-de-identificadores-p4.svg",
+   "bytes": 43929,
+   "sha256": "eb823839d4003a0d78da2c48911219e76097f5c5e891bab6cc19280d8ce93bd6"
+  },
+  {
+   "path": "ejemplos/maniqui/03-zona-ampliada.svg",
+   "bytes": 46669,
+   "sha256": "8543b142ee42c050fdf5e7765a7b499aff69b08b97d85ad6d8f2d6e06ef770f1"
+  },
+  {
+   "path": "ejemplos/maniqui/04-pasada-microdetalle.png",
+   "bytes": 108621,
+   "sha256": "5df307d1c42865f1413ab58a29576f442161b6323cdf25d8484601bf968ef004"
+  },
+  {
+   "path": "ejemplos/maniqui/04-pasada-microdetalle.svg",
+   "bytes": 46666,
+   "sha256": "2d8d2ebdcfa1688f179113011f074265768773b09c9deb7147bc492af26d9f0e"
+  },
+  {
+   "path": "ejemplos/maniqui/05-trazo-individual-recorrido.svg",
+   "bytes": 50258,
+   "sha256": "6c9fef628b130443188912c45e3c8b0c1759d3af8029f40ea52e49b7a18da607"
+  },
+  {
+   "path": "ejemplos/maniqui/06-secuencia-por-posicion.svg",
+   "bytes": 56935,
+   "sha256": "3d59ad34c64c31ad278a4dd78a885cd3cb01861c266cf16038c489685c709382"
+  },
+  {
+   "path": "ejemplos/maniqui/07-recorte.svg",
+   "bytes": 46062,
+   "sha256": "a286a304d689b0f5966c2315f33fc074c5a08f7aed79929f077bdffcff1ee724"
+  },
+  {
+   "path": "ejemplos/maniqui/09-grupo.png",
+   "bytes": 132566,
+   "sha256": "534bf46a6af30702a56654f826d611ffe33f9aa041a3a07b176b485621a1e86c"
+  },
+  {
+   "path": "ejemplos/maniqui/09-grupo.svg",
+   "bytes": 42756,
+   "sha256": "e13409e7dc5d85ec66a4f5ef55073528412dc7410bc2c90730fa18df226bf24d"
+  },
+  {
+   "path": "ejemplos/maniqui/inventario.csv",
+   "bytes": 21799,
+   "sha256": "aefcae768774e3e6d1b38bad69f3f22ef1f0be451e94bed68f335cb0b8ae034d"
+  },
+  {
+   "path": "ejemplos/maniqui/inventario.json",
+   "bytes": 154980,
+   "sha256": "b7e490c798c8705e99dd4d7faaf8852b9b13714b86bcf7bf69cf178d4b3b7e67"
+  },
+  {
+   "path": "ejemplos/maniqui/resumen.json",
+   "bytes": 16972,
+   "sha256": "b9236378fd5f70dd95e853503ddc6152421bad078a3a8f398211957ed7cf9a2e"
+  },
+  {
+   "path": "ejemplos/render_png.py",
+   "bytes": 935,
+   "sha256": "1875a0ec5fbd3b26d5ed4d13cdb2422dce49c62519f6a0e131b73213567f7199"
+  },
+  {
+   "path": "experiencia-operativa.md",
+   "bytes": 11787,
+   "sha256": "f5089b2d80592e861b997602bd7571e636c488db915d71f21feacd3cd68c6199"
+  },
+  {
+   "path": "inventario-modificaciones.json",
+   "bytes": 29648,
+   "sha256": "8da76d12325493f89f8b64d5ec92a427584ce4c72a3ae078fa1b3d3c241e7001"
+  },
+  {
+   "path": "inventario-modificaciones.md",
+   "bytes": 13324,
+   "sha256": "87244c9d89d9a321496d84412ce425bfd9d46f2c6fbd73691a47e6c76210b816"
+  },
+  {
+   "path": "OT-DETERMINISTIC-TOOLS-001.md",
+   "bytes": 21805,
+   "sha256": "5bd31f994605f7b0384e91b432eff6a5dc7e68ee4fb2ce8164f49651ef676d0d"
+  },
+  {
+   "path": "paquete/normalize_line_endings.py",
+   "bytes": 959,
+   "sha256": "daaae71b071bee0da4f7298a4057ed302477ead8bd0d558da10b3fa649c2b123"
+  },
+  {
+   "path": "paquete/trazos-deterministas-0.1.0-rc.1.zip",
+   "bytes": 126166,
+   "sha256": "8f630d588149b09c428c1b1d83f5ee566365216557d48b1269e869d5714dd0d1"
+  },
+  {
+   "path": "paquete/trazos-deterministas-0.1.0-rc.1.zip.sha256",
+   "bytes": 103,
+   "sha256": "23ca20340e52e4503b15d03094a58f4b4024e3fda391c8adb4a063141e8f979f"
+  },
+  {
+   "path": "paquete/verificacion-paquete.json",
+   "bytes": 1204,
+   "sha256": "da45f62d6d9e354cb3f5dc0b4ac7af081df9f337f22517abb48a4c4b53300c22"
+  },
+  {
+   "path": "paquete/verify_package.py",
+   "bytes": 3497,
+   "sha256": "14ea447175178f6997769182274aa2e72dd703c2c5d5d8e36f81b701280cfa85"
+  },
+  {
+   "path": "prestate/capture_state.py",
+   "bytes": 4210,
+   "sha256": "823a51545d6c1d4022b7708d368924606c4d255540f835a2778be19203686d87"
+  },
+  {
+   "path": "prestate/preservation.json",
+   "bytes": 748,
+   "sha256": "b8f346e67e80544b0e9ef78a6a9e2da5511a7c12650f2b7e92055fe3003e70ec"
+  },
+  {
+   "path": "prestate/prestate.json",
+   "bytes": 2040881,
+   "sha256": "feed706616225b5b139fe692f5740a120b309f6930e87a1158f4964f67f52db6"
+  },
+  {
+   "path": "pruebas/RESULTADOS.md",
+   "bytes": 13605,
+   "sha256": "1a8c0f938088acf6f658d1448c64a7c8b892910c41eea054ff69d41564528840"
+  },
+  {
+   "path": "pruebas/revision-independiente.md",
+   "bytes": 7171,
+   "sha256": "e770ab0274d20658d4fc0f5fe6833e2210d75345e475dc5c63add8d92aad7f1c"
+  },
+  {
+   "path": "pruebas/studio-activo/01-no-mutacion-maniqui.json",
+   "bytes": 3218,
+   "sha256": "45743cb8e975fe034991f3cced11a7eaea2cdc26a3b1873b2a45c3dc3b12a545"
+  },
+  {
+   "path": "pruebas/studio-activo/02-captura-maniqui.json",
+   "bytes": 182395,
+   "sha256": "20fc9c00758510669dc1eb96c1d719c57c5d594a3fb60a61a35b72c47e51d76c"
+  },
+  {
+   "path": "pruebas/studio-activo/03-inversion-undo-redo.json",
+   "bytes": 6492,
+   "sha256": "a3149f257645b842099ac81fcaf7cadd50d637dc5c9b1b0f9fe4e5c85468b62d"
+  },
+  {
+   "path": "pruebas/studio-activo/04-no-mutacion-cabra.json",
+   "bytes": 1130,
+   "sha256": "25bf33d0ccfcd0a5409592ad4fdebfd9f4178072c181cc82902488fb92b237e8"
+  },
+  {
+   "path": "pruebas/studio-activo/05-captura-cabra.json",
+   "bytes": 191518,
+   "sha256": "d2b4e67c6cc631be3e33170c228789ea495b15be31464cb307bc5111f43e8872"
+  },
+  {
+   "path": "pruebas/studio-activo/06-cabra-activo-vs-guardado.json",
+   "bytes": 7301,
+   "sha256": "0238d15c46a13bcfaa9494ef82843455688c44933409475db9ecd94d3a70e836"
+  },
+  {
+   "path": "pruebas/studio-activo/07-entidades-vacias-interfaz.json",
+   "bytes": 4278,
+   "sha256": "26a4ec5f4128f54a5e4b6352f92e9190878a40241000e1455c69380a9d1304d6"
+  },
+  {
+   "path": "pruebas/studio-activo/08-guiones-subrecorridos.json",
+   "bytes": 2523,
+   "sha256": "6ba228928a651afa781742741d15a0125bfb0f7c4323eae47768857b5fcad3b0"
+  },
+  {
+   "path": "pruebas/studio-activo/capture-script.js",
+   "bytes": 2050,
+   "sha256": "6f39e3b47f403fc85cee421ad10d9cc9cc1b4a65278d2237eadc7bf2761ea136"
+  },
+  {
+   "path": "pruebas/studio-activo/extract_tool_result.py",
+   "bytes": 857,
+   "sha256": "56e604b917d765a2149dcd8e4b0b49370653bd6316554d32d76cd5dc6b5e1e2c"
+  },
+  {
+   "path": "pruebas/studio-activo/split_probe_capture.py",
+   "bytes": 953,
+   "sha256": "5af035a2affb9cec7779e70d4c25a86367ea8ac9ed0837f685e8bcb3d8173f3a"
+  },
+  {
+   "path": "pruebas/studio-activo/verify_inversion.cjs",
+   "bytes": 3225,
+   "sha256": "f9bb639ff56aacf8fd1aef0c6d7d437bc84b4ffc6e55690e5850aedbc8ccc6f6"
+  },
+  {
+   "path": "pruebas/suite-existente-node.log",
+   "bytes": 32450,
+   "sha256": "756b18436d8b1b4387f8d41078ee2d40ca459d59e02ea480d87652a6d5477cc3"
+  },
+  {
+   "path": "pruebas/suite-existente-python.log",
+   "bytes": 5811,
+   "sha256": "2fa498db2fd1dfe577b52980b518472ebf7e9ff57a606cdd0f2c4428ef6aef27"
+  },
+  {
+   "path": "pruebas/suite-modulo.log",
+   "bytes": 19106,
+   "sha256": "9f373a563c67e1a6feab29e7e2c15d15ed0d903fb2d97813999798a083005fd6"
+  },
+  {
+   "path": "pruebas/validador-casos-reales.json",
+   "bytes": 10774,
+   "sha256": "0ea617f1b948a29ba30d90b3b09c2e43c3c478205d97f9f9e72277b35689a538"
+  },
+  {
+   "path": "pruebas/visor/comprobacion-visor-final.json",
+   "bytes": 5863,
+   "sha256": "35a4b20dfabe09f0db9ba4f3ff2c0764cb0a49a392a0e89e8d8dc8dae9d2da6b"
+  },
+  {
+   "path": "pruebas/visor/comprobacion-visor-trazo.json",
+   "bytes": 1219,
+   "sha256": "0aa2d8c00fb1943dae33e07b1577315375041fc9bbe4922bfc9ac7f020f30371"
+  },
+  {
+   "path": "pruebas/visor/comprobacion-visor.json",
+   "bytes": 1412,
+   "sha256": "41d7df2e9b091dce5ce8962f385bd15d52f5bd89a59a93096bbe666a33770547"
+  },
+  {
+   "path": "pruebas/visor/save_viewer_check.py",
+   "bytes": 675,
+   "sha256": "4c3c0caa710718deb38c80547123107d1a9e46e6064c846e7c1e1050478cb1fa"
+  },
+  {
+   "path": "pruebas/visor/verify_viewer.cjs",
+   "bytes": 12613,
+   "sha256": "faaa6922c9154851759bce863db4259c4baab2d16d6ca5443aba25c2d73866fa"
+  },
+  {
+   "path": "pruebas/visor/visor-cabra-trazo-0003.png",
+   "bytes": 121273,
+   "sha256": "45abb22eb6cc1c21b143a9a3ae78a759cf8454bc0dc0c85cb9a9a80da372650d"
+  },
+  {
+   "path": "pruebas/visor/visor-cabra-zona-cabeza.png",
+   "bytes": 198420,
+   "sha256": "12a3763f52b05a850c60b71cc056a7f1c0ab3d90d114f8bb61cab6dc770b8582"
+  },
+  {
+   "path": "pruebas/visor/visor-final-cabra-trazo-0003.png",
+   "bytes": 149445,
+   "sha256": "6c7a3db6c3315c5ff90356dbb8ac0e398febd2948a9c2014b9c480580e9cf775"
+  },
+  {
+   "path": "pruebas/visor/visor-final-cabra-zona.png",
+   "bytes": 211055,
+   "sha256": "efa67f4583a3a89edb915ba0c68aab0b83ad7bdba0d56d9b5930646da60b998a"
+  },
+  {
+   "path": "referencias/collect_references.py",
+   "bytes": 2423,
+   "sha256": "aa83a789695664ad79a251e2b9bd2074f90ba489541c1f7d72e4c645f93da793"
+  },
+  {
+   "path": "referencias/informe-determinismo-razonamiento.md",
+   "bytes": 8926,
+   "sha256": "0c24ae41732f59871be151f4e72ca7a1279aaa2dbb8ff77d81f5fc451245e861"
+  },
+  {
+   "path": "referencias/informe-friccion-humana-sin-color.md",
+   "bytes": 29165,
+   "sha256": "d6324c73796a23734330b7db1cf1e20b2c9d96da5c7cfcdd920e2390becae2a3"
+  },
+  {
+   "path": "referencias/informe-herramientas-ux.md",
+   "bytes": 12767,
+   "sha256": "564046d80218b2cbf1ee5742b4a3c7ca12e924cd2cb0c00f305c18bc374e416a"
+  },
+  {
+   "path": "referencias/informe-mejoras-ui.md",
+   "bytes": 12334,
+   "sha256": "906f3d0d0f50dc66c6a7aeb8c1e8f5984b5f6d1868a8f35a789dce590bcab9a5"
+  },
+  {
+   "path": "referencias/referencias.json",
+   "bytes": 2423,
+   "sha256": "f5c5eac9df14e8351efb094a14cd3e63af3857344df1c2818b59c42842d94ebe"
+  }
+ ]
+}

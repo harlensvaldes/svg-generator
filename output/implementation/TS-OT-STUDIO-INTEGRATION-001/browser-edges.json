@@ -1,0 +1,93 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "zone collapsed",
+      "pass": true
+    },
+    {
+      "name": "exact search reveals collapsed zone",
+      "pass": true
+    },
+    {
+      "name": "real lasso excludes filtered hidden strokes",
+      "pass": true
+    },
+    {
+      "name": "cancel lasso retains visible count",
+      "pass": true
+    },
+    {
+      "name": "real lasso excludes isolated hidden strokes",
+      "pass": true
+    },
+    {
+      "name": "zone overlay does not leak filtered geometry",
+      "pass": true
+    },
+    {
+      "name": "IDs paginated in distinct pages of12",
+      "pass": true
+    },
+    {
+      "name": "label state current",
+      "pass": true
+    },
+    {
+      "name": "edge inspection remains read-only",
+      "pass": true
+    },
+    {
+      "name": "zone assignment via existing UI",
+      "pass": true
+    },
+    {
+      "name": "inventory zone count refreshed",
+      "pass": true
+    },
+    {
+      "name": "zone undo exact",
+      "pass": true
+    },
+    {
+      "name": "first250 rows for400 paths",
+      "pass": true
+    },
+    {
+      "name": "show more displays400 rows",
+      "pass": true
+    },
+    {
+      "name": "late ID searchable after pagination",
+      "pass": true
+    },
+    {
+      "name": "UI removes9 empty zones and1 empty group",
+      "pass": true
+    },
+    {
+      "name": "fixture400 strokes preserved",
+      "pass": true
+    },
+    {
+      "name": "fixture400 single undo",
+      "pass": true
+    },
+    {
+      "name": "existing regeneration produced fresh document",
+      "pass": true
+    },
+    {
+      "name": "regeneration resets transient inspection",
+      "pass": true
+    },
+    {
+      "name": "regenerated inventory fingerprint current",
+      "pass": true
+    }
+  ],
+  "regenerated": {
+    "strokes": 166,
+    "zones": 0
+  }
+}

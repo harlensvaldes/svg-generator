@@ -1,0 +1,86 @@
+{
+  "task": "TS-OT-STUDIO-INTEGRATION-001",
+  "scope": "pruneEmpty and rc.3 metadata, documentation, tests, package",
+  "version": "0.1.0-rc.3",
+  "contract": 1,
+  "editorDocumentSha256Lf": "54db3247240286926e49d26750517090c37a56610431c9267fcdb2af59d8a355",
+  "editorDocumentBytesLf": 14695,
+  "legacyBehavior": "Explicitly reject v1 before pruning; caller upgrades separately. Parent approved.",
+  "pruneTests": {
+    "pass": 23,
+    "fail": 0,
+    "skipped": 0
+  },
+  "moduleTests": {
+    "pass": 116,
+    "fail": 0,
+    "skipped": 0
+  },
+  "portableModuleTests": {
+    "pass": 113,
+    "fail": 0,
+    "skipped": 3
+  },
+  "limitations": [
+    "Actual Studio interaction, undo/redo UI and real save/reopen are parent-owned and not accredited by these unit tests.",
+    "The real maniqui D0/Df comparison operates on a project copy in memory; original files are read only."
+  ],
+  "changedFiles": [
+    {
+      "path": "studio/static/editor-document.js",
+      "sha256": "6a0abd75396ffb7f4786fda2ae2131e088cddc49db17e02e669f1495962391ad"
+    },
+    {
+      "path": "tests/editor_prune_empty.test.cjs",
+      "sha256": "8297aca46d363072ba368c15c73e9091a344b156495aea980d341db80aec422f"
+    },
+    {
+      "path": "studio/herramientas/trazos-deterministas/package.json",
+      "sha256": "4cb9009168dc5caeaf6e5ce8d9467a42c8fa46d3607ec047253158ea169d07f8"
+    },
+    {
+      "path": "studio/herramientas/trazos-deterministas/src/canonical.js",
+      "sha256": "47b8b687b43aaf0978a8ec1fc0a6fd7c7ae1b9ae1239daca97d54290b62b4fa2"
+    },
+    {
+      "path": "studio/herramientas/trazos-deterministas/scripts/build_package.py",
+      "sha256": "e2d511c527bd10a0b06d7cc821862dd92a3137c617be2f4cb6a22161320c6ff2"
+    },
+    {
+      "path": "studio/herramientas/trazos-deterministas/editor-document.lock.json",
+      "sha256": "78b12fd1d93eab0e11d70ddb5861c3731c0ac1c3bdb138aa1de525a77026ab52"
+    },
+    {
+      "path": "studio/herramientas/trazos-deterministas/CONTRACT.md",
+      "sha256": "682e3d99430a6346c0fa28bb7a6308667f45707d90a5920a3a68038bad1f2c9b"
+    },
+    {
+      "path": "studio/herramientas/trazos-deterministas/README.md",
+      "sha256": "fbbbc12ab9067608f7f2db9698ea347cd000c9abe22a165ba0512b316443119a"
+    },
+    {
+      "path": "studio/herramientas/trazos-deterministas/INSTALLATION.md",
+      "sha256": "f42aba95da856888a3a5cfb991a9bf139712719039a74a885fb04d07dc6e4d3c"
+    },
+    {
+      "path": "studio/herramientas/trazos-deterministas/tests/canonical.test.cjs",
+      "sha256": "239686fb790b3dcdfcdce8609e0b4c80b2bf7841871f368dd1ffe4a8146ee1d2"
+    },
+    {
+      "path": "studio/herramientas/trazos-deterministas/tests/prune-compatibility.test.cjs",
+      "sha256": "4302702f3fb73d4ddfb328abf8d4b70d49507b2002202e6e47c75aef17ad2553"
+    },
+    {
+      "path": "studio/herramientas/trazos-deterministas/tests/render.test.cjs",
+      "sha256": "11122379abbd4f21f4475688571e8735a9063371ff6f2a7bef0bb7279f1e33fc"
+    }
+  ],
+  "parentOwnedModuleChange": "src/render.js: public data-trazos-labels group; included in package after parent signal",
+  "packageVerification": "package-rc3-verification.json",
+  "testLogs": [
+    "prune-unit-tests.txt",
+    "module-rc3-tests.txt",
+    "module-rc3-extracted-tests.txt",
+    "module-rc3-portable-tests.txt"
+  ]
+}

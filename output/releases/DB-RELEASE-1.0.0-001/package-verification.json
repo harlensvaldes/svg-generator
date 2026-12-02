@@ -1,0 +1,51 @@
+{
+  "results": [
+    {
+      "name": "formatos-boceto",
+      "version": "0.3.0",
+      "zip_sha256": "4880618c09c22f81ded25d26f45b1843c953ccc1e3f94689038356dd1d4b02e2",
+      "integrity": "PASS",
+      "inventory": "PASS",
+      "structure": "PASS",
+      "portable_operational_references": "PASS",
+      "standalone_execution": "60 tests, 2 expected skips; catalog valid",
+      "native_integration": "Not established by package checks"
+    },
+    {
+      "name": "trazostudio-magenta",
+      "version": "1.0.0",
+      "zip_sha256": "a3ac14bb9e7d28935bbba65d533ab15f18fc46e87384c9d449ac9d4cc622fa90",
+      "integrity": "PASS",
+      "inventory": "PASS",
+      "structure": "PASS",
+      "portable_operational_references": "PASS",
+      "standalone_execution": "Document-only skill; no image generation attempted",
+      "native_integration": "Not established by package checks"
+    },
+    {
+      "name": "validacion-boceto",
+      "version": "0.1.2",
+      "zip_sha256": "c9fdce1cd6f17dd10644a0e1b184095e915eea9efeaf17ee9e866695e472d157",
+      "integrity": "PASS",
+      "inventory": "PASS",
+      "structure": "PASS",
+      "portable_operational_references": "PASS",
+      "standalone_execution": "Document-only skill; no image generation attempted",
+      "native_integration": "Not established by package checks"
+    },
+    {
+      "name": "dibujante-bocetos",
+      "version": "1.0.0",
+      "zip_sha256": "8c100bb1c4f27e449687d12454b6b8308c396b6a09a57948c1129f9a293120b1",
+      "integrity": "PASS",
+      "inventory": "PASS",
+      "structure": "PASS",
+      "portable_operational_references": "PASS",
+      "standalone_execution": "60 tests, 2 expected skips; catalog valid",
+      "native_integration": "Not established by package checks"
+    }
+  ],
+  "bundled_skills_identical_to_individual_packages": true,
+  "mandatory_renderer_dependency_added": false,
+  "claims": "Package checks do not certify new artistic behavior or native integration"
+}

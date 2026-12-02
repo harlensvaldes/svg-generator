@@ -1,0 +1,41 @@
+{
+  "archive": "trazos-deterministas-0.1.0-rc.3.zip",
+  "bytes": 135979,
+  "sha256": "39627d0400dc4d82ae42daf7db7926a77e075ab06ce371b2af30de49dc80ab15",
+  "crc": "PASS",
+  "verifiedSha256Sums": 50,
+  "verifiedManifestEntries": 49,
+  "extractedTestsExit": 0,
+  "extractedTestsSummary": [
+    "1..116",
+    "# tests 116",
+    "# suites 0",
+    "# pass 114",
+    "# fail 0",
+    "# cancelled 0",
+    "# skipped 2",
+    "# todo 0",
+    "# duration_ms 2838.2221"
+  ],
+  "extractedDependency": {
+    "origin": "copia-fijada",
+    "path": "vendor/editor-document.js",
+    "sha256Lf": "54db3247240286926e49d26750517090c37a56610431c9267fcdb2af59d8a355",
+    "pinned": "54db3247240286926e49d26750517090c37a56610431c9267fcdb2af59d8a355",
+    "matches": true
+  },
+  "reproducibleZip": "PASS",
+  "portableTestsExit": 0,
+  "portableTestsSummary": [
+    "1..116",
+    "# tests 116",
+    "# suites 0",
+    "# pass 113",
+    "# fail 0",
+    "# cancelled 0",
+    "# skipped 3",
+    "# todo 0",
+    "# duration_ms 2764.6686"
+  ],
+  "portableTestsIsolation": "Extracted package, vendored EditorDocument, no real-project fixtures available"
+}

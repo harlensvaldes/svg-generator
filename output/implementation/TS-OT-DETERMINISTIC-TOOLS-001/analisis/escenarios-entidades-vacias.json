@@ -1,0 +1,336 @@
+{
+ "tool": {
+  "name": "trazos-deterministas",
+  "version": "0.1.0-rc.1",
+  "contract": 1
+ },
+ "editorDocument": {
+  "origin": "repositorio",
+  "path": "studio/static/editor-document.js",
+  "sha256Lf": "c1f0e7b46e9ecf6978ae4dee3fd690c8b6f68c1132567d02f992731df1fde451",
+  "pinned": "c1f0e7b46e9ecf6978ae4dee3fd690c8b6f68c1132567d02f992731df1fde451",
+  "matches": true
+ },
+ "scenarios": [
+  {
+   "id": "E1",
+   "title": "Crear una zona sin trazos",
+   "result": "EditorDocument lo rechaza (Error: Los datos de edición no son válidos.)",
+   "emptyAfter": false,
+   "note": "En la interfaz «Zona nueva» está deshabilitado sin selección. Hoy no existe una zona recién creada y vacía."
+  },
+  {
+   "id": "E2",
+   "title": "Reasignar todos los trazos de una zona a otra",
+   "result": {
+    "zones": [
+     "zone-user-1 (manual): 0",
+     "zone-user-2 (manual): 3"
+    ],
+    "emptyZones": [
+     "zone-user-1"
+    ],
+    "groups": [],
+    "emptyGroups": [],
+    "orderPolicy": "manual",
+    "orderStale": false
+   },
+   "emptyAfter": true,
+   "note": "La zona de origen queda con 0 trazos y permanece en el documento."
+  },
+  {
+   "id": "E3",
+   "title": "Dejar sin zona todos los trazos de una zona",
+   "result": {
+    "zones": [
+     "zone-user-1 (manual): 0"
+    ],
+    "emptyZones": [
+     "zone-user-1"
+    ],
+    "groups": [],
+    "emptyGroups": [],
+    "orderPolicy": "manual",
+    "orderStale": false
+   },
+   "emptyAfter": true,
+   "note": "assignZone(…, null) vacía la zona y no la elimina."
+  },
+  {
+   "id": "E4",
+   "title": "Crear una zona con los trazos de otra",
+   "result": {
+    "zones": [
+     "zone-user-1 (manual): 0",
+     "zone-user-2 (manual): 2"
+    ],
+    "emptyZones": [
+     "zone-user-1"
+    ],
+    "groups": [],
+    "emptyGroups": [],
+    "orderPolicy": "manual",
+    "orderStale": false
+   },
+   "emptyAfter": true,
+   "note": "Es el caso del proyecto del tutorial: «Mano y muñeca» se creó con los trazos de una zona propuesta."
+  },
+  {
+   "id": "E5",
+   "title": "Quitar un grupo de sus miembros con Desagrupar",
+   "result": {
+    "partial": [
+     "group-1: 1",
+     "group-2: 2"
+    ],
+    "total": [
+     "group-2: 1"
+    ]
+   },
+   "emptyAfter": false,
+   "note": "ungroup quita la pertenencia a todos los grupos y elimina los que quedan sin miembros. Con grupos solapados, un grupo ajeno puede perder miembros."
+  },
+  {
+   "id": "E6",
+   "title": "Eliminar trazos con la limpieza existente (removeStrokes)",
+   "result": {
+    "zones": [
+     "zone-user-1 (manual): 0"
+    ],
+    "emptyZones": [
+     "zone-user-1"
+    ],
+    "groups": [
+     "group-1: 0"
+    ],
+    "emptyGroups": [
+     "group-1"
+    ],
+    "orderPolicy": "manual",
+    "orderStale": false
+   },
+   "emptyAfter": true,
+   "note": "removeStrokes filtra los miembros pero conserva el grupo vacío; la zona también queda vacía. validate acepta ambos."
+  },
+  {
+   "id": "E7",
+   "title": "Reanálisis: la región de una zona vaciada sigue existiendo",
+   "result": {
+    "zones": [
+     "zone-001: 0",
+     "zone-002: 4",
+     "zone-user-1 (manual): 2"
+    ],
+    "emptyZones": [
+     "zone-001"
+    ],
+    "groups": [],
+    "emptyGroups": [],
+    "orderPolicy": "manual",
+    "orderStale": false
+   },
+   "emptyAfter": true,
+   "note": "Las asignaciones fijadas se respetan, de modo que la zona automática reaparece vacía en cada reanálisis."
+  },
+  {
+   "id": "E8",
+   "title": "Reanálisis: una zona manual cuyos trazos se fijaron en otra",
+   "result": {
+    "zones": [
+     "zone-user-1 (manual): 0",
+     "zone-user-2 (manual): 1",
+     "zone-001: 5"
+    ],
+    "emptyZones": [
+     "zone-user-1"
+    ],
+    "groups": [],
+    "emptyGroups": [],
+    "orderPolicy": "manual",
+    "orderStale": false
+   },
+   "emptyAfter": true,
+   "note": "applyAnalysis conserva todas las zonas manuales, también las vacías."
+  },
+  {
+   "id": "E9",
+   "title": "Reanálisis: una zona automática deja de proponerse",
+   "result": {
+    "zones": [
+     "zone-002: 6"
+    ],
+    "emptyZones": [],
+    "groups": [],
+    "emptyGroups": [],
+    "orderPolicy": "manual",
+    "orderStale": false,
+    "pinnedToRemovedZone": false
+   },
+   "emptyAfter": false,
+   "note": "La zona desaparece y sus trazos, incluso los fijados, pasan a la propuesta nueva: las zonas automáticas no son estables entre análisis."
+  },
+  {
+   "id": "E10",
+   "title": "Cambiar de política con una zona vacía",
+   "result": {
+    "objects": "a b c d e f",
+    "passes": "a b c d e f",
+    "zonesAfter": [
+     "zone-user-1 (manual): 4",
+     "zone-user-2 (manual): 0",
+     "zone-user-3 (manual): 1"
+    ]
+   },
+   "emptyAfter": true,
+   "note": "Las políticas no crean, eliminan ni usan zonas vacías: solo ordenan los trazos que existen."
+  },
+  {
+   "id": "E11",
+   "title": "Guardar y reabrir (validate) con zona y grupo vacíos",
+   "result": {
+    "zones": [
+     "zone-user-1 (manual): 0"
+    ],
+    "emptyZones": [
+     "zone-user-1"
+    ],
+    "groups": [
+     "group-1: 0"
+    ],
+    "emptyGroups": [
+     "group-1"
+    ],
+    "orderPolicy": "manual",
+    "orderStale": false
+   },
+   "emptyAfter": true,
+   "sameAfterReopen": true,
+   "note": "validate acepta zonas sin trazos y grupos con members: []. El proyecto del tutorial se guardó y se reabre con «Zona 7» vacía."
+  },
+  {
+   "id": "E12",
+   "title": "Deshacer y rehacer alrededor de una zona vaciada",
+   "result": {
+    "emptied": [
+     "zone-user-1"
+    ],
+    "undoRestores": true,
+    "redoEmptiesAgain": [
+     "zone-user-1"
+    ]
+   },
+   "emptyAfter": true,
+   "note": "El historial guarda documentos completos: una zona vacía se recupera o se vuelve a vaciar como cualquier otro cambio."
+  },
+  {
+   "id": "E13",
+   "title": "Quitar una zona manual con su botón «×»",
+   "result": {
+    "zones": [],
+    "emptyZones": [],
+    "groups": [],
+    "emptyGroups": [],
+    "orderPolicy": "objects",
+    "orderStale": true
+   },
+   "emptyAfter": false,
+   "note": "Existe para zonas manuales y grupos; deja sus trazos sin zona y marca el orden como pendiente. Las zonas automáticas no tienen este botón."
+  },
+  {
+   "id": "E14",
+   "title": "Campos adicionales en zonas y grupos",
+   "result": {
+    "zoneFieldAfterValidate": true,
+    "groupFieldAfterValidate": true,
+    "zoneFieldAfterMoveZone": true,
+    "groupFieldAfterGroup": true,
+    "automaticZoneFieldAfterReanalysis": false
+   },
+   "emptyAfter": false,
+   "note": "validate y las operaciones conservan campos desconocidos de zonas manuales y grupos. applyAnalysis reconstruye las zonas automáticas y pierde los suyos."
+  }
+ ],
+ "proposedCleanupInvariants": [
+  {
+   "document": "fixture con una zona y un grupo vacíos",
+   "before": {
+    "zones": 3,
+    "groups": 1,
+    "emptyZones": [
+     "zone-user-1"
+    ],
+    "emptyGroups": [
+     "group-1"
+    ]
+   },
+   "after": {
+    "zones": 2,
+    "groups": 0
+   },
+   "documentVerdict": "PASS",
+   "rulesNotPassing": [],
+   "sequenceUnchanged": true,
+   "manualOrderUnchanged": true,
+   "relativeZoneOrderKept": true,
+   "orderStateUnchanged": true,
+   "samePolicyResult": {
+    "objects": true,
+    "passes": true
+   },
+   "idempotent": true,
+   "undoRestores": true
+  },
+  {
+   "document": "cabra-paracaidista-basico.trazo",
+   "before": {
+    "zones": 10,
+    "groups": 0,
+    "emptyZones": [],
+    "emptyGroups": []
+   },
+   "after": {
+    "zones": 10,
+    "groups": 0
+   },
+   "documentVerdict": "PASS",
+   "rulesNotPassing": [],
+   "sequenceUnchanged": true,
+   "manualOrderUnchanged": true,
+   "relativeZoneOrderKept": true,
+   "orderStateUnchanged": true,
+   "samePolicyResult": {
+    "objects": true,
+    "passes": true
+   },
+   "idempotent": true,
+   "undoRestores": true
+  },
+  {
+   "document": "maniqui-ejemplo.trazo",
+   "before": {
+    "zones": 14,
+    "groups": 2,
+    "emptyZones": [
+     "zone-007"
+    ],
+    "emptyGroups": []
+   },
+   "after": {
+    "zones": 13,
+    "groups": 2
+   },
+   "documentVerdict": "PASS",
+   "rulesNotPassing": [],
+   "sequenceUnchanged": true,
+   "manualOrderUnchanged": true,
+   "relativeZoneOrderKept": true,
+   "orderStateUnchanged": true,
+   "samePolicyResult": {
+    "objects": true,
+    "passes": true
+   },
+   "idempotent": true,
+   "undoRestores": true
+  }
+ ]
+}

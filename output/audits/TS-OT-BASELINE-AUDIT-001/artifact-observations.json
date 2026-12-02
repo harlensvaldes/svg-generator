@@ -1,0 +1,191 @@
+{
+  "mannequin": {
+    "path": "docs/assets/tutorial-trazos/maniqui-ejemplo.trazo",
+    "sha256": "bcd3cb9c590ade0f770bd4fa6af764c485e021cacbbfeb7023553668042c5056",
+    "project_version": 1,
+    "editor_version": 1,
+    "document_version": 2,
+    "canvas": [
+      1254,
+      1254
+    ],
+    "stroke_count": 138,
+    "unique_stroke_ids": 138,
+    "zone_count": 14,
+    "manual_zones": 1,
+    "groups": [
+      {
+        "id": "group-1",
+        "name": "Articulaciones",
+        "members": [
+          "stroke-0021",
+          "stroke-0048",
+          "stroke-0068",
+          "stroke-0118"
+        ]
+      },
+      {
+        "id": "group-2",
+        "name": "Rodillas",
+        "members": [
+          "stroke-0021",
+          "stroke-0048"
+        ]
+      }
+    ],
+    "pass_counts": {
+      "main": 37,
+      "detail": 87,
+      "micro": 14
+    },
+    "policy": "manual",
+    "order_stale": false,
+    "saved_versions": 2,
+    "stroke_fields": [
+      "color",
+      "d",
+      "exterior",
+      "id",
+      "outer",
+      "pass",
+      "passPinned",
+      "width",
+      "zone",
+      "zonePinned"
+    ],
+    "zones": [
+      {
+        "id": "zone-001",
+        "name": "Cabeza",
+        "manual": false
+      },
+      {
+        "id": "zone-002",
+        "name": "Zona 2",
+        "manual": false
+      },
+      {
+        "id": "zone-003",
+        "name": "Zona 3",
+        "manual": false
+      },
+      {
+        "id": "zone-004",
+        "name": "Zona 4",
+        "manual": false
+      },
+      {
+        "id": "zone-005",
+        "name": "Zona 5",
+        "manual": false
+      },
+      {
+        "id": "zone-006",
+        "name": "Zona 6",
+        "manual": false
+      },
+      {
+        "id": "zone-007",
+        "name": "Zona 7",
+        "manual": false
+      },
+      {
+        "id": "zone-008",
+        "name": "Zona 8",
+        "manual": false
+      },
+      {
+        "id": "zone-009",
+        "name": "Zona 9",
+        "manual": false
+      },
+      {
+        "id": "zone-010",
+        "name": "Zona 10",
+        "manual": false
+      },
+      {
+        "id": "zone-011",
+        "name": "Zona 11",
+        "manual": false
+      },
+      {
+        "id": "zone-012",
+        "name": "Zona 12",
+        "manual": false
+      },
+      {
+        "id": "zone-013",
+        "name": "Zona 13",
+        "manual": false
+      },
+      {
+        "id": "zone-user-1",
+        "name": "Mano y muñeca",
+        "manual": true
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "source": "conejo-cocinero-basico.png",
+      "svg": "output/diagnostico-conejo/trazado.svg",
+      "report": "output/diagnostico-conejo/informe.json",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "paths": 119,
+      "unique_ids": 119,
+      "source_hash_matches": true,
+      "svg_raw_sha256": "7fd7014cecad02fe8ae981b1be891066fbda9761ea04badea2f6feeb812196e6",
+      "reported_svg_sha256": "8cc22c33e1a20473fe94988158675c6d2debde8bf80a5f83c1011ce591980463",
+      "crlf_count": 121,
+      "lf_normalized_matches_report": true,
+      "scope": "Existing extraction diagnostic; not evidence of Claude organization"
+    },
+    {
+      "source": "output/bocetos/tortuga-karateka-avanzada-9x16.png",
+      "svg": "output/bocetos/tortuga-diagnostico.svg",
+      "report": "output/bocetos/tortuga-diagnostico-informe.json",
+      "dimensions": [
+        945,
+        1680
+      ],
+      "paths": 444,
+      "unique_ids": 444,
+      "source_hash_matches": true,
+      "svg_raw_sha256": "d1284dd61eef754f800805a7f7d02ddaf85f9ab8726d4f1c4652a62c695ec712",
+      "reported_svg_sha256": "9dfb4d6daacd4ecae62eeac3d3858d63559d191f2634dc8ee3c3e144f4cf83a2",
+      "crlf_count": 446,
+      "lf_normalized_matches_report": true,
+      "scope": "Existing extraction diagnostic; not evidence of Claude organization"
+    }
+  ],
+  "historical_grouping": {
+    "source": "experiments/evidence-studio-editor/grouping-check/results.json",
+    "cases": 15,
+    "all_repeat_identical": true,
+    "all_complete": true,
+    "zones_range": [
+      4,
+      9
+    ],
+    "core_ms_range": [
+      71.31,
+      131.32
+    ],
+    "scope": "Historical recorded results, not rerun or current runtime certification"
+  },
+  "historical_browser": {
+    "source": "experiments/evidence-studio-editor/grouping-check/browser-report.json",
+    "checks": 60,
+    "errors": [],
+    "counts": {
+      "source": 390,
+      "zones": 12,
+      "lasso": 140
+    },
+    "scope": "Historical browser evidence, not rerun"
+  }
+}

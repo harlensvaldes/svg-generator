@@ -1,0 +1,261 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "label": "cabra: inventario real",
+      "pass": true
+    },
+    {
+      "label": "cabra: apertura limpia",
+      "pass": true
+    },
+    {
+      "label": "cabra: busqueda ID exacto",
+      "pass": true
+    },
+    {
+      "label": "cabra: seleccion lista",
+      "pass": true
+    },
+    {
+      "label": "cabra: resaltado lienzo",
+      "pass": true
+    },
+    {
+      "label": "cabra: seleccion lienzo a lista mediante clic real",
+      "pass": true
+    },
+    {
+      "label": "cabra: encuadre ampliado",
+      "pass": true
+    },
+    {
+      "label": "cabra: identificador real en lienzo",
+      "pass": true
+    },
+    {
+      "label": "cabra: longitud grosor extremos direccion",
+      "pass": true
+    },
+    {
+      "label": "cabra: ocultar IDs",
+      "pass": true
+    },
+    {
+      "label": "cabra: restaurar vista completa",
+      "pass": true
+    },
+    {
+      "label": "cabra: atenuar no seleccionados",
+      "pass": true
+    },
+    {
+      "label": "cabra: filtros combinados zona y pasada",
+      "pass": true
+    },
+    {
+      "label": "cabra: sin grupos reales no se inventan opciones",
+      "pass": true
+    },
+    {
+      "label": "cabra: busqueda sin coincidencia",
+      "pass": true
+    },
+    {
+      "label": "cabra: inspeccion sin cambios documento dirty revision historial",
+      "pass": true
+    },
+    {
+      "label": "cabra: conserva zoom y desplazamiento",
+      "pass": true
+    },
+    {
+      "label": "cabra: no recalcula inventario por seleccion o filtros",
+      "pass": true
+    },
+    {
+      "label": "cabra: inspector tras grosor",
+      "pass": true
+    },
+    {
+      "label": "cabra: undo grosor exacto",
+      "pass": true
+    },
+    {
+      "label": "cabra: redo grosor",
+      "pass": true
+    },
+    {
+      "label": "cabra: inversion actualiza documento",
+      "pass": true
+    },
+    {
+      "label": "cabra: inversion invalida inventario",
+      "pass": true
+    },
+    {
+      "label": "cabra: undo inversion",
+      "pass": true
+    },
+    {
+      "label": "cabra: reordenacion",
+      "pass": true
+    },
+    {
+      "label": "cabra: cambio de pasada invalida inventario",
+      "pass": true
+    },
+    {
+      "label": "cabra: grupo temporal creado por UI y tres filtros",
+      "pass": true
+    },
+    {
+      "label": "cabra: filtro de grupo eliminado se reinicia",
+      "pass": true
+    },
+    {
+      "label": "cabra: todas las ediciones de prueba deshechas",
+      "pass": true
+    },
+    {
+      "label": "cabra: ninguna entidad vacia; accion no disponible",
+      "pass": true
+    },
+    {
+      "label": "maniqui: inventario real",
+      "pass": true
+    },
+    {
+      "label": "maniqui: apertura limpia",
+      "pass": true
+    },
+    {
+      "label": "maniqui: busqueda ID exacto",
+      "pass": true
+    },
+    {
+      "label": "maniqui: seleccion lista",
+      "pass": true
+    },
+    {
+      "label": "maniqui: resaltado lienzo",
+      "pass": true
+    },
+    {
+      "label": "maniqui: seleccion lienzo a lista mediante clic real",
+      "pass": true
+    },
+    {
+      "label": "maniqui: encuadre ampliado",
+      "pass": true
+    },
+    {
+      "label": "maniqui: identificador real en lienzo",
+      "pass": true
+    },
+    {
+      "label": "maniqui: longitud grosor extremos direccion",
+      "pass": true
+    },
+    {
+      "label": "maniqui: ocultar IDs",
+      "pass": true
+    },
+    {
+      "label": "maniqui: restaurar vista completa",
+      "pass": true
+    },
+    {
+      "label": "maniqui: atenuar no seleccionados",
+      "pass": true
+    },
+    {
+      "label": "maniqui: filtros combinados zona y pasada",
+      "pass": true
+    },
+    {
+      "label": "maniqui: grupo zona pasada combinados",
+      "pass": true
+    },
+    {
+      "label": "maniqui: busqueda sin coincidencia",
+      "pass": true
+    },
+    {
+      "label": "maniqui: inspeccion sin cambios documento dirty revision historial",
+      "pass": true
+    },
+    {
+      "label": "maniqui: conserva zoom y desplazamiento",
+      "pass": true
+    },
+    {
+      "label": "maniqui: no recalcula inventario por seleccion o filtros",
+      "pass": true
+    },
+    {
+      "label": "maniqui: inspector tras grosor",
+      "pass": true
+    },
+    {
+      "label": "maniqui: undo grosor exacto",
+      "pass": true
+    },
+    {
+      "label": "maniqui: redo grosor",
+      "pass": true
+    },
+    {
+      "label": "maniqui: inversion actualiza documento",
+      "pass": true
+    },
+    {
+      "label": "maniqui: inversion invalida inventario",
+      "pass": true
+    },
+    {
+      "label": "maniqui: undo inversion",
+      "pass": true
+    },
+    {
+      "label": "maniqui: reordenacion",
+      "pass": true
+    },
+    {
+      "label": "maniqui: cambio de pasada invalida inventario",
+      "pass": true
+    },
+    {
+      "label": "maniqui: todas las ediciones de prueba deshechas",
+      "pass": true
+    },
+    {
+      "label": "maniqui: vacia real visible",
+      "pass": true
+    },
+    {
+      "label": "maniqui: solo zona vacia eliminada",
+      "pass": true
+    },
+    {
+      "label": "maniqui: recorridos secuencia manual y grupos solapados exactos",
+      "pass": true
+    },
+    {
+      "label": "maniqui: no-op desactivado sin otra entrada",
+      "pass": true
+    },
+    {
+      "label": "maniqui: undo limpieza completo una entrada",
+      "pass": true
+    },
+    {
+      "label": "maniqui: redo limpieza completo",
+      "pass": true
+    },
+    {
+      "label": "maniqui: guardado y reapertura real exactos",
+      "pass": true
+    }
+  ]
+}

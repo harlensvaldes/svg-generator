@@ -1,0 +1,14 @@
+{
+  "mode": "collaboration.spawn_agent, agent_type=dibujante-bocetos, fork_turns=none, fresh context",
+  "task": "Read-only recognition check; no artistic request, images, extraction or file changes",
+  "observation": "Tool accepted native role; specialist reported explicit identity and versions in received developer instructions before reading disk",
+  "runtime_versions": {
+    "dibujante-bocetos": "1.0.0",
+    "formatos-boceto": "0.3.0",
+    "trazostudio-magenta": "1.0.0",
+    "validacion-boceto": "0.1.2"
+  },
+  "disk_versions_match": true,
+  "profile_sha256": "6ffca6f4dfd7af3b5e022c22a9e3115a855e5cea111e8e8887d255db772088fb",
+  "limits": "Specialist testimony and accepted role selection in this runtime; no independent selector telemetry, no new functional/artistic campaign and no compatibility claim for other runtimes"
+}

@@ -1,0 +1,52 @@
+{
+  "release": "DB-RELEASE-1.0.0-001",
+  "versions": {
+    "formatos-boceto": "0.3.0",
+    "trazostudio-magenta": "1.0.0",
+    "validacion-boceto": "0.1.2",
+    "dibujante-bocetos": "1.0.0"
+  },
+  "local_installation": "VERIFIED",
+  "packages": "4 zip, integrity and inventories verified",
+  "skill_structure": "3 valid, staged/extracted/installed",
+  "python_application": {
+    "run": 293,
+    "passed": 293,
+    "environment": "Project .venv, Python 3.12.0"
+  },
+  "javascript_application": {
+    "run": 158,
+    "passed": 158
+  },
+  "formatos": {
+    "run": 60,
+    "passed": 58,
+    "skipped": 2,
+    "skip_reasons": [
+      "Research archive outside portable package",
+      "Repository anchor not located by existing test"
+    ]
+  },
+  "exporter_revision": "4 existing blob IDs match current files, checked separately because portable test skipped",
+  "initial_global_python_attempt": "FAILED: numpy absent; retained as environment failure, project venv suite passed; no dependency modifications",
+  "portable_checks": "Individual skills extracted independently; full agent contains byte-identical skill payloads; documentary portability only for non-executable skills",
+  "preserved_existing_files": 9701,
+  "tracked_modified_files": 12,
+  "added_component_files": 14,
+  "normative_prompts_unchanged": true,
+  "executable_logic_unchanged": true,
+  "baselines_unchanged": true,
+  "historical_evidence_unchanged": true,
+  "owner_mandate_preserved": "OWNER-DECISION.md",
+  "head_unchanged": "b6336ee921a8ec32fee76b9e4f00c9c6bd9f782e",
+  "index_unchanged": true,
+  "git_actions": "No commit, tag or push",
+  "image_generation_calls": 0,
+  "native_recognition": "Fresh native profile reception and version match; limits in NATIVE-RECOGNITION.md",
+  "render_option": "PyMuPDF/MuPDF 1.26.6 currently available; optional reference only",
+  "whitespace_check": {
+    "default": "Reports CR at end of retained CRLF lines in -text files as trailing whitespace",
+    "cr_at_eol_check": "PASS: git -c core.whitespace=cr-at-eol diff --check",
+    "repository_config_changed": false
+  }
+}

@@ -1,0 +1,518 @@
+{
+  "node": "v22.17.0",
+  "tool": {
+    "name": "trazos-deterministas",
+    "version": "0.1.0-rc.2",
+    "contract": 1
+  },
+  "cases": [
+    {
+      "id": "A",
+      "self": {
+        "verdict": "INDETERMINADO",
+        "documentVerdict": "PASS",
+        "findings": [
+          {
+            "id": "contexto.evidencia",
+            "scope": "proyecto",
+            "title": "Evidencia de proyecto reconocida, estructurada y suficiente",
+            "status": "INDETERMINADO",
+            "detail": "Hay evidencia de proyecto no válida, no reconocida o insuficiente; véanse los motivos por sección.",
+            "affected": [],
+            "evidence": [
+              {
+                "side": "D0",
+                "section": "formato.version",
+                "status": "INDETERMINADO",
+                "dimension": "version",
+                "detail": "Versión no reconocida; no se interpreta como la versión vigente."
+              },
+              {
+                "side": "Df",
+                "section": "formato.version",
+                "status": "INDETERMINADO",
+                "dimension": "version",
+                "detail": "Versión no reconocida; no se interpreta como la versión vigente."
+              }
+            ]
+          }
+        ]
+      },
+      "transition": {
+        "verdict": "FAIL",
+        "documentVerdict": "PASS",
+        "findings": [
+          {
+            "id": "contexto.evidencia",
+            "scope": "proyecto",
+            "title": "Evidencia de proyecto reconocida, estructurada y suficiente",
+            "status": "INDETERMINADO",
+            "detail": "Hay evidencia de proyecto no válida, no reconocida o insuficiente; véanse los motivos por sección.",
+            "affected": [],
+            "evidence": [
+              {
+                "side": "Df",
+                "section": "formato.version",
+                "status": "INDETERMINADO",
+                "dimension": "version",
+                "detail": "Versión no reconocida; no se interpreta como la versión vigente."
+              }
+            ]
+          },
+          {
+            "id": "contexto.protegido",
+            "scope": "proyecto",
+            "title": "Contexto protegido del proyecto conservado",
+            "status": "FAIL",
+            "detail": "Cambian secciones protegidas: formato.",
+            "affected": [],
+            "cause": null,
+            "evidence": [
+              {
+                "section": "formato",
+                "differences": [
+                  {
+                    "path": "/version",
+                    "before": {
+                      "type": "number",
+                      "value": 1
+                    },
+                    "after": {
+                      "type": "number",
+                      "value": 999
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "B",
+      "self": {
+        "verdict": "INDETERMINADO",
+        "documentVerdict": "PASS",
+        "findings": [
+          {
+            "id": "contexto.evidencia",
+            "scope": "proyecto",
+            "title": "Evidencia de proyecto reconocida, estructurada y suficiente",
+            "status": "INDETERMINADO",
+            "detail": "Hay evidencia de proyecto no válida, no reconocida o insuficiente; véanse los motivos por sección.",
+            "affected": [],
+            "evidence": [
+              {
+                "side": "D0",
+                "section": "fuente.name",
+                "status": "INDETERMINADO",
+                "dimension": "suficiencia",
+                "detail": "Evidencia ausente o vacía."
+              },
+              {
+                "side": "D0",
+                "section": "fuente.type",
+                "status": "INDETERMINADO",
+                "dimension": "suficiencia",
+                "detail": "Evidencia ausente o vacía."
+              },
+              {
+                "side": "D0",
+                "section": "fuente.data",
+                "status": "INDETERMINADO",
+                "dimension": "suficiencia",
+                "detail": "Evidencia ausente o vacía."
+              },
+              {
+                "side": "Df",
+                "section": "fuente.name",
+                "status": "INDETERMINADO",
+                "dimension": "suficiencia",
+                "detail": "Evidencia ausente o vacía."
+              },
+              {
+                "side": "Df",
+                "section": "fuente.type",
+                "status": "INDETERMINADO",
+                "dimension": "suficiencia",
+                "detail": "Evidencia ausente o vacía."
+              },
+              {
+                "side": "Df",
+                "section": "fuente.data",
+                "status": "INDETERMINADO",
+                "dimension": "suficiencia",
+                "detail": "Evidencia ausente o vacía."
+              }
+            ]
+          }
+        ]
+      },
+      "transition": {
+        "verdict": "FAIL",
+        "documentVerdict": "PASS",
+        "findings": [
+          {
+            "id": "contexto.evidencia",
+            "scope": "proyecto",
+            "title": "Evidencia de proyecto reconocida, estructurada y suficiente",
+            "status": "INDETERMINADO",
+            "detail": "Hay evidencia de proyecto no válida, no reconocida o insuficiente; véanse los motivos por sección.",
+            "affected": [],
+            "evidence": [
+              {
+                "side": "Df",
+                "section": "fuente.name",
+                "status": "INDETERMINADO",
+                "dimension": "suficiencia",
+                "detail": "Evidencia ausente o vacía."
+              },
+              {
+                "side": "Df",
+                "section": "fuente.type",
+                "status": "INDETERMINADO",
+                "dimension": "suficiencia",
+                "detail": "Evidencia ausente o vacía."
+              },
+              {
+                "side": "Df",
+                "section": "fuente.data",
+                "status": "INDETERMINADO",
+                "dimension": "suficiencia",
+                "detail": "Evidencia ausente o vacía."
+              }
+            ]
+          },
+          {
+            "id": "contexto.protegido",
+            "scope": "proyecto",
+            "title": "Contexto protegido del proyecto conservado",
+            "status": "FAIL",
+            "detail": "Cambian secciones protegidas: fuente.",
+            "affected": [],
+            "cause": null,
+            "evidence": [
+              {
+                "section": "fuente",
+                "differences": [
+                  {
+                    "path": "/data",
+                    "before": {
+                      "type": "texto",
+                      "value": "iVBORw0KGgo="
+                    },
+                    "after": {
+                      "type": "ausente"
+                    }
+                  },
+                  {
+                    "path": "/name",
+                    "before": {
+                      "type": "texto",
+                      "value": "fixture.png"
+                    },
+                    "after": {
+                      "type": "ausente"
+                    }
+                  },
+                  {
+                    "path": "/type",
+                    "before": {
+                      "type": "texto",
+                      "value": "image/png"
+                    },
+                    "after": {
+                      "type": "ausente"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "C",
+      "self": {
+        "verdict": "INDETERMINADO",
+        "documentVerdict": "PASS",
+        "findings": [
+          {
+            "id": "contexto.evidencia",
+            "scope": "proyecto",
+            "title": "Evidencia de proyecto reconocida, estructurada y suficiente",
+            "status": "INDETERMINADO",
+            "detail": "Hay evidencia de proyecto no válida, no reconocida o insuficiente; véanse los motivos por sección.",
+            "affected": [],
+            "evidence": [
+              {
+                "side": "D0",
+                "section": "editor.sourceStrokes",
+                "status": "INDETERMINADO",
+                "dimension": "suficiencia",
+                "detail": "Evidencia ausente o vacía."
+              },
+              {
+                "side": "Df",
+                "section": "editor.sourceStrokes",
+                "status": "INDETERMINADO",
+                "dimension": "suficiencia",
+                "detail": "Evidencia ausente o vacía."
+              }
+            ]
+          }
+        ]
+      },
+      "transition": {
+        "verdict": "FAIL",
+        "documentVerdict": "PASS",
+        "findings": [
+          {
+            "id": "contexto.evidencia",
+            "scope": "proyecto",
+            "title": "Evidencia de proyecto reconocida, estructurada y suficiente",
+            "status": "INDETERMINADO",
+            "detail": "Hay evidencia de proyecto no válida, no reconocida o insuficiente; véanse los motivos por sección.",
+            "affected": [],
+            "evidence": [
+              {
+                "side": "Df",
+                "section": "editor.sourceStrokes",
+                "status": "INDETERMINADO",
+                "dimension": "suficiencia",
+                "detail": "Evidencia ausente o vacía."
+              }
+            ]
+          },
+          {
+            "id": "contexto.protegido",
+            "scope": "proyecto",
+            "title": "Contexto protegido del proyecto conservado",
+            "status": "FAIL",
+            "detail": "Cambian secciones protegidas: editor.sourceStrokes.",
+            "affected": [],
+            "cause": null,
+            "evidence": [
+              {
+                "section": "editor.sourceStrokes",
+                "differences": [
+                  {
+                    "path": "/",
+                    "before": {
+                      "type": "texto",
+                      "length": 1368,
+                      "sha256": "6c9951980ae17f9c1c9c3c5a2bd85575a854c2857133891b73632a8d66e7b771"
+                    },
+                    "after": {
+                      "type": "texto",
+                      "value": ""
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "D",
+      "self": {
+        "verdict": "FAIL",
+        "documentVerdict": "PASS",
+        "findings": [
+          {
+            "id": "contexto.evidencia",
+            "scope": "proyecto",
+            "title": "Evidencia de proyecto reconocida, estructurada y suficiente",
+            "status": "FAIL",
+            "detail": "Hay evidencia de proyecto no válida, no reconocida o insuficiente; véanse los motivos por sección.",
+            "affected": [],
+            "evidence": [
+              {
+                "side": "D0",
+                "section": "editor.sourceStrokes",
+                "status": "FAIL",
+                "dimension": "estructura",
+                "detail": "Base64 no válido."
+              },
+              {
+                "side": "Df",
+                "section": "editor.sourceStrokes",
+                "status": "FAIL",
+                "dimension": "estructura",
+                "detail": "Base64 no válido."
+              }
+            ]
+          }
+        ]
+      },
+      "transition": {
+        "verdict": "FAIL",
+        "documentVerdict": "PASS",
+        "findings": [
+          {
+            "id": "contexto.evidencia",
+            "scope": "proyecto",
+            "title": "Evidencia de proyecto reconocida, estructurada y suficiente",
+            "status": "FAIL",
+            "detail": "Hay evidencia de proyecto no válida, no reconocida o insuficiente; véanse los motivos por sección.",
+            "affected": [],
+            "evidence": [
+              {
+                "side": "Df",
+                "section": "editor.sourceStrokes",
+                "status": "FAIL",
+                "dimension": "estructura",
+                "detail": "Base64 no válido."
+              }
+            ]
+          },
+          {
+            "id": "contexto.protegido",
+            "scope": "proyecto",
+            "title": "Contexto protegido del proyecto conservado",
+            "status": "FAIL",
+            "detail": "Cambian secciones protegidas: editor.sourceStrokes.",
+            "affected": [],
+            "cause": null,
+            "evidence": [
+              {
+                "section": "editor.sourceStrokes",
+                "differences": [
+                  {
+                    "path": "/",
+                    "before": {
+                      "type": "texto",
+                      "length": 1368,
+                      "sha256": "6c9951980ae17f9c1c9c3c5a2bd85575a854c2857133891b73632a8d66e7b771"
+                    },
+                    "after": {
+                      "type": "texto",
+                      "value": "not base64"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "E",
+      "self": {
+        "verdict": "FAIL",
+        "documentVerdict": "PASS",
+        "findings": [
+          {
+            "id": "contexto.evidencia",
+            "scope": "proyecto",
+            "title": "Evidencia de proyecto reconocida, estructurada y suficiente",
+            "status": "FAIL",
+            "detail": "Hay evidencia de proyecto no válida, no reconocida o insuficiente; véanse los motivos por sección.",
+            "affected": [],
+            "evidence": [
+              {
+                "side": "D0",
+                "section": "resultado.trazos-svg.type",
+                "status": "FAIL",
+                "dimension": "estructura",
+                "detail": "El contenido derivado debe declararse image/svg+xml."
+              },
+              {
+                "side": "Df",
+                "section": "resultado.trazos-svg.type",
+                "status": "FAIL",
+                "dimension": "estructura",
+                "detail": "El contenido derivado debe declararse image/svg+xml."
+              }
+            ]
+          },
+          {
+            "id": "contexto.trazos-derivados",
+            "scope": "proyecto",
+            "title": "SVG de trazos del proyecto coherente con el documento",
+            "status": "FAIL",
+            "detail": "El SVG incrustado difiere del documento en 1 puntos.",
+            "affected": [],
+            "evidence": [
+              {
+                "problem": "tipo",
+                "field": "type",
+                "value": "text/plain"
+              }
+            ]
+          }
+        ]
+      },
+      "transition": {
+        "verdict": "FAIL",
+        "documentVerdict": "PASS",
+        "findings": [
+          {
+            "id": "contexto.evidencia",
+            "scope": "proyecto",
+            "title": "Evidencia de proyecto reconocida, estructurada y suficiente",
+            "status": "FAIL",
+            "detail": "Hay evidencia de proyecto no válida, no reconocida o insuficiente; véanse los motivos por sección.",
+            "affected": [],
+            "evidence": [
+              {
+                "side": "Df",
+                "section": "resultado.trazos-svg.type",
+                "status": "FAIL",
+                "dimension": "estructura",
+                "detail": "El contenido derivado debe declararse image/svg+xml."
+              }
+            ]
+          },
+          {
+            "id": "contexto.protegido",
+            "scope": "proyecto",
+            "title": "Contexto protegido del proyecto conservado",
+            "status": "FAIL",
+            "detail": "Cambian secciones protegidas: resultado.trazos-metadata.",
+            "affected": [],
+            "cause": null,
+            "evidence": [
+              {
+                "section": "resultado.trazos-metadata",
+                "differences": [
+                  {
+                    "path": "/type",
+                    "before": {
+                      "type": "texto",
+                      "value": "image/svg+xml"
+                    },
+                    "after": {
+                      "type": "texto",
+                      "value": "text/plain"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "contexto.trazos-derivados",
+            "scope": "proyecto",
+            "title": "SVG de trazos del proyecto coherente con el documento",
+            "status": "FAIL",
+            "detail": "El SVG incrustado difiere del documento en 1 puntos.",
+            "affected": [],
+            "evidence": [
+              {
+                "problem": "tipo",
+                "field": "type",
+                "value": "text/plain"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,374 @@
+{
+ "tool": {
+  "name": "trazos-deterministas",
+  "version": "0.1.0-rc.1",
+  "contract": 1
+ },
+ "note": "Datos descriptivos de dos proyectos. No son umbrales ni una muestra representativa.",
+ "cases": {
+  "cabra": {
+   "available": true,
+   "file": "cabra-paracaidista-basico.trazo",
+   "strokes": 166,
+   "micro": 36,
+   "microShareOfRows": 21.7,
+   "pinnedByOperator": 36,
+   "classifiedAutomatically": 0,
+   "microInkLength": 156.1,
+   "totalInkLength": 11505.1,
+   "microShareOfInkAndPlaybackTime": 1.36,
+   "lengths": {
+    "min": 0.05,
+    "median": 4.88,
+    "p90": 7.07,
+    "max": 8.25
+   },
+   "widths": {
+    "min": 1,
+    "median": 3.01,
+    "p90": 9.07,
+    "max": 12.81
+   },
+   "medianWidthOfAllStrokes": 6.201,
+   "engineRule": {
+    "diagonalOfDrawing": 1417.4,
+    "lengthLimit": 8.5,
+    "widthLimit": 4.03,
+    "strokesMeetingRule": 33,
+    "ofWhichClassifiedMicro": 23,
+    "microNotMeetingRule": 13,
+    "note": "Regla de svg_generator/grouping.py evaluada aquí con la geometría guardada y la diagonal de las cajas; el motor usa puntos muestreados por el navegador, así que es orientativa."
+   },
+   "closedMicro": 0,
+   "zonesWithMicro": [
+    "Cabeza y cara",
+    "Cúpula del paracaídas",
+    "Brazo y mano izquierdos",
+    "Brazo y mano derechos",
+    "Patas traseras"
+   ],
+   "contiguousRunsInSequence": 5,
+   "groupsContainingMicro": [],
+   "nearestEndDistance": {
+    "min": 0,
+    "median": 2.24,
+    "p90": 20.93,
+    "max": 50.7
+   },
+   "nearestEndWithin": {
+    "1px": {
+     "ends": 28,
+     "strokes": 21,
+     "bothEnds": 7,
+     "nearestIsMicro": 14,
+     "turnUnder30": 10,
+     "otherZone": 3
+    },
+    "2px": {
+     "ends": 33,
+     "strokes": 22,
+     "bothEnds": 11,
+     "nearestIsMicro": 16,
+     "turnUnder30": 10,
+     "otherZone": 3
+    },
+    "4px": {
+     "ends": 45,
+     "strokes": 26,
+     "bothEnds": 19,
+     "nearestIsMicro": 23,
+     "turnUnder30": 10,
+     "otherZone": 3
+    },
+    "8px": {
+     "ends": 54,
+     "strokes": 27,
+     "bothEnds": 27,
+     "nearestIsMicro": 26,
+     "turnUnder30": 11,
+     "otherZone": 3
+    },
+    "16px": {
+     "ends": 62,
+     "strokes": 31,
+     "bothEnds": 31,
+     "nearestIsMicro": 28,
+     "turnUnder30": 14,
+     "otherZone": 9
+    }
+   },
+   "examples": [
+    {
+     "micro": "stroke-0065",
+     "side": "end",
+     "other": "stroke-0068",
+     "otherSide": "end",
+     "distance": 0,
+     "otherPass": "micro",
+     "sameZone": true,
+     "widthRatio": 3.15,
+     "turn": 45
+    },
+    {
+     "micro": "stroke-0068",
+     "side": "end",
+     "other": "stroke-0065",
+     "otherSide": "end",
+     "distance": 0,
+     "otherPass": "micro",
+     "sameZone": true,
+     "widthRatio": 0.32,
+     "turn": 45
+    },
+    {
+     "micro": "stroke-0056",
+     "side": "end",
+     "other": "stroke-0110",
+     "otherSide": "end",
+     "distance": 0,
+     "otherPass": "micro",
+     "sameZone": true,
+     "widthRatio": 1.61,
+     "turn": 90
+    },
+    {
+     "micro": "stroke-0110",
+     "side": "end",
+     "other": "stroke-0056",
+     "otherSide": "end",
+     "distance": 0,
+     "otherPass": "micro",
+     "sameZone": true,
+     "widthRatio": 0.62,
+     "turn": 90
+    },
+    {
+     "micro": "stroke-0109",
+     "side": "start",
+     "other": "stroke-0108",
+     "otherSide": "end",
+     "distance": 0,
+     "otherPass": "micro",
+     "sameZone": true,
+     "widthRatio": 0.25,
+     "turn": 36
+    },
+    {
+     "micro": "stroke-0108",
+     "side": "end",
+     "other": "stroke-0109",
+     "otherSide": "start",
+     "distance": 0,
+     "otherPass": "micro",
+     "sameZone": true,
+     "widthRatio": 4.05,
+     "turn": 36
+    },
+    {
+     "micro": "stroke-0132",
+     "side": "end",
+     "other": "stroke-0133",
+     "otherSide": "start",
+     "distance": 0,
+     "otherPass": "detail",
+     "sameZone": true,
+     "widthRatio": 1.29,
+     "turn": 8
+    },
+    {
+     "micro": "stroke-0130",
+     "side": "end",
+     "other": "stroke-0131",
+     "otherSide": "start",
+     "distance": 0,
+     "otherPass": "micro",
+     "sameZone": true,
+     "widthRatio": 2.33,
+     "turn": 0
+    }
+   ]
+  },
+  "maniqui": {
+   "available": true,
+   "file": "maniqui-ejemplo.trazo",
+   "strokes": 138,
+   "micro": 14,
+   "microShareOfRows": 10.1,
+   "pinnedByOperator": 0,
+   "classifiedAutomatically": 14,
+   "microInkLength": 33.6,
+   "totalInkLength": 11342.8,
+   "microShareOfInkAndPlaybackTime": 0.3,
+   "lengths": {
+    "min": 0.05,
+    "median": 2.53,
+    "p90": 4.22,
+    "max": 5.22
+   },
+   "widths": {
+    "min": 1,
+    "median": 1,
+    "p90": 2.99,
+    "max": 3.15
+   },
+   "medianWidthOfAllStrokes": 5.247,
+   "engineRule": {
+    "diagonalOfDrawing": 1319.3,
+    "lengthLimit": 7.92,
+    "widthLimit": 3.41,
+    "strokesMeetingRule": 14,
+    "ofWhichClassifiedMicro": 14,
+    "microNotMeetingRule": 0,
+    "note": "Regla de svg_generator/grouping.py evaluada aquí con la geometría guardada y la diagonal de las cajas; el motor usa puntos muestreados por el navegador, así que es orientativa."
+   },
+   "closedMicro": 0,
+   "zonesWithMicro": [
+    "Zona 10",
+    "Zona 4",
+    "Zona 11",
+    "Cabeza",
+    "Zona 2"
+   ],
+   "contiguousRunsInSequence": 10,
+   "groupsContainingMicro": [],
+   "nearestEndDistance": {
+    "min": 0,
+    "median": 2,
+    "p90": 7.16,
+    "max": 8.5
+   },
+   "nearestEndWithin": {
+    "1px": {
+     "ends": 11,
+     "strokes": 8,
+     "bothEnds": 3,
+     "nearestIsMicro": 6,
+     "turnUnder30": 1,
+     "otherZone": 1
+    },
+    "2px": {
+     "ends": 17,
+     "strokes": 9,
+     "bothEnds": 8,
+     "nearestIsMicro": 10,
+     "turnUnder30": 2,
+     "otherZone": 1
+    },
+    "4px": {
+     "ends": 19,
+     "strokes": 10,
+     "bothEnds": 9,
+     "nearestIsMicro": 10,
+     "turnUnder30": 3,
+     "otherZone": 1
+    },
+    "8px": {
+     "ends": 26,
+     "strokes": 13,
+     "bothEnds": 13,
+     "nearestIsMicro": 10,
+     "turnUnder30": 5,
+     "otherZone": 1
+    },
+    "16px": {
+     "ends": 28,
+     "strokes": 14,
+     "bothEnds": 14,
+     "nearestIsMicro": 10,
+     "turnUnder30": 5,
+     "otherZone": 1
+    }
+   },
+   "examples": [
+    {
+     "micro": "stroke-0043",
+     "side": "end",
+     "other": "stroke-0044",
+     "otherSide": "start",
+     "distance": 0,
+     "otherPass": "micro",
+     "sameZone": true,
+     "widthRatio": 1.5,
+     "turn": 163
+    },
+    {
+     "micro": "stroke-0044",
+     "side": "start",
+     "other": "stroke-0043",
+     "otherSide": "end",
+     "distance": 0,
+     "otherPass": "micro",
+     "sameZone": true,
+     "widthRatio": 0.67,
+     "turn": 163
+    },
+    {
+     "micro": "stroke-0076",
+     "side": "end",
+     "other": "stroke-0077",
+     "otherSide": "start",
+     "distance": 0,
+     "otherPass": "main",
+     "sameZone": true,
+     "widthRatio": 0.13,
+     "turn": 167
+    },
+    {
+     "micro": "stroke-0078",
+     "side": "start",
+     "other": "stroke-0086",
+     "otherSide": "start",
+     "distance": 0,
+     "otherPass": "main",
+     "sameZone": false,
+     "widthRatio": 0.38,
+     "turn": 12
+    },
+    {
+     "micro": "stroke-0078",
+     "side": "end",
+     "other": "stroke-0079",
+     "otherSide": "start",
+     "distance": 0,
+     "otherPass": "detail",
+     "sameZone": true,
+     "widthRatio": 1.39,
+     "turn": 38
+    },
+    {
+     "micro": "stroke-0080",
+     "side": "end",
+     "other": "stroke-0081",
+     "otherSide": "start",
+     "distance": 0,
+     "otherPass": "micro",
+     "sameZone": true,
+     "widthRatio": 0.48,
+     "turn": 45
+    },
+    {
+     "micro": "stroke-0081",
+     "side": "start",
+     "other": "stroke-0080",
+     "otherSide": "end",
+     "distance": 0,
+     "otherPass": "micro",
+     "sameZone": true,
+     "widthRatio": 2.1,
+     "turn": 45
+    },
+    {
+     "micro": "stroke-0080",
+     "side": "start",
+     "other": "stroke-0079",
+     "otherSide": "end",
+     "distance": 0.66,
+     "otherPass": "detail",
+     "sameZone": true,
+     "widthRatio": 0.7,
+     "turn": 67
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,69 @@
+{
+  "runs": [
+    {
+      "name": "node-tests",
+      "command": [
+        "node",
+        "--test",
+        "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\tests\\accessibility_status.test.cjs",
+        "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\tests\\animation_color.test.cjs",
+        "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\tests\\animation_export_frontend.test.cjs",
+        "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\tests\\animation_preview.test.cjs",
+        "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\tests\\animation_zoom.test.cjs",
+        "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\tests\\color_analysis_network.test.cjs",
+        "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\tests\\color_editor.test.cjs",
+        "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\tests\\color_regions.test.cjs",
+        "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\tests\\editor_document.test.cjs",
+        "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\tests\\editor_groups.test.cjs",
+        "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\tests\\editor_layout.test.cjs",
+        "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\tests\\editor_sequence_controls.test.cjs",
+        "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\tests\\flat_color_project.test.cjs",
+        "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\tests\\flat_color_state.test.cjs",
+        "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\tests\\flat_color_workspace.test.cjs",
+        "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\tests\\mask_preview.test.cjs",
+        "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\tests\\mask_raster.test.cjs",
+        "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\tests\\paint_export.test.cjs",
+        "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\tests\\project_filename.test.cjs",
+        "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\tests\\stroke_lasso.test.cjs",
+        "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\tests\\stroke_presets.test.cjs",
+        "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\tests\\stroke_selection.test.cjs",
+        "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\tests\\studio_theme.test.cjs",
+        "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\tests\\trace_color_visibility.test.cjs",
+        "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\tests\\workspace_layout.test.cjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.453,
+      "log": "node-tests.log"
+    },
+    {
+      "name": "python-tests",
+      "command": [
+        "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "tests.test_grouping",
+        "tests.test_ordering_cli",
+        "tests.test_outer_strokes",
+        "tests.test_editor_export"
+      ],
+      "exit_code": 0,
+      "seconds": 12.828,
+      "log": "python-tests.log"
+    }
+  ],
+  "versions": {
+    "python": "3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 64 bit (AMD64)]",
+    "node": "v22.17.0",
+    "dependencies": {
+      "fastapi": "0.165.0",
+      "uvicorn": "0.54.0",
+      "python-multipart": "0.0.34",
+      "Pillow": "13.0.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scikit-image": "0.26.0"
+    }
+  }
+}

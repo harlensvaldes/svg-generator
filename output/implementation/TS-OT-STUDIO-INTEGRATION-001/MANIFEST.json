@@ -1,0 +1,436 @@
+{
+  "task": "TS-OT-STUDIO-INTEGRATION-001",
+  "candidate": "0.1.0-rc.3",
+  "files": [
+    {
+      "path": "backlog-producto.json",
+      "bytes": 31164,
+      "sha256": "c8d68d20fe24bccc1a630038d8b3f931262046bd0e841cadc7a28a42cd393af7"
+    },
+    {
+      "path": "backlog-trazabilidad.json",
+      "bytes": 347,
+      "sha256": "2eee72cc13d421b08e1cb436c18d0832859ddac8e6ce4719709184fa160f36d1"
+    },
+    {
+      "path": "baseline-module.log",
+      "bytes": 46638,
+      "sha256": "75263f99b47deabbef5d59e8e92efde45270a5555267c0bc7ce7b2afdbf70a06"
+    },
+    {
+      "path": "baseline-node.log",
+      "bytes": 66578,
+      "sha256": "21ccd6065aa246ac541b96f10e89e8189980b8d9bd8230261370a72c57dd9ffe"
+    },
+    {
+      "path": "baseline-python.log",
+      "bytes": 12522,
+      "sha256": "1ff3629368aac22ce65f5bd143374e9b7bcdc33349e2ebb3694e6389e35b0d18"
+    },
+    {
+      "path": "baseline.py",
+      "bytes": 1168,
+      "sha256": "29ed056a223347da1c99a465e2116e5338215bb8d35c071bcc5cbec50298ddbe"
+    },
+    {
+      "path": "browser-acceptance.js",
+      "bytes": 13209,
+      "sha256": "d2f08be5521e8d69ccfe523e2e17474e96a773e48cdaf3c22c1e56c8cbc51969"
+    },
+    {
+      "path": "browser-acceptance.json",
+      "bytes": 5553,
+      "sha256": "f8b92c3f3f61d04a31e017d508a11fe111dab0360fb2ac8eb5e12da7c154316a"
+    },
+    {
+      "path": "browser-edges.js",
+      "bytes": 7945,
+      "sha256": "5b8d877919cd6de00755ba31cee7d7b3b2fecd5ef8b86b81da8838600b7cbe94"
+    },
+    {
+      "path": "browser-edges.json",
+      "bytes": 1829,
+      "sha256": "53cf983bf34671030717130bd065b1772fa3eb0c9579f5b3fd3a3fb91272bc5d"
+    },
+    {
+      "path": "build-ui-fixture.cjs",
+      "bytes": 1285,
+      "sha256": "6dfbf3e6b0eec08656b10fab91737574e70520286c4b24b999b316d3adc7aef4"
+    },
+    {
+      "path": "cambios.patch",
+      "bytes": 486830,
+      "sha256": "83a867c8be0e679915ca1bce79f7d3e861de074c2c8c5040201706d91a0a0228"
+    },
+    {
+      "path": "capturas/cabra-aislado-ids.png",
+      "bytes": 101196,
+      "sha256": "4066c8d1a83c677539c82c52710e0c3e2affaf4cd3b14aceea101b466cd8e084"
+    },
+    {
+      "path": "capturas/cabra-busqueda.png",
+      "bytes": 95380,
+      "sha256": "4b766ebf585df24d5fc0076fa1c5a685ba14e0b36cb245ef22683dca31193c0e"
+    },
+    {
+      "path": "capturas/cabra-filtros.png",
+      "bytes": 97286,
+      "sha256": "53d3bad21b986e0db0d085027ab529b762eff04981d23930864bd387fcf2d0ac"
+    },
+    {
+      "path": "capturas/cabra-grupo-temporal-filtros.png",
+      "bytes": 136427,
+      "sha256": "5a98607e09251a426cf452e9e0455ca85b4e302df2a48634d285e8f1814dbb98"
+    },
+    {
+      "path": "capturas/cabra-ids-pagina2.png",
+      "bytes": 182693,
+      "sha256": "ad04a347aaa738c09e09f100c6dcdc8c34ffc3b3fa3c8c056e8a7af63ea1ad81"
+    },
+    {
+      "path": "capturas/cabra-integrado.png",
+      "bytes": 164084,
+      "sha256": "d1c7522561f7136eb5f05442fb73de235b48099a4db5fb3a9d995229edc61014"
+    },
+    {
+      "path": "capturas/fixture-400.png",
+      "bytes": 221816,
+      "sha256": "507b8a7ae174e6c76186472442a7d874926596793b9ec985b127c7ee64110748"
+    },
+    {
+      "path": "capturas/maniqui-aislado-ids.png",
+      "bytes": 113737,
+      "sha256": "833eba9f33530a36b577199e4d7def87b80898503d5bf865e2cfa58a81c5c490"
+    },
+    {
+      "path": "capturas/maniqui-antes-limpiar.png",
+      "bytes": 238275,
+      "sha256": "ca76e70fd6c2db5b28bba57f7c94f0e8bc7a7a643a078e2a4f8f98748a1beb86"
+    },
+    {
+      "path": "capturas/maniqui-busqueda.png",
+      "bytes": 107856,
+      "sha256": "fe185391a7c2ca7fe0950e77c1c7e0eab1fafd1b42992efa33bd80c9a817d519"
+    },
+    {
+      "path": "capturas/maniqui-despues-deshacer.png",
+      "bytes": 240298,
+      "sha256": "69556d035452a75f976e3bbb6d28c02dd6025d6dd85136d5c79646e0119fd300"
+    },
+    {
+      "path": "capturas/maniqui-despues-limpiar.png",
+      "bytes": 242546,
+      "sha256": "dcc34e055b249e113d3bd5f1fc64b623481e8956c251efbc4d5b66f7a60ea4fc"
+    },
+    {
+      "path": "capturas/maniqui-filtros.png",
+      "bytes": 112366,
+      "sha256": "52aedc1aedd03b489334cf1653516ecc0ead652a91cb3518aef73c763355266a"
+    },
+    {
+      "path": "capturas/maniqui-integrado.png",
+      "bytes": 203106,
+      "sha256": "e2dfdef09b2d4e9b4ed2a204d85b168fc678850c5564e272179c6608d0370768"
+    },
+    {
+      "path": "capturas/maniqui-reabierto.png",
+      "bytes": 236885,
+      "sha256": "bd8021b0d9ac652012a98e726cf58ef16eb6cfbe22e7615f49f3a5b838e8a024"
+    },
+    {
+      "path": "capturas/maniqui-tres-filtros.png",
+      "bytes": 108803,
+      "sha256": "5ed6cb3918c9bfea2e054204ac85aeb93e46c2cc62d061affc8de4bb79d710ff"
+    },
+    {
+      "path": "casos/cabra-D0-guardado.trazo",
+      "bytes": 1355915,
+      "sha256": "a88ea81d90eadbd3dd464ac35cc865ff21310d56d1fa7e351ccc736e1f3d7755"
+    },
+    {
+      "path": "casos/cabra-D0.json",
+      "bytes": 77081,
+      "sha256": "152b89a197e4b4ea6ffe737de2cd241a5b826e531cfd92bae92679c8c3283ef2"
+    },
+    {
+      "path": "casos/cabra-Df.json",
+      "bytes": 77081,
+      "sha256": "152b89a197e4b4ea6ffe737de2cd241a5b826e531cfd92bae92679c8c3283ef2"
+    },
+    {
+      "path": "casos/cabra.trazo",
+      "bytes": 1355455,
+      "sha256": "382abe6a7b4c1879077f0ba8808a0da91dccbde5f1c3d1b0e70a906c0bdd8ec4"
+    },
+    {
+      "path": "casos/fixture-400.trazo",
+      "bytes": 1417723,
+      "sha256": "53c998a837bc31387c8a29785ec6711613bac194c512717f8708c118593c5a72"
+    },
+    {
+      "path": "casos/maniqui-D0-guardado.trazo",
+      "bytes": 4951101,
+      "sha256": "11cb103b0e564a7b824df8c35aa879cc1b8dbeec3631d22ddf118e172fe5463c"
+    },
+    {
+      "path": "casos/maniqui-D0.json",
+      "bytes": 65745,
+      "sha256": "f59c7cd36ce385046974a2489033e3328b3a488b5fd8e70abe4e433252fc5479"
+    },
+    {
+      "path": "casos/maniqui-Df.json",
+      "bytes": 65221,
+      "sha256": "fd383e4159ac97dd5c494b31c38a8fa88c942b0c97fb24d76dd7de600b9dff61"
+    },
+    {
+      "path": "casos/maniqui-limpio.trazo",
+      "bytes": 4950670,
+      "sha256": "3a70f380dc3e9528f624071c1ffcaf9294304b600a640d4d3c8172d9615f1ce7"
+    },
+    {
+      "path": "casos/maniqui-reabierto.json",
+      "bytes": 65221,
+      "sha256": "fd383e4159ac97dd5c494b31c38a8fa88c942b0c97fb24d76dd7de600b9dff61"
+    },
+    {
+      "path": "casos/maniqui.trazo",
+      "bytes": 4949958,
+      "sha256": "bcd3cb9c590ade0f770bd4fa6af764c485e021cacbbfeb7023553668042c5056"
+    },
+    {
+      "path": "codigo/studio/app.py",
+      "bytes": 38377,
+      "sha256": "b7a3b1c488a6f66b69aacf1b9d49e09bdca03a274fb032d066edd38ab36fa232"
+    },
+    {
+      "path": "codigo/studio/herramientas/trazos-deterministas/CONTRACT.md",
+      "bytes": 21127,
+      "sha256": "682e3d99430a6346c0fa28bb7a6308667f45707d90a5920a3a68038bad1f2c9b"
+    },
+    {
+      "path": "codigo/studio/herramientas/trazos-deterministas/editor-document.lock.json",
+      "bytes": 343,
+      "sha256": "78b12fd1d93eab0e11d70ddb5861c3731c0ac1c3bdb138aa1de525a77026ab52"
+    },
+    {
+      "path": "codigo/studio/herramientas/trazos-deterministas/INSTALLATION.md",
+      "bytes": 2929,
+      "sha256": "f42aba95da856888a3a5cfb991a9bf139712719039a74a885fb04d07dc6e4d3c"
+    },
+    {
+      "path": "codigo/studio/herramientas/trazos-deterministas/package.json",
+      "bytes": 564,
+      "sha256": "4cb9009168dc5caeaf6e5ce8d9467a42c8fa46d3607ec047253158ea169d07f8"
+    },
+    {
+      "path": "codigo/studio/herramientas/trazos-deterministas/README.md",
+      "bytes": 10685,
+      "sha256": "fbbbc12ab9067608f7f2db9698ea347cd000c9abe22a165ba0512b316443119a"
+    },
+    {
+      "path": "codigo/studio/herramientas/trazos-deterministas/scripts/build_package.py",
+      "bytes": 4078,
+      "sha256": "e2d511c527bd10a0b06d7cc821862dd92a3137c617be2f4cb6a22161320c6ff2"
+    },
+    {
+      "path": "codigo/studio/herramientas/trazos-deterministas/src/canonical.js",
+      "bytes": 6453,
+      "sha256": "47b8b687b43aaf0978a8ec1fc0a6fd7c7ae1b9ae1239daca97d54290b62b4fa2"
+    },
+    {
+      "path": "codigo/studio/herramientas/trazos-deterministas/src/render.js",
+      "bytes": 15850,
+      "sha256": "e6ff3e4e584a80bf9a93b402e6a4affc8b8a308df5664b4409f7d85c6ebcb2fe"
+    },
+    {
+      "path": "codigo/studio/herramientas/trazos-deterministas/tests/canonical.test.cjs",
+      "bytes": 2977,
+      "sha256": "239686fb790b3dcdfcdce8609e0b4c80b2bf7841871f368dd1ffe4a8146ee1d2"
+    },
+    {
+      "path": "codigo/studio/herramientas/trazos-deterministas/tests/prune-compatibility.test.cjs",
+      "bytes": 5234,
+      "sha256": "4302702f3fb73d4ddfb328abf8d4b70d49507b2002202e6e47c75aef17ad2553"
+    },
+    {
+      "path": "codigo/studio/herramientas/trazos-deterministas/tests/render.test.cjs",
+      "bytes": 9252,
+      "sha256": "11122379abbd4f21f4475688571e8735a9063371ff6f2a7bef0bb7279f1e33fc"
+    },
+    {
+      "path": "codigo/studio/static/app.js",
+      "bytes": 89114,
+      "sha256": "d474c7d660568ba6c128cd8c8dcff4171225da6068fa661873f442999fa876f2"
+    },
+    {
+      "path": "codigo/studio/static/editor-document.js",
+      "bytes": 14881,
+      "sha256": "6a0abd75396ffb7f4786fda2ae2131e088cddc49db17e02e669f1495962391ad"
+    },
+    {
+      "path": "codigo/studio/static/index.html",
+      "bytes": 30286,
+      "sha256": "c2a90e1907ce662a3c936e3867cd007273e82d6057bb5c8d2c9bd5537b3fc95d"
+    },
+    {
+      "path": "codigo/studio/static/stroke-inspector.css",
+      "bytes": 1453,
+      "sha256": "3928cc6482dcdcae880d3927e59d2bf71c64742accc79a25693cd8a5a1673e41"
+    },
+    {
+      "path": "codigo/studio/static/stroke-inspector.js",
+      "bytes": 12449,
+      "sha256": "72b8fb8e1fe0f201df99326e3efe926014f93095478dadb55512aaa18e9ce214"
+    },
+    {
+      "path": "codigo/studio/static/stroke-workspace.js",
+      "bytes": 26086,
+      "sha256": "69f9819db05e4c9507169b3ea8f4f1adc5f4c63f83101809f8eb86a94515c6c2"
+    },
+    {
+      "path": "codigo/studio/static/studio-editor.js",
+      "bytes": 57254,
+      "sha256": "e0fc9b9dd30d1e322f64d5d3b284e13c1b08af64230379a5cb5dfd8413381312"
+    },
+    {
+      "path": "codigo/tests/editor_prune_empty.test.cjs",
+      "bytes": 8733,
+      "sha256": "8297aca46d363072ba368c15c73e9091a344b156495aea980d341db80aec422f"
+    },
+    {
+      "path": "codigo/tests/stroke_inspector.test.cjs",
+      "bytes": 1867,
+      "sha256": "419b0fc7c22861241c40e3de4b7dba523cd415e316a41aa159eb84455df95762"
+    },
+    {
+      "path": "componentes-antes.zip",
+      "bytes": 1402527,
+      "sha256": "7b916e002eb54113d447ce43d48e6b6af1d55e50b1943c22b05e8c7caf8590a5"
+    },
+    {
+      "path": "D0-Df-original-versus-primer-guardado.json",
+      "bytes": 55932,
+      "sha256": "ae8d6898184a87c9b7f7fcfcc8439896ac00c80698ac241f98654ae1106e580f"
+    },
+    {
+      "path": "D0-Df.json",
+      "bytes": 64490,
+      "sha256": "a866ffe97f39366d3ea04778212fbf77bcb40b77a2e93696276c6a630fdd70f4"
+    },
+    {
+      "path": "diagnosticos/apertura-asincrona-test.json",
+      "bytes": 5619,
+      "sha256": "d468eee96a317857956cbb27b275c5ce527b52537af9c00640c814ead5dfb0b9"
+    },
+    {
+      "path": "diagnosticos/cabra-etiquetas-antes-ajuste.png",
+      "bytes": 98567,
+      "sha256": "f7f82873db6758bbc74684171a5671e4a160bd55d26af5837e2f2b1426384c10"
+    },
+    {
+      "path": "diff-check.txt",
+      "bytes": 55,
+      "sha256": "31d81f0f9effb4590f144cdc0ae2b44e135aca86045c45e17101a1f74076b27b"
+    },
+    {
+      "path": "final-node.log",
+      "bytes": 74006,
+      "sha256": "54b48a5eeabdb5f444b478cf30896baa1e0b7ad56313299faae19204d54c2628"
+    },
+    {
+      "path": "final-python.log",
+      "bytes": 12520,
+      "sha256": "3d0abba5a97f2d967e59542672df30ee8e07cc79f5e6afb05e8ca29558401f80"
+    },
+    {
+      "path": "finalize.py",
+      "bytes": 7255,
+      "sha256": "2c62a6ecdca9eb0f02f77095131599b493101bb6aee6e954cd684927c0619f90"
+    },
+    {
+      "path": "git-final.txt",
+      "bytes": 1979,
+      "sha256": "d733c45583ca08ab5eaf569030c48281b1a2d319e03b8d8c0a26f866bb1cae6c"
+    },
+    {
+      "path": "git-prestate.txt",
+      "bytes": 1656,
+      "sha256": "2cfb28862412b850ff76ea198674ac7b6882ec0fe7b300d360d6eb6935b6a377"
+    },
+    {
+      "path": "inventario-modificaciones.json",
+      "bytes": 6119,
+      "sha256": "c567a73f8d5c566f46a61c74454f718dd9b2110e19b36a6134cf0651be712787"
+    },
+    {
+      "path": "module-rc3-extracted-tests.txt",
+      "bytes": 24112,
+      "sha256": "7890fa42f79d1da42679d702d846cfb6186372a5914a967de2c1f5d388c6d732"
+    },
+    {
+      "path": "module-rc3-portable-tests.txt",
+      "bytes": 24146,
+      "sha256": "52f4ee69b6268f2ec541d4c796263c18acd80b3285169ce0a7fa8be30936261c"
+    },
+    {
+      "path": "module-rc3-tests.txt",
+      "bytes": 24060,
+      "sha256": "248ca59413d5eeec8dff56a090590294f71157888bbf38036d47a54797f23b87"
+    },
+    {
+      "path": "OT-STUDIO-INTEGRATION-001.md",
+      "bytes": 8580,
+      "sha256": "8fa0c09181cb1ea7c06f27362796c593fdee83cb5920f99b2542b725f08b04a2"
+    },
+    {
+      "path": "package-rc3-verification.json",
+      "bytes": 1163,
+      "sha256": "3ebb577b24e8121011b968bb70fe18f1e62512c130be7a81a9c7d4e0b3b0662d"
+    },
+    {
+      "path": "paquete/trazos-deterministas-0.1.0-rc.3.zip",
+      "bytes": 135979,
+      "sha256": "39627d0400dc4d82ae42daf7db7926a77e075ab06ce371b2af30de49dc80ab15"
+    },
+    {
+      "path": "paquete/trazos-deterministas-0.1.0-rc.3.zip.sha256",
+      "bytes": 103,
+      "sha256": "ba1fffbc4a13c10864da37dca011f63ae23630cc92565d79d98904f95c1ade46"
+    },
+    {
+      "path": "plan.md",
+      "bytes": 3346,
+      "sha256": "f0f9c20cfd3617356c9a9e70416b5b81789af64b11b5b3d678b2508582b63497"
+    },
+    {
+      "path": "prestate.json",
+      "bytes": 1686463,
+      "sha256": "7b066d31ad4eee5c85dca7d461f5585b3286c4099b57694ff93c371ef6a02154"
+    },
+    {
+      "path": "prune-unit-tests.txt",
+      "bytes": 5126,
+      "sha256": "81067d3a01ffe6a001aaf1bddd49d4e4463cd34a3ce21dde0c4fa0002a51a476"
+    },
+    {
+      "path": "revision-independiente.md",
+      "bytes": 1302,
+      "sha256": "203e0e8ff493f166a1d3dbdcd935abeb05ab48714fcf9626b78ee5de5bb56b62"
+    },
+    {
+      "path": "validate-cases.cjs",
+      "bytes": 1903,
+      "sha256": "0f96ce00fc6d82cf8c51a623f2bba5a92c13d8649b1914e0b74947a11ebed935"
+    },
+    {
+      "path": "validate-cases.log",
+      "bytes": 1180,
+      "sha256": "d73223c86e3bff00b8db48d92d4ef2ff91dfbc51acbaff2a6438d51c715bb91a"
+    },
+    {
+      "path": "worker-prune-rc3.json",
+      "bytes": 3353,
+      "sha256": "6d0f63cd418a7ea47cbd76fd84414f3df214fcacaa3be0b1dacb2aa7a61ce33c"
+    }
+  ]
+}

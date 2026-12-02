@@ -1,0 +1,148 @@
+TAP version 13
+# Subtest: a gesture is undone as one action and a new edit discards redo
+ok 1 - a gesture is undone as one action and a new edit discards redo
+  ---
+  duration_ms: 2.8668
+  type: 'test'
+  ...
+# Subtest: moving a selection preserves its internal drawing order
+ok 2 - moving a selection preserves its internal drawing order
+  ---
+  duration_ms: 0.2683
+  type: 'test'
+  ...
+# Subtest: grouping preserves sequence and selected members can be moved together explicitly
+ok 3 - grouping preserves sequence and selected members can be moved together explicitly
+  ---
+  duration_ms: 0.3158
+  type: 'test'
+  ...
+# Subtest: reversing a cubic preserves its curve and swaps the control points
+ok 4 - reversing a cubic preserves its curve and swaps the control points
+  ---
+  duration_ms: 0.1384
+  type: 'test'
+  ...
+# Subtest: reversing circular pupil arcs flips sweep without flattening geometry
+ok 5 - reversing circular pupil arcs flips sweep without flattening geometry
+  ---
+  duration_ms: 0.0826
+  type: 'test'
+  ...
+# Subtest: imported documents reject duplicate IDs, dangling groups and invalid mask coordinates
+ok 6 - imported documents reject duplicate IDs, dangling groups and invalid mask coordinates
+  ---
+  duration_ms: 0.3956
+  type: 'test'
+  ...
+# Subtest: imported paths reject executable attributes, malformed geometry and unsafe widths
+ok 7 - imported paths reject executable attributes, malformed geometry and unsafe widths
+  ---
+  duration_ms: 0.2446
+  type: 'test'
+  ...
+# Subtest: serialized editor data preserves edited order, groups and mask operations
+ok 8 - serialized editor data preserves edited order, groups and mask operations
+  ---
+  duration_ms: 0.193
+  type: 'test'
+  ...
+# Subtest: grouping overlapping selections preserves memberships and sequence
+ok 9 - grouping overlapping selections preserves memberships and sequence
+  ---
+  duration_ms: 0.4086
+  type: 'test'
+  ...
+# Subtest: imported sequence IDs must be strings rather than coercible values
+ok 10 - imported sequence IDs must be strings rather than coercible values
+  ---
+  duration_ms: 0.3042
+  type: 'test'
+  ...
+# Subtest: legacy relative stroke geometry normalizes without changing its direction
+ok 11 - legacy relative stroke geometry normalizes without changing its direction
+  ---
+  duration_ms: 0.1656
+  type: 'test'
+  ...
+# Subtest: pruneEmpty removes exclusively unused zones and memberless groups, preserving exact strokes and overlap
+ok 12 - pruneEmpty removes exclusively unused zones and memberless groups, preserving exact strokes and overlap
+  ---
+  duration_ms: 3.6958
+  type: 'test'
+  ...
+# Subtest: pruneEmpty returns a detached copy, including preserved nested values
+ok 13 - pruneEmpty returns a detached copy, including preserved nested values
+  ---
+  duration_ms: 0.3683
+  type: 'test'
+  ...
+# Subtest: pruneEmpty is deterministic and idempotent; a no-op remains a distinct copy
+ok 14 - pruneEmpty is deterministic and idempotent; a no-op remains a distinct copy
+  ---
+  duration_ms: 0.3374
+  type: 'test'
+  ...
+# Subtest: pruneEmpty preserves literal optional fields and does not apply validator defaults
+ok 15 - pruneEmpty preserves literal optional fields and does not apply validator defaults
+  ---
+  duration_ms: 0.5001
+  type: 'test'
+  ...
+# Subtest: pruneEmpty preserves all order policies and stale state without reordering
+ok 16 - pruneEmpty preserves all order policies and stale state without reordering
+  ---
+  duration_ms: 0.654
+  type: 'test'
+  ...
+# Subtest: pruneEmpty can remove all empty entities from a document with no strokes
+ok 17 - pruneEmpty can remove all empty entities from a document with no strokes
+  ---
+  duration_ms: 0.1388
+  type: 'test'
+  ...
+# Subtest: one cleanup commits one history entry; undo and redo restore the complete states
+ok 18 - one cleanup commits one history entry; undo and redo restore the complete states
+  ---
+  duration_ms: 0.9147
+  type: 'test'
+  ...
+# Subtest: a no-op cleanup neither adds history nor discards a pending redo
+ok 19 - a no-op cleanup neither adds history nor discards a pending redo
+  ---
+  duration_ms: 0.4357
+  type: 'test'
+  ...
+# Subtest: pruneEmpty rejects invalid references before any removal and leaves input unchanged
+ok 20 - pruneEmpty rejects invalid references before any removal and leaves input unchanged
+  ---
+  duration_ms: 1.1158
+  type: 'test'
+  ...
+# Subtest: invalid empty entities and malformed strokes are rejected, not silently repaired
+ok 21 - invalid empty entities and malformed strokes are rejected, not silently repaired
+  ---
+  duration_ms: 0.6369
+  type: 'test'
+  ...
+# Subtest: legacy documents must be explicitly upgraded before pruning
+ok 22 - legacy documents must be explicitly upgraded before pruning
+  ---
+  duration_ms: 0.3007
+  type: 'test'
+  ...
+# Subtest: the real maniquí loses exactly its one empty zone and retains every stroke and group
+ok 23 - the real maniquí loses exactly its one empty zone and retains every stroke and group
+  ---
+  duration_ms: 13.4823
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 114.2215

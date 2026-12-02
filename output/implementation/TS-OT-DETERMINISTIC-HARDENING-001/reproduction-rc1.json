@@ -1,0 +1,208 @@
+{
+  "node": "v22.17.0",
+  "tool": {
+    "name": "trazos-deterministas",
+    "version": "0.1.0-rc.1",
+    "contract": 1
+  },
+  "cases": [
+    {
+      "id": "A",
+      "self": {
+        "verdict": "PASS",
+        "documentVerdict": "PASS",
+        "findings": []
+      },
+      "transition": {
+        "verdict": "FAIL",
+        "documentVerdict": "PASS",
+        "findings": [
+          {
+            "id": "contexto.protegido",
+            "scope": "proyecto",
+            "title": "Contexto protegido del proyecto conservado",
+            "status": "FAIL",
+            "detail": "Cambian secciones protegidas: formato.",
+            "affected": [],
+            "cause": null,
+            "evidence": [
+              {
+                "section": "formato",
+                "differences": [
+                  {
+                    "path": "/version",
+                    "before": {
+                      "type": "number",
+                      "value": 1
+                    },
+                    "after": {
+                      "type": "number",
+                      "value": 999
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "B",
+      "self": {
+        "verdict": "PASS",
+        "documentVerdict": "PASS",
+        "findings": []
+      },
+      "transition": {
+        "verdict": "FAIL",
+        "documentVerdict": "PASS",
+        "findings": [
+          {
+            "id": "contexto.protegido",
+            "scope": "proyecto",
+            "title": "Contexto protegido del proyecto conservado",
+            "status": "FAIL",
+            "detail": "Cambian secciones protegidas: fuente.",
+            "affected": [],
+            "cause": null,
+            "evidence": [
+              {
+                "section": "fuente",
+                "differences": [
+                  {
+                    "path": "/data",
+                    "before": {
+                      "type": "texto",
+                      "value": "iVBORw0KGgo="
+                    },
+                    "after": {
+                      "type": "ausente"
+                    }
+                  },
+                  {
+                    "path": "/name",
+                    "before": {
+                      "type": "texto",
+                      "value": "fixture.png"
+                    },
+                    "after": {
+                      "type": "ausente"
+                    }
+                  },
+                  {
+                    "path": "/type",
+                    "before": {
+                      "type": "texto",
+                      "value": "image/png"
+                    },
+                    "after": {
+                      "type": "ausente"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "C",
+      "self": {
+        "verdict": "PASS",
+        "documentVerdict": "PASS",
+        "findings": []
+      },
+      "transition": {
+        "verdict": "FAIL",
+        "documentVerdict": "PASS",
+        "findings": [
+          {
+            "id": "contexto.protegido",
+            "scope": "proyecto",
+            "title": "Contexto protegido del proyecto conservado",
+            "status": "FAIL",
+            "detail": "Cambian secciones protegidas: editor.sourceStrokes.",
+            "affected": [],
+            "cause": null,
+            "evidence": [
+              {
+                "section": "editor.sourceStrokes",
+                "differences": [
+                  {
+                    "path": "/",
+                    "before": {
+                      "type": "texto",
+                      "length": 1368,
+                      "sha256": "6c9951980ae17f9c1c9c3c5a2bd85575a854c2857133891b73632a8d66e7b771"
+                    },
+                    "after": {
+                      "type": "texto",
+                      "value": ""
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "D",
+      "self": {
+        "verdict": "PASS",
+        "documentVerdict": "PASS",
+        "findings": []
+      },
+      "transition": {
+        "verdict": "FAIL",
+        "documentVerdict": "PASS",
+        "findings": [
+          {
+            "id": "contexto.protegido",
+            "scope": "proyecto",
+            "title": "Contexto protegido del proyecto conservado",
+            "status": "FAIL",
+            "detail": "Cambian secciones protegidas: editor.sourceStrokes.",
+            "affected": [],
+            "cause": null,
+            "evidence": [
+              {
+                "section": "editor.sourceStrokes",
+                "differences": [
+                  {
+                    "path": "/",
+                    "before": {
+                      "type": "texto",
+                      "length": 1368,
+                      "sha256": "6c9951980ae17f9c1c9c3c5a2bd85575a854c2857133891b73632a8d66e7b771"
+                    },
+                    "after": {
+                      "type": "texto",
+                      "value": "not base64"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "E",
+      "self": {
+        "verdict": "PASS",
+        "documentVerdict": "PASS",
+        "findings": []
+      },
+      "transition": {
+        "verdict": "PASS",
+        "documentVerdict": "PASS",
+        "findings": []
+      }
+    }
+  ]
+}

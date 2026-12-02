@@ -1,0 +1,52 @@
+{
+  "tool": {
+    "name": "trazos-deterministas",
+    "version": "0.1.0-rc.2",
+    "contract": 1
+  },
+  "editor": {
+    "origin": "copia-fijada",
+    "path": "vendor/editor-document.js",
+    "sha256Lf": "c1f0e7b46e9ecf6978ae4dee3fd690c8b6f68c1132567d02f992731df1fde451",
+    "pinned": "c1f0e7b46e9ecf6978ae4dee3fd690c8b6f68c1132567d02f992731df1fde451",
+    "matches": true
+  },
+  "cases": [
+    {
+      "name": "cabra",
+      "sha256": "382abe6a7b4c1879077f0ba8808a0da91dccbde5f1c3d1b0e70a906c0bdd8ec4",
+      "counts": {
+        "strokes": 166,
+        "zones": 10,
+        "groups": 0,
+        "closed": 0,
+        "unzoned": 0,
+        "emptyZones": 0,
+        "emptyGroups": 0,
+        "pinnedZone": 166,
+        "pinnedPass": 166
+      },
+      "verdict": "PASS",
+      "documentVerdict": "PASS",
+      "scope": "Self-consistency of existing saved file; no historical organization or real Studio reopening certified."
+    },
+    {
+      "name": "maniqui",
+      "sha256": "bcd3cb9c590ade0f770bd4fa6af764c485e021cacbbfeb7023553668042c5056",
+      "counts": {
+        "strokes": 138,
+        "zones": 14,
+        "groups": 2,
+        "closed": 0,
+        "unzoned": 0,
+        "emptyZones": 1,
+        "emptyGroups": 0,
+        "pinnedZone": 7,
+        "pinnedPass": 2
+      },
+      "verdict": "PASS",
+      "documentVerdict": "PASS",
+      "scope": "Self-consistency of existing saved file; no historical organization or real Studio reopening certified."
+    }
+  ]
+}

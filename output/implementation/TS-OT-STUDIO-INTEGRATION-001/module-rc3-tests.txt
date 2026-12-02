@@ -1,0 +1,706 @@
+TAP version 13
+# Subtest: canonical JSON ignores key order, keeps array order and does not round numbers
+ok 1 - canonical JSON ignores key order, keeps array order and does not round numbers
+  ---
+  duration_ms: 1.9965
+  type: 'test'
+  ...
+# Subtest: canonical JSON refuses values that cannot be represented
+ok 2 - canonical JSON refuses values that cannot be represented
+  ---
+  duration_ms: 0.514
+  type: 'test'
+  ...
+# Subtest: SHA-256 matches node:crypto for text and bytes of many sizes
+ok 3 - SHA-256 matches node:crypto for text and bytes of many sizes
+  ---
+  duration_ms: 6.0535
+  type: 'test'
+  ...
+# Subtest: differences locates changed values and summarises long ones by hash
+ok 4 - differences locates changed values and summarises long ones by hash
+  ---
+  duration_ms: 1.6714
+  type: 'test'
+  ...
+# Subtest: the pinned hash matches the EditorDocument in use and the package version is consistent
+ok 5 - the pinned hash matches the EditorDocument in use and the package version is consistent
+  ---
+  duration_ms: 1.2986
+  type: 'test'
+  ...
+# Subtest: fingerprint and inspect report the same document identity
+ok 6 - fingerprint and inspect report the same document identity
+  ---
+  duration_ms: 230.1787
+  type: 'test'
+  ...
+# Subtest: validate exit codes follow the verdict
+ok 7 - validate exit codes follow the verdict
+  ---
+  duration_ms: 379.0031
+  type: 'test'
+  ...
+# Subtest: validate reads a reversal log
+ok 8 - validate reads a reversal log
+  ---
+  duration_ms: 209.1183
+  type: 'test'
+  ...
+# Subtest: render writes views, pages and filtered sets
+ok 9 - render writes views, pages and filtered sets
+  ---
+  duration_ms: 389.9327
+  type: 'test'
+  ...
+# Subtest: inputs are never overwritten and existing outputs need --force
+ok 10 - inputs are never overwritten and existing outputs need --force
+  ---
+  duration_ms: 451.6358
+  type: 'test'
+  ...
+# Subtest: usage and data errors are distinguished
+ok 11 - usage and data errors are distinguished
+  ---
+  duration_ms: 693.2649
+  type: 'test'
+  ...
+# Subtest: capture-script prints an expression that only reads from StudioEditor
+ok 12 - capture-script prints an expression that only reads from StudioEditor
+  ---
+  duration_ms: 244.6066
+  type: 'test'
+  ...
+# Subtest: outputs conform to their schemas
+ok 13 - outputs conform to their schemas
+  ---
+  duration_ms: 21.4954
+  type: 'test'
+  ...
+# Subtest: the schema checker itself rejects wrong shapes
+ok 14 - the schema checker itself rejects wrong shapes
+  ---
+  duration_ms: 0.5229
+  type: 'test'
+  ...
+# Subtest: every rule documented in the contract exists, and the other way round
+ok 15 - every rule documented in the contract exists, and the other way round
+  ---
+  duration_ms: 2.0165
+  type: 'test'
+  ...
+# Subtest: the examples give the documented results
+ok 16 - the examples give the documented results
+  ---
+  duration_ms: 409.803
+  type: 'test'
+  ...
+# Subtest: lines: length is the sum of segments and the box contains the vertices
+ok 17 - lines: length is the sum of segments and the box contains the vertices
+  ---
+  duration_ms: 1.5441
+  type: 'test'
+  ...
+# Subtest: closed paths include the closing segment and end where they start
+ok 18 - closed paths include the closing segment and end where they start
+  ---
+  duration_ms: 0.414
+  type: 'test'
+  ...
+# Subtest: circular arcs: exact length and box of a full pupil and of a quarter
+ok 19 - circular arcs: exact length and box of a full pupil and of a quarter
+  ---
+  duration_ms: 0.6755
+  type: 'test'
+  ...
+# Subtest: curves and elliptical arcs agree with an independent dense polyline
+ok 20 - curves and elliptical arcs agree with an independent dense polyline
+  ---
+  duration_ms: 40.1009
+  type: 'test'
+  ...
+# Subtest: degenerate segments are measured without failing
+ok 21 - degenerate segments are measured without failing
+  ---
+  duration_ms: 0.365
+  type: 'test'
+  ...
+# Subtest: relative commands are measured after the conversion that EditorDocument makes
+ok 22 - relative commands are measured after the conversion that EditorDocument makes
+  ---
+  duration_ms: 0.1717
+  type: 'test'
+  ...
+# Subtest: the walker gives the mid-length point and the direction of travel
+ok 23 - the walker gives the mid-length point and the direction of travel
+  ---
+  duration_ms: 0.6124
+  type: 'test'
+  ...
+# Subtest: invalid geometry is rejected by EditorDocument, not interpreted here
+ok 24 - invalid geometry is rejected by EditorDocument, not interpreted here
+  ---
+  duration_ms: 0.2948
+  type: 'test'
+  ...
+# Subtest: a document that EditorDocument rejects is never drawn, so its values cannot become markup
+ok 25 - a document that EditorDocument rejects is never drawn, so its values cannot become markup
+  ---
+  duration_ms: 128.7558
+  type: 'test'
+  ...
+# Subtest: no output path can reach a file the command reads
+ok 26 - no output path can reach a file the command reads
+  ---
+  duration_ms: 278.4782
+  type: 'test'
+  ...
+# Subtest: a snapshot is a frozen copy: changing the source afterwards does not change the evidence
+ok 27 - a snapshot is a frozen copy: changing the source afterwards does not change the evidence
+  ---
+  duration_ms: 7.3388
+  type: 'test'
+  ...
+# Subtest: a project that lacks the evidence it should carry does not get an integral PASS
+ok 28 - a project that lacks the evidence it should carry does not get an integral PASS
+  ---
+  duration_ms: 4.4657
+  type: 'test'
+  ...
+# Subtest: the embedded stroke SVG must be exactly what Studio writes for the document
+ok 29 - the embedded stroke SVG must be exactly what Studio writes for the document
+  ---
+  duration_ms: 10.9505
+  type: 'test'
+  ...
+# Subtest: a project whose path text is not normalised is still coherent with itself
+ok 30 - a project whose path text is not normalised is still coherent with itself
+  ---
+  duration_ms: 0.7752
+  type: 'test'
+  ...
+# Subtest: arc radii far too small for their chord are scaled, not turned into NaN
+ok 31 - arc radii far too small for their chord are scaled, not turned into NaN
+  ---
+  duration_ms: 2.0738
+  type: 'test'
+  ...
+# Subtest: malformed lists are reported as findings, not as exceptions
+ok 32 - malformed lists are reported as findings, not as exceptions
+  ---
+  duration_ms: 7.3789
+  type: 'test'
+  ...
+# Subtest: sizes that are not finite are refused or clamped; nothing loops
+ok 33 - sizes that are not finite are refused or clamped; nothing loops
+  ---
+  duration_ms: 495.4057
+  type: 'test'
+  ...
+# Subtest: an exact unrecorded reversal is INDETERMINADO even when it also looks like a rewriting
+ok 34 - an exact unrecorded reversal is INDETERMINADO even when it also looks like a rewriting
+  ---
+  duration_ms: 1.9897
+  type: 'test'
+  ...
+# Subtest: record refuses an undo or a redo that the recorded history does not allow
+ok 35 - record refuses an undo or a redo that the recorded history does not allow
+  ---
+  duration_ms: 1.6951
+  type: 'test'
+  ...
+# Subtest: rules are not accredited on evidence that cannot be trusted
+ok 36 - rules are not accredited on evidence that cannot be trusted
+  ---
+  duration_ms: 2.5853
+  type: 'test'
+  ...
+# Subtest: zones and groups are matched by their exact name
+ok 37 - zones and groups are matched by their exact name
+  ---
+  duration_ms: 1.3939
+  type: 'test'
+  ...
+# Subtest: an option that needs a value does not swallow the next flag
+ok 38 - an option that needs a value does not swallow the next flag
+  ---
+  duration_ms: 165.1012
+  type: 'test'
+  ...
+# Subtest: the inventory lists every stroke with its real identifier, organisation and geometry
+ok 39 - the inventory lists every stroke with its real identifier, organisation and geometry
+  ---
+  duration_ms: 6.9053
+  type: 'test'
+  ...
+# Subtest: zone and group summaries: members in sequence order, contiguity and bounds
+ok 40 - zone and group summaries: members in sequence order, contiguity and bounds
+  ---
+  duration_ms: 2.4233
+  type: 'test'
+  ...
+# Subtest: sequence jumps are measured between the end of a stroke and the start of the next
+ok 41 - sequence jumps are measured between the end of a stroke and the start of the next
+  ---
+  duration_ms: 2.6753
+  type: 'test'
+  ...
+# Subtest: values filled in by EditorDocument are marked, and unknown fields are kept apart
+ok 42 - values filled in by EditorDocument are marked, and unknown fields are kept apart
+  ---
+  duration_ms: 0.7546
+  type: 'test'
+  ...
+# Subtest: empty zones and groups appear as issues
+ok 43 - empty zones and groups appear as issues
+  ---
+  duration_ms: 1.23
+  type: 'test'
+  ...
+# Subtest: selection by identifier, zone, group and pass, in sequence order
+ok 44 - selection by identifier, zone, group and pass, in sequence order
+  ---
+  duration_ms: 2.3622
+  type: 'test'
+  ...
+# Subtest: numeric suffixes resolve only when they are unambiguous
+ok 45 - numeric suffixes resolve only when they are unambiguous
+  ---
+  duration_ms: 0.5311
+  type: 'test'
+  ...
+# Subtest: correspondence with the engine strokes: identical, reversed, different and missing
+ok 46 - correspondence with the engine strokes: identical, reversed, different and missing
+  ---
+  duration_ms: 6.0836
+  type: 'test'
+  ...
+# Subtest: renderer measurements are kept apart from computed ones
+ok 47 - renderer measurements are kept apart from computed ones
+  ---
+  duration_ms: 4.3474
+  type: 'test'
+  ...
+# Subtest: CSV has one row per stroke and quotes what needs quoting
+ok 48 - CSV has one row per stroke and quotes what needs quoting
+  ---
+  duration_ms: 2.7727
+  type: 'test'
+  ...
+# Subtest: legitimate reorganisations are accepted: order, zones, passes, groups and policies
+ok 49 - legitimate reorganisations are accepted: order, zones, passes, groups and policies
+  ---
+  duration_ms: 17.0027
+  type: 'test'
+  ...
+# Subtest: loss, duplication and substitution of identifiers
+ok 50 - loss, duplication and substitution of identifiers
+  ---
+  duration_ms: 4.8766
+  type: 'test'
+  ...
+# Subtest: geometry changes: edit, translation, rewriting and unrecorded reversal
+ok 51 - geometry changes: edit, translation, rewriting and unrecorded reversal
+  ---
+  duration_ms: 4.7903
+  type: 'test'
+  ...
+# Subtest: width, colour and other graphic attributes
+ok 52 - width, colour and other graphic attributes
+  ---
+  duration_ms: 2.4049
+  type: 'test'
+  ...
+# Subtest: canvas dimensions
+ok 53 - canvas dimensions
+  ---
+  duration_ms: 0.6473
+  type: 'test'
+  ...
+# Subtest: incomplete order and invalid references
+ok 54 - incomplete order and invalid references
+  ---
+  duration_ms: 4.6184
+  type: 'test'
+  ...
+# Subtest: final order state: a pending order is not a finished organisation
+ok 55 - final order state: a pending order is not a finished organisation
+  ---
+  duration_ms: 1.846
+  type: 'test'
+  ...
+# Subtest: non-organisational document fields are protected
+ok 56 - non-organisational document fields are protected
+  ---
+  duration_ms: 1.4928
+  type: 'test'
+  ...
+# Subtest: protected project context: source, extraction options, layers, colour and sourceStrokes
+ok 57 - protected project context: source, extraction options, layers, colour and sourceStrokes
+  ---
+  duration_ms: 8.364
+  type: 'test'
+  ...
+# Subtest: the embedded stroke SVG must correspond to the final document
+ok 58 - the embedded stroke SVG must correspond to the final document
+  ---
+  duration_ms: 3.3894
+  type: 'test'
+  ...
+# Subtest: without the saved project, context is INDETERMINADO and there is no integral PASS
+ok 59 - without the saved project, context is INDETERMINADO and there is no integral PASS
+  ---
+  duration_ms: 0.9034
+  type: 'test'
+  ...
+# Subtest: stale snapshots and insufficient data never pass
+ok 60 - stale snapshots and insufficient data never pass
+  ---
+  duration_ms: 2.7555
+  type: 'test'
+  ...
+# Subtest: an invalid D0 is not a reference; an invalid Df fails
+ok 61 - an invalid D0 is not a reference; an invalid Df fails
+  ---
+  duration_ms: 1.1708
+  type: 'test'
+  ...
+# Subtest: an EditorDocument that is not the pinned one cannot give an integral PASS
+ok 62 - an EditorDocument that is not the pinned one cannot give an integral PASS
+  ---
+  duration_ms: 1.2949
+  type: 'test'
+  ...
+# Subtest: empty zones and groups are reported as observations, not as failures
+ok 63 - empty zones and groups are reported as observations, not as failures
+  ---
+  duration_ms: 0.9873
+  type: 'test'
+  ...
+# Subtest: comparison is by content: equal hashes are never the argument
+ok 64 - comparison is by content: equal hashes are never the argument
+  ---
+  duration_ms: 0.4076
+  type: 'test'
+  ...
+# Subtest: reversePath matches hand-written reversals of lines, cubics, arcs, open and closed paths
+ok 65 - reversePath matches hand-written reversals of lines, cubics, arcs, open and closed paths
+  ---
+  duration_ms: 1.3215
+  type: 'test'
+  ...
+# Subtest: a reversed path traces the same points backwards, by an independent evaluator
+ok 66 - a reversed path traces the same points backwards, by an independent evaluator
+  ---
+  duration_ms: 7.4289
+  type: 'test'
+  ...
+# Subtest: repeated reversals: open paths return to the same text; closed paths keep the curve but not the text
+ok 67 - repeated reversals: open paths return to the same text; closed paths keep the curve but not the text
+  ---
+  duration_ms: 0.4268
+  type: 'test'
+  ...
+# Subtest: degenerate cases: observed behaviour of the pinned EditorDocument
+ok 68 - degenerate cases: observed behaviour of the pinned EditorDocument
+  ---
+  duration_ms: 0.6711
+  type: 'test'
+  ...
+# Subtest: a recorded reversal is accepted only when replaying it gives the final text exactly
+ok 69 - a recorded reversal is accepted only when replaying it gives the final text exactly
+  ---
+  duration_ms: 8.4821
+  type: 'test'
+  ...
+# Subtest: the log is not reduced to parity: two reversals of a closed path differ from none
+ok 70 - the log is not reduced to parity: two reversals of a closed path differ from none
+  ---
+  duration_ms: 3.5571
+  type: 'test'
+  ...
+# Subtest: undo and redo recover the recorded states through EditorDocument history
+ok 71 - undo and redo recover the recorded states through EditorDocument history
+  ---
+  duration_ms: 2.7407
+  type: 'test'
+  ...
+# Subtest: replay rejects events that Studio history could not have produced
+ok 72 - replay rejects events that Studio history could not have produced
+  ---
+  duration_ms: 0.5295
+  type: 'test'
+  ...
+# Subtest: a path that reversePath cannot handle is left as it is and reported
+ok 73 - a path that reversePath cannot handle is left as it is and reported
+  ---
+  duration_ms: 0.5402
+  type: 'test'
+  ...
+# Subtest: record refuses a wrong record when it is made
+ok 74 - record refuses a wrong record when it is made
+  ---
+  duration_ms: 0.4898
+  type: 'test'
+  ...
+# Subtest: a log bound to another D0 does not accredit this one
+ok 75 - a log bound to another D0 does not accredit this one
+  ---
+  duration_ms: 1.0713
+  type: 'test'
+  ...
+# Subtest: the rc.3 pinned dependency exposes pure pruning without changing the validator contract
+ok 76 - the rc.3 pinned dependency exposes pure pruning without changing the validator contract
+  ---
+  duration_ms: 9.0167
+  type: 'test'
+  ...
+# Subtest: pruning preserves literal input fields instead of normalizing a v2 document
+ok 77 - pruning preserves literal input fields instead of normalizing a v2 document
+  ---
+  duration_ms: 0.3611
+  type: 'test'
+  ...
+# Subtest: pruning a saved-project fixture keeps every existing D0/Df invariant effective
+ok 78 - pruning a saved-project fixture keeps every existing D0/Df invariant effective
+  ---
+  duration_ms: 11.7238
+  type: 'test'
+  ...
+# Subtest: pruning rejects invalid references even when all other removable entities are empty
+ok 79 - pruning rejects invalid references even when all other removable entities are empty
+  ---
+  duration_ms: 0.9842
+  type: 'test'
+  ...
+# Subtest: maniquí pruning passes D0/Df at saved-project scope without rewriting the source file
+ok 80 - maniquí pruning passes D0/Df at saved-project scope without rewriting the source file
+  ---
+  duration_ms: 111.0882
+  type: 'test'
+  ...
+# Subtest: architect A unknown project version: self-comparison cannot certify invalid evidence
+ok 81 - architect A unknown project version: self-comparison cannot certify invalid evidence
+  ---
+  duration_ms: 11.0613
+  type: 'test'
+  ...
+# Subtest: architect B source without evidence: self-comparison cannot certify invalid evidence
+ok 82 - architect B source without evidence: self-comparison cannot certify invalid evidence
+  ---
+  duration_ms: 6.2593
+  type: 'test'
+  ...
+# Subtest: architect C empty original strokes: self-comparison cannot certify invalid evidence
+ok 83 - architect C empty original strokes: self-comparison cannot certify invalid evidence
+  ---
+  duration_ms: 3.2279
+  type: 'test'
+  ...
+# Subtest: architect D malformed base64 original strokes: self-comparison cannot certify invalid evidence
+ok 84 - architect D malformed base64 original strokes: self-comparison cannot certify invalid evidence
+  ---
+  duration_ms: 4.0561
+  type: 'test'
+  ...
+# Subtest: architect E wrong derived SVG media type: self-comparison cannot certify invalid evidence
+ok 85 - architect E wrong derived SVG media type: self-comparison cannot certify invalid evidence
+  ---
+  duration_ms: 4.1122
+  type: 'test'
+  ...
+# Subtest: evidence validity is independent of equality and assessed on both inputs
+ok 86 - evidence validity is independent of equality and assessed on both inputs
+  ---
+  duration_ms: 16.3142
+  type: 'test'
+  ...
+# Subtest: actual Studio mime and the existing type envelope are checked without conflating them
+ok 87 - actual Studio mime and the existing type envelope are checked without conflating them
+  ---
+  duration_ms: 4.8778
+  type: 'test'
+  ...
+# Subtest: unknown metadata of a derived file stays protected while its data can change
+ok 88 - unknown metadata of a derived file stays protected while its data can change
+  ---
+  duration_ms: 1.4041
+  type: 'test'
+  ...
+# Subtest: legitimate empty applied options, empty drawings and extraction SVG without editor-only attributes remain valid evidence
+ok 89 - legitimate empty applied options, empty drawings and extraction SVG without editor-only attributes remain valid evidence
+  ---
+  duration_ms: 1.4849
+  type: 'test'
+  ...
+# Subtest: review 16: every serialized mandatory SVG attribute and root namespace is independently required
+ok 90 - review 16: every serialized mandatory SVG attribute and root namespace is independently required
+  ---
+  duration_ms: 9.6311
+  type: 'test'
+  ...
+# Subtest: review 17: malformed group identifiers and metadata are failures of the group rule
+ok 91 - review 17: malformed group identifiers and metadata are failures of the group rule
+  ---
+  duration_ms: 4.5639
+  type: 'test'
+  ...
+# Subtest: review 18: tiny circular arcs agree with an analytic oracle across flags and scales
+ok 92 - review 18: tiny circular arcs agree with an analytic oracle across flags and scales
+  ---
+  duration_ms: 1.5493
+  type: 'test'
+  ...
+# Subtest: review rc2: JavaScript-only numeric forms are not SVG widths
+ok 93 - review rc2: JavaScript-only numeric forms are not SVG widths
+  ---
+  duration_ms: 6.1673
+  type: 'test'
+  ...
+# Subtest: review rc2: attributes require XML whitespace separators
+ok 94 - review rc2: attributes require XML whitespace separators
+  ---
+  duration_ms: 11.1101
+  type: 'test'
+  ...
+# Subtest: review rc2: original derived envelope must carry a readable SVG and a numeric count
+ok 95 - review rc2: original derived envelope must carry a readable SVG and a numeric count
+  ---
+  duration_ms: 2.806
+  type: 'test'
+  ...
+# Subtest: maniquí del tutorial: inventory, self-consistency and detection on a real document
+ok 96 - maniquí del tutorial: inventory, self-consistency and detection on a real document
+  ---
+  duration_ms: 192.3159
+  type: 'test'
+  ...
+# Subtest: cabra paracaidista: inventory, self-consistency and detection on a real document
+ok 97 - cabra paracaidista: inventory, self-consistency and detection on a real document
+  ---
+  duration_ms: 89.7227
+  type: 'test'
+  ...
+# Subtest: the full view draws every stroke once, in sequence order, with its real identifier
+ok 98 - the full view draws every stroke once, in sequence order, with its real identifier
+  ---
+  duration_ms: 5.7215
+  type: 'test'
+  ...
+# Subtest: labels are real identifiers, paged, and every stroke is labelled on exactly one page
+ok 99 - labels are real identifiers, paged, and every stroke is labelled on exactly one page
+  ---
+  duration_ms: 13.5719
+  type: 'test'
+  ...
+# Subtest: labels do not overlap each other when there is room, and overflow is reported
+ok 100 - labels do not overlap each other when there is room, and overflow is reported
+  ---
+  duration_ms: 10.1829
+  type: 'test'
+  ...
+# Subtest: the public Studio label layer contains only the shared labels and their connectors
+ok 101 - the public Studio label layer contains only the shared labels and their connectors
+  ---
+  duration_ms: 1.0619
+  type: 'test'
+  ...
+# Subtest: focus highlights a set and dims or hides the rest
+ok 102 - focus highlights a set and dims or hides the rest
+  ---
+  duration_ms: 3.6161
+  type: 'test'
+  ...
+# Subtest: framing a selection zooms on it without touching coordinates
+ok 103 - framing a selection zooms on it without touching coordinates
+  ---
+  duration_ms: 1.7513
+  type: 'test'
+  ...
+# Subtest: start and end marks follow the direction of the stroke
+ok 104 - start and end marks follow the direction of the stroke
+  ---
+  duration_ms: 2.7812
+  type: 'test'
+  ...
+# Subtest: colour by zone or pass adds a legend with real names and counts
+ok 105 - colour by zone or pass adds a legend with real names and counts
+  ---
+  duration_ms: 2.1632
+  type: 'test'
+  ...
+# Subtest: interactive views add hit areas; plain views do not
+ok 106 - interactive views add hit areas; plain views do not
+  ---
+  duration_ms: 1.0527
+  type: 'test'
+  ...
+# Subtest: rendering is deterministic and leaves the inventory untouched
+ok 107 - rendering is deterministic and leaves the inventory untouched
+  ---
+  duration_ms: 3.7306
+  type: 'test'
+  ...
+# Subtest: each container is recognised and keeps its source type apart
+ok 108 - each container is recognised and keeps its source type apart
+  ---
+  duration_ms: 3.2124
+  type: 'test'
+  ...
+# Subtest: the fingerprint is reproducible and sensitive to array order and to the last decimal
+ok 109 - the fingerprint is reproducible and sensitive to array order and to the last decimal
+  ---
+  duration_ms: 0.6807
+  type: 'test'
+  ...
+# Subtest: incomplete or unsupported documents are reported, not completed silently
+ok 110 - incomplete or unsupported documents are reported, not completed silently
+  ---
+  duration_ms: 1.1927
+  type: 'test'
+  ...
+# Subtest: a live capture only reads: serialize and geometry, nothing else
+ok 111 - a live capture only reads: serialize and geometry, nothing else
+  ---
+  duration_ms: 0.8711
+  type: 'test'
+  ...
+# Subtest: the capture script is self-contained and equivalent to the direct call
+ok 112 - the capture script is self-contained and equivalent to the direct call
+  ---
+  duration_ms: 1.7891
+  type: 'test'
+  ...
+# Subtest: a document that changes during capture is retried and, if it keeps changing, marked stale
+ok 113 - a document that changes during capture is retried and, if it keeps changing, marked stale
+  ---
+  duration_ms: 0.9284
+  type: 'test'
+  ...
+# Subtest: geometry for other identifiers is discarded; unavailable geometry is a notice
+ok 114 - geometry for other identifiers is discarded; unavailable geometry is a notice
+  ---
+  duration_ms: 1.1343
+  type: 'test'
+  ...
+# Subtest: the restricted SVG reader accepts what Studio writes and rejects anything else
+ok 115 - the restricted SVG reader accepts what Studio writes and rejects anything else
+  ---
+  duration_ms: 0.7776
+  type: 'test'
+  ...
+# Subtest: reading does not modify its input
+ok 116 - reading does not modify its input
+  ---
+  duration_ms: 9.4167
+  type: 'test'
+  ...
+1..116
+# tests 116
+# suites 0
+# pass 116
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2745.9361

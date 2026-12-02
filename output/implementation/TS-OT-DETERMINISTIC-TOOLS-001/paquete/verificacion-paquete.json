@@ -1,0 +1,52 @@
+{
+ "archive": "trazos-deterministas-0.1.0-rc.1.zip",
+ "bytes": 126166,
+ "sha256": "8f630d588149b09c428c1b1d83f5ee566365216557d48b1269e869d5714dd0d1",
+ "sha256MatchesSidecar": true,
+ "entries": 49,
+ "extractedOutsideRepository": true,
+ "sha256sums": {
+  "listed": 48,
+  "mismatches": []
+ },
+ "filesNotListed": [],
+ "tests": {
+  "exitCode": 0,
+  "tests": 95,
+  "pass": 94,
+  "fail": 0,
+  "skipped": 1,
+  "skippedNames": [
+   "ok 76 - maniquí del tutorial: inventory, self-consistency and detection on a real document # SKIP archivo no disponible"
+  ]
+ },
+ "editorDocument": {
+  "origin": "copia-fijada",
+  "path": "vendor/editor-document.js",
+  "sha256Lf": "c1f0e7b46e9ecf6978ae4dee3fd690c8b6f68c1132567d02f992731df1fde451",
+  "pinned": "c1f0e7b46e9ecf6978ae4dee3fd690c8b6f68c1132567d02f992731df1fde451",
+  "matches": true
+ },
+ "examples": {
+  "reorganización legítima": {
+   "exitCode": 0,
+   "verdict": "PASS"
+  },
+  "inversión sin registro": {
+   "exitCode": 2,
+   "verdict": "INDETERMINADO"
+  },
+  "inversión con registro": {
+   "exitCode": 0,
+   "verdict": "PASS"
+  },
+  "cambio geométrico": {
+   "exitCode": 1,
+   "verdict": "FAIL"
+  }
+ },
+ "render": {
+  "exitCode": 0,
+  "svgBytes": 5659
+ }
+}
