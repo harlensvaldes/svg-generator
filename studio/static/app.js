@@ -899,8 +899,8 @@ function updateEditorLayout() {
   return {docked,editorHeight};
 }
 window.addEventListener('resize',()=>{if(!manualZoom||$('#drop-zone').classList.contains('animation-stage')) fitCanvas();else {updateEditorLayout();updateAnimationHandSize();}});
-document.addEventListener('input',event=>{if(event.target.matches('input, select') && !event.target.closest('#animation-export-dialog,.editor-comparison,.editor-seek,.editor-brush-controls,.editor-grouping-controls,.editor-lasso-controls,.editor-zone-properties,#editor-brush-properties,.editor-dialog') && event.target.id!=='file-input' && event.target.id!=='project-input') markDirty();});
-document.addEventListener('change',event=>{if(event.target.matches('input, select') && !event.target.closest('#animation-export-dialog,.editor-comparison,.editor-seek,.editor-brush-controls,.editor-grouping-controls,.editor-lasso-controls,.editor-zone-properties,#editor-brush-properties,.editor-dialog') && event.target.id!=='file-input' && event.target.id!=='project-input') markDirty();});
+document.addEventListener('input',event=>{if(event.target.matches('input, select') && !event.target.closest('.editor-inspection,#animation-export-dialog,.editor-comparison,.editor-seek,.editor-brush-controls,.editor-grouping-controls,.editor-lasso-controls,.editor-zone-properties,#editor-brush-properties,.editor-dialog') && event.target.id!=='file-input' && event.target.id!=='project-input') markDirty();});
+document.addEventListener('change',event=>{if(event.target.matches('input, select') && !event.target.closest('.editor-inspection,#animation-export-dialog,.editor-comparison,.editor-seek,.editor-brush-controls,.editor-grouping-controls,.editor-lasso-controls,.editor-zone-properties,#editor-brush-properties,.editor-dialog') && event.target.id!=='file-input' && event.target.id!=='project-input') markDirty();});
 document.addEventListener('click',event=>{
   if(event.target.closest('.tab, .settings-tab, [data-toggle], #background-toggle, #zoom-out, #zoom-in, #zoom-fit')) markDirty();
 });

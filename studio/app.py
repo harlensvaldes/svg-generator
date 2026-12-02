@@ -46,6 +46,7 @@ app = FastAPI(title="Trazo Studio", docs_url=None, redoc_url=None)
 app.include_router(grouping_router)
 app.include_router(flat_color_router)
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
+app.mount("/herramientas/trazos-deterministas", StaticFiles(directory=ROOT / "studio" / "herramientas" / "trazos-deterministas"), name="trazos-deterministas")
 
 
 def _studio_error(error):

@@ -32,6 +32,17 @@
     const grouping=el('div',{class:'editor-grouping-controls'});
     markup(grouping,'<div class="editor-zone-actions"><button type="button" id="editor-analyze-zones">Proponer zonas</button><button type="button" id="editor-new-zone">Zona nueva</button><label><input type="checkbox" id="editor-show-zones"> Ver zonas</label><label title="Oculta el color solo al editar Trazos; las exportaciones conservan el color."><input type="checkbox" id="editor-show-color" checked aria-controls="view-color view-color-groups" aria-describedby="editor-color-visibility-help"> Mostrar capa de color</label></div><p id="editor-color-visibility-help" class="editor-color-visibility-help"></p><p id="editor-grouping-status" role="status" aria-live="polite"></p>');
     const body=panel.querySelector('.editor-zones-body');body.append(grouping);
+    const emptyControls=el('div',{class:'editor-empty-prune'});
+    markup(emptyControls,'<button type="button" id="editor-prune-empty">Limpiar vacías</button><span id="editor-empty-count"></span><p id="editor-prune-result" role="status" aria-live="polite"></p>');body.append(emptyControls);
+    $('#editor-prune-empty').addEventListener('click',()=>{
+      if(busy||o.processing())return;
+      try{
+        const before=o.document(),next=E.pruneEmpty(before),zones=before.zones.length-next.zones.length,groups=before.groups.length-next.groups.length;
+        if(zones||groups)o.change('Limpiar zonas y grupos vacíos',next);
+        const text=`${zones} zonas eliminadas · ${groups} grupos eliminados · ${next.strokes.length} trazos conservados.`;
+        $('#editor-prune-result').textContent=text;o.toast(text);
+      }catch(error){$('#editor-prune-result').textContent=error.message;o.toast(error.message);}
+    });
     const orderNotice=el('section',{id:'editor-order-notice',class:'editor-order-notice','aria-labelledby':'editor-order-notice-title',hidden:''});
     markup(orderNotice,'<strong id="editor-order-notice-title"></strong><p id="editor-order-notice-text" role="status" aria-live="polite"></p><button type="button" id="editor-apply-order" aria-controls="editor-sequence-list">Actualizar orden</button>');body.append(orderNotice);
     const groupActions=el('div',{class:'editor-sequence-actions editor-group-actions'});
@@ -61,10 +72,10 @@
     let operation='replace';
     const sample=root.StrokeSelection.createSampler(id=>o.surface.querySelector(`[data-drawing-id="${CSS.escape(id)}"]`));
     const geometry=()=>sample(o.document().strokes);
-    const lasso=root.StrokeLasso.attach({surface:o.surface,active:()=>o.interactive()&&o.tool()==='lasso',geometry,
+    const lasso=root.StrokeLasso.attach({surface:o.surface,active:()=>o.interactive()&&o.tool()==='lasso',geometry:()=>geometry().filter(stroke=>!o.visible||o.visible(stroke.id)),
       selection:o.selection,commit:ids=>o.select(ids),operation:()=>operation,criterion:()=>$('#editor-lasso-criterion').value,
       token:o.token,preview:ids=>{const chosen=new Set(ids||[]);for(const line of o.surface.querySelectorAll('[data-drawing-id]'))line.classList.toggle('editor-lasso-preview',ids!==null&&chosen.has(line.dataset.drawingId));if(ids!==null)$('#editor-sequence-count').textContent=`${ids.length} trazos en el lazo`;else updateCount();}});
-    function updateCount(){const doc=o.document(),n=o.selection().length;$('#editor-sequence-count').textContent=`${doc.strokes.length} trazos${n?` · ${n} seleccionados`:''}`;}
+    function updateCount(){const doc=o.document(),n=o.selection().length;$('#editor-sequence-count').textContent=`${doc.strokes.length} trazos${n?` · ${n} seleccionados`:''}`;o.inspectionCount?.();}
     function reset(){cleanupCandidates=null;request++;abort?.abort();abort=null;busy=false;message='';clearZoneDrag();lasso.cancel();panelOpen=true;$('#editor-show-zones').checked=false;}
     function openDialog(kind,id=null){
       const doc=o.document(),item=id?(kind==='zone'?doc.zones:doc.groups).find(g=>g.id===id):null;
@@ -113,6 +124,11 @@
     }
     function renderControls(){
       const doc=o.document(),ready=Boolean(o.result()&&doc.strokes.length),selected=new Set(o.selection()),chosen=doc.strokes.filter(s=>selected.has(s.id));
+      const usedZones=new Set(doc.strokes.map(s=>s.zone)),emptyZones=doc.zones.filter(z=>!usedZones.has(z.id)).length,emptyGroups=doc.groups.filter(g=>!g.members.length).length;
+      $('#editor-empty-count').textContent=`${emptyZones} zonas · ${emptyGroups} grupos vacíos`;
+      $('#editor-prune-empty').disabled=!ready||busy||o.processing()||!(emptyZones+emptyGroups);
+      // The result describes only the document to which that click applied.
+      if(emptyControls.lastDocument!==doc){$('#editor-prune-result').textContent='';emptyControls.lastDocument=doc;}
       lassoButton.hidden=o.mode()!=='traces';lassoControls.hidden=!(o.interactive()&&o.tool()==='lasso');
       if(cleanupCandidates){const existing=new Set(doc.strokes.map(s=>s.id));for(const id of cleanupCandidates)if(!existing.has(id))cleanupCandidates.delete(id);}
       cleanupControls.hidden=!cleanupCandidates||o.mode()!=='traces'||!ready;

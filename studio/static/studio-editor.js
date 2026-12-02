@@ -9,6 +9,7 @@
   let maskImageRequest=0, listLimit=250, maskLoaded=false, maskRefreshTimer=0;
   let playbackOrigin=null;
   let flatWorkspace=null,flatReady=Promise.resolve();
+  let strokeInspector=null;
   let traceColorVisible=true; // Inspection only; never saved in the drawing or layer settings.
   let localMask=null, maskBaseFile=null, maskBaseKey='', maskImageData=null;
   const doc=()=>history.present;
@@ -115,10 +116,13 @@
   insert(document.body,'<dialog id="editor-group-dialog" class="editor-dialog"><form method="dialog"><h2>Crear grupo de dibujo</h2><label for="editor-group-name">Nombre</label><input id="editor-group-name" maxlength="100" required placeholder="Por ejemplo, Cara"><div class="editor-dialog-actions"><button value="cancel" formnovalidate>Cancelar</button><button value="create" class="editor-primary">Crear grupo</button></div></form></dialog><dialog id="editor-versions-dialog" class="editor-dialog"><h2>Versiones del resultado</h2><p>Conserva un punto de retorno antes de seguir experimentando. Se guardan hasta cinco versiones dentro del proyecto.</p><button type="button" id="editor-save-version">Guardar versión actual</button><div id="editor-version-list"></div><form method="dialog"><button>Cerrar</button></form></dialog>');
 
   const workspace=StrokeWorkspace.attach({document:doc,selection:()=>[...selected],change,select:ids=>select(ids),render,toast,surface:screen,mode:()=>mode,tool:()=>tool,
+    visible:id=>!strokeInspector||strokeInspector.isVisible(id),
+    inspectionCount:()=>strokeInspector?.updateCount(),
     setColorVisible:setTraceColorVisible,selectTool:()=>{workspace.cancelLasso();tool='select';setView('result');syncStatus();syncVisibility();},
     interactive:()=>mode==='traces'&&activeView()==='result'&&state.enabled.strokes&&!$('#processing-dialog').open,
     token:()=>`${state.sequence}:${state.revision}`,file:()=>state.file,result:()=>state.result,processing:()=>$('#processing-dialog').open,
     pending:()=>maskPending()||Boolean(state.result&&appliedOptions&&optionsKey()!==appliedOptions)});
+  strokeInspector=StrokeInspector.attach({document:doc,selection:()=>[...selected],render,surface:screen,active:()=>mode==='traces'&&activeView()==='result'});
   function flatSourceChanged(){
     maskImageRequest++;localMask=null;maskLoaded=false;maskBaseFile=null;cancelLiveMask();colorGroupsRequest++;colorGroupsAbort?.abort();colorGroupsBusy=false;
     setOuterExportReady(true);colorGroupsReady(true);syncStatus();syncVisibility();
@@ -188,9 +192,11 @@
     sequence.hidden=mode!=='traces'||!state.result;
     playback.hidden=mode==='mask'||!state.result;
     workspace.renderOverlay();
+    strokeInspector?.paint();
   }
   function render(){
     syncFlatSnapshot();
+    strokeInspector?.refresh();
     const ids=new Set(doc().strokes.map(s=>s.id));selected=new Set([...selected].filter(id=>ids.has(id)));
     const positions=doc().strokes.map((s,i)=>selected.has(s.id)?i:-1).filter(i=>i>=0);
     if(positions.length)listLimit=Math.max(listLimit,Math.max(...positions)+100);
@@ -205,9 +211,9 @@
       if(selected.has(s.id)){
         const length=line.getTotalLength(),a=line.getPointAtLength(0),b=line.getPointAtLength(length),near=line.getPointAtLength(Math.max(0,length-2));
         const radius=Math.max(2,doc().width/Math.max(1,artboard.getBoundingClientRect().width)*3);
-        geometry.append(svgNode('circle',{cx:a.x,cy:a.y,r:radius,fill:'var(--ui-canvas-selection)',stroke:'white','stroke-width':radius/3}));
+        geometry.append(svgNode('circle',{'data-marker-id':s.id,cx:a.x,cy:a.y,r:radius,fill:'var(--ui-canvas-selection)',stroke:'white','stroke-width':radius/3}));
         const angle=Math.atan2(b.y-near.y,b.x-near.x),r=radius*2;
-        geometry.append(svgNode('path',{d:`M ${b.x} ${b.y} L ${b.x-r*Math.cos(angle-.5)} ${b.y-r*Math.sin(angle-.5)} L ${b.x-r*Math.cos(angle+.5)} ${b.y-r*Math.sin(angle+.5)} Z`,fill:'var(--ui-canvas-selection)'}));
+        geometry.append(svgNode('path',{'data-marker-id':s.id,d:`M ${b.x} ${b.y} L ${b.x-r*Math.cos(angle-.5)} ${b.y-r*Math.sin(angle-.5)} L ${b.x-r*Math.cos(angle+.5)} ${b.y-r*Math.sin(angle+.5)} Z`,fill:'var(--ui-canvas-selection)'}));
       }
     }
     if(state.result&&doc().strokes.length){
@@ -229,10 +235,10 @@
   const collapsedSequenceZones=new Set();
   function renderSequence(){
     const list=$('#editor-sequence-list'),focusId=list.contains(document.activeElement)?document.activeElement.dataset.selectionId:null;
-    list.replaceChildren();const shown=doc().strokes.slice(0,listLimit);
+    list.replaceChildren();const filtered=doc().strokes.filter(s=>!strokeInspector||strokeInspector.matches(s.id)),shown=filtered.slice(0,listLimit),shownIds=new Set(shown.map(s=>s.id));
     function row(s,index,parent){
       const node=element('div',{class:`editor-sequence-row${selected.has(s.id)?' selected':''}`,draggable:'true','data-row-id':s.id});
-      const choose=element('button',{type:'button','data-selection-id':s.id,'aria-pressed':String(selected.has(s.id))},`${String(index+1).padStart(3,'0')}   ${s.id.replace('stroke-','Trazo ')}`);
+      const choose=element('button',{type:'button','data-selection-id':s.id,'aria-pressed':String(selected.has(s.id))},`${String(index+1).padStart(3,'0')}   ${s.id}`);
       choose.addEventListener('click',event=>select([s.id],event.shiftKey));node.append(choose);
       node.addEventListener('dragstart',event=>{dragIds=selected.has(s.id)?[...selected]:[s.id];strokeDragToken=`${state.sequence}:${state.revision}`;event.dataTransfer.setData(strokeDragType,s.id);event.dataTransfer.setData('text/plain',s.id);event.dataTransfer.effectAllowed='move';});
       node.addEventListener('dragend',clearStrokeDrag);
@@ -244,19 +250,21 @@
       const indexes=new Map(doc().strokes.map((s,i)=>[s.id,i]));
       const zoneIds=new Set(doc().zones.map(z=>z.id));
       function zoneGroup(key,name,strokes){
+        if(!strokes.length)return;
         const group=element('details',{class:'editor-sequence-group'});
-        group.open=!collapsedSequenceZones.has(key);
+        group.open=!collapsedSequenceZones.has(key)||Boolean(strokeInspector?.filtering())||strokes.some(s=>selected.has(s.id));
         group.addEventListener('toggle',()=>{if(group.open)collapsedSequenceZones.delete(key);else collapsedSequenceZones.add(key);});
         group.append(element('summary',{},`${name} (${strokes.length})`));
-        for(const s of strokes)if(indexes.get(s.id)<listLimit)row(s,indexes.get(s.id),group);
+        for(const s of strokes)if(shownIds.has(s.id))row(s,indexes.get(s.id),group);
         list.append(group);
       }
-      for(const zone of doc().zones)zoneGroup(`zone:${zone.id}`,zone.name,doc().strokes.filter(s=>s.zone===zone.id));
-      const unassigned=doc().strokes.filter(s=>!zoneIds.has(s.zone));
+      for(const zone of doc().zones)zoneGroup(`zone:${zone.id}`,zone.name,filtered.filter(s=>s.zone===zone.id));
+      const unassigned=filtered.filter(s=>!zoneIds.has(s.zone));
       if(unassigned.length)zoneGroup('unassigned','Sin zona',unassigned);
     }else for(const s of shown)row(s,doc().strokes.indexOf(s),list);
     if(!doc().strokes.length)list.append(element('p',{class:'editor-empty'},'El motor propondrá una secuencia. Aquí podrás cambiarla.'));
-    if(listLimit<doc().strokes.length){const more=element('button',{type:'button',class:'editor-show-more'},'Mostrar más trazos');more.addEventListener('click',()=>{listLimit+=250;renderSequence();});list.append(more);}
+    if(doc().strokes.length&&!filtered.length)list.append(element('p',{class:'editor-empty'},'Ningún trazo coincide con los filtros.'));
+    if(listLimit<filtered.length){const more=element('button',{type:'button',class:'editor-show-more'},'Mostrar más trazos');more.addEventListener('click',()=>{listLimit+=250;renderSequence();});list.append(more);}
     if(focusId)list.querySelector(`[data-selection-id="${CSS.escape(focusId)}"]`)?.focus({preventScroll:true});
   }
   function requestMove(ids,beforeId){
@@ -295,6 +303,7 @@
     if(!busy)$('#generate span').textContent=state.result?'Actualizar trazado':'Generar capas';
     for(const b of tools.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.editorTool===tool));
     workspace.renderControls();
+    strokeInspector?.updateCount();
     syncPaintExport();
     if(flatColorPending()){for(const id of ['download-all','download-edited-svg','download-edited-png','download-edited-zip','download-original-png','download-paint-package','editor-export-svg','editor-export-zip','editor-export-inkscape','editor-export-animation'])$(`#${id}`).disabled=true;}
   }
@@ -374,7 +383,7 @@
   function renderVersions(){const list=$('#editor-version-list');list.replaceChildren();if(!versions.length)list.append(element('p',{},'Todavía no hay versiones guardadas. Al regenerar se conservará el resultado anterior.'));
     versions.forEach((version,index)=>{const button=element('button',{type:'button',class:'editor-version'},`${version.name} · ${version.document.strokes.length} trazos`);button.addEventListener('click',()=>{const current=captureVersion();versions.splice(index,1);restoreVersion(version);remember(current);$('#editor-versions-dialog').close();});list.append(button);});}
   function restoreVersion(version){
-    workspace.reset();
+    workspace.reset();strokeInspector?.reset();
     restoring=true;state.restoring=true;
     try {
       for(const id of projectFields){const input=$(`#${id}`);if(input.type==='checkbox')input.checked=version.options[id];else input.value=version.options[id];}
@@ -399,13 +408,13 @@
     }
     if(project.result&&data.document.strokes.length!==project.result.paths)throw new Error('La secuencia no coincide con las capas del proyecto.');
   }
-  function loaded(){flatReady=flatWorkspace.reset(state.file);animationPreview.close();workspace.reset();traceColorVisible=true;history=E.history(E.create(state.width,state.height));selected.clear();versions=[];pendingVersion=null;sourceStrokes=null;appliedMask=[];appliedOptions='';lastSvg='';maskLoaded=false;localMask=null;maskBaseFile=null;maskBaseKey='';maskImageData=null;listLimit=250;maskZoomOffset={x:0,y:0};manualZoom=false;setZoom(1);maskCanvas.width=state.width;maskCanvas.height=state.height;setMode('mask');render();const file=state.file;flatReady.then(()=>{if(file===state.file&&!history.past.length){history.present.flatColorSnapshot=flatWorkspace.getSnapshot();syncStatus();}}).catch(error=>toast(error.message));}
+  function loaded(){flatReady=flatWorkspace.reset(state.file);animationPreview.close();workspace.reset();strokeInspector?.reset();traceColorVisible=true;history=E.history(E.create(state.width,state.height));selected.clear();versions=[];pendingVersion=null;sourceStrokes=null;appliedMask=[];appliedOptions='';lastSvg='';maskLoaded=false;localMask=null;maskBaseFile=null;maskBaseKey='';maskImageData=null;listLimit=250;maskZoomOffset={x:0,y:0};manualZoom=false;setZoom(1);maskCanvas.width=state.width;maskCanvas.height=state.height;setMode('mask');render();const file=state.file;flatReady.then(()=>{if(file===state.file&&!history.past.length){history.present.flatColorSnapshot=flatWorkspace.getSnapshot();syncStatus();}}).catch(error=>toast(error.message));}
   function generated(data){
-    if(restoring)return;animationPreview.close();workspace.reset();const edits=E.clone(doc().maskEdits),next=E.create(data.width,data.height);next.strokes=recordFromSvg(data.files['trazos.svg'].data);next.maskEdits=edits;flatWorkspace.generated();next.flatColorSnapshot=flatWorkspace.getSnapshot();
+    if(restoring)return;animationPreview.close();workspace.reset();strokeInspector?.reset();const edits=E.clone(doc().maskEdits),next=E.create(data.width,data.height);next.strokes=recordFromSvg(data.files['trazos.svg'].data);next.maskEdits=edits;flatWorkspace.generated();next.flatColorSnapshot=flatWorkspace.getSnapshot();
     if(pendingVersion)remember(pendingVersion);pendingVersion=null;history=E.history(next);selected.clear();sourceStrokes=data.files['trazos.svg'].data;appliedMask=E.clone(edits);appliedOptions=optionsKey();lastSvg='';maskLoaded=false;setMode('traces');render();
   }
   function restore(data,legacyUi){
-    animationPreview.close();workspace.reset();
+    animationPreview.close();workspace.reset();strokeInspector?.reset();
     if(!data){if(state.result)setMode(legacyUi?.settingsTab==='color'||legacyUi?.view==='color-groups'?'color':'traces');return;}
     history=E.history(data.document);versions=data.versions.map(v=>({...E.clone(v),document:E.upgrade(v.document)}));sourceStrokes=data.sourceStrokes;appliedMask=E.clone(data.maskApplied);appliedOptions=data.appliedOptions??optionsKey();title.textContent=data.title;lastSvg='';selected.clear();setMode(data.mode);render();
   }
@@ -480,7 +489,7 @@
   document.addEventListener('click',event=>{for(const menu of $$('.editor-menu'))if(!menu.contains(event.target))menu.open=false;});
   function refreshStrokes(){lastSvg='';render();if(activeView()==='animation')playAnimation();}
   function setOuterWidth(width){const next=E.clone(doc());for(const stroke of next.strokes)if(stroke.outer)stroke.width=width;change('Cambiar grosor exterior',next);}
-  window.StudioEditor={processingSourceFile,flatColorPending,paintExportBlocker,serializeFlatColor:()=>flatWorkspace.serialize(),restoreFlatColor,validateFlatColorProject,flatColorBusy:()=>flatWorkspace.busy(),dockedInspector:true,localMaskPreview:true,refreshMaskPreview,loaded,generated,changedView,maskPreview,layersChanged:syncVisibility,svg,serialize,restore,validateProject:validateEditor,validateResult,refreshStrokes,setOuterWidth,maskEdits:()=>E.clone(doc().maskEdits),hasStrokes:()=>Boolean(doc().strokes.length),geometry:workspace.geometry,analyzeGroups:workspace.analyze,beginGeneration:()=>{flatWorkspace.cancel();workspace.reset();pendingVersion=state.result?captureVersion():null;},select,setMode};
+  window.StudioEditor={processingSourceFile,flatColorPending,paintExportBlocker,serializeFlatColor:()=>flatWorkspace.serialize(),restoreFlatColor,validateFlatColorProject,flatColorBusy:()=>flatWorkspace.busy(),dockedInspector:true,localMaskPreview:true,refreshMaskPreview,loaded,generated,changedView,maskPreview,layersChanged:syncVisibility,svg,serialize,restore,validateProject:validateEditor,validateResult,refreshStrokes,setOuterWidth,maskEdits:()=>E.clone(doc().maskEdits),hasStrokes:()=>Boolean(doc().strokes.length),geometry:workspace.geometry,analyzeGroups:workspace.analyze,beginGeneration:()=>{flatWorkspace.cancel();workspace.reset();strokeInspector?.reset();pendingVersion=state.result?captureVersion():null;},select,setMode};
   document.body.classList.add('manual-studio');brushCursor.hidden=true;
   if(state.file){loaded();if(state.result)generated(state.result);}else{syncStatus();syncVisibility();}
 })();
