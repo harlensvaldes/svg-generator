@@ -2,7 +2,7 @@
 name: validacion-boceto
 description: Use when inspecting generated TrazoStudio sketches for brief fidelity, basic or advanced drawing technique, framing, ink, relevant regions and static extraction quality. Separates graphic conformity from functional quality; does not generate images or certify coloring or animation.
 metadata:
-  version: "0.1.2-rc.1"
+  version: "0.1.2"
 ---
 
 # Validación de bocetos
@@ -37,3 +37,7 @@ En **evaluación experimental**, cuando el mandato la solicite, desarrolla el re
 ## Límites
 
 No cambies contratos, criterios, skills, agentes, motor, fuentes ni baselines. No conviertas una desviación normativa no vinculante en rechazo funcional automático; tampoco dispenses invariantes o requisitos explícitos por reconocibilidad. No impongas igualdad artística entre modelos ni umbrales universales de paths, IoU, grosores o márgenes. La aceptación de riesgo no acredita una prueba ausente.
+
+## Renderizado opcional disponible
+
+Para usar PyMuPDF/MuPDF cuando esté disponible, consultar [procedimiento y límites](references/renderizado-opcional.md). Pueden usarse otros renderizadores aprobados. Sin vía válida, declarar la comprobación NO VERIFICADA.

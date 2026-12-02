@@ -2,7 +2,7 @@
 name: formatos-boceto
 description: Use when resolving canvas geometry, aspect ratio, orientation, dimensions, framing or safety margins for raster sketches, or when the request names a publication destination such as YouTube Shorts, Reels, TikTok, LinkedIn, a presentation or an MP4/GIF/SVG/PNG deliverable.
 metadata:
-  version: "0.3.0-rc.1"
+  version: "0.3.0"
 ---
 
 # Formatos de boceto

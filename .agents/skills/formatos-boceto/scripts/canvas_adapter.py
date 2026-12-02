@@ -1,4 +1,4 @@
-"""Candidate: center an opaque RGB/RGBA PNG in a minimal exact-ratio canvas."""
+"""Center an opaque RGB/RGBA PNG in a minimal exact-ratio canvas."""
 import argparse
 import hashlib
 import io
@@ -7,7 +7,7 @@ import math
 from pathlib import Path
 from PIL import Image, ImageChops
 
-VERSION = '0.2.0-rc.1'
+VERSION = '0.3.0'
 
 
 def adapt(source, destination, ratio_width, ratio_height, max_pixels):

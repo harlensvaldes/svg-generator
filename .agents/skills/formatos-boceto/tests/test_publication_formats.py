@@ -21,7 +21,7 @@ import render_safe_zones as rz  # noqa: E402
 
 CATALOG, SOURCES, CAPS = rf.load_assets()
 BY_ID = {p['id']: p for p in CATALOG['presets']}
-ADAPTER_SHA256 = '91c4e9a7b0100dcc2ba17d22eee8e02a1fcb9d841b83b162d95226e613507b7b'
+ADAPTER_SHA256 = '0363c96d25f9a15fc7c1aa10199e61176f7c49c1ae9cd27b63e8235481242b8b'
 
 
 def contract(text, **kw):
@@ -340,7 +340,7 @@ class AdapterCompatibility(unittest.TestCase):
         self.assertNotIn('internal_recommendation', envelope)
         self.assertEqual(c['compliance']['composition_warnings'], [])
 
-    def test_adapter_is_the_unchanged_staged_candidate(self):
+    def test_adapter_matches_stable_release_bytes(self):
         digest = hashlib.sha256((SKILL / 'scripts' / 'canvas_adapter.py').read_bytes()).hexdigest()
         self.assertEqual(digest, ADAPTER_SHA256)
 
@@ -397,8 +397,8 @@ class Portability(unittest.TestCase):
         text = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
         self.assertLess(len(text.splitlines()), 70)
         self.assertRegex(text, r'(?m)^name: formatos-boceto$')
-        self.assertRegex(text, r'version: "0\.3\.0-rc\.1"')
-        self.assertEqual(rf.VERSION, '0.3.0-rc.1')
+        self.assertRegex(text, r'version: "0\.3\.0"')
+        self.assertEqual(rf.VERSION, '0.3.0')
         for target in re.findall(r'\]\(([^)#]+)\)', text):
             self.assertTrue((SKILL / target).exists(), target)
 

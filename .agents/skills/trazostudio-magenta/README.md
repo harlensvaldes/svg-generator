@@ -1,11 +1,27 @@
-# trazostudio-magenta · 1.0.0-rc.2
+# trazostudio-magenta · 1.0.0
 
-Release candidate propuesta para FINAL-INTEGRATION-001; sin aprobación funcional. Versión definitiva únicamente tras evaluación del arquitecto y decisión del Owner. C0/C1 son tratamientos experimentales, no versiones semánticas anteriores.
+Primera distribución estable de este componente en DB-RELEASE-1.0.0-001, por decisión del Owner y del arquitecto. Promoción documental: no cambia comportamiento ni reclasifica campañas anteriores.
 
-Conserva los prompts comunes y variantes: solicitan magenta y blanco exactos. La aceptación cromática se evalúa por finalidad con evidencia suficiente, sin tolerancias universales ni relajar cierres, grosores, separación o prohibiciones de relleno. No habilita MARK sólidos.
+## Capacidades
 
-Se distribuye con `validacion-boceto` en carpeta hermana; el enlace relativo permite su uso si está disponible. Si se transporta únicamente esta carpeta, la referencia local de validación cubre la inspección mínima y exige declarar límites; no fingir que se usó el validador ausente. Visión, píxeles y recortes requieren herramientas disponibles; el proveedor de IA es intercambiable. Las referencias positivas no son dependencias obligatorias ni se cargan automáticamente.
+Interpreta brief y construye/ejecuta, si existe herramienta autorizada, bocetos raster magenta en variantes básica y avanzada; conserva prompts normativos y originales; inspecciona y corrige dentro del presupuesto autorizado. No extrae ni certifica automáticamente SVG, color o animación.
 
-La [matriz de evidencia](../../../output/validation/TS-DB-SKILLS-CONSOLIDATION-001/evidence-map.md) documenta procedencia y límites de C0/C1, primitivas, assets y revisiones. Es complementaria y puede faltar al transportar la carpeta. No se incluyen copias de imágenes ni expedientes previos en el skill; el runtime no depende de abrirlos.
+## Instalación individual
 
-La aceptación documental y el comportamiento favorable con reservas de `validacion-boceto` v0.1.0 no certifican esta propuesta ni prueban nuevas generaciones, coloreado o animación. AGENT-INTEGRATION-001 integra documentalmente las dependencias en `dibujante-bocetos` 1.0.0-rc.1; no ejecuta generaciones ni pruebas integradas y no certifica el agente.
+Extraer el ZIP conservando la carpeta `trazostudio-magenta/` completa y colocarla en `.agents/skills/trazostudio-magenta/` de un proyecto o en el directorio de skills soportado por el entorno. Consultar [INSTALLATION.md](INSTALLATION.md). Entrada: [SKILL.md](SKILL.md). No necesita los expedientes históricos del repositorio.
+
+## Dependencias
+
+Obligatorio para generación real: herramienta de imágenes disponible y autorizada; sin ella se entrega prompt y se declara ausencia de generación. Para inspección: visión/visor y, cuando proceda, lectura de píxeles. Opcional: validacion-boceto en carpeta hermana; sin él se aplica references/validation.md y se declaran límites. Formatos-boceto es dependencia del agente completo, no de esta instalación individual.
+
+## Limitaciones
+
+Variabilidad inherente a la generación artística y posibles incumplimientos del generador; dificultades locales en ojos, pestañas y detalles densos; posibles irregularidades de extracción; dependencia de herramientas visuales y renderizadores disponibles. Es necesario validar cada encargo. Coloreado y animación quedan fuera de la responsabilidad del dibujante. Las zonas seguras internas siguen pendientes de evaluación empírica. Estas limitaciones se comunican cuando afectan al resultado concreto; la promoción no aprueba retrospectivamente candidatos indeterminados.
+
+## Portabilidad y evidencia
+
+Las instrucciones y referencias son transportables como documentos. La release verifica estructura, referencias operativas, integridad de copias e instalación; el resolver/adaptador se prueban en Python 3.12 con Pillow disponible. Esto no demuestra integración nativa ni resultados artísticos equivalentes en todos los entornos/proveedores. Una función sin herramienta o evidencia se declara NO VERIFICADA.
+
+## Integridad
+
+`INVENTORY.txt` lista el contenido; `MANIFEST.json` identifica componente/versión y hashes de carga; `SHA256SUMS.txt` cubre todos los archivos excepto a sí mismo. Verificar el SHA-256 externo del ZIP antes de instalar. No se incluyen credenciales, sesiones o campañas experimentales.

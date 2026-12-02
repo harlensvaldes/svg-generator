@@ -24,10 +24,12 @@ Una omisión ya visible en original es ORIGINAL; una alteración nueva en másca
 
 Reutiliza mapas disponibles o un segmentador existente compatible cuando sean necesarios para una superficie requerida. Registra fuente y configuración, muestras/coordenadas, conectividad y permisos por superficie relevante; no equipares cantidad de componentes con superficies útiles. La protección debe corresponder a la tinta real de la fuente utilizada. No sustituyas sobre el original su protección por un mapa reconstruido sin demostrar equivalencia.
 
-Interiores ausentes, regiones comunicadas o tinta expuesta pueden fundamentar un hallazgo estático o un riesgo C según el brief. Un mapa sin solapamiento protegido/editable no certifica aplicación/exportación de pintura. Para A, orden/fragmentación/saltos son diagnósticos y riesgos, no duración real ni compatibilidad probada. C/A permanecen NO VERIFICADOS cuando se soliciten; no ejecutar sus flujos en v0.1.0.
+Interiores ausentes, regiones comunicadas o tinta expuesta pueden fundamentar un hallazgo estático o un riesgo C según el brief. Un mapa sin solapamiento protegido/editable no certifica aplicación/exportación de pintura. Para A, orden/fragmentación/saltos son diagnósticos y riesgos, no duración real ni compatibilidad probada. C/A permanecen NO VERIFICADOS cuando se soliciten; no ejecutar sus flujos en este alcance.
 
 ## Herramientas alternativas o ausentes
 
 Sin TrazoStudio, permite extracción/render/segmentación compatibles si están disponibles y autorizados; registra implementación, parámetros y diferencias de alcance. No presentes sus resultados como validación del motor TrazoStudio. Sin herramientas equivalentes, conserva las conclusiones visuales del original y declara extracción/máscara/render NO VERIFICADOS por separado. Sin visión, XML, hashes y métricas no permiten declarar calidad visual apta.
 
 IoU, colores, número de paths/regiones y rangos de grosor describen; no sustituyen inspección ni deciden por umbral universal. Para reproducibilidad, compara máscara/geometría/artefactos estables bajo iguales entradas/configuración; informes con tiempo de ejecución requieren excluir previamente esos campos de la comparación, conservando el informe íntegro. No atribuyas determinismo a la generación artística.
+
+Vía opcional documentada: [PyMuPDF/MuPDF](renderizado-opcional.md), sin dependencia obligatoria.

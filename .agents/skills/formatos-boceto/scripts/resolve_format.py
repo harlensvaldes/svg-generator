@@ -17,7 +17,7 @@ import sys
 import unicodedata
 from pathlib import Path
 
-VERSION = '0.3.0-rc.1'
+VERSION = '0.3.0'
 CONTRACT_VERSION = '2.0'
 ASSETS = Path(__file__).resolve().parents[1] / 'assets'
 FACT_CLASSES = ('official_required', 'official_supported', 'official_recommended',

@@ -1,4 +1,4 @@
-# Contrato operativo de calidad · v0.1.2-rc.1
+# Contrato operativo de calidad · v0.1.2
 
 Consolidación de QUALITY-CONTRACT-DESIGN-001, actualizada para FINAL-INTEGRATION-001: evaluar boceto y extracción estática, separando la solicitud RGB del criterio de aceptación. No desarrollar ni certificar colorista, animador o motor. Los prompts siguen solicitando colores exactos.
 
@@ -20,7 +20,7 @@ La técnica básica exige simplificación legible y el tratamiento de grosor ind
 
 ## Referencia S/C/A
 
-| Perfil arquitectónico | Alcance de esta candidata |
+| Perfil arquitectónico | Alcance de esta versi?n |
 |---|---|
 | S — SVG estático | Evaluar utilidad/legibilidad a escala y fidelidad local; comprobar extracción y render cuando existan herramientas. Sin prueba requerida, S NO VERIFICADO; informar por separado el juicio del original |
 | C — Coloreado y superficies editables | Identificar interiores ausentes, comunicación entre superficies requeridas y riesgos de protección. No ejecutar pintura/exportación E2E ni declarar C apto |

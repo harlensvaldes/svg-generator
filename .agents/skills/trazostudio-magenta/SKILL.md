@@ -2,12 +2,12 @@
 name: trazostudio-magenta
 description: Generate clean magenta-only technical line art for TrazoStudio stroke extraction. Use when the user requests TrazoStudio sketches, magenta outlines, basic or advanced variants, or comparable line-art illustrations. Do not use for coloring existing illustrations or exporting SVGs.
 metadata:
-  version: "1.0.0-rc.2"
+  version: "1.0.0"
 ---
 
 # TrazoStudio — Boceto en tinta magenta
 
-**Release candidate instalada para integración; no aprobada funcionalmente.** Genera bocetos raster preparados para facilitar extracción y coloreado posteriores; no ejecuta ni certifica esos procesos por el solo hecho de generar. Los skills orientan comportamiento y conocimiento técnico; no exigen inteligencia, razonamiento o resultados artísticos idénticos entre modelos.
+**Versión estable 1.0.0 promovida por decisión del Owner y del arquitecto (TS-DB-RELEASE-1.0.0-001). Cada encargo requiere validación individual.** Genera bocetos raster preparados para facilitar extracción y coloreado posteriores; no ejecuta ni certifica esos procesos por el solo hecho de generar. Los skills orientan comportamiento y conocimiento técnico; no exigen inteligencia, razonamiento o resultados artísticos idénticos entre modelos.
 
 ## Contrato de entrada
 
@@ -43,3 +43,7 @@ Mismos parámetros de sujeto, encuadre, pose y expresión; un prompt por variant
 ## Alcance técnico
 
 La selección magenta tolerante y el SVG negro previsto no certifican fidelidad local ni superficies editables. Separar identificación, extracción estática y protección para coloreado; sin prueba requerida, NO VERIFICADA. Usar renderizadores aprobados y disponibles, también secuenciales; sin render no declarar verificado el SVG. No desactivar el sandbox como solución ordinaria. No ejecutar ni certificar coloreado, animación o VideoScribe desde este flujo. Un requisito explícito de RGB exacto del usuario sigue siendo vinculante.
+
+## Renderizado opcional disponible
+
+Para usar PyMuPDF/MuPDF cuando esté disponible, consultar [procedimiento y límites](references/renderizado-opcional.md). Pueden usarse otros renderizadores aprobados. Sin vía válida, declarar la comprobación NO VERIFICADA.

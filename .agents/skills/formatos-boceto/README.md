@@ -1,67 +1,40 @@
-# formatos-boceto
+# formatos-boceto · 0.3.0
 
-Versión: **0.3.0-rc.1** (candidata). Estado: **experimental**, sin aprobación funcional.
-Sustituye al candidato `0.2.0-rc.1` (catálogo de publicación) y al staging previo del mismo número
-(adaptador); el adaptador conserva su número interno `0.2.0-rc.1` porque no ha cambiado.
+Primera distribución estable de este componente en DB-RELEASE-1.0.0-001, por decisión del Owner y del arquitecto. Promoción documental: no cambia comportamiento ni reclasifica campañas anteriores.
 
-## Responsabilidad
-Resolver geometría del lienzo y composición espacial de bocetos raster: relación de aspecto,
-orientación, dimensiones, encuadre y márgenes, y los **destinos de publicación**
-(plataformas, formatos de archivo y resoluciones) mediante un catálogo verificable.
-La interpretación del sujeto, estilo, pose y expresión corresponde al agente. Las variantes básica y
-avanzada pertenecen a trazostudio-magenta. La política de evaluación pertenece al consumidor y el
-coloreado definitivo queda fuera del ámbito.
+## Capacidades
 
-## Contenido
-| Ruta | Función |
-|---|---|
-| `SKILL.md` | Instrucciones operativas compactas |
-| `references/formatos-y-composicion.md` | Catálogo geométrico y composición (sin cambios) |
-| `references/adaptacion-lienzo.md` | Adaptación conservadora del lienzo |
-| `references/publication-formats.md` | Política: clases de dato, alias, ambigüedad, conflictos, entrega |
-| `references/safe-zones.md` | Zonas seguras: representación y uso |
-| `references/output-contract.md` | Contrato de salida compartido |
-| `assets/publication-presets.json` | Catálogo declarativo de presets, alias y zonas seguras |
-| `assets/platform-sources.json` | Registro de fuentes con citas, clasificación y fecha de acceso |
-| `assets/exporter-capabilities.json` | Lo que el exportador de TrazoStudio hace hoy y lo que es objetivo futuro |
-| `assets/safe-zones/*.svg` | Referencias visuales deterministas de las zonas |
-| `scripts/resolve_format.py` | Resolución de alias, geometría, contrato y validación del catálogo |
-| `scripts/canvas_adapter.py` | Adaptador de lienzo (candidato existente, sin cambios) |
-| `scripts/render_safe_zones.py` | Regenera los SVG de zonas seguras |
-| `tests/` | Pruebas independientes (sin generar imágenes) |
+Resuelve relación de aspecto, orientación, dimensiones y composición; interpreta destinos de publicación mediante catálogo; produce contratos de salida y adapta lienzos PNG RGB/RGBA opacos sin escalar ni recortar tinta. No decide sujeto, pose, expresión, técnica artística ni aprobación.
 
-## Uso
-```
-python scripts/resolve_format.py validate
-python scripts/resolve_format.py list
-python scripts/resolve_format.py resolve "Quiero una tortuga karateka en formato YouTube Shorts" --format mp4 --duration 20
-python scripts/resolve_format.py resolve "Para YouTube Shorts" --image boceto.png --adapted-out boceto-9x16.png --max-pixels 4000000
-python scripts/resolve_format.py resolve "Para YouTube Shorts" --canvas 1026,1824 --ink-bbox 95,360,921,1532 --essential rostro=375,360,735,700
-python -m unittest discover -s tests
-```
-El catálogo se actualiza editando los JSON; no requiere cambiar `SKILL.md` ni el código. Los scripts
-usan solo la biblioteca estándar; el adaptador requiere además Pillow.
+## Instalación individual
 
-## Sin herramientas
-El agente puede leer los JSON directamente, aplicar la política y declarar el contrato «no ejecutado».
-Sin acceso al archivo o a mediciones fiables no se pueden afirmar dimensiones obtenidas, márgenes
-reales, contenido de píxeles ni conservación de tinta.
+Extraer el ZIP conservando la carpeta `formatos-boceto/` completa y colocarla en `.agents/skills/formatos-boceto/` de un proyecto o en el directorio de skills soportado por el entorno. Consultar [INSTALLATION.md](INSTALLATION.md). Entrada: [SKILL.md](SKILL.md). No necesita los expedientes históricos del repositorio.
 
-## Reutilización
-Distribuye esta carpeta completa conservando sus rutas relativas. No requiere una instalación de
-TrazoStudio, un proveedor de IA, un runtime de agentes ni una ubicación de disco concreta.
+## Dependencias
+
+Obligatorio: lector de instrucciones/JSON; para ejecutar resolver, Python 3 (probado en 3.12). El adaptador y pruebas de imagen requieren Pillow (probado 13.0.0). Opcional: herramientas de medición de imagen. No requiere TrazoStudio ni otro skill.
 
 ## Limitaciones
-- Los datos se verificaron el 2026-12-01 en documentación oficial; las plataformas cambian sus
-  especificaciones. Reverifica antes de citar un dato como vigente y actualiza la fecha de acceso.
-- Para varias plataformas no existe especificación oficial orgánica (zonas seguras, resolución
-  recomendada, relaciones): esos valores son presets TrazoStudio o `unverified` y así se marcan.
-- Las zonas seguras oficiales de anuncios son solo referencia; las cifras en píxeles tomadas de
-  plantillas o diagramas se midieron con tolerancia de unos píxeles.
-- El exportador de la revisión registrada en `exporter-capabilities.json` limita GIF y MP4 a 640 px en el
-  lado mayor, 6/12/20 s y 10 fps (GIF) o 30 fps solicitados (MP4); las resoluciones de publicación mayores
-  son objetivo futuro, no capacidad. Si los archivos del exportador cambian, hay que reinspeccionarlo.
-- La recomendación interna de zona vertical y los objetivos del 5 % y 3 % son referencias no vinculantes
-  pendientes de evaluación empírica.
-- El adaptador solo admite PNG RGB o RGBA opaco, no escala y no recorta tinta.
-- No está funcionalmente aprobado ni validado en otros entornos.
+
+Variabilidad inherente a la generación artística y posibles incumplimientos del generador; dificultades locales en ojos, pestañas y detalles densos; posibles irregularidades de extracción; dependencia de herramientas visuales y renderizadores disponibles. Es necesario validar cada encargo. Coloreado y animación quedan fuera de la responsabilidad del dibujante. Las zonas seguras internas siguen pendientes de evaluación empírica. Estas limitaciones se comunican cuando afectan al resultado concreto; la promoción no aprueba retrospectivamente candidatos indeterminados.
+
+## Portabilidad y evidencia
+
+Las instrucciones y referencias son transportables como documentos. La release verifica estructura, referencias operativas, integridad de copias e instalación; el resolver/adaptador se prueban en Python 3.12 con Pillow disponible. Esto no demuestra integración nativa ni resultados artísticos equivalentes en todos los entornos/proveedores. Una función sin herramienta o evidencia se declara NO VERIFICADA.
+
+## Integridad
+
+`INVENTORY.txt` lista el contenido; `MANIFEST.json` identifica componente/versión y hashes de carga; `SHA256SUMS.txt` cubre todos los archivos excepto a sí mismo. Verificar el SHA-256 externo del ZIP antes de instalar. No se incluyen credenciales, sesiones o campañas experimentales.
+
+## Catálogo y uso
+
+Desde esta carpeta:
+
+```text
+python scripts/resolve_format.py validate
+python scripts/resolve_format.py list
+python scripts/resolve_format.py resolve "tortuga karateka para YouTube Shorts"
+python -m unittest discover -s tests -v
+```
+
+El catálogo conserva su revisión de datos `2026.12.01-rc.2` y contrato `2.0`; son identificadores de datos y esquema, no versiones del componente. No se han reverificado ni cambiado las especificaciones de plataforma en esta promoción. Se conservan las fechas y clasificaciones de fuentes oficiales, presets internos y datos no verificados. El catálogo incluye YouTube, Meta/Instagram/Facebook, TikTok, LinkedIn, Pinterest, Snapchat, X y formatos genéricos/presentación; consultar `resolve_format.py list` para la lista exacta. La resolución de publicación no acredita la capacidad del exportador: las capacidades registradas de GIF/MP4 siguen limitadas a 640 px de lado mayor. Los datos pueden cambiar y requieren reverificación antes de afirmarlos vigentes.
