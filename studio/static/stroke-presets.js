@@ -2,7 +2,7 @@
 (function (root) {
   'use strict';
   const base = Object.freeze({
-    threshold:'90', 'auto-threshold':false, 'ink-mode':'neutral', preprocessing:'none',
+    threshold:'90', 'auto-threshold':false, 'ink-mode':'neutral', 'magenta-sensitivity':'50', 'neutral-sensitivity':'50', 'magenta-detector':'classic', 'magenta-amplitude':'15', 'magenta-minimum':'20', 'magenta-luminance-enabled':false, 'magenta-luminance':'128', preprocessing:'none',
     'suppress-dark-texture':false, 'stroke-width':'', 'outer-width':'', simplify:'3',
     'min-path-length':'0', 'stroke-order':'proximity', pupils:'trace'
   });
@@ -22,7 +22,8 @@
     if (!values['auto-threshold']) result.threshold = values.threshold;
     if (values['stroke-width']) result.width = values['stroke-width'];
     if (values['outer-width']) result.outer_width = values['outer-width'];
-    return {...result, simplify:values.simplify, pupils:values.pupils, ink_mode:values['ink-mode'],
+    return {...result, simplify:values.simplify, pupils:values.pupils, ink_mode:values['ink-mode'], magenta_sensitivity:values['magenta-sensitivity'] ?? '50', neutral_sensitivity:values['neutral-sensitivity'] ?? '50',
+      ...(values['magenta-detector'] === 'v2' ? {magenta_detector:'v2', magenta_amplitude:values['magenta-amplitude'], magenta_minimum:values['magenta-minimum'], ...(values['magenta-luminance-enabled'] ? {magenta_luminance:values['magenta-luminance']} : {})} : {}),
       preprocessing:values.preprocessing, min_path_length:values['min-path-length'],
       stroke_order:values['stroke-order'], suppress_dark_texture:values['suppress-dark-texture']};
   }

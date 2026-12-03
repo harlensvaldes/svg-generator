@@ -39,6 +39,21 @@ class MagentaInkTests(unittest.TestCase):
             self.assertFalse(prepared.mask[y, x], (y, x))
         self.assertEqual(prepared.color, "#000000")
 
+    def test_sensitivity_changes_selection_and_default_is_compatible(self):
+        from svg_generator.image import magenta_ink_mask
+        rgb = np.array([[[255, 0, 255], [255, 240, 255], [255, 220, 235], [255, 255, 255]]], dtype=np.uint8)
+        alpha = np.ones((1, 4), dtype=np.float32)
+        low, default, high = (magenta_ink_mask(rgb, alpha, value) for value in (0, 50, 100))
+        np.testing.assert_array_equal(default, magenta_ink_mask(rgb, alpha))
+        self.assertTrue(np.all(~low | default))
+        self.assertTrue(np.all(~default | high))
+        self.assertFalse(default[0, 1])
+        self.assertTrue(high[0, 1])
+        self.assertFalse(high[0, 3])
+        for value in (-1, 101, True):
+            with self.assertRaises(ValueError):
+                TraceOptions(magenta_sensitivity=value)
+
     def test_ignores_brightness_threshold_and_exports_black(self):
         data = example_image()
         low = TraceOptions(ink_mode="magenta", threshold=0)

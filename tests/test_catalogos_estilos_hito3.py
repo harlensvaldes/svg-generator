@@ -13,7 +13,12 @@ class StyleCatalogTests(unittest.TestCase):
         profiles = load_profiles("estilos-ilustracion", "illustration")
         self.assertEqual(set(profiles), {"toon", "doodle", "anime", "semi-realista"})
         for profile in profiles.values():
-            self.assertEqual(set(profile), {"id", "name", "guidance", "basic", "advanced"})
+            expected = {"id", "name", "guidance", "basic", "advanced"}
+            if profile["id"] == "doodle":
+                expected.add("direction_reference")
+                self.assertEqual(profile["direction_reference"], "docs/dibujante-bocetos/doodle-v2.1.md")
+                self.assertTrue((ROOT / profile["direction_reference"]).is_file())
+            self.assertEqual(set(profile), expected)
             self.assertTrue(all(isinstance(value, str) and value for value in profile.values()))
             self.assertNotEqual(profile["basic"], profile["advanced"])
 

@@ -194,7 +194,7 @@ test('analizar usa el color aplicado con la tinta original y exige regenerar pri
 
 test('el modo magenta desactiva temporalmente el umbral y restaura sus ajustes al salir',()=>{
   const elements={'#ink-mode':{value:'neutral'},'#auto-threshold':{checked:true},'#threshold':{value:'90'},
-    '#threshold-value':{},'#threshold-magenta-help':{},'#suppress-dark-texture':{checked:true},'#texture-magenta-help':{}};
+    '#threshold-value':{},'#neutral-sensitivity-control':{},'#neutral-sensitivity':{value:'50'},'#neutral-sensitivity-value':{},'#magenta-sensitivity-control':{},'#magenta-sensitivity':{value:'50'},'#magenta-sensitivity-value':{},'#threshold-magenta-help':{},'#suppress-dark-texture':{checked:true},'#texture-magenta-help':{}};
   const context=vm.createContext({state:{result:null},$:name=>elements[name],updateTextureSuggestion(){}});
   vm.runInContext(source.slice(source.indexOf('function updateThresholdLabel()'),source.indexOf("$('#auto-threshold').addEventListener")),context);
   context.updateThresholdLabel();assert.equal(elements['#threshold'].disabled,true);

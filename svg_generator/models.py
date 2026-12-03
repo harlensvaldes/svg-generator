@@ -33,6 +33,12 @@ class TraceOptions:
     color_smooth: bool = False
     shadow_format: str = "svg"
     ink_mode: str = "all"
+    magenta_sensitivity: int = 50
+    neutral_sensitivity: int = 50
+    magenta_detector: str = "classic"
+    magenta_amplitude: float = 15.0
+    magenta_minimum: float = 20.0
+    magenta_luminance: float | None = None
     outer_stroke_width: float | None = None
     suppress_dark_texture: bool = False
     preprocessing: str = "none"
@@ -53,6 +59,18 @@ class TraceOptions:
             raise ValueError("invalid preprocessing method")
         if self.preprocessing != "none" and (self.layer != "strokes" or self.shadows_only):
             raise ValueError("preprocessing requires a drawing layer")
+        if type(self.neutral_sensitivity) is not int or not 0 <= self.neutral_sensitivity <= 100:
+            raise ValueError("neutral_sensitivity must be an integer between 0 and 100")
+        if type(self.magenta_sensitivity) is not int or not 0 <= self.magenta_sensitivity <= 100:
+            raise ValueError("magenta_sensitivity must be an integer between 0 and 100")
+        if self.magenta_detector not in ("classic", "v2"):
+            raise ValueError("invalid magenta detector")
+        for name, upper in (("magenta_amplitude", 60), ("magenta_minimum", 255), ("magenta_luminance", 255)):
+            value = getattr(self, name)
+            if value is None and name == "magenta_luminance":
+                continue
+            if isinstance(value, bool) or not isinstance(value, Real) or not math.isfinite(value) or not 0 <= value <= upper:
+                raise ValueError(f"{name} must be finite and between 0 and {upper}")
         if self.ink_mode not in ("all", "neutral", "magenta"):
             raise ValueError("ink_mode must be 'all', 'neutral' or 'magenta'")
         if self.pupils not in ("trace", "circles"):

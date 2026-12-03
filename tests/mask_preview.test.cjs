@@ -87,7 +87,7 @@ test('un pincel con máscara base válida evita peticiones y cancela respuestas 
   const context=vm.createContext({
     state:{file:{},sequence:1},$:s=>s==='.tab.active'?{dataset:{view:'mask'}}:elements[s],
     maskLiveRequest:1,maskLiveTimer:1,maskLiveAbort:{abort(){aborted++;}},maskLiveUrl:null,
-    StudioEditor:{refreshMaskPreview:()=>true},
+    StudioEditor:{refreshMaskPreview:()=>{elements['#mask-live-status'].textContent='Vista actualizada. Pulsa Generar capas para aplicar los ajustes.';return true;}},
     clearTimeout(){},setTimeout(){scheduled++;},
   });
   const start=source.indexOf('function cancelLiveMask()'),end=source.indexOf('\nfor(const id of liveMaskFields) {',start);
@@ -96,4 +96,23 @@ test('un pincel con máscara base válida evita peticiones y cancela respuestas 
   assert.equal(scheduled,0,'local brushing must not wait or contact the server');
   assert.equal(aborted,1);assert.equal(elements['#mask-analysis-overlay'].hidden,true);
   assert.match(elements['#mask-live-status'].textContent,/Vista actualizada/);
+});
+
+test('el editor comunica la máscara local vacía y restaura el estado al añadir tinta',()=>{
+  const editor=fs.readFileSync(path.join(__dirname,'../studio/static/studio-editor.js'),'utf8');
+  const status={}, pixels=new Uint8Array([0,0]);
+  const localMask={pixels,render:()=>null};
+  const file={};
+  const context=vm.createContext({localMask,maskBaseFile:file,maskBaseKey:'v2',maskLoaded:false,
+    processingSourceFile:()=>file,maskOptionsKey:()=> 'v2',painting:false,
+    drawMaskPixels(){},doc:()=>({maskEdits:[]}),syncVisibility(){},$:()=>status});
+  const start=editor.indexOf('  function refreshMaskPreview('),end=editor.indexOf('\n  function maskPreview(',start);
+  vm.runInContext(editor.slice(start,end),context);
+  assert.equal(context.refreshMaskPreview(),true);
+  assert.match(status.textContent,/No se ha seleccionado tinta/);
+  pixels[0]=1;
+  assert.equal(context.refreshMaskPreview(),true);
+  assert.match(status.textContent,/Vista actualizada/);
+  context.maskOptionsKey=()=> 'classic';
+  assert.equal(context.refreshMaskPreview(),false,'switching detector must invalidate the cached mask');
 });

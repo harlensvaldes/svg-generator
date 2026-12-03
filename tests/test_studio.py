@@ -109,6 +109,41 @@ class StudioTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             _preview_mask(data.getvalue(), 300, "magenta", "closing", False, "trace")
 
+    def test_neutral_sensitivity_preview_matches_conversion(self):
+        from studio.app import _preview_mask
+        image = Image.new("RGB", (90, 70), "white")
+        draw = ImageDraw.Draw(image)
+        draw.rectangle((10, 10, 75, 60), outline="#101010", width=3)
+        draw.line((20, 35, 65, 35), fill="#3c2828", width=2)
+        data = io.BytesIO()
+        image.save(data, format="PNG")
+        masks = []
+        for sensitivity in (0, 50, 100):
+            live = _preview_mask(data.getvalue(), 90, "neutral", "none", False, "trace", neutral_sensitivity=sensitivity)
+            result = _convert(data.getvalue(), 90, None, "trace", False, .65, 6, ink_mode="neutral", neutral_sensitivity=sensitivity)
+            self.assertEqual(live["mask_preview_png"], result["mask_preview_png"])
+            masks.append(live["mask_preview_png"])
+        self.assertNotEqual(masks[0], masks[1])
+        for value in (-1, 101, True):
+            with self.assertRaises(ValueError):
+                TraceOptions(neutral_sensitivity=value)
+
+    def test_magenta_sensitivity_preview_matches_conversion(self):
+        from studio.app import _preview_mask
+        image = Image.new("RGB", (90, 70), "white")
+        draw = ImageDraw.Draw(image)
+        draw.rectangle((10, 10, 75, 60), outline="#ff00ff", width=3)
+        draw.line((20, 35, 65, 35), fill="#fff0ff", width=2)
+        data = io.BytesIO()
+        image.save(data, format="PNG")
+        masks = []
+        for sensitivity in (0, 50, 100):
+            live = _preview_mask(data.getvalue(), None, "magenta", "none", False, "trace", magenta_sensitivity=sensitivity)
+            result = _convert(data.getvalue(), None, None, "trace", False, .65, 6, ink_mode="magenta", magenta_sensitivity=sensitivity)
+            self.assertEqual(live["mask_preview_png"], result["mask_preview_png"])
+            masks.append(live["mask_preview_png"])
+        self.assertNotEqual(masks[1], masks[2])
+
     def test_color_canvas_mode_aligns_export_and_zip_without_changing_preview(self):
         image = Image.new("RGB", (160, 100), "white")
         ImageDraw.Draw(image).rectangle((97, 13, 128, 42), fill="#d88a41", outline="black", width=3)

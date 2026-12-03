@@ -327,7 +327,7 @@
   }
   function maskOptionsKey(){
     const options=StrokePresets.strokeRequestValues(strokeControlValues());
-    return JSON.stringify(['threshold','ink_mode','preprocessing','suppress_dark_texture'].map(key=>options[key]));
+    return JSON.stringify(['threshold','ink_mode','magenta_sensitivity','neutral_sensitivity','magenta_detector','magenta_amplitude','magenta_minimum','magenta_luminance','preprocessing','suppress_dark_texture'].map(key=>options[key]));
   }
   function drawMaskPixels(bounds){
     if(!bounds)return;
@@ -341,7 +341,9 @@
   function refreshMaskPreview(force=false){
     if(!localMask||maskBaseFile!==processingSourceFile()||maskBaseKey!==maskOptionsKey()) {maskLoaded=false;return false;}
     if(!painting)drawMaskPixels(localMask.render(doc().maskEdits,force));
-    maskLoaded=true;syncVisibility();return true;
+    maskLoaded=true;syncVisibility();
+    $('#mask-live-status').textContent=localMask.pixels.some(Boolean) ? 'Vista actualizada. Pulsa Generar capas para aplicar los ajustes.' : 'No se ha seleccionado tinta con estos ajustes.';
+    return true;
   }
   function maskPreview(encoded){
     const request=++maskImageRequest,image=new Image(),file=processingSourceFile(),key=maskOptionsKey();

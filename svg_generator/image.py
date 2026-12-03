@@ -27,7 +27,7 @@ class PreparedImage:
     ink_mode: str = "all"
 
 
-def magenta_ink_mask(composite: np.ndarray, alpha: np.ndarray) -> np.ndarray:
+def magenta_ink_mask(composite: np.ndarray, alpha: np.ndarray, sensitivity: int = 50) -> np.ndarray:
     """Identify visible magenta hues, including moderately antialiased edges.
 
     RGB differences make the hue test stable as ink blends with white, while
@@ -38,9 +38,25 @@ def magenta_ink_mask(composite: np.ndarray, alpha: np.ndarray) -> np.ndarray:
     rgb = composite.astype(np.float32)
     red = rgb[..., 0] - rgb[..., 1]
     blue = rgb[..., 2] - rgb[..., 1]
-    return ((alpha > 0) & (red >= 20) & (blue >= 20)
-            & (blue >= 0.30 * red) & (red >= 0.30 * blue))
+    # At 50 preserve the original selection exactly. Higher values accept
+    # lighter and more varied hues; lower values are more selective.
+    minimum = 20 + (50 - sensitivity) * (0.30 if sensitivity <= 50 else 0.28)
+    ratio = 0.30 + (50 - sensitivity) * 0.003
+    return ((alpha > 0) & (red >= minimum) & (blue >= minimum)
+            & (blue >= ratio * red) & (red >= ratio * blue))
 
+
+
+def magenta_ink_mask_v2(composite: np.ndarray, alpha: np.ndarray, amplitude: float = 15,
+                        minimum: float = 20, luminance: float | None = None) -> np.ndarray:
+    """Experimental RGB cone, operating on the same white composite as classic."""
+    rgb = composite.astype(np.float32)
+    x, y = rgb[..., 0] - rgb[..., 1], rgb[..., 2] - rgb[..., 1]
+    q = 1.0 - amplitude / 60.0
+    result = (alpha > 0) & ((x > 0) | (y > 0)) & (x >= minimum) & (y >= minimum) & (y >= q*x) & (x >= q*y)
+    if luminance is not None:
+        result &= np.max(rgb, axis=-1) >= luminance
+    return result
 
 def _automatic_threshold(gray8: np.ndarray, composite: np.ndarray) -> int:
     """Favor very dark ink when a global split includes a substantial tonal range."""
@@ -90,7 +106,7 @@ def decode_rgba(image_bytes: bytes, max_pixels: int) -> np.ndarray:
     return rgba
 
 
-def prepare_image(image_bytes: bytes, options: TraceOptions) -> PreparedImage:
+def prepare_image(image_bytes: bytes, options: TraceOptions, *, allow_empty: bool = False) -> PreparedImage:
     rgba = decode_rgba(image_bytes, options.max_pixels)
     alpha = rgba[..., 3].astype(np.float32) / 255
     composite = rgba[..., :3].astype(np.float32) * alpha[..., None] + 255 * (1 - alpha[..., None])
@@ -101,17 +117,24 @@ def prepare_image(image_bytes: bytes, options: TraceOptions) -> PreparedImage:
         # Threshold is not used to select this chromatic ink. Keep an integer
         # internally for mask preprocessing; the report exposes it as unused.
         threshold = 127
-        mask = magenta_ink_mask(composite, alpha)
+        mask = (magenta_ink_mask_v2(composite, alpha, options.magenta_amplitude, options.magenta_minimum, options.magenta_luminance)
+                if options.magenta_detector == "v2" else magenta_ink_mask(composite, alpha, options.magenta_sensitivity))
     else:
         if threshold is None:
             threshold = _automatic_threshold(gray8, composite)
         mask = (gray8 <= threshold) & (gray8 < 255) & (alpha > 0)
         if options.ink_mode == "neutral":
-            mask &= np.ptp(composite, axis=2) < 35
-    if not np.any(mask):
+            mask &= np.ptp(composite, axis=2) < 10 + options.neutral_sensitivity * 0.5
+    if not np.any(mask) and not allow_empty:
         if options.ink_mode == "magenta":
             raise ConversionError("No visible magenta ink found; use magenta outlines on the image")
         raise ConversionError("No visible dark ink found; use a line drawing on white or transparency")
+
+    if not np.any(mask):
+        height, width = mask.shape
+        return PreparedImage(width, height, mask, gray, options.stroke_color or "#000000", 0.0, (),
+                             np.clip(np.rint(composite), 0, 255).astype(np.uint8), alpha, rgba,
+                             threshold, options.ink_mode)
 
     # Use the same visible-on-white color space as the contrast measurement.
     colors = np.clip(np.rint(composite[mask]), 0, 255).astype(np.uint8)

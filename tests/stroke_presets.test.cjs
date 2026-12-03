@@ -25,7 +25,7 @@ test('request options reflect the controls at generation time', () => {
   const values = {...presetValues('cartoon'), threshold:'73', 'stroke-width':'2', 'outer-width':'5',
     'min-path-length':'7', 'stroke-order':'standing', pupils:'circles'};
   assert.deepEqual(strokeRequestValues(values), {threshold:'73', width:'2', outer_width:'5',
-    simplify:'3', pupils:'circles', ink_mode:'neutral', preprocessing:'none',
+    simplify:'3', pupils:'circles', ink_mode:'neutral', magenta_sensitivity:'50', neutral_sensitivity:'50', preprocessing:'none',
     min_path_length:'7', stroke_order:'standing', suppress_dark_texture:false});
   const automatic = strokeRequestValues({...values, 'auto-threshold':true});
   assert.equal('threshold' in automatic, false);

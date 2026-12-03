@@ -106,18 +106,18 @@ def _remove_duplicate_paths(strokes, width, height, tolerance):
     return result, len(strokes) - len(result)
 
 
-def _prepare_tracing_image(prepared, options, mask_edits=None):
+def _prepare_tracing_image(prepared, options, mask_edits=None, *, allow_empty=False):
     """Apply the exact mask stages shared by tracing and Studio's preview."""
     if mask_edits:
         # Manual corrections target the fully prepared ink selection. Rebuild
         # pupils only from that corrected selection, never from the source.
-        tracing, _, report, removed = _prepare_tracing_image(prepared, replace(options, pupils="trace"))
+        tracing, _, report, removed = _prepare_tracing_image(prepared, replace(options, pupils="trace"), allow_empty=allow_empty)
         corrected = apply_mask_edits(tracing.mask, mask_edits)
         # Width fitting also samples luminance. Added ink must have matching
         # strength in this tracing-only copy, otherwise it collapses to 1 px.
         gray = np.where(corrected & ~tracing.mask, tracing.ink_luminance, tracing.gray)
         tracing = replace(tracing, mask=corrected, gray=gray)
-        pupils = reconstruct_pupils(tracing) if options.pupils == "circles" else None
+        pupils = reconstruct_pupils(tracing) if options.pupils == "circles" and (tracing.mask.any() or not allow_empty) else None
         if pupils is not None:
             tracing = replace(tracing, mask=pupils.mask)
         return tracing, pupils, report, removed
@@ -125,10 +125,10 @@ def _prepare_tracing_image(prepared, options, mask_edits=None):
     tracing_image = prepared
     processed_mask, preprocessing_report = preprocess_stroke_mask(prepared, options)
     if options.preprocessing != "none":
-        if not processed_mask.any():
+        if not processed_mask.any() and not allow_empty:
             raise ConversionError("Preprocessing removed all visible ink; try another method")
         tracing_image = replace(prepared, mask=processed_mask)
-    if options.pupils == "circles" and not options.shadows_only:
+    if options.pupils == "circles" and not options.shadows_only and (tracing_image.mask.any() or not allow_empty):
         pupil_result = reconstruct_pupils(tracing_image)
         if (not pupil_result.strokes and options.threshold is None and options.preprocessing == "none"
                 and options.ink_mode != "magenta"):

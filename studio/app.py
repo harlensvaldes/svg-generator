@@ -51,6 +51,8 @@ app.mount("/herramientas/trazos-deterministas", StaticFiles(directory=ROOT / "st
 
 def _studio_error(error):
     message = str(error)
+    if message == "No ink selected with the current settings":
+        return "No se ha seleccionado tinta con estos ajustes. Ajusta la máscara antes de generar capas; se conservan las capas anteriores."
     if message == "No visible magenta ink found; use magenta outlines on the image":
         return "No se encontró tinta magenta visible. Utiliza una imagen con trazos magenta."
     return message
@@ -375,9 +377,9 @@ def _parse_mask_edits(value):
         raise HTTPException(422, "Las correcciones de tinta no son válidas.") from error
 
 
-def _processing_image(data, options, ink_source=None):
-    if ink_source is None: return prepare_image(data, options)
-    prepared = prepare_image(ink_source, options)
+def _processing_image(data, options, ink_source=None, *, allow_empty=False):
+    if ink_source is None: return prepare_image(data, options, allow_empty=allow_empty)
+    prepared = prepare_image(ink_source, options, allow_empty=allow_empty)
     rgba = decode_rgba(data, options.max_pixels)
     if rgba.shape != prepared.rgba.shape or not np.array_equal(rgba[:, :, 3], prepared.rgba[:, :, 3]):
         raise ValueError('La fuente de color no coincide con el lienzo y alfa del boceto original.')
@@ -394,22 +396,23 @@ async def _ink_source_bytes(upload):
     return raw
 
 
-def _preview_mask(data, threshold, ink_mode, preprocessing, suppress_dark_texture, pupils, mask_edits=None, ink_source=None):
-    options = TraceOptions(threshold=threshold, ink_mode=ink_mode, preprocessing=preprocessing,
+def _preview_mask(data, threshold, ink_mode, preprocessing, suppress_dark_texture, pupils, mask_edits=None, ink_source=None, magenta_sensitivity=50, neutral_sensitivity=50, magenta_detector="classic", magenta_amplitude=15.0, magenta_minimum=20.0, magenta_luminance=None):
+    options = TraceOptions(threshold=threshold, ink_mode=ink_mode, magenta_sensitivity=magenta_sensitivity, neutral_sensitivity=neutral_sensitivity, magenta_detector=magenta_detector, magenta_amplitude=magenta_amplitude, magenta_minimum=magenta_minimum, magenta_luminance=magenta_luminance, preprocessing=preprocessing,
                            suppress_dark_texture=suppress_dark_texture, pupils=pupils)
-    prepared = _processing_image(data, options, ink_source)
-    tracing, _, _, _ = _prepare_tracing_image(prepared, options, mask_edits)
+    prepared = _processing_image(data, options, ink_source, allow_empty=True)
+    tracing, _, _, _ = _prepare_tracing_image(prepared, options, mask_edits, allow_empty=True)
     output = io.BytesIO()
     Image.fromarray(255 - tracing.mask.astype("uint8") * 255).save(output, format="PNG", optimize=True)
     return {"mask_preview_png": base64.b64encode(output.getvalue()).decode("ascii"),
-            "width": prepared.width, "height": prepared.height,
+            "width": prepared.width, "height": prepared.height, "ink_pixels": int(tracing.mask.sum()),
             "threshold_used": None if ink_mode == "magenta" else prepared.threshold}
 
 
 @app.post("/api/mask-preview")
 async def preview_mask(file: UploadFile = File(...), threshold: int | None = Form(None),
-                       ink_mode: str = Form("all"), preprocessing: str = Form("none"),
+                       ink_mode: str = Form("all"), magenta_sensitivity: int = Form(50), neutral_sensitivity: int = Form(50), preprocessing: str = Form("none"),
                        suppress_dark_texture: bool = Form(False), pupils: str = Form("trace"),
+                       magenta_detector: Annotated[str, Form()] = "classic", magenta_amplitude: Annotated[float, Form()] = 15.0, magenta_minimum: Annotated[float, Form()] = 20.0, magenta_luminance: Annotated[float | None, Form()] = None,
                        mask_edits: Annotated[str, Form()] = "[]", ink_source: Annotated[UploadFile | None, File()] = None):
     try:
         data = await file.read(MAX_UPLOAD_BYTES + 1)
@@ -417,18 +420,18 @@ async def preview_mask(file: UploadFile = File(...), threshold: int | None = For
             raise HTTPException(413, "La imagen supera el tamaño permitido.")
         try:
             return await run_in_threadpool(_preview_mask, data, threshold, ink_mode, preprocessing,
-                                           suppress_dark_texture, pupils, _parse_mask_edits(mask_edits), await _ink_source_bytes(ink_source))
+                                           suppress_dark_texture, pupils, _parse_mask_edits(mask_edits), await _ink_source_bytes(ink_source), magenta_sensitivity, neutral_sensitivity, magenta_detector, magenta_amplitude, magenta_minimum, magenta_luminance)
         except (ConversionError, ValueError, OSError) as error:
             raise HTTPException(422, _studio_error(error)) from error
     finally:
         await file.close()
 
 
-def _color_group_variants(data, fill_under_ink=False, smooth=False, inset=2, simplified_only=False, ink_mode="all", mask_edits=None, ink_source=None):
+def _color_group_variants(data, fill_under_ink=False, smooth=False, inset=2, simplified_only=False, ink_mode="all", mask_edits=None, ink_source=None, magenta_sensitivity=50, neutral_sensitivity=50, magenta_detector="classic", magenta_amplitude=15.0, magenta_minimum=20.0, magenta_luminance=None):
     """Generate an independent comparison without modifying exported layers."""
     if type(inset) is not int or not 0 <= inset <= 3:
         raise ValueError("El margen debe estar entre 0 y 3 px.")
-    prepared = _processing_image(data, TraceOptions(ink_mode=ink_mode), ink_source)
+    prepared = _processing_image(data, TraceOptions(ink_mode=ink_mode, magenta_sensitivity=magenta_sensitivity, neutral_sensitivity=neutral_sensitivity, magenta_detector=magenta_detector, magenta_amplitude=magenta_amplitude, magenta_minimum=magenta_minimum, magenta_luminance=magenta_luminance), ink_source)
     selection = _color_selection(prepared, "auto")
     selection = edited_color_selection(prepared, mask_edits, selection=selection)
     variants = {}
@@ -448,14 +451,14 @@ def _color_group_variants(data, fill_under_ink=False, smooth=False, inset=2, sim
 @app.post("/api/color-groups")
 async def color_groups(file: UploadFile = File(...), fill_under_ink: bool = Form(False),
                        smooth: bool = Form(False), inset: int = Form(2), simplified_only: bool = Form(False),
-                       ink_mode: Annotated[str, Form()] = "all", mask_edits: Annotated[str, Form()] = "[]", ink_source: Annotated[UploadFile | None, File()] = None):
+                       ink_mode: Annotated[str, Form()] = "all", mask_edits: Annotated[str, Form()] = "[]", ink_source: Annotated[UploadFile | None, File()] = None, magenta_sensitivity: Annotated[int, Form()] = 50, neutral_sensitivity: Annotated[int, Form()] = 50, magenta_detector: Annotated[str, Form()] = "classic", magenta_amplitude: Annotated[float, Form()] = 15.0, magenta_minimum: Annotated[float, Form()] = 20.0, magenta_luminance: Annotated[float | None, Form()] = None):
     data = await file.read(MAX_UPLOAD_BYTES + 1)
     await file.close()
     if len(data) > MAX_UPLOAD_BYTES:
         raise HTTPException(413, "La imagen supera el límite de 12 MB.")
     try:
         return await run_in_threadpool(_color_group_variants, data, fill_under_ink, smooth, inset, simplified_only, ink_mode,
-                                       _parse_mask_edits(mask_edits), await _ink_source_bytes(ink_source))
+                                       _parse_mask_edits(mask_edits), await _ink_source_bytes(ink_source), magenta_sensitivity, neutral_sensitivity, magenta_detector, magenta_amplitude, magenta_minimum, magenta_luminance)
     except (ConversionError, ValueError) as error:
         raise HTTPException(422, _studio_error(error)) from error
 
@@ -507,7 +510,7 @@ async def paint_reveal(file: UploadFile = File(...), mask: UploadFile = File(...
             await upload.close()
 
 
-def _convert(data, threshold, width, pupils, shadows, strength, spacing, simplify=0.65, progress=None, ink_mode="all", outer_width=None, filename=None, color_format="png", suppress_dark_texture=False, preprocessing="none", min_path_length=0.0, color_canvas="full", stroke_order="proximity", color_fill_under_ink=False, color_smooth=False, mask_edits=None, ink_source=None):
+def _convert(data, threshold, width, pupils, shadows, strength, spacing, simplify=0.65, progress=None, ink_mode="all", outer_width=None, filename=None, color_format="png", suppress_dark_texture=False, preprocessing="none", min_path_length=0.0, color_canvas="full", stroke_order="proximity", color_fill_under_ink=False, color_smooth=False, mask_edits=None, ink_source=None, magenta_sensitivity=50, neutral_sensitivity=50, magenta_detector="classic", magenta_amplitude=15.0, magenta_minimum=20.0, magenta_luminance=None):
     if color_format not in {"png", "svg", "both"}:
         raise ValueError("El formato de color debe ser PNG, SVG o ambos.")
     # Accept the former "crop" value from older clients, but always export
@@ -516,7 +519,7 @@ def _convert(data, threshold, width, pupils, shadows, strength, spacing, simplif
         raise ValueError("El lienzo de color debe ser ajustado o completo.")
     common = {"threshold": threshold}
     trace_options = TraceOptions(**common, stroke_color="#000000", stroke_width=width, pupils=pupils,
-                                 simplify_tolerance=simplify, ink_mode=ink_mode, outer_stroke_width=outer_width,
+                                 simplify_tolerance=simplify, ink_mode=ink_mode, magenta_sensitivity=magenta_sensitivity, neutral_sensitivity=neutral_sensitivity, magenta_detector=magenta_detector, magenta_amplitude=magenta_amplitude, magenta_minimum=magenta_minimum, magenta_luminance=magenta_luminance, outer_stroke_width=outer_width,
                                  suppress_dark_texture=suppress_dark_texture, preprocessing=preprocessing, min_path_length=min_path_length, stroke_order=stroke_order)
     timing_started = perf_counter()
     timing_last = timing_started
@@ -532,7 +535,10 @@ def _convert(data, threshold, width, pupils, shadows, strength, spacing, simplif
         if progress:
             progress(stage, count)
     measured_progress("preparing", None)
-    prepared = _processing_image(data, trace_options, ink_source)
+    prepared = _processing_image(data, trace_options, ink_source, allow_empty=True)
+    selected, _, _, _ = _prepare_tracing_image(prepared, trace_options, mask_edits, allow_empty=True)
+    if not selected.mask.any():
+        raise ConversionError("No ink selected with the current settings")
     mask_preview = None
     def record_mask(mask):
         nonlocal mask_preview
@@ -593,6 +599,8 @@ def _convert(data, threshold, width, pupils, shadows, strength, spacing, simplif
         "color_export_png": base64.b64encode(export_color_png).decode("ascii") if export_color_png else None,
         "color_png_bounds": color_bounds, "color_canvas": "full",
         "color_group_options": {"fill_under_ink": color_fill_under_ink, "smooth": color_smooth, "ink_mode": ink_mode,
+                                **({"magenta_sensitivity": magenta_sensitivity, "magenta_detector": magenta_detector, "magenta_amplitude": magenta_amplitude, "magenta_minimum": magenta_minimum, "magenta_luminance": magenta_luminance} if ink_mode == "magenta" else {}),
+                                **({"neutral_sensitivity": neutral_sensitivity} if ink_mode == "neutral" else {}),
                                 **({"mask_edits": json.loads(json.dumps(mask_edits))} if mask_edits else {})},
         "timings_ms": {**{name: round(value, 3) for name, value in timings.items()}, "total": round((perf_counter() - timing_started) * 1000, 3)},
         "zip": base64.b64encode(archive.getvalue()).decode("ascii"),
@@ -634,7 +642,7 @@ async def create_job(file: UploadFile = File(...), threshold: int | None = Form(
                      stroke_order: Annotated[str, Form()] = "proximity",
                      color_fill_under_ink: Annotated[bool, Form()] = False,
                      color_smooth: Annotated[bool, Form()] = False,
-                  mask_edits: Annotated[str, Form()] = "[]", ink_source: Annotated[UploadFile | None, File()] = None):
+                  mask_edits: Annotated[str, Form()] = "[]", ink_source: Annotated[UploadFile | None, File()] = None, magenta_sensitivity: Annotated[int, Form()] = 50, neutral_sensitivity: Annotated[int, Form()] = 50, magenta_detector: Annotated[str, Form()] = "classic", magenta_amplitude: Annotated[float, Form()] = 15.0, magenta_minimum: Annotated[float, Form()] = 20.0, magenta_luminance: Annotated[float | None, Form()] = None):
     data = await file.read(MAX_UPLOAD_BYTES + 1)
     await file.close()
     if len(data) > MAX_UPLOAD_BYTES:
@@ -644,7 +652,7 @@ async def create_job(file: UploadFile = File(...), threshold: int | None = Form(
     if color_canvas not in {"crop", "full"}:
         raise HTTPException(422, "El lienzo de color debe ser ajustado o completo.")
     options = dict(threshold=threshold, width=width, pupils=pupils, shadows=shadows,
-                   strength=strength, spacing=spacing, simplify=simplify, ink_mode=ink_mode, outer_width=outer_width,
+                   strength=strength, spacing=spacing, simplify=simplify, ink_mode=ink_mode, magenta_sensitivity=magenta_sensitivity, neutral_sensitivity=neutral_sensitivity, magenta_detector=magenta_detector, magenta_amplitude=magenta_amplitude, magenta_minimum=magenta_minimum, magenta_luminance=magenta_luminance, outer_width=outer_width,
                    filename=file.filename, color_format=color_format, suppress_dark_texture=suppress_dark_texture,
                    preprocessing=preprocessing, min_path_length=min_path_length, color_canvas=color_canvas, stroke_order=stroke_order,
                    color_fill_under_ink=color_fill_under_ink, color_smooth=color_smooth, mask_edits=_parse_mask_edits(mask_edits), ink_source=await _ink_source_bytes(ink_source))
@@ -694,12 +702,12 @@ async def convert(file: UploadFile = File(...), threshold: int | None = Form(Non
                   stroke_order: Annotated[str, Form()] = "proximity",
                   color_fill_under_ink: Annotated[bool, Form()] = False,
                   color_smooth: Annotated[bool, Form()] = False,
-                  mask_edits: Annotated[str, Form()] = "[]", ink_source: Annotated[UploadFile | None, File()] = None):
+                  mask_edits: Annotated[str, Form()] = "[]", ink_source: Annotated[UploadFile | None, File()] = None, magenta_sensitivity: Annotated[int, Form()] = 50, neutral_sensitivity: Annotated[int, Form()] = 50, magenta_detector: Annotated[str, Form()] = "classic", magenta_amplitude: Annotated[float, Form()] = 15.0, magenta_minimum: Annotated[float, Form()] = 20.0, magenta_luminance: Annotated[float | None, Form()] = None):
     data = await file.read(MAX_UPLOAD_BYTES + 1)
     await file.close()
     if len(data) > MAX_UPLOAD_BYTES:
         raise HTTPException(413, "La imagen supera el límite de 12 MB.")
     try:
-        return await run_in_threadpool(_convert, data, threshold, width, pupils, shadows, strength, spacing, simplify, None, ink_mode, outer_width, file.filename, color_format, suppress_dark_texture, preprocessing, min_path_length, color_canvas, stroke_order, color_fill_under_ink, color_smooth, _parse_mask_edits(mask_edits), await _ink_source_bytes(ink_source))
+        return await run_in_threadpool(_convert, data, threshold, width, pupils, shadows, strength, spacing, simplify, None, ink_mode, outer_width, file.filename, color_format, suppress_dark_texture, preprocessing, min_path_length, color_canvas, stroke_order, color_fill_under_ink, color_smooth, _parse_mask_edits(mask_edits), await _ink_source_bytes(ink_source), magenta_sensitivity, neutral_sensitivity, magenta_detector, magenta_amplitude, magenta_minimum, magenta_luminance)
     except (ConversionError, ValueError) as error:
         raise HTTPException(422, _studio_error(error)) from error

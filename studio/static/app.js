@@ -272,7 +272,8 @@ async function analyzeColorGroups() {
   const options=state.result.color_group_options||{smooth:$('#color-smooth').checked};
   const processingFile=globalThis.StudioEditor?.processingSourceFile?.()||file;
   form.append('file',processingFile);if(processingFile!==file)form.append('ink_source',file); form.append('smooth',options.smooth); form.append('inset',inset); form.append('simplified_only','true');
-  form.append('ink_mode',options.ink_mode||'all');
+  form.append('ink_mode',options.ink_mode||'all'); form.append('magenta_sensitivity',options.magenta_sensitivity??50); form.append('neutral_sensitivity',options.neutral_sensitivity??50);
+  for(const key of ['magenta_detector','magenta_amplitude','magenta_minimum','magenta_luminance']) if(options[key]!=null) form.append(key,options[key]);
   form.append('mask_edits',JSON.stringify(options.mask_edits||[]));
   const controller=new AbortController(); colorGroupsAbort=controller; colorGroupsBusy=true; colorGroupsReady(false);
   $('#color-analysis-overlay').hidden=false;
@@ -574,7 +575,6 @@ async function generate() {
   if(!state.file) return toast('Abre una imagen para comenzar.');
   if(colorGroups&&(Object.keys(colorGroups.colors).length||(colorGroups.regions||[]).length||colorGroups.inset!==2||Number($('#color-groups-inset').value)!==colorGroups.inset)&&
      !window.confirm('Al generar las capas de nuevo se reemplazarán los colores editados y el margen de protección. ¿Quieres continuar?')) return;
-  globalThis.StudioEditor?.beginGeneration();
   const sequence=++state.sequence,form=new FormData(),processingFile=globalThis.StudioEditor?.processingSourceFile?.()||state.file;form.append('file',processingFile);if(processingFile!==state.file)form.append('ink_source',state.file);
   if(globalThis.StudioEditor) form.append('mask_edits',JSON.stringify(StudioEditor.maskEdits()));
   clearTimeout(outerTimer); outerRevision++;
@@ -608,6 +608,7 @@ async function generate() {
     }
     if(sequence!==state.sequence) return;
     cancelJob();
+    globalThis.StudioEditor?.beginGeneration();
     showResults(data); markDirty();
   } catch(error) {if(sequence===state.sequence) {$('#status-label').textContent='No se pudo generar'; $('#footer-text').textContent='Revisa la imagen y vuelve a intentarlo'; toast(error.message||'No se ha podido conectar con el motor.');}}
   finally {if(sequence===state.sequence) {cancelJob(); $('#generate').disabled=false; $('#save-project').disabled=!state.file; $('#generate span').textContent='Generar capas'; closeProcessing();}}
@@ -687,12 +688,29 @@ function updateThresholdLabel() {
   const automatic=$('#auto-threshold').checked, magenta=$('#ink-mode').value==='magenta', last=state.result;
   $('#threshold').disabled=automatic||magenta; $('#auto-threshold').disabled=magenta;
   $('#threshold-magenta-help').hidden=!magenta;
+  $('#neutral-sensitivity-control').hidden=$('#ink-mode').value!=='neutral';
+  $('#neutral-sensitivity-value').textContent=$('#neutral-sensitivity').value;
+  const detector=$('#magenta-detector');
+  const v2=magenta && detector?.value==='v2';
+  if(detector) {
+    $('#magenta-detector-control').hidden=!magenta; $('#magenta-v2-controls').hidden=!v2;
+    $('#magenta-luminance').disabled=!$('#magenta-luminance-enabled').checked;
+    for(const id of ['magenta-amplitude','magenta-minimum','magenta-luminance']) document.getElementById(id+'-value').textContent=document.getElementById(id).value;
+  }
+  $('#magenta-sensitivity-control').hidden=!magenta||v2;
+  $('#magenta-sensitivity-value').textContent=$('#magenta-sensitivity').value;
   $('#suppress-dark-texture').disabled=magenta; $('#texture-magenta-help').hidden=!magenta;
   updateTextureSuggestion();
   $('#threshold-value').textContent=magenta?'No se utiliza':automatic?(last?.threshold_automatic&&Number.isInteger(last.threshold_used)?`Auto · último: ${last.threshold_used}`:'Automático'):$('#threshold').value;
 }
 $('#auto-threshold').addEventListener('change',updateThresholdLabel);
 $('#ink-mode').addEventListener('change',updateThresholdLabel);
+$('#magenta-detector').addEventListener('change',updateThresholdLabel);
+$('#magenta-luminance-enabled').addEventListener('change',updateThresholdLabel);
+for(const id of ['magenta-amplitude','magenta-minimum','magenta-luminance']) document.getElementById(id).addEventListener('input',updateThresholdLabel);
+$('#magenta-v2-reset').addEventListener('click',()=>{ for(const [id,value] of Object.entries({'magenta-amplitude':'15','magenta-minimum':'20','magenta-luminance':'128'})) document.getElementById(id).value=value; $('#magenta-luminance-enabled').checked=false; updateThresholdLabel(); selectStrokePreset('custom'); markDirty(); scheduleLiveMask(); });
+$('#neutral-sensitivity').addEventListener('input',()=>{$('#neutral-sensitivity-value').textContent=$('#neutral-sensitivity').value;});
+$('#magenta-sensitivity').addEventListener('input',()=>{$('#magenta-sensitivity-value').textContent=$('#magenta-sensitivity').value;});
 $('#threshold').addEventListener('input',()=>{$('#threshold-value').textContent=$('#threshold').value;});
 $('#strength').addEventListener('input',()=>{$('#strength-value').textContent=`${$('#strength').value}%`;});
 $('#spacing').addEventListener('input',()=>{$('#spacing-value').textContent=`${$('#spacing').value} px`;});
@@ -717,7 +735,7 @@ function applyStrokePreset(name) {
   for(const id of ['simplify','min-path-length']) document.getElementById(id).dispatchEvent(new Event('input'));
   updateTextureSuggestion(); selectStrokePreset(name); syncLiveMaskControls(); scheduleLiveMask();
 }
-const liveMaskFields=['threshold','auto-threshold','ink-mode','preprocessing','suppress-dark-texture','pupils'];
+const liveMaskFields=['threshold','auto-threshold','ink-mode','magenta-sensitivity','neutral-sensitivity','magenta-detector','magenta-amplitude','magenta-minimum','magenta-luminance-enabled','magenta-luminance','preprocessing','suppress-dark-texture','pupils'];
 function syncLiveMaskControls() {
   const magenta=$('#ink-mode').value==='magenta';
   $('#mask-threshold-help').textContent=magenta?'El umbral no se utiliza con tinta magenta.':
@@ -731,16 +749,16 @@ function cancelLiveMask() {
 function scheduleLiveMask() {
   if(!state.file||$('.tab.active')?.dataset.view!=='mask') return;
   if(globalThis.StudioEditor?.refreshMaskPreview?.()) {
-    cancelLiveMask();$('#mask-live-status').textContent='Vista actualizada. Pulsa Generar capas para aplicar los ajustes.';return;
+    cancelLiveMask();return;
   }
   cancelLiveMask(); const request=maskLiveRequest, sequence=state.sequence, file=state.file,workingFile=globalThis.StudioEditor?.processingSourceFile?.()||state.file;
   $('#mask-analysis-overlay').hidden=false;
   $('#mask-live-status').textContent='Actualizando la máscara…';
   maskLiveTimer=setTimeout(async()=>{
     const controller=new AbortController(); maskLiveAbort=controller;
-    const form=new FormData(); form.append('file',workingFile);
+    const form=new FormData(); form.append('file',workingFile); if(workingFile!==file) form.append('ink_source',file);
     const options=StrokePresets.strokeRequestValues(strokeControlValues());
-    for(const key of ['threshold','ink_mode','preprocessing','suppress_dark_texture','pupils'])
+    for(const key of ['threshold','ink_mode','magenta_sensitivity','neutral_sensitivity','magenta_detector','magenta_amplitude','magenta_minimum','magenta_luminance','preprocessing','suppress_dark_texture','pupils'])
       if(options[key]!==undefined) form.append(key,options[key]);
     if(globalThis.StudioEditor) {
       if(!StudioEditor.localMaskPreview)form.append('mask_edits',JSON.stringify(StudioEditor.maskEdits()));
@@ -757,7 +775,7 @@ function scheduleLiveMask() {
       if(maskLiveUrl) URL.revokeObjectURL(maskLiveUrl); maskLiveUrl=url;
       const auto=$('#auto-threshold').checked && $('#ink-mode').value!=='magenta';
       if(auto && Number.isInteger(data.threshold_used)) $('#threshold-value').textContent=`Auto · ${data.threshold_used}`;
-      $('#mask-live-status').textContent='Vista actualizada. Pulsa Generar capas para aplicar los ajustes.';
+      $('#mask-live-status').textContent=data.ink_pixels===0?'No se ha seleccionado tinta con estos ajustes.': 'Vista actualizada. Pulsa Generar capas para aplicar los ajustes.';
     } catch(error) {
       if(error.name!=='AbortError'&&request===maskLiveRequest&&sequence===state.sequence)
         $('#mask-live-status').textContent=error.message||'No se pudo actualizar la máscara.';
@@ -769,7 +787,7 @@ function scheduleLiveMask() {
 }
 for(const id of liveMaskFields) {
   const source=$(`#${id}`);
-  source.addEventListener(id==='threshold'?'input':'change',()=>{syncLiveMaskControls();scheduleLiveMask();});
+  source.addEventListener(['threshold','magenta-sensitivity','neutral-sensitivity','magenta-amplitude','magenta-minimum','magenta-luminance'].includes(id)?'input':'change',()=>{syncLiveMaskControls();scheduleLiveMask();});
 }
 $('#mask-panel').addEventListener('wheel',event=>event.stopPropagation());
 function setStrokeAdvanced(open) {
@@ -906,10 +924,10 @@ document.addEventListener('click',event=>{
 });
 function updateTextureSuggestion() {$('#texture-suggestion').hidden=$('#ink-mode').value==='magenta'||!state.result?.suggest_texture_reduction||$('#suppress-dark-texture').checked;}
 $('#suppress-dark-texture').addEventListener('change',updateTextureSuggestion);
-for(const s of ['#threshold','#auto-threshold','#ink-mode','#preprocessing','#suppress-dark-texture','#stroke-width','#outer-width','#simplify','#min-path-length','#stroke-order','#pupils','#color-format','#color-fill-under-ink','#color-smooth','#shadows','#strength','#spacing']) $(s).addEventListener('change',()=>{if(state.urls.zip) $('#footer-text').textContent='Ajustes modificados · vuelve a generar para aplicarlos';});
+for(const s of ['#threshold','#auto-threshold','#ink-mode','#magenta-sensitivity','#neutral-sensitivity','#preprocessing','#suppress-dark-texture','#stroke-width','#outer-width','#simplify','#min-path-length','#stroke-order','#pupils','#color-format','#color-fill-under-ink','#color-smooth','#shadows','#strength','#spacing']) $(s).addEventListener('change',()=>{if(state.urls.zip) $('#footer-text').textContent='Ajustes modificados · vuelve a generar para aplicarlos';});
 
 // A local, versioned JSON project preserves both pending settings and the last generated result.
-const projectFields=['threshold','auto-threshold','ink-mode','preprocessing','suppress-dark-texture','stroke-width','outer-width','simplify','min-path-length','stroke-order','pupils','color-format','color-fill-under-ink','color-smooth','shadows','strength','spacing','show-hand','hand-size'];
+const projectFields=['threshold','auto-threshold','ink-mode','magenta-sensitivity','neutral-sensitivity','magenta-detector','magenta-amplitude','magenta-minimum','magenta-luminance-enabled','magenta-luminance','preprocessing','suppress-dark-texture','stroke-width','outer-width','simplify','min-path-length','stroke-order','pupils','color-format','color-fill-under-ink','color-smooth','shadows','strength','spacing','show-hand','hand-size'];
 const projectLimit=128*1024*1024;
 function readBase64(file) {
   return new Promise((resolve,reject)=>{
@@ -939,6 +957,9 @@ function validateSvg(encoded,width,height,color=false) {
 }
 function validateProject(project) {
   if(!project||project.format!=='trazo-studio'||project.version!==1||!project.source||!project.options||!project.ui) throw new Error('El formato de proyecto no es compatible.');
+  for(const [id,value] of Object.entries({'magenta-detector':'classic','magenta-amplitude':'15','magenta-minimum':'20','magenta-luminance-enabled':false,'magenta-luminance':'128'})) if(project.options[id]===undefined) project.options[id]=value;
+  if(project.options['neutral-sensitivity']===undefined) project.options['neutral-sensitivity']='50';
+  if(project.options['magenta-sensitivity']===undefined) project.options['magenta-sensitivity']='50';
   if(project.options['min-path-length']===undefined) project.options['min-path-length']='0';
   if(project.options['stroke-order']===undefined) project.options['stroke-order']='proximity';
   if(project.options['color-fill-under-ink']===undefined) project.options['color-fill-under-ink']=false;
@@ -1040,7 +1061,7 @@ async function openProject(file) {
       state.restoring=true;
       try {
       for(const id of projectFields) {const el=document.getElementById(id);if(el.type==='checkbox') el.checked=project.options[id];else el.value=project.options[id];}
-      for(const id of ['threshold','simplify','min-path-length','strength','spacing','hand-size']) document.getElementById(id).dispatchEvent(new Event('input'));
+      for(const id of ['threshold','magenta-sensitivity','neutral-sensitivity','simplify','min-path-length','strength','spacing','hand-size']) document.getElementById(id).dispatchEvent(new Event('input'));
       for(const id of ['auto-threshold','shadows']) document.getElementById(id).dispatchEvent(new Event('change'));
       const presetUi=StrokePresets.normalizePresetUi(project.ui);
       selectStrokePreset(presetUi.strokePreset); setStrokeAdvanced(presetUi.advancedOpen);
