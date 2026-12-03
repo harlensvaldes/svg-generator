@@ -1,7 +1,7 @@
 # trazostudio
 
 **From illustration to animated whiteboard drawing.**
-TrazoStudio converts PNG or JPEG illustrations into SVG strokes that a hand can follow, along with separate color layers. In the local Studio, you can review the tracing, edit the palette, and preview the drawing process.
+TrazoStudio turns PNG or JPEG illustrations into editable SVG strokes and separate color layers. In the local Studio, you can decide what the drawing hand reveals first, edit the palette, and preview the result before exporting.
 
 ![Demonstration of the tracing and color reveal of a T. rex](examples/referencias/trex/demo-trazos.gif)
 
@@ -27,13 +27,13 @@ TrazoStudio helps creators and educators prepare layers for whiteboard animation
 ## What you can do in Studio
 
 - **Refine tracing:** use presets for clean illustrations, textured images, or thin lines. In Máscara, adjust and preview ink selection and preparation. Preparation filters are experimental and may remove or join details.
-- **Detect magenta ink:** for images prepared with magenta outlines, select **Máscara → Selección de tinta → Tinta magenta (tonos)**. The engine identifies a range of hues, generates black strokes, and preserves dark fills as color.
+- **Detect magenta ink:** for images prepared with magenta outlines, select **Máscara → Selección de tinta → Tinta magenta (tonos)**. The engine converts selected magenta ink into black strokes and leaves dark fills outside that selection in the color layer. The classic detector remains the default. Choose **Detector experimental V2** to adjust hue range, minimum channel difference, and optional minimum brightness independently. Review the live mask, then click **Generar capas** to apply it. See the [V2 guide](docs/detector-magenta-v2.md).
 - **Correct ink selection:** Añadir tinta and Quitar tinta add and remove ink from the mask without changing the original image. Adjust the brush size from **1 to 256 px** beside the canvas. The brush responds locally; changing detection recalculates the base mask. When you select **Actualizar trazado**, the color layer reconstructs erased ink using neighboring colors, including in the SVG and editable palette. Reconstruction is approximate at color boundaries.
 - **Organize and order:** propose geometric zones, correct them with the lasso, and create groups of interleaved or overlapping strokes in **Zonas y grupos**, a collapsible panel in the viewer. The sequence remains in the right inspector. Switch between **Manual / Por objeto / Por pasadas**, move selections in the list, reverse paths, or change their width. Groups do not change the order by themselves.
 - **Experiment and recover:** undo and redo retain up to 60 manual actions during the session; each brush stroke counts as one action. Versiones keeps up to five recoverable results inside the `.trazo` project; regenerating saves the previous result. Action history resets when opening or restoring a version.
 - **Edit color groups:** select a row to locate its color, change it, and inspect the composition with color above the strokes. The simplified SVG groups similar colors; each group may contain several shapes and holes.
 - **Color from a reference:** in Color, load a second image, review the flat-color proposals, and confirm or lock each region before applying. The original magenta sketch is retained. Conservative protection can leave pale halos or noise; see [the Studio guide](docs/guia-studio.md#color-from-a-reference).
-- **Review animation:** watch a hand follow the strokes and the color appear at the end. If you analyzed the groups, you will see the edited color; otherwise, the original. Studio's preview may differ from VideoScribe.
+- **Review animation:** click **Reproducir dibujo** to open the player. Scrub through the stroke sequence and set the drawing and color fade durations separately. Color appears beneath the strokes after drawing finishes. If you analyzed the color groups, the player uses the simplified layer with your edits; otherwise, it uses the original color layer. Studio's preview may differ from VideoScribe.
 - **Resume work:** in Archivo, save a `.trazo` project with the image, settings, layers, color edits, ink corrections, groups, sequence, and versions. Older projects can still be opened.
 
 ## What you get
@@ -72,7 +72,7 @@ python3.12 -m venv .venv
 .venv/bin/python -m uvicorn studio.app:app --host 127.0.0.1 --port 8765
 ```
 
-Open <http://127.0.0.1:8765>, load an image, review **Máscara**, and click **Generar capas**. In **Color**, click **Analizar colores** to edit the palette. You can play and review the tracing at the bottom of the canvas; **Exportar → Vista previa · GIF / MP4** prepares a preview on white: the GIF ends with the edited color if groups have been analyzed, or the original otherwise; the MP4 contains the strokes. Neither includes shadows.
+Open <http://127.0.0.1:8765>, load an image, review **Máscara**, and click **Generar capas**. In **Color**, click **Analizar colores** to edit the palette. Use **Reproducir dibujo** below the canvas to review the sequence. **Exportar animación** creates a preview on white: GIF reveals the color after the strokes; MP4 contains only strokes and requires browser encoding support. Neither format includes audio or the separate shadow layer.
 
 See the [Studio guide](docs/guia-studio.md) for controls, formats, shortcuts, and export limitations.
 
@@ -141,7 +141,8 @@ Generated references: [basic lion](examples/referencias/leon-variantes/leon-basi
 
 - [x] Centerline stroke engine
 - [x] Color and shadow layers
-- [x] Local Studio with animation preview
+- [x] Local Studio with a stroke-and-color player
+- [x] Experimental V2 magenta detector; classic remains the default
 - [x] Stroke and import tests in VideoScribe; automatic layer alignment pending
 - [x] Optional experimental fill under strokes; gap-free and halo-free accuracy pending
 - [x] GIF/MP4 preview export, presets, and focus mode
@@ -159,7 +160,11 @@ Generated references: [basic lion](examples/referencias/leon-variantes/leon-basi
 - [Reference examples](examples/referencias/)
 - [Astronaut raccoon parameter study](examples/referencias/estudio-parametros-mapache/README.md): historical comparison of settings, including its [results sheet](examples/referencias/estudio-parametros-mapache/comparacion.png).
 - [Engine improvement matrix](docs/matriz-mejoras-motor.md)
-- [Planned milestone: flat color transfer from a reference](docs/superpowers/plans/2026-11-30-flat-color-transfer.md): two user-provided images; implementation pending.
+- [Color transfer from a reference](docs/guia-studio.md#color-from-a-reference): propose flat colors from a second image and review them before applying.
+- [Experimental magenta detector V2](docs/detector-magenta-v2.md)
+- [Stroke organization API](docs/organization-api.md)
+- [Drawing agent modes](docs/dibujante-bocetos/modes.md): the integrated `dibujante-bocetos` 1.1.0-rc.1 is a candidate, not a stable release.
+- [Project roadmap](docs/hoja-ruta-2026-12-03.md): multi-scene production, lettering, and other planned work.
 
 ## Tests
 
