@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "version": "0.1.0",
+  "dimension": "illustration",
+  "styles": [
+    {
+      "id": "toon",
+      "name": "Toon",
+      "guidance": "Use clean, expressive animated-feature shapes, a readable silhouette and controlled exaggeration.",
+      "basic": "Prioritize large shapes and a few strong expression marks.",
+      "advanced": "Add selective anatomy, overlaps and character details without crowding the silhouette."
+    },
+    {
+      "id": "doodle",
+      "name": "Doodle",
+      "guidance": "Use loose, playful visual shorthand with simple curves and expressive gestures; avoid scratchy construction marks.",
+      "basic": "Use a compact silhouette and only the lines needed to read the subject.",
+      "advanced": "Use subordinate expressive details and line hierarchy while keeping the spontaneous Doodle vocabulary."
+    },
+    {
+      "id": "anime",
+      "name": "Anime",
+      "guidance": "Use intentional angular accents, stylized proportions and expression cues suited to the subject.",
+      "basic": "Keep faces, hair and clothing readable with broad shapes and few interior lines.",
+      "advanced": "Add selected feature, seam or silhouette detail without importing a shading technique."
+    },
+    {
+      "id": "semi-realista",
+      "name": "Semirrealista",
+      "guidance": "Preserve believable proportions and articulation while simplifying texture into designed shapes.",
+      "basic": "Reduce anatomy to large readable masses and essential landmarks.",
+      "advanced": "Include selective anatomical detail and overlap; avoid photorealistic textures."
+    }
+  ]
+}
