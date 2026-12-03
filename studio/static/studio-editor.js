@@ -7,7 +7,6 @@
   let restoring=false, changingMode=false, lastSvg='', painting=null, panning=null, dragIds=[];
   const strokeDragType='application/x-trazostudio-stroke';let strokeDragToken=null;
   let maskImageRequest=0, listLimit=250, maskLoaded=false, maskRefreshTimer=0;
-  let playbackOrigin=null;
   let flatWorkspace=null,flatReady=Promise.resolve();
   let strokeInspector=null;
   let traceColorVisible=true; // Inspection only; never saved in the drawing or layer settings.
@@ -61,6 +60,9 @@
   $('.canvas-footer').prepend(playback);
   const previewButton=element('button',{type:'button',id:'editor-preview-toggle','aria-controls':'editor-animation-preview','aria-expanded':'false',disabled:''},'Vista previa');playback.append(previewButton);
   const animationPreview=AnimationPreview.attach(zone,{available:()=>Boolean(state.result&&doc().strokes.length&&mode!=='mask'&&activeView()==='result'),source:()=>svg(),duration:()=>animationDuration,onClose:()=>previewButton.setAttribute('aria-expanded','false')});
+  const animationPlayer=AnimationPlayer.attach({available:()=>Boolean(state.result&&doc().strokes.length),source:()=>svg(),duration:()=>animationDuration,
+    color:()=>snapshotAnimationColor(),hand:()=>({enabled:$('#show-hand').checked,size:Number($('#hand-size').value)}),handHeight:animationHandHeight,
+    onError:toast,onProgress:value=>{$('#editor-seek').value=String(Math.round(value*1000));}});
   previewButton.addEventListener('click',()=>{if(animationPreview.isOpen())animationPreview.close();else{animationPreview.show();previewButton.setAttribute('aria-expanded','true');}});
 
   const inspector=$('.settings-content');
@@ -170,7 +172,8 @@
   }
   function syncVisibility(){
     syncColorResults();animationPreview.updateVisibility();syncTraceColorVisibility();
-    flatWorkspace?.setVisible(mode==='color'&&activeView()!=='animation'&&activeView()!=='mask');
+    // Keep reference-color data support for saved projects; hide its retired UI.
+    flatWorkspace?.setVisible(false);
     const view=activeView(),editing=view==='result'&&Boolean(state.result)&&state.enabled.strokes;
     screen.style.display=editing?'block':'none';screen.style.pointerEvents=editing&&mode==='traces'&&['select','lasso'].includes(tool)?'auto':'none';
     screen.style.zIndex=mode==='color'&&$('#color-groups-above').checked?'0':'3';
@@ -421,7 +424,7 @@
     if(!data){if(state.result)setMode(legacyUi?.settingsTab==='color'||legacyUi?.view==='color-groups'?'color':'traces');return;}
     history=E.history(data.document);versions=data.versions.map(v=>({...E.clone(v),document:E.upgrade(v.document)}));sourceStrokes=data.sourceStrokes;appliedMask=E.clone(data.maskApplied);appliedOptions=data.appliedOptions??optionsKey();title.textContent=data.title;lastSvg='';selected.clear();setMode(data.mode);render();
   }
-  function changedView(){if(activeView()!=='animation')playbackOrigin=null;if(changingMode)return;syncVisibility();syncStatus();}
+  function changedView(){if(changingMode)return;syncVisibility();syncStatus();}
   function serialize(){return {version:1,document:E.clone(doc()),sourceStrokes,maskApplied:E.clone(appliedMask),appliedOptions,versions:E.clone(versions),title:title.textContent.slice(0,120),mode};}
   function canExport(){if(flatColorPending()){toast('Actualiza las capas para exportar el color aplicado.');return false;}if(!state.result||!doc().strokes.length)return false;if(maskPending()){toast('Actualiza el trazado para exportar las correcciones de tinta. El resultado anterior sigue disponible en Versiones.');return false;}return true;}
   function exportSvg(){if(!canExport())return;const url=URL.createObjectURL(new Blob([svg()],{type:'image/svg+xml'}));download(url,`${state.packageName}-trazos-editados.svg`);setTimeout(()=>URL.revokeObjectURL(url),1000);}
@@ -458,17 +461,8 @@
   $('#editor-reverse').addEventListener('click',()=>{const next=E.clone(doc());for(const s of next.strokes)if(selected.has(s.id))s.d=E.reversePath(s.d);change('Invertir dirección',next);});
   $('#editor-stroke-width').addEventListener('change',()=>{if(!$('#editor-stroke-width').value.trim())return;const width=Number($('#editor-stroke-width').value),next=E.clone(doc());for(const s of next.strokes)if(selected.has(s.id))s.width=width;change('Cambiar grosor',next);});
   $('#editor-sequence-toggle').addEventListener('click',()=>{const open=$('#editor-sequence-toggle').getAttribute('aria-expanded')!=='true';$('#editor-sequence-toggle').setAttribute('aria-expanded',String(open));$('#editor-sequence-body').hidden=!open;sequence.classList.toggle('is-collapsed',!open);fitCanvas();});
-  $('#editor-play').addEventListener('click',()=>{
-    const previous=activeView()==='animation'&&playbackOrigin?.sequence===state.sequence?playbackOrigin:{sequence:state.sequence,mode,tool,zoom:state.zoom,manualZoom,offset:{...maskZoomOffset},layers:activeView()==='result'?{...state.enabled}:null,checker:artboard.classList.contains('checker')};playbackOrigin=previous;
-    setView('animation',()=>{
-      if(previous.sequence!==state.sequence||activeView()!=='animation')return;
-      playbackOrigin=null;$('#editor-seek').value='1000';setMode(previous.mode);tool=previous.tool;
-      if(previous.layers){state.enabled={...previous.layers};syncLayers();}artboard.classList.toggle('checker',previous.checker);syncResultBackground();
-      maskZoomOffset={...previous.offset};setZoom(previous.zoom,previous.manualZoom);syncStatus();syncVisibility();
-    });monitorPlayback();
-  });
-  function monitorPlayback(){if(!animationFrame)return;$('#editor-seek').value=Math.min(1000,(performance.now()-animationStarted)/animationDuration*1000);requestAnimationFrame(monitorPlayback);}
-  $('#editor-seek').addEventListener('input',()=>{if(!state.result)return;if(activeView()!=='animation')setView('animation');stopAnimation();const paths=[...$('#view-animation').querySelectorAll('path')],total=paths.reduce((n,p)=>n+Math.max(.001,p.getTotalLength()),0);let remaining=total*Number($('#editor-seek').value)/1000;for(const p of paths){const length=p.getTotalLength(),span=Math.max(.001,length),fraction=Math.max(0,Math.min(1,remaining/span));p.style.visibility=fraction>0?'visible':'hidden';p.style.strokeDasharray=`${length} ${length}`;p.style.strokeDashoffset=length*(1-fraction);remaining-=span;}});
+  $('#editor-play').addEventListener('click',()=>{animationPreview.close();animationPlayer.show();});
+  $('#editor-seek').addEventListener('input',()=>{animationPreview.close();animationPlayer.show({progress:Number($('#editor-seek').value)/1000,autoplay:false});});
   $('#editor-versions').addEventListener('click',()=>{renderVersions();$('#editor-versions-dialog').showModal();});
   $('#editor-save-version').addEventListener('click',()=>{remember(captureVersion());markDirty();renderVersions();});
   $('#editor-export-svg').addEventListener('click',exportSvg);$('#editor-export-inkscape').addEventListener('click',exportSvg);$('#editor-export-zip').addEventListener('click',exportZip);
