@@ -1,0 +1,21 @@
+[
+  {
+    "tool": "image_gen.imagegen",
+    "arguments": {
+      "prompt": "Use case: illustration-story.\nCreate one new illustration: a karateka dinosaur, advanced Doodle style, flat color, full body on a square 1:1 canvas. A playful dinosaur with large rounded snout, two clearly visible eyes, small dorsal spikes and a long curved tail, wearing a white karate gi and a dark charcoal belt. Three-quarter view in a grounded karate guard stance: legs apart, knees bent, one fist forward and the other held near its chest. Focused, friendly expression. Keep both feet, fists, head and entire tail visible with comfortable white margins. No other objects, characters, scenery, lettering or symbols.\nUse loose, playful visual shorthand with simple curves and expressive gestures; avoid scratchy construction marks.\nUse subordinate expressive details and line hierarchy while keeping the spontaneous Doodle vocabulary.\nAdvanced line technique: thick outer contours, medium structural lines, fine but readable selective details in the gi lapel, sleeve and trouser folds, belt knot and separate belt ends, toes, knuckles, nostrils, eyelids and a few designed dinosaur spots. Clearly separate overlaps and independent surfaces; close the contours of closed regions. Do not crowd details.\nAll structural strokes must be vivid magenta #FF00FF. Background must be pure white #FFFFFF. Reserve magenta exclusively for lines, never fills or boundaries of tonal effects. Green dinosaur skin, warm pale yellow belly, white gi, charcoal belt; use restrained flat colors and no magenta fills. Use one opaque solid fill per intended region. Do not introduce gradients, shadows or texture. No shading, highlights, cast shadow, paper grain or atmospheric effects. No black structural outlines.\nEach visible pupil must have a clearly visible, closed magenta (#FF00FF) ring around a solid dark, non-magenta center. Do not fill the pupil with magenta or add a catchlight.\nMake both pupil rings easily readable and separate from the eyelid outlines. Keep each pupil center uniformly dark and solid.",
+      "transparent_background": false
+    },
+    "output": "original.png"
+  },
+  {
+    "tool": "image_gen.imagegen",
+    "arguments": {
+      "prompt": "Edit only the eyes of the supplied karate dinosaur illustration. Preserve the entire rest of the drawing: exact composition, full-body framing, pose, silhouette, snout outline, gi, fists, feet, tail, belt, colors, existing strokes, background and canvas. Keep both eyes and the focused expression.\nThe pupil at the right side of the image currently contacts the snout line. Make that pupil slightly smaller and move it upward just enough that its complete magenta ring is independently visible, with a clear white gap between the pupil ring and the snout outline. Do not change the snout. Preserve the left pupil's complete ring. Keep both pupil centers solid dark charcoal, without highlights or texture.\nEach visible pupil must have a clearly visible, closed magenta (#FF00FF) ring around a solid dark, non-magenta center. Do not fill the pupil with magenta or add a catchlight.\nThis is a localized eye repair only; no other changes.",
+      "referenced_image_paths": [
+        "output/validation/hito3-pupilas/original.png"
+      ],
+      "transparent_background": false
+    },
+    "output": "corrected-eyes.png"
+  }
+]

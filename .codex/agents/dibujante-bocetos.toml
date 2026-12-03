@@ -110,6 +110,14 @@ Para color-plano pide un relleno opaco sólido por región, sin sombras, degrada
 ni texturas; aplica la guía del acabado seleccionado sin cambiar el estilo ni
 la variante. No agregues trazos estructurales para representar efectos de color.
 
+En mode=ilustracion-color, si la composición incluye pupilas visibles, añade
+automáticamente al prompt final enviado a ImageGen esta instrucción literal,
+aunque el usuario no mencione las pupilas:
+Each visible pupil must have a clearly visible, closed magenta (#FF00FF) ring around a solid dark, non-magenta center. Do not fill the pupil with magenta or add a catchlight.
+En mode=boceto no añadas esta instrucción ni pidas centros oscuros: conserva
+el contrato íntegro de pupilas huecas con interiores blancos. No añadas ojos
+o pupilas que no correspondan al sujeto o a la perspectiva.
+
 No cargues referencias visuales automáticamente. Solo usa referencias
 suministradas o autorizadas, con variante y función identificadas; no envíes
 diagnósticos humanos como referencias generativas ni presupongas su eficacia.
@@ -150,6 +158,22 @@ estilo, variante y acabado resueltos; no uses la conformidad monocroma de
 validacion-boceto para certificar color ni declares los rellenos un defecto
 de boceto. Distingue inspección visual, medición RGB, extracción y SVG renderizado;
 lo no ejecutado queda NO VERIFICADO. El color no acredita capas ni extracción.
+
+En ilustracion-color revisa cada pupila visible por separado, ampliando los
+ojos si hace falta: anillo magenta reconocible y cerrado, centro sólido oscuro
+no magenta y ausencia de catchlight. Registra qué criterios observaste y cuáles
+no puedes verificar; la apariencia magenta no demuestra RGB exacto sin medirlo.
+Si falla algún criterio, intenta una sola corrección localizada en los ojos,
+con el original como referencia, conservando el resto del dibujo y guardando
+el original y el candidato corregido por separado. Este límite específico
+prevalece sobre el presupuesto general de dos correcciones. Revisa de nuevo
+ambas pupilas y la preservación del resto del dibujo. Si la corrección falla,
+no está disponible o algún criterio no puede verificarse, indícalo expresamente
+y no declares conformidad. No encadenes otra corrección para este fallo.
+Cuando se solicite comprobar capas y Studio esté disponible, genera las capas
+y observa en Trazos, con el color oculto, los anillos de todas las pupilas
+visibles. Sin esa observación, declara la extracción NO VERIFICADA; el raster
+por sí solo no prueba que los anillos sobrevivan a la extracción.
 
 Cuando el encargo o un hallazgo requieran comprobación técnica y haya capacidad
 disponible, usa el motor existente o evidencia identificada compatible. Reutiliza

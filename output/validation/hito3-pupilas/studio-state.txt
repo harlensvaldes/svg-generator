@@ -1,0 +1,389 @@
+- generic [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - img "trazoStudio" [ref=e4]
+      - generic [aria-hidden] [ref=e5]: trazoStudio
+    - group [ref=e6]:
+      - generic "Archivo" [ref=e7] [cursor=pointer]
+    - generic [ref=e9]:
+      - textbox "Nombre del proyecto" [ref=e10]
+      - paragraph [ref=e191]: Cambios sin guardar
+    - generic [ref=e11]:
+      - group "Historial" [ref=e12]:
+        - button "Deshacer" [disabled] [ref=e13]: ↶
+        - button "Rehacer" [disabled] [ref=e14]: ↷
+      - generic [ref=e15]: Estudio local
+      - group "Tema de la interfaz" [ref=e17]:
+        - button "Tema claro" [pressed] [ref=e18] [cursor=pointer]:
+          - generic [ref=e21]: Claro
+        - button "Tema oscuro" [ref=e22] [cursor=pointer]:
+          - generic [ref=e25]: Oscuro
+      - button "Modo enfoque (F)" [ref=e26] [cursor=pointer]: Modo enfoque
+      - button "Versiones del resultado" [ref=e29] [cursor=pointer]: Versiones
+      - group [ref=e30]:
+        - generic "Exportar" [ref=e31] [cursor=pointer]: Exportar ⌄
+  - main [ref=e32]:
+    - generic [ref=e33]:
+      - button "Contraer panel izquierdo ([)" [expanded] [ref=e34] [cursor=pointer]
+      - generic [ref=e37]:
+        - heading "Imagen original" [level=2] [ref=e40]
+        - button "Cambiar imagen" [ref=e43] [cursor=pointer]:
+          - img "Vista de la imagen original" [ref=e45]
+          - generic [ref=e46]:
+            - strong [ref=e47]: corrected-eyes.png
+            - generic [ref=e48]: 1.63 MB · PNG
+        - button "Cambiar imagen" [ref=e51] [cursor=pointer]
+        - generic [ref=e55]:
+          - heading "Capas" [level=2] [ref=e57]
+          - generic [ref=e58]: "03"
+        - generic [ref=e59]:
+          - generic [ref=e60]:
+            - generic [ref=e64]:
+              - strong [ref=e65]: Original
+              - generic [ref=e66]: Imagen de referencia
+            - button "Mostrar original" [ref=e67] [cursor=pointer]
+          - generic [ref=e70]:
+            - generic [ref=e71]: 〰
+            - generic [ref=e73]:
+              - strong [ref=e74]: Trazos
+              - generic [ref=e75]: SVG animable
+            - button "Ocultar trazos" [pressed] [ref=e202] [cursor=pointer]
+          - generic [ref=e79]:
+            - generic [ref=e80]: ◒
+            - generic [ref=e82]:
+              - strong [ref=e83]: Color
+              - generic [ref=e84]: PNG transparente
+            - button "Ocultar color" [pressed] [ref=e203] [cursor=pointer]
+          - generic [ref=e88]:
+            - generic [ref=e89]: ▨
+            - generic [ref=e91]:
+              - strong [ref=e92]: Sombras
+              - generic [ref=e93]: PNG transparente
+            - button "Mostrar sombras" [disabled] [ref=e94]
+    - generic [ref=e97]:
+      - generic [ref=e98]:
+        - navigation "Espacios de trabajo" [ref=e99]:
+          - button "Máscara" [ref=e100] [cursor=pointer]
+          - button "Trazos" [pressed] [ref=e101] [cursor=pointer]
+          - button "Color" [ref=e102] [cursor=pointer]
+        - generic [ref=e103]:
+          - generic [ref=e104]: 1254 × 1254 px
+          - generic [ref=e106]: Fondo
+          - button "Cambiar fondo" [ref=e107] [cursor=pointer]
+      - generic [ref=e108]:
+        - button "Ver original" [ref=e109] [cursor=pointer]
+        - generic [ref=e110]:
+          - checkbox "Superponer original" [ref=e111]
+          - text: Superponer original
+        - generic [ref=e112]:
+          - text: Opacidad
+          - slider "Opacidad" [ref=e113]: "35"
+          - status [ref=e114]: 35%
+        - status [ref=e115]: Resultado actualizado
+        - button "Zonas y grupos" [active] [ref=e204] [cursor=pointer]
+      - tabpanel "Resultado" [ref=e205]:
+        - toolbar "Herramientas del lienzo" [ref=e117]:
+          - button "Seleccionar" [pressed] [ref=e118] [cursor=pointer]
+          - button "Desplazar" [ref=e121] [cursor=pointer]
+          - button "Lazo" [ref=e206] [cursor=pointer]
+        - button "Seleccionar zonas de color" [disabled] [ref=e209]
+        - img "Selección de trazos" [ref=e214]
+      - generic [ref=e132]:
+        - generic "Vista previa del dibujo" [ref=e685]:
+          - button "▶ Reproducir" [ref=e686] [cursor=pointer]
+          - generic [ref=e687]:
+            - text: Avance
+            - slider "Avance" [ref=e688]: "0"
+          - button "Vista previa" [ref=e689] [cursor=pointer]
+        - generic [ref=e133]:
+          - status [ref=e134]:
+            - generic [ref=e136]: Capas generadas
+          - text: 223 trazos · 1254 × 1254 px
+        - generic [ref=e137]:
+          - button "Reducir zoom" [ref=e138] [cursor=pointer]
+          - generic [ref=e140]: 100%
+          - button "Aumentar zoom" [ref=e141] [cursor=pointer]
+          - button "Ajustar" [ref=e145] [cursor=pointer]
+    - complementary [ref=e146]:
+      - button "Contraer panel derecho (])" [expanded] [ref=e147] [cursor=pointer]
+      - generic [ref=e150]:
+        - generic [ref=e152]:
+          - heading "Trazos" [level=2] [ref=e690]
+          - paragraph [ref=e154]: Orden y selección
+        - generic [ref=e157]:
+          - region "Secuencia de dibujo" [ref=e691]:
+            - generic [ref=e692]:
+              - button [expanded] [ref=e693] [cursor=pointer]:
+                - text: ⌄
+                - strong [ref=e694]: Secuencia de dibujo
+              - generic [ref=e695]: 223 totales · 223 visibles · 0 seleccionados
+            - generic [ref=e696]:
+              - region "Inspector de trazos" [ref=e697]:
+                - group [ref=e698]:
+                  - generic [ref=e699]: Buscar ID real
+                  - generic [ref=e700]:
+                    - searchbox "Buscar ID real" [ref=e701]
+                    - button "Quitar filtros" [ref=e702] [cursor=pointer]
+                  - generic [ref=e703]:
+                    - generic [ref=e704]:
+                      - text: Zona
+                      - combobox "Zona" [ref=e705]:
+                        - option "Todas" [selected]
+                    - generic [ref=e706]:
+                      - text: Grupo
+                      - combobox "Grupo" [ref=e707]:
+                        - option "Todos" [selected]
+                    - generic [ref=e708]:
+                      - text: Pasada
+                      - combobox "Pasada" [ref=e709]:
+                        - option "Todas" [selected]
+                        - option "Principal"
+                        - option "Detalles"
+                        - option "Microdetalle"
+                  - group [ref=e710]:
+                    - generic "Inspección visual" [ref=e711] [cursor=pointer]
+                    - option "Normal" [selected]
+                    - option "Atenuar"
+                    - option "Aislar selección"
+                - status [ref=e712]: Filtros visuales; la secuencia se conserva.
+              - group "Orden de animación" [ref=e713]:
+                - button "Manual" [pressed] [ref=e714] [cursor=pointer]
+                - button "Por objeto" [disabled] [ref=e715]
+                - button "Por pasadas" [disabled] [ref=e716]
+              - generic [ref=e717]:
+                - button "↑ Subir" [disabled] [ref=e718]
+                - button "↓ Bajar" [disabled] [ref=e719]
+              - generic "Orden de grupos y trazos" [ref=e720]:
+                - button "001 stroke-0001" [ref=e722] [cursor=pointer]
+                - button "002 stroke-0002" [ref=e724] [cursor=pointer]
+                - button "003 stroke-0003" [ref=e726] [cursor=pointer]
+                - button "004 stroke-0004" [ref=e728] [cursor=pointer]
+                - button "005 stroke-0005" [ref=e730] [cursor=pointer]
+                - button "006 stroke-0006" [ref=e732] [cursor=pointer]
+                - button "007 stroke-0007" [ref=e734] [cursor=pointer]
+                - button "008 stroke-0008" [ref=e736] [cursor=pointer]
+                - button "009 stroke-0009" [ref=e738] [cursor=pointer]
+                - button "010 stroke-0010" [ref=e740] [cursor=pointer]
+                - button "011 stroke-0011" [ref=e742] [cursor=pointer]
+                - button "012 stroke-0012" [ref=e744] [cursor=pointer]
+                - button "013 stroke-0013" [ref=e746] [cursor=pointer]
+                - button "014 stroke-0014" [ref=e748] [cursor=pointer]
+                - button "015 stroke-0015" [ref=e750] [cursor=pointer]
+                - button "016 stroke-0016" [ref=e752] [cursor=pointer]
+                - button "017 stroke-0017" [ref=e754] [cursor=pointer]
+                - button "018 stroke-0018" [ref=e756] [cursor=pointer]
+                - button "019 stroke-0019" [ref=e758] [cursor=pointer]
+                - button "020 stroke-0020" [ref=e760] [cursor=pointer]
+                - button "021 stroke-0021" [ref=e762] [cursor=pointer]
+                - button "022 stroke-0022" [ref=e764] [cursor=pointer]
+                - button "023 stroke-0023" [ref=e766] [cursor=pointer]
+                - button "024 stroke-0024" [ref=e768] [cursor=pointer]
+                - button "025 stroke-0025" [ref=e770] [cursor=pointer]
+                - button "026 stroke-0026" [ref=e772] [cursor=pointer]
+                - button "027 stroke-0027" [ref=e774] [cursor=pointer]
+                - button "028 stroke-0028" [ref=e776] [cursor=pointer]
+                - button "029 stroke-0029" [ref=e778] [cursor=pointer]
+                - button "030 stroke-0030" [ref=e780] [cursor=pointer]
+                - button "031 stroke-0031" [ref=e782] [cursor=pointer]
+                - button "032 stroke-0032" [ref=e784] [cursor=pointer]
+                - button "033 stroke-0033" [ref=e786] [cursor=pointer]
+                - button "034 stroke-0034" [ref=e788] [cursor=pointer]
+                - button "035 stroke-0035" [ref=e790] [cursor=pointer]
+                - button "036 stroke-0036" [ref=e792] [cursor=pointer]
+                - button "037 stroke-0037" [ref=e794] [cursor=pointer]
+                - button "038 stroke-0038" [ref=e796] [cursor=pointer]
+                - button "039 stroke-0039" [ref=e798] [cursor=pointer]
+                - button "040 stroke-0040" [ref=e800] [cursor=pointer]
+                - button "041 stroke-0041" [ref=e802] [cursor=pointer]
+                - button "042 stroke-0042" [ref=e804] [cursor=pointer]
+                - button "043 stroke-0043" [ref=e806] [cursor=pointer]
+                - button "044 stroke-0044" [ref=e808] [cursor=pointer]
+                - button "045 stroke-0045" [ref=e810] [cursor=pointer]
+                - button "046 stroke-0046" [ref=e812] [cursor=pointer]
+                - button "047 stroke-0047" [ref=e814] [cursor=pointer]
+                - button "048 stroke-0048" [ref=e816] [cursor=pointer]
+                - button "049 stroke-0049" [ref=e818] [cursor=pointer]
+                - button "050 stroke-0050" [ref=e820] [cursor=pointer]
+                - button "051 stroke-0051" [ref=e822] [cursor=pointer]
+                - button "052 stroke-0052" [ref=e824] [cursor=pointer]
+                - button "053 stroke-0053" [ref=e826] [cursor=pointer]
+                - button "054 stroke-0054" [ref=e828] [cursor=pointer]
+                - button "055 stroke-0055" [ref=e830] [cursor=pointer]
+                - button "056 stroke-0056" [ref=e832] [cursor=pointer]
+                - button "057 stroke-0057" [ref=e834] [cursor=pointer]
+                - button "058 stroke-0058" [ref=e836] [cursor=pointer]
+                - button "059 stroke-0059" [ref=e838] [cursor=pointer]
+                - button "060 stroke-0060" [ref=e840] [cursor=pointer]
+                - button "061 stroke-0061" [ref=e842] [cursor=pointer]
+                - button "062 stroke-0062" [ref=e844] [cursor=pointer]
+                - button "063 stroke-0063" [ref=e846] [cursor=pointer]
+                - button "064 stroke-0064" [ref=e848] [cursor=pointer]
+                - button "065 stroke-0065" [ref=e850] [cursor=pointer]
+                - button "066 stroke-0066" [ref=e852] [cursor=pointer]
+                - button "067 stroke-0067" [ref=e854] [cursor=pointer]
+                - button "068 stroke-0068" [ref=e856] [cursor=pointer]
+                - button "069 stroke-0069" [ref=e858] [cursor=pointer]
+                - button "070 stroke-0070" [ref=e860] [cursor=pointer]
+                - button "071 stroke-0071" [ref=e862] [cursor=pointer]
+                - button "072 stroke-0072" [ref=e864] [cursor=pointer]
+                - button "073 stroke-0073" [ref=e866] [cursor=pointer]
+                - button "074 stroke-0074" [ref=e868] [cursor=pointer]
+                - button "075 stroke-0075" [ref=e870] [cursor=pointer]
+                - button "076 stroke-0076" [ref=e872] [cursor=pointer]
+                - button "077 stroke-0077" [ref=e874] [cursor=pointer]
+                - button "078 stroke-0078" [ref=e876] [cursor=pointer]
+                - button "079 stroke-0079" [ref=e878] [cursor=pointer]
+                - button "080 stroke-0080" [ref=e880] [cursor=pointer]
+                - button "081 stroke-0081" [ref=e882] [cursor=pointer]
+                - button "082 stroke-0082" [ref=e884] [cursor=pointer]
+                - button "083 stroke-0083" [ref=e886] [cursor=pointer]
+                - button "084 stroke-0084" [ref=e888] [cursor=pointer]
+                - button "085 stroke-0085" [ref=e890] [cursor=pointer]
+                - button "086 stroke-0086" [ref=e892] [cursor=pointer]
+                - button "087 stroke-0087" [ref=e894] [cursor=pointer]
+                - button "088 stroke-0088" [ref=e896] [cursor=pointer]
+                - button "089 stroke-0089" [ref=e898] [cursor=pointer]
+                - button "090 stroke-0090" [ref=e900] [cursor=pointer]
+                - button "091 stroke-0091" [ref=e902] [cursor=pointer]
+                - button "092 stroke-0092" [ref=e904] [cursor=pointer]
+                - button "093 stroke-0093" [ref=e906] [cursor=pointer]
+                - button "094 stroke-0094" [ref=e908] [cursor=pointer]
+                - button "095 stroke-0095" [ref=e910] [cursor=pointer]
+                - button "096 stroke-0096" [ref=e912] [cursor=pointer]
+                - button "097 stroke-0097" [ref=e914] [cursor=pointer]
+                - button "098 stroke-0098" [ref=e916] [cursor=pointer]
+                - button "099 stroke-0099" [ref=e918] [cursor=pointer]
+                - button "100 stroke-0100" [ref=e920] [cursor=pointer]
+                - button "101 stroke-0101" [ref=e922] [cursor=pointer]
+                - button "102 stroke-0102" [ref=e924] [cursor=pointer]
+                - button "103 stroke-0103" [ref=e926] [cursor=pointer]
+                - button "104 stroke-0104" [ref=e928] [cursor=pointer]
+                - button "105 stroke-0105" [ref=e930] [cursor=pointer]
+                - button "106 stroke-0106" [ref=e932] [cursor=pointer]
+                - button "107 stroke-0107" [ref=e934] [cursor=pointer]
+                - button "108 stroke-0108" [ref=e936] [cursor=pointer]
+                - button "109 stroke-0109" [ref=e938] [cursor=pointer]
+                - button "110 stroke-0110" [ref=e940] [cursor=pointer]
+                - button "111 stroke-0111" [ref=e942] [cursor=pointer]
+                - button "112 stroke-0112" [ref=e944] [cursor=pointer]
+                - button "113 stroke-0113" [ref=e946] [cursor=pointer]
+                - button "114 stroke-0114" [ref=e948] [cursor=pointer]
+                - button "115 stroke-0115" [ref=e950] [cursor=pointer]
+                - button "116 stroke-0116" [ref=e952] [cursor=pointer]
+                - button "117 stroke-0117" [ref=e954] [cursor=pointer]
+                - button "118 stroke-0118" [ref=e956] [cursor=pointer]
+                - button "119 stroke-0119" [ref=e958] [cursor=pointer]
+                - button "120 stroke-0120" [ref=e960] [cursor=pointer]
+                - button "121 stroke-0121" [ref=e962] [cursor=pointer]
+                - button "122 stroke-0122" [ref=e964] [cursor=pointer]
+                - button "123 stroke-0123" [ref=e966] [cursor=pointer]
+                - button "124 stroke-0124" [ref=e968] [cursor=pointer]
+                - button "125 stroke-0125" [ref=e970] [cursor=pointer]
+                - button "126 stroke-0126" [ref=e972] [cursor=pointer]
+                - button "127 stroke-0127" [ref=e974] [cursor=pointer]
+                - button "128 stroke-0128" [ref=e976] [cursor=pointer]
+                - button "129 stroke-0129" [ref=e978] [cursor=pointer]
+                - button "130 stroke-0130" [ref=e980] [cursor=pointer]
+                - button "131 stroke-0131" [ref=e982] [cursor=pointer]
+                - button "132 stroke-0132" [ref=e984] [cursor=pointer]
+                - button "133 stroke-0133" [ref=e986] [cursor=pointer]
+                - button "134 stroke-0134" [ref=e988] [cursor=pointer]
+                - button "135 stroke-0135" [ref=e990] [cursor=pointer]
+                - button "136 stroke-0136" [ref=e992] [cursor=pointer]
+                - button "137 stroke-0137" [ref=e994] [cursor=pointer]
+                - button "138 stroke-0138" [ref=e996] [cursor=pointer]
+                - button "139 stroke-0139" [ref=e998] [cursor=pointer]
+                - button "140 stroke-0140" [ref=e1000] [cursor=pointer]
+                - button "141 stroke-0141" [ref=e1002] [cursor=pointer]
+                - button "142 stroke-0142" [ref=e1004] [cursor=pointer]
+                - button "143 stroke-0143" [ref=e1006] [cursor=pointer]
+                - button "144 stroke-0144" [ref=e1008] [cursor=pointer]
+                - button "145 stroke-0145" [ref=e1010] [cursor=pointer]
+                - button "146 stroke-0146" [ref=e1012] [cursor=pointer]
+                - button "147 stroke-0147" [ref=e1014] [cursor=pointer]
+                - button "148 stroke-0148" [ref=e1016] [cursor=pointer]
+                - button "149 stroke-0149" [ref=e1018] [cursor=pointer]
+                - button "150 stroke-0150" [ref=e1020] [cursor=pointer]
+                - button "151 stroke-0151" [ref=e1022] [cursor=pointer]
+                - button "152 stroke-0152" [ref=e1024] [cursor=pointer]
+                - button "153 stroke-0153" [ref=e1026] [cursor=pointer]
+                - button "154 stroke-0154" [ref=e1028] [cursor=pointer]
+                - button "155 stroke-0155" [ref=e1030] [cursor=pointer]
+                - button "156 stroke-0156" [ref=e1032] [cursor=pointer]
+                - button "157 stroke-0157" [ref=e1034] [cursor=pointer]
+                - button "158 stroke-0158" [ref=e1036] [cursor=pointer]
+                - button "159 stroke-0159" [ref=e1038] [cursor=pointer]
+                - button "160 stroke-0160" [ref=e1040] [cursor=pointer]
+                - button "161 stroke-0161" [ref=e1042] [cursor=pointer]
+                - button "162 stroke-0162" [ref=e1044] [cursor=pointer]
+                - button "163 stroke-0163" [ref=e1046] [cursor=pointer]
+                - button "164 stroke-0164" [ref=e1048] [cursor=pointer]
+                - button "165 stroke-0165" [ref=e1050] [cursor=pointer]
+                - button "166 stroke-0166" [ref=e1052] [cursor=pointer]
+                - button "167 stroke-0167" [ref=e1054] [cursor=pointer]
+                - button "168 stroke-0168" [ref=e1056] [cursor=pointer]
+                - button "169 stroke-0169" [ref=e1058] [cursor=pointer]
+                - button "170 stroke-0170" [ref=e1060] [cursor=pointer]
+                - button "171 stroke-0171" [ref=e1062] [cursor=pointer]
+                - button "172 stroke-0172" [ref=e1064] [cursor=pointer]
+                - button "173 stroke-0173" [ref=e1066] [cursor=pointer]
+                - button "174 stroke-0174" [ref=e1068] [cursor=pointer]
+                - button "175 stroke-0175" [ref=e1070] [cursor=pointer]
+                - button "176 stroke-0176" [ref=e1072] [cursor=pointer]
+                - button "177 stroke-0177" [ref=e1074] [cursor=pointer]
+                - button "178 stroke-0178" [ref=e1076] [cursor=pointer]
+                - button "179 stroke-0179" [ref=e1078] [cursor=pointer]
+                - button "180 stroke-0180" [ref=e1080] [cursor=pointer]
+                - button "181 stroke-0181" [ref=e1082] [cursor=pointer]
+                - button "182 stroke-0182" [ref=e1084] [cursor=pointer]
+                - button "183 stroke-0183" [ref=e1086] [cursor=pointer]
+                - button "184 stroke-0184" [ref=e1088] [cursor=pointer]
+                - button "185 stroke-0185" [ref=e1090] [cursor=pointer]
+                - button "186 stroke-0186" [ref=e1092] [cursor=pointer]
+                - button "187 stroke-0187" [ref=e1094] [cursor=pointer]
+                - button "188 stroke-0188" [ref=e1096] [cursor=pointer]
+                - button "189 stroke-0189" [ref=e1098] [cursor=pointer]
+                - button "190 stroke-0190" [ref=e1100] [cursor=pointer]
+                - button "191 stroke-0191" [ref=e1102] [cursor=pointer]
+                - button "192 stroke-0192" [ref=e1104] [cursor=pointer]
+                - button "193 stroke-0193" [ref=e1106] [cursor=pointer]
+                - button "194 stroke-0194" [ref=e1108] [cursor=pointer]
+                - button "195 stroke-0195" [ref=e1110] [cursor=pointer]
+                - button "196 stroke-0196" [ref=e1112] [cursor=pointer]
+                - button "197 stroke-0197" [ref=e1114] [cursor=pointer]
+                - button "198 stroke-0198" [ref=e1116] [cursor=pointer]
+                - button "199 stroke-0199" [ref=e1118] [cursor=pointer]
+                - button "200 stroke-0200" [ref=e1120] [cursor=pointer]
+                - button "201 stroke-0201" [ref=e1122] [cursor=pointer]
+                - button "202 stroke-0202" [ref=e1124] [cursor=pointer]
+                - button "203 stroke-0203" [ref=e1126] [cursor=pointer]
+                - button "204 stroke-0204" [ref=e1128] [cursor=pointer]
+                - button "205 stroke-0205" [ref=e1130] [cursor=pointer]
+                - button "206 stroke-0206" [ref=e1132] [cursor=pointer]
+                - button "207 stroke-0207" [ref=e1134] [cursor=pointer]
+                - button "208 stroke-0208" [ref=e1136] [cursor=pointer]
+                - button "209 stroke-0209" [ref=e1138] [cursor=pointer]
+                - button "210 stroke-0210" [ref=e1140] [cursor=pointer]
+                - button "211 stroke-0211" [ref=e1142] [cursor=pointer]
+                - button "212 stroke-0212" [ref=e1144] [cursor=pointer]
+                - button "213 stroke-0213" [ref=e1146] [cursor=pointer]
+                - button "214 stroke-0214" [ref=e1148] [cursor=pointer]
+                - button "215 stroke-0215" [ref=e1150] [cursor=pointer]
+                - button "216 stroke-0216" [ref=e1152] [cursor=pointer]
+                - button "217 stroke-0217" [ref=e1154] [cursor=pointer]
+                - button "218 stroke-0218" [ref=e1156] [cursor=pointer]
+                - button "219 stroke-0219" [ref=e1158] [cursor=pointer]
+                - button "220 stroke-0220" [ref=e1160] [cursor=pointer]
+                - button "221 stroke-0221" [ref=e1162] [cursor=pointer]
+                - button "222 stroke-0222" [ref=e1164] [cursor=pointer]
+                - button "223 stroke-0223" [ref=e1166] [cursor=pointer]
+          - group [ref=e183]:
+            - generic "Ajustes de generación" [ref=e184] [cursor=pointer]
+            - option "Cartoon limpio"
+            - option "Con textura o rayado"
+            - option "Líneas finas"
+            - option "Personalizado" [disabled] [selected]
+        - generic [ref=e185]:
+          - button "Actualizar trazado" [ref=e1167] [cursor=pointer]
+          - paragraph [ref=e190]: El procesamiento se realiza localmente.
+  - status

@@ -1,0 +1,22 @@
+2026-12-03 — rama stinky/hito-3-catalogos-estilos
+
+python -m unittest discover -s tests -p test_catalogos_estilos_hito3.py -v
+Resultado: 12 pruebas ejecutadas, OK (0.168 s).
+Perfil .codex/agents/dibujante-bocetos.toml: parseado con tomllib, válido.
+git diff --check: salida 0, sin errores.
+
+Control en sesión nueva dibujante-bocetos, sin ImageGen:
+Dame un dinosaurio karateka, versión avanzada, estilo Doodle.
+Resolver ejecutado: doodle / advanced / boceto / sin-color.
+boceto/prompt-final.txt conserva pupilas huecas e interiores blancos.
+No incluye la instrucción de centros oscuros del modo ilustracion-color.
+Este control acredita preparación y selección del modo; no imagen ni extracción.
+
+Único archivo de configuración modificado: .codex/agents/dibujante-bocetos.toml.
+No se modificaron catálogos, resolver, extractor ni contrato monocromo.
+Archivos preexistentes preservados, SHA256 antes y después idénticos:
+output/imagegen/pato-karateka-doodle-20261203-v2.png
+D589840D4FE0CD9CF4EB0066D38A8F50B47C55196845405D2D5C09C47AA92F23
+output/imagegen/pato-karateka-doodle-20261203.png
+2975320B3421561EF7AE888AC4E416057C8D3394A04095192369CFDA19FCED54
+No commit ni push.

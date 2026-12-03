@@ -1,0 +1,14 @@
+{
+  "user_configuration": {
+    "fill_under_ink": true,
+    "margin": 0
+  },
+  "working_route": "Original generated PNG below SVG strokes, before Analyze colors. Native UI reproduced with 656 paths.",
+  "margin_scope": "The protection margin affects the analyzed simplified layer, not the original PNG.",
+  "simplified_route": "Analyzed color ignores fill_under_ink; fill on/off produces identical simplified SVG for each tested margin.",
+  "export": "Original ZIP color PNG matches generated PNG bytes. Edited ZIP simplified SVG matches preview geometry (serialization differs).",
+  "visual_result": "Main white seams disappear with original filled PNG below strokes. Residual pixels remain under the numerical criterion; not pixel-perfect certification.",
+  "ui_change": "Reference-color block hidden through setVisible(false); underlying module retained. Generation, margin control, original ZIP download verified, zero page errors.",
+  "videoscribe": "No import or animation in VideoScribe performed.",
+  "negative_margin": "Not implemented. Could expand simplified color toward ink; requires preservation of silhouette and fine strokes."
+}

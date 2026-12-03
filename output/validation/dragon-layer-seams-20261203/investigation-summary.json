@@ -1,0 +1,33 @@
+{
+  "status": "INVESTIGATION_AND_ISOLATED_PROTOTYPES_ONLY",
+  "requirement": "Color without original ink over animatable SVG strokes, no internal white seams; TrazoStudio and VideoScribe required.",
+  "reproduction": "Workspace original generated earlier in this thread. Downloads path unavailable. Default magenta conversion produces 656 paths, matching screenshot count; live options not recovered.",
+  "confirmed_causes": [
+    "Width/center estimation uses source luminance even for magenta ink; identical synthetic masks with different surrounding colors yield different geometry.",
+    "Removed ink footprint and reconstructed centerline SVG footprint differ.",
+    "Independent resampling of complementary alpha layers creates partial transparency even with exact masks."
+  ],
+  "tests": {
+    "synthetic_color_variants": 4,
+    "existing_unit_tests_passed": 7,
+    "zoom_factors": [
+      0.5,
+      1,
+      1.1,
+      2
+    ],
+    "renderer": "Chromium 120.0.6099.28"
+  },
+  "recommended_changes": [
+    "Use chromatic mask-derived geometry for magenta mode, isolated from fill luminance.",
+    "Add coverage-constrained local stroke refinement, with hidden internal overlap and exterior/hole protection, preserving normal SVG paths.",
+    "Use common compositing contract for original PNG, simplified color and exports; color over strokes.",
+    "Verify rendered alpha coverage, color preservation, geometry complexity and actual VideoScribe animation before acceptance."
+  ],
+  "limitations": [
+    "Zero-gap mask/underlap reference is static, not an animatable SVG solution.",
+    "Adaptive normal SVG prototypes improve coverage but increase path count and retain residual gaps; not ready for deployment.",
+    "No real VideoScribe import or animation was performed.",
+    "No product source files changed."
+  ]
+}

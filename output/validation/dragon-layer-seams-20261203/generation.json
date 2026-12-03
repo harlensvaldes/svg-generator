@@ -1,0 +1,311 @@
+{
+  "source": "outputs/dragon-avanzado/dragon-plano-celshading.png",
+  "source_sha256": "6258d8cf06657a21736d7685906bb5f83c7539604f8a36229a22f5cc5fba35a2",
+  "options": {
+    "threshold": null,
+    "stroke_color": "#000000",
+    "stroke_width": null,
+    "simplify_tolerance": 0.65,
+    "max_pixels": 16000000,
+    "shadows": false,
+    "shadow_color": "#333333",
+    "shadow_spacing": 6.0,
+    "shadow_strength": 0.65,
+    "shadow_light_angle": 225.0,
+    "shadow_light_elevation": 45.0,
+    "shadows_only": false,
+    "pupils": "trace",
+    "layer": "strokes",
+    "color_count": 32,
+    "color_background": "auto",
+    "color_format": "svg",
+    "color_fill_under_ink": false,
+    "color_smooth": false,
+    "shadow_format": "svg",
+    "ink_mode": "magenta",
+    "outer_stroke_width": null,
+    "suppress_dark_texture": false,
+    "preprocessing": "none",
+    "min_path_length": 0.0,
+    "stroke_order": "proximity"
+  },
+  "reports": {
+    "baseline": {
+      "engine_version": "0.3.0",
+      "output_mode": "drawing",
+      "source_sha256": "6258d8cf06657a21736d7685906bb5f83c7539604f8a36229a22f5cc5fba35a2",
+      "width": 1774,
+      "height": 887,
+      "ink_pixels": 150305,
+      "threshold_used": null,
+      "path_count": 656,
+      "preprocessing": {
+        "method": "none",
+        "added_pixels": 0,
+        "removed_pixels": 0
+      },
+      "duplicate_paths_removed": 0,
+      "short_paths_removed": 0,
+      "dark_texture": {
+        "enabled": false,
+        "applied": false,
+        "removed_ink_pixels": 0
+      },
+      "drawing_path_count": 656,
+      "shadow_path_count": 0,
+      "pupils": null,
+      "outer_strokes": null,
+      "shadows": null,
+      "drawn_length_estimate": 28540.807,
+      "ordering_metrics_scope": "drawing_only",
+      "pen_up_distance": 9793.697,
+      "baseline_pen_up_distance": 361847.752,
+      "max_pen_up_jump": 446.617,
+      "total_pen_up_distance": 9793.697,
+      "total_max_pen_up_jump": 446.617,
+      "elapsed_ms": 2896.244,
+      "options": {
+        "threshold": null,
+        "stroke_color": "#000000",
+        "stroke_width": null,
+        "simplify_tolerance": 0.65,
+        "max_pixels": 16000000,
+        "shadows": false,
+        "shadow_color": "#333333",
+        "shadow_spacing": 6.0,
+        "shadow_strength": 0.65,
+        "shadow_light_angle": 225.0,
+        "shadow_light_elevation": 45.0,
+        "shadows_only": false,
+        "pupils": "trace",
+        "layer": "strokes",
+        "color_count": 32,
+        "color_background": "auto",
+        "color_format": "svg",
+        "color_fill_under_ink": false,
+        "color_smooth": false,
+        "shadow_format": "svg",
+        "ink_mode": "magenta",
+        "outer_stroke_width": null,
+        "suppress_dark_texture": false,
+        "preprocessing": "none",
+        "min_path_length": 0.0,
+        "stroke_order": "proximity"
+      },
+      "warnings": [],
+      "videoscribe": "Import and animation in VideoScribe pending for this generated file.",
+      "svg_sha256": "a177f89073343c064bbee6e3a42da4e922bc56e4c2f4c4a4f0d5f535a1408e4b"
+    },
+    "no-simplify": {
+      "engine_version": "0.3.0",
+      "output_mode": "drawing",
+      "source_sha256": "6258d8cf06657a21736d7685906bb5f83c7539604f8a36229a22f5cc5fba35a2",
+      "width": 1774,
+      "height": 887,
+      "ink_pixels": 150305,
+      "threshold_used": null,
+      "path_count": 656,
+      "preprocessing": {
+        "method": "none",
+        "added_pixels": 0,
+        "removed_pixels": 0
+      },
+      "duplicate_paths_removed": 0,
+      "short_paths_removed": 0,
+      "dark_texture": {
+        "enabled": false,
+        "applied": false,
+        "removed_ink_pixels": 0
+      },
+      "drawing_path_count": 656,
+      "shadow_path_count": 0,
+      "pupils": null,
+      "outer_strokes": null,
+      "shadows": null,
+      "drawn_length_estimate": 28540.807,
+      "ordering_metrics_scope": "drawing_only",
+      "pen_up_distance": 9793.697,
+      "baseline_pen_up_distance": 361847.752,
+      "max_pen_up_jump": 446.617,
+      "total_pen_up_distance": 9793.697,
+      "total_max_pen_up_jump": 446.617,
+      "elapsed_ms": 3617.821,
+      "options": {
+        "threshold": null,
+        "stroke_color": "#000000",
+        "stroke_width": null,
+        "simplify_tolerance": 0,
+        "max_pixels": 16000000,
+        "shadows": false,
+        "shadow_color": "#333333",
+        "shadow_spacing": 6.0,
+        "shadow_strength": 0.65,
+        "shadow_light_angle": 225.0,
+        "shadow_light_elevation": 45.0,
+        "shadows_only": false,
+        "pupils": "trace",
+        "layer": "strokes",
+        "color_count": 32,
+        "color_background": "auto",
+        "color_format": "svg",
+        "color_fill_under_ink": false,
+        "color_smooth": false,
+        "shadow_format": "svg",
+        "ink_mode": "magenta",
+        "outer_stroke_width": null,
+        "suppress_dark_texture": false,
+        "preprocessing": "none",
+        "min_path_length": 0.0,
+        "stroke_order": "proximity"
+      },
+      "warnings": [],
+      "videoscribe": "Import and animation in VideoScribe pending for this generated file.",
+      "svg_sha256": "7c49781f2cba23c32efb2cb166b27c71add1b6e568dd077f6b37519bf0c73322"
+    },
+    "mask-geometry": {
+      "engine_version": "0.3.0",
+      "output_mode": "drawing",
+      "source_sha256": "6258d8cf06657a21736d7685906bb5f83c7539604f8a36229a22f5cc5fba35a2",
+      "width": 1774,
+      "height": 887,
+      "ink_pixels": 150305,
+      "threshold_used": null,
+      "path_count": 456,
+      "preprocessing": {
+        "method": "none",
+        "added_pixels": 0,
+        "removed_pixels": 0
+      },
+      "duplicate_paths_removed": 0,
+      "short_paths_removed": 0,
+      "dark_texture": {
+        "enabled": false,
+        "applied": false,
+        "removed_ink_pixels": 0
+      },
+      "drawing_path_count": 456,
+      "shadow_path_count": 0,
+      "pupils": null,
+      "outer_strokes": null,
+      "shadows": null,
+      "drawn_length_estimate": 28316.82,
+      "ordering_metrics_scope": "drawing_only",
+      "pen_up_distance": 10204.554,
+      "baseline_pen_up_distance": 275593.125,
+      "max_pen_up_jump": 473.558,
+      "total_pen_up_distance": 10204.554,
+      "total_max_pen_up_jump": 473.558,
+      "elapsed_ms": 2809.485,
+      "options": {
+        "threshold": null,
+        "stroke_color": "#000000",
+        "stroke_width": null,
+        "simplify_tolerance": 0.65,
+        "max_pixels": 16000000,
+        "shadows": false,
+        "shadow_color": "#333333",
+        "shadow_spacing": 6.0,
+        "shadow_strength": 0.65,
+        "shadow_light_angle": 225.0,
+        "shadow_light_elevation": 45.0,
+        "shadows_only": false,
+        "pupils": "trace",
+        "layer": "strokes",
+        "color_count": 32,
+        "color_background": "auto",
+        "color_format": "svg",
+        "color_fill_under_ink": false,
+        "color_smooth": false,
+        "shadow_format": "svg",
+        "ink_mode": "magenta",
+        "outer_stroke_width": null,
+        "suppress_dark_texture": false,
+        "preprocessing": "none",
+        "min_path_length": 0.0,
+        "stroke_order": "proximity"
+      },
+      "warnings": [],
+      "videoscribe": "Import and animation in VideoScribe pending for this generated file.",
+      "svg_sha256": "deb7d97caaf020b80d93b9c81cfd4398f9268b6784ed86213d7087607f7e1017"
+    }
+  },
+  "synthetic": {
+    "yellow": {
+      "mask_sha256": "d9427431c9a18dbee8560417042ec187192f1a7530dc697b5ed3a444f374d080",
+      "mask_geometry_svg_sha256": "06623f431c5e0bf43a0dfaa2ff65b57c786a30da74f4d8f4a9b87dc132f66df6",
+      "widths": [
+        7.37483349442482
+      ],
+      "start_end": [
+        [
+          [
+            158.74999999553916,
+            60.499999982156616
+          ],
+          [
+            22.5,
+            60.5
+          ]
+        ]
+      ]
+    },
+    "green": {
+      "mask_sha256": "d9427431c9a18dbee8560417042ec187192f1a7530dc697b5ed3a444f374d080",
+      "mask_geometry_svg_sha256": "06623f431c5e0bf43a0dfaa2ff65b57c786a30da74f4d8f4a9b87dc132f66df6",
+      "widths": [
+        7.0
+      ],
+      "start_end": [
+        [
+          [
+            158.5,
+            59.5
+          ],
+          [
+            22.5,
+            60.5
+          ]
+        ]
+      ]
+    },
+    "cyan": {
+      "mask_sha256": "d9427431c9a18dbee8560417042ec187192f1a7530dc697b5ed3a444f374d080",
+      "mask_geometry_svg_sha256": "06623f431c5e0bf43a0dfaa2ff65b57c786a30da74f4d8f4a9b87dc132f66df6",
+      "widths": [
+        7.0
+      ],
+      "start_end": [
+        [
+          [
+            158.5,
+            59.5
+          ],
+          [
+            22.5,
+            60.5
+          ]
+        ]
+      ]
+    },
+    "darkgreen": {
+      "mask_sha256": "d9427431c9a18dbee8560417042ec187192f1a7530dc697b5ed3a444f374d080",
+      "mask_geometry_svg_sha256": "06623f431c5e0bf43a0dfaa2ff65b57c786a30da74f4d8f4a9b87dc132f66df6",
+      "widths": [
+        7.0
+      ],
+      "start_end": [
+        [
+          [
+            158.5,
+            59.5
+          ],
+          [
+            22.5,
+            60.5
+          ]
+        ]
+      ]
+    }
+  },
+  "scope": "Reproduction with default magenta options; live session settings unavailable."
+}
