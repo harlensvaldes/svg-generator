@@ -1,6 +1,8 @@
 # Hito 3: catálogos de estilos de TrazoStudio
 
-Candidato 0.1.0. No activa los skills en el agente estable, no modifica Studio ni el motor.
+Catálogos candidatos 0.1.0, integrados en `dibujante-bocetos` de forma experimental.
+La base estable 1.0.0 conserva su aprobación histórica; esta integración no
+constituye una nueva promoción. No modifica Studio ni el motor.
 
 ## Cuatro decisiones separadas
 
@@ -45,8 +47,50 @@ python scripts/resolve_style_catalogs.py --illustration doodle --variant advance
 
 La salida JSON mantiene separadas las instrucciones de forma y color. El comando no genera imágenes ni cambia el proyecto.
 
+### Uso desde dibujante-bocetos
+
+El agente interpreta el pedido natural, traduce los cuatro ejes a IDs y ejecuta
+el resolver antes de componer el prompt; el script valida la combinación, no
+analiza lenguaje natural. Usa las guías devueltas por el JSON.
+
+- «Doodle avanzado y color plano»: `doodle`, `advanced`, `color-plano`,
+  `ilustracion-color`; rellenos planos, contornos magenta y fondo blanco.
+- «Doodle avanzado»: `doodle`, `advanced`, `sin-color`, `boceto`; contrato
+  magenta íntegro e interiores blancos.
+
+Para color se construye un prompt independiente: no se concatenan los bloques
+monocromos que prohíben rellenos. El modo boceto sigue usando esos bloques
+íntegros. Un modo monocromo explícito junto con rellenos exige aclaración;
+recolorear una imagen existente requiere su contrato de preservación.
+
 ## Verificación sin dependencias
 
 `python -m unittest discover -s tests -p test_catalogos_estilos_hito3.py -v`
 
 La suite prueba perfiles, referencias de los dos skills y las combinaciones admitidas. La prueba visual y la integración del agente se evalúan aparte.
+
+### Prueba del agente — 2026-12-03
+
+En `stinky/hito-3-catalogos-estilos`, el agente previo identificó el color plano
+como incompatible con su prohibición de colorear y no tenía el resolver integrado.
+Tras el cambio, una instancia nueva de `dibujante-bocetos` confirmó que recibió
+el perfil actualizado nativamente, ejecutó ambos comandos con salida 0 y generó
+dos imágenes independientes de un hipopótamo alegre, de cuerpo entero en tres
+cuartos (una llamada por caso, sin referencias ni correcciones).
+
+Los JSON conservaron `doodle / advanced` en ambos casos. La salida con color
+presenta rellenos y contornos magenta; la salida sin color conserva interiores
+visualmente blancos. La integración y el cambio de modo están demostrados en
+estos dos casos; no constituyen una certificación artística general.
+
+El candidato a color no es plenamente conforme: pupilas sin borde magenta,
+algunas líneas internas más oscuras y variaciones en los rellenos. El boceto
+conserva pupilas huecas, con contactos entre contornos en la región ocular.
+Los RGB medidos no coinciden uniformemente con #FF00FF/#FFFFFF. Extracción,
+separación de capas y SVG renderizado: **NO VERIFICADOS**.
+
+Evidencia local en `output/validation/hito3-agent-catalogs/`: comandos, JSON,
+prompts, `A-original.png` (color), `B-original.png` (boceto), recortes y mediciones
+RGB. Las 12 pruebas existentes del resolver pasan; perfil TOML válido y
+`git diff --check` sin errores. No se modificaron el resolver, los catálogos,
+el contrato magenta estable ni el motor.
