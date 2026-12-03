@@ -1,0 +1,233 @@
+{
+  "recorded_utc": "2026-12-03T14:08:22.825306+00:00",
+  "scope": "Historical evidence retrieval and current source hash comparison only; no extraction rerun, no historical verdict changed.",
+  "sources": {
+    "output\\validation\\TS-DB-INK-PRIMITIVES-001\\INK-PRIMITIVES-TEST-001.md": "7748db49119b845322711a52af02b489fee807b301caf11f04164e53274cbac2",
+    "output\\validation\\TS-DB-INK-PRIMITIVES-001\\configuration.json": "9c68d723d2ce957ffa230d82ec9f14c29f8ade207884cef70a91aaf6d6ff48d7",
+    "output\\validation\\TS-DB-INK-PRIMITIVES-001\\baseline-source-comparison.json": "2106429c8d6ded5c73213b86a7205df8194ddb4e123834f3c8069a544b76f89d",
+    "output\\validation\\TS-DB-INK-PRIMITIVES-001\\environment.json": "b60ee259680c827080333a042d73bed85ab9e75f2805fb31877a0bf8b115e62d",
+    "output\\validation\\TS-DB-MAGENTA-CONTRACT-REVISION-001\\MAGENTA-CONTRACT-REVISION-DESIGN-001.md": "c1108ec4666b5943bb24464fccff77d8df9a041de2b2d69ab418a99694561635",
+    "output\\validation\\TS-DB-MAGENTA-CONTRACT-IMPLEMENTATION-001\\MAGENTA-CONTRACT-IMPLEMENTATION-001.md": "3e7ef41f3ea3c16380c1c893a65aebaea81972f2e5e2e58d9dd6905a7171f71d",
+    "output\\validation\\TS-DB-MAGENTA-CONTRACT-IMPLEMENTATION-001\\engine-configuration.json": "37249915608e0233ee646ff064fd17b11a19aec81331556b373dbdaab5ad03e3",
+    "output\\validation\\TS-DB-MAGENTA-CONTRACT-IMPLEMENTATION-001\\environment.json": "b3920d798b45593597ad0239a5b039efe3bd4183d79687963b0f12576e5e3854",
+    "output\\validation\\TS-DB-MAGENTA-CONTRACT-IMPLEMENTATION-001\\engine-results.json": "e21a76a34e1332bbbfa0670c7b496e1e42d0f6d7ce73482e1023fe7b6226f9db",
+    "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\MAGENTA-FACTORIAL-PILOT-001.md": "2b2d4095b33a47d428f577979d668410eab7157da9429b1f062ff4a76fc4740e",
+    "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\viability.json": "86014561fc80a8405d421f31cd959bde2500e30661883e5325b4d2a8b998009a",
+    "output\\validation\\TS-DB-MAGENTA-FACTORIAL-PILOT-001\\reviews\\technical-review.json": "4171c7a62271c17257ad8487890e306abb6cf2b0b6dc466af289e73715583f9b"
+  },
+  "historical_options": {
+    "threshold": null,
+    "stroke_color": null,
+    "stroke_width": null,
+    "simplify_tolerance": 0.65,
+    "max_pixels": 16000000,
+    "shadows": false,
+    "shadow_color": "#333333",
+    "shadow_spacing": 6.0,
+    "shadow_strength": 0.65,
+    "shadow_light_angle": 225.0,
+    "shadow_light_elevation": 45.0,
+    "shadows_only": false,
+    "pupils": "trace",
+    "layer": "strokes",
+    "color_count": 32,
+    "color_background": "auto",
+    "color_format": "svg",
+    "color_fill_under_ink": false,
+    "color_smooth": false,
+    "shadow_format": "svg",
+    "ink_mode": "magenta",
+    "outer_stroke_width": null,
+    "suppress_dark_texture": false,
+    "preprocessing": "none",
+    "min_path_length": 0.0,
+    "stroke_order": "proximity"
+  },
+  "engine_source_comparison": [
+    {
+      "file": "svg_generator/color_regions.py",
+      "historical_sha256": "aac26d91884b07675460b2c00aa15e4b1064484977a67091b506f7ede32236d4",
+      "current_sha256": "aac26d91884b07675460b2c00aa15e4b1064484977a67091b506f7ede32236d4",
+      "equal": true
+    },
+    {
+      "file": "svg_generator/engine.py",
+      "historical_sha256": "468620777b9fb3d0742304d95f97488b3451b2cb6a0514bbe46cda4910fe04a5",
+      "current_sha256": "468620777b9fb3d0742304d95f97488b3451b2cb6a0514bbe46cda4910fe04a5",
+      "equal": true
+    },
+    {
+      "file": "svg_generator/flat_color.py",
+      "historical_sha256": "5ed1454da37427ba0f23b95b10213468a2285d54420ddef2c88e03577bd110c1",
+      "current_sha256": "5ed1454da37427ba0f23b95b10213468a2285d54420ddef2c88e03577bd110c1",
+      "equal": true
+    },
+    {
+      "file": "svg_generator/flat_color_reference.py",
+      "historical_sha256": "e9b4bfd5a0ced86205a3ef7ace7d1d372a2b425196db780ce10dcd5ac2662054",
+      "current_sha256": "e9b4bfd5a0ced86205a3ef7ace7d1d372a2b425196db780ce10dcd5ac2662054",
+      "equal": true
+    },
+    {
+      "file": "svg_generator/flat_color_regions.py",
+      "historical_sha256": "2c1d61847ff323ae473679cb1ca985097efe890e474249bb0f302b4b56769afb",
+      "current_sha256": "2c1d61847ff323ae473679cb1ca985097efe890e474249bb0f302b4b56769afb",
+      "equal": true
+    },
+    {
+      "file": "svg_generator/geometry.py",
+      "historical_sha256": "f104482552a9f40f929c87d79c631ca397e43b152096cd19572afcc11184ae0c",
+      "current_sha256": "f104482552a9f40f929c87d79c631ca397e43b152096cd19572afcc11184ae0c",
+      "equal": true
+    },
+    {
+      "file": "svg_generator/grouping.py",
+      "historical_sha256": "68c3ca148e8d44623642c817baa5fd2fd70dc6d9426bc1f90162027de78be997",
+      "current_sha256": "68c3ca148e8d44623642c817baa5fd2fd70dc6d9426bc1f90162027de78be997",
+      "equal": true
+    },
+    {
+      "file": "svg_generator/image.py",
+      "historical_sha256": "cfd2b1cfa428057dffbc9dd50402355abd2ad2f14bc6bfee7e97d65146763835",
+      "current_sha256": "cfd2b1cfa428057dffbc9dd50402355abd2ad2f14bc6bfee7e97d65146763835",
+      "equal": true
+    },
+    {
+      "file": "svg_generator/mask_color.py",
+      "historical_sha256": "01a5044b3788f198ccd85f6a6e146e679208fc4caa65865ecc12f9a6367c2dc1",
+      "current_sha256": "01a5044b3788f198ccd85f6a6e146e679208fc4caa65865ecc12f9a6367c2dc1",
+      "equal": true
+    },
+    {
+      "file": "svg_generator/mask_edits.py",
+      "historical_sha256": "40628135423c9cee0cc2f81b5de66623215f986e715543e96897095dc4707c27",
+      "current_sha256": "40628135423c9cee0cc2f81b5de66623215f986e715543e96897095dc4707c27",
+      "equal": true
+    },
+    {
+      "file": "svg_generator/models.py",
+      "historical_sha256": "b592824797d52728178cd78bb50c717bc6508343db7f1af7ad4297f7b169cf24",
+      "current_sha256": "b592824797d52728178cd78bb50c717bc6508343db7f1af7ad4297f7b169cf24",
+      "equal": true
+    },
+    {
+      "file": "svg_generator/ordering.py",
+      "historical_sha256": "05ac0824108fc0f7fcb38493dc0666ea0a8a29082468f90a418f051f82fe44dd",
+      "current_sha256": "05ac0824108fc0f7fcb38493dc0666ea0a8a29082468f90a418f051f82fe44dd",
+      "equal": true
+    },
+    {
+      "file": "svg_generator/outline.py",
+      "historical_sha256": "c0708052d9c9db0166fc7188d18582308f70722bbeb5f2bffbdb59b0b5976b2c",
+      "current_sha256": "c0708052d9c9db0166fc7188d18582308f70722bbeb5f2bffbdb59b0b5976b2c",
+      "equal": true
+    },
+    {
+      "file": "svg_generator/paint_reveal.py",
+      "historical_sha256": "f6c0b908648467556a763e1578cd51a4e8b39fdc3b2ea0f1f7d7131a4fe1d648",
+      "current_sha256": "f6c0b908648467556a763e1578cd51a4e8b39fdc3b2ea0f1f7d7131a4fe1d648",
+      "equal": true
+    },
+    {
+      "file": "svg_generator/preprocessing.py",
+      "historical_sha256": "6e085dcdca696980d77b6f908f139c5992f367cf4d66b9abf0a1a99b85cb438d",
+      "current_sha256": "6e085dcdca696980d77b6f908f139c5992f367cf4d66b9abf0a1a99b85cb438d",
+      "equal": true
+    },
+    {
+      "file": "svg_generator/pupils.py",
+      "historical_sha256": "cb506b26b4d3b245f4f1fd7b4c5809650b44165c0ce7a12c0c507427cb698e83",
+      "current_sha256": "cb506b26b4d3b245f4f1fd7b4c5809650b44165c0ce7a12c0c507427cb698e83",
+      "equal": true
+    },
+    {
+      "file": "svg_generator/shadows.py",
+      "historical_sha256": "af82f5e2769e60a73c20e5e75c070b14afb035b82537fc8241fe3d6de00de4db",
+      "current_sha256": "af82f5e2769e60a73c20e5e75c070b14afb035b82537fc8241fe3d6de00de4db",
+      "equal": true
+    },
+    {
+      "file": "svg_generator/svg.py",
+      "historical_sha256": "f500dd69824c68a2c9e16d649c57d7deda65070af49b1205357243406fe368d7",
+      "current_sha256": "f500dd69824c68a2c9e16d649c57d7deda65070af49b1205357243406fe368d7",
+      "equal": true
+    },
+    {
+      "file": "svg_generator/tracing.py",
+      "historical_sha256": "94f6ccf63e22beefb907fcffbcfe38e221261d4c7aaa91c38abe77f2540f7150",
+      "current_sha256": "94f6ccf63e22beefb907fcffbcfe38e221261d4c7aaa91c38abe77f2540f7150",
+      "equal": true
+    },
+    {
+      "file": "svg_generator/__init__.py",
+      "historical_sha256": "2901f6a0c085aea2385453cec31e108699b999cb19ce3cb7728a25c61c41a765",
+      "current_sha256": "2901f6a0c085aea2385453cec31e108699b999cb19ce3cb7728a25c61c41a765",
+      "equal": true
+    },
+    {
+      "file": "svg_generator/__main__.py",
+      "historical_sha256": "594a2210a7144a52c6f98504b8da6303aef89451f2f08a9044170654abcdacce",
+      "current_sha256": "594a2210a7144a52c6f98504b8da6303aef89451f2f08a9044170654abcdacce",
+      "equal": true
+    }
+  ],
+  "historical_environment": {
+    "python": "3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "packages": {
+      "Pillow": "13.0.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scikit-image": "0.26.0"
+    }
+  },
+  "historical_implementation_environment": {
+    "python": "3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 64 bit (AMD64)]",
+    "packages": {
+      "Pillow": "13.0.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scikit-image": "0.26.0"
+    },
+    "renderer": {
+      "result": {
+        "method": "SVG decoded to canvas; white opaque; scale 1; PNG RGB conversion of opaque alpha by local Pillow bridge",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "results": [
+          {
+            "target": "assets/positive/positive-basic-experimental-v2.png",
+            "dimensions": [
+              1024,
+              1024
+            ]
+          },
+          {
+            "target": "assets/diagnostic-human-only/common-rules-v2.png",
+            "dimensions": [
+              1024,
+              1536
+            ]
+          },
+          {
+            "target": "assets/diagnostic-human-only/basic-experimental-v2.png",
+            "dimensions": [
+              1024,
+              1536
+            ]
+          },
+          {
+            "target": "assets/diagnostic-human-only/advanced-v2.png",
+            "dimensions": [
+              1024,
+              1536
+            ]
+          }
+        ]
+      },
+      "browserVersion": "158.0.8127.89"
+    }
+  },
+  "new_execution_environment_verified_here": false,
+  "historical_animation_observed": false,
+  "historic_factorial_verdict": "INCONCLUSO"
+}

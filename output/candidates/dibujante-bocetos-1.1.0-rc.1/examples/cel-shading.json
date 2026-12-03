@@ -1,0 +1,316 @@
+{
+  "resolution": {
+    "styles": {
+      "mode": "ilustracion-color",
+      "variant": "advanced",
+      "illustration": {
+        "id": "anime",
+        "guidance": "Use intentional angular accents, stylized proportions and expression cues suited to the subject.",
+        "variant_guidance": "Add selected feature, seam or silhouette detail without importing a shading technique."
+      },
+      "coloring": {
+        "id": "cel-shading",
+        "guidance": "Use a base tone, shadow and highlight in main color families where readable, with hard edges and a coherent light direction. Do not outline tonal transitions in magenta; no gradients or textures."
+      }
+    },
+    "format_request": "1:1",
+    "humor_requested": false,
+    "artistic_direction": null,
+    "technical_contract": "cel-shading",
+    "eye_representation": "color-pupils",
+    "marks_enabled": false,
+    "marks": [],
+    "mark_authorization": null,
+    "operation": "original",
+    "required_obligations": [
+      "user",
+      "artistic-decisions",
+      "style",
+      "variant",
+      "format",
+      "ink",
+      "surfaces",
+      "eyes",
+      "line-integrity",
+      "background",
+      "restrictions",
+      "palette",
+      "chromatic-separation",
+      "coloring-treatment"
+    ],
+    "generation_authorized": false,
+    "note": "Resolution is not permission to generate. The agent must preserve actual user authorization separately."
+  },
+  "user_requirements": [
+    "Documentary original cel-shading fixture; no generation"
+  ],
+  "artistic_decisions": {
+    "acting": "One calm astronaut in an unhelmeted spacesuit, standing in three-quarter view with a reassuring open palm. Anime angular accents and readable stylized proportions.",
+    "variant": "Thick outer contours, medium suit panel boundaries and fine legible seam details.",
+    "eyes": "White sclera and distinct blue irises; each pupil has a closed magenta ring around a dark non-magenta center, no catchlights.",
+    "surfaces": "Teal suit with navy hard-edged shadows and pale cyan highlights, coherent light from upper left; no gradients or texture. Tone boundaries have no magenta outline unless they are actual structural seams. Keep fills distinct from magenta ink."
+  },
+  "clauses": [
+    {
+      "id": "acting",
+      "text": "One calm astronaut in an unhelmeted spacesuit, standing in three-quarter view with a reassuring open palm. Anime angular accents and readable stylized proportions.",
+      "source_ids": [
+        "user",
+        "artistic-decisions",
+        "style"
+      ]
+    },
+    {
+      "id": "variant",
+      "text": "Thick outer contours, medium suit panel boundaries and fine legible seam details.",
+      "source_ids": [
+        "variant"
+      ]
+    },
+    {
+      "id": "eyes",
+      "text": "White sclera and distinct blue irises; each pupil has a closed magenta ring around a dark non-magenta center, no catchlights.",
+      "source_ids": [
+        "eyes",
+        "eye-surface-separation"
+      ]
+    },
+    {
+      "id": "surfaces",
+      "text": "Teal suit with navy hard-edged shadows and pale cyan highlights, coherent light from upper left; no gradients or texture. Tone boundaries have no magenta outline unless they are actual structural seams. Keep fills distinct from magenta ink.",
+      "source_ids": [
+        "surfaces",
+        "palette",
+        "chromatic-separation",
+        "coloring-treatment"
+      ]
+    },
+    {
+      "id": "frame",
+      "text": "Centered full body, 1:1 canvas with generous margins protecting ears, paws or hands and feet.",
+      "source_ids": [
+        "user",
+        "format",
+        "protected-extremities"
+      ]
+    },
+    {
+      "id": "technical",
+      "text": "Opaque #FF00FF structural strokes on #FFFFFF empty background. Continuous lines, closed regional boundaries and clear separation; no accidental gaps, duplicate contours or merged patches. No scenery, props, floor line, cast shadow, symbols, text or watermark. Return only the illustration.",
+      "source_ids": [
+        "ink",
+        "line-integrity",
+        "background",
+        "restrictions",
+        "region-closures"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "id": "user",
+      "text": "One calm astronaut in an unhelmeted spacesuit, standing in three-quarter view with a reassuring open palm. Anime angular accents and readable stylized proportions. / Centered full body, 1:1 canvas with generous margins protecting ears, paws or hands and feet.",
+      "source_locator": "illustrative integration fixture: resolved brief + docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "acting",
+        "frame"
+      ],
+      "disposition": "represented",
+      "reason": "Documentary integration example; no image requested"
+    },
+    {
+      "id": "artistic-decisions",
+      "text": "One calm astronaut in an unhelmeted spacesuit, standing in three-quarter view with a reassuring open palm. Anime angular accents and readable stylized proportions.",
+      "source_locator": "illustrative integration fixture: resolved brief + docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "acting"
+      ],
+      "disposition": "represented",
+      "reason": "Documentary integration example; no image requested"
+    },
+    {
+      "id": "style",
+      "text": "One calm astronaut in an unhelmeted spacesuit, standing in three-quarter view with a reassuring open palm. Anime angular accents and readable stylized proportions.",
+      "source_locator": "illustrative integration fixture: resolved brief + docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "acting"
+      ],
+      "disposition": "represented",
+      "reason": "Documentary integration example; no image requested"
+    },
+    {
+      "id": "variant",
+      "text": "Thick outer contours, medium suit panel boundaries and fine legible seam details.",
+      "source_locator": "illustrative integration fixture: resolved brief + docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "variant"
+      ],
+      "disposition": "represented",
+      "reason": "Documentary integration example; no image requested"
+    },
+    {
+      "id": "format",
+      "text": "Centered full body, 1:1 canvas with generous margins protecting ears, paws or hands and feet.",
+      "source_locator": "illustrative integration fixture: resolved brief + docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "frame"
+      ],
+      "disposition": "represented",
+      "reason": "Documentary integration example; no image requested"
+    },
+    {
+      "id": "ink",
+      "text": "Opaque #FF00FF structural strokes on #FFFFFF empty background. Continuous lines, closed regional boundaries and clear separation; no accidental gaps, duplicate contours or merged patches. No scenery, props, floor line, cast shadow, symbols, text or watermark. Return only the illustration.",
+      "source_locator": "illustrative integration fixture: resolved brief + docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "technical"
+      ],
+      "disposition": "represented",
+      "reason": "Documentary integration example; no image requested"
+    },
+    {
+      "id": "surfaces",
+      "text": "Teal suit with navy hard-edged shadows and pale cyan highlights, coherent light from upper left; no gradients or texture. Tone boundaries have no magenta outline unless they are actual structural seams. Keep fills distinct from magenta ink.",
+      "source_locator": "illustrative integration fixture: resolved brief + docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "surfaces"
+      ],
+      "disposition": "represented",
+      "reason": "Documentary integration example; no image requested"
+    },
+    {
+      "id": "eyes",
+      "text": "White sclera and distinct blue irises; each pupil has a closed magenta ring around a dark non-magenta center, no catchlights.",
+      "source_locator": "illustrative integration fixture: resolved brief + docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "eyes"
+      ],
+      "disposition": "represented",
+      "reason": "Documentary integration example; no image requested"
+    },
+    {
+      "id": "line-integrity",
+      "text": "Opaque #FF00FF structural strokes on #FFFFFF empty background. Continuous lines, closed regional boundaries and clear separation; no accidental gaps, duplicate contours or merged patches. No scenery, props, floor line, cast shadow, symbols, text or watermark. Return only the illustration.",
+      "source_locator": "illustrative integration fixture: resolved brief + docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "technical"
+      ],
+      "disposition": "represented",
+      "reason": "Documentary integration example; no image requested"
+    },
+    {
+      "id": "background",
+      "text": "Opaque #FF00FF structural strokes on #FFFFFF empty background. Continuous lines, closed regional boundaries and clear separation; no accidental gaps, duplicate contours or merged patches. No scenery, props, floor line, cast shadow, symbols, text or watermark. Return only the illustration.",
+      "source_locator": "illustrative integration fixture: resolved brief + docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "technical"
+      ],
+      "disposition": "represented",
+      "reason": "Documentary integration example; no image requested"
+    },
+    {
+      "id": "restrictions",
+      "text": "Opaque #FF00FF structural strokes on #FFFFFF empty background. Continuous lines, closed regional boundaries and clear separation; no accidental gaps, duplicate contours or merged patches. No scenery, props, floor line, cast shadow, symbols, text or watermark. Return only the illustration.",
+      "source_locator": "illustrative integration fixture: resolved brief + docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "technical"
+      ],
+      "disposition": "represented",
+      "reason": "Documentary integration example; no image requested"
+    },
+    {
+      "id": "palette",
+      "text": "Teal suit with navy hard-edged shadows and pale cyan highlights, coherent light from upper left; no gradients or texture. Tone boundaries have no magenta outline unless they are actual structural seams. Keep fills distinct from magenta ink.",
+      "source_locator": "illustrative integration fixture: resolved brief + docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "surfaces"
+      ],
+      "disposition": "represented",
+      "reason": "Documentary integration example; no image requested"
+    },
+    {
+      "id": "chromatic-separation",
+      "text": "Teal suit with navy hard-edged shadows and pale cyan highlights, coherent light from upper left; no gradients or texture. Tone boundaries have no magenta outline unless they are actual structural seams. Keep fills distinct from magenta ink.",
+      "source_locator": "illustrative integration fixture: resolved brief + docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "surfaces"
+      ],
+      "disposition": "represented",
+      "reason": "Documentary integration example; no image requested"
+    },
+    {
+      "id": "coloring-treatment",
+      "text": "Teal suit with navy hard-edged shadows and pale cyan highlights, coherent light from upper left; no gradients or texture. Tone boundaries have no magenta outline unless they are actual structural seams. Keep fills distinct from magenta ink.",
+      "source_locator": "illustrative integration fixture: resolved brief + docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "surfaces"
+      ],
+      "disposition": "represented",
+      "reason": "Documentary integration example; no image requested"
+    },
+    {
+      "id": "eye-surface-separation",
+      "text": "Keep pupil and sclera distinct",
+      "source_locator": "docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "eyes"
+      ],
+      "disposition": "represented",
+      "reason": "Atomic check"
+    },
+    {
+      "id": "region-closures",
+      "text": "Close required colorable region boundaries",
+      "source_locator": "docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "technical"
+      ],
+      "disposition": "represented",
+      "reason": "Atomic check"
+    },
+    {
+      "id": "protected-extremities",
+      "text": "No loss of required extremities",
+      "source_locator": "docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "frame"
+      ],
+      "disposition": "represented",
+      "reason": "Atomic check"
+    }
+  ],
+  "payload": {
+    "prompt": "One calm astronaut in an unhelmeted spacesuit, standing in three-quarter view with a reassuring open palm. Anime angular accents and readable stylized proportions.\n\nThick outer contours, medium suit panel boundaries and fine legible seam details.\n\nWhite sclera and distinct blue irises; each pupil has a closed magenta ring around a dark non-magenta center, no catchlights.\n\nTeal suit with navy hard-edged shadows and pale cyan highlights, coherent light from upper left; no gradients or texture. Tone boundaries have no magenta outline unless they are actual structural seams. Keep fills distinct from magenta ink.\n\nCentered full body, 1:1 canvas with generous margins protecting ears, paws or hands and feet.\n\nOpaque #FF00FF structural strokes on #FFFFFF empty background. Continuous lines, closed regional boundaries and clear separation; no accidental gaps, duplicate contours or merged patches. No scenery, props, floor line, cast shadow, symbols, text or watermark. Return only the illustration.",
+    "transparent_background": false
+  },
+  "semantic_review": {
+    "status": "reviewed",
+    "notes": "Fixture reviewed against resolved mode: no alternate ocular branches, no global MARK, monochrome white surfaces or separated color as selected. Not a behavioral or generative test."
+  },
+  "unverified_capabilities": [
+    "underlying image model",
+    "exact RGB",
+    "native dimensions",
+    "extraction and animation",
+    "generative equivalence"
+  ],
+  "conflicts": [],
+  "authorization_scope": "DOCUMENTARY_ONLY; images prohibited"
+}

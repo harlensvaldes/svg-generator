@@ -1,0 +1,324 @@
+{
+  "id": "V21-03",
+  "status": "DOCUMENTARY_READY",
+  "execution_authorized": true,
+  "source_artistic_decisions": {
+    "id": "V21-03",
+    "variant": "basic",
+    "subject": "one tortoise with a recognizable domed shell, four sturdy short legs, a short tail and a flexible visible neck",
+    "request": "Tortuga humoristica basica de cuerpo entero; regiones oculares para coloreado independiente",
+    "humor": true,
+    "personality": "An impatient little taskmaster annoyed that his own rear end refuses to hurry.",
+    "intention": "Try to stride forward while turning back to scold his own trailing hind foot.",
+    "comic_premise": "An impatient tortoise is visibly held back by his own unhurried body.",
+    "pose": "Three-quarter view facing left, body held low under the domed shell. One front leg stretches decisively forward, the other supports the front of the body. The near hind foot remains planted well behind, with the far hind leg visible separately. The long neck curves back over the near shoulder so the head looks toward that trailing foot. Emphasize the disagreement between forward-reaching front leg and backward-looking head, keeping four legs, neck and shell coherent.",
+    "expression": "Irritated disbelief: one eyebrow lowered, the other arched, and a short compressed sideways closed-mouth line. Gaze directed backward toward the reluctant hind foot; no cheerful grin.",
+    "eye": "Both visible eyes have separately closed outer contours enclosing white sclera, distinct closed iris contours with white interiors, and distinct closed pupil contours with white interiors. These are REGION surfaces intended for independent future coloring, including the pupils; none is a solid dot. Make the eye structures large enough and separated enough to remain readable in a basic drawing. Pupil positions direct the gaze toward the trailing hind foot.",
+    "framing": "full body, three-quarter view, all required extremities visible, generous white margins on every side",
+    "detail": "Use only a few broad shell divisions. Preserve the required eye regions with clean generous white spaces. Do not add decorative scutes, speed lines, sweat, symbols or props.",
+    "recorded_at_utc": "2026-12-03 13:48:14 UTC",
+    "decision_origin": {
+      "subject_and_test_constraints": "Owner-approved V2.1 six-case matrix",
+      "open_artistic_decisions": "dibujante-bocetos autonomous pre-generation decisions",
+      "technical_contract": "Owner-authorized V2.1 experimental amendment; not C1 and not installed stable permission",
+      "format": "Owner-approved test 1:1, full body, one subject, blank white background",
+      "variant": "Owner-approved case matrix",
+      "pose_and_emotion": "dibujante-bocetos autonomous decision"
+    },
+    "contract_roles": {
+      "STROKE": [
+        "shell outline and sparse shell divisions",
+        "four leg and neck contours",
+        "eyelids and eye-region boundaries",
+        "eyebrows",
+        "closed-mouth line"
+      ],
+      "MARK": [],
+      "REGION": [
+        "sclera",
+        "iris",
+        "pupils",
+        "shell panels",
+        "head",
+        "neck",
+        "legs"
+      ]
+    },
+    "protected_extremities": "All required head, ears, hands or paws, feet and tail; no intentional crop",
+    "revisions_after_generation": "No generation has occurred; no retrospective selection or correction authorized"
+  },
+  "clauses": [
+    {
+      "id": "subject",
+      "text": "Create one clean vector-like basic Doodle illustration with spontaneous expressive simplicity, selective exaggeration and recognizable anatomy: one tortoise with a recognizable domed shell, four sturdy short legs, a short tail and a flexible visible neck.",
+      "source_ids": [
+        "request",
+        "subject"
+      ]
+    },
+    {
+      "id": "intent",
+      "text": "An impatient little taskmaster annoyed that his own rear end refuses to hurry. Try to stride forward while turning back to scold his own trailing hind foot.",
+      "source_ids": [
+        "personality",
+        "intention",
+        "comic_premise"
+      ]
+    },
+    {
+      "id": "acting",
+      "text": "Three-quarter view facing left, body held low under the domed shell. One front leg stretches decisively forward, the other supports the front of the body. The near hind foot remains planted well behind, with the far hind leg visible separately. The long neck curves back over the near shoulder so the head looks toward that trailing foot. Emphasize the disagreement between forward-reaching front leg and backward-looking head, keeping four legs, neck and shell coherent. Irritated disbelief: one eyebrow lowered, the other arched, and a short compressed sideways closed-mouth line. Gaze directed backward toward the reluctant hind foot; no cheerful grin.",
+      "source_ids": [
+        "request",
+        "comic_premise",
+        "pose",
+        "expression",
+        "eye"
+      ]
+    },
+    {
+      "id": "detail",
+      "text": "Use only a few broad shell divisions. Preserve the required eye regions with clean generous white spaces. Do not add decorative scutes, speed lines, sweat, symbols or props.",
+      "source_ids": [
+        "detail"
+      ]
+    },
+    {
+      "id": "eyes",
+      "text": "Both visible eyes have separately closed outer contours enclosing white sclera, distinct closed white iris regions and distinct closed white pupil regions. Make these independently colorable structures large and separated enough to read clearly.",
+      "source_ids": [
+        "request",
+        "eye",
+        "contract_roles",
+        "technical_contract"
+      ]
+    },
+    {
+      "id": "variant",
+      "text": "Simple recognizable shapes, essential internal detail and one uniform readable width for all structural lines.",
+      "source_ids": [
+        "detail",
+        "contract_roles",
+        "technical_contract"
+      ]
+    },
+    {
+      "id": "frame",
+      "text": "Square 1:1, centered full body, all extremities inside generous white margins; no cropping.",
+      "source_ids": [
+        "request",
+        "framing",
+        "protected_extremities",
+        "technical_contract"
+      ]
+    },
+    {
+      "id": "technical",
+      "text": "Use only opaque pure magenta #FF00FF lines on pure white #FFFFFF. All surfaces have closed outlines and white interiors. Keep smooth continuous lines and legible white separation; intentional eyebrows, folds and closed-mouth lines may remain open. No accidental gaps, duplicate contours, scribbles, merged patches, tiny illegible regions, extended fills, shading, hatching, gradients, textures or translucency. Empty background: no props, scenery, ground lines, shadows, symbols, motion marks, text or watermarks. Return only the illustration. No solid dots or filled features anywhere.",
+      "source_ids": [
+        "contract_roles",
+        "technical_contract"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "id": "request",
+      "source_locator": "evidence/intentions.json#V21-03/request",
+      "text": "Tortuga humoristica basica de cuerpo entero; regiones oculares para coloreado independiente",
+      "condition": true,
+      "clause_ids": [
+        "subject",
+        "acting",
+        "eyes",
+        "frame"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved frozen decision"
+    },
+    {
+      "id": "subject",
+      "source_locator": "evidence/intentions.json#V21-03/subject",
+      "text": "one tortoise with a recognizable domed shell, four sturdy short legs, a short tail and a flexible visible neck",
+      "condition": true,
+      "clause_ids": [
+        "subject"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved frozen decision"
+    },
+    {
+      "id": "personality",
+      "source_locator": "evidence/intentions.json#V21-03/personality",
+      "text": "An impatient little taskmaster annoyed that his own rear end refuses to hurry.",
+      "condition": true,
+      "clause_ids": [
+        "intent"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved frozen decision"
+    },
+    {
+      "id": "intention",
+      "source_locator": "evidence/intentions.json#V21-03/intention",
+      "text": "Try to stride forward while turning back to scold his own trailing hind foot.",
+      "condition": true,
+      "clause_ids": [
+        "intent"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved frozen decision"
+    },
+    {
+      "id": "comic_premise",
+      "source_locator": "evidence/intentions.json#V21-03/comic_premise",
+      "text": "An impatient tortoise is visibly held back by his own unhurried body.",
+      "condition": true,
+      "clause_ids": [
+        "intent",
+        "acting"
+      ],
+      "disposition": "represented",
+      "reason": "Comic premise expressed through acting and intent"
+    },
+    {
+      "id": "pose",
+      "source_locator": "evidence/intentions.json#V21-03/pose",
+      "text": "Three-quarter view facing left, body held low under the domed shell. One front leg stretches decisively forward, the other supports the front of the body. The near hind foot remains planted well behind, with the far hind leg visible separately. The long neck curves back over the near shoulder so the head looks toward that trailing foot. Emphasize the disagreement between forward-reaching front leg and backward-looking head, keeping four legs, neck and shell coherent.",
+      "condition": true,
+      "clause_ids": [
+        "acting"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved frozen decision"
+    },
+    {
+      "id": "expression",
+      "source_locator": "evidence/intentions.json#V21-03/expression",
+      "text": "Irritated disbelief: one eyebrow lowered, the other arched, and a short compressed sideways closed-mouth line. Gaze directed backward toward the reluctant hind foot; no cheerful grin.",
+      "condition": true,
+      "clause_ids": [
+        "acting"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved frozen decision"
+    },
+    {
+      "id": "eye",
+      "source_locator": "evidence/intentions.json#V21-03/eye",
+      "text": "Both visible eyes have separately closed outer contours enclosing white sclera, distinct closed iris contours with white interiors, and distinct closed pupil contours with white interiors. These are REGION surfaces intended for independent future coloring, including the pupils; none is a solid dot. Make the eye structures large enough and separated enough to remain readable in a basic drawing. Pupil positions direct the gaze toward the trailing hind foot.",
+      "condition": true,
+      "clause_ids": [
+        "eyes",
+        "acting"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved frozen decision"
+    },
+    {
+      "id": "framing",
+      "source_locator": "evidence/intentions.json#V21-03/framing",
+      "text": "full body, three-quarter view, all required extremities visible, generous white margins on every side",
+      "condition": true,
+      "clause_ids": [
+        "frame"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved frozen decision"
+    },
+    {
+      "id": "detail",
+      "source_locator": "evidence/intentions.json#V21-03/detail",
+      "text": "Use only a few broad shell divisions. Preserve the required eye regions with clean generous white spaces. Do not add decorative scutes, speed lines, sweat, symbols or props.",
+      "condition": true,
+      "clause_ids": [
+        "detail",
+        "variant"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved frozen decision"
+    },
+    {
+      "id": "protected_extremities",
+      "source_locator": "evidence/intentions.json#V21-03/protected_extremities",
+      "text": "All required head, ears, hands or paws, feet and tail; no intentional crop",
+      "condition": true,
+      "clause_ids": [
+        "frame"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved frozen decision"
+    },
+    {
+      "id": "contract_roles",
+      "source_locator": "evidence/intentions.json#V21-03/contract_roles",
+      "text": {
+        "STROKE": [
+          "shell outline and sparse shell divisions",
+          "four leg and neck contours",
+          "eyelids and eye-region boundaries",
+          "eyebrows",
+          "closed-mouth line"
+        ],
+        "MARK": [],
+        "REGION": [
+          "sclera",
+          "iris",
+          "pupils",
+          "shell panels",
+          "head",
+          "neck",
+          "legs"
+        ]
+      },
+      "condition": true,
+      "clause_ids": [
+        "eyes",
+        "technical",
+        "variant"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved frozen decision"
+    },
+    {
+      "id": "technical_contract",
+      "source_locator": "evidence/common-prompt-candidate.md + compact-marks-contract.md",
+      "condition": true,
+      "clause_ids": [
+        "technical",
+        "eyes",
+        "variant",
+        "frame"
+      ],
+      "disposition": "merged",
+      "reason": "Visible consequences retained; primitive definitions and agent checks external"
+    }
+  ],
+  "payload": {
+    "prompt": "Create one clean vector-like basic Doodle illustration with spontaneous expressive simplicity, selective exaggeration and recognizable anatomy: one tortoise with a recognizable domed shell, four sturdy short legs, a short tail and a flexible visible neck.\n\nAn impatient little taskmaster annoyed that his own rear end refuses to hurry. Try to stride forward while turning back to scold his own trailing hind foot.\n\nThree-quarter view facing left, body held low under the domed shell. One front leg stretches decisively forward, the other supports the front of the body. The near hind foot remains planted well behind, with the far hind leg visible separately. The long neck curves back over the near shoulder so the head looks toward that trailing foot. Emphasize the disagreement between forward-reaching front leg and backward-looking head, keeping four legs, neck and shell coherent. Irritated disbelief: one eyebrow lowered, the other arched, and a short compressed sideways closed-mouth line. Gaze directed backward toward the reluctant hind foot; no cheerful grin.\n\nUse only a few broad shell divisions. Preserve the required eye regions with clean generous white spaces. Do not add decorative scutes, speed lines, sweat, symbols or props.\n\nBoth visible eyes have separately closed outer contours enclosing white sclera, distinct closed white iris regions and distinct closed white pupil regions. Make these independently colorable structures large and separated enough to read clearly.\n\nSimple recognizable shapes, essential internal detail and one uniform readable width for all structural lines.\n\nSquare 1:1, centered full body, all extremities inside generous white margins; no cropping.\n\nUse only opaque pure magenta #FF00FF lines on pure white #FFFFFF. All surfaces have closed outlines and white interiors. Keep smooth continuous lines and legible white separation; intentional eyebrows, folds and closed-mouth lines may remain open. No accidental gaps, duplicate contours, scribbles, merged patches, tiny illegible regions, extended fills, shading, hatching, gradients, textures or translucency. Empty background: no props, scenery, ground lines, shadows, symbols, motion marks, text or watermarks. Return only the illustration. No solid dots or filled features anywhere.",
+    "transparent_background": false
+  },
+  "omitted_restrictions": [
+    {
+      "branch": "other variant and other eye modes",
+      "reason": "Inactive frozen choice"
+    },
+    {
+      "branch": "audit, role definitions, validation",
+      "reason": "agent_only; retained in evidence and records"
+    }
+  ],
+  "unverified_capabilities": [
+    "generative equivalence",
+    "exact RGB and dimensions",
+    "extraction/coloring/animation compatibility",
+    "underlying model"
+  ],
+  "comparison": {
+    "before_characters": 10023,
+    "after_characters": 2478,
+    "reduction_percent": 75.3,
+    "semantic_review": "Frozen acting retained; repeated gaze, framing and primitive definitions consolidated; documentary review only"
+  },
+  "authorization_scope": "TS-DB-PROMPT-COMPOSITION-PILOT-001: one generation, V2.1 marks experimental only"
+}

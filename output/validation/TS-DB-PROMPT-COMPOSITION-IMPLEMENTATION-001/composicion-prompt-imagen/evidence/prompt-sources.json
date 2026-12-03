@@ -1,0 +1,104 @@
+{
+  "consulted_date": "2026-12-03",
+  "sources": [
+    {
+      "id": "external_promptessor",
+      "kind": "external_recommendation",
+      "url": "https://promptessor.com/blog/gpt-image-2-5-prompting-guide",
+      "title": "How to Prompt GPT Image 2.5",
+      "publication_date_observed": "2026-09-09",
+      "access": "readable",
+      "evidence_paraphrase": "Article dated September 9, 2026; concerns GPT Image 2.5 and separates visual brief, preservation and API parameters."
+    },
+    {
+      "id": "official_prompting",
+      "kind": "official_documentation",
+      "url": "https://developers.openai.com/api/docs/guides/image-prompting",
+      "title": "Image prompting",
+      "access": "readable; 2.6 and earlier tabs/sections observed",
+      "evidence_paraphrase": "Page observed with 2.6, 2.5, 2 and retired 1 sections; current 2.6 section describes model-specific controls and practical prompting."
+    },
+    {
+      "id": "official_generation",
+      "kind": "official_documentation",
+      "url": "https://developers.openai.com/api/docs/guides/image-generation",
+      "title": "Image generation",
+      "access": "readable; 2.5 overview and specific 2.6 section coexist",
+      "evidence_paraphrase": "Overview still names 2.5; dedicated GPT-Image-2.6 section documents separate complexity and quality plus specific API capabilities."
+    },
+    {
+      "id": "official_catalog",
+      "kind": "official_documentation",
+      "url": "https://developers.openai.com/api/docs/models",
+      "title": "Model catalog",
+      "access": "readable",
+      "evidence_paraphrase": "Catalog lists GPT-Image-2.6 Flare/Sunburst and GPT-Image-2.5 Flare/Sunburst. Catalog presence is not account access evidence."
+    },
+    {
+      "id": "official_gpt_image_2_6_flare",
+      "kind": "official_documentation",
+      "url": "https://developers.openai.com/api/docs/models/gpt-image-2.6-flare",
+      "title": "gpt-image-2.6-flare",
+      "access": "readable",
+      "evidence_paraphrase": "Model card displays gpt-image-2.6-flare, Latest, and describes generation/editing for fast iteration."
+    },
+    {
+      "id": "official_gpt_image_2_6_sunburst",
+      "kind": "official_documentation",
+      "url": "https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst",
+      "title": "gpt-image-2.6-sunburst",
+      "access": "readable",
+      "evidence_paraphrase": "Model card displays gpt-image-2.6-sunburst, Latest, and describes detailed visual generation/editing."
+    },
+    {
+      "id": "official_gpt_image_2_5_flare",
+      "kind": "official_documentation",
+      "url": "https://developers.openai.com/api/docs/models/gpt-image-2.5-flare",
+      "title": "gpt-image-2.5-flare",
+      "access": "readable",
+      "evidence_paraphrase": "Model card describes everyday fast generation and lists quality settings through max."
+    },
+    {
+      "id": "official_gpt_image_2_5_sunburst",
+      "kind": "official_documentation",
+      "url": "https://developers.openai.com/api/docs/models/gpt-image-2.5-sunburst",
+      "title": "gpt-image-2.5-sunburst",
+      "access": "readable",
+      "evidence_paraphrase": "Model card describes precision-oriented editing and lists quality settings through max."
+    },
+    {
+      "id": "official_gpt_image_2",
+      "kind": "official_documentation",
+      "url": "https://developers.openai.com/api/docs/models/gpt-image-2",
+      "title": "gpt-image-2",
+      "access": "readable",
+      "evidence_paraphrase": "Model card displays Deprecated for GPT-Image-2 and its April 2026 snapshot."
+    }
+  ],
+  "local_capability_source": "image_gen__imagegen schema supplied in current session, not inferred from web",
+  "exposed_arguments": [
+    "prompt",
+    "transparent_background",
+    "referenced_image_paths",
+    "num_last_images_to_include"
+  ],
+  "not_exposed": [
+    "model",
+    "quality",
+    "complexity",
+    "size",
+    "n",
+    "seed",
+    "output_format",
+    "mask",
+    "markup"
+  ],
+  "internal_model": "UNKNOWN",
+  "proposed_skill_installed": false,
+  "images_generated": 0,
+  "changes_to_models_or_api": false,
+  "skills_read": [
+    "C:/Users/cvaldes/.codex/skills/.system/openai-docs/SKILL.md",
+    "C:/Users/cvaldes/.codex/skills/.system/skill-creator/SKILL.md"
+  ]
+}

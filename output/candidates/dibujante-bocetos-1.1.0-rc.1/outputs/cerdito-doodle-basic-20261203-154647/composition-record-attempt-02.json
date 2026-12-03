@@ -1,0 +1,1163 @@
+{
+  "id": "cerdito-doodle-basic-20261203-154647",
+  "status": "DOCUMENTARY_READY",
+  "recorded_at_utc": "2026-12-03T15:51:36.874821+00:00",
+  "execution_authorized": true,
+  "authorization_scope": {
+    "execution_authorized": true,
+    "source": "Parent instruction lifting the initial documentary pause, relaying Owner authorization",
+    "operation": "one original sketch",
+    "ordinary_corrections": "only if an observed blocking defect requires them; at most two additional attempts",
+    "campaign": false,
+    "restrictions": "Preserve every original; no palette normalization, silent retouching, package edits or animation"
+  },
+  "source": {
+    "path": "brief.json",
+    "sha256": "754dcdb45d74a5c494713ac056d39c695691bb5c0fd025c7348f532d0d95f25a"
+  },
+  "user_requirements": [
+    {
+      "id": "user",
+      "text": "Dibuja un cerdito Doodle humorístico en variante básica",
+      "source_locator": "Owner request relayed by /root",
+      "condition": true
+    }
+  ],
+  "artistic_decisions": {
+    "personality": "A pompous little piglet, immensely proud of his imagined balletic elegance.",
+    "intention": "Perform a ceremonious dancer bow while stubbornly retaining his dignity.",
+    "comic_premise": "His round belly prevents a graceful deep bow, so he offers an awkward shallow sideways bow with absurd seriousness.",
+    "acting": "Oppose a lofty chin and ceremonious chest gesture to a belly-led sideways lean and uneven bent knees.",
+    "pose": "Near-frontal three-quarter body, torso leaning shallowly to the viewer right; one foreleg bent over the upper chest, the other swept behind with its hoof still visible outside the silhouette; two short hind legs planted apart, one knee bending more deeply.",
+    "expression": "Comically self-important: raised chin, a single arched eyebrow and a small tight crooked closed-mouth pout.",
+    "style": "Doodle V2.1",
+    "variant": "basic",
+    "composition": "One centered full-body piglet, square 1:1, all ears, hooves and curled tail protected with generous white margins; 5% is an experimental margin objective, not an acceptance threshold.",
+    "feature_representation": {
+      "recognition": "Rotund pear-shaped body, large oval pig snout with two hollow nostrils, two floppy triangular ears, four short limbs ending in simple cloven hooves, a small curled tail.",
+      "eyes": "Two open outlined eyes, each containing separate white sclera, iris ring and hollow pupil; generous white gaps; both pupils look slightly upward toward the viewer.",
+      "mouth": "Single intentional open contour indicating a closed mouth; no open cavity, tongue or visible teeth.",
+      "surfaces": "Every enclosed interior white; nostrils and eye regions independently bounded; no solid marks.",
+      "palette": "Only magenta #FF00FF structural strokes, white #FFFFFF interiors and background."
+    },
+    "detail": "Essential contours and the acting only; one uniform readable stroke width; no outfit, props or external comedy symbols.",
+    "decision_origin": "Autonomous artistic choices before generation under the current Doodle brief"
+  },
+  "source_artistic_decisions": {
+    "personality": "A pompous little piglet, immensely proud of his imagined balletic elegance.",
+    "intention": "Perform a ceremonious dancer bow while stubbornly retaining his dignity.",
+    "comic_premise": "His round belly prevents a graceful deep bow, so he offers an awkward shallow sideways bow with absurd seriousness.",
+    "acting": "Oppose a lofty chin and ceremonious chest gesture to a belly-led sideways lean and uneven bent knees.",
+    "pose": "Near-frontal three-quarter body, torso leaning shallowly to the viewer right; one foreleg bent over the upper chest, the other swept behind with its hoof still visible outside the silhouette; two short hind legs planted apart, one knee bending more deeply.",
+    "expression": "Comically self-important: raised chin, a single arched eyebrow and a small tight crooked closed-mouth pout.",
+    "style": "Doodle V2.1",
+    "variant": "basic",
+    "composition": "One centered full-body piglet, square 1:1, all ears, hooves and curled tail protected with generous white margins; 5% is an experimental margin objective, not an acceptance threshold.",
+    "feature_representation": {
+      "recognition": "Rotund pear-shaped body, large oval pig snout with two hollow nostrils, two floppy triangular ears, four short limbs ending in simple cloven hooves, a small curled tail.",
+      "eyes": "Two open outlined eyes, each containing separate white sclera, iris ring and hollow pupil; generous white gaps; both pupils look slightly upward toward the viewer.",
+      "mouth": "Single intentional open contour indicating a closed mouth; no open cavity, tongue or visible teeth.",
+      "surfaces": "Every enclosed interior white; nostrils and eye regions independently bounded; no solid marks.",
+      "palette": "Only magenta #FF00FF structural strokes, white #FFFFFF interiors and background."
+    },
+    "detail": "Essential contours and the acting only; one uniform readable stroke width; no outfit, props or external comedy symbols.",
+    "decision_origin": "Autonomous artistic choices before generation under the current Doodle brief"
+  },
+  "resolution": {
+    "styles": {
+      "mode": "boceto",
+      "variant": "basic",
+      "illustration": {
+        "id": "doodle",
+        "guidance": "Use accepted Doodle V2.1 artistic direction: personality and intention before geometry; selective exaggeration, expressive simplicity and readable acting. Invent a specific comic premise only when humor is requested; preserve explicit constraints. No technical MARK permission follows from this style.",
+        "variant_guidance": "Use a compact silhouette and only the lines needed to read the subject."
+      },
+      "coloring": {
+        "id": "sin-color",
+        "guidance": "Leave all interiors and the background white. Apply no fills, textures or shadows."
+      }
+    },
+    "format_request": "1:1",
+    "humor_requested": true,
+    "artistic_direction": "docs/doodle-v2.1.md",
+    "technical_contract": "boceto-regions",
+    "eye_representation": "regions",
+    "marks_enabled": false,
+    "marks": [],
+    "mark_authorization": null,
+    "operation": "original",
+    "required_obligations": [
+      "user",
+      "artistic-decisions",
+      "style",
+      "variant",
+      "format",
+      "ink",
+      "surfaces",
+      "eyes",
+      "line-integrity",
+      "background",
+      "restrictions"
+    ],
+    "generation_authorized": false,
+    "note": "Resolution is not permission to generate. The agent must preserve actual user authorization separately."
+  },
+  "format_resolution": {
+    "contract_version": "2.0",
+    "resolver_version": "0.3.0",
+    "catalog_version": "2026.12.01-rc.2",
+    "request": {
+      "text": "1:1",
+      "explicit": {
+        "ratio": "1:1"
+      }
+    },
+    "resolution": {
+      "status": "resolved_custom",
+      "method": "explicit_ratio",
+      "preset_id": "custom",
+      "candidates": [],
+      "notes": [
+        "custom aspect ratio"
+      ],
+      "conflicts": []
+    },
+    "destination": {
+      "preset": "custom",
+      "name": "Custom format",
+      "platform": "generic",
+      "placement": "custom",
+      "content_type": "any",
+      "context": "any",
+      "verification_status": "internal",
+      "sources": []
+    },
+    "composition": {
+      "aspect_ratio": "1:1",
+      "ratio_terms": [
+        1,
+        1
+      ],
+      "orientation": "square",
+      "destination_aspect_ratio": "1:1",
+      "canvas_policy": {
+        "preserve_original": true,
+        "allow_canvas_padding": true,
+        "allow_crop": false,
+        "allow_distortion": false,
+        "allow_master_scaling": false
+      },
+      "layers": {
+        "canvas_bounds": {
+          "rect": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "binding": true,
+          "rule": "Physical limit of the canvas. The master raster is never cropped, scaled or deformed."
+        },
+        "compositional_margins": {
+          "outer_fraction": 0.05,
+          "separation_fraction": 0.03,
+          "binding": false,
+          "basis": "experimental objectives of formatos-y-composicion, not approval thresholds"
+        },
+        "official_safe_zones": {
+          "organic": [],
+          "organic_rect": null,
+          "binding": false,
+          "ads_reference_only": [],
+          "rule": "Published by the platform for organic posts; keep what must stay readable inside. Ad zones are reference only and are never applied to organic posts."
+        },
+        "internal_recommendations": {
+          "zones": [],
+          "rect": null,
+          "binding": false,
+          "rule": "TrazoStudio conservative reference, not a platform rule. Exceeding it is a warning."
+        },
+        "essential_regions": {
+          "regions": [],
+          "decided_by": "agent",
+          "rule": "The agent declares which elements need protection for this commission (e.g. face, text, key action). Anatomy, accessories or the whole ink envelope are not required to fit a zone."
+        },
+        "ink_envelope": null
+      }
+    },
+    "generator": {
+      "requested_dimensions": null,
+      "native_capabilities": "unknown",
+      "note": "Fill after confirming the generator; a prompt does not prove native support."
+    },
+    "generated": {
+      "dimensions": null,
+      "measured": false
+    },
+    "adapted_canvas": {
+      "status": "not_executed",
+      "tool": "scripts/canvas_adapter.py"
+    },
+    "export": {
+      "format": null,
+      "target": null,
+      "achievable_now": null,
+      "fps": {},
+      "duration_s": {}
+    },
+    "constraints": [],
+    "environment": {
+      "exporter_revision": "086453633ee22e446eb502bc59dcc395d0536303",
+      "exporter_capabilities_verified_on": "2026-12-01"
+    },
+    "compliance": {
+      "obligations": {
+        "status": "meets",
+        "checks": [],
+        "scope": "platform requirements and accepted limits, and technical file-format requirements"
+      },
+      "environment": {
+        "status": "unverified",
+        "checks": [
+          {
+            "id": "export_format",
+            "status": "unverified",
+            "detail": "no delivery format was requested or implied; state one (--format)"
+          }
+        ],
+        "scope": "what the current TrazoStudio revision can execute",
+        "exporter_revision": "086453633ee22e446eb502bc59dcc395d0536303"
+      },
+      "data_verification": {
+        "status": "internal",
+        "checks": [
+          {
+            "id": "catalog_verification",
+            "status": "internal",
+            "detail": "see the class of each field"
+          }
+        ],
+        "scope": "how the catalog data behind this contract was verified"
+      },
+      "composition_warnings": [],
+      "preferences": []
+    }
+  },
+  "technical_invariants": [
+    {
+      "id": "eyes",
+      "text": "Anatomically represented eyes with white separate sclera, iris and pupil regions",
+      "source_locator": "docs/modes.md#boceto-regions",
+      "condition": true,
+      "clause_ids": [
+        "c-eyes"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "uniform-width",
+      "text": "One uniform readable width for outer and inner structural strokes",
+      "source_locator": ".agents/skills/trazostudio-magenta/references/basic-variant.md",
+      "condition": true,
+      "clause_ids": [
+        "c-variant"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "line-integrity",
+      "text": "Smooth continuous opaque lines without accidental gaps, duplicates, scribbles or merged masses",
+      "source_locator": "docs/modes.md; common-prompt.md#line-quality",
+      "condition": true,
+      "clause_ids": [
+        "c-variant"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "closures",
+      "text": "Close the boundaries of enclosed regions",
+      "source_locator": ".agents/skills/trazostudio-magenta/references/common-prompt.md#hollow-shapes",
+      "condition": true,
+      "clause_ids": [
+        "c-eyes",
+        "c-variant"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "ink",
+      "text": "Request pure magenta #FF00FF structural line ink",
+      "source_locator": "docs/modes.md#boceto-regions",
+      "condition": true,
+      "clause_ids": [
+        "c-ink"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "surfaces",
+      "text": "All enclosed surfaces stay white",
+      "source_locator": "docs/modes.md#boceto-regions",
+      "condition": true,
+      "clause_ids": [
+        "c-ink"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "background",
+      "text": "Empty white background",
+      "source_locator": "docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "c-ink",
+        "c-background"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    }
+  ],
+  "conditions": {
+    "boceto-regions": true,
+    "mark": false,
+    "color": false,
+    "advanced": false
+  },
+  "generator_capabilities": {
+    "tool": "image_gen.imagegen",
+    "observed_parameters": [
+      "prompt",
+      "transparent_background",
+      "referenced_image_paths",
+      "num_last_images_to_include"
+    ],
+    "native_dimensions": "unknown",
+    "model": "not exposed"
+  },
+  "clauses": [
+    {
+      "id": "c-subject",
+      "text": "Create one original clean outline-only basic Doodle illustration of a little piglet for later TrazoStudio stroke extraction. Give him spontaneous expressive simplicity, a compact readable silhouette and selectively exaggerated round belly and large oval snout. Retain two floppy triangular ears, exactly four short limbs with simple cloven hooves, and a small curled tail.",
+      "source_ids": [
+        "user",
+        "subject-count",
+        "pig-features",
+        "style",
+        "purpose",
+        "artistic-decisions",
+        "limb-quantity",
+        "variant",
+        "essential-detail",
+        "anatomy"
+      ]
+    },
+    {
+      "id": "c-acting",
+      "text": "He is a pompous aspiring ballet dancer attempting an absurdly ceremonious bow: his round belly prevents a deep bow, so he offers an awkward shallow SIDEWAYS BOW to the viewer right. Give the head and upper torso a clear diagonal line of action while the round belly bulges in counterbalance; make this a visible bow rather than an upright standing stance. In a near-frontal three-quarter view, bend one foreleg across his upper chest and sweep the other behind his body, keeping its hoof visible beyond the silhouette. Plant his two short hind legs apart, one knee bent more deeply. Lift his chin with stubborn dignity; add one arched eyebrow and a small tight crooked closed-mouth pout. Make the awkward solemnity readable through the piglet himself.",
+      "source_ids": [
+        "user",
+        "style",
+        "artistic-decisions",
+        "humor",
+        "pose",
+        "expression",
+        "limb-quantity",
+        "mouth",
+        "no-symbols"
+      ]
+    },
+    {
+      "id": "c-eyes",
+      "text": "Draw TWO eyes, each as THREE completely separate nested CLOSED outlines: a large outer eye oval surrounding a white sclera, a medium iris circle fully inside that oval, and a smaller hollow pupil circle fully inside the iris. All three outlines must be visible and separated by generous white space. Keep the iris clear of the eyelid and the pupil clear of the iris boundary; make these features large enough. Position the pupils slightly upward toward the viewer. Keep the snout below the eyes so it does not conceal or replace any eye boundary. Draw exactly two closed oval nostrils with white centers in the snout.",
+      "source_ids": [
+        "artistic-decisions",
+        "eyes",
+        "eye-quantity",
+        "sclera",
+        "iris",
+        "pupil",
+        "gaze",
+        "eye-separation",
+        "nostrils",
+        "closures",
+        "separation"
+      ]
+    },
+    {
+      "id": "c-variant",
+      "text": "Use only essential contours and internal details, with one uniform clearly readable stroke width throughout. Keep recognizable anatomy, coherent joints and legible overlaps. Use smooth continuous opaque lines; close the boundaries of enclosed regions, while the eyebrow, closed-mouth line, hoof clefts and tail curl may remain intentional open strokes. Avoid accidental gaps, duplicate contours, scribbles, tiny illegible regions and merged ink patches.",
+      "source_ids": [
+        "user",
+        "artistic-decisions",
+        "variant",
+        "uniform-width",
+        "essential-detail",
+        "anatomy",
+        "line-integrity",
+        "closures",
+        "open-lines",
+        "separation",
+        "opacity"
+      ]
+    },
+    {
+      "id": "c-frame",
+      "text": "Square 1:1 composition, centered full body, generous white margins on every side, with at least roughly 5 percent of the canvas as a compositional margin objective. Keep the whole piglet, both ears, all four hooves, snout and curled tail inside the image without cropping.",
+      "source_ids": [
+        "artistic-decisions",
+        "limb-quantity",
+        "format",
+        "framing",
+        "extremities",
+        "margins"
+      ]
+    },
+    {
+      "id": "c-ink",
+      "text": "Every external and internal drawing stroke must be pure solid magenta #FF00FF (RGB 255,0,255). Use pure white #FFFFFF (RGB 255,255,255) for the background and every enclosed interior, including eye regions, snout, nostrils and hooves. Reserve magenta exclusively for lines: no filled surfaces or solid dots, disks or dark cavities. No black, gray or other drawing ink; no shading, cast shadows, hatching, gradients, texture or translucent marks.",
+      "source_ids": [
+        "artistic-decisions",
+        "pupil",
+        "nostrils",
+        "ink",
+        "magenta-only",
+        "surfaces",
+        "white-interiors",
+        "no-fills",
+        "opacity",
+        "no-shading",
+        "background"
+      ]
+    },
+    {
+      "id": "c-background",
+      "text": "Leave the white background empty. No clothing, props, extra characters, scenery, ground line, decorative symbols, motion marks, text, labels or watermarks. Return only the illustration.",
+      "source_ids": [
+        "artistic-decisions",
+        "background",
+        "restrictions",
+        "no-props",
+        "no-symbols",
+        "no-text",
+        "output"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "id": "user",
+      "text": "Dibuja un cerdito Doodle humorístico en variante básica",
+      "source_locator": "brief.json#/user_requirements/0",
+      "condition": true,
+      "clause_ids": [
+        "c-subject",
+        "c-acting",
+        "c-variant"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "subject-count",
+      "text": "One original piglet",
+      "source_locator": "brief.json#/artistic_decisions/composition",
+      "condition": true,
+      "clause_ids": [
+        "c-subject"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "pig-features",
+      "text": "Rotund pear-shaped body, large oval pig snout with two hollow nostrils, two floppy triangular ears, four short limbs ending in simple cloven hooves, a small curled tail.",
+      "source_locator": "brief.json#/artistic_decisions/feature_representation/recognition",
+      "condition": true,
+      "clause_ids": [
+        "c-subject"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "style",
+      "text": "Doodle V2.1 expressive simplicity, personality before geometry and selective exaggeration",
+      "source_locator": "docs/doodle-v2.1.md#artistic-identity",
+      "condition": true,
+      "clause_ids": [
+        "c-subject",
+        "c-acting"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "purpose",
+      "text": "Uncolored technical line illustration for later stroke extraction, without certifying that operation",
+      "source_locator": ".agents/skills/trazostudio-magenta/references/common-prompt.md#purpose",
+      "condition": true,
+      "clause_ids": [
+        "c-subject"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "artistic-decisions",
+      "text": {
+        "personality": "A pompous little piglet, immensely proud of his imagined balletic elegance.",
+        "intention": "Perform a ceremonious dancer bow while stubbornly retaining his dignity.",
+        "comic_premise": "His round belly prevents a graceful deep bow, so he offers an awkward shallow sideways bow with absurd seriousness.",
+        "acting": "Oppose a lofty chin and ceremonious chest gesture to a belly-led sideways lean and uneven bent knees.",
+        "pose": "Near-frontal three-quarter body, torso leaning shallowly to the viewer right; one foreleg bent over the upper chest, the other swept behind with its hoof still visible outside the silhouette; two short hind legs planted apart, one knee bending more deeply.",
+        "expression": "Comically self-important: raised chin, a single arched eyebrow and a small tight crooked closed-mouth pout.",
+        "style": "Doodle V2.1",
+        "variant": "basic",
+        "composition": "One centered full-body piglet, square 1:1, all ears, hooves and curled tail protected with generous white margins; 5% is an experimental margin objective, not an acceptance threshold.",
+        "feature_representation": {
+          "recognition": "Rotund pear-shaped body, large oval pig snout with two hollow nostrils, two floppy triangular ears, four short limbs ending in simple cloven hooves, a small curled tail.",
+          "eyes": "Two open outlined eyes, each containing separate white sclera, iris ring and hollow pupil; generous white gaps; both pupils look slightly upward toward the viewer.",
+          "mouth": "Single intentional open contour indicating a closed mouth; no open cavity, tongue or visible teeth.",
+          "surfaces": "Every enclosed interior white; nostrils and eye regions independently bounded; no solid marks.",
+          "palette": "Only magenta #FF00FF structural strokes, white #FFFFFF interiors and background."
+        },
+        "detail": "Essential contours and the acting only; one uniform readable stroke width; no outfit, props or external comedy symbols.",
+        "decision_origin": "Autonomous artistic choices before generation under the current Doodle brief"
+      },
+      "source_locator": "brief.json#/artistic_decisions",
+      "condition": true,
+      "clause_ids": [
+        "c-subject",
+        "c-acting",
+        "c-eyes",
+        "c-variant",
+        "c-frame",
+        "c-ink",
+        "c-background"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "humor",
+      "text": "His round belly prevents a graceful deep bow, so he offers an awkward shallow sideways bow with absurd seriousness.",
+      "source_locator": "brief.json#/artistic_decisions/comic_premise",
+      "condition": true,
+      "clause_ids": [
+        "c-acting"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "pose",
+      "text": "Near-frontal three-quarter body, torso leaning shallowly to the viewer right; one foreleg bent over the upper chest, the other swept behind with its hoof still visible outside the silhouette; two short hind legs planted apart, one knee bending more deeply.",
+      "source_locator": "brief.json#/artistic_decisions/pose",
+      "condition": true,
+      "clause_ids": [
+        "c-acting"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "expression",
+      "text": "Comically self-important: raised chin, a single arched eyebrow and a small tight crooked closed-mouth pout.",
+      "source_locator": "brief.json#/artistic_decisions/expression",
+      "condition": true,
+      "clause_ids": [
+        "c-acting"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "limb-quantity",
+      "text": "Exactly two forelegs and two hind legs, all four hooves readable",
+      "source_locator": "brief.json#/artistic_decisions/pose",
+      "condition": true,
+      "clause_ids": [
+        "c-subject",
+        "c-acting",
+        "c-frame"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "mouth",
+      "text": "Closed mouth; no cavity, tongue or visible teeth required",
+      "source_locator": "brief.json#/artistic_decisions/feature_representation/mouth",
+      "condition": true,
+      "clause_ids": [
+        "c-acting"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "eyes",
+      "text": "Anatomically represented eyes with white separate sclera, iris and pupil regions",
+      "source_locator": "docs/modes.md#boceto-regions",
+      "condition": true,
+      "clause_ids": [
+        "c-eyes"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "eye-quantity",
+      "text": "Two eyes represented",
+      "source_locator": "brief.json#/artistic_decisions/feature_representation/eyes",
+      "condition": true,
+      "clause_ids": [
+        "c-eyes"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "sclera",
+      "text": "White sclera bounded by an external eye contour",
+      "source_locator": "docs/modes.md#boceto-regions",
+      "condition": true,
+      "clause_ids": [
+        "c-eyes"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "iris",
+      "text": "Distinct white iris region outlined separately from pupil",
+      "source_locator": "docs/modes.md#boceto-regions",
+      "condition": true,
+      "clause_ids": [
+        "c-eyes"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "pupil",
+      "text": "Pupil outlined with clearly visible white interior; never solid",
+      "source_locator": "docs/modes.md#boceto-regions",
+      "condition": true,
+      "clause_ids": [
+        "c-eyes",
+        "c-ink"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "gaze",
+      "text": "Both eyes directed slightly upward toward the viewer",
+      "source_locator": "brief.json#/artistic_decisions/feature_representation/eyes",
+      "condition": true,
+      "clause_ids": [
+        "c-eyes"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "eye-separation",
+      "text": "White separation between eye, iris and pupil contours; enlarge instead of filling essential features",
+      "source_locator": ".agents/skills/trazostudio-magenta/references/common-prompt.md#hollow-shapes",
+      "condition": true,
+      "clause_ids": [
+        "c-eyes"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "nostrils",
+      "text": "Two closed hollow nostrils with white centers",
+      "source_locator": ".agents/skills/trazostudio-magenta/references/common-prompt.md#hollow-shapes",
+      "condition": true,
+      "clause_ids": [
+        "c-eyes",
+        "c-ink"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "variant",
+      "text": "Basic variant only",
+      "source_locator": "Owner request; resolution.json#/resolution/styles/variant",
+      "condition": true,
+      "clause_ids": [
+        "c-subject",
+        "c-variant"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "uniform-width",
+      "text": "One uniform readable width for outer and inner structural strokes",
+      "source_locator": ".agents/skills/trazostudio-magenta/references/basic-variant.md",
+      "condition": true,
+      "clause_ids": [
+        "c-variant"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "essential-detail",
+      "text": "Simple recognizable shapes, essential details; no tiny or dense complex anatomy",
+      "source_locator": ".agents/skills/trazostudio-magenta/references/basic-variant.md",
+      "condition": true,
+      "clause_ids": [
+        "c-subject",
+        "c-variant"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "anatomy",
+      "text": "Recognizable anatomy, coherent joints and readable overlaps",
+      "source_locator": "docs/doodle-v2.1.md#character-acting; docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "c-subject",
+        "c-variant"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "line-integrity",
+      "text": "Smooth continuous opaque lines without accidental gaps, duplicates, scribbles or merged masses",
+      "source_locator": "docs/modes.md; common-prompt.md#line-quality",
+      "condition": true,
+      "clause_ids": [
+        "c-variant"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "closures",
+      "text": "Close the boundaries of enclosed regions",
+      "source_locator": ".agents/skills/trazostudio-magenta/references/common-prompt.md#hollow-shapes",
+      "condition": true,
+      "clause_ids": [
+        "c-eyes",
+        "c-variant"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "open-lines",
+      "text": "Intentional eyebrow, mouth, cleft and tail strokes may stay open",
+      "source_locator": "brief.json#/artistic_decisions; graphic-planning.md#stroke",
+      "condition": true,
+      "clause_ids": [
+        "c-variant"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "separation",
+      "text": "Legible white space and separated contours",
+      "source_locator": "docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "c-eyes",
+        "c-variant"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "format",
+      "text": "1:1 default; no mandatory pixel dimensions",
+      "source_locator": "resolution.json#/format_resolution/composition",
+      "condition": true,
+      "clause_ids": [
+        "c-frame"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "framing",
+      "text": "Centered complete subject, no intentional crop",
+      "source_locator": "brief.json#/framing; formats-y-composicion.md#encuadre",
+      "condition": true,
+      "clause_ids": [
+        "c-frame"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "extremities",
+      "text": "Protect ears, four hooves, snout and curled tail",
+      "source_locator": "brief.json#/protected_extremities",
+      "condition": true,
+      "clause_ids": [
+        "c-frame"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "margins",
+      "text": "Generous white margins, 5 percent outer objective experimental rather than approval threshold",
+      "source_locator": ".agents/skills/formatos-boceto/references/formatos-y-composicion.md#margenes-experimentales",
+      "condition": true,
+      "clause_ids": [
+        "c-frame"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "ink",
+      "text": "Request pure magenta #FF00FF structural line ink",
+      "source_locator": "docs/modes.md#boceto-regions",
+      "condition": true,
+      "clause_ids": [
+        "c-ink"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "magenta-only",
+      "text": "All outer and internal contours use only magenta, not black or gray",
+      "source_locator": ".agents/skills/trazostudio-magenta/references/common-prompt.md#ink-and-background",
+      "condition": true,
+      "clause_ids": [
+        "c-ink"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "surfaces",
+      "text": "All enclosed surfaces stay white",
+      "source_locator": "docs/modes.md#boceto-regions",
+      "condition": true,
+      "clause_ids": [
+        "c-ink"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "white-interiors",
+      "text": "Request pure white #FFFFFF interiors and background",
+      "source_locator": "docs/modes.md#boceto-regions",
+      "condition": true,
+      "clause_ids": [
+        "c-ink"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "no-fills",
+      "text": "No filled surfaces, solid dots, disks or dark cavities",
+      "source_locator": "docs/modes.md#boceto-regions",
+      "condition": true,
+      "clause_ids": [
+        "c-ink"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "opacity",
+      "text": "Structural lines opaque, no translucent marks",
+      "source_locator": ".agents/skills/trazostudio-magenta/references/common-prompt.md#line-quality",
+      "condition": true,
+      "clause_ids": [
+        "c-variant",
+        "c-ink"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "no-shading",
+      "text": "No shading, cast shadows, hatching, gradients or textures",
+      "source_locator": "docs/modes.md#boceto-regions",
+      "condition": true,
+      "clause_ids": [
+        "c-ink"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "background",
+      "text": "Empty white background",
+      "source_locator": "docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "c-ink",
+        "c-background"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "restrictions",
+      "text": "No unsolicited accessories, decoration, text or scenery",
+      "source_locator": "docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "c-background"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "no-props",
+      "text": "No clothing, props, extra characters or ground line",
+      "source_locator": "brief.json#/artistic_decisions/detail; docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "c-background"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "no-symbols",
+      "text": "Humor expressed by acting; no decorative or motion marks",
+      "source_locator": "docs/doodle-v2.1.md#humorous-direction",
+      "condition": true,
+      "clause_ids": [
+        "c-acting",
+        "c-background"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "no-text",
+      "text": "No text, labels or watermarks",
+      "source_locator": ".agents/skills/trazostudio-magenta/references/common-prompt.md#composition",
+      "condition": true,
+      "clause_ids": [
+        "c-background"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "output",
+      "text": "Only illustration in the raster",
+      "source_locator": ".agents/skills/trazostudio-magenta/references/common-prompt.md#final-visual-check",
+      "condition": true,
+      "clause_ids": [
+        "c-background"
+      ],
+      "disposition": "represented",
+      "reason": "Visible consequence preserved in the listed clauses"
+    },
+    {
+      "id": "color-branch",
+      "text": "Color fill and dark pupil contracts",
+      "source_locator": "docs/modes.md#color-plano-and-cel-shading",
+      "condition": false,
+      "clause_ids": [],
+      "disposition": "inapplicable",
+      "reason": "Monochrome sin-color selected; color modes inactive"
+    },
+    {
+      "id": "mark-branch",
+      "text": "Experimental compact magenta marks",
+      "source_locator": "docs/modes.md#boceto-mark-v21",
+      "condition": false,
+      "clause_ids": [],
+      "disposition": "inapplicable",
+      "reason": "No current MARK authorization; Doodle does not enable marks"
+    },
+    {
+      "id": "advanced-branch",
+      "text": "Advanced line hierarchy and extra details",
+      "source_locator": ".agents/skills/trazostudio-magenta/references/advanced-variant.md",
+      "condition": false,
+      "clause_ids": [],
+      "disposition": "inapplicable",
+      "reason": "Basic variant explicitly requested"
+    },
+    {
+      "id": "open-mouth-branch",
+      "text": "Outline tongue and individual visible teeth",
+      "source_locator": ".agents/skills/trazostudio-magenta/references/common-prompt.md#hollow-shapes",
+      "condition": false,
+      "clause_ids": [],
+      "disposition": "inapplicable",
+      "reason": "Closed mouth selected; no tongue or teeth anatomically visible"
+    },
+    {
+      "id": "execution",
+      "text": "Only use the native image tool with prompt and transparent_background=false; preserve exact payload",
+      "source_locator": "native CORE and current task authorization",
+      "condition": true,
+      "clause_ids": [],
+      "disposition": "agent_only",
+      "reason": "Execution and audit duty retained outside the visual prompt"
+    },
+    {
+      "id": "preservation",
+      "text": "Preserve generated original byte for byte; no palette normalization, retouching or overwrite",
+      "source_locator": "native CORE and current task authorization",
+      "condition": true,
+      "clause_ids": [],
+      "disposition": "agent_only",
+      "reason": "Execution and audit duty retained outside the visual prompt"
+    },
+    {
+      "id": "validation",
+      "text": "Inspect global and critical regions, measure dimensions, RGB and margins, distinguish graphic and functional verdicts",
+      "source_locator": "native CORE and current task authorization",
+      "condition": true,
+      "clause_ids": [],
+      "disposition": "agent_only",
+      "reason": "Execution and audit duty retained outside the visual prompt"
+    },
+    {
+      "id": "functional-limit",
+      "text": "Without real engine mask and rendered SVG keep extraction and full S unverified; do not certify color or animation",
+      "source_locator": "native CORE and current task authorization",
+      "condition": true,
+      "clause_ids": [],
+      "disposition": "agent_only",
+      "reason": "Execution and audit duty retained outside the visual prompt"
+    },
+    {
+      "id": "package-boundary",
+      "text": "No edits to package, engine, organizer, stable configuration or parent checkout",
+      "source_locator": "native CORE and current task authorization",
+      "condition": true,
+      "clause_ids": [],
+      "disposition": "agent_only",
+      "reason": "Execution and audit duty retained outside the visual prompt"
+    }
+  ],
+  "prompt": "Create one original clean outline-only basic Doodle illustration of a little piglet for later TrazoStudio stroke extraction. Give him spontaneous expressive simplicity, a compact readable silhouette and selectively exaggerated round belly and large oval snout. Retain two floppy triangular ears, exactly four short limbs with simple cloven hooves, and a small curled tail.\n\nHe is a pompous aspiring ballet dancer attempting an absurdly ceremonious bow: his round belly prevents a deep bow, so he offers an awkward shallow SIDEWAYS BOW to the viewer right. Give the head and upper torso a clear diagonal line of action while the round belly bulges in counterbalance; make this a visible bow rather than an upright standing stance. In a near-frontal three-quarter view, bend one foreleg across his upper chest and sweep the other behind his body, keeping its hoof visible beyond the silhouette. Plant his two short hind legs apart, one knee bent more deeply. Lift his chin with stubborn dignity; add one arched eyebrow and a small tight crooked closed-mouth pout. Make the awkward solemnity readable through the piglet himself.\n\nDraw TWO eyes, each as THREE completely separate nested CLOSED outlines: a large outer eye oval surrounding a white sclera, a medium iris circle fully inside that oval, and a smaller hollow pupil circle fully inside the iris. All three outlines must be visible and separated by generous white space. Keep the iris clear of the eyelid and the pupil clear of the iris boundary; make these features large enough. Position the pupils slightly upward toward the viewer. Keep the snout below the eyes so it does not conceal or replace any eye boundary. Draw exactly two closed oval nostrils with white centers in the snout.\n\nUse only essential contours and internal details, with one uniform clearly readable stroke width throughout. Keep recognizable anatomy, coherent joints and legible overlaps. Use smooth continuous opaque lines; close the boundaries of enclosed regions, while the eyebrow, closed-mouth line, hoof clefts and tail curl may remain intentional open strokes. Avoid accidental gaps, duplicate contours, scribbles, tiny illegible regions and merged ink patches.\n\nSquare 1:1 composition, centered full body, generous white margins on every side, with at least roughly 5 percent of the canvas as a compositional margin objective. Keep the whole piglet, both ears, all four hooves, snout and curled tail inside the image without cropping.\n\nEvery external and internal drawing stroke must be pure solid magenta #FF00FF (RGB 255,0,255). Use pure white #FFFFFF (RGB 255,255,255) for the background and every enclosed interior, including eye regions, snout, nostrils and hooves. Reserve magenta exclusively for lines: no filled surfaces or solid dots, disks or dark cavities. No black, gray or other drawing ink; no shading, cast shadows, hatching, gradients, texture or translucent marks.\n\nLeave the white background empty. No clothing, props, extra characters, scenery, ground line, decorative symbols, motion marks, text, labels or watermarks. Return only the illustration.",
+  "payload": {
+    "prompt": "Create one original clean outline-only basic Doodle illustration of a little piglet for later TrazoStudio stroke extraction. Give him spontaneous expressive simplicity, a compact readable silhouette and selectively exaggerated round belly and large oval snout. Retain two floppy triangular ears, exactly four short limbs with simple cloven hooves, and a small curled tail.\n\nHe is a pompous aspiring ballet dancer attempting an absurdly ceremonious bow: his round belly prevents a deep bow, so he offers an awkward shallow SIDEWAYS BOW to the viewer right. Give the head and upper torso a clear diagonal line of action while the round belly bulges in counterbalance; make this a visible bow rather than an upright standing stance. In a near-frontal three-quarter view, bend one foreleg across his upper chest and sweep the other behind his body, keeping its hoof visible beyond the silhouette. Plant his two short hind legs apart, one knee bent more deeply. Lift his chin with stubborn dignity; add one arched eyebrow and a small tight crooked closed-mouth pout. Make the awkward solemnity readable through the piglet himself.\n\nDraw TWO eyes, each as THREE completely separate nested CLOSED outlines: a large outer eye oval surrounding a white sclera, a medium iris circle fully inside that oval, and a smaller hollow pupil circle fully inside the iris. All three outlines must be visible and separated by generous white space. Keep the iris clear of the eyelid and the pupil clear of the iris boundary; make these features large enough. Position the pupils slightly upward toward the viewer. Keep the snout below the eyes so it does not conceal or replace any eye boundary. Draw exactly two closed oval nostrils with white centers in the snout.\n\nUse only essential contours and internal details, with one uniform clearly readable stroke width throughout. Keep recognizable anatomy, coherent joints and legible overlaps. Use smooth continuous opaque lines; close the boundaries of enclosed regions, while the eyebrow, closed-mouth line, hoof clefts and tail curl may remain intentional open strokes. Avoid accidental gaps, duplicate contours, scribbles, tiny illegible regions and merged ink patches.\n\nSquare 1:1 composition, centered full body, generous white margins on every side, with at least roughly 5 percent of the canvas as a compositional margin objective. Keep the whole piglet, both ears, all four hooves, snout and curled tail inside the image without cropping.\n\nEvery external and internal drawing stroke must be pure solid magenta #FF00FF (RGB 255,0,255). Use pure white #FFFFFF (RGB 255,255,255) for the background and every enclosed interior, including eye regions, snout, nostrils and hooves. Reserve magenta exclusively for lines: no filled surfaces or solid dots, disks or dark cavities. No black, gray or other drawing ink; no shading, cast shadows, hatching, gradients, texture or translucent marks.\n\nLeave the white background empty. No clothing, props, extra characters, scenery, ground line, decorative symbols, motion marks, text, labels or watermarks. Return only the illustration.",
+    "transparent_background": false
+  },
+  "omitted_restrictions": [
+    {
+      "id": "color-branch",
+      "text": "Color fill and dark pupil contracts",
+      "source_locator": "docs/modes.md#color-plano-and-cel-shading",
+      "condition": false,
+      "clause_ids": [],
+      "disposition": "inapplicable",
+      "reason": "Monochrome sin-color selected; color modes inactive"
+    },
+    {
+      "id": "mark-branch",
+      "text": "Experimental compact magenta marks",
+      "source_locator": "docs/modes.md#boceto-mark-v21",
+      "condition": false,
+      "clause_ids": [],
+      "disposition": "inapplicable",
+      "reason": "No current MARK authorization; Doodle does not enable marks"
+    },
+    {
+      "id": "advanced-branch",
+      "text": "Advanced line hierarchy and extra details",
+      "source_locator": ".agents/skills/trazostudio-magenta/references/advanced-variant.md",
+      "condition": false,
+      "clause_ids": [],
+      "disposition": "inapplicable",
+      "reason": "Basic variant explicitly requested"
+    },
+    {
+      "id": "open-mouth-branch",
+      "text": "Outline tongue and individual visible teeth",
+      "source_locator": ".agents/skills/trazostudio-magenta/references/common-prompt.md#hollow-shapes",
+      "condition": false,
+      "clause_ids": [],
+      "disposition": "inapplicable",
+      "reason": "Closed mouth selected; no tongue or teeth anatomically visible"
+    },
+    {
+      "id": "execution",
+      "text": "Only use the native image tool with prompt and transparent_background=false; preserve exact payload",
+      "source_locator": "native CORE and current task authorization",
+      "condition": true,
+      "clause_ids": [],
+      "disposition": "agent_only",
+      "reason": "Execution and audit duty retained outside the visual prompt"
+    },
+    {
+      "id": "preservation",
+      "text": "Preserve generated original byte for byte; no palette normalization, retouching or overwrite",
+      "source_locator": "native CORE and current task authorization",
+      "condition": true,
+      "clause_ids": [],
+      "disposition": "agent_only",
+      "reason": "Execution and audit duty retained outside the visual prompt"
+    },
+    {
+      "id": "validation",
+      "text": "Inspect global and critical regions, measure dimensions, RGB and margins, distinguish graphic and functional verdicts",
+      "source_locator": "native CORE and current task authorization",
+      "condition": true,
+      "clause_ids": [],
+      "disposition": "agent_only",
+      "reason": "Execution and audit duty retained outside the visual prompt"
+    },
+    {
+      "id": "functional-limit",
+      "text": "Without real engine mask and rendered SVG keep extraction and full S unverified; do not certify color or animation",
+      "source_locator": "native CORE and current task authorization",
+      "condition": true,
+      "clause_ids": [],
+      "disposition": "agent_only",
+      "reason": "Execution and audit duty retained outside the visual prompt"
+    },
+    {
+      "id": "package-boundary",
+      "text": "No edits to package, engine, organizer, stable configuration or parent checkout",
+      "source_locator": "native CORE and current task authorization",
+      "condition": true,
+      "clause_ids": [],
+      "disposition": "agent_only",
+      "reason": "Execution and audit duty retained outside the visual prompt"
+    }
+  ],
+  "unverified_capabilities": [
+    "underlying model",
+    "native pixel dimensions",
+    "exact generated RGB",
+    "generative equivalence",
+    "TrazoStudio mask and SVG extraction",
+    "editable coloring",
+    "animation"
+  ],
+  "conflicts": [],
+  "semantic_review": {
+    "status": "reviewed",
+    "notes": "All prior quantities, pose, gaze, eye/snout regions, variant, palette and restrictions retained. Three nested eye boundaries spell out outer eye, iris and hollow pupil without adding anatomy. Existing sideways bow receives clearer visual emphasis; source brief unchanged."
+  },
+  "revision_note": "Attempt 02: targeted response to observed omitted eye boundaries and weak bow staging. Original brief, artistic decisions and obligations remain frozen; no reference image or raster edit."
+}

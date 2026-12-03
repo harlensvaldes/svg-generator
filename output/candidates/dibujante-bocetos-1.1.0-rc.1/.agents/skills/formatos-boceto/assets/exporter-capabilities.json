@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "exporter_revision": {
+    "repository": "harlensvaldes/trazoStudio",
+    "git_commit": "086453633ee22e446eb502bc59dcc395d0536303",
+    "git_blob_ids": {
+      "studio/static/animation-export.js": "01a269c0b5cc510f1afa9a110d63b3a16c25ebfa",
+      "studio/animation.py": "56e33ef355c266c54c4f10d8ecd9b79921dd552f",
+      "studio/static/index.html": "c4893be5c29a0fdaf32e5dcc381169b9b9f4162c",
+      "studio/app.py": "cbd1fb8239e8d6f1eade1cea51fec6c64ce07a8f"
+    },
+    "rule": "These capabilities are valid only for this revision. If `git hash-object` of any listed file differs, re-inspect the exporter before relying on this file."
+  },
+  "source": "Static inspection of studio/static/animation-export.js, studio/animation.py, studio/app.py and studio/static/index.html at repository commit 0864536, plus one real MP4 export on 2026-12-01",
+  "verified_on": "2026-12-01",
+  "note": "Describes what the TrazoStudio exporter does today. Anything not listed under formats is NOT implemented. future_targets are objectives, never capabilities.",
+  "formats": {
+    "mp4": {
+      "status": "implemented",
+      "engine": "Browser MediaRecorder over canvas.captureStream(30); needs a browser with MP4 recording (the UI disables the option otherwise); recorded in real time",
+      "max_side_px": 640,
+      "max_side_options_px": [320, 480, 640],
+      "duration_options_s": [6, 12, 20],
+      "fps": {"capture_request": 30, "guaranteed": false, "note": "30 fps is requested from captureStream; the delivered rate was not measured"},
+      "video_bitrate_bps": 4000000,
+      "even_dimensions": "width and height are floored to even numbers",
+      "content": "strokes on white only; no colour, no shadows; optional drawing hand",
+      "audio": false,
+      "evidence": "animation-export.js lines 8-18 and 152-156; index.html lines 136-139; observed: a 1026x1824 sketch exported as 360x640, 20.1 s, avc1 (2026-12-01)"
+    },
+    "gif": {
+      "status": "implemented",
+      "engine": "Browser-rendered PNG frames encoded by the local server (Pillow)",
+      "max_side_px": 640,
+      "max_side_options_px": [320, 480, 640],
+      "duration_options_s": [6, 12, 20],
+      "fps": {"fixed": 10, "server_accepts": [1, 20]},
+      "limits": {"max_frames": 200, "max_total_pixels": 82000000},
+      "even_dimensions": "same sizing routine as MP4",
+      "content": "strokes on white; ends in edited colour if colour groups were analysed",
+      "evidence": "animation-export.js lines 15-18 and 132; studio/animation.py lines 5-36; index.html lines 136-139"
+    },
+    "svg": {
+      "status": "implemented",
+      "resolution_policy": "vector",
+      "engine": "Server-side vector export of the stroke layer (resolution independent)",
+      "content": "stroke geometry with order, direction, width and canvas of the project",
+      "evidence": "docs and organizador-estudio references/exportacion.md; index.html download buttons"
+    },
+    "png": {
+      "status": "implemented",
+      "resolution_policy": "working_sketch_size",
+      "engine": "Colour and layer PNGs inside the ZIP exports and single-file downloads",
+      "content": "layers at the working-sketch size; this is not a publication-resolution image exporter",
+      "evidence": "index.html lines 116; studio/app.py export-edited and export-strokes routes"
+    }
+  },
+  "working_sketch": {
+    "max_upload_bytes": 12582912,
+    "evidence": "studio/app.py MAX_UPLOAD_BYTES = 12 * 1024 * 1024"
+  },
+  "future_targets": [
+    "MP4 at 1080 px or more on the long side (currently capped at 640)",
+    "Guaranteed 30 or 60 fps and a bitrate setting",
+    "Exporter that reads a preset or contract directly",
+    "Standalone high-resolution PNG/JPG publication images and thumbnails"
+  ],
+  "not_exportable_known": ["jpg", "jpeg", "webp", "webm", "mov", "pdf", "pptx", "bmp", "tiff"]
+}

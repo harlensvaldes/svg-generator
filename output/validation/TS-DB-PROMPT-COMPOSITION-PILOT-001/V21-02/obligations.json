@@ -1,0 +1,324 @@
+{
+  "id": "V21-02",
+  "status": "DOCUMENTARY_READY",
+  "execution_authorized": true,
+  "source_artistic_decisions": {
+    "id": "V21-02",
+    "variant": "basic",
+    "subject": "one very round hippopotamus with a broad recognizable muzzle, small rounded ears, four short limbs and a short tail; no clothing or props",
+    "request": "Hipopotamo humoristico basico de cuerpo entero; dot eyes intencionales",
+    "humor": true,
+    "personality": "An immensely self-important performer convinced that he is exquisitely delicate.",
+    "intention": "Hold a tiny precise ballet balance with absolute seriousness despite a very heavy round body.",
+    "comic_premise": "The mismatch between enormous rounded weight and an excessively dainty, solemn balance.",
+    "pose": "An upright three-quarter ballet balance on the toes of one small hind foot. The other short hind leg bends and lifts sideways with its toes pointed. One short foreleg curves delicately across the chest; the other extends gently sideways with its paw turned upward. The round belly shifts to counterbalance the lifted leg. Keep all four limbs and their attachment points coherent and readable, with a clear asymmetric silhouette.",
+    "expression": "Comically solemn concentration: chin lifted slightly, small pursed closed mouth, one gently raised eyebrow and one concentrated brow. No smile. Two small dot eyes look toward the lifted foot through their purposeful placement on the tilted face.",
+    "eye": "Two intentional compact solid magenta dot eyes represent the entire simplified eyes. Do not add outer eye contours, sclera shapes, iris rings or hollow pupil rings. The dots are distinct and separated from the eyebrows and muzzle.",
+    "framing": "full body, three-quarter view, all required extremities visible, generous white margins on every side",
+    "detail": "Use broad simple shapes and only the essential internal lines. The elegance comes from body weight, forepaw gestures and seriousness, not from costume, tutu, props, floor lines or expression symbols.",
+    "recorded_at_utc": "2026-12-03 13:48:14 UTC",
+    "decision_origin": {
+      "subject_and_test_constraints": "Owner-approved V2.1 six-case matrix",
+      "open_artistic_decisions": "dibujante-bocetos autonomous pre-generation decisions",
+      "technical_contract": "Owner-authorized V2.1 experimental amendment; not C1 and not installed stable permission",
+      "format": "Owner-approved test 1:1, full body, one subject, blank white background",
+      "variant": "Owner-approved case matrix",
+      "pose_and_emotion": "dibujante-bocetos autonomous decision"
+    },
+    "contract_roles": {
+      "STROKE": [
+        "body silhouette and limb contours",
+        "muzzle boundary",
+        "eyebrow lines",
+        "closed-mouth line",
+        "minimal toe divisions"
+      ],
+      "MARK": [
+        "two dot eyes",
+        "two small nostril dots"
+      ],
+      "REGION": [
+        "body",
+        "muzzle",
+        "ears",
+        "limb surfaces"
+      ]
+    },
+    "protected_extremities": "All required head, ears, hands or paws, feet and tail; no intentional crop",
+    "revisions_after_generation": "No generation has occurred; no retrospective selection or correction authorized"
+  },
+  "clauses": [
+    {
+      "id": "subject",
+      "text": "Create one clean vector-like basic Doodle illustration with spontaneous expressive simplicity, selective exaggeration and recognizable anatomy: one very round hippopotamus with a broad recognizable muzzle, small rounded ears, four short limbs and a short tail; no clothing or props.",
+      "source_ids": [
+        "request",
+        "subject"
+      ]
+    },
+    {
+      "id": "intent",
+      "text": "An immensely self-important performer convinced that he is exquisitely delicate. Hold a tiny precise ballet balance with absolute seriousness despite a very heavy round body.",
+      "source_ids": [
+        "personality",
+        "intention",
+        "comic_premise"
+      ]
+    },
+    {
+      "id": "acting",
+      "text": "An upright three-quarter ballet balance on the toes of one small hind foot. The other short hind leg bends and lifts sideways with its toes pointed. One short foreleg curves delicately across the chest; the other extends gently sideways with its paw turned upward. The round belly shifts to counterbalance the lifted leg. Keep all four limbs and their attachment points coherent and readable, with a clear asymmetric silhouette. Comically solemn concentration: chin lifted slightly, small pursed closed mouth, one gently raised eyebrow and one concentrated brow. No smile. Two small dot eyes look toward the lifted foot through their purposeful placement on the tilted face.",
+      "source_ids": [
+        "request",
+        "comic_premise",
+        "pose",
+        "expression",
+        "eye"
+      ]
+    },
+    {
+      "id": "detail",
+      "text": "Broad shapes with only essential internal lines; no clothing, costume or tutu.",
+      "source_ids": [
+        "detail"
+      ]
+    },
+    {
+      "id": "eyes",
+      "text": "Two intentional compact solid magenta dot eyes represent the entire simplified eyes. Do not add outer eye contours, sclera shapes, iris rings or hollow pupil rings. The dots are distinct and separated from the eyebrows and muzzle. Two small nostril dots are the only other solid features.",
+      "source_ids": [
+        "request",
+        "eye",
+        "contract_roles",
+        "technical_contract"
+      ]
+    },
+    {
+      "id": "variant",
+      "text": "Simple recognizable shapes, essential internal detail and one uniform readable width for all structural lines.",
+      "source_ids": [
+        "detail",
+        "contract_roles",
+        "technical_contract"
+      ]
+    },
+    {
+      "id": "frame",
+      "text": "Square 1:1, centered full body, all extremities inside generous white margins; no cropping.",
+      "source_ids": [
+        "request",
+        "framing",
+        "protected_extremities",
+        "technical_contract"
+      ]
+    },
+    {
+      "id": "technical",
+      "text": "Use only opaque pure magenta #FF00FF lines and the specified solid features on pure white #FFFFFF. All other surfaces have closed outlines and white interiors. Keep smooth continuous lines and legible white separation; intentional eyebrows, folds and closed-mouth lines may remain open. No accidental gaps, duplicate contours, scribbles, merged patches, tiny illegible regions, extended fills, shading, hatching, gradients, textures or translucency. Empty background: no props, scenery, ground lines, shadows, symbols, motion marks, text or watermarks. Return only the illustration.",
+      "source_ids": [
+        "contract_roles",
+        "technical_contract"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "id": "request",
+      "source_locator": "evidence/intentions.json#V21-02/request",
+      "text": "Hipopotamo humoristico basico de cuerpo entero; dot eyes intencionales",
+      "condition": true,
+      "clause_ids": [
+        "subject",
+        "acting",
+        "eyes",
+        "frame"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved frozen decision"
+    },
+    {
+      "id": "subject",
+      "source_locator": "evidence/intentions.json#V21-02/subject",
+      "text": "one very round hippopotamus with a broad recognizable muzzle, small rounded ears, four short limbs and a short tail; no clothing or props",
+      "condition": true,
+      "clause_ids": [
+        "subject"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved frozen decision"
+    },
+    {
+      "id": "personality",
+      "source_locator": "evidence/intentions.json#V21-02/personality",
+      "text": "An immensely self-important performer convinced that he is exquisitely delicate.",
+      "condition": true,
+      "clause_ids": [
+        "intent"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved frozen decision"
+    },
+    {
+      "id": "intention",
+      "source_locator": "evidence/intentions.json#V21-02/intention",
+      "text": "Hold a tiny precise ballet balance with absolute seriousness despite a very heavy round body.",
+      "condition": true,
+      "clause_ids": [
+        "intent"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved frozen decision"
+    },
+    {
+      "id": "comic_premise",
+      "source_locator": "evidence/intentions.json#V21-02/comic_premise",
+      "text": "The mismatch between enormous rounded weight and an excessively dainty, solemn balance.",
+      "condition": true,
+      "clause_ids": [
+        "intent",
+        "acting"
+      ],
+      "disposition": "represented",
+      "reason": "Comic premise expressed through acting and intent"
+    },
+    {
+      "id": "pose",
+      "source_locator": "evidence/intentions.json#V21-02/pose",
+      "text": "An upright three-quarter ballet balance on the toes of one small hind foot. The other short hind leg bends and lifts sideways with its toes pointed. One short foreleg curves delicately across the chest; the other extends gently sideways with its paw turned upward. The round belly shifts to counterbalance the lifted leg. Keep all four limbs and their attachment points coherent and readable, with a clear asymmetric silhouette.",
+      "condition": true,
+      "clause_ids": [
+        "acting"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved frozen decision"
+    },
+    {
+      "id": "expression",
+      "source_locator": "evidence/intentions.json#V21-02/expression",
+      "text": "Comically solemn concentration: chin lifted slightly, small pursed closed mouth, one gently raised eyebrow and one concentrated brow. No smile. Two small dot eyes look toward the lifted foot through their purposeful placement on the tilted face.",
+      "condition": true,
+      "clause_ids": [
+        "acting"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved frozen decision"
+    },
+    {
+      "id": "eye",
+      "source_locator": "evidence/intentions.json#V21-02/eye",
+      "text": "Two intentional compact solid magenta dot eyes represent the entire simplified eyes. Do not add outer eye contours, sclera shapes, iris rings or hollow pupil rings. The dots are distinct and separated from the eyebrows and muzzle.",
+      "condition": true,
+      "clause_ids": [
+        "eyes",
+        "acting"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved frozen decision"
+    },
+    {
+      "id": "framing",
+      "source_locator": "evidence/intentions.json#V21-02/framing",
+      "text": "full body, three-quarter view, all required extremities visible, generous white margins on every side",
+      "condition": true,
+      "clause_ids": [
+        "frame"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved frozen decision"
+    },
+    {
+      "id": "detail",
+      "source_locator": "evidence/intentions.json#V21-02/detail",
+      "text": "Use broad simple shapes and only the essential internal lines. The elegance comes from body weight, forepaw gestures and seriousness, not from costume, tutu, props, floor lines or expression symbols.",
+      "condition": true,
+      "clause_ids": [
+        "detail",
+        "variant"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved frozen decision"
+    },
+    {
+      "id": "protected_extremities",
+      "source_locator": "evidence/intentions.json#V21-02/protected_extremities",
+      "text": "All required head, ears, hands or paws, feet and tail; no intentional crop",
+      "condition": true,
+      "clause_ids": [
+        "frame"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved frozen decision"
+    },
+    {
+      "id": "contract_roles",
+      "source_locator": "evidence/intentions.json#V21-02/contract_roles",
+      "text": {
+        "STROKE": [
+          "body silhouette and limb contours",
+          "muzzle boundary",
+          "eyebrow lines",
+          "closed-mouth line",
+          "minimal toe divisions"
+        ],
+        "MARK": [
+          "two dot eyes",
+          "two small nostril dots"
+        ],
+        "REGION": [
+          "body",
+          "muzzle",
+          "ears",
+          "limb surfaces"
+        ]
+      },
+      "condition": true,
+      "clause_ids": [
+        "eyes",
+        "technical",
+        "variant"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved frozen decision"
+    },
+    {
+      "id": "technical_contract",
+      "source_locator": "evidence/common-prompt-candidate.md + compact-marks-contract.md",
+      "condition": true,
+      "clause_ids": [
+        "technical",
+        "eyes",
+        "variant",
+        "frame"
+      ],
+      "disposition": "merged",
+      "reason": "Visible consequences retained; primitive definitions and agent checks external"
+    }
+  ],
+  "payload": {
+    "prompt": "Create one clean vector-like basic Doodle illustration with spontaneous expressive simplicity, selective exaggeration and recognizable anatomy: one very round hippopotamus with a broad recognizable muzzle, small rounded ears, four short limbs and a short tail; no clothing or props.\n\nAn immensely self-important performer convinced that he is exquisitely delicate. Hold a tiny precise ballet balance with absolute seriousness despite a very heavy round body.\n\nAn upright three-quarter ballet balance on the toes of one small hind foot. The other short hind leg bends and lifts sideways with its toes pointed. One short foreleg curves delicately across the chest; the other extends gently sideways with its paw turned upward. The round belly shifts to counterbalance the lifted leg. Keep all four limbs and their attachment points coherent and readable, with a clear asymmetric silhouette. Comically solemn concentration: chin lifted slightly, small pursed closed mouth, one gently raised eyebrow and one concentrated brow. No smile. Two small dot eyes look toward the lifted foot through their purposeful placement on the tilted face.\n\nBroad shapes with only essential internal lines; no clothing, costume or tutu.\n\nTwo intentional compact solid magenta dot eyes represent the entire simplified eyes. Do not add outer eye contours, sclera shapes, iris rings or hollow pupil rings. The dots are distinct and separated from the eyebrows and muzzle. Two small nostril dots are the only other solid features.\n\nSimple recognizable shapes, essential internal detail and one uniform readable width for all structural lines.\n\nSquare 1:1, centered full body, all extremities inside generous white margins; no cropping.\n\nUse only opaque pure magenta #FF00FF lines and the specified solid features on pure white #FFFFFF. All other surfaces have closed outlines and white interiors. Keep smooth continuous lines and legible white separation; intentional eyebrows, folds and closed-mouth lines may remain open. No accidental gaps, duplicate contours, scribbles, merged patches, tiny illegible regions, extended fills, shading, hatching, gradients, textures or translucency. Empty background: no props, scenery, ground lines, shadows, symbols, motion marks, text or watermarks. Return only the illustration.",
+    "transparent_background": false
+  },
+  "omitted_restrictions": [
+    {
+      "branch": "other variant and other eye modes",
+      "reason": "Inactive frozen choice"
+    },
+    {
+      "branch": "audit, role definitions, validation",
+      "reason": "agent_only; retained in evidence and records"
+    }
+  ],
+  "unverified_capabilities": [
+    "generative equivalence",
+    "exact RGB and dimensions",
+    "extraction/coloring/animation compatibility",
+    "underlying model"
+  ],
+  "comparison": {
+    "before_characters": 9866,
+    "after_characters": 2459,
+    "reduction_percent": 75.1,
+    "semantic_review": "Frozen acting retained; repeated gaze, framing and primitive definitions consolidated; documentary review only"
+  },
+  "authorization_scope": "TS-DB-PROMPT-COMPOSITION-PILOT-001: one generation, V2.1 marks experimental only"
+}

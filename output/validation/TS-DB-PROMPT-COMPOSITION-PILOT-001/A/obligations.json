@@ -1,0 +1,264 @@
+{
+  "id": "A",
+  "case_name": "octopus-basic",
+  "status": "DOCUMENTARY_READY",
+  "recorded_at_utc": "2026-12-03T14:56:20.597038+00:00",
+  "generation_status": "NOT_STARTED",
+  "artistic_decisions": {
+    "personality": "A painfully shy octopus whose arms are much more sociable than he is.",
+    "intention": "Hide from attention while six disobedient arms enthusiastically greet the viewer.",
+    "comic_premise": "The face tries to disappear while most of the body insists on saying hello.",
+    "pose": "Nearly frontal, rounded mantle tilted down. Exactly eight arms: two curl upward with tips covering the lower cheeks, stopping below the eyes; the other six fan outward, three on each side, at varied heights with upturned waving tips. Each arm has a readable continuous connection to the underside of the mantle and a separate visible tip.",
+    "expression": "Bashful, uneasy side glance toward one raised arm; inward-sloping brows and a tiny compressed closed mouth visible between the two cheek-covering arms. No broad smile.",
+    "subject": "One recognizable octopus with a soft rounded mantle and eight tapering arms.",
+    "feature_representation": "Two closed eye contours with white sclera and separate compact solid pupils; no iris rings. A few large closed white sucker ovals only on the outward arms, no dense rows.",
+    "style": "Doodle with expressive simple curves, clear asymmetric gestures and playful visual shorthand.",
+    "composition": "Full body centered in square 1:1, all eight tips inside generous white margins.",
+    "variant": "basic",
+    "graphic_plan": "Prioritize counting and separating eight arms; no knots, crossing tentacles or extra limbs. One uniform structural line width and minimal sucker detail."
+  },
+  "decision_origin": "dibujante-bocetos autonomous pre-generation decisions; no personality, premise, pose or expression supplied by parent",
+  "authorization_scope": "TS-DB-PROMPT-COMPOSITION-PILOT-001; one generation, no correction; V2.1 marks authorized only for this campaign",
+  "contract_roles": {
+    "MARK": [
+      "two compact pupil dots"
+    ],
+    "REGION": [
+      "sclera",
+      "body surfaces",
+      "sucker interiors"
+    ],
+    "STROKE": [
+      "silhouette",
+      "regional boundaries",
+      "expression lines"
+    ]
+  },
+  "clauses": [
+    {
+      "id": "subject",
+      "text": "Create one clean vector-like humorous basic Doodle illustration. One recognizable octopus with a soft rounded mantle and eight tapering arms. Doodle with expressive simple curves, clear asymmetric gestures and playful visual shorthand.",
+      "source_ids": [
+        "user",
+        "subject",
+        "style"
+      ]
+    },
+    {
+      "id": "intent",
+      "text": "A painfully shy octopus whose arms are much more sociable than he is. Hide from attention while six disobedient arms enthusiastically greet the viewer.",
+      "source_ids": [
+        "personality",
+        "intention",
+        "comic_premise"
+      ]
+    },
+    {
+      "id": "acting",
+      "text": "Nearly frontal, rounded mantle tilted down. Exactly eight arms: two curl upward with tips covering the lower cheeks, stopping below the eyes; the other six fan outward, three on each side, at varied heights with upturned waving tips. Each arm has a readable continuous connection to the underside of the mantle and a separate visible tip. Bashful, uneasy side glance toward one raised arm; inward-sloping brows and a tiny compressed closed mouth visible between the two cheek-covering arms. No broad smile.",
+      "source_ids": [
+        "pose",
+        "expression",
+        "comic_premise"
+      ]
+    },
+    {
+      "id": "eyes",
+      "text": "Two closed eye contours with white sclera and separate compact solid pupils; no iris rings. A few large closed white sucker ovals only on the outward arms, no dense rows.",
+      "source_ids": [
+        "feature_representation"
+      ]
+    },
+    {
+      "id": "variant",
+      "text": "Prioritize counting and separating eight arms; no knots, crossing tentacles or extra limbs. One uniform structural line width and minimal sucker detail.",
+      "source_ids": [
+        "variant",
+        "graphic_plan"
+      ]
+    },
+    {
+      "id": "frame",
+      "text": "Full body centered in square 1:1, all eight tips inside generous white margins.",
+      "source_ids": [
+        "composition"
+      ]
+    },
+    {
+      "id": "technical",
+      "text": "Use opaque pure magenta #FF00FF for every line and the two pupil dots; pure white #FFFFFF for background and all enclosed surfaces. Close regional boundaries, keeping clean white separation between details. Smooth continuous strokes; intentional expression lines may remain open. No other solid features, extended fills, black, gray, shading, hatching, gradients, textures, accidental gaps, duplicate contours or merged patches. Empty background: no props, scenery, ground lines, shadows, text, watermarks, motion marks or decorative symbols. Return only the illustration.",
+      "source_ids": [
+        "technical"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "id": "user",
+      "source_locator": "user campaign mandate",
+      "text": "Un pulpo Doodle humor?stico, variante b?sica.",
+      "condition": true,
+      "clause_ids": [
+        "subject"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved before generation; visual clause preserves this decision."
+    },
+    {
+      "id": "personality",
+      "source_locator": "artistic_decisions/personality",
+      "text": "A painfully shy octopus whose arms are much more sociable than he is.",
+      "condition": true,
+      "clause_ids": [
+        "intent"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved before generation; visual clause preserves this decision."
+    },
+    {
+      "id": "intention",
+      "source_locator": "artistic_decisions/intention",
+      "text": "Hide from attention while six disobedient arms enthusiastically greet the viewer.",
+      "condition": true,
+      "clause_ids": [
+        "intent"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved before generation; visual clause preserves this decision."
+    },
+    {
+      "id": "comic_premise",
+      "source_locator": "artistic_decisions/comic_premise",
+      "text": "The face tries to disappear while most of the body insists on saying hello.",
+      "condition": true,
+      "clause_ids": [
+        "intent",
+        "acting"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved before generation; visual clause preserves this decision."
+    },
+    {
+      "id": "pose",
+      "source_locator": "artistic_decisions/pose",
+      "text": "Nearly frontal, rounded mantle tilted down. Exactly eight arms: two curl upward with tips covering the lower cheeks, stopping below the eyes; the other six fan outward, three on each side, at varied heights with upturned waving tips. Each arm has a readable continuous connection to the underside of the mantle and a separate visible tip.",
+      "condition": true,
+      "clause_ids": [
+        "acting"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved before generation; visual clause preserves this decision."
+    },
+    {
+      "id": "expression",
+      "source_locator": "artistic_decisions/expression",
+      "text": "Bashful, uneasy side glance toward one raised arm; inward-sloping brows and a tiny compressed closed mouth visible between the two cheek-covering arms. No broad smile.",
+      "condition": true,
+      "clause_ids": [
+        "acting"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved before generation; visual clause preserves this decision."
+    },
+    {
+      "id": "subject",
+      "source_locator": "artistic_decisions/subject",
+      "text": "One recognizable octopus with a soft rounded mantle and eight tapering arms.",
+      "condition": true,
+      "clause_ids": [
+        "subject"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved before generation; visual clause preserves this decision."
+    },
+    {
+      "id": "feature_representation",
+      "source_locator": "artistic_decisions/feature_representation",
+      "text": "Two closed eye contours with white sclera and separate compact solid pupils; no iris rings. A few large closed white sucker ovals only on the outward arms, no dense rows.",
+      "condition": true,
+      "clause_ids": [
+        "eyes"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved before generation; visual clause preserves this decision."
+    },
+    {
+      "id": "style",
+      "source_locator": "artistic_decisions/style",
+      "text": "Doodle with expressive simple curves, clear asymmetric gestures and playful visual shorthand.",
+      "condition": true,
+      "clause_ids": [
+        "subject"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved before generation; visual clause preserves this decision."
+    },
+    {
+      "id": "composition",
+      "source_locator": "artistic_decisions/composition",
+      "text": "Full body centered in square 1:1, all eight tips inside generous white margins.",
+      "condition": true,
+      "clause_ids": [
+        "frame"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved before generation; visual clause preserves this decision."
+    },
+    {
+      "id": "variant",
+      "source_locator": "artistic_decisions/variant",
+      "text": "basic",
+      "condition": true,
+      "clause_ids": [
+        "variant"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved before generation; visual clause preserves this decision."
+    },
+    {
+      "id": "graphic_plan",
+      "source_locator": "artistic_decisions/graphic_plan",
+      "text": "Prioritize counting and separating eight arms; no knots, crossing tentacles or extra limbs. One uniform structural line width and minimal sucker detail.",
+      "condition": true,
+      "clause_ids": [
+        "variant"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved before generation; visual clause preserves this decision."
+    },
+    {
+      "id": "technical",
+      "source_locator": "user campaign mandate",
+      "text": "V2.1 campaign only: magenta, white regions, separate pupil marks, no extended fill, empty background and closures.",
+      "condition": true,
+      "clause_ids": [
+        "technical"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved before generation; visual clause preserves this decision."
+    }
+  ],
+  "prompt": "Create one clean vector-like humorous basic Doodle illustration. One recognizable octopus with a soft rounded mantle and eight tapering arms. Doodle with expressive simple curves, clear asymmetric gestures and playful visual shorthand.\n\nA painfully shy octopus whose arms are much more sociable than he is. Hide from attention while six disobedient arms enthusiastically greet the viewer.\n\nNearly frontal, rounded mantle tilted down. Exactly eight arms: two curl upward with tips covering the lower cheeks, stopping below the eyes; the other six fan outward, three on each side, at varied heights with upturned waving tips. Each arm has a readable continuous connection to the underside of the mantle and a separate visible tip. Bashful, uneasy side glance toward one raised arm; inward-sloping brows and a tiny compressed closed mouth visible between the two cheek-covering arms. No broad smile.\n\nTwo closed eye contours with white sclera and separate compact solid pupils; no iris rings. A few large closed white sucker ovals only on the outward arms, no dense rows.\n\nPrioritize counting and separating eight arms; no knots, crossing tentacles or extra limbs. One uniform structural line width and minimal sucker detail.\n\nFull body centered in square 1:1, all eight tips inside generous white margins.\n\nUse opaque pure magenta #FF00FF for every line and the two pupil dots; pure white #FFFFFF for background and all enclosed surfaces. Close regional boundaries, keeping clean white separation between details. Smooth continuous strokes; intentional expression lines may remain open. No other solid features, extended fills, black, gray, shading, hatching, gradients, textures, accidental gaps, duplicate contours or merged patches. Empty background: no props, scenery, ground lines, shadows, text, watermarks, motion marks or decorative symbols. Return only the illustration.",
+  "payload": {
+    "prompt": "Create one clean vector-like humorous basic Doodle illustration. One recognizable octopus with a soft rounded mantle and eight tapering arms. Doodle with expressive simple curves, clear asymmetric gestures and playful visual shorthand.\n\nA painfully shy octopus whose arms are much more sociable than he is. Hide from attention while six disobedient arms enthusiastically greet the viewer.\n\nNearly frontal, rounded mantle tilted down. Exactly eight arms: two curl upward with tips covering the lower cheeks, stopping below the eyes; the other six fan outward, three on each side, at varied heights with upturned waving tips. Each arm has a readable continuous connection to the underside of the mantle and a separate visible tip. Bashful, uneasy side glance toward one raised arm; inward-sloping brows and a tiny compressed closed mouth visible between the two cheek-covering arms. No broad smile.\n\nTwo closed eye contours with white sclera and separate compact solid pupils; no iris rings. A few large closed white sucker ovals only on the outward arms, no dense rows.\n\nPrioritize counting and separating eight arms; no knots, crossing tentacles or extra limbs. One uniform structural line width and minimal sucker detail.\n\nFull body centered in square 1:1, all eight tips inside generous white margins.\n\nUse opaque pure magenta #FF00FF for every line and the two pupil dots; pure white #FFFFFF for background and all enclosed surfaces. Close regional boundaries, keeping clean white separation between details. Smooth continuous strokes; intentional expression lines may remain open. No other solid features, extended fills, black, gray, shading, hatching, gradients, textures, accidental gaps, duplicate contours or merged patches. Empty background: no props, scenery, ground lines, shadows, text, watermarks, motion marks or decorative symbols. Return only the illustration.",
+    "transparent_background": false
+  },
+  "omitted_restrictions": [
+    {
+      "branch": "dot eyes, regional pupils, other variant",
+      "reason": "Inapplicable: selected anatomical eyes with compact pupils and one variant."
+    },
+    {
+      "branch": "audit/traceability/classification",
+      "reason": "Agent-only obligations retained in this record, never in generator prompt."
+    }
+  ],
+  "unverified_capabilities": [
+    "Underlying model",
+    "exact RGB fidelity",
+    "native aspect-ratio control",
+    "extraction, coloring and animation"
+  ],
+  "conflicts": [],
+  "dedup_review": "Subject states anatomy once; acting describes its use. Ocular clause alone defines eye representation. Technical block permits exactly two pupil dots without repeating eye anatomy. Variant width rules occur once."
+}

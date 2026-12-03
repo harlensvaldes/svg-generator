@@ -1,0 +1,134 @@
+{
+  "scope": "documentary_prompt_analysis_only",
+  "character_definition": "Python len on decoded prompt string; spaces and LF included; not tokens or bytes",
+  "paragraph_definition": "split on blank lines, strip exterior whitespace",
+  "cases": [
+    {
+      "id": "V21-01",
+      "characters": 9782,
+      "paragraph_blocks": 44,
+      "duplicate_exact_paragraph_occurrences": 0,
+      "sections_characters": {
+        "common": 4903,
+        "variant": 530,
+        "precedence": 660,
+        "artistic_general": 2943,
+        "acting_brief": 524,
+        "feature_roles": 222
+      },
+      "sha256_effective_prompt": "31d79936335fb75136f0695b7b820c64ecfd9cb6c7a65a706723cc7c3b0d2593"
+    },
+    {
+      "id": "V21-02",
+      "characters": 9866,
+      "paragraph_blocks": 44,
+      "duplicate_exact_paragraph_occurrences": 0,
+      "sections_characters": {
+        "common": 4989,
+        "variant": 530,
+        "precedence": 660,
+        "artistic_general": 2943,
+        "acting_brief": 526,
+        "feature_roles": 218
+      },
+      "sha256_effective_prompt": "1c42b5e6751599b7099e18b937346e24708b0c1948fc8f4642b420ca22e139a5"
+    },
+    {
+      "id": "V21-03",
+      "characters": 10023,
+      "paragraph_blocks": 44,
+      "duplicate_exact_paragraph_occurrences": 0,
+      "sections_characters": {
+        "common": 5172,
+        "variant": 530,
+        "precedence": 660,
+        "artistic_general": 2943,
+        "acting_brief": 464,
+        "feature_roles": 254
+      },
+      "sha256_effective_prompt": "c36e156e7c92d312ce06a4a4f6cd21e62b6a0df1d0577357135f61b7afb3cbc0"
+    },
+    {
+      "id": "V21-04",
+      "characters": 10138,
+      "paragraph_blocks": 44,
+      "duplicate_exact_paragraph_occurrences": 0,
+      "sections_characters": {
+        "common": 4989,
+        "variant": 624,
+        "precedence": 660,
+        "artistic_general": 2948,
+        "acting_brief": 699,
+        "feature_roles": 218
+      },
+      "sha256_effective_prompt": "00bb6e01108c32cc1c81739d347cc954f7585719c3bb31bd70722bd51c009c10"
+    },
+    {
+      "id": "V21-05",
+      "characters": 8625,
+      "paragraph_blocks": 33,
+      "duplicate_exact_paragraph_occurrences": 0,
+      "sections_characters": {
+        "common": 4648,
+        "variant": 530,
+        "precedence": 660,
+        "artistic_general": 2105,
+        "acting_brief": 492,
+        "feature_roles": 190
+      },
+      "sha256_effective_prompt": "c37755abc5537751acd844bc41384eccd07a410f58a4bba586e2b2899f6723b2"
+    },
+    {
+      "id": "V21-06",
+      "characters": 8689,
+      "paragraph_blocks": 33,
+      "duplicate_exact_paragraph_occurrences": 0,
+      "sections_characters": {
+        "common": 4785,
+        "variant": 530,
+        "precedence": 660,
+        "artistic_general": 2105,
+        "acting_brief": 423,
+        "feature_roles": 186
+      },
+      "sha256_effective_prompt": "04568a436b39ddefa136b18e620f8d017a83708417383ace11fa50854e79f5b5"
+    }
+  ],
+  "total_characters": 57123,
+  "shared_exact_paragraphs_across_all_six": 23,
+  "shared_exact_paragraph_characters_excluding_separators": 4513,
+  "general_artistic_characters": 15987,
+  "compact_example": {
+    "case": "V21-01",
+    "characters": 3977,
+    "reduction_percent": 59.343692496421994,
+    "prompt": "C1 SUBJECT AND ACTING\nCreate one clean, vector-like basic Doodle illustration of a boy with short tousled hair, a plain T-shirt, plain trousers and simple oversized sneakers. He is an aspiring little gentleman offering a grand bow, desperately trying to remain dignified while his own crossed oversized shoes spoil his composure. Communicate that comic contrast through the body and face, with visual charm, spontaneous expressive simplicity, selective exaggeration, recognizable anatomy and a readable silhouette; do not deform every feature or add detail merely to signal humor.\n\nC2 POSE AND EXPRESSION\nThree-quarter view: a ceremonious forward bow, one hand politely against his chest and the other arm slightly backward for balance. Knees bend unevenly; one oversized sneaker crosses awkwardly in front of the other. Torso and hips counter-tilt as he tries to recover balance. Keep two arms, two legs and the face clearly readable. Show embarrassed determination, not joy: a tight small closed mouth, one eyebrow trying to look composed and the other lifted in concern. Pupils look down toward his own crossed shoes.\n\nC3 FRAMING\nSquare 1:1 canvas, one centered full-body subject with generous white margins. Keep all required hair, hands, fingers, clothing and shoe extremities inside the canvas; no intentional crop. Preserve the resolved pose, expression and coherent proportions.\n\nC4 BASIC STRUCTURE\nUse simple recognizable shapes, essential contours and very few necessary clothing, shoe and finger details. Use one uniform readable width for all external and internal structural strokes. Avoid tiny features, complex anatomy and dense repeated patterns. Keep required white regions and details legible and sufficiently separated; complexity is reduced, not character acting.\n\nC5 STROKE, MARK, REGION AND EYES\nSTROKE defines body/clothing boundaries, outer eye contours, eyebrows, the closed-mouth line and essential finger divisions. REGION has a closed structural boundary and white independently colorable interior: sclera, face, hair shape, T-shirt, trousers and sneakers. The two eyes have closed magenta outer contours and clearly white sclera. Iris rings are not represented. Only the two pupils are authorized MARK: compact solid magenta dots without independently colorable interiors, separate from the eye contours and positioned to look toward the shoes. Do not fill a whole anatomical eye, add iris rings, hollow these intentional pupils or add unlisted solid marks. Explicit REGION requirements always remain hollow. MARK permission does not permit large filled surfaces; it does not change the uniform width of structural strokes.\n\nC6 INK AND SURFACES\nUse opaque #FF00FF (RGB 255,0,255) for every structural stroke and the two pupil marks; #FFFFFF for the background and every regional interior. No black, gray or other drawing color. White interiors apply to REGION, not the authorized compact MARK. Mouth cavities, tongue, visible teeth, hair masses, clothing, footwear and any other extended surface must remain outlined and white, never solid magenta. This case has a closed mouth; do not introduce a cavity. No color fills, solid dark areas, extended magenta patches, shadows, shading, hatching, gradients, textures or translucent marks.\n\nC7 LINE INTEGRITY\nUse smooth continuous strokes without accidental gaps, duplicate contours, overlapping scribbles or dense merged patches. Close all regional boundaries; intentional eyebrows, folds and the closed-mouth line may remain open. Preserve separation between each pupil and adjacent strokes and clear white space within and between required regions. Correct accidental filled or merged regions while preserving intentional pupil marks.\n\nC8 BACKGROUND AND OUTPUT\nKeep the background empty white: no ground line, cast shadow, props, scenery, sweat marks, decorative expression symbols, motion marks, text, labels or watermarks. Return only the illustration, without explanations or a visible checklist.",
+    "status": "PROPOSED_NOT_EXECUTED"
+  },
+  "source_sha256": {
+    "output\\experiments\\doodle-direction-20261203\\v2.1\\evaluation-01\\cases.json": "467a092644abdb7fe051dd8ab14d8e3e2f35d56a0b87b7aa0a15618d480c4622",
+    "output\\experiments\\doodle-direction-20261203\\v2.1\\evaluation-01\\intentions.json": "f244b9b315a5f8f89203763efcd2db85b2455689c32ebca2fce0f6db712b24d0",
+    "output\\experiments\\doodle-direction-20261203\\v2.1\\candidate-consolidated.md": "dfd91eb6139807a8a972485b588adf0a44e1f7c7956ed08b76f0e63a0cdc4f56",
+    "output\\experiments\\doodle-direction-20261203\\v2.1\\compact-marks-contract.md": "c288a68bb59f408c1056fc363b01d79a111f82bec5921b1585ef056224fcaab7",
+    "output\\experiments\\doodle-direction-20261203\\v2.1\\common-prompt-candidate.md": "ffbb734b1c1d2f727815ddecb2065edb9f0b1b56cf5878f6622bb9787d26875a",
+    "output\\experiments\\doodle-direction-20261203\\v2.1\\basic-variant-candidate.md": "81633e5cef07df296fd528b3de8e70181ffe92c9baf1b40f0536a60b1411c55a",
+    "output\\experiments\\doodle-direction-20261203\\v2.1\\advanced-variant-candidate.md": "c74f8e8771afe739525be7c56ef789a1ea9fff3c8cdba56f8007f98eadca11f6"
+  },
+  "changes_to_sources": false,
+  "images_generated": 0,
+  "exact_token_measurement": "NOT_PERFORMED",
+  "generation_equivalence": "NOT_VERIFIED",
+  "extraction_coloring_animation": "NOT_VERIFIED",
+  "production_compiler": "NOT_IMPLEMENTED",
+  "architecture_addendum": {
+    "document": "prompt-architecture-proposal.md",
+    "examples": "prompt-examples-proposal.json",
+    "sources": "prompt-sources.json",
+    "consulted_date": "2026-12-03",
+    "status": "PROPOSED_NOT_IMPLEMENTED",
+    "image_gen_model": "UNKNOWN",
+    "seahorse_provenance": "USER_RECONSTRUCTION_NOT_ORIGINAL_PROMPT",
+    "readable_examples": "prompt-examples-proposal.md",
+    "readable_sources": "prompt-sources.md"
+  }
+}

@@ -1,0 +1,959 @@
+{
+  "method": "Existing renderer/timeline, natural requestAnimationFrame at 20s, rate1, hand enabled size100. Source SVG unchanged. Exact seek probes separate.",
+  "cases": [
+    {
+      "case": "V21-01",
+      "complete": true,
+      "mapping_verified": true,
+      "path_count": 239,
+      "recorded_updates": 1202,
+      "elapsed_final": 20000,
+      "median_frame_gap_ms": 16.70000000001164,
+      "max_frame_gap_ms": 49.79999999998836,
+      "zero_or_tiny_paths": 0,
+      "final_visible_count": 239
+    },
+    {
+      "case": "V21-02",
+      "complete": true,
+      "mapping_verified": true,
+      "path_count": 120,
+      "recorded_updates": 1203,
+      "elapsed_final": 20000,
+      "median_frame_gap_ms": 16.699999999953434,
+      "max_frame_gap_ms": 17.199999999953434,
+      "zero_or_tiny_paths": 0,
+      "final_visible_count": 120
+    },
+    {
+      "case": "V21-03",
+      "complete": true,
+      "mapping_verified": true,
+      "path_count": 123,
+      "recorded_updates": 1204,
+      "elapsed_final": 20000,
+      "median_frame_gap_ms": 16.699999999953434,
+      "max_frame_gap_ms": 17.099999999976717,
+      "zero_or_tiny_paths": 0,
+      "final_visible_count": 123
+    },
+    {
+      "case": "V21-04",
+      "complete": true,
+      "mapping_verified": true,
+      "path_count": 260,
+      "recorded_updates": 1204,
+      "elapsed_final": 20000,
+      "median_frame_gap_ms": 16.699999999953434,
+      "max_frame_gap_ms": 18.400000000023283,
+      "zero_or_tiny_paths": 0,
+      "final_visible_count": 260
+    },
+    {
+      "case": "V21-05",
+      "complete": true,
+      "mapping_verified": true,
+      "path_count": 119,
+      "recorded_updates": 1204,
+      "elapsed_final": 20000,
+      "median_frame_gap_ms": 16.70000000001164,
+      "max_frame_gap_ms": 18.0,
+      "zero_or_tiny_paths": 0,
+      "final_visible_count": 119
+    },
+    {
+      "case": "V21-06",
+      "complete": true,
+      "mapping_verified": true,
+      "path_count": 76,
+      "recorded_updates": 1203,
+      "elapsed_final": 20000,
+      "median_frame_gap_ms": 16.699999999953434,
+      "max_frame_gap_ms": 17.0,
+      "zero_or_tiny_paths": 0,
+      "final_visible_count": 76
+    }
+  ],
+  "features": [
+    {
+      "case": "V21-01",
+      "feature": "pupil_image_left_contact",
+      "contact": true,
+      "association": "centerline bounds confined to mask component bbox; contact components include outer contour",
+      "paths": [
+        {
+          "index": 66,
+          "id": "stroke-0067",
+          "length": 56.003196716308594,
+          "span": 56.003196716308594,
+          "start": 6371.823517799377,
+          "width": 6.55,
+          "d": "M 417.829 374.158 L 418.705 373.228 C 419.835 372.903 422.118 374.118 422.118 374.118 C 422.118 374.118 424.16 370.551 424.798 368.612 C 425.556 366.307 425.931 363.872 426.12 361.453 C 426.304 359.105 426.338 356.711 425.936 354.391 C 425.158 349.904 423.624 345.528 421.678 341.411 C 420.53 338.982 418.978 336.749 417.355 334.609 C 415.573 332.26 413.415 330.221 411.445 328.028",
+          "bounds": [
+            411.44500732421875,
+            328.02801513671875,
+            426.2514343261719,
+            374.1579895019531
+          ],
+          "startFraction": 0.5175536987362881,
+          "endFraction": 0.5221025788991824,
+          "startMs": 10351.073974725761,
+          "endMs": 10442.051577983648,
+          "durationMs": 90.97760325788659,
+          "natural_active_updates": 6,
+          "natural_hand_visible_updates": 6,
+          "first_visible_elapsed": 10354.79999999702
+        },
+        {
+          "index": 67,
+          "id": "stroke-0068",
+          "length": 8.380568504333496,
+          "span": 8.380568504333496,
+          "start": 6427.826714515686,
+          "width": 8.638,
+          "d": "M 411.445 328.028 L 410.661 326.92 C 410.369 325.624 411.345 322.993 411.345 322.993 L 408.348 323.076",
+          "bounds": [
+            408.3479919433594,
+            322.9930114746094,
+            411.44500732421875,
+            328.02801513671875
+          ],
+          "startFraction": 0.5221025788991824,
+          "endFraction": 0.5227832936450969,
+          "startMs": 10442.051577983648,
+          "endMs": 10455.665872901938,
+          "durationMs": 13.614294918290398,
+          "natural_active_updates": 1,
+          "natural_hand_visible_updates": 1,
+          "first_visible_elapsed": 10454.79999999702
+        },
+        {
+          "index": 68,
+          "id": "stroke-0069",
+          "length": 86.78055572509766,
+          "span": 86.78055572509766,
+          "start": 6436.2072830200195,
+          "width": 11.411,
+          "d": "M 409.5 322.637 C 408.167 322.397 406.855 321.932 405.5 321.918 C 401.794 321.878 398.213 323.364 394.519 323.652 C 389.19 324.068 383.817 323.986 378.483 323.638 L 353.5 320.384 L 352.288 321.985 L 351.5 320.5 C 350.929 320.156 350.067 320.85 349.5 320.5 C 348.866 320.108 349.086 318.961 348.5 318.5 L 337.386 315.957 C 333.912 314.904 330.6 313.376 327.207 312.086",
+          "bounds": [
+            327.2070007324219,
+            312.08599853515625,
+            409.5,
+            323.9326171875
+          ],
+          "startFraction": 0.5227832936450969,
+          "endFraction": 0.5298320760648314,
+          "startMs": 10455.665872901938,
+          "endMs": 10596.641521296628,
+          "durationMs": 140.97564839468941,
+          "natural_active_updates": 8,
+          "natural_hand_visible_updates": 8,
+          "first_visible_elapsed": 10471.399999996996
+        },
+        {
+          "index": 69,
+          "id": "stroke-0070",
+          "length": 114.51258087158203,
+          "span": 114.51258087158203,
+          "start": 6522.987838745117,
+          "width": 7.287,
+          "d": "M 348.158 319.829 L 348.5 321.5 L 347.077 322.026 C 347.077 322.026 348.754 324.432 348.718 325.804 C 348.661 327.97 346.553 329.582 345.818 331.619 C 345.019 333.835 344.43 336.155 344.209 338.5 C 343.866 342.147 344.036 345.871 344.669 349.479 C 345.449 353.92 346.802 358.308 348.741 362.38 C 350.694 366.481 353.33 370.271 356.245 373.755 C 358.063 375.927 360.181 377.854 362.402 379.612 C 364.292 381.109 366.297 382.496 368.455 383.572 C 372.535 385.606 376.884 387.166 381.323 388.206 C 383.995 388.832 386.757 389.091 389.5 389.148 C 392.831 389.216 396.179 388.95 399.467 388.412 C 400.804 388.193 403.405 387.405 403.405 387.405 C 403.405 387.405 403.029 385.154 402.841 384.029",
+          "bounds": [
+            344.03509521484375,
+            319.8290100097656,
+            403.4049987792969,
+            389.158447265625
+          ],
+          "startFraction": 0.5298320760648314,
+          "endFraction": 0.5391334023831715,
+          "startMs": 10596.641521296628,
+          "endMs": 10782.66804766343,
+          "durationMs": 186.0265263668025,
+          "natural_active_updates": 11,
+          "natural_hand_visible_updates": 11,
+          "first_visible_elapsed": 10604.79999999702
+        },
+        {
+          "index": 70,
+          "id": "stroke-0071",
+          "length": 4.4006829261779785,
+          "span": 4.4006829261779785,
+          "start": 6637.500419616699,
+          "width": 9.834,
+          "d": "M 402.841 384.029 C 403.695 382.837 404.549 381.644 405.403 380.451",
+          "bounds": [
+            402.84100341796875,
+            380.45098876953125,
+            405.40301513671875,
+            384.02899169921875
+          ],
+          "startFraction": 0.5391334023831715,
+          "endFraction": 0.539490849465478,
+          "startMs": 10782.66804766343,
+          "endMs": 10789.81698930956,
+          "durationMs": 7.14894164612997,
+          "natural_active_updates": 1,
+          "natural_hand_visible_updates": 1,
+          "first_visible_elapsed": 10788.099999997008
+        },
+        {
+          "index": 71,
+          "id": "stroke-0072",
+          "length": 11.050613403320312,
+          "span": 11.050613403320312,
+          "start": 6641.901102542877,
+          "width": 16.735,
+          "d": "M 405.403 380.451 C 406.017 379.008 405.994 377.065 407.247 376.121 C 408.886 374.885 411.321 375.614 413.358 375.361",
+          "bounds": [
+            405.40301513671875,
+            375.3609924316406,
+            413.3580017089844,
+            380.45098876953125
+          ],
+          "startFraction": 0.539490849465478,
+          "endFraction": 0.5403884395861422,
+          "startMs": 10789.81698930956,
+          "endMs": 10807.768791722845,
+          "durationMs": 17.951802413284895,
+          "natural_active_updates": 1,
+          "natural_hand_visible_updates": 1,
+          "first_visible_elapsed": 10804.79999999702
+        },
+        {
+          "index": 72,
+          "id": "stroke-0073",
+          "length": 4.6300249099731445,
+          "span": 4.6300249099731445,
+          "start": 6652.9517159461975,
+          "width": 8.69,
+          "d": "M 413.358 375.361 C 414.848 374.96 416.339 374.559 417.829 374.158",
+          "bounds": [
+            413.3580017089844,
+            374.1579895019531,
+            417.8290100097656,
+            375.3609924316406
+          ],
+          "startFraction": 0.5403884395861422,
+          "endFraction": 0.5407645150550726,
+          "startMs": 10807.768791722845,
+          "endMs": 10815.290301101451,
+          "durationMs": 7.521509378606424,
+          "natural_active_updates": 0,
+          "natural_hand_visible_updates": 0,
+          "first_visible_elapsed": 10821.499999997031
+        },
+        {
+          "index": 73,
+          "id": "stroke-0074",
+          "length": 20.40056610107422,
+          "span": 20.40056610107422,
+          "start": 6657.581740856171,
+          "width": 8.563,
+          "d": "M 408.312 321.609 L 410.561 322.561 L 410.215 320.215 L 416.552 315.552 C 418.169 313.564 418.686 310.893 419.752 308.563",
+          "bounds": [
+            408.31201171875,
+            308.56298828125,
+            419.75201416015625,
+            322.5610046386719
+          ],
+          "startFraction": 0.5407645150550726,
+          "endFraction": 0.542421558507772,
+          "startMs": 10815.290301101451,
+          "endMs": 10848.43117015544,
+          "durationMs": 33.140869053988354,
+          "natural_active_updates": 2,
+          "natural_hand_visible_updates": 2,
+          "first_visible_elapsed": 10821.499999997031
+        }
+      ]
+    },
+    {
+      "case": "V21-01",
+      "feature": "pupil_image_right_contact",
+      "contact": true,
+      "association": "centerline bounds confined to mask component bbox; contact components include outer contour",
+      "paths": [
+        {
+          "index": 59,
+          "id": "stroke-0060",
+          "length": 70.45114135742188,
+          "span": 70.45114135742188,
+          "start": 6096.819078922272,
+          "width": 7.274,
+          "d": "M 483.162 359.851 C 480.902 358.465 478.463 357.334 476.38 355.692 C 474.507 354.216 472.808 352.498 471.319 350.636 C 469.345 348.168 467.634 345.465 466.257 342.622 C 464.688 339.382 463.39 335.963 462.67 332.436 C 461.675 327.557 461.341 322.493 461.717 317.527 C 462.027 313.423 463.003 309.352 464.351 305.463 C 465.182 303.064 466.57 300.896 467.679 298.612",
+          "bounds": [
+            461.5667419433594,
+            298.61199951171875,
+            483.1619873046875,
+            359.85101318359375
+          ],
+          "startFraction": 0.4952163624757729,
+          "endFraction": 0.5009387822332994,
+          "startMs": 9904.327249515458,
+          "endMs": 10018.775644665988,
+          "durationMs": 114.4483951505299,
+          "natural_active_updates": 7,
+          "natural_hand_visible_updates": 7,
+          "first_visible_elapsed": 9904.79999999702
+        },
+        {
+          "index": 60,
+          "id": "stroke-0061",
+          "length": 169.08348083496094,
+          "span": 169.08348083496094,
+          "start": 6167.270220279694,
+          "width": 7.737,
+          "d": "M 467.679 298.612 C 469.639 295.925 471.277 292.97 473.558 290.551 C 475.86 288.111 478.483 285.933 481.328 284.157 C 484.142 282.4 487.226 281.049 490.382 280.029 C 493.332 279.076 496.411 278.457 499.5 278.204 C 502.491 277.959 505.54 278.003 508.499 278.51 C 512.367 279.172 516.194 280.338 519.727 282.046 C 523.018 283.636 526.061 285.78 528.806 288.194 C 531.282 290.372 533.445 292.921 535.353 295.61 C 537.08 298.042 538.589 300.658 539.731 303.413 C 541.053 306.599 542.004 309.964 542.541 313.37 C 543.171 317.367 543.419 321.475 543.001 325.5 C 542.566 329.677 541.531 333.834 539.945 337.722 C 538.54 341.167 536.607 344.431 534.306 347.355 C 532.119 350.135 529.455 352.545 526.665 354.72 C 524.762 356.202 522.681 357.468 520.521 358.543 C 517.657 359.969 514.683 361.286 511.561 361.989 C 510.889 362.14 509.5 362.144 509.5 362.144 L 508.864 360.045 L 508.027 360.096",
+          "bounds": [
+            467.6789855957031,
+            278.0594482421875,
+            543.2075805664062,
+            362.1440124511719
+          ],
+          "startFraction": 0.5009387822332994,
+          "endFraction": 0.5146726498862383,
+          "startMs": 10018.775644665988,
+          "endMs": 10293.452997724766,
+          "durationMs": 274.67735305877795,
+          "natural_active_updates": 17,
+          "natural_hand_visible_updates": 17,
+          "first_visible_elapsed": 10021.599999997008
+        },
+        {
+          "index": 61,
+          "id": "stroke-0062",
+          "length": 4.685975074768066,
+          "span": 4.685975074768066,
+          "start": 6336.3537011146545,
+          "width": 9.705,
+          "d": "M 508.027 360.096 C 506.721 359.238 505.416 358.381 504.11 357.524",
+          "bounds": [
+            504.1099853515625,
+            357.52398681640625,
+            508.0270080566406,
+            360.09600830078125
+          ],
+          "startFraction": 0.5146726498862383,
+          "endFraction": 0.5150532699277942,
+          "startMs": 10293.452997724766,
+          "endMs": 10301.065398555884,
+          "durationMs": 7.612400831118066,
+          "natural_active_updates": 0,
+          "natural_hand_visible_updates": 0,
+          "first_visible_elapsed": 10304.899999996996
+        },
+        {
+          "index": 62,
+          "id": "stroke-0063",
+          "length": 11.654654502868652,
+          "span": 11.654654502868652,
+          "start": 6341.039676189423,
+          "width": 17.502,
+          "d": "M 504.11 357.524 C 502.24 356.448 500.656 354.376 498.5 354.296 C 496.831 354.235 495.49 355.745 493.985 356.47",
+          "bounds": [
+            493.9849853515625,
+            354.294189453125,
+            504.1099853515625,
+            357.52398681640625
+          ],
+          "startFraction": 0.5150532699277942,
+          "endFraction": 0.5159999235079826,
+          "startMs": 10301.065398555884,
+          "endMs": 10319.998470159653,
+          "durationMs": 18.93307160376935,
+          "natural_active_updates": 1,
+          "natural_hand_visible_updates": 1,
+          "first_visible_elapsed": 10304.899999996996
+        },
+        {
+          "index": 63,
+          "id": "stroke-0064",
+          "length": 4.158780574798584,
+          "span": 4.158780574798584,
+          "start": 6352.694330692291,
+          "width": 11.908,
+          "d": "M 493.985 356.47 C 492.702 356.995 491.419 357.52 490.136 358.045",
+          "bounds": [
+            490.135986328125,
+            356.4700012207031,
+            493.9849853515625,
+            358.0450134277344
+          ],
+          "startFraction": 0.5159999235079826,
+          "endFraction": 0.5163377219832083,
+          "startMs": 10319.998470159653,
+          "endMs": 10326.754439664166,
+          "durationMs": 6.755969504512905,
+          "natural_active_updates": 1,
+          "natural_hand_visible_updates": 1,
+          "first_visible_elapsed": 10321.599999997008
+        },
+        {
+          "index": 64,
+          "id": "stroke-0065",
+          "length": 9.871386528015137,
+          "span": 9.871386528015137,
+          "start": 6356.85311126709,
+          "width": 6.849,
+          "d": "M 490.136 358.045 C 489.529 358.367 488.314 359.012 488.314 359.012 L 487.686 358.012 L 486.314 360.988 C 486.314 360.988 484.213 360.23 483.162 359.851",
+          "bounds": [
+            483.1619873046875,
+            358.0119934082031,
+            490.135986328125,
+            360.9880065917969
+          ],
+          "startFraction": 0.5163377219832083,
+          "endFraction": 0.5171395289690669,
+          "startMs": 10326.754439664166,
+          "endMs": 10342.790579381339,
+          "durationMs": 16.036139717172773,
+          "natural_active_updates": 1,
+          "natural_hand_visible_updates": 1,
+          "first_visible_elapsed": 10338.199999997043
+        },
+        {
+          "index": 65,
+          "id": "stroke-0066",
+          "length": 5.099020004272461,
+          "span": 5.099020004272461,
+          "start": 6366.724497795105,
+          "width": 1.279,
+          "d": "M 483.5 358.5 C 483.833 356.833 484.167 355.167 484.5 353.5",
+          "bounds": [
+            483.5,
+            353.5,
+            484.5,
+            358.5
+          ],
+          "startFraction": 0.5171395289690669,
+          "endFraction": 0.5175536987362881,
+          "startMs": 10342.790579381339,
+          "endMs": 10351.073974725761,
+          "durationMs": 8.283395344422388,
+          "natural_active_updates": 0,
+          "natural_hand_visible_updates": 0,
+          "first_visible_elapsed": 10354.79999999702
+        }
+      ]
+    },
+    {
+      "case": "V21-02",
+      "feature": "dot_eye_left",
+      "contact": false,
+      "association": "centerline bounds confined to mask component bbox; contact components include outer contour",
+      "paths": [
+        {
+          "index": 40,
+          "id": "stroke-0041",
+          "length": 1.4232150316238403,
+          "span": 1.4232150316238403,
+          "start": 2734.0144659280777,
+          "width": 26.927,
+          "d": "M 499.508 188.492 L 498.621 187.379",
+          "bounds": [
+            498.6210021972656,
+            187.37899780273438,
+            499.50799560546875,
+            188.49200439453125
+          ],
+          "startFraction": 0.37760426741295183,
+          "endFraction": 0.3778008326016459,
+          "startMs": 7552.085348259036,
+          "endMs": 7556.016652032918,
+          "durationMs": 3.9313037738811545,
+          "natural_active_updates": 1,
+          "natural_hand_visible_updates": 1,
+          "first_visible_elapsed": 7552.599999999977
+        }
+      ]
+    },
+    {
+      "case": "V21-02",
+      "feature": "dot_eye_right",
+      "contact": false,
+      "association": "centerline bounds confined to mask component bbox; contact components include outer contour",
+      "paths": [
+        {
+          "index": 33,
+          "id": "stroke-0034",
+          "length": 1.4156137704849243,
+          "span": 1.4156137704849243,
+          "start": 2427.6881427764893,
+          "width": 26.293,
+          "d": "M 572.501 162.499 L 571.546 161.454",
+          "bounds": [
+            571.5460205078125,
+            161.45399475097656,
+            572.5009765625,
+            162.49899291992188
+          ],
+          "startFraction": 0.3352964712090668,
+          "endFraction": 0.3354919865610904,
+          "startMs": 6705.929424181336,
+          "endMs": 6709.8397312218085,
+          "durationMs": 3.910307040472617,
+          "natural_active_updates": 0,
+          "natural_hand_visible_updates": 0,
+          "first_visible_elapsed": 6719.400000000023
+        }
+      ]
+    },
+    {
+      "case": "V21-02",
+      "feature": "nostril_left",
+      "contact": false,
+      "association": "centerline bounds confined to mask component bbox; contact components include outer contour",
+      "paths": [
+        {
+          "index": 85,
+          "id": "stroke-0086",
+          "length": 1.0000020265579224,
+          "span": 1.0000020265579224,
+          "start": 4793.802615880966,
+          "width": 23.29,
+          "d": "M 643.5 211.821 L 642.5 211.819",
+          "bounds": [
+            642.5,
+            211.81900024414062,
+            643.5,
+            211.8209991455078
+          ],
+          "startFraction": 0.6620887882820893,
+          "endFraction": 0.6622269020475268,
+          "startMs": 13241.775765641785,
+          "endMs": 13244.538040950536,
+          "durationMs": 2.762275308750759,
+          "natural_active_updates": 0,
+          "natural_hand_visible_updates": 0,
+          "first_visible_elapsed": 13252.5
+        }
+      ]
+    },
+    {
+      "case": "V21-02",
+      "feature": "nostril_right",
+      "contact": false,
+      "association": "centerline bounds confined to mask component bbox; contact components include outer contour",
+      "paths": [
+        {
+          "index": 84,
+          "id": "stroke-0085",
+          "length": 0.050048828125,
+          "span": 0.050048828125,
+          "start": 4793.752567052841,
+          "width": 22.409,
+          "d": "M 746.525 167.5 L 746.475 167.5",
+          "bounds": [
+            746.4749755859375,
+            167.5,
+            746.5250244140625,
+            167.5
+          ],
+          "startFraction": 0.6620818758639896,
+          "endFraction": 0.6620887882820893,
+          "startMs": 13241.637517279793,
+          "endMs": 13241.775765641785,
+          "durationMs": 0.13824836199273705,
+          "natural_active_updates": 0,
+          "natural_hand_visible_updates": 0,
+          "first_visible_elapsed": 13252.5
+        }
+      ]
+    },
+    {
+      "case": "V21-04",
+      "feature": "dot_eye_left",
+      "contact": false,
+      "association": "centerline bounds confined to mask component bbox; contact components include outer contour",
+      "paths": [
+        {
+          "index": 70,
+          "id": "stroke-0071",
+          "length": 1.4142498970031738,
+          "span": 1.4142498970031738,
+          "start": 3179.428071975708,
+          "width": 26.505,
+          "d": "M 474.276 192.724 L 475.282 193.718",
+          "bounds": [
+            474.2760009765625,
+            192.7239990234375,
+            475.2820129394531,
+            193.71800231933594
+          ],
+          "startFraction": 0.3477974767781646,
+          "endFraction": 0.34795218150322094,
+          "startMs": 6955.949535563292,
+          "endMs": 6959.043630064419,
+          "durationMs": 3.094094501127074,
+          "natural_active_updates": 0,
+          "natural_hand_visible_updates": 0,
+          "first_visible_elapsed": 6971.6000000030035
+        }
+      ]
+    },
+    {
+      "case": "V21-04",
+      "feature": "dot_eye_right",
+      "contact": false,
+      "association": "centerline bounds confined to mask component bbox; contact components include outer contour",
+      "paths": [
+        {
+          "index": 71,
+          "id": "stroke-0072",
+          "length": 1.0000081062316895,
+          "span": 1.0000081062316895,
+          "start": 3180.842321872711,
+          "width": 22.951,
+          "d": "M 556.538 166.5 L 556.534 165.5",
+          "bounds": [
+            556.5339965820312,
+            165.5,
+            556.5380249023438,
+            166.5
+          ],
+          "startFraction": 0.34795218150322094,
+          "endFraction": 0.34806157233963286,
+          "startMs": 6959.043630064419,
+          "endMs": 6961.231446792657,
+          "durationMs": 2.187816728238431,
+          "natural_active_updates": 0,
+          "natural_hand_visible_updates": 0,
+          "first_visible_elapsed": 6971.6000000030035
+        }
+      ]
+    },
+    {
+      "case": "V21-04",
+      "feature": "nostril_left",
+      "contact": false,
+      "association": "centerline bounds confined to mask component bbox; contact components include outer contour",
+      "paths": [
+        {
+          "index": 182,
+          "id": "stroke-0183",
+          "length": 0.050048828125,
+          "span": 0.050048828125,
+          "start": 6348.048173904419,
+          "width": 19.396,
+          "d": "M 606.525 211.5 L 606.475 211.5",
+          "bounds": [
+            606.4749755859375,
+            211.5,
+            606.5250244140625,
+            211.5
+          ],
+          "startFraction": 0.6944126702568351,
+          "endFraction": 0.6944181450956247,
+          "startMs": 13888.253405136702,
+          "endMs": 13888.362901912495,
+          "durationMs": 0.10949677579264971,
+          "natural_active_updates": 0,
+          "natural_hand_visible_updates": 0,
+          "first_visible_elapsed": 13904.800000002957
+        }
+      ]
+    },
+    {
+      "case": "V21-04",
+      "feature": "nostril_right",
+      "contact": false,
+      "association": "centerline bounds confined to mask component bbox; contact components include outer contour",
+      "paths": [
+        {
+          "index": 181,
+          "id": "stroke-0182",
+          "length": 0.050048828125,
+          "span": 0.050048828125,
+          "start": 6347.998125076294,
+          "width": 17.439,
+          "d": "M 685.525 187.5 L 685.475 187.5",
+          "bounds": [
+            685.4749755859375,
+            187.5,
+            685.5250244140625,
+            187.5
+          ],
+          "startFraction": 0.6944071954180453,
+          "endFraction": 0.6944126702568351,
+          "startMs": 13888.143908360906,
+          "endMs": 13888.253405136702,
+          "durationMs": 0.1094967757962877,
+          "natural_active_updates": 1,
+          "natural_hand_visible_updates": 1,
+          "first_visible_elapsed": 13888.20000000298
+        }
+      ]
+    },
+    {
+      "case": "V21-05",
+      "feature": "pupil_left",
+      "contact": false,
+      "association": "centerline bounds confined to mask component bbox; contact components include outer contour",
+      "paths": [
+        {
+          "index": 60,
+          "id": "stroke-0061",
+          "length": 6.3285064697265625,
+          "span": 6.3285064697265625,
+          "start": 5934.580668449402,
+          "width": 13.91,
+          "d": "M 567.4 249.525 C 567.25 248.165 567.545 246.677 566.951 245.444 C 566.637 244.79 565.923 244.421 565.409 243.909",
+          "bounds": [
+            565.4089965820312,
+            243.90899658203125,
+            567.4000244140625,
+            249.52499389648438
+          ],
+          "startFraction": 0.6503464749538723,
+          "endFraction": 0.6510399901496788,
+          "startMs": 13006.929499077447,
+          "endMs": 13020.799802993577,
+          "durationMs": 13.87030391613007,
+          "natural_active_updates": 1,
+          "natural_hand_visible_updates": 1,
+          "first_visible_elapsed": 13007.000000005937
+        },
+        {
+          "index": 61,
+          "id": "stroke-0062",
+          "length": 8.597402572631836,
+          "span": 8.597402572631836,
+          "start": 5940.909174919128,
+          "width": 2.037,
+          "d": "M 565.409 243.909 L 565.83 242.668 C 565.533 241.485 563.158 240.171 563.158 240.171 L 564.5 238.5 L 563.5 237.5",
+          "bounds": [
+            563.1580200195312,
+            237.5,
+            565.8300170898438,
+            243.90899658203125
+          ],
+          "startFraction": 0.6510399901496788,
+          "endFraction": 0.6519821444094728,
+          "startMs": 13020.799802993577,
+          "endMs": 13039.642888189455,
+          "durationMs": 18.843085195878302,
+          "natural_active_updates": 1,
+          "natural_hand_visible_updates": 1,
+          "first_visible_elapsed": 13023.700000005949
+        }
+      ]
+    },
+    {
+      "case": "V21-05",
+      "feature": "pupil_right",
+      "contact": false,
+      "association": "centerline bounds confined to mask component bbox; contact components include outer contour",
+      "paths": [
+        {
+          "index": 93,
+          "id": "stroke-0094",
+          "length": 1.4150416851043701,
+          "span": 1.4150416851043701,
+          "start": 7725.0963706970215,
+          "width": 20.753,
+          "d": "M 668.464 249.464 L 669.43 248.43",
+          "bounds": [
+            668.4639892578125,
+            248.42999267578125,
+            669.4299926757812,
+            249.46400451660156
+          ],
+          "startFraction": 0.8465617832227458,
+          "endFraction": 0.8467168518658789,
+          "startMs": 16931.235664454915,
+          "endMs": 16934.33703731758,
+          "durationMs": 3.101372862663993,
+          "natural_active_updates": 0,
+          "natural_hand_visible_updates": 0,
+          "first_visible_elapsed": 16940.300000005984
+        }
+      ]
+    },
+    {
+      "case": "V21-05",
+      "feature": "nostril_left",
+      "contact": false,
+      "association": "centerline bounds confined to mask component bbox; contact components include outer contour",
+      "paths": [
+        {
+          "index": 58,
+          "id": "stroke-0059",
+          "length": 7.721243858337402,
+          "span": 7.721243858337402,
+          "start": 5741.999011993408,
+          "width": 6.334,
+          "d": "M 611.486 287.557 C 609.082 286.639 606.677 285.72 604.273 284.802",
+          "bounds": [
+            604.2730102539062,
+            284.802001953125,
+            611.4860229492188,
+            287.5570068359375
+          ],
+          "startFraction": 0.6292422371965554,
+          "endFraction": 0.6300883767986717,
+          "startMs": 12584.844743931108,
+          "endMs": 12601.767535973433,
+          "durationMs": 16.922792042325455,
+          "natural_active_updates": 1,
+          "natural_hand_visible_updates": 1,
+          "first_visible_elapsed": 12590.40000000596
+        }
+      ]
+    },
+    {
+      "case": "V21-05",
+      "feature": "nostril_right",
+      "contact": false,
+      "association": "centerline bounds confined to mask component bbox; contact components include outer contour",
+      "paths": [
+        {
+          "index": 57,
+          "id": "stroke-0058",
+          "length": 7.561642169952393,
+          "span": 7.561642169952393,
+          "start": 5734.437369823456,
+          "width": 6.249,
+          "d": "M 625.367 287.969 C 627.759 287.175 630.152 286.381 632.544 285.588",
+          "bounds": [
+            625.3670043945312,
+            285.5880126953125,
+            632.5440063476562,
+            287.968994140625
+          ],
+          "startFraction": 0.6284135876920949,
+          "endFraction": 0.6292422371965554,
+          "startMs": 12568.271753841898,
+          "endMs": 12584.844743931108,
+          "durationMs": 16.57299008920927,
+          "natural_active_updates": 1,
+          "natural_hand_visible_updates": 1,
+          "first_visible_elapsed": 12573.800000005984
+        }
+      ]
+    },
+    {
+      "case": "V21-06",
+      "feature": "dot_eye_left",
+      "contact": false,
+      "association": "centerline bounds confined to mask component bbox; contact components include outer contour",
+      "paths": [
+        {
+          "index": 58,
+          "id": "stroke-0059",
+          "length": 0.050048828125,
+          "span": 0.050048828125,
+          "start": 8099.408497333527,
+          "width": 36.202,
+          "d": "M 561.475 273.5 L 561.525 273.5",
+          "bounds": [
+            561.4749755859375,
+            273.5,
+            561.5250244140625,
+            273.5
+          ],
+          "startFraction": 0.824340751613343,
+          "endFraction": 0.8243458454777415,
+          "startMs": 16486.81503226686,
+          "endMs": 16486.91690955483,
+          "durationMs": 0.10187728797245654,
+          "natural_active_updates": 0,
+          "natural_hand_visible_updates": 0,
+          "first_visible_elapsed": 16500.999999994063
+        }
+      ]
+    },
+    {
+      "case": "V21-06",
+      "feature": "dot_eye_right",
+      "contact": false,
+      "association": "centerline bounds confined to mask component bbox; contact components include outer contour",
+      "paths": [
+        {
+          "index": 63,
+          "id": "stroke-0064",
+          "length": 1,
+          "span": 1,
+          "start": 8508.181334018707,
+          "width": 35.052,
+          "d": "M 695.5 212.13 L 694.5 212.13",
+          "bounds": [
+            694.5,
+            212.1300048828125,
+            695.5,
+            212.1300048828125
+          ],
+          "startFraction": 0.8659447906667029,
+          "endFraction": 0.866046568562198,
+          "startMs": 17318.89581333406,
+          "endMs": 17320.931371243958,
+          "durationMs": 2.0355579098977614,
+          "natural_active_updates": 0,
+          "natural_hand_visible_updates": 0,
+          "first_visible_elapsed": 17334.29999999405
+        }
+      ]
+    },
+    {
+      "case": "V21-06",
+      "feature": "nostril_left",
+      "contact": false,
+      "association": "centerline bounds confined to mask component bbox; contact components include outer contour",
+      "paths": [
+        {
+          "index": 72,
+          "id": "stroke-0073",
+          "length": 4.472482204437256,
+          "span": 4.472482204437256,
+          "start": 9725.86224412918,
+          "width": 27.844,
+          "d": "M 670.553 382.606 C 669.207 383.247 667.861 383.888 666.515 384.529",
+          "bounds": [
+            666.5150146484375,
+            382.6059875488281,
+            670.552978515625,
+            384.52899169921875
+          ],
+          "startFraction": 0.9898777910822458,
+          "endFraction": 0.9903329909086526,
+          "startMs": 19797.555821644917,
+          "endMs": 19806.65981817305,
+          "durationMs": 9.103996528134303,
+          "natural_active_updates": 1,
+          "natural_hand_visible_updates": 1,
+          "first_visible_elapsed": 19801.09999999404
+        }
+      ]
+    },
+    {
+      "case": "V21-06",
+      "feature": "nostril_right",
+      "contact": false,
+      "association": "centerline bounds confined to mask component bbox; contact components include outer contour",
+      "paths": [
+        {
+          "index": 71,
+          "id": "stroke-0072",
+          "length": 0.050048828125,
+          "span": 0.050048828125,
+          "start": 9725.812195301056,
+          "width": 30.305,
+          "d": "M 849.475 311.5 L 849.525 311.5",
+          "bounds": [
+            849.4749755859375,
+            311.5,
+            849.5250244140625,
+            311.5
+          ],
+          "startFraction": 0.9898726972178473,
+          "endFraction": 0.9898777910822458,
+          "startMs": 19797.453944356945,
+          "endMs": 19797.555821644917,
+          "durationMs": 0.10187728797245654,
+          "natural_active_updates": 0,
+          "natural_hand_visible_updates": 0,
+          "first_visible_elapsed": 19801.09999999404
+        }
+      ]
+    }
+  ]
+}

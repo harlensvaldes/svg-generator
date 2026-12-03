@@ -1,0 +1,11 @@
+Reading additional input from stdin...
+2026-12-03T15:30:14.307584Z  WARN codex_skills::interface: ignoring interface.icon_small: icon path with '..' must resolve under plugin assets/
+2026-12-03T15:30:14.307628Z  WARN codex_skills::interface: ignoring interface.icon_large: icon path with '..' must resolve under plugin assets/
+2026-12-03T15:30:14.336464Z  WARN codex_core::shell_snapshot: Failed to create shell snapshot for powershell: Shell snapshot not supported yet for PowerShell
+2026-12-03T15:30:14.402630Z ERROR codex_core::session::session: failed to load skill C:\Users\cvaldes\.agents\skills\focus-chain-size-limit\SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-03T15:30:14.882592Z  WARN codex_skills::interface: ignoring interface.icon_small: icon path with '..' must resolve under plugin assets/
+2026-12-03T15:30:14.882628Z  WARN codex_skills::interface: ignoring interface.icon_large: icon path with '..' must resolve under plugin assets/
+2026-12-03T15:30:15.092892Z  WARN codex_core_plugins::marketplace: skipping marketplace plugin with unsupported source path=C:\Users\cvaldes\.codex\.tmp\marketplaces\claude-plugins-official\.claude-plugin\marketplace.json plugin="xcode"
+2026-12-03T15:30:31.846296Z ERROR codex_core::session::session: failed to load skill C:\Users\cvaldes\.agents\skills\focus-chain-size-limit\SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-03T15:34:26.943865Z  WARN codex_core::hook_runtime: failed to resolve parent transcript path for subagent hook parent_thread_id=01a23c87-1083-7332-8cc8-fee46d3de560 error=invalid thread-store request: no rollout found for thread id 01a23c87-1083-7332-8cc8-fee46d3de560
+2026-12-03T15:35:26.603434Z  WARN codex_core::hook_runtime: failed to resolve parent transcript path for subagent hook parent_thread_id=01a23c87-1083-7332-8cc8-fee46d3de560 error=invalid thread-store request: no rollout found for thread id 01a23c87-1083-7332-8cc8-fee46d3de560

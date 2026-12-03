@@ -1,0 +1,42 @@
+{
+  "recorded_at_utc": "2026-12-03T16:10:50.024809+00:00",
+  "attempt": 2,
+  "native_tool": "image_gen.imagegen",
+  "source": "C:\\Users\\cvaldes\\.codex\\generated_images\\01a23c94-30a9-7632-b27f-edc0cd147908\\exec-bad2d40a-bfc5-4773-9e9e-bc386111e585.png",
+  "workspace_copy": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\candidates\\dibujante-bocetos-1.1.0-rc.1\\outputs\\loro-doodle-basic-20261203-160444\\loro-doodle-basic-original.png",
+  "source_sha256": "c74abd8ed8831c15c228999d0077f3c130784680d0d8b081d8485d906bd82cf1",
+  "workspace_sha256": "c74abd8ed8831c15c228999d0077f3c130784680d0d8b081d8485d906bd82cf1",
+  "byte_preservation": true,
+  "payload": "payload-attempt-02.json",
+  "composition": "composition-record-attempt-02.json",
+  "diagnostics": [
+    {
+      "file": "diagnostic-face-final.png",
+      "source_xyxy": [
+        180,
+        180,
+        595,
+        500
+      ],
+      "output_size": [
+        830,
+        640
+      ],
+      "resampling": "2x nearest-neighbor"
+    },
+    {
+      "file": "diagnostic-feet-final.png",
+      "source_xyxy": [
+        30,
+        760,
+        675,
+        1254
+      ],
+      "output_size": [
+        645,
+        494
+      ],
+      "resampling": "none"
+    }
+  ]
+}

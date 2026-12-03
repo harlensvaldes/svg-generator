@@ -1,0 +1,316 @@
+{
+  "resolution": {
+    "styles": {
+      "mode": "ilustracion-color",
+      "variant": "advanced",
+      "illustration": {
+        "id": "doodle",
+        "guidance": "Use accepted Doodle V2.1 artistic direction: personality and intention before geometry; selective exaggeration, expressive simplicity and readable acting. Invent a specific comic premise only when humor is requested; preserve explicit constraints. No technical MARK permission follows from this style.",
+        "variant_guidance": "Use subordinate expressive details and line hierarchy while keeping the spontaneous Doodle vocabulary."
+      },
+      "coloring": {
+        "id": "color-plano",
+        "guidance": "Use one opaque solid fill per intended region. Do not introduce gradients, shadows or texture."
+      }
+    },
+    "format_request": "16:9",
+    "humor_requested": false,
+    "artistic_direction": "docs/doodle-v2.1.md",
+    "technical_contract": "color-plano",
+    "eye_representation": "color-pupils",
+    "marks_enabled": false,
+    "marks": [],
+    "mark_authorization": null,
+    "operation": "original",
+    "required_obligations": [
+      "user",
+      "artistic-decisions",
+      "style",
+      "variant",
+      "format",
+      "ink",
+      "surfaces",
+      "eyes",
+      "line-integrity",
+      "background",
+      "restrictions",
+      "palette",
+      "chromatic-separation",
+      "coloring-treatment"
+    ],
+    "generation_authorized": false,
+    "note": "Resolution is not permission to generate. The agent must preserve actual user authorization separately."
+  },
+  "user_requirements": [
+    "Documentary original flat-color fixture; no generation"
+  ],
+  "artistic_decisions": {
+    "acting": "One inquisitive fox leaning slightly forward with one ear raised, paws relaxed, closed curious smile; expressive Doodle curves and selective exaggeration.",
+    "variant": "Thick silhouette, medium structural lines and thin legible internal details.",
+    "eyes": "White sclera, distinct iris and pupil; each pupil has a closed magenta ring around a dark non-magenta center, without catchlights.",
+    "surfaces": "Opaque flat orange body, cream muzzle and belly, dark brown feet and pupil centers; one solid fill per region, no shadows, gradients or textures. No magenta fills or magenta boundaries between color tones."
+  },
+  "clauses": [
+    {
+      "id": "acting",
+      "text": "One inquisitive fox leaning slightly forward with one ear raised, paws relaxed, closed curious smile; expressive Doodle curves and selective exaggeration.",
+      "source_ids": [
+        "user",
+        "artistic-decisions",
+        "style"
+      ]
+    },
+    {
+      "id": "variant",
+      "text": "Thick silhouette, medium structural lines and thin legible internal details.",
+      "source_ids": [
+        "variant"
+      ]
+    },
+    {
+      "id": "eyes",
+      "text": "White sclera, distinct iris and pupil; each pupil has a closed magenta ring around a dark non-magenta center, without catchlights.",
+      "source_ids": [
+        "eyes",
+        "eye-surface-separation"
+      ]
+    },
+    {
+      "id": "surfaces",
+      "text": "Opaque flat orange body, cream muzzle and belly, dark brown feet and pupil centers; one solid fill per region, no shadows, gradients or textures. No magenta fills or magenta boundaries between color tones.",
+      "source_ids": [
+        "surfaces",
+        "palette",
+        "chromatic-separation",
+        "coloring-treatment"
+      ]
+    },
+    {
+      "id": "frame",
+      "text": "Centered full body, 16:9 canvas with generous margins protecting ears, paws or hands and feet.",
+      "source_ids": [
+        "user",
+        "format",
+        "protected-extremities"
+      ]
+    },
+    {
+      "id": "technical",
+      "text": "Opaque #FF00FF structural strokes on #FFFFFF empty background. Continuous lines, closed regional boundaries and clear separation; no accidental gaps, duplicate contours or merged patches. No scenery, props, floor line, cast shadow, symbols, text or watermark. Return only the illustration.",
+      "source_ids": [
+        "ink",
+        "line-integrity",
+        "background",
+        "restrictions",
+        "region-closures"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "id": "user",
+      "text": "One inquisitive fox leaning slightly forward with one ear raised, paws relaxed, closed curious smile; expressive Doodle curves and selective exaggeration. / Centered full body, 16:9 canvas with generous margins protecting ears, paws or hands and feet.",
+      "source_locator": "illustrative integration fixture: resolved brief + docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "acting",
+        "frame"
+      ],
+      "disposition": "represented",
+      "reason": "Documentary integration example; no image requested"
+    },
+    {
+      "id": "artistic-decisions",
+      "text": "One inquisitive fox leaning slightly forward with one ear raised, paws relaxed, closed curious smile; expressive Doodle curves and selective exaggeration.",
+      "source_locator": "illustrative integration fixture: resolved brief + docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "acting"
+      ],
+      "disposition": "represented",
+      "reason": "Documentary integration example; no image requested"
+    },
+    {
+      "id": "style",
+      "text": "One inquisitive fox leaning slightly forward with one ear raised, paws relaxed, closed curious smile; expressive Doodle curves and selective exaggeration.",
+      "source_locator": "illustrative integration fixture: resolved brief + docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "acting"
+      ],
+      "disposition": "represented",
+      "reason": "Documentary integration example; no image requested"
+    },
+    {
+      "id": "variant",
+      "text": "Thick silhouette, medium structural lines and thin legible internal details.",
+      "source_locator": "illustrative integration fixture: resolved brief + docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "variant"
+      ],
+      "disposition": "represented",
+      "reason": "Documentary integration example; no image requested"
+    },
+    {
+      "id": "format",
+      "text": "Centered full body, 16:9 canvas with generous margins protecting ears, paws or hands and feet.",
+      "source_locator": "illustrative integration fixture: resolved brief + docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "frame"
+      ],
+      "disposition": "represented",
+      "reason": "Documentary integration example; no image requested"
+    },
+    {
+      "id": "ink",
+      "text": "Opaque #FF00FF structural strokes on #FFFFFF empty background. Continuous lines, closed regional boundaries and clear separation; no accidental gaps, duplicate contours or merged patches. No scenery, props, floor line, cast shadow, symbols, text or watermark. Return only the illustration.",
+      "source_locator": "illustrative integration fixture: resolved brief + docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "technical"
+      ],
+      "disposition": "represented",
+      "reason": "Documentary integration example; no image requested"
+    },
+    {
+      "id": "surfaces",
+      "text": "Opaque flat orange body, cream muzzle and belly, dark brown feet and pupil centers; one solid fill per region, no shadows, gradients or textures. No magenta fills or magenta boundaries between color tones.",
+      "source_locator": "illustrative integration fixture: resolved brief + docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "surfaces"
+      ],
+      "disposition": "represented",
+      "reason": "Documentary integration example; no image requested"
+    },
+    {
+      "id": "eyes",
+      "text": "White sclera, distinct iris and pupil; each pupil has a closed magenta ring around a dark non-magenta center, without catchlights.",
+      "source_locator": "illustrative integration fixture: resolved brief + docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "eyes"
+      ],
+      "disposition": "represented",
+      "reason": "Documentary integration example; no image requested"
+    },
+    {
+      "id": "line-integrity",
+      "text": "Opaque #FF00FF structural strokes on #FFFFFF empty background. Continuous lines, closed regional boundaries and clear separation; no accidental gaps, duplicate contours or merged patches. No scenery, props, floor line, cast shadow, symbols, text or watermark. Return only the illustration.",
+      "source_locator": "illustrative integration fixture: resolved brief + docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "technical"
+      ],
+      "disposition": "represented",
+      "reason": "Documentary integration example; no image requested"
+    },
+    {
+      "id": "background",
+      "text": "Opaque #FF00FF structural strokes on #FFFFFF empty background. Continuous lines, closed regional boundaries and clear separation; no accidental gaps, duplicate contours or merged patches. No scenery, props, floor line, cast shadow, symbols, text or watermark. Return only the illustration.",
+      "source_locator": "illustrative integration fixture: resolved brief + docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "technical"
+      ],
+      "disposition": "represented",
+      "reason": "Documentary integration example; no image requested"
+    },
+    {
+      "id": "restrictions",
+      "text": "Opaque #FF00FF structural strokes on #FFFFFF empty background. Continuous lines, closed regional boundaries and clear separation; no accidental gaps, duplicate contours or merged patches. No scenery, props, floor line, cast shadow, symbols, text or watermark. Return only the illustration.",
+      "source_locator": "illustrative integration fixture: resolved brief + docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "technical"
+      ],
+      "disposition": "represented",
+      "reason": "Documentary integration example; no image requested"
+    },
+    {
+      "id": "palette",
+      "text": "Opaque flat orange body, cream muzzle and belly, dark brown feet and pupil centers; one solid fill per region, no shadows, gradients or textures. No magenta fills or magenta boundaries between color tones.",
+      "source_locator": "illustrative integration fixture: resolved brief + docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "surfaces"
+      ],
+      "disposition": "represented",
+      "reason": "Documentary integration example; no image requested"
+    },
+    {
+      "id": "chromatic-separation",
+      "text": "Opaque flat orange body, cream muzzle and belly, dark brown feet and pupil centers; one solid fill per region, no shadows, gradients or textures. No magenta fills or magenta boundaries between color tones.",
+      "source_locator": "illustrative integration fixture: resolved brief + docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "surfaces"
+      ],
+      "disposition": "represented",
+      "reason": "Documentary integration example; no image requested"
+    },
+    {
+      "id": "coloring-treatment",
+      "text": "Opaque flat orange body, cream muzzle and belly, dark brown feet and pupil centers; one solid fill per region, no shadows, gradients or textures. No magenta fills or magenta boundaries between color tones.",
+      "source_locator": "illustrative integration fixture: resolved brief + docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "surfaces"
+      ],
+      "disposition": "represented",
+      "reason": "Documentary integration example; no image requested"
+    },
+    {
+      "id": "eye-surface-separation",
+      "text": "Keep pupil and sclera distinct",
+      "source_locator": "docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "eyes"
+      ],
+      "disposition": "represented",
+      "reason": "Atomic check"
+    },
+    {
+      "id": "region-closures",
+      "text": "Close required colorable region boundaries",
+      "source_locator": "docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "technical"
+      ],
+      "disposition": "represented",
+      "reason": "Atomic check"
+    },
+    {
+      "id": "protected-extremities",
+      "text": "No loss of required extremities",
+      "source_locator": "docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "frame"
+      ],
+      "disposition": "represented",
+      "reason": "Atomic check"
+    }
+  ],
+  "payload": {
+    "prompt": "One inquisitive fox leaning slightly forward with one ear raised, paws relaxed, closed curious smile; expressive Doodle curves and selective exaggeration.\n\nThick silhouette, medium structural lines and thin legible internal details.\n\nWhite sclera, distinct iris and pupil; each pupil has a closed magenta ring around a dark non-magenta center, without catchlights.\n\nOpaque flat orange body, cream muzzle and belly, dark brown feet and pupil centers; one solid fill per region, no shadows, gradients or textures. No magenta fills or magenta boundaries between color tones.\n\nCentered full body, 16:9 canvas with generous margins protecting ears, paws or hands and feet.\n\nOpaque #FF00FF structural strokes on #FFFFFF empty background. Continuous lines, closed regional boundaries and clear separation; no accidental gaps, duplicate contours or merged patches. No scenery, props, floor line, cast shadow, symbols, text or watermark. Return only the illustration.",
+    "transparent_background": false
+  },
+  "semantic_review": {
+    "status": "reviewed",
+    "notes": "Fixture reviewed against resolved mode: no alternate ocular branches, no global MARK, monochrome white surfaces or separated color as selected. Not a behavioral or generative test."
+  },
+  "unverified_capabilities": [
+    "underlying image model",
+    "exact RGB",
+    "native dimensions",
+    "extraction and animation",
+    "generative equivalence"
+  ],
+  "conflicts": [],
+  "authorization_scope": "DOCUMENTARY_ONLY; images prohibited"
+}

@@ -1,0 +1,740 @@
+[
+  {
+    "case": "V21-01",
+    "feature": "pupil_image_left_contact",
+    "seed": [
+      408,
+      375
+    ],
+    "mask": {
+      "component_label": 6,
+      "area": 3120,
+      "bbox": [
+        323,
+        303,
+        430,
+        393
+      ],
+      "centroid": [
+        383.236858974359,
+        346.3336538461538
+      ]
+    },
+    "render": {
+      "component_label": 6,
+      "area": 2707,
+      "bbox": [
+        322,
+        304,
+        429,
+        393
+      ],
+      "centroid": [
+        381.3542667159217,
+        344.7399335057259
+      ]
+    },
+    "render_binary_rule": "luminance<128; descriptive measurement only",
+    "original_contact": true,
+    "area_ratio": 0.8676282051282052,
+    "centroid_shift_px": 2.466596467811808,
+    "component_iou": 0.837590665405235
+  },
+  {
+    "case": "V21-01",
+    "feature": "pupil_image_right_contact",
+    "seed": [
+      499,
+      354
+    ],
+    "mask": {
+      "component_label": 5,
+      "area": 2784,
+      "bbox": [
+        457,
+        273,
+        547,
+        367
+      ],
+      "centroid": [
+        501.1002155172414,
+        321.4371408045977
+      ]
+    },
+    "render": {
+      "component_label": 5,
+      "area": 2248,
+      "bbox": [
+        458,
+        274,
+        547,
+        366
+      ],
+      "centroid": [
+        501.8758896797153,
+        323.6490213523132
+      ]
+    },
+    "render_binary_rule": "luminance<128; descriptive measurement only",
+    "original_contact": true,
+    "area_ratio": 0.8074712643678161,
+    "centroid_shift_px": 2.343946664003236,
+    "component_iou": 0.8022922636103151
+  },
+  {
+    "case": "V21-02",
+    "feature": "dot_eye_left",
+    "seed": [
+      498,
+      188
+    ],
+    "mask": {
+      "component_label": 6,
+      "area": 691,
+      "bbox": [
+        484,
+        172,
+        513,
+        203
+      ],
+      "centroid": [
+        498.24746743849494,
+        187.03907380607814
+      ]
+    },
+    "render": {
+      "component_label": 6,
+      "area": 595,
+      "bbox": [
+        485,
+        174,
+        513,
+        202
+      ],
+      "centroid": [
+        498.58655462184873,
+        187.3966386554622
+      ]
+    },
+    "render_binary_rule": "luminance<128; descriptive measurement only",
+    "original_contact": false,
+    "area_ratio": 0.8610709117221418,
+    "centroid_shift_px": 0.49278061998201433,
+    "component_iou": 0.8610709117221418
+  },
+  {
+    "case": "V21-02",
+    "feature": "dot_eye_right",
+    "seed": [
+      572,
+      162
+    ],
+    "mask": {
+      "component_label": 4,
+      "area": 644,
+      "bbox": [
+        558,
+        147,
+        586,
+        176
+      ],
+      "centroid": [
+        571.4037267080745,
+        161.277950310559
+      ]
+    },
+    "render": {
+      "component_label": 4,
+      "area": 567,
+      "bbox": [
+        559,
+        148,
+        586,
+        176
+      ],
+      "centroid": [
+        571.5696649029983,
+        161.49559082892415
+      ]
+    },
+    "render_binary_rule": "luminance<128; descriptive measurement only",
+    "original_contact": false,
+    "area_ratio": 0.8804347826086957,
+    "centroid_shift_px": 0.27368390484064414,
+    "component_iou": 0.8804347826086957
+  },
+  {
+    "case": "V21-02",
+    "feature": "nostril_left",
+    "seed": [
+      643,
+      211
+    ],
+    "mask": {
+      "component_label": 7,
+      "area": 490,
+      "bbox": [
+        631,
+        199,
+        655,
+        224
+      ],
+      "centroid": [
+        642.4857142857143,
+        211.24285714285713
+      ]
+    },
+    "render": {
+      "component_label": 7,
+      "area": 438,
+      "bbox": [
+        631,
+        200,
+        655,
+        223
+      ],
+      "centroid": [
+        642.5,
+        211.30593607305937
+      ]
+    },
+    "render_binary_rule": "luminance<128; descriptive measurement only",
+    "original_contact": false,
+    "area_ratio": 0.8938775510204081,
+    "centroid_shift_px": 0.0646763717915006,
+    "component_iou": 0.8938775510204081
+  },
+  {
+    "case": "V21-02",
+    "feature": "nostril_right",
+    "seed": [
+      746,
+      167
+    ],
+    "mask": {
+      "component_label": 5,
+      "area": 440,
+      "bbox": [
+        735,
+        155,
+        758,
+        179
+      ],
+      "centroid": [
+        746.0159090909091,
+        166.8840909090909
+      ]
+    },
+    "render": {
+      "component_label": 5,
+      "area": 375,
+      "bbox": [
+        736,
+        156,
+        757,
+        179
+      ],
+      "centroid": [
+        746.0,
+        167.0
+      ]
+    },
+    "render_binary_rule": "luminance<128; descriptive measurement only",
+    "original_contact": false,
+    "area_ratio": 0.8522727272727273,
+    "centroid_shift_px": 0.11699579705667669,
+    "component_iou": 0.8522727272727273
+  },
+  {
+    "case": "V21-04",
+    "feature": "dot_eye_left",
+    "seed": [
+      475,
+      193
+    ],
+    "mask": {
+      "component_label": 5,
+      "area": 649,
+      "bbox": [
+        460,
+        178,
+        489,
+        207
+      ],
+      "centroid": [
+        474.2788906009245,
+        192.56548536209553
+      ]
+    },
+    "render": {
+      "component_label": 6,
+      "area": 576,
+      "bbox": [
+        461,
+        180,
+        489,
+        207
+      ],
+      "centroid": [
+        474.25868055555554,
+        192.75694444444446
+      ]
+    },
+    "render_binary_rule": "luminance<128; descriptive measurement only",
+    "original_contact": false,
+    "area_ratio": 0.8875192604006163,
+    "centroid_shift_px": 0.19252279383935114,
+    "component_iou": 0.8875192604006163
+  },
+  {
+    "case": "V21-04",
+    "feature": "dot_eye_right",
+    "seed": [
+      556,
+      166
+    ],
+    "mask": {
+      "component_label": 4,
+      "area": 471,
+      "bbox": [
+        544,
+        154,
+        569,
+        178
+      ],
+      "centroid": [
+        555.895966029724,
+        165.4288747346072
+      ]
+    },
+    "render": {
+      "component_label": 4,
+      "area": 425,
+      "bbox": [
+        545,
+        154,
+        568,
+        178
+      ],
+      "centroid": [
+        556.0776470588236,
+        165.4964705882353
+      ]
+    },
+    "render_binary_rule": "luminance<128; descriptive measurement only",
+    "original_contact": false,
+    "area_ratio": 0.9023354564755839,
+    "centroid_shift_px": 0.1938483834401952,
+    "component_iou": 0.9023354564755839
+  },
+  {
+    "case": "V21-04",
+    "feature": "nostril_left",
+    "seed": [
+      606,
+      211
+    ],
+    "mask": {
+      "component_label": 7,
+      "area": 333,
+      "bbox": [
+        596,
+        201,
+        617,
+        222
+      ],
+      "centroid": [
+        605.993993993994,
+        211.018018018018
+      ]
+    },
+    "render": {
+      "component_label": 7,
+      "area": 293,
+      "bbox": [
+        597,
+        202,
+        616,
+        221
+      ],
+      "centroid": [
+        606.0,
+        211.0
+      ]
+    },
+    "render_binary_rule": "luminance<128; descriptive measurement only",
+    "original_contact": false,
+    "area_ratio": 0.8798798798798799,
+    "centroid_shift_px": 0.018992658619632147,
+    "component_iou": 0.8798798798798799
+  },
+  {
+    "case": "V21-04",
+    "feature": "nostril_right",
+    "seed": [
+      685,
+      187
+    ],
+    "mask": {
+      "component_label": 6,
+      "area": 285,
+      "bbox": [
+        676,
+        178,
+        695,
+        197
+      ],
+      "centroid": [
+        684.7894736842105,
+        186.94035087719297
+      ]
+    },
+    "render": {
+      "component_label": 5,
+      "area": 221,
+      "bbox": [
+        677,
+        179,
+        694,
+        196
+      ],
+      "centroid": [
+        685.0,
+        187.0
+      ]
+    },
+    "render_binary_rule": "luminance<128; descriptive measurement only",
+    "original_contact": false,
+    "area_ratio": 0.775438596491228,
+    "centroid_shift_px": 0.21881349933571267,
+    "component_iou": 0.775438596491228
+  },
+  {
+    "case": "V21-05",
+    "feature": "pupil_left",
+    "seed": [
+      567,
+      249
+    ],
+    "mask": {
+      "component_label": 7,
+      "area": 410,
+      "bbox": [
+        556,
+        237,
+        579,
+        261
+      ],
+      "centroid": [
+        566.8707317073171,
+        248.7219512195122
+      ]
+    },
+    "render": {
+      "component_label": 7,
+      "area": 234,
+      "bbox": [
+        559,
+        237,
+        574,
+        256
+      ],
+      "centroid": [
+        566.1623931623932,
+        246.0
+      ]
+    },
+    "render_binary_rule": "luminance<128; descriptive measurement only",
+    "original_contact": false,
+    "area_ratio": 0.5707317073170731,
+    "centroid_shift_px": 2.8126076753839673,
+    "component_iou": 0.5333333333333333
+  },
+  {
+    "case": "V21-05",
+    "feature": "pupil_right",
+    "seed": [
+      668,
+      249
+    ],
+    "mask": {
+      "component_label": 8,
+      "area": 401,
+      "bbox": [
+        658,
+        238,
+        680,
+        261
+      ],
+      "centroid": [
+        668.4064837905237,
+        248.71571072319202
+      ]
+    },
+    "render": {
+      "component_label": 8,
+      "area": 358,
+      "bbox": [
+        658,
+        238,
+        680,
+        260
+      ],
+      "centroid": [
+        668.463687150838,
+        248.4385474860335
+      ]
+    },
+    "render_binary_rule": "luminance<128; descriptive measurement only",
+    "original_contact": false,
+    "area_ratio": 0.8927680798004988,
+    "centroid_shift_px": 0.28300474282851845,
+    "component_iou": 0.8927680798004988
+  },
+  {
+    "case": "V21-05",
+    "feature": "nostril_left",
+    "seed": [
+      606,
+      286
+    ],
+    "mask": {
+      "component_label": 9,
+      "area": 115,
+      "bbox": [
+        600,
+        280,
+        614,
+        291
+      ],
+      "centroid": [
+        605.9565217391304,
+        285.4
+      ]
+    },
+    "render": {
+      "component_label": 9,
+      "area": 75,
+      "bbox": [
+        601,
+        282,
+        614,
+        290
+      ],
+      "centroid": [
+        607.24,
+        285.5733333333333
+      ]
+    },
+    "render_binary_rule": "luminance<128; descriptive measurement only",
+    "original_contact": false,
+    "area_ratio": 0.6521739130434783,
+    "centroid_shift_px": 1.2951296809854123,
+    "component_iou": 0.6239316239316239
+  },
+  {
+    "case": "V21-05",
+    "feature": "nostril_right",
+    "seed": [
+      629,
+      286
+    ],
+    "mask": {
+      "component_label": 10,
+      "area": 110,
+      "bbox": [
+        624,
+        280,
+        637,
+        292
+      ],
+      "centroid": [
+        630.4909090909091,
+        285.6727272727273
+      ]
+    },
+    "render": {
+      "component_label": 10,
+      "area": 74,
+      "bbox": [
+        622,
+        283,
+        635,
+        291
+      ],
+      "centroid": [
+        628.3108108108108,
+        286.3783783783784
+      ]
+    },
+    "render_binary_rule": "luminance<128; descriptive measurement only",
+    "original_contact": false,
+    "area_ratio": 0.6727272727272727,
+    "centroid_shift_px": 2.2914563041424176,
+    "component_iou": 0.5462184873949579
+  },
+  {
+    "case": "V21-06",
+    "feature": "dot_eye_left",
+    "seed": [
+      562,
+      271
+    ],
+    "mask": {
+      "component_label": 6,
+      "area": 1115,
+      "bbox": [
+        542,
+        255,
+        580,
+        292
+      ],
+      "centroid": [
+        561.0125560538116,
+        272.81434977578476
+      ]
+    },
+    "render": {
+      "component_label": 6,
+      "area": 1007,
+      "bbox": [
+        544,
+        255,
+        579,
+        292
+      ],
+      "centroid": [
+        561.0,
+        273.0
+      ]
+    },
+    "render_binary_rule": "luminance<128; descriptive measurement only",
+    "original_contact": false,
+    "area_ratio": 0.9031390134529148,
+    "centroid_shift_px": 0.1860743406235492,
+    "component_iou": 0.9031390134529148
+  },
+  {
+    "case": "V21-06",
+    "feature": "dot_eye_right",
+    "seed": [
+      695,
+      212
+    ],
+    "mask": {
+      "component_label": 4,
+      "area": 1072,
+      "bbox": [
+        677,
+        194,
+        714,
+        231
+      ],
+      "centroid": [
+        694.6884328358209,
+        211.64832089552237
+      ]
+    },
+    "render": {
+      "component_label": 4,
+      "area": 984,
+      "bbox": [
+        677,
+        195,
+        713,
+        230
+      ],
+      "centroid": [
+        694.5,
+        211.65853658536585
+      ]
+    },
+    "render_binary_rule": "luminance<128; descriptive measurement only",
+    "original_contact": false,
+    "area_ratio": 0.917910447761194,
+    "centroid_shift_px": 0.18870954913432644,
+    "component_iou": 0.917910447761194
+  },
+  {
+    "case": "V21-06",
+    "feature": "nostril_left",
+    "seed": [
+      670,
+      382
+    ],
+    "mask": {
+      "component_label": 8,
+      "area": 887,
+      "bbox": [
+        653,
+        366,
+        687,
+        399
+      ],
+      "centroid": [
+        669.5783540022547,
+        382.2378804960541
+      ]
+    },
+    "render": {
+      "component_label": 8,
+      "area": 718,
+      "bbox": [
+        653,
+        369,
+        684,
+        398
+      ],
+      "centroid": [
+        668.0306406685237,
+        383.0431754874652
+      ]
+    },
+    "render_binary_rule": "luminance<128; descriptive measurement only",
+    "original_contact": false,
+    "area_ratio": 0.8094701240135288,
+    "centroid_shift_px": 1.7446823741302178,
+    "component_iou": 0.7973124300111982
+  },
+  {
+    "case": "V21-06",
+    "feature": "nostril_right",
+    "seed": [
+      849,
+      311
+    ],
+    "mask": {
+      "component_label": 7,
+      "area": 856,
+      "bbox": [
+        832,
+        295,
+        865,
+        328
+      ],
+      "centroid": [
+        848.1226635514018,
+        311.2815420560748
+      ]
+    },
+    "render": {
+      "component_label": 7,
+      "area": 701,
+      "bbox": [
+        834,
+        296,
+        865,
+        327
+      ],
+      "centroid": [
+        849.0,
+        311.0
+      ]
+    },
+    "render_binary_rule": "luminance<128; descriptive measurement only",
+    "original_contact": false,
+    "area_ratio": 0.8189252336448598,
+    "centroid_shift_px": 0.9214039143489917,
+    "component_iou": 0.8189252336448598
+  }
+]

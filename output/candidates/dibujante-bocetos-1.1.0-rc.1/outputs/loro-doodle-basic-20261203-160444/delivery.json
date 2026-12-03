@@ -1,0 +1,40 @@
+{
+  "image": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\candidates\\dibujante-bocetos-1.1.0-rc.1\\outputs\\loro-doodle-basic-20261203-160444\\loro-doodle-basic-original.png",
+  "brief": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\candidates\\dibujante-bocetos-1.1.0-rc.1\\outputs\\loro-doodle-basic-20261203-160444\\brief.json",
+  "prompt": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\candidates\\dibujante-bocetos-1.1.0-rc.1\\outputs\\loro-doodle-basic-20261203-160444\\prompt-attempt-02.txt",
+  "payload": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\candidates\\dibujante-bocetos-1.1.0-rc.1\\outputs\\loro-doodle-basic-20261203-160444\\payload-attempt-02.json",
+  "composition": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\candidates\\dibujante-bocetos-1.1.0-rc.1\\outputs\\loro-doodle-basic-20261203-160444\\composition-record-attempt-02.json",
+  "resolution": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\candidates\\dibujante-bocetos-1.1.0-rc.1\\outputs\\loro-doodle-basic-20261203-160444\\resolution.json",
+  "validation": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\candidates\\dibujante-bocetos-1.1.0-rc.1\\outputs\\loro-doodle-basic-20261203-160444\\validation-final.json",
+  "metrics": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\candidates\\dibujante-bocetos-1.1.0-rc.1\\outputs\\loro-doodle-basic-20261203-160444\\metrics-final.json",
+  "native_tool": "image_gen.imagegen",
+  "byte_preservation": [
+    {
+      "receipt": "generation-attempt-01.json",
+      "file": "original-attempt-01.png",
+      "sha256": "b8a6e870e3c8c721966c4395511caca10b34203814c4915e8f62eef4bbe42d93",
+      "byte_preservation": true
+    },
+    {
+      "receipt": "generation-attempt-02.json",
+      "file": "loro-doodle-basic-original.png",
+      "sha256": "c74abd8ed8831c15c228999d0077f3c130784680d0d8b081d8485d906bd82cf1",
+      "byte_preservation": true
+    }
+  ],
+  "payload_prompt_record_match": true,
+  "structural_check": {
+    "ok": true,
+    "errors": [],
+    "scope": "structural integration only; not semantic certification or generative equivalence"
+  },
+  "MARK_enabled": false,
+  "graphic_conformity": "CONFORME under operational visual boceto-regions contract, with measured nonexact RGB and nonbinding margin observations; exact RGB is not certified",
+  "static_original": "APTO CON OBSERVACIONES at inspected raster scale",
+  "extraction": "NO VERIFICADO",
+  "notes": [
+    "No MARK or solid features.",
+    "Original RGB preserved; narrow margins, no clipping.",
+    "Two native generations, one ordinary correction; first original and original verdict preserved."
+  ]
+}

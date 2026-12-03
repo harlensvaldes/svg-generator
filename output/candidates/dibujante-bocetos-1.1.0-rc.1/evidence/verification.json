@@ -1,0 +1,63 @@
+{
+  "profile_core_equality": true,
+  "same_role_no_duplicate_specialist": true,
+  "check-0": {
+    "exit": 0,
+    "args": [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\candidates\\dibujante-bocetos-1.1.0-rc.1\\tests",
+      "-v"
+    ]
+  },
+  "check-1": {
+    "exit": 0,
+    "args": [
+      "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\candidates\\dibujante-bocetos-1.1.0-rc.1\\scripts\\candidate_integration.py",
+      "dependencies"
+    ]
+  },
+  "check-2": {
+    "exit": 0,
+    "args": [
+      "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\candidates\\dibujante-bocetos-1.1.0-rc.1\\scripts\\candidate_integration.py",
+      "check",
+      "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\candidates\\dibujante-bocetos-1.1.0-rc.1\\examples\\cel-shading.json"
+    ]
+  },
+  "check-3": {
+    "exit": 0,
+    "args": [
+      "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\candidates\\dibujante-bocetos-1.1.0-rc.1\\scripts\\candidate_integration.py",
+      "check",
+      "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\candidates\\dibujante-bocetos-1.1.0-rc.1\\examples\\flat-color.json"
+    ]
+  },
+  "check-4": {
+    "exit": 0,
+    "args": [
+      "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\candidates\\dibujante-bocetos-1.1.0-rc.1\\scripts\\candidate_integration.py",
+      "check",
+      "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\candidates\\dibujante-bocetos-1.1.0-rc.1\\examples\\monochrome.json"
+    ]
+  },
+  "resolve-sketch": {
+    "exit": 0,
+    "marks_enabled": false
+  },
+  "resolve-flat": {
+    "exit": 0,
+    "marks_enabled": false
+  },
+  "resolve-cel": {
+    "exit": 0,
+    "marks_enabled": false
+  },
+  "protected_files": {
+    "count": 348,
+    "changed": []
+  },
+  "images_generated": 0
+}

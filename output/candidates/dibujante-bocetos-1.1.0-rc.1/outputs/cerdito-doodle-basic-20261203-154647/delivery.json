@@ -1,0 +1,48 @@
+{
+  "image": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\candidates\\dibujante-bocetos-1.1.0-rc.1\\outputs\\cerdito-doodle-basic-20261203-154647\\cerdito-doodle-basic-original.png",
+  "brief": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\candidates\\dibujante-bocetos-1.1.0-rc.1\\outputs\\cerdito-doodle-basic-20261203-154647\\brief.json",
+  "prompt": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\candidates\\dibujante-bocetos-1.1.0-rc.1\\outputs\\cerdito-doodle-basic-20261203-154647\\prompt-attempt-03.txt",
+  "payload": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\candidates\\dibujante-bocetos-1.1.0-rc.1\\outputs\\cerdito-doodle-basic-20261203-154647\\payload-attempt-03.json",
+  "composition": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\candidates\\dibujante-bocetos-1.1.0-rc.1\\outputs\\cerdito-doodle-basic-20261203-154647\\composition-record-attempt-03.json",
+  "validation": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\candidates\\dibujante-bocetos-1.1.0-rc.1\\outputs\\cerdito-doodle-basic-20261203-154647\\validation-final.json",
+  "metrics": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\candidates\\dibujante-bocetos-1.1.0-rc.1\\outputs\\cerdito-doodle-basic-20261203-154647\\metrics-final.json",
+  "source_manifest": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\candidates\\dibujante-bocetos-1.1.0-rc.1\\outputs\\cerdito-doodle-basic-20261203-154647\\source-manifest.json",
+  "preservation_checks": [
+    {
+      "receipt": "generation-attempt-01.json",
+      "file": "original-attempt-01.png",
+      "recorded_sha256": "d1f540bc3fbbd8de4c309a09588ea981f6ac619019a2621b36f9567f72fc0172",
+      "actual_sha256": "d1f540bc3fbbd8de4c309a09588ea981f6ac619019a2621b36f9567f72fc0172",
+      "matches": true,
+      "source_matches": true
+    },
+    {
+      "receipt": "generation-attempt-02.json",
+      "file": "original-attempt-02.png",
+      "recorded_sha256": "f9f8688bb8169bebff04982dffd602ae3c8ad35718607f16d402e86f3dcd415b",
+      "actual_sha256": "f9f8688bb8169bebff04982dffd602ae3c8ad35718607f16d402e86f3dcd415b",
+      "matches": true,
+      "source_matches": true
+    },
+    {
+      "receipt": "generation-attempt-03.json",
+      "file": "cerdito-doodle-basic-original.png",
+      "recorded_sha256": "2e76e6a74bb33e3474a222b8d9391f28cb0930e60f5bb16cca18dc487860c437",
+      "actual_sha256": "2e76e6a74bb33e3474a222b8d9391f28cb0930e60f5bb16cca18dc487860c437",
+      "matches": true,
+      "source_matches": true
+    }
+  ],
+  "payload_prompt_record_match": true,
+  "structural_check_reused": {
+    "ok": true,
+    "errors": [],
+    "scope": "structural integration only; not semantic certification or generative equivalence"
+  },
+  "native_tool": "image_gen.imagegen",
+  "notes": [
+    "A03-EYE: iris contacts external eye boundary; graphical NO CONFORME, original raster APTO CON OBSERVACIONES.",
+    "Exact RGB not obtained; palette preserved.",
+    "Real mask, SVG and full S unverified."
+  ]
+}

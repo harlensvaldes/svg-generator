@@ -1,0 +1,40 @@
+<!doctype html><meta charset="utf-8"><title>V2.1 — reproducción de evidencia</title>
+<link rel="stylesheet" href="/studio/static/extras.css">
+<style>body{font:16px system-ui;margin:16px;background:#eee}#stage{position:relative;width:768px;height:768px;overflow:hidden;background:white}#drawing{position:absolute;inset:0;width:100%;height:100%}#hand{pointer-events:none}button,select{font:inherit;margin:4px}</style>
+<p>Banco de evidencia: componentes originales AnimationRenderer + AnimationTimeline. Duración 20 s; sin modificar SVG ni orden.</p>
+<select id="caseSelect"></select><button onclick="loadCase(caseSelect.value)">Cargar</button><button onclick="startNatural()">Reproducir</button><button onclick="timeline.pause()">Pausa</button><span id="status"></span>
+<div id="stage"><svg id="drawing"></svg><img id="color" hidden><img id="hand" class="drawing-hand" src="/studio/static/drawing-hand.png" hidden></div>
+<script src="/studio/static/animation-renderer.js"></script><script src="/studio/static/animation-timeline.js"></script>
+<script>
+const stage=document.getElementById('stage'),drawing=document.getElementById('drawing'),hand=document.getElementById('hand'),color=document.getElementById('color');
+const renderer=AnimationRenderer.create({drawing,color,hand,stage});
+let paths=[],inventory=[],logs=[],currentCase=null,recording=false,naturalDone=false,runStart=0;
+const timeline=AnimationTimeline.create({onUpdate:s=>{
+ renderer.render(s,{enabled:true,size:100});
+ document.getElementById('status').textContent=(currentCase||'')+' '+s.elapsed.toFixed(1)+' ms';
+ if(recording){
+   const active=inventory.findIndex(p=>s.drawingProgress>p.startFraction&&s.drawingProgress<p.endFraction);
+   logs.push({elapsed:s.elapsed,wall:performance.now()-runStart,phase:s.phase,running:s.running,active,
+    hand:{hidden:hand.hidden,left:hand.style.left,top:hand.style.top},
+    visible:paths.map((p,i)=>p.style.visibility==='hidden'?null:i).filter(i=>i!==null),
+    activeDash:active<0?null:paths[active].style.strokeDashoffset});
+   if(s.elapsed>=20000){recording=false;naturalDone=true;}
+ }
+}});
+async function loadCase(id){
+ recording=false;timeline.pause();currentCase=id;
+ const svgText=await (await fetch(id+'/strokes.svg')).text();
+ const source=[...new DOMParser().parseFromString(svgText,'image/svg+xml').querySelectorAll('path')];
+ renderer.load(svgText);paths=[...drawing.querySelectorAll('path')];
+ const attrs=['d','fill','stroke','stroke-width','stroke-linecap','stroke-linejoin'];
+ if(paths.length!==source.length||paths.some((p,i)=>attrs.some(a=>p.getAttribute(a)!==source[i].getAttribute(a))))throw Error('mapping mismatch');
+ let sum=0;inventory=paths.map((p,i)=>{const length=p.getTotalLength(),span=Math.max(length,.001),b=p.getBBox();const v={index:i,id:source[i].id,length,span,start:sum,width:Number(source[i].getAttribute('stroke-width')),d:source[i].getAttribute('d'),bounds:[b.x,b.y,b.x+b.width,b.y+b.height]};sum+=span;return v});
+ inventory.forEach(p=>{p.startFraction=p.start/sum;p.endFraction=(p.start+p.span)/sum;p.startMs=p.startFraction*20000;p.endMs=p.endFraction*20000;p.durationMs=p.endMs-p.startMs});
+ timeline.configure({drawingDuration:20000,rate:1,colorDuration:0,hasColor:false});timeline.seek(0);
+ return {case:id,mappingVerified:true,count:paths.length,totalSpan:sum,inventory};
+}
+function startNatural(){logs=[];naturalDone=false;runStart=performance.now();recording=true;timeline.restart(true);return currentCase}
+function seekPath(index,fraction=.5){recording=false;timeline.pause();const p=inventory[index];timeline.seek(p.startMs+(p.endMs-p.startMs)*fraction);return {case:currentCase,path:p,state:timeline.state(),hand:{hidden:hand.hidden,left:hand.style.left,top:hand.style.top},visibility:paths[index].style.visibility,dashoffset:paths[index].style.strokeDashoffset};}
+for(let i=1;i<=6;i++){const id='V21-0'+i;caseSelect.add(new Option(id,id));}
+loadCase('V21-01');
+</script>

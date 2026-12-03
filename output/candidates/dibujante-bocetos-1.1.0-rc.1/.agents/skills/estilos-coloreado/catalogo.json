@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "version": "0.1.0",
+  "dimension": "coloring",
+  "styles": [
+    {
+      "id": "sin-color",
+      "name": "Sin color",
+      "mode": "boceto",
+      "guidance": "Leave all interiors and the background white. Apply no fills, textures or shadows."
+    },
+    {
+      "id": "color-plano",
+      "name": "Color plano",
+      "mode": "ilustracion-color",
+      "guidance": "Use one opaque solid fill per intended region. Do not introduce gradients, shadows or texture."
+    },
+    {
+      "id": "cel-shading",
+      "name": "Cel shading",
+      "mode": "ilustracion-color",
+      "guidance": "Use a base tone, shadow and highlight in main color families where readable, with hard edges and a coherent light direction. Do not outline tonal transitions in magenta; no gradients or textures."
+    }
+  ]
+}

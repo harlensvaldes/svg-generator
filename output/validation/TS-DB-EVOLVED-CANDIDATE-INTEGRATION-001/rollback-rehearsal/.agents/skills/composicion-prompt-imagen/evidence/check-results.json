@@ -1,0 +1,83 @@
+{
+  "checks": [
+    {
+      "id": "V21-01",
+      "structural_coverage": "PASS",
+      "payload_allowlist": "PASS",
+      "comparison": {
+        "before_characters": 9782,
+        "after_characters": 2203,
+        "reduction_percent": 77.5,
+        "semantic_review": "Frozen acting retained; repeated gaze, framing and primitive definitions consolidated; documentary review only"
+      }
+    },
+    {
+      "id": "V21-02",
+      "structural_coverage": "PASS",
+      "payload_allowlist": "PASS",
+      "comparison": {
+        "before_characters": 9866,
+        "after_characters": 2459,
+        "reduction_percent": 75.1,
+        "semantic_review": "Frozen acting retained; repeated gaze, framing and primitive definitions consolidated; documentary review only"
+      }
+    },
+    {
+      "id": "V21-03",
+      "structural_coverage": "PASS",
+      "payload_allowlist": "PASS",
+      "comparison": {
+        "before_characters": 10023,
+        "after_characters": 2478,
+        "reduction_percent": 75.3,
+        "semantic_review": "Frozen acting retained; repeated gaze, framing and primitive definitions consolidated; documentary review only"
+      }
+    },
+    {
+      "id": "V21-04",
+      "structural_coverage": "PASS",
+      "payload_allowlist": "PASS",
+      "comparison": {
+        "before_characters": 10138,
+        "after_characters": 2434,
+        "reduction_percent": 76.0,
+        "semantic_review": "Frozen acting retained; repeated gaze, framing and primitive definitions consolidated; documentary review only"
+      }
+    },
+    {
+      "id": "V21-05",
+      "structural_coverage": "PASS",
+      "payload_allowlist": "PASS",
+      "comparison": {
+        "before_characters": 8625,
+        "after_characters": 2053,
+        "reduction_percent": 76.2,
+        "semantic_review": "Frozen acting retained; repeated gaze, framing and primitive definitions consolidated; documentary review only"
+      }
+    },
+    {
+      "id": "V21-06",
+      "structural_coverage": "PASS",
+      "payload_allowlist": "PASS",
+      "comparison": {
+        "before_characters": 8689,
+        "after_characters": 2195,
+        "reduction_percent": 74.7,
+        "semantic_review": "Frozen acting retained; repeated gaze, framing and primitive definitions consolidated; documentary review only"
+      }
+    },
+    {
+      "id": "seahorse",
+      "structural_coverage": "PASS",
+      "payload_allowlist": "PASS",
+      "comparison": {
+        "before_characters": 4053,
+        "after_characters": 1821,
+        "reduction_percent": 55.1
+      }
+    }
+  ],
+  "semantic_review": "references/conservation-review.md",
+  "generative_equivalence": "NOT_VERIFIED",
+  "images_generated": 0
+}

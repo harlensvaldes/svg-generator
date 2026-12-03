@@ -1,0 +1,347 @@
+{
+  "status": "DOCUMENTARY_ONLY",
+  "source_sha256": "f244b9b315a5f8f89203763efcd2db85b2455689c32ebca2fce0f6db712b24d0",
+  "examples": [
+    {
+      "id": "V21-02-compact-proposal",
+      "source_intention": {
+        "id": "V21-02",
+        "variant": "basic",
+        "subject": "one very round hippopotamus with a broad recognizable muzzle, small rounded ears, four short limbs and a short tail; no clothing or props",
+        "request": "Hipopotamo humoristico basico de cuerpo entero; dot eyes intencionales",
+        "humor": true,
+        "personality": "An immensely self-important performer convinced that he is exquisitely delicate.",
+        "intention": "Hold a tiny precise ballet balance with absolute seriousness despite a very heavy round body.",
+        "comic_premise": "The mismatch between enormous rounded weight and an excessively dainty, solemn balance.",
+        "pose": "An upright three-quarter ballet balance on the toes of one small hind foot. The other short hind leg bends and lifts sideways with its toes pointed. One short foreleg curves delicately across the chest; the other extends gently sideways with its paw turned upward. The round belly shifts to counterbalance the lifted leg. Keep all four limbs and their attachment points coherent and readable, with a clear asymmetric silhouette.",
+        "expression": "Comically solemn concentration: chin lifted slightly, small pursed closed mouth, one gently raised eyebrow and one concentrated brow. No smile. Two small dot eyes look toward the lifted foot through their purposeful placement on the tilted face.",
+        "eye": "Two intentional compact solid magenta dot eyes represent the entire simplified eyes. Do not add outer eye contours, sclera shapes, iris rings or hollow pupil rings. The dots are distinct and separated from the eyebrows and muzzle.",
+        "framing": "full body, three-quarter view, all required extremities visible, generous white margins on every side",
+        "detail": "Use broad simple shapes and only the essential internal lines. The elegance comes from body weight, forepaw gestures and seriousness, not from costume, tutu, props, floor lines or expression symbols.",
+        "recorded_at_utc": "2026-12-03 13:48:14 UTC",
+        "decision_origin": {
+          "subject_and_test_constraints": "Owner-approved V2.1 six-case matrix",
+          "open_artistic_decisions": "dibujante-bocetos autonomous pre-generation decisions",
+          "technical_contract": "Owner-authorized V2.1 experimental amendment; not C1 and not installed stable permission",
+          "format": "Owner-approved test 1:1, full body, one subject, blank white background",
+          "variant": "Owner-approved case matrix",
+          "pose_and_emotion": "dibujante-bocetos autonomous decision"
+        },
+        "contract_roles": {
+          "STROKE": [
+            "body silhouette and limb contours",
+            "muzzle boundary",
+            "eyebrow lines",
+            "closed-mouth line",
+            "minimal toe divisions"
+          ],
+          "MARK": [
+            "two dot eyes",
+            "two small nostril dots"
+          ],
+          "REGION": [
+            "body",
+            "muzzle",
+            "ears",
+            "limb surfaces"
+          ]
+        },
+        "protected_extremities": "All required head, ears, hands or paws, feet and tail; no intentional crop",
+        "revisions_after_generation": "No generation has occurred; no retrospective selection or correction authorized"
+      },
+      "prompt": "Create one clean, vector-like static Doodle sketch with spontaneous expressive simplicity and visual charm. Preserve personality and body acting; a generic smile, large eyes or added detail do not replace the resolved communicative intent. Exaggerate selectively without deforming every feature.\n\nPERSONALITY AND INTENTION\nAn immensely self-important performer convinced that he is exquisitely delicate. Hold a tiny precise ballet balance with absolute seriousness despite a very heavy round body.\nComic tension: The mismatch between enormous rounded weight and an excessively dainty, solemn balance.\n\nVISIBLE ACTING\nSubject: one very round hippopotamus with a broad recognizable muzzle, small rounded ears, four short limbs and a short tail; no clothing or props.\nPose: An upright three-quarter ballet balance on the toes of one small hind foot. The other short hind leg bends and lifts sideways with its toes pointed. One short foreleg curves delicately across the chest; the other extends gently sideways with its paw turned upward. The round belly shifts to counterbalance the lifted leg. Keep all four limbs and their attachment points coherent and readable, with a clear asymmetric silhouette.\nExpression: Comically solemn concentration: chin lifted slightly, small pursed closed mouth, one gently raised eyebrow and one concentrated brow. No smile. Two small dot eyes look toward the lifted foot through their purposeful placement on the tilted face.\nFraming: full body, three-quarter view, all required extremities visible, generous white margins on every side.\nDetails: Use broad simple shapes and only the essential internal lines. The elegance comes from body weight, forepaw gestures and seriousness, not from costume, tutu, props, floor lines or expression symbols.\n\nEYE REPRESENTATION\nTwo intentional compact solid magenta dot eyes represent the entire simplified eyes. Do not add outer eye contours, sclera shapes, iris rings or hollow pupil rings. The dots are distinct and separated from the eyebrows and muzzle.\n\nBASIC VARIANT: Simple recognizable shapes, essential contours and minimal meaningful internal detail. One uniform readable stroke width for all external and internal structural lines. Avoid complex anatomy and dense repeated patterns; preserve required regional boundaries and the character acting. Mark diameter does not change structural stroke width.\n\nTECHNICAL CONTRACT\nSTROKE means structural outlines or intentional open lines; REGION means a closed boundary with a white independently colorable interior; MARK means only an intentional compact solid feature listed below, with no independently colorable interior. The specific MARK permission does not allow filling a REGION or an entire anatomically represented eye. Never add unlisted solid marks, and never hollow an intentional dot eye or compact pupil merely to imitate a region.\nUse opaque pure magenta #FF00FF (255,0,255) for all strokes and authorized marks, and pure white #FFFFFF for the background and every regional interior. No black, gray or other drawing color. Mouth cavities, tongue, teeth, hair masses, clothing, footwear and any other extended surface remain outlined and white when represented. No extended magenta patches, color fills, shadows, shading, hatching, gradients, textures or translucent marks.\nUse smooth continuous strokes, close regional boundaries and preserve clear separation between marks, adjacent structural strokes and regional interiors. Intentional eyebrows, folds and closed-mouth lines may remain open. No accidental gaps, duplicate contours, overlapping scribbles or dense merged patches; no tiny illegible regions. Keep coherent recognizable anatomy, selective exaggeration and a readable silhouette. Preserve the resolved pose and expression. Center the complete subject in a square 1:1 canvas with generous white margins and all required extremities visible, with no intentional crop. Empty white background: no props, scenery, ground lines, cast shadows, decorative symbols, motion marks, text, labels or watermarks. Return only the illustration. Correct accidental fills during construction without turning permitted marks into hollow regions; this instruction does not authorize another generation or post-edit.\n\nFEATURE ROLES\nSTROKE: body silhouette and limb contours, muzzle boundary, eyebrow lines, closed-mouth line, minimal toe divisions.\nMARK: two dot eyes, two small nostril dots.\nREGION: body, muzzle, ears, limb surfaces.\n",
+      "characters": 4472,
+      "obligation_loss_matrix": [
+        {
+          "requirement": "Doodle identity, spontaneity, character acting and restraint",
+          "source": "candidate-consolidated.md",
+          "clause": "Opening instruction",
+          "loss_review": "explicit style and selective exaggeration retained; artistic equivalence NOT DEMONSTRATED"
+        },
+        {
+          "requirement": "autonomous acting and explicit constraints",
+          "source": "intentions.json V21-02",
+          "clause": "PERSONALITY AND INTENTION / VISIBLE ACTING",
+          "loss_review": "preserved verbatim pose, expression, framing and detail; no generative proof"
+        },
+        {
+          "requirement": "ocular representation and region/mark distinction",
+          "source": "V2.1 marks contract + eye field",
+          "clause": "EYE REPRESENTATION / FEATURE ROLES",
+          "loss_review": "case-specific representation retained verbatim; alternative branches not activated"
+        },
+        {
+          "requirement": "active variant",
+          "source": "basic-variant-candidate.md",
+          "clause": "BASIC VARIANT",
+          "loss_review": "uniform structural width, simplicity, separation and legibility retained; advanced omitted as not applicable"
+        },
+        {
+          "requirement": "ink, white regional interiors, forbidden extended fills",
+          "source": "common-prompt-candidate.md + compact-marks-contract.md",
+          "clause": "TECHNICAL CONTRACT",
+          "loss_review": "RGB, opacity, extended surfaces, mouths/tongue/teeth, no dark or other colors retained"
+        },
+        {
+          "requirement": "continuity, closures, separation and no added decoration",
+          "source": "common-prompt-candidate.md",
+          "clause": "TECHNICAL CONTRACT",
+          "loss_review": "retained; no formal equivalence claimed"
+        },
+        {
+          "requirement": "actual extraction, coloring and animation evidence",
+          "source": "compact-marks-contract.md",
+          "clause": "validation obligation outside generator text",
+          "loss_review": "not omitted as obligation; NOT VERIFIED here"
+        }
+      ],
+      "status": "PROPOSED_NOT_EXECUTED"
+    },
+    {
+      "id": "V21-03-compact-proposal",
+      "source_intention": {
+        "id": "V21-03",
+        "variant": "basic",
+        "subject": "one tortoise with a recognizable domed shell, four sturdy short legs, a short tail and a flexible visible neck",
+        "request": "Tortuga humoristica basica de cuerpo entero; regiones oculares para coloreado independiente",
+        "humor": true,
+        "personality": "An impatient little taskmaster annoyed that his own rear end refuses to hurry.",
+        "intention": "Try to stride forward while turning back to scold his own trailing hind foot.",
+        "comic_premise": "An impatient tortoise is visibly held back by his own unhurried body.",
+        "pose": "Three-quarter view facing left, body held low under the domed shell. One front leg stretches decisively forward, the other supports the front of the body. The near hind foot remains planted well behind, with the far hind leg visible separately. The long neck curves back over the near shoulder so the head looks toward that trailing foot. Emphasize the disagreement between forward-reaching front leg and backward-looking head, keeping four legs, neck and shell coherent.",
+        "expression": "Irritated disbelief: one eyebrow lowered, the other arched, and a short compressed sideways closed-mouth line. Gaze directed backward toward the reluctant hind foot; no cheerful grin.",
+        "eye": "Both visible eyes have separately closed outer contours enclosing white sclera, distinct closed iris contours with white interiors, and distinct closed pupil contours with white interiors. These are REGION surfaces intended for independent future coloring, including the pupils; none is a solid dot. Make the eye structures large enough and separated enough to remain readable in a basic drawing. Pupil positions direct the gaze toward the trailing hind foot.",
+        "framing": "full body, three-quarter view, all required extremities visible, generous white margins on every side",
+        "detail": "Use only a few broad shell divisions. Preserve the required eye regions with clean generous white spaces. Do not add decorative scutes, speed lines, sweat, symbols or props.",
+        "recorded_at_utc": "2026-12-03 13:48:14 UTC",
+        "decision_origin": {
+          "subject_and_test_constraints": "Owner-approved V2.1 six-case matrix",
+          "open_artistic_decisions": "dibujante-bocetos autonomous pre-generation decisions",
+          "technical_contract": "Owner-authorized V2.1 experimental amendment; not C1 and not installed stable permission",
+          "format": "Owner-approved test 1:1, full body, one subject, blank white background",
+          "variant": "Owner-approved case matrix",
+          "pose_and_emotion": "dibujante-bocetos autonomous decision"
+        },
+        "contract_roles": {
+          "STROKE": [
+            "shell outline and sparse shell divisions",
+            "four leg and neck contours",
+            "eyelids and eye-region boundaries",
+            "eyebrows",
+            "closed-mouth line"
+          ],
+          "MARK": [],
+          "REGION": [
+            "sclera",
+            "iris",
+            "pupils",
+            "shell panels",
+            "head",
+            "neck",
+            "legs"
+          ]
+        },
+        "protected_extremities": "All required head, ears, hands or paws, feet and tail; no intentional crop",
+        "revisions_after_generation": "No generation has occurred; no retrospective selection or correction authorized"
+      },
+      "prompt": "Create one clean, vector-like static Doodle sketch with spontaneous expressive simplicity and visual charm. Preserve personality and body acting; a generic smile, large eyes or added detail do not replace the resolved communicative intent. Exaggerate selectively without deforming every feature.\n\nPERSONALITY AND INTENTION\nAn impatient little taskmaster annoyed that his own rear end refuses to hurry. Try to stride forward while turning back to scold his own trailing hind foot.\nComic tension: An impatient tortoise is visibly held back by his own unhurried body.\n\nVISIBLE ACTING\nSubject: one tortoise with a recognizable domed shell, four sturdy short legs, a short tail and a flexible visible neck.\nPose: Three-quarter view facing left, body held low under the domed shell. One front leg stretches decisively forward, the other supports the front of the body. The near hind foot remains planted well behind, with the far hind leg visible separately. The long neck curves back over the near shoulder so the head looks toward that trailing foot. Emphasize the disagreement between forward-reaching front leg and backward-looking head, keeping four legs, neck and shell coherent.\nExpression: Irritated disbelief: one eyebrow lowered, the other arched, and a short compressed sideways closed-mouth line. Gaze directed backward toward the reluctant hind foot; no cheerful grin.\nFraming: full body, three-quarter view, all required extremities visible, generous white margins on every side.\nDetails: Use only a few broad shell divisions. Preserve the required eye regions with clean generous white spaces. Do not add decorative scutes, speed lines, sweat, symbols or props.\n\nEYE REPRESENTATION\nBoth visible eyes have separately closed outer contours enclosing white sclera, distinct closed iris contours with white interiors, and distinct closed pupil contours with white interiors. These are REGION surfaces intended for independent future coloring, including the pupils; none is a solid dot. Make the eye structures large enough and separated enough to remain readable in a basic drawing. Pupil positions direct the gaze toward the trailing hind foot.\n\nBASIC VARIANT: Simple recognizable shapes, essential contours and minimal meaningful internal detail. One uniform readable stroke width for all external and internal structural lines. Avoid complex anatomy and dense repeated patterns; preserve required regional boundaries and the character acting. Mark diameter does not change structural stroke width.\n\nTECHNICAL CONTRACT\nSTROKE means structural outlines or intentional open lines; REGION means a closed boundary with a white independently colorable interior; MARK means only an intentional compact solid feature listed below, with no independently colorable interior. The specific MARK permission does not allow filling a REGION or an entire anatomically represented eye. Never add unlisted solid marks, and never hollow an intentional dot eye or compact pupil merely to imitate a region.\nUse opaque pure magenta #FF00FF (255,0,255) for all strokes and authorized marks, and pure white #FFFFFF for the background and every regional interior. No black, gray or other drawing color. Mouth cavities, tongue, teeth, hair masses, clothing, footwear and any other extended surface remain outlined and white when represented. No extended magenta patches, color fills, shadows, shading, hatching, gradients, textures or translucent marks.\nUse smooth continuous strokes, close regional boundaries and preserve clear separation between marks, adjacent structural strokes and regional interiors. Intentional eyebrows, folds and closed-mouth lines may remain open. No accidental gaps, duplicate contours, overlapping scribbles or dense merged patches; no tiny illegible regions. Keep coherent recognizable anatomy, selective exaggeration and a readable silhouette. Preserve the resolved pose and expression. Center the complete subject in a square 1:1 canvas with generous white margins and all required extremities visible, with no intentional crop. Empty white background: no props, scenery, ground lines, cast shadows, decorative symbols, motion marks, text, labels or watermarks. Return only the illustration. Correct accidental fills during construction without turning permitted marks into hollow regions; this instruction does not authorize another generation or post-edit.\n\nFEATURE ROLES\nSTROKE: shell outline and sparse shell divisions, four leg and neck contours, eyelids and eye-region boundaries, eyebrows, closed-mouth line.\nMARK: none authorized in this case.\nREGION: sclera, iris, pupils, shell panels, head, neck, legs.\n",
+      "characters": 4629,
+      "obligation_loss_matrix": [
+        {
+          "requirement": "Doodle identity, spontaneity, character acting and restraint",
+          "source": "candidate-consolidated.md",
+          "clause": "Opening instruction",
+          "loss_review": "explicit style and selective exaggeration retained; artistic equivalence NOT DEMONSTRATED"
+        },
+        {
+          "requirement": "autonomous acting and explicit constraints",
+          "source": "intentions.json V21-03",
+          "clause": "PERSONALITY AND INTENTION / VISIBLE ACTING",
+          "loss_review": "preserved verbatim pose, expression, framing and detail; no generative proof"
+        },
+        {
+          "requirement": "ocular representation and region/mark distinction",
+          "source": "V2.1 marks contract + eye field",
+          "clause": "EYE REPRESENTATION / FEATURE ROLES",
+          "loss_review": "case-specific representation retained verbatim; alternative branches not activated"
+        },
+        {
+          "requirement": "active variant",
+          "source": "basic-variant-candidate.md",
+          "clause": "BASIC VARIANT",
+          "loss_review": "uniform structural width, simplicity, separation and legibility retained; advanced omitted as not applicable"
+        },
+        {
+          "requirement": "ink, white regional interiors, forbidden extended fills",
+          "source": "common-prompt-candidate.md + compact-marks-contract.md",
+          "clause": "TECHNICAL CONTRACT",
+          "loss_review": "RGB, opacity, extended surfaces, mouths/tongue/teeth, no dark or other colors retained"
+        },
+        {
+          "requirement": "continuity, closures, separation and no added decoration",
+          "source": "common-prompt-candidate.md",
+          "clause": "TECHNICAL CONTRACT",
+          "loss_review": "retained; no formal equivalence claimed"
+        },
+        {
+          "requirement": "actual extraction, coloring and animation evidence",
+          "source": "compact-marks-contract.md",
+          "clause": "validation obligation outside generator text",
+          "loss_review": "not omitted as obligation; NOT VERIFIED here"
+        }
+      ],
+      "status": "PROPOSED_NOT_EXECUTED"
+    },
+    {
+      "id": "V21-05-compact-proposal",
+      "source_intention": {
+        "id": "V21-05",
+        "variant": "basic",
+        "subject": "one boy with short tousled hair, a plain T-shirt, plain trousers and simple oversized sneakers",
+        "request": "Chico basico serio, frontal, cuerpo recto, brazos a los lados, sin sonreir",
+        "humor": false,
+        "personality": "A reserved, self-possessed boy maintaining a composed serious attitude.",
+        "intention": "Stand attentively and meet the viewer with calm seriousness.",
+        "comic_premise": null,
+        "pose": "Strictly front-facing, standing with the body straight and upright, both arms resting down at the sides, feet planted and uncrossed. Do not lean, bow, raise the arms, twist the body or add a celebratory gesture.",
+        "expression": "Serious and composed, looking forward, with a short level closed-mouth line and restrained eyebrows. No smile, grin or exaggerated comic reaction.",
+        "eye": "Two closed anatomical eye contours enclosing white sclera, with two distinct compact solid magenta pupil dots looking forward. No iris rings are represented. Preserve white separation between each pupil and its outer eye contour; do not fill a whole eye.",
+        "framing": "full body, strictly frontal view, all extremities visible, generous white margins on every side",
+        "detail": "Simple readable basic Doodle shapes. Express the reserved personality through proportion and restrained facial intent while respecting the explicitly fixed stance. A conventional pose is required here and must not be replaced to manufacture dynamism.",
+        "recorded_at_utc": "2026-12-03 13:48:14 UTC",
+        "decision_origin": {
+          "subject_and_test_constraints": "Owner-approved V2.1 six-case matrix",
+          "open_artistic_decisions": "dibujante-bocetos autonomous pre-generation decisions",
+          "technical_contract": "Owner-authorized V2.1 experimental amendment; not C1 and not installed stable permission",
+          "format": "Owner-approved test 1:1, full body, one subject, blank white background",
+          "variant": "Owner-approved case matrix",
+          "pose_and_emotion": "Explicit Owner constraints; agent only resolves permitted details"
+        },
+        "contract_roles": {
+          "STROKE": [
+            "body and clothing outlines",
+            "outer eye contours",
+            "eyebrows",
+            "level closed-mouth line"
+          ],
+          "MARK": [
+            "two compact pupil dots"
+          ],
+          "REGION": [
+            "sclera",
+            "face",
+            "hair",
+            "shirt",
+            "trousers",
+            "sneakers"
+          ]
+        },
+        "protected_extremities": "All required head, ears, hands or paws, feet and tail; no intentional crop",
+        "revisions_after_generation": "No generation has occurred; no retrospective selection or correction authorized"
+      },
+      "prompt": "Create one clean, vector-like static Doodle sketch with spontaneous expressive simplicity and visual charm. Preserve personality and body acting; a generic smile, large eyes or added detail do not replace the resolved communicative intent. Exaggerate selectively without deforming every feature.\n\nPERSONALITY AND INTENTION\nA reserved, self-possessed boy maintaining a composed serious attitude. Stand attentively and meet the viewer with calm seriousness.\nNo comic premise is requested; preserve the explicitly serious attitude.\n\nVISIBLE ACTING\nSubject: one boy with short tousled hair, a plain T-shirt, plain trousers and simple oversized sneakers.\nPose: Strictly front-facing, standing with the body straight and upright, both arms resting down at the sides, feet planted and uncrossed. Do not lean, bow, raise the arms, twist the body or add a celebratory gesture.\nExpression: Serious and composed, looking forward, with a short level closed-mouth line and restrained eyebrows. No smile, grin or exaggerated comic reaction.\nFraming: full body, strictly frontal view, all extremities visible, generous white margins on every side.\nDetails: Simple readable basic Doodle shapes. Express the reserved personality through proportion and restrained facial intent while respecting the explicitly fixed stance. A conventional pose is required here and must not be replaced to manufacture dynamism.\n\nEYE REPRESENTATION\nTwo closed anatomical eye contours enclosing white sclera, with two distinct compact solid magenta pupil dots looking forward. No iris rings are represented. Preserve white separation between each pupil and its outer eye contour; do not fill a whole eye.\n\nBASIC VARIANT: Simple recognizable shapes, essential contours and minimal meaningful internal detail. One uniform readable stroke width for all external and internal structural lines. Avoid complex anatomy and dense repeated patterns; preserve required regional boundaries and the character acting. Mark diameter does not change structural stroke width.\n\nTECHNICAL CONTRACT\nSTROKE means structural outlines or intentional open lines; REGION means a closed boundary with a white independently colorable interior; MARK means only an intentional compact solid feature listed below, with no independently colorable interior. The specific MARK permission does not allow filling a REGION or an entire anatomically represented eye. Never add unlisted solid marks, and never hollow an intentional dot eye or compact pupil merely to imitate a region.\nUse opaque pure magenta #FF00FF (255,0,255) for all strokes and authorized marks, and pure white #FFFFFF for the background and every regional interior. No black, gray or other drawing color. Mouth cavities, tongue, teeth, hair masses, clothing, footwear and any other extended surface remain outlined and white when represented. No extended magenta patches, color fills, shadows, shading, hatching, gradients, textures or translucent marks.\nUse smooth continuous strokes, close regional boundaries and preserve clear separation between marks, adjacent structural strokes and regional interiors. Intentional eyebrows, folds and closed-mouth lines may remain open. No accidental gaps, duplicate contours, overlapping scribbles or dense merged patches; no tiny illegible regions. Keep coherent recognizable anatomy, selective exaggeration and a readable silhouette. Preserve the resolved pose and expression. Center the complete subject in a square 1:1 canvas with generous white margins and all required extremities visible, with no intentional crop. Empty white background: no props, scenery, ground lines, cast shadows, decorative symbols, motion marks, text, labels or watermarks. Return only the illustration. Correct accidental fills during construction without turning permitted marks into hollow regions; this instruction does not authorize another generation or post-edit.\n\nFEATURE ROLES\nSTROKE: body and clothing outlines, outer eye contours, eyebrows, level closed-mouth line.\nMARK: two compact pupil dots.\nREGION: sclera, face, hair, shirt, trousers, sneakers.\n",
+      "characters": 4082,
+      "obligation_loss_matrix": [
+        {
+          "requirement": "Doodle identity, spontaneity, character acting and restraint",
+          "source": "candidate-consolidated.md",
+          "clause": "Opening instruction",
+          "loss_review": "explicit style and selective exaggeration retained; artistic equivalence NOT DEMONSTRATED"
+        },
+        {
+          "requirement": "autonomous acting and explicit constraints",
+          "source": "intentions.json V21-05",
+          "clause": "PERSONALITY AND INTENTION / VISIBLE ACTING",
+          "loss_review": "preserved verbatim pose, expression, framing and detail; no generative proof"
+        },
+        {
+          "requirement": "ocular representation and region/mark distinction",
+          "source": "V2.1 marks contract + eye field",
+          "clause": "EYE REPRESENTATION / FEATURE ROLES",
+          "loss_review": "case-specific representation retained verbatim; alternative branches not activated"
+        },
+        {
+          "requirement": "active variant",
+          "source": "basic-variant-candidate.md",
+          "clause": "BASIC VARIANT",
+          "loss_review": "uniform structural width, simplicity, separation and legibility retained; advanced omitted as not applicable"
+        },
+        {
+          "requirement": "ink, white regional interiors, forbidden extended fills",
+          "source": "common-prompt-candidate.md + compact-marks-contract.md",
+          "clause": "TECHNICAL CONTRACT",
+          "loss_review": "RGB, opacity, extended surfaces, mouths/tongue/teeth, no dark or other colors retained"
+        },
+        {
+          "requirement": "continuity, closures, separation and no added decoration",
+          "source": "common-prompt-candidate.md",
+          "clause": "TECHNICAL CONTRACT",
+          "loss_review": "retained; no formal equivalence claimed"
+        },
+        {
+          "requirement": "actual extraction, coloring and animation evidence",
+          "source": "compact-marks-contract.md",
+          "clause": "validation obligation outside generator text",
+          "loss_review": "not omitted as obligation; NOT VERIFIED here"
+        }
+      ],
+      "status": "PROPOSED_NOT_EXECUTED"
+    },
+    {
+      "id": "seahorse-user-reconstruction-proposal",
+      "provenance": "User reconstruction supplied in addendum; not original effective prompt and not a generated V2.1 case",
+      "prompt": "PERSONALITY AND INTENTION\nCreate a professional humorous advanced Doodle seahorse inspired by expressive classical cartoon animation. Give him sophisticated overconfidence: mischievous, self-satisfied and charming, acting like a comedian convinced of his own importance. Communicate that character through his proud chest, prominent rounded belly, half-closed eyes and deliberately asymmetric gestures. His specified cheeky smile serves this acting; do not replace it with a generic smile.\n\nVISIBLE ACTING\nA long recognizable snout, proud lifted chest and prominent rounded belly; a cheeky asymmetrical open smile and asymmetrically raised eyebrows. One anthropomorphic fin rests at the waist while the other makes an elegant theatrical gesture. The body follows an expressive S-shaped line of action and the tail curls into a spiral. Preserve coherent recognizable seahorse anatomy within this intentional cartoon interpretation. Show the full body in three-quarter view on a square canvas, all fins, snout and tail inside generous margins. The S-shaped action guides the silhouette; do not draw an additional construction line.\n\nEYES AND REGIONS\nRepresent half-closed eyes with distinct magenta structural outer contours and eyelids, white scleral regions and separate compact solid magenta pupils. Do not confuse the pupil with the entire eye or fill the sclera. Do not add iris rings when not represented. If an iris is represented, keep it independently distinguishable from the pupil and white inside. Mouth cavity, tongue and body are outlined white REGION surfaces, never solid magenta. Only compact pupils are authorized MARK in this example. All other represented surfaces retain closed white interiors.\n\nADVANCED VARIANT: Include selected dorsal spines, fin structures and curved body segments as meaningful anatomical and structural details that serve the character. Use thick outer contours, medium structural lines and thin but opaque readable internal details. Preserve white separation between neighboring lines and required regional interiors. Add detail through lines, without shading or filled REGION surfaces; the listed compact MARK permission remains applicable.\n\nTECHNICAL CONTRACT\nSTROKE means structural outlines or intentional open lines; REGION means a closed boundary with a white independently colorable interior; MARK means only an intentional compact solid feature listed below, with no independently colorable interior. The specific MARK permission does not allow filling a REGION or an entire anatomically represented eye. Never add unlisted solid marks, and never hollow an intentional dot eye or compact pupil merely to imitate a region.\nUse opaque pure magenta #FF00FF (255,0,255) for all strokes and authorized marks, and pure white #FFFFFF for the background and every regional interior. No black, gray or other drawing color. Mouth cavities, tongue, teeth, hair masses, clothing, footwear and any other extended surface remain outlined and white when represented. No extended magenta patches, color fills, shadows, shading, hatching, gradients, textures or translucent marks.\nUse smooth continuous strokes, close regional boundaries and preserve clear separation between marks, adjacent structural strokes and regional interiors. Intentional eyebrows, folds and closed-mouth lines may remain open. No accidental gaps, duplicate contours, overlapping scribbles or dense merged patches; no tiny illegible regions. Keep coherent recognizable anatomy, selective exaggeration and a readable silhouette. Preserve the resolved pose and expression. Center the complete subject in a square 1:1 canvas with generous white margins and all required extremities visible, with no intentional crop. Empty white background: no props, scenery, ground lines, cast shadows, decorative symbols, motion marks, text, labels or watermarks. Return only the illustration. Correct accidental fills during construction without turning permitted marks into hollow regions; this instruction does not authorize another generation or post-edit.\n",
+      "characters": 4053,
+      "status": "PROPOSED_NOT_EXECUTED",
+      "obligation_loss_matrix": [
+        {
+          "requirement": "professional humorous Doodle inspired by expressive classical cartoon animation; sophisticated overconfidence, mischievous/self-satisfied/charming comic acting",
+          "clause": "PERSONALITY AND INTENTION",
+          "loss_review": "explicitly retained as this character only; condensed phrasing is not proof of identical nuance or generative interpretation"
+        },
+        {
+          "requirement": "half-closed eyes, cheeky asymmetrical open smile, asymmetrically raised eyebrows, long snout, prominent belly, proud chest, waist/elegant theatrical fins, spiral tail, S action",
+          "clause": "VISIBLE ACTING / EYES AND REGIONS",
+          "loss_review": "explicit source features restored in final documentary correction; S is implicit action, not an extra line; no absolute equivalence claim"
+        },
+        {
+          "requirement": "eye versus pupil, solid pupils, mouth/tongue/body white",
+          "clause": "EYES AND REGIONS / TECHNICAL CONTRACT",
+          "loss_review": "explicit distinction and region preservation retained"
+        },
+        {
+          "requirement": "selected dorsal spines, fin structures, curved body segments; advanced hierarchy, pure magenta, no large fills/shadows/textures, full-body 3/4 square margins",
+          "clause": "ADVANCED VARIANT / TECHNICAL CONTRACT / VISIBLE ACTING",
+          "loss_review": "explicit details and technical requirements retained in text; not verified by generation"
+        }
+      ]
+    }
+  ],
+  "documentary_loss_review": {
+    "draft_issue_corrected": "Initial supplementary examples 02/03 did not name Doodle explicitly in their resolved text. Added explicit Doodle identity, spontaneous expressive simplicity, visible charm and selective restraint before delivery. This is a document correction, not image generation.",
+    "literal_fields_verified": [
+      "pose",
+      "expression",
+      "eye",
+      "detail",
+      "framing"
+    ],
+    "semantic_retention_review": "Technical contract, active variant, palette, boundaries, mark list and prohibited effects reviewed. No additional unintentional requirement removal identified in this documentary pass.",
+    "not_demonstrated": [
+      "Equivalent image-generation behavior",
+      "Same artistic interpretation of shorter wording",
+      "Preserved humor or personality in a generated result",
+      "Independent coloring usability",
+      "Extraction/animation compatibility",
+      "Formal completeness of semantic equivalence"
+    ],
+    "intentional_noninclusions": [
+      "Inactive eye representation branches",
+      "Inactive variant",
+      "Generic menu of comic ideas after intention has been resolved",
+      "Professional internal review questions and private reasoning",
+      "Provider parameters unavailable in the current tool"
+    ],
+    "seahorse_final_correction": "Final review found weakened or omitted source decisions: cheeky asymmetrical open smile, asymmetrically raised eyebrows, prominent belly, elegant gesture, selected dorsal spines/fin structures/curved body segments, mischievous/self-satisfied/charming attitude and expressive classical cartoon animation inspiration. Restored explicitly before freezing. Condensed wording does not demonstrate identical artistic nuance. Markdown replacement-question-mark encoding damage corrected. No generation."
+  }
+}

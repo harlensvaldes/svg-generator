@@ -1,0 +1,25 @@
+{
+  "attempt": 2,
+  "original": "original-attempt-02.png",
+  "graphic_conformity": "NO CONFORME",
+  "static_functional_original": "APTO CON OBSERVACIONES; recognizable piglet and all white eye surfaces visible",
+  "extraction": "NO VERIFICADA",
+  "full_S": "NO VERIFICADO",
+  "recommendation": "CORREGIR",
+  "incidents": [
+    {
+      "id": "A02-EYE",
+      "fact": "Three eye contours are represented but the pupil outline touches the iris outline at its top in both eyes, contrary to required white separation.",
+      "location": "diagnostic-face-attempt-02.png, original xyxy 500,160,965,500",
+      "certainty": "CONFIRMADO",
+      "origin": "ORIGINAL / generator",
+      "class": "NORMATIVO",
+      "binding": true,
+      "impact": "Separate white interiors remain visible, but line separation requirement is not met; no extraction impact proven.",
+      "action": "Keep iris and pupil concentric; shift both together for gaze."
+    }
+  ],
+  "acting": "Diagonal lean, bent hind leg, chest gesture and solemn expression convey more distinctive acting than attempt 01; comic premise remains subtle.",
+  "margins": "All extremities retained; top 10px and bottom 13px are below experimental objective, no clipping observed.",
+  "rgb": "Nonexact RGB preserved; ink identification visually clear, extraction unverified."
+}

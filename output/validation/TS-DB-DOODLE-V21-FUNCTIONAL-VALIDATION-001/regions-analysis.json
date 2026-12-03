@@ -1,0 +1,7496 @@
+{
+  "scope": "Static segmentation diagnostic only; not coloring or animation E2E; original maps remain authoritative",
+  "method": {
+    "segmenter": "svg_generator.flat_color_regions.build_regions",
+    "region_version": "flat-regions-v4",
+    "options": {
+      "barriers": []
+    },
+    "render": "PyMuPDF 1.26.6 matrix1 alphaFalse",
+    "geometry": "Only stroke color replaced reversibly; no shape, size or position change",
+    "labels": "Numbers are local to each segmentation. Correspondence is measured by spatial overlap. 0 means no labeled interior, not automatically exterior."
+  },
+  "cases": [
+    {
+      "id": "V21-01",
+      "source_sha256": "ae3c36175870bdbfae707fd08110e91dfc94094ac1e7ff35845bed755b6af57c",
+      "original_map_sha256": "7d1a5d620eccb9439d0277ce8cce46e19dcf310f097b27174d8a5d0f4ec5481f",
+      "render_map_sha256": "121590ee242bce4f4296ff38bf971fb37b3644d394bcb2cde6513273cb89a154",
+      "region_count_original": 41,
+      "region_count_render": 27,
+      "tiny_count_original": 14,
+      "tiny_count_render": 0,
+      "disappeared_regions": [
+        {
+          "id": "r000001",
+          "area": 1,
+          "bbox": [
+            509,
+            15,
+            510,
+            16
+          ],
+          "anchor": [
+            509,
+            15
+          ],
+          "tiny": true,
+          "editable_area": 0
+        },
+        {
+          "id": "r000003",
+          "area": 1,
+          "bbox": [
+            613,
+            104,
+            614,
+            105
+          ],
+          "anchor": [
+            613,
+            104
+          ],
+          "tiny": true,
+          "editable_area": 0
+        },
+        {
+          "id": "r000004",
+          "area": 1,
+          "bbox": [
+            604,
+            112,
+            605,
+            113
+          ],
+          "anchor": [
+            604,
+            112
+          ],
+          "tiny": true,
+          "editable_area": 0
+        },
+        {
+          "id": "r000006",
+          "area": 1,
+          "bbox": [
+            203,
+            171,
+            204,
+            172
+          ],
+          "anchor": [
+            203,
+            171
+          ],
+          "tiny": true,
+          "editable_area": 0
+        },
+        {
+          "id": "r000007",
+          "area": 1,
+          "bbox": [
+            357,
+            233,
+            358,
+            234
+          ],
+          "anchor": [
+            357,
+            233
+          ],
+          "tiny": true,
+          "editable_area": 0
+        },
+        {
+          "id": "r000008",
+          "area": 1,
+          "bbox": [
+            379,
+            279,
+            380,
+            280
+          ],
+          "anchor": [
+            379,
+            279
+          ],
+          "tiny": true,
+          "editable_area": 1
+        },
+        {
+          "id": "r000013",
+          "area": 1,
+          "bbox": [
+            314,
+            352,
+            315,
+            353
+          ],
+          "anchor": [
+            314,
+            352
+          ],
+          "tiny": true,
+          "editable_area": 1
+        },
+        {
+          "id": "r000019",
+          "area": 1,
+          "bbox": [
+            414,
+            538,
+            415,
+            539
+          ],
+          "anchor": [
+            414,
+            538
+          ],
+          "tiny": true,
+          "editable_area": 0
+        },
+        {
+          "id": "r000022",
+          "area": 2,
+          "bbox": [
+            517,
+            935,
+            518,
+            937
+          ],
+          "anchor": [
+            517,
+            935
+          ],
+          "tiny": true,
+          "editable_area": 1
+        },
+        {
+          "id": "r000023",
+          "area": 1,
+          "bbox": [
+            516,
+            937,
+            517,
+            938
+          ],
+          "anchor": [
+            516,
+            937
+          ],
+          "tiny": true,
+          "editable_area": 0
+        },
+        {
+          "id": "r000030",
+          "area": 1,
+          "bbox": [
+            745,
+            1060,
+            746,
+            1061
+          ],
+          "anchor": [
+            745,
+            1060
+          ],
+          "tiny": true,
+          "editable_area": 0
+        },
+        {
+          "id": "r000038",
+          "area": 1,
+          "bbox": [
+            414,
+            1138,
+            415,
+            1139
+          ],
+          "anchor": [
+            414,
+            1138
+          ],
+          "tiny": true,
+          "editable_area": 1
+        },
+        {
+          "id": "r000039",
+          "area": 1,
+          "bbox": [
+            413,
+            1139,
+            414,
+            1140
+          ],
+          "anchor": [
+            413,
+            1139
+          ],
+          "tiny": true,
+          "editable_area": 1
+        },
+        {
+          "id": "r000040",
+          "area": 1,
+          "bbox": [
+            412,
+            1140,
+            413,
+            1141
+          ],
+          "anchor": [
+            412,
+            1140
+          ],
+          "tiny": true,
+          "editable_area": 0
+        }
+      ],
+      "nonzero_destinations_unique": true,
+      "original_region_splits_over_distinct_nonzero_render_labels": 0,
+      "original_protected_pixels_editable_under_rebuilt_map": 34475,
+      "original_engine_mask_pixels_editable_under_rebuilt_map": 2566,
+      "original_editable_pixels_protected_under_rebuilt_map": 1180,
+      "samples": [
+        {
+          "feature": "esclera imagen derecha",
+          "sample_xy": [
+            502,
+            312
+          ],
+          "original_id": "r000009",
+          "render_id": "r000003",
+          "original_area": 3971,
+          "render_area": 4159,
+          "original_editable_area": 3504,
+          "render_editable_area": 4124,
+          "sample_editable_original": true,
+          "sample_editable_render": true
+        },
+        {
+          "feature": "esclera imagen izquierda",
+          "sample_xy": [
+            377,
+            354
+          ],
+          "original_id": "r000011",
+          "render_id": "r000005",
+          "original_area": 3045,
+          "render_area": 3189,
+          "original_editable_area": 2604,
+          "render_editable_area": 3153,
+          "sample_editable_original": true,
+          "sample_editable_render": true
+        }
+      ],
+      "correspondence": [
+        {
+          "original": {
+            "id": "r000001",
+            "area": 1,
+            "bbox": [
+              509,
+              15,
+              510,
+              16
+            ],
+            "anchor": [
+              509,
+              15
+            ],
+            "tiny": true,
+            "editable_area": 0
+          },
+          "render_id": null,
+          "render_region": null,
+          "overlap_counts": [
+            {
+              "render_id": null,
+              "pixels": 1
+            }
+          ],
+          "retained_in_corresponding_interior": 0
+        },
+        {
+          "original": {
+            "id": "r000002",
+            "area": 61034,
+            "bbox": [
+              200,
+              16,
+              622,
+              322
+            ],
+            "anchor": [
+              510,
+              16
+            ],
+            "tiny": false,
+            "editable_area": 55379
+          },
+          "render_id": "r000001",
+          "render_region": {
+            "id": "r000001",
+            "area": 61087,
+            "bbox": [
+              200,
+              16,
+              621,
+              322
+            ],
+            "anchor": [
+              511,
+              16
+            ],
+            "tiny": false,
+            "editable_area": 60542
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000001",
+              "pixels": 60484
+            },
+            {
+              "render_id": null,
+              "pixels": 550
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9909886292885932
+        },
+        {
+          "original": {
+            "id": "r000003",
+            "area": 1,
+            "bbox": [
+              613,
+              104,
+              614,
+              105
+            ],
+            "anchor": [
+              613,
+              104
+            ],
+            "tiny": true,
+            "editable_area": 0
+          },
+          "render_id": null,
+          "render_region": null,
+          "overlap_counts": [
+            {
+              "render_id": null,
+              "pixels": 1
+            }
+          ],
+          "retained_in_corresponding_interior": 0
+        },
+        {
+          "original": {
+            "id": "r000004",
+            "area": 1,
+            "bbox": [
+              604,
+              112,
+              605,
+              113
+            ],
+            "anchor": [
+              604,
+              112
+            ],
+            "tiny": true,
+            "editable_area": 0
+          },
+          "render_id": null,
+          "render_region": null,
+          "overlap_counts": [
+            {
+              "render_id": null,
+              "pixels": 1
+            }
+          ],
+          "retained_in_corresponding_interior": 0
+        },
+        {
+          "original": {
+            "id": "r000005",
+            "area": 34694,
+            "bbox": [
+              297,
+              162,
+              632,
+              446
+            ],
+            "anchor": [
+              483,
+              162
+            ],
+            "tiny": false,
+            "editable_area": 29934
+          },
+          "render_id": "r000002",
+          "render_region": {
+            "id": "r000002",
+            "area": 35050,
+            "bbox": [
+              297,
+              163,
+              632,
+              446
+            ],
+            "anchor": [
+              483,
+              163
+            ],
+            "tiny": false,
+            "editable_area": 34616
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000002",
+              "pixels": 34410
+            },
+            {
+              "render_id": null,
+              "pixels": 284
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9918141465383064
+        },
+        {
+          "original": {
+            "id": "r000006",
+            "area": 1,
+            "bbox": [
+              203,
+              171,
+              204,
+              172
+            ],
+            "anchor": [
+              203,
+              171
+            ],
+            "tiny": true,
+            "editable_area": 0
+          },
+          "render_id": null,
+          "render_region": null,
+          "overlap_counts": [
+            {
+              "render_id": null,
+              "pixels": 1
+            }
+          ],
+          "retained_in_corresponding_interior": 0
+        },
+        {
+          "original": {
+            "id": "r000007",
+            "area": 1,
+            "bbox": [
+              357,
+              233,
+              358,
+              234
+            ],
+            "anchor": [
+              357,
+              233
+            ],
+            "tiny": true,
+            "editable_area": 0
+          },
+          "render_id": null,
+          "render_region": null,
+          "overlap_counts": [
+            {
+              "render_id": null,
+              "pixels": 1
+            }
+          ],
+          "retained_in_corresponding_interior": 0
+        },
+        {
+          "original": {
+            "id": "r000008",
+            "area": 1,
+            "bbox": [
+              379,
+              279,
+              380,
+              280
+            ],
+            "anchor": [
+              379,
+              279
+            ],
+            "tiny": true,
+            "editable_area": 1
+          },
+          "render_id": null,
+          "render_region": null,
+          "overlap_counts": [
+            {
+              "render_id": null,
+              "pixels": 1
+            }
+          ],
+          "retained_in_corresponding_interior": 0
+        },
+        {
+          "original": {
+            "id": "r000009",
+            "area": 3971,
+            "bbox": [
+              466,
+              284,
+              539,
+              358
+            ],
+            "anchor": [
+              496,
+              284
+            ],
+            "tiny": false,
+            "editable_area": 3504
+          },
+          "render_id": "r000003",
+          "render_region": {
+            "id": "r000003",
+            "area": 4159,
+            "bbox": [
+              466,
+              282,
+              539,
+              357
+            ],
+            "anchor": [
+              499,
+              282
+            ],
+            "tiny": false,
+            "editable_area": 4124
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000003",
+              "pixels": 3951
+            },
+            {
+              "render_id": null,
+              "pixels": 20
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9949634852681944
+        },
+        {
+          "original": {
+            "id": "r000010",
+            "area": 51750,
+            "bbox": [
+              332,
+              315,
+              757,
+              633
+            ],
+            "anchor": [
+              631,
+              315
+            ],
+            "tiny": false,
+            "editable_area": 47095
+          },
+          "render_id": "r000004",
+          "render_region": {
+            "id": "r000004",
+            "area": 51938,
+            "bbox": [
+              332,
+              315,
+              757,
+              634
+            ],
+            "anchor": [
+              631,
+              315
+            ],
+            "tiny": false,
+            "editable_area": 51502
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000004",
+              "pixels": 51507
+            },
+            {
+              "render_id": null,
+              "pixels": 243
+            }
+          ],
+          "retained_in_corresponding_interior": 0.995304347826087
+        },
+        {
+          "original": {
+            "id": "r000011",
+            "area": 3045,
+            "bbox": [
+              349,
+              327,
+              423,
+              385
+            ],
+            "anchor": [
+              353,
+              327
+            ],
+            "tiny": false,
+            "editable_area": 2604
+          },
+          "render_id": "r000005",
+          "render_region": {
+            "id": "r000005",
+            "area": 3189,
+            "bbox": [
+              348,
+              327,
+              423,
+              385
+            ],
+            "anchor": [
+              355,
+              327
+            ],
+            "tiny": false,
+            "editable_area": 3153
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000005",
+              "pixels": 3036
+            },
+            {
+              "render_id": null,
+              "pixels": 9
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9970443349753695
+        },
+        {
+          "original": {
+            "id": "r000012",
+            "area": 1602,
+            "bbox": [
+              281,
+              332,
+              337,
+              394
+            ],
+            "anchor": [
+              289,
+              332
+            ],
+            "tiny": false,
+            "editable_area": 1114
+          },
+          "render_id": "r000006",
+          "render_region": {
+            "id": "r000006",
+            "area": 1623,
+            "bbox": [
+              281,
+              332,
+              337,
+              394
+            ],
+            "anchor": [
+              288,
+              332
+            ],
+            "tiny": false,
+            "editable_area": 1577
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000006",
+              "pixels": 1574
+            },
+            {
+              "render_id": null,
+              "pixels": 28
+            }
+          ],
+          "retained_in_corresponding_interior": 0.982521847690387
+        },
+        {
+          "original": {
+            "id": "r000013",
+            "area": 1,
+            "bbox": [
+              314,
+              352,
+              315,
+              353
+            ],
+            "anchor": [
+              314,
+              352
+            ],
+            "tiny": true,
+            "editable_area": 1
+          },
+          "render_id": null,
+          "render_region": null,
+          "overlap_counts": [
+            {
+              "render_id": null,
+              "pixels": 1
+            }
+          ],
+          "retained_in_corresponding_interior": 0
+        },
+        {
+          "original": {
+            "id": "r000014",
+            "area": 1439,
+            "bbox": [
+              516,
+              363,
+              579,
+              442
+            ],
+            "anchor": [
+              577,
+              363
+            ],
+            "tiny": false,
+            "editable_area": 1012
+          },
+          "render_id": "r000007",
+          "render_region": {
+            "id": "r000007",
+            "area": 1467,
+            "bbox": [
+              517,
+              363,
+              579,
+              442
+            ],
+            "anchor": [
+              577,
+              363
+            ],
+            "tiny": false,
+            "editable_area": 1425
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000007",
+              "pixels": 1433
+            },
+            {
+              "render_id": null,
+              "pixels": 6
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9958304378040306
+        },
+        {
+          "original": {
+            "id": "r000015",
+            "area": 18335,
+            "bbox": [
+              749,
+              380,
+              1063,
+              537
+            ],
+            "anchor": [
+              767,
+              380
+            ],
+            "tiny": false,
+            "editable_area": 16139
+          },
+          "render_id": "r000008",
+          "render_region": {
+            "id": "r000008",
+            "area": 18314,
+            "bbox": [
+              750,
+              380,
+              1062,
+              537
+            ],
+            "anchor": [
+              766,
+              380
+            ],
+            "tiny": false,
+            "editable_area": 18124
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000008",
+              "pixels": 18153
+            },
+            {
+              "render_id": null,
+              "pixels": 182
+            }
+          ],
+          "retained_in_corresponding_interior": 0.99007362967003
+        },
+        {
+          "original": {
+            "id": "r000016",
+            "area": 19710,
+            "bbox": [
+              347,
+              444,
+              652,
+              608
+            ],
+            "anchor": [
+              632,
+              444
+            ],
+            "tiny": false,
+            "editable_area": 17261
+          },
+          "render_id": "r000009",
+          "render_region": {
+            "id": "r000009",
+            "area": 19772,
+            "bbox": [
+              346,
+              444,
+              651,
+              609
+            ],
+            "anchor": [
+              628,
+              444
+            ],
+            "tiny": false,
+            "editable_area": 19528
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000009",
+              "pixels": 19508
+            },
+            {
+              "render_id": null,
+              "pixels": 202
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9897513952308473
+        },
+        {
+          "original": {
+            "id": "r000017",
+            "area": 456,
+            "bbox": [
+              426,
+              507,
+              464,
+              536
+            ],
+            "anchor": [
+              440,
+              507
+            ],
+            "tiny": false,
+            "editable_area": 305
+          },
+          "render_id": "r000010",
+          "render_region": {
+            "id": "r000010",
+            "area": 462,
+            "bbox": [
+              427,
+              508,
+              464,
+              536
+            ],
+            "anchor": [
+              439,
+              508
+            ],
+            "tiny": false,
+            "editable_area": 450
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000010",
+              "pixels": 452
+            },
+            {
+              "render_id": null,
+              "pixels": 4
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9912280701754386
+        },
+        {
+          "original": {
+            "id": "r000018",
+            "area": 54817,
+            "bbox": [
+              463,
+              537,
+              764,
+              1090
+            ],
+            "anchor": [
+              754,
+              537
+            ],
+            "tiny": false,
+            "editable_area": 50911
+          },
+          "render_id": "r000011",
+          "render_region": {
+            "id": "r000011",
+            "area": 55134,
+            "bbox": [
+              463,
+              537,
+              765,
+              1090
+            ],
+            "anchor": [
+              755,
+              537
+            ],
+            "tiny": false,
+            "editable_area": 54753
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000011",
+              "pixels": 54696
+            },
+            {
+              "render_id": null,
+              "pixels": 121
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9977926555630553
+        },
+        {
+          "original": {
+            "id": "r000019",
+            "area": 1,
+            "bbox": [
+              414,
+              538,
+              415,
+              539
+            ],
+            "anchor": [
+              414,
+              538
+            ],
+            "tiny": true,
+            "editable_area": 0
+          },
+          "render_id": null,
+          "render_region": null,
+          "overlap_counts": [
+            {
+              "render_id": null,
+              "pixels": 1
+            }
+          ],
+          "retained_in_corresponding_interior": 0
+        },
+        {
+          "original": {
+            "id": "r000020",
+            "area": 21386,
+            "bbox": [
+              452,
+              614,
+              594,
+              900
+            ],
+            "anchor": [
+              510,
+              614
+            ],
+            "tiny": false,
+            "editable_area": 19609
+          },
+          "render_id": "r000012",
+          "render_region": {
+            "id": "r000012",
+            "area": 21611,
+            "bbox": [
+              451,
+              614,
+              594,
+              900
+            ],
+            "anchor": [
+              510,
+              614
+            ],
+            "tiny": false,
+            "editable_area": 21439
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000012",
+              "pixels": 21321
+            },
+            {
+              "render_id": null,
+              "pixels": 65
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9969606284485177
+        },
+        {
+          "original": {
+            "id": "r000021",
+            "area": 4749,
+            "bbox": [
+              623,
+              900,
+              702,
+              1020
+            ],
+            "anchor": [
+              653,
+              900
+            ],
+            "tiny": false,
+            "editable_area": 4129
+          },
+          "render_id": "r000013",
+          "render_region": {
+            "id": "r000013",
+            "area": 4790,
+            "bbox": [
+              623,
+              901,
+              703,
+              1019
+            ],
+            "anchor": [
+              653,
+              901
+            ],
+            "tiny": false,
+            "editable_area": 4730
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000013",
+              "pixels": 4735
+            },
+            {
+              "render_id": null,
+              "pixels": 14
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9970520109496737
+        },
+        {
+          "original": {
+            "id": "r000022",
+            "area": 2,
+            "bbox": [
+              517,
+              935,
+              518,
+              937
+            ],
+            "anchor": [
+              517,
+              935
+            ],
+            "tiny": true,
+            "editable_area": 1
+          },
+          "render_id": null,
+          "render_region": null,
+          "overlap_counts": [
+            {
+              "render_id": null,
+              "pixels": 2
+            }
+          ],
+          "retained_in_corresponding_interior": 0
+        },
+        {
+          "original": {
+            "id": "r000023",
+            "area": 1,
+            "bbox": [
+              516,
+              937,
+              517,
+              938
+            ],
+            "anchor": [
+              516,
+              937
+            ],
+            "tiny": true,
+            "editable_area": 0
+          },
+          "render_id": null,
+          "render_region": null,
+          "overlap_counts": [
+            {
+              "render_id": null,
+              "pixels": 1
+            }
+          ],
+          "retained_in_corresponding_interior": 0
+        },
+        {
+          "original": {
+            "id": "r000024",
+            "area": 1191,
+            "bbox": [
+              675,
+              1004,
+              745,
+              1060
+            ],
+            "anchor": [
+              693,
+              1004
+            ],
+            "tiny": false,
+            "editable_area": 804
+          },
+          "render_id": "r000014",
+          "render_region": {
+            "id": "r000014",
+            "area": 1227,
+            "bbox": [
+              675,
+              1004,
+              744,
+              1060
+            ],
+            "anchor": [
+              693,
+              1004
+            ],
+            "tiny": false,
+            "editable_area": 1191
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000014",
+              "pixels": 1180
+            },
+            {
+              "render_id": null,
+              "pixels": 11
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9907640638119227
+        },
+        {
+          "original": {
+            "id": "r000025",
+            "area": 1014,
+            "bbox": [
+              612,
+              1019,
+              674,
+              1056
+            ],
+            "anchor": [
+              665,
+              1019
+            ],
+            "tiny": false,
+            "editable_area": 716
+          },
+          "render_id": "r000015",
+          "render_region": {
+            "id": "r000015",
+            "area": 1025,
+            "bbox": [
+              612,
+              1019,
+              673,
+              1056
+            ],
+            "anchor": [
+              664,
+              1019
+            ],
+            "tiny": false,
+            "editable_area": 1001
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000015",
+              "pixels": 1002
+            },
+            {
+              "render_id": null,
+              "pixels": 12
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9881656804733728
+        },
+        {
+          "original": {
+            "id": "r000026",
+            "area": 812,
+            "bbox": [
+              634,
+              1033,
+              694,
+              1072
+            ],
+            "anchor": [
+              683,
+              1033
+            ],
+            "tiny": false,
+            "editable_area": 496
+          },
+          "render_id": "r000016",
+          "render_region": {
+            "id": "r000016",
+            "area": 823,
+            "bbox": [
+              634,
+              1033,
+              694,
+              1072
+            ],
+            "anchor": [
+              680,
+              1033
+            ],
+            "tiny": false,
+            "editable_area": 789
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000016",
+              "pixels": 800
+            },
+            {
+              "render_id": null,
+              "pixels": 12
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9852216748768473
+        },
+        {
+          "original": {
+            "id": "r000027",
+            "area": 896,
+            "bbox": [
+              645,
+              1050,
+              707,
+              1090
+            ],
+            "anchor": [
+              695,
+              1050
+            ],
+            "tiny": false,
+            "editable_area": 575
+          },
+          "render_id": "r000017",
+          "render_region": {
+            "id": "r000017",
+            "area": 934,
+            "bbox": [
+              645,
+              1049,
+              708,
+              1090
+            ],
+            "anchor": [
+              695,
+              1049
+            ],
+            "tiny": false,
+            "editable_area": 909
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000017",
+              "pixels": 885
+            },
+            {
+              "render_id": null,
+              "pixels": 11
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9877232142857143
+        },
+        {
+          "original": {
+            "id": "r000028",
+            "area": 1326,
+            "bbox": [
+              415,
+              1057,
+              500,
+              1138
+            ],
+            "anchor": [
+              497,
+              1057
+            ],
+            "tiny": false,
+            "editable_area": 833
+          },
+          "render_id": "r000019",
+          "render_region": {
+            "id": "r000019",
+            "area": 1322,
+            "bbox": [
+              415,
+              1057,
+              500,
+              1138
+            ],
+            "anchor": [
+              495,
+              1057
+            ],
+            "tiny": false,
+            "editable_area": 1267
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000019",
+              "pixels": 1293
+            },
+            {
+              "render_id": null,
+              "pixels": 33
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9751131221719457
+        },
+        {
+          "original": {
+            "id": "r000029",
+            "area": 3460,
+            "bbox": [
+              497,
+              1057,
+              575,
+              1173
+            ],
+            "anchor": [
+              509,
+              1057
+            ],
+            "tiny": false,
+            "editable_area": 2843
+          },
+          "render_id": "r000018",
+          "render_region": {
+            "id": "r000018",
+            "area": 3527,
+            "bbox": [
+              497,
+              1056,
+              576,
+              1172
+            ],
+            "anchor": [
+              512,
+              1056
+            ],
+            "tiny": false,
+            "editable_area": 3474
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000018",
+              "pixels": 3444
+            },
+            {
+              "render_id": null,
+              "pixels": 16
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9953757225433526
+        },
+        {
+          "original": {
+            "id": "r000030",
+            "area": 1,
+            "bbox": [
+              745,
+              1060,
+              746,
+              1061
+            ],
+            "anchor": [
+              745,
+              1060
+            ],
+            "tiny": true,
+            "editable_area": 0
+          },
+          "render_id": null,
+          "render_region": null,
+          "overlap_counts": [
+            {
+              "render_id": null,
+              "pixels": 1
+            }
+          ],
+          "retained_in_corresponding_interior": 0
+        },
+        {
+          "original": {
+            "id": "r000031",
+            "area": 2749,
+            "bbox": [
+              587,
+              1063,
+              649,
+              1139
+            ],
+            "anchor": [
+              608,
+              1063
+            ],
+            "tiny": false,
+            "editable_area": 2329
+          },
+          "render_id": "r000020",
+          "render_region": {
+            "id": "r000020",
+            "area": 2782,
+            "bbox": [
+              586,
+              1063,
+              648,
+              1139
+            ],
+            "anchor": [
+              608,
+              1063
+            ],
+            "tiny": false,
+            "editable_area": 2743
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000020",
+              "pixels": 2733
+            },
+            {
+              "render_id": null,
+              "pixels": 16
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9941797017097126
+        },
+        {
+          "original": {
+            "id": "r000032",
+            "area": 7220,
+            "bbox": [
+              642,
+              1066,
+              773,
+              1142
+            ],
+            "anchor": [
+              731,
+              1066
+            ],
+            "tiny": false,
+            "editable_area": 6627
+          },
+          "render_id": "r000021",
+          "render_region": {
+            "id": "r000021",
+            "area": 7293,
+            "bbox": [
+              643,
+              1066,
+              775,
+              1142
+            ],
+            "anchor": [
+              728,
+              1066
+            ],
+            "tiny": false,
+            "editable_area": 7237
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000021",
+              "pixels": 7193
+            },
+            {
+              "render_id": null,
+              "pixels": 27
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9962603878116344
+        },
+        {
+          "original": {
+            "id": "r000033",
+            "area": 985,
+            "bbox": [
+              472,
+              1087,
+              543,
+              1113
+            ],
+            "anchor": [
+              483,
+              1087
+            ],
+            "tiny": false,
+            "editable_area": 709
+          },
+          "render_id": "r000022",
+          "render_region": {
+            "id": "r000022",
+            "area": 1024,
+            "bbox": [
+              472,
+              1086,
+              543,
+              1114
+            ],
+            "anchor": [
+              487,
+              1086
+            ],
+            "tiny": false,
+            "editable_area": 997
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000022",
+              "pixels": 977
+            },
+            {
+              "render_id": null,
+              "pixels": 8
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9918781725888325
+        },
+        {
+          "original": {
+            "id": "r000034",
+            "area": 1106,
+            "bbox": [
+              457,
+              1109,
+              534,
+              1135
+            ],
+            "anchor": [
+              472,
+              1109
+            ],
+            "tiny": false,
+            "editable_area": 818
+          },
+          "render_id": "r000023",
+          "render_region": {
+            "id": "r000023",
+            "area": 1185,
+            "bbox": [
+              457,
+              1109,
+              534,
+              1136
+            ],
+            "anchor": [
+              468,
+              1109
+            ],
+            "tiny": false,
+            "editable_area": 1156
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000023",
+              "pixels": 1098
+            },
+            {
+              "render_id": null,
+              "pixels": 8
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9927667269439421
+        },
+        {
+          "original": {
+            "id": "r000035",
+            "area": 340,
+            "bbox": [
+              576,
+              1121,
+              592,
+              1160
+            ],
+            "anchor": [
+              582,
+              1121
+            ],
+            "tiny": false,
+            "editable_area": 195
+          },
+          "render_id": "r000024",
+          "render_region": {
+            "id": "r000024",
+            "area": 262,
+            "bbox": [
+              576,
+              1121,
+              589,
+              1156
+            ],
+            "anchor": [
+              581,
+              1121
+            ],
+            "tiny": false,
+            "editable_area": 247
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000024",
+              "pixels": 255
+            },
+            {
+              "render_id": null,
+              "pixels": 85
+            }
+          ],
+          "retained_in_corresponding_interior": 0.75
+        },
+        {
+          "original": {
+            "id": "r000036",
+            "area": 5671,
+            "bbox": [
+              593,
+              1122,
+              780,
+              1180
+            ],
+            "anchor": [
+              778,
+              1122
+            ],
+            "tiny": false,
+            "editable_area": 4998
+          },
+          "render_id": "r000025",
+          "render_region": {
+            "id": "r000025",
+            "area": 5765,
+            "bbox": [
+              594,
+              1122,
+              780,
+              1181
+            ],
+            "anchor": [
+              778,
+              1122
+            ],
+            "tiny": false,
+            "editable_area": 5711
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000025",
+              "pixels": 5631
+            },
+            {
+              "render_id": null,
+              "pixels": 40
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9929465702697937
+        },
+        {
+          "original": {
+            "id": "r000037",
+            "area": 7948,
+            "bbox": [
+              396,
+              1133,
+              544,
+              1203
+            ],
+            "anchor": [
+              458,
+              1133
+            ],
+            "tiny": false,
+            "editable_area": 7333
+          },
+          "render_id": "r000026",
+          "render_region": {
+            "id": "r000026",
+            "area": 8104,
+            "bbox": [
+              394,
+              1132,
+              544,
+              1203
+            ],
+            "anchor": [
+              458,
+              1132
+            ],
+            "tiny": false,
+            "editable_area": 8041
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000026",
+              "pixels": 7923
+            },
+            {
+              "render_id": null,
+              "pixels": 25
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9968545546049321
+        },
+        {
+          "original": {
+            "id": "r000038",
+            "area": 1,
+            "bbox": [
+              414,
+              1138,
+              415,
+              1139
+            ],
+            "anchor": [
+              414,
+              1138
+            ],
+            "tiny": true,
+            "editable_area": 1
+          },
+          "render_id": null,
+          "render_region": null,
+          "overlap_counts": [
+            {
+              "render_id": null,
+              "pixels": 1
+            }
+          ],
+          "retained_in_corresponding_interior": 0
+        },
+        {
+          "original": {
+            "id": "r000039",
+            "area": 1,
+            "bbox": [
+              413,
+              1139,
+              414,
+              1140
+            ],
+            "anchor": [
+              413,
+              1139
+            ],
+            "tiny": true,
+            "editable_area": 1
+          },
+          "render_id": null,
+          "render_region": null,
+          "overlap_counts": [
+            {
+              "render_id": null,
+              "pixels": 1
+            }
+          ],
+          "retained_in_corresponding_interior": 0
+        },
+        {
+          "original": {
+            "id": "r000040",
+            "area": 1,
+            "bbox": [
+              412,
+              1140,
+              413,
+              1141
+            ],
+            "anchor": [
+              412,
+              1140
+            ],
+            "tiny": true,
+            "editable_area": 0
+          },
+          "render_id": null,
+          "render_region": null,
+          "overlap_counts": [
+            {
+              "render_id": null,
+              "pixels": 1
+            }
+          ],
+          "retained_in_corresponding_interior": 0
+        },
+        {
+          "original": {
+            "id": "r000041",
+            "area": 6093,
+            "bbox": [
+              386,
+              1157,
+              581,
+              1242
+            ],
+            "anchor": [
+              573,
+              1157
+            ],
+            "tiny": false,
+            "editable_area": 5173
+          },
+          "render_id": "r000027",
+          "render_region": {
+            "id": "r000027",
+            "area": 6106,
+            "bbox": [
+              386,
+              1159,
+              581,
+              1242
+            ],
+            "anchor": [
+              572,
+              1159
+            ],
+            "tiny": false,
+            "editable_area": 6031
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000027",
+              "pixels": 6037
+            },
+            {
+              "render_id": null,
+              "pixels": 56
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9908091252256688
+        }
+      ]
+    },
+    {
+      "id": "V21-02",
+      "source_sha256": "de703a77cdae80b1a485db879aca1810752c35bab60970dc8132f55a2cc3ca2b",
+      "original_map_sha256": "20041a75c96450f8f4d617a9576bb431d57012964f56f0396df36d57bfc419ee",
+      "render_map_sha256": "6cd2e452c246b5720095b09157942d1bddb78d3e9c85e1127f1bed8090683be3",
+      "region_count_original": 7,
+      "region_count_render": 7,
+      "tiny_count_original": 0,
+      "tiny_count_render": 0,
+      "disappeared_regions": [],
+      "nonzero_destinations_unique": true,
+      "original_region_splits_over_distinct_nonzero_render_labels": 0,
+      "original_protected_pixels_editable_under_rebuilt_map": 18781,
+      "original_engine_mask_pixels_editable_under_rebuilt_map": 2110,
+      "original_editable_pixels_protected_under_rebuilt_map": 1171,
+      "samples": [],
+      "correspondence": [
+        {
+          "original": {
+            "id": "r000001",
+            "area": 2118,
+            "bbox": [
+              466,
+              24,
+              527,
+              75
+            ],
+            "anchor": [
+              494,
+              24
+            ],
+            "tiny": false,
+            "editable_area": 1656
+          },
+          "render_id": "r000001",
+          "render_region": {
+            "id": "r000001",
+            "area": 2142,
+            "bbox": [
+              466,
+              24,
+              528,
+              75
+            ],
+            "anchor": [
+              492,
+              24
+            ],
+            "tiny": false,
+            "editable_area": 2097
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000001",
+              "pixels": 2087
+            },
+            {
+              "render_id": null,
+              "pixels": 31
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9853635505193579
+        },
+        {
+          "original": {
+            "id": "r000002",
+            "area": 462436,
+            "bbox": [
+              223,
+              80,
+              914,
+              1231
+            ],
+            "anchor": [
+              464,
+              80
+            ],
+            "tiny": false,
+            "editable_area": 450586
+          },
+          "render_id": "r000002",
+          "render_region": {
+            "id": "r000002",
+            "area": 463235,
+            "bbox": [
+              223,
+              79,
+              915,
+              1231
+            ],
+            "anchor": [
+              462,
+              79
+            ],
+            "tiny": false,
+            "editable_area": 462159
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000002",
+              "pixels": 461130
+            },
+            {
+              "render_id": null,
+              "pixels": 1306
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9971758254115164
+        },
+        {
+          "original": {
+            "id": "r000003",
+            "area": 19676,
+            "bbox": [
+              57,
+              405,
+              305,
+              586
+            ],
+            "anchor": [
+              72,
+              405
+            ],
+            "tiny": false,
+            "editable_area": 17903
+          },
+          "render_id": "r000003",
+          "render_region": {
+            "id": "r000003",
+            "area": 19824,
+            "bbox": [
+              58,
+              405,
+              305,
+              587
+            ],
+            "anchor": [
+              72,
+              405
+            ],
+            "tiny": false,
+            "editable_area": 19644
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000003",
+              "pixels": 19565
+            },
+            {
+              "render_id": null,
+              "pixels": 111
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9943586094734702
+        },
+        {
+          "original": {
+            "id": "r000004",
+            "area": 607,
+            "bbox": [
+              38,
+              416,
+              72,
+              448
+            ],
+            "anchor": [
+              43,
+              416
+            ],
+            "tiny": false,
+            "editable_area": 405
+          },
+          "render_id": "r000004",
+          "render_region": {
+            "id": "r000004",
+            "area": 607,
+            "bbox": [
+              38,
+              416,
+              71,
+              446
+            ],
+            "anchor": [
+              44,
+              416
+            ],
+            "tiny": false,
+            "editable_area": 593
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000004",
+              "pixels": 595
+            },
+            {
+              "render_id": null,
+              "pixels": 12
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9802306425041186
+        },
+        {
+          "original": {
+            "id": "r000005",
+            "area": 27110,
+            "bbox": [
+              506,
+              421,
+              790,
+              572
+            ],
+            "anchor": [
+              690,
+              421
+            ],
+            "tiny": false,
+            "editable_area": 25240
+          },
+          "render_id": "r000005",
+          "render_region": {
+            "id": "r000005",
+            "area": 26984,
+            "bbox": [
+              505,
+              420,
+              790,
+              572
+            ],
+            "anchor": [
+              695,
+              420
+            ],
+            "tiny": false,
+            "editable_area": 26811
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000005",
+              "pixels": 26741
+            },
+            {
+              "render_id": null,
+              "pixels": 369
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9863887864256732
+        },
+        {
+          "original": {
+            "id": "r000006",
+            "area": 25350,
+            "bbox": [
+              879,
+              636,
+              1160,
+              838
+            ],
+            "anchor": [
+              1000,
+              636
+            ],
+            "tiny": false,
+            "editable_area": 23455
+          },
+          "render_id": "r000006",
+          "render_region": {
+            "id": "r000006",
+            "area": 25472,
+            "bbox": [
+              880,
+              636,
+              1161,
+              839
+            ],
+            "anchor": [
+              991,
+              636
+            ],
+            "tiny": false,
+            "editable_area": 25306
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000006",
+              "pixels": 25161
+            },
+            {
+              "render_id": null,
+              "pixels": 189
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9925443786982249
+        },
+        {
+          "original": {
+            "id": "r000007",
+            "area": 1453,
+            "bbox": [
+              209,
+              875,
+              282,
+              922
+            ],
+            "anchor": [
+              210,
+              875
+            ],
+            "tiny": false,
+            "editable_area": 1095
+          },
+          "render_id": "r000007",
+          "render_region": {
+            "id": "r000007",
+            "area": 1373,
+            "bbox": [
+              210,
+              876,
+              281,
+              922
+            ],
+            "anchor": [
+              210,
+              876
+            ],
+            "tiny": false,
+            "editable_area": 1340
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000007",
+              "pixels": 1356
+            },
+            {
+              "render_id": null,
+              "pixels": 97
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9332415691672402
+        }
+      ]
+    },
+    {
+      "id": "V21-03",
+      "source_sha256": "8fd19afe4e99ac4f07e9f555e783a4ea76b9a5abc964357152345467537cf5b9",
+      "original_map_sha256": "e52ad657ebac14c3df8157e519482fe1aceb600d5337df18d5fd9c7cd8efd358",
+      "render_map_sha256": "82897c916dabd07451c9a56b19600a832d39bcf1307e06014c4793acdc06a7eb",
+      "region_count_original": 35,
+      "region_count_render": 31,
+      "tiny_count_original": 5,
+      "tiny_count_render": 0,
+      "disappeared_regions": [
+        {
+          "id": "r000011",
+          "area": 1,
+          "bbox": [
+            463,
+            469,
+            464,
+            470
+          ],
+          "anchor": [
+            463,
+            469
+          ],
+          "tiny": true,
+          "editable_area": 1
+        },
+        {
+          "id": "r000014",
+          "area": 1,
+          "bbox": [
+            405,
+            554,
+            406,
+            555
+          ],
+          "anchor": [
+            405,
+            554
+          ],
+          "tiny": true,
+          "editable_area": 1
+        },
+        {
+          "id": "r000027",
+          "area": 1,
+          "bbox": [
+            49,
+            953,
+            50,
+            954
+          ],
+          "anchor": [
+            49,
+            953
+          ],
+          "tiny": true,
+          "editable_area": 0
+        },
+        {
+          "id": "r000028",
+          "area": 1,
+          "bbox": [
+            1192,
+            953,
+            1193,
+            954
+          ],
+          "anchor": [
+            1192,
+            953
+          ],
+          "tiny": true,
+          "editable_area": 1
+        }
+      ],
+      "nonzero_destinations_unique": true,
+      "original_region_splits_over_distinct_nonzero_render_labels": 0,
+      "original_protected_pixels_editable_under_rebuilt_map": 33943,
+      "original_engine_mask_pixels_editable_under_rebuilt_map": 3538,
+      "original_editable_pixels_protected_under_rebuilt_map": 896,
+      "samples": [
+        {
+          "feature": "ojo imagen derecha: compartimento exterior",
+          "sample_xy": [
+            369,
+            376
+          ],
+          "original_id": "r000003",
+          "render_id": "r000003",
+          "original_area": 4773,
+          "render_area": 4827,
+          "original_editable_area": 4184,
+          "render_editable_area": 4772,
+          "sample_editable_original": true,
+          "sample_editable_render": true
+        },
+        {
+          "feature": "ojo imagen derecha: compartimento interior",
+          "sample_xy": [
+            405,
+            419
+          ],
+          "original_id": "r000006",
+          "render_id": "r000006",
+          "original_area": 1271,
+          "render_area": 1278,
+          "original_editable_area": 1013,
+          "render_editable_area": 1258,
+          "sample_editable_original": true,
+          "sample_editable_render": true
+        },
+        {
+          "feature": "ojo imagen izquierda: compartimento exterior",
+          "sample_xy": [
+            195,
+            455
+          ],
+          "original_id": "r000007",
+          "render_id": "r000007",
+          "original_area": 8229,
+          "render_area": 8283,
+          "original_editable_area": 7495,
+          "render_editable_area": 8234,
+          "sample_editable_original": true,
+          "sample_editable_render": true
+        },
+        {
+          "feature": "ojo imagen izquierda: compartimento interior",
+          "sample_xy": [
+            268,
+            462
+          ],
+          "original_id": "r000009",
+          "render_id": "r000009",
+          "original_area": 1485,
+          "render_area": 1505,
+          "original_editable_area": 1231,
+          "render_editable_area": 1480,
+          "sample_editable_original": true,
+          "sample_editable_render": true
+        },
+        {
+          "feature": "fosa nasal imagen derecha hueca",
+          "sample_xy": [
+            369,
+            485
+          ],
+          "original_id": "r000012",
+          "render_id": "r000011",
+          "original_area": 24,
+          "render_area": 28,
+          "original_editable_area": 6,
+          "render_editable_area": 22,
+          "sample_editable_original": true,
+          "sample_editable_render": true
+        },
+        {
+          "feature": "fosa nasal imagen izquierda hueca",
+          "sample_xy": [
+            337,
+            490
+          ],
+          "original_id": "r000013",
+          "render_id": "r000012",
+          "original_area": 26,
+          "render_area": 32,
+          "original_editable_area": 9,
+          "render_editable_area": 25,
+          "sample_editable_original": true,
+          "sample_editable_render": true
+        }
+      ],
+      "correspondence": [
+        {
+          "original": {
+            "id": "r000001",
+            "area": 90796,
+            "bbox": [
+              80,
+              270,
+              469,
+              813
+            ],
+            "anchor": [
+              347,
+              270
+            ],
+            "tiny": false,
+            "editable_area": 83875
+          },
+          "render_id": "r000001",
+          "render_region": {
+            "id": "r000001",
+            "area": 91669,
+            "bbox": [
+              79,
+              271,
+              462,
+              813
+            ],
+            "anchor": [
+              342,
+              271
+            ],
+            "tiny": false,
+            "editable_area": 91032
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000001",
+              "pixels": 90309
+            },
+            {
+              "render_id": null,
+              "pixels": 487
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9946363275915239
+        },
+        {
+          "original": {
+            "id": "r000002",
+            "area": 32740,
+            "bbox": [
+              555,
+              312,
+              860,
+              459
+            ],
+            "anchor": [
+              682,
+              312
+            ],
+            "tiny": false,
+            "editable_area": 31373
+          },
+          "render_id": "r000002",
+          "render_region": {
+            "id": "r000002",
+            "area": 32980,
+            "bbox": [
+              555,
+              312,
+              860,
+              461
+            ],
+            "anchor": [
+              678,
+              312
+            ],
+            "tiny": false,
+            "editable_area": 32865
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000002",
+              "pixels": 32701
+            },
+            {
+              "render_id": null,
+              "pixels": 39
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9988087965791081
+        },
+        {
+          "original": {
+            "id": "r000003",
+            "area": 4773,
+            "bbox": [
+              335,
+              350,
+              416,
+              456
+            ],
+            "anchor": [
+              370,
+              350
+            ],
+            "tiny": false,
+            "editable_area": 4184
+          },
+          "render_id": "r000003",
+          "render_region": {
+            "id": "r000003",
+            "area": 4827,
+            "bbox": [
+              335,
+              350,
+              416,
+              457
+            ],
+            "anchor": [
+              367,
+              350
+            ],
+            "tiny": false,
+            "editable_area": 4772
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000003",
+              "pixels": 4757
+            },
+            {
+              "render_id": null,
+              "pixels": 16
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9966478106012989
+        },
+        {
+          "original": {
+            "id": "r000004",
+            "area": 2720,
+            "bbox": [
+              464,
+              367,
+              547,
+              469
+            ],
+            "anchor": [
+              538,
+              367
+            ],
+            "tiny": false,
+            "editable_area": 2149
+          },
+          "render_id": "r000004",
+          "render_region": {
+            "id": "r000004",
+            "area": 2717,
+            "bbox": [
+              463,
+              367,
+              548,
+              468
+            ],
+            "anchor": [
+              538,
+              367
+            ],
+            "tiny": false,
+            "editable_area": 2648
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000004",
+              "pixels": 2658
+            },
+            {
+              "render_id": null,
+              "pixels": 62
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9772058823529411
+        },
+        {
+          "original": {
+            "id": "r000005",
+            "area": 22441,
+            "bbox": [
+              846,
+              376,
+              1051,
+              690
+            ],
+            "anchor": [
+              877,
+              376
+            ],
+            "tiny": false,
+            "editable_area": 20788
+          },
+          "render_id": "r000005",
+          "render_region": {
+            "id": "r000005",
+            "area": 22561,
+            "bbox": [
+              845,
+              375,
+              1053,
+              690
+            ],
+            "anchor": [
+              877,
+              375
+            ],
+            "tiny": false,
+            "editable_area": 22398
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000005",
+              "pixels": 22435
+            },
+            {
+              "render_id": null,
+              "pixels": 6
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9997326322356401
+        },
+        {
+          "original": {
+            "id": "r000006",
+            "area": 1271,
+            "bbox": [
+              389,
+              396,
+              422,
+              444
+            ],
+            "anchor": [
+              403,
+              396
+            ],
+            "tiny": false,
+            "editable_area": 1013
+          },
+          "render_id": "r000006",
+          "render_region": {
+            "id": "r000006",
+            "area": 1278,
+            "bbox": [
+              389,
+              396,
+              422,
+              446
+            ],
+            "anchor": [
+              403,
+              396
+            ],
+            "tiny": false,
+            "editable_area": 1258
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000006",
+              "pixels": 1255
+            },
+            {
+              "render_id": null,
+              "pixels": 16
+            }
+          ],
+          "retained_in_corresponding_interior": 0.987411487018096
+        },
+        {
+          "original": {
+            "id": "r000007",
+            "area": 8229,
+            "bbox": [
+              152,
+              408,
+              280,
+              506
+            ],
+            "anchor": [
+              258,
+              408
+            ],
+            "tiny": false,
+            "editable_area": 7495
+          },
+          "render_id": "r000007",
+          "render_region": {
+            "id": "r000007",
+            "area": 8283,
+            "bbox": [
+              152,
+              407,
+              279,
+              506
+            ],
+            "anchor": [
+              257,
+              407
+            ],
+            "tiny": false,
+            "editable_area": 8234
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000007",
+              "pixels": 8210
+            },
+            {
+              "render_id": null,
+              "pixels": 19
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9976910924778223
+        },
+        {
+          "original": {
+            "id": "r000008",
+            "area": 38431,
+            "bbox": [
+              402,
+              418,
+              670,
+              680
+            ],
+            "anchor": [
+              557,
+              418
+            ],
+            "tiny": false,
+            "editable_area": 36708
+          },
+          "render_id": "r000008",
+          "render_region": {
+            "id": "r000008",
+            "area": 38744,
+            "bbox": [
+              402,
+              416,
+              671,
+              680
+            ],
+            "anchor": [
+              559,
+              416
+            ],
+            "tiny": false,
+            "editable_area": 38585
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000008",
+              "pixels": 38377
+            },
+            {
+              "render_id": null,
+              "pixels": 54
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9985948843381645
+        },
+        {
+          "original": {
+            "id": "r000009",
+            "area": 1485,
+            "bbox": [
+              250,
+              437,
+              288,
+              488
+            ],
+            "anchor": [
+              267,
+              437
+            ],
+            "tiny": false,
+            "editable_area": 1231
+          },
+          "render_id": "r000009",
+          "render_region": {
+            "id": "r000009",
+            "area": 1505,
+            "bbox": [
+              250,
+              437,
+              288,
+              488
+            ],
+            "anchor": [
+              266,
+              437
+            ],
+            "tiny": false,
+            "editable_area": 1480
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000009",
+              "pixels": 1474
+            },
+            {
+              "render_id": null,
+              "pixels": 11
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9925925925925926
+        },
+        {
+          "original": {
+            "id": "r000010",
+            "area": 78790,
+            "bbox": [
+              614,
+              456,
+              966,
+              747
+            ],
+            "anchor": [
+              812,
+              456
+            ],
+            "tiny": false,
+            "editable_area": 76945
+          },
+          "render_id": "r000010",
+          "render_region": {
+            "id": "r000010",
+            "area": 79098,
+            "bbox": [
+              612,
+              453,
+              967,
+              747
+            ],
+            "anchor": [
+              828,
+              453
+            ],
+            "tiny": false,
+            "editable_area": 78946
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000010",
+              "pixels": 78784
+            },
+            {
+              "render_id": null,
+              "pixels": 6
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9999238482040869
+        },
+        {
+          "original": {
+            "id": "r000011",
+            "area": 1,
+            "bbox": [
+              463,
+              469,
+              464,
+              470
+            ],
+            "anchor": [
+              463,
+              469
+            ],
+            "tiny": true,
+            "editable_area": 1
+          },
+          "render_id": null,
+          "render_region": null,
+          "overlap_counts": [
+            {
+              "render_id": null,
+              "pixels": 1
+            }
+          ],
+          "retained_in_corresponding_interior": 0
+        },
+        {
+          "original": {
+            "id": "r000012",
+            "area": 24,
+            "bbox": [
+              367,
+              484,
+              371,
+              494
+            ],
+            "anchor": [
+              369,
+              484
+            ],
+            "tiny": true,
+            "editable_area": 6
+          },
+          "render_id": "r000011",
+          "render_region": {
+            "id": "r000011",
+            "area": 28,
+            "bbox": [
+              367,
+              484,
+              371,
+              494
+            ],
+            "anchor": [
+              369,
+              484
+            ],
+            "tiny": false,
+            "editable_area": 22
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000011",
+              "pixels": 24
+            }
+          ],
+          "retained_in_corresponding_interior": 1.0
+        },
+        {
+          "original": {
+            "id": "r000013",
+            "area": 26,
+            "bbox": [
+              337,
+              490,
+              343,
+              499
+            ],
+            "anchor": [
+              337,
+              490
+            ],
+            "tiny": false,
+            "editable_area": 9
+          },
+          "render_id": "r000012",
+          "render_region": {
+            "id": "r000012",
+            "area": 32,
+            "bbox": [
+              336,
+              490,
+              343,
+              499
+            ],
+            "anchor": [
+              337,
+              490
+            ],
+            "tiny": false,
+            "editable_area": 25
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000012",
+              "pixels": 26
+            }
+          ],
+          "retained_in_corresponding_interior": 1.0
+        },
+        {
+          "original": {
+            "id": "r000014",
+            "area": 1,
+            "bbox": [
+              405,
+              554,
+              406,
+              555
+            ],
+            "anchor": [
+              405,
+              554
+            ],
+            "tiny": true,
+            "editable_area": 1
+          },
+          "render_id": null,
+          "render_region": null,
+          "overlap_counts": [
+            {
+              "render_id": null,
+              "pixels": 1
+            }
+          ],
+          "retained_in_corresponding_interior": 0
+        },
+        {
+          "original": {
+            "id": "r000015",
+            "area": 1526,
+            "bbox": [
+              336,
+              555,
+              405,
+              631
+            ],
+            "anchor": [
+              404,
+              555
+            ],
+            "tiny": false,
+            "editable_area": 1097
+          },
+          "render_id": "r000013",
+          "render_region": {
+            "id": "r000013",
+            "area": 1596,
+            "bbox": [
+              338,
+              555,
+              406,
+              630
+            ],
+            "anchor": [
+              403,
+              555
+            ],
+            "tiny": false,
+            "editable_area": 1562
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000013",
+              "pixels": 1511
+            },
+            {
+              "render_id": null,
+              "pixels": 15
+            }
+          ],
+          "retained_in_corresponding_interior": 0.990170380078637
+        },
+        {
+          "original": {
+            "id": "r000016",
+            "area": 3562,
+            "bbox": [
+              258,
+              581,
+              353,
+              664
+            ],
+            "anchor": [
+              351,
+              581
+            ],
+            "tiny": false,
+            "editable_area": 3032
+          },
+          "render_id": "r000014",
+          "render_region": {
+            "id": "r000014",
+            "area": 3706,
+            "bbox": [
+              257,
+              581,
+              353,
+              663
+            ],
+            "anchor": [
+              350,
+              581
+            ],
+            "tiny": false,
+            "editable_area": 3657
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000014",
+              "pixels": 3554
+            },
+            {
+              "render_id": null,
+              "pixels": 8
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9977540707467715
+        },
+        {
+          "original": {
+            "id": "r000017",
+            "area": 44599,
+            "bbox": [
+              306,
+              621,
+              1102,
+              819
+            ],
+            "anchor": [
+              414,
+              621
+            ],
+            "tiny": false,
+            "editable_area": 41237
+          },
+          "render_id": "r000015",
+          "render_region": {
+            "id": "r000015",
+            "area": 45172,
+            "bbox": [
+              305,
+              621,
+              1102,
+              819
+            ],
+            "anchor": [
+              418,
+              621
+            ],
+            "tiny": false,
+            "editable_area": 44884
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000015",
+              "pixels": 44522
+            },
+            {
+              "render_id": null,
+              "pixels": 77
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9982735038902217
+        },
+        {
+          "original": {
+            "id": "r000018",
+            "area": 36819,
+            "bbox": [
+              413,
+              714,
+              601,
+              1037
+            ],
+            "anchor": [
+              486,
+              714
+            ],
+            "tiny": false,
+            "editable_area": 34738
+          },
+          "render_id": "r000016",
+          "render_region": {
+            "id": "r000016",
+            "area": 37011,
+            "bbox": [
+              413,
+              713,
+              601,
+              1037
+            ],
+            "anchor": [
+              483,
+              713
+            ],
+            "tiny": false,
+            "editable_area": 36823
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000016",
+              "pixels": 36764
+            },
+            {
+              "render_id": null,
+              "pixels": 55
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9985062060349276
+        },
+        {
+          "original": {
+            "id": "r000019",
+            "area": 3686,
+            "bbox": [
+              1070,
+              724,
+              1189,
+              780
+            ],
+            "anchor": [
+              1091,
+              724
+            ],
+            "tiny": false,
+            "editable_area": 3166
+          },
+          "render_id": "r000017",
+          "render_region": {
+            "id": "r000017",
+            "area": 3821,
+            "bbox": [
+              1068,
+              721,
+              1188,
+              781
+            ],
+            "anchor": [
+              1094,
+              721
+            ],
+            "tiny": false,
+            "editable_area": 3769
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000017",
+              "pixels": 3668
+            },
+            {
+              "render_id": null,
+              "pixels": 18
+            }
+          ],
+          "retained_in_corresponding_interior": 0.99511665762344
+        },
+        {
+          "original": {
+            "id": "r000020",
+            "area": 29312,
+            "bbox": [
+              958,
+              744,
+              1192,
+              1015
+            ],
+            "anchor": [
+              1043,
+              744
+            ],
+            "tiny": false,
+            "editable_area": 27652
+          },
+          "render_id": "r000018",
+          "render_region": {
+            "id": "r000018",
+            "area": 29514,
+            "bbox": [
+              958,
+              742,
+              1191,
+              1014
+            ],
+            "anchor": [
+              1047,
+              742
+            ],
+            "tiny": false,
+            "editable_area": 29360
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000018",
+              "pixels": 29275
+            },
+            {
+              "render_id": null,
+              "pixels": 37
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9987377183406113
+        },
+        {
+          "original": {
+            "id": "r000021",
+            "area": 2487,
+            "bbox": [
+              872,
+              789,
+              961,
+              867
+            ],
+            "anchor": [
+              959,
+              789
+            ],
+            "tiny": false,
+            "editable_area": 1997
+          },
+          "render_id": "r000020",
+          "render_region": {
+            "id": "r000020",
+            "area": 2549,
+            "bbox": [
+              873,
+              790,
+              960,
+              867
+            ],
+            "anchor": [
+              957,
+              790
+            ],
+            "tiny": false,
+            "editable_area": 2499
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000020",
+              "pixels": 2475
+            },
+            {
+              "render_id": null,
+              "pixels": 12
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9951749095295537
+        },
+        {
+          "original": {
+            "id": "r000022",
+            "area": 26802,
+            "bbox": [
+              50,
+              792,
+              344,
+              1020
+            ],
+            "anchor": [
+              269,
+              792
+            ],
+            "tiny": false,
+            "editable_area": 25080
+          },
+          "render_id": "r000019",
+          "render_region": {
+            "id": "r000019",
+            "area": 26828,
+            "bbox": [
+              53,
+              790,
+              345,
+              1021
+            ],
+            "anchor": [
+              267,
+              790
+            ],
+            "tiny": false,
+            "editable_area": 26653
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000019",
+              "pixels": 26645
+            },
+            {
+              "render_id": null,
+              "pixels": 157
+            }
+          ],
+          "retained_in_corresponding_interior": 0.994142228191926
+        },
+        {
+          "original": {
+            "id": "r000023",
+            "area": 3157,
+            "bbox": [
+              574,
+              793,
+              639,
+              875
+            ],
+            "anchor": [
+              594,
+              793
+            ],
+            "tiny": false,
+            "editable_area": 2699
+          },
+          "render_id": "r000021",
+          "render_region": {
+            "id": "r000021",
+            "area": 3161,
+            "bbox": [
+              573,
+              793,
+              639,
+              875
+            ],
+            "anchor": [
+              595,
+              793
+            ],
+            "tiny": false,
+            "editable_area": 3114
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000021",
+              "pixels": 3120
+            },
+            {
+              "render_id": null,
+              "pixels": 37
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9882800126702566
+        },
+        {
+          "original": {
+            "id": "r000024",
+            "area": 2082,
+            "bbox": [
+              339,
+              817,
+              418,
+              873
+            ],
+            "anchor": [
+              339,
+              817
+            ],
+            "tiny": false,
+            "editable_area": 1664
+          },
+          "render_id": "r000022",
+          "render_region": {
+            "id": "r000022",
+            "area": 2096,
+            "bbox": [
+              339,
+              817,
+              418,
+              873
+            ],
+            "anchor": [
+              339,
+              817
+            ],
+            "tiny": false,
+            "editable_area": 2061
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000022",
+              "pixels": 2061
+            },
+            {
+              "render_id": null,
+              "pixels": 21
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9899135446685879
+        },
+        {
+          "original": {
+            "id": "r000025",
+            "area": 15762,
+            "bbox": [
+              591,
+              817,
+              885,
+              901
+            ],
+            "anchor": [
+              649,
+              817
+            ],
+            "tiny": false,
+            "editable_area": 14571
+          },
+          "render_id": "r000023",
+          "render_region": {
+            "id": "r000023",
+            "area": 15804,
+            "bbox": [
+              590,
+              817,
+              884,
+              901
+            ],
+            "anchor": [
+              653,
+              817
+            ],
+            "tiny": false,
+            "editable_area": 15725
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000023",
+              "pixels": 15728
+            },
+            {
+              "render_id": null,
+              "pixels": 34
+            }
+          ],
+          "retained_in_corresponding_interior": 0.997842913335871
+        },
+        {
+          "original": {
+            "id": "r000026",
+            "area": 9303,
+            "bbox": [
+              734,
+              885,
+              884,
+              982
+            ],
+            "anchor": [
+              863,
+              885
+            ],
+            "tiny": false,
+            "editable_area": 8114
+          },
+          "render_id": "r000024",
+          "render_region": {
+            "id": "r000024",
+            "area": 9405,
+            "bbox": [
+              734,
+              883,
+              885,
+              983
+            ],
+            "anchor": [
+              861,
+              883
+            ],
+            "tiny": false,
+            "editable_area": 9298
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000024",
+              "pixels": 9230
+            },
+            {
+              "render_id": null,
+              "pixels": 73
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9921530689025045
+        },
+        {
+          "original": {
+            "id": "r000027",
+            "area": 1,
+            "bbox": [
+              49,
+              953,
+              50,
+              954
+            ],
+            "anchor": [
+              49,
+              953
+            ],
+            "tiny": true,
+            "editable_area": 0
+          },
+          "render_id": null,
+          "render_region": null,
+          "overlap_counts": [
+            {
+              "render_id": null,
+              "pixels": 1
+            }
+          ],
+          "retained_in_corresponding_interior": 0
+        },
+        {
+          "original": {
+            "id": "r000028",
+            "area": 1,
+            "bbox": [
+              1192,
+              953,
+              1193,
+              954
+            ],
+            "anchor": [
+              1192,
+              953
+            ],
+            "tiny": true,
+            "editable_area": 1
+          },
+          "render_id": null,
+          "render_region": null,
+          "overlap_counts": [
+            {
+              "render_id": null,
+              "pixels": 1
+            }
+          ],
+          "retained_in_corresponding_interior": 0
+        },
+        {
+          "original": {
+            "id": "r000029",
+            "area": 2103,
+            "bbox": [
+              31,
+              954,
+              88,
+              1015
+            ],
+            "anchor": [
+              71,
+              954
+            ],
+            "tiny": false,
+            "editable_area": 1751
+          },
+          "render_id": "r000025",
+          "render_region": {
+            "id": "r000025",
+            "area": 2170,
+            "bbox": [
+              31,
+              954,
+              89,
+              1015
+            ],
+            "anchor": [
+              73,
+              954
+            ],
+            "tiny": false,
+            "editable_area": 2136
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000025",
+              "pixels": 2091
+            },
+            {
+              "render_id": null,
+              "pixels": 12
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9942938659058488
+        },
+        {
+          "original": {
+            "id": "r000030",
+            "area": 1845,
+            "bbox": [
+              1160,
+              956,
+              1208,
+              1013
+            ],
+            "anchor": [
+              1171,
+              956
+            ],
+            "tiny": false,
+            "editable_area": 1531
+          },
+          "render_id": "r000026",
+          "render_region": {
+            "id": "r000026",
+            "area": 1919,
+            "bbox": [
+              1159,
+              956,
+              1208,
+              1014
+            ],
+            "anchor": [
+              1171,
+              956
+            ],
+            "tiny": false,
+            "editable_area": 1888
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000026",
+              "pixels": 1839
+            },
+            {
+              "render_id": null,
+              "pixels": 6
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9967479674796748
+        },
+        {
+          "original": {
+            "id": "r000031",
+            "area": 2523,
+            "bbox": [
+              76,
+              967,
+              135,
+              1025
+            ],
+            "anchor": [
+              110,
+              967
+            ],
+            "tiny": false,
+            "editable_area": 2192
+          },
+          "render_id": "r000027",
+          "render_region": {
+            "id": "r000027",
+            "area": 2555,
+            "bbox": [
+              75,
+              967,
+              136,
+              1025
+            ],
+            "anchor": [
+              111,
+              967
+            ],
+            "tiny": false,
+            "editable_area": 2521
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000027",
+              "pixels": 2512
+            },
+            {
+              "render_id": null,
+              "pixels": 11
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9956401109789933
+        },
+        {
+          "original": {
+            "id": "r000032",
+            "area": 2253,
+            "bbox": [
+              1110,
+              967,
+              1163,
+              1022
+            ],
+            "anchor": [
+              1124,
+              967
+            ],
+            "tiny": false,
+            "editable_area": 1965
+          },
+          "render_id": "r000028",
+          "render_region": {
+            "id": "r000028",
+            "area": 2269,
+            "bbox": [
+              1109,
+              967,
+              1164,
+              1022
+            ],
+            "anchor": [
+              1124,
+              967
+            ],
+            "tiny": false,
+            "editable_area": 2242
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000028",
+              "pixels": 2236
+            },
+            {
+              "render_id": null,
+              "pixels": 17
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9924545051043053
+        },
+        {
+          "original": {
+            "id": "r000033",
+            "area": 2038,
+            "bbox": [
+              1051,
+              974,
+              1105,
+              1022
+            ],
+            "anchor": [
+              1074,
+              974
+            ],
+            "tiny": false,
+            "editable_area": 1741
+          },
+          "render_id": "r000029",
+          "render_region": {
+            "id": "r000029",
+            "area": 2055,
+            "bbox": [
+              1050,
+              973,
+              1106,
+              1022
+            ],
+            "anchor": [
+              1077,
+              973
+            ],
+            "tiny": false,
+            "editable_area": 2028
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000029",
+              "pixels": 2024
+            },
+            {
+              "render_id": null,
+              "pixels": 14
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9931305201177625
+        },
+        {
+          "original": {
+            "id": "r000034",
+            "area": 2117,
+            "bbox": [
+              430,
+              990,
+              481,
+              1044
+            ],
+            "anchor": [
+              460,
+              990
+            ],
+            "tiny": false,
+            "editable_area": 1798
+          },
+          "render_id": "r000030",
+          "render_region": {
+            "id": "r000030",
+            "area": 2104,
+            "bbox": [
+              430,
+              990,
+              483,
+              1044
+            ],
+            "anchor": [
+              461,
+              990
+            ],
+            "tiny": false,
+            "editable_area": 2079
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000030",
+              "pixels": 2073
+            },
+            {
+              "render_id": null,
+              "pixels": 44
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9792158715162966
+        },
+        {
+          "original": {
+            "id": "r000035",
+            "area": 2149,
+            "bbox": [
+              486,
+              997,
+              544,
+              1045
+            ],
+            "anchor": [
+              511,
+              997
+            ],
+            "tiny": false,
+            "editable_area": 1839
+          },
+          "render_id": "r000031",
+          "render_region": {
+            "id": "r000031",
+            "area": 2157,
+            "bbox": [
+              486,
+              997,
+              545,
+              1045
+            ],
+            "anchor": [
+              511,
+              997
+            ],
+            "tiny": false,
+            "editable_area": 2130
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000031",
+              "pixels": 2121
+            },
+            {
+              "render_id": null,
+              "pixels": 28
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9869706840390879
+        }
+      ]
+    },
+    {
+      "id": "V21-04",
+      "source_sha256": "7201d2d0eb14d6318f6d2c9d24311bffb8019383f646a4774d4c1ef1b5ded28d",
+      "original_map_sha256": "f07090141bd526080e5096c49c1e2709edd9b00e7e6ab41f6be67485f27ec170",
+      "render_map_sha256": "c0f12f3edac62458c449a8583b9b21e0f3cf2ebd1fa93b1e5b43c6d804c0912c",
+      "region_count_original": 16,
+      "region_count_render": 12,
+      "tiny_count_original": 4,
+      "tiny_count_render": 0,
+      "disappeared_regions": [
+        {
+          "id": "r000005",
+          "area": 2,
+          "bbox": [
+            1025,
+            418,
+            1027,
+            419
+          ],
+          "anchor": [
+            1025,
+            418
+          ],
+          "tiny": true,
+          "editable_area": 0
+        },
+        {
+          "id": "r000006",
+          "area": 1,
+          "bbox": [
+            1024,
+            419,
+            1025,
+            420
+          ],
+          "anchor": [
+            1024,
+            419
+          ],
+          "tiny": true,
+          "editable_area": 0
+        },
+        {
+          "id": "r000009",
+          "area": 1,
+          "bbox": [
+            785,
+            574,
+            786,
+            575
+          ],
+          "anchor": [
+            785,
+            574
+          ],
+          "tiny": true,
+          "editable_area": 1
+        },
+        {
+          "id": "r000013",
+          "area": 1,
+          "bbox": [
+            460,
+            1101,
+            461,
+            1102
+          ],
+          "anchor": [
+            460,
+            1101
+          ],
+          "tiny": true,
+          "editable_area": 1
+        }
+      ],
+      "nonzero_destinations_unique": true,
+      "original_region_splits_over_distinct_nonzero_render_labels": 0,
+      "original_protected_pixels_editable_under_rebuilt_map": 25094,
+      "original_engine_mask_pixels_editable_under_rebuilt_map": 2187,
+      "original_editable_pixels_protected_under_rebuilt_map": 1009,
+      "samples": [],
+      "correspondence": [
+        {
+          "original": {
+            "id": "r000001",
+            "area": 2331,
+            "bbox": [
+              447,
+              18,
+              502,
+              81
+            ],
+            "anchor": [
+              465,
+              18
+            ],
+            "tiny": false,
+            "editable_area": 1810
+          },
+          "render_id": "r000001",
+          "render_region": {
+            "id": "r000001",
+            "area": 2360,
+            "bbox": [
+              447,
+              18,
+              502,
+              80
+            ],
+            "anchor": [
+              464,
+              18
+            ],
+            "tiny": false,
+            "editable_area": 2325
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000001",
+              "pixels": 2314
+            },
+            {
+              "render_id": null,
+              "pixels": 17
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9927069927069927
+        },
+        {
+          "original": {
+            "id": "r000002",
+            "area": 457362,
+            "bbox": [
+              193,
+              83,
+              1051,
+              1200
+            ],
+            "anchor": [
+              426,
+              83
+            ],
+            "tiny": false,
+            "editable_area": 437787
+          },
+          "render_id": "r000002",
+          "render_region": {
+            "id": "r000002",
+            "area": 459005,
+            "bbox": [
+              191,
+              82,
+              1050,
+              1199
+            ],
+            "anchor": [
+              447,
+              82
+            ],
+            "tiny": false,
+            "editable_area": 457205
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000002",
+              "pixels": 456134
+            },
+            {
+              "render_id": null,
+              "pixels": 1228
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9973150371040882
+        },
+        {
+          "original": {
+            "id": "r000003",
+            "area": 28840,
+            "bbox": [
+              683,
+              357,
+              1037,
+              576
+            ],
+            "anchor": [
+              967,
+              357
+            ],
+            "tiny": false,
+            "editable_area": 26177
+          },
+          "render_id": "r000003",
+          "render_region": {
+            "id": "r000003",
+            "area": 28811,
+            "bbox": [
+              683,
+              358,
+              1038,
+              576
+            ],
+            "anchor": [
+              960,
+              358
+            ],
+            "tiny": false,
+            "editable_area": 28544
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000003",
+              "pixels": 28495
+            },
+            {
+              "render_id": null,
+              "pixels": 345
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9880374479889042
+        },
+        {
+          "original": {
+            "id": "r000004",
+            "area": 511,
+            "bbox": [
+              1027,
+              369,
+              1061,
+              418
+            ],
+            "anchor": [
+              1045,
+              369
+            ],
+            "tiny": false,
+            "editable_area": 263
+          },
+          "render_id": "r000004",
+          "render_region": {
+            "id": "r000004",
+            "area": 520,
+            "bbox": [
+              1028,
+              369,
+              1061,
+              417
+            ],
+            "anchor": [
+              1044,
+              369
+            ],
+            "tiny": false,
+            "editable_area": 494
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000004",
+              "pixels": 499
+            },
+            {
+              "render_id": null,
+              "pixels": 12
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9765166340508806
+        },
+        {
+          "original": {
+            "id": "r000005",
+            "area": 2,
+            "bbox": [
+              1025,
+              418,
+              1027,
+              419
+            ],
+            "anchor": [
+              1025,
+              418
+            ],
+            "tiny": true,
+            "editable_area": 0
+          },
+          "render_id": null,
+          "render_region": null,
+          "overlap_counts": [
+            {
+              "render_id": null,
+              "pixels": 2
+            }
+          ],
+          "retained_in_corresponding_interior": 0
+        },
+        {
+          "original": {
+            "id": "r000006",
+            "area": 1,
+            "bbox": [
+              1024,
+              419,
+              1025,
+              420
+            ],
+            "anchor": [
+              1024,
+              419
+            ],
+            "tiny": true,
+            "editable_area": 0
+          },
+          "render_id": null,
+          "render_region": null,
+          "overlap_counts": [
+            {
+              "render_id": null,
+              "pixels": 1
+            }
+          ],
+          "retained_in_corresponding_interior": 0
+        },
+        {
+          "original": {
+            "id": "r000007",
+            "area": 423,
+            "bbox": [
+              509,
+              509,
+              532,
+              546
+            ],
+            "anchor": [
+              513,
+              509
+            ],
+            "tiny": false,
+            "editable_area": 257
+          },
+          "render_id": "r000005",
+          "render_region": {
+            "id": "r000005",
+            "area": 432,
+            "bbox": [
+              509,
+              509,
+              532,
+              545
+            ],
+            "anchor": [
+              512,
+              509
+            ],
+            "tiny": false,
+            "editable_area": 416
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000005",
+              "pixels": 419
+            },
+            {
+              "render_id": null,
+              "pixels": 4
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9905437352245863
+        },
+        {
+          "original": {
+            "id": "r000008",
+            "area": 982,
+            "bbox": [
+              485,
+              525,
+              516,
+              567
+            ],
+            "anchor": [
+              494,
+              525
+            ],
+            "tiny": false,
+            "editable_area": 774
+          },
+          "render_id": "r000006",
+          "render_region": {
+            "id": "r000006",
+            "area": 1002,
+            "bbox": [
+              485,
+              525,
+              516,
+              567
+            ],
+            "anchor": [
+              493,
+              525
+            ],
+            "tiny": false,
+            "editable_area": 983
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000006",
+              "pixels": 972
+            },
+            {
+              "render_id": null,
+              "pixels": 10
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9898167006109979
+        },
+        {
+          "original": {
+            "id": "r000009",
+            "area": 1,
+            "bbox": [
+              785,
+              574,
+              786,
+              575
+            ],
+            "anchor": [
+              785,
+              574
+            ],
+            "tiny": true,
+            "editable_area": 1
+          },
+          "render_id": null,
+          "render_region": null,
+          "overlap_counts": [
+            {
+              "render_id": null,
+              "pixels": 1
+            }
+          ],
+          "retained_in_corresponding_interior": 0
+        },
+        {
+          "original": {
+            "id": "r000010",
+            "area": 598,
+            "bbox": [
+              1052,
+              667,
+              1087,
+              699
+            ],
+            "anchor": [
+              1058,
+              667
+            ],
+            "tiny": false,
+            "editable_area": 405
+          },
+          "render_id": "r000007",
+          "render_region": {
+            "id": "r000007",
+            "area": 603,
+            "bbox": [
+              1052,
+              666,
+              1086,
+              698
+            ],
+            "anchor": [
+              1062,
+              666
+            ],
+            "tiny": false,
+            "editable_area": 586
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000007",
+              "pixels": 574
+            },
+            {
+              "render_id": null,
+              "pixels": 24
+            }
+          ],
+          "retained_in_corresponding_interior": 0.959866220735786
+        },
+        {
+          "original": {
+            "id": "r000011",
+            "area": 1088,
+            "bbox": [
+              1028,
+              684,
+              1065,
+              725
+            ],
+            "anchor": [
+              1040,
+              684
+            ],
+            "tiny": false,
+            "editable_area": 861
+          },
+          "render_id": "r000008",
+          "render_region": {
+            "id": "r000008",
+            "area": 1115,
+            "bbox": [
+              1028,
+              683,
+              1066,
+              724
+            ],
+            "anchor": [
+              1047,
+              683
+            ],
+            "tiny": false,
+            "editable_area": 1094
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000008",
+              "pixels": 1084
+            },
+            {
+              "render_id": null,
+              "pixels": 4
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9963235294117647
+        },
+        {
+          "original": {
+            "id": "r000012",
+            "area": 1711,
+            "bbox": [
+              165,
+              871,
+              240,
+              916
+            ],
+            "anchor": [
+              206,
+              871
+            ],
+            "tiny": false,
+            "editable_area": 1371
+          },
+          "render_id": "r000009",
+          "render_region": {
+            "id": "r000009",
+            "area": 1719,
+            "bbox": [
+              165,
+              871,
+              240,
+              915
+            ],
+            "anchor": [
+              204,
+              871
+            ],
+            "tiny": false,
+            "editable_area": 1687
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000009",
+              "pixels": 1677
+            },
+            {
+              "render_id": null,
+              "pixels": 34
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9801285797779077
+        },
+        {
+          "original": {
+            "id": "r000013",
+            "area": 1,
+            "bbox": [
+              460,
+              1101,
+              461,
+              1102
+            ],
+            "anchor": [
+              460,
+              1101
+            ],
+            "tiny": true,
+            "editable_area": 1
+          },
+          "render_id": null,
+          "render_region": null,
+          "overlap_counts": [
+            {
+              "render_id": null,
+              "pixels": 1
+            }
+          ],
+          "retained_in_corresponding_interior": 0
+        },
+        {
+          "original": {
+            "id": "r000014",
+            "area": 615,
+            "bbox": [
+              439,
+              1191,
+              464,
+              1227
+            ],
+            "anchor": [
+              447,
+              1191
+            ],
+            "tiny": false,
+            "editable_area": 438
+          },
+          "render_id": "r000010",
+          "render_region": {
+            "id": "r000010",
+            "area": 612,
+            "bbox": [
+              439,
+              1191,
+              465,
+              1227
+            ],
+            "anchor": [
+              447,
+              1191
+            ],
+            "tiny": false,
+            "editable_area": 593
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000010",
+              "pixels": 602
+            },
+            {
+              "render_id": null,
+              "pixels": 13
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9788617886178862
+        },
+        {
+          "original": {
+            "id": "r000015",
+            "area": 381,
+            "bbox": [
+              495,
+              1196,
+              518,
+              1232
+            ],
+            "anchor": [
+              510,
+              1196
+            ],
+            "tiny": false,
+            "editable_area": 225
+          },
+          "render_id": "r000011",
+          "render_region": {
+            "id": "r000011",
+            "area": 370,
+            "bbox": [
+              495,
+              1196,
+              517,
+              1231
+            ],
+            "anchor": [
+              510,
+              1196
+            ],
+            "tiny": false,
+            "editable_area": 353
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000011",
+              "pixels": 361
+            },
+            {
+              "render_id": null,
+              "pixels": 20
+            }
+          ],
+          "retained_in_corresponding_interior": 0.94750656167979
+        },
+        {
+          "original": {
+            "id": "r000016",
+            "area": 840,
+            "bbox": [
+              459,
+              1199,
+              495,
+              1236
+            ],
+            "anchor": [
+              480,
+              1199
+            ],
+            "tiny": false,
+            "editable_area": 629
+          },
+          "render_id": "r000012",
+          "render_region": {
+            "id": "r000012",
+            "area": 829,
+            "bbox": [
+              461,
+              1199,
+              494,
+              1236
+            ],
+            "anchor": [
+              480,
+              1199
+            ],
+            "tiny": false,
+            "editable_area": 812
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000012",
+              "pixels": 820
+            },
+            {
+              "render_id": null,
+              "pixels": 20
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9761904761904762
+        }
+      ]
+    },
+    {
+      "id": "V21-05",
+      "source_sha256": "128d2995d77139529c9287c4856661010ca8c382e47aaa3ecdb3af595f5d0c36",
+      "original_map_sha256": "a6e544554a7692670ca1ae06e11384258cb39683d071a7236d47751b9a168035",
+      "render_map_sha256": "9a853e563b15ca4ea165eaaf2991b7c90e827d07e1c312ddc737921e10365f37",
+      "region_count_original": 26,
+      "region_count_render": 20,
+      "tiny_count_original": 6,
+      "tiny_count_render": 0,
+      "disappeared_regions": [
+        {
+          "id": "r000002",
+          "area": 1,
+          "bbox": [
+            661,
+            44,
+            662,
+            45
+          ],
+          "anchor": [
+            661,
+            44
+          ],
+          "tiny": true,
+          "editable_area": 1
+        },
+        {
+          "id": "r000003",
+          "area": 1,
+          "bbox": [
+            496,
+            59,
+            497,
+            60
+          ],
+          "anchor": [
+            496,
+            59
+          ],
+          "tiny": true,
+          "editable_area": 0
+        },
+        {
+          "id": "r000004",
+          "area": 1,
+          "bbox": [
+            767,
+            108,
+            768,
+            109
+          ],
+          "anchor": [
+            767,
+            108
+          ],
+          "tiny": true,
+          "editable_area": 0
+        },
+        {
+          "id": "r000006",
+          "area": 1,
+          "bbox": [
+            566,
+            156,
+            567,
+            157
+          ],
+          "anchor": [
+            566,
+            156
+          ],
+          "tiny": true,
+          "editable_area": 1
+        },
+        {
+          "id": "r000007",
+          "area": 1,
+          "bbox": [
+            443,
+            200,
+            444,
+            201
+          ],
+          "anchor": [
+            443,
+            200
+          ],
+          "tiny": true,
+          "editable_area": 0
+        },
+        {
+          "id": "r000020",
+          "area": 1,
+          "bbox": [
+            489,
+            822,
+            490,
+            823
+          ],
+          "anchor": [
+            489,
+            822
+          ],
+          "tiny": true,
+          "editable_area": 0
+        }
+      ],
+      "nonzero_destinations_unique": true,
+      "original_region_splits_over_distinct_nonzero_render_labels": 0,
+      "original_protected_pixels_editable_under_rebuilt_map": 22988,
+      "original_engine_mask_pixels_editable_under_rebuilt_map": 2477,
+      "original_editable_pixels_protected_under_rebuilt_map": 796,
+      "samples": [
+        {
+          "feature": "esclera imagen izquierda",
+          "sample_xy": [
+            543,
+            247
+          ],
+          "original_id": "r000008",
+          "render_id": "r000003",
+          "original_area": 1402,
+          "render_area": 1623,
+          "original_editable_area": 1008,
+          "render_editable_area": 1584,
+          "sample_editable_original": true,
+          "sample_editable_render": true
+        },
+        {
+          "feature": "esclera imagen derecha",
+          "sample_xy": [
+            692,
+            246
+          ],
+          "original_id": "r000009",
+          "render_id": "r000004",
+          "original_area": 1412,
+          "render_area": 1476,
+          "original_editable_area": 988,
+          "render_editable_area": 1440,
+          "sample_editable_original": true,
+          "sample_editable_render": true
+        }
+      ],
+      "correspondence": [
+        {
+          "original": {
+            "id": "r000001",
+            "area": 32073,
+            "bbox": [
+              440,
+              30,
+              780,
+              245
+            ],
+            "anchor": [
+              665,
+              30
+            ],
+            "tiny": false,
+            "editable_area": 28701
+          },
+          "render_id": "r000001",
+          "render_region": {
+            "id": "r000001",
+            "area": 32240,
+            "bbox": [
+              440,
+              31,
+              780,
+              245
+            ],
+            "anchor": [
+              667,
+              31
+            ],
+            "tiny": false,
+            "editable_area": 31908
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000001",
+              "pixels": 31718
+            },
+            {
+              "render_id": null,
+              "pixels": 355
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9889315000155894
+        },
+        {
+          "original": {
+            "id": "r000002",
+            "area": 1,
+            "bbox": [
+              661,
+              44,
+              662,
+              45
+            ],
+            "anchor": [
+              661,
+              44
+            ],
+            "tiny": true,
+            "editable_area": 1
+          },
+          "render_id": null,
+          "render_region": null,
+          "overlap_counts": [
+            {
+              "render_id": null,
+              "pixels": 1
+            }
+          ],
+          "retained_in_corresponding_interior": 0
+        },
+        {
+          "original": {
+            "id": "r000003",
+            "area": 1,
+            "bbox": [
+              496,
+              59,
+              497,
+              60
+            ],
+            "anchor": [
+              496,
+              59
+            ],
+            "tiny": true,
+            "editable_area": 0
+          },
+          "render_id": null,
+          "render_region": null,
+          "overlap_counts": [
+            {
+              "render_id": null,
+              "pixels": 1
+            }
+          ],
+          "retained_in_corresponding_interior": 0
+        },
+        {
+          "original": {
+            "id": "r000004",
+            "area": 1,
+            "bbox": [
+              767,
+              108,
+              768,
+              109
+            ],
+            "anchor": [
+              767,
+              108
+            ],
+            "tiny": true,
+            "editable_area": 0
+          },
+          "render_id": null,
+          "render_region": null,
+          "overlap_counts": [
+            {
+              "render_id": null,
+              "pixels": 1
+            }
+          ],
+          "retained_in_corresponding_interior": 0
+        },
+        {
+          "original": {
+            "id": "r000005",
+            "area": 27520,
+            "bbox": [
+              509,
+              139,
+              726,
+              363
+            ],
+            "anchor": [
+              689,
+              139
+            ],
+            "tiny": false,
+            "editable_area": 24274
+          },
+          "render_id": "r000002",
+          "render_region": {
+            "id": "r000002",
+            "area": 27921,
+            "bbox": [
+              508,
+              140,
+              727,
+              364
+            ],
+            "anchor": [
+              688,
+              140
+            ],
+            "tiny": false,
+            "editable_area": 27654
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000002",
+              "pixels": 27345
+            },
+            {
+              "render_id": null,
+              "pixels": 175
+            }
+          ],
+          "retained_in_corresponding_interior": 0.993640988372093
+        },
+        {
+          "original": {
+            "id": "r000006",
+            "area": 1,
+            "bbox": [
+              566,
+              156,
+              567,
+              157
+            ],
+            "anchor": [
+              566,
+              156
+            ],
+            "tiny": true,
+            "editable_area": 1
+          },
+          "render_id": null,
+          "render_region": null,
+          "overlap_counts": [
+            {
+              "render_id": null,
+              "pixels": 1
+            }
+          ],
+          "retained_in_corresponding_interior": 0
+        },
+        {
+          "original": {
+            "id": "r000007",
+            "area": 1,
+            "bbox": [
+              443,
+              200,
+              444,
+              201
+            ],
+            "anchor": [
+              443,
+              200
+            ],
+            "tiny": true,
+            "editable_area": 0
+          },
+          "render_id": null,
+          "render_region": null,
+          "overlap_counts": [
+            {
+              "render_id": null,
+              "pixels": 1
+            }
+          ],
+          "retained_in_corresponding_interior": 0
+        },
+        {
+          "original": {
+            "id": "r000008",
+            "area": 1402,
+            "bbox": [
+              530,
+              233,
+              591,
+              271
+            ],
+            "anchor": [
+              551,
+              233
+            ],
+            "tiny": false,
+            "editable_area": 1008
+          },
+          "render_id": "r000003",
+          "render_region": {
+            "id": "r000003",
+            "area": 1623,
+            "bbox": [
+              529,
+              233,
+              591,
+              271
+            ],
+            "anchor": [
+              541,
+              233
+            ],
+            "tiny": false,
+            "editable_area": 1584
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000003",
+              "pixels": 1388
+            },
+            {
+              "render_id": null,
+              "pixels": 14
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9900142653352354
+        },
+        {
+          "original": {
+            "id": "r000009",
+            "area": 1412,
+            "bbox": [
+              646,
+              233,
+              707,
+              271
+            ],
+            "anchor": [
+              683,
+              233
+            ],
+            "tiny": false,
+            "editable_area": 988
+          },
+          "render_id": "r000004",
+          "render_region": {
+            "id": "r000004",
+            "area": 1476,
+            "bbox": [
+              646,
+              233,
+              707,
+              271
+            ],
+            "anchor": [
+              674,
+              233
+            ],
+            "tiny": false,
+            "editable_area": 1440
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000004",
+              "pixels": 1406
+            },
+            {
+              "render_id": null,
+              "pixels": 6
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9957507082152974
+        },
+        {
+          "original": {
+            "id": "r000010",
+            "area": 1710,
+            "bbox": [
+              726,
+              244,
+              770,
+              310
+            ],
+            "anchor": [
+              751,
+              244
+            ],
+            "tiny": false,
+            "editable_area": 1278
+          },
+          "render_id": "r000006",
+          "render_region": {
+            "id": "r000006",
+            "area": 1736,
+            "bbox": [
+              725,
+              244,
+              770,
+              311
+            ],
+            "anchor": [
+              748,
+              244
+            ],
+            "tiny": false,
+            "editable_area": 1691
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000006",
+              "pixels": 1679
+            },
+            {
+              "render_id": null,
+              "pixels": 31
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9818713450292398
+        },
+        {
+          "original": {
+            "id": "r000011",
+            "area": 1786,
+            "bbox": [
+              463,
+              245,
+              509,
+              310
+            ],
+            "anchor": [
+              476,
+              245
+            ],
+            "tiny": false,
+            "editable_area": 1324
+          },
+          "render_id": "r000005",
+          "render_region": {
+            "id": "r000005",
+            "area": 1839,
+            "bbox": [
+              463,
+              244,
+              509,
+              311
+            ],
+            "anchor": [
+              484,
+              244
+            ],
+            "tiny": false,
+            "editable_area": 1793
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000005",
+              "pixels": 1756
+            },
+            {
+              "render_id": null,
+              "pixels": 30
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9832026875699889
+        },
+        {
+          "original": {
+            "id": "r000012",
+            "area": 2109,
+            "bbox": [
+              584,
+              370,
+              655,
+              412
+            ],
+            "anchor": [
+              643,
+              370
+            ],
+            "tiny": false,
+            "editable_area": 1776
+          },
+          "render_id": "r000007",
+          "render_region": {
+            "id": "r000007",
+            "area": 2119,
+            "bbox": [
+              585,
+              371,
+              654,
+              413
+            ],
+            "anchor": [
+              594,
+              371
+            ],
+            "tiny": false,
+            "editable_area": 2092
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000007",
+              "pixels": 2093
+            },
+            {
+              "render_id": null,
+              "pixels": 16
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9924134660976767
+        },
+        {
+          "original": {
+            "id": "r000013",
+            "area": 1105,
+            "bbox": [
+              567,
+              401,
+              672,
+              431
+            ],
+            "anchor": [
+              575,
+              401
+            ],
+            "tiny": false,
+            "editable_area": 616
+          },
+          "render_id": "r000008",
+          "render_region": {
+            "id": "r000008",
+            "area": 1124,
+            "bbox": [
+              568,
+              402,
+              672,
+              431
+            ],
+            "anchor": [
+              571,
+              402
+            ],
+            "tiny": false,
+            "editable_area": 1078
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000008",
+              "pixels": 1096
+            },
+            {
+              "render_id": null,
+              "pixels": 9
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9918552036199095
+        },
+        {
+          "original": {
+            "id": "r000014",
+            "area": 60371,
+            "bbox": [
+              468,
+              408,
+              769,
+              719
+            ],
+            "anchor": [
+              559,
+              408
+            ],
+            "tiny": false,
+            "editable_area": 57800
+          },
+          "render_id": "r000009",
+          "render_region": {
+            "id": "r000009",
+            "area": 60480,
+            "bbox": [
+              467,
+              409,
+              769,
+              719
+            ],
+            "anchor": [
+              556,
+              409
+            ],
+            "tiny": false,
+            "editable_area": 60275
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000009",
+              "pixels": 60165
+            },
+            {
+              "render_id": null,
+              "pixels": 206
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9965877656490699
+        },
+        {
+          "original": {
+            "id": "r000015",
+            "area": 9378,
+            "bbox": [
+              463,
+              561,
+              527,
+              826
+            ],
+            "anchor": [
+              487,
+              561
+            ],
+            "tiny": false,
+            "editable_area": 8169
+          },
+          "render_id": "r000010",
+          "render_region": {
+            "id": "r000010",
+            "area": 9553,
+            "bbox": [
+              463,
+              561,
+              526,
+              825
+            ],
+            "anchor": [
+              487,
+              561
+            ],
+            "tiny": false,
+            "editable_area": 9462
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000010",
+              "pixels": 9332
+            },
+            {
+              "render_id": null,
+              "pixels": 46
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9950949029643847
+        },
+        {
+          "original": {
+            "id": "r000016",
+            "area": 9282,
+            "bbox": [
+              710,
+              561,
+              772,
+              826
+            ],
+            "anchor": [
+              747,
+              561
+            ],
+            "tiny": false,
+            "editable_area": 8102
+          },
+          "render_id": "r000011",
+          "render_region": {
+            "id": "r000011",
+            "area": 9463,
+            "bbox": [
+              710,
+              561,
+              772,
+              826
+            ],
+            "anchor": [
+              748,
+              561
+            ],
+            "tiny": false,
+            "editable_area": 9347
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000011",
+              "pixels": 9225
+            },
+            {
+              "render_id": null,
+              "pixels": 57
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9938590820943762
+        },
+        {
+          "original": {
+            "id": "r000017",
+            "area": 135,
+            "bbox": [
+              513,
+              709,
+              521,
+              734
+            ],
+            "anchor": [
+              513,
+              709
+            ],
+            "tiny": false,
+            "editable_area": 67
+          },
+          "render_id": "r000012",
+          "render_region": {
+            "id": "r000012",
+            "area": 145,
+            "bbox": [
+              512,
+              709,
+              521,
+              733
+            ],
+            "anchor": [
+              513,
+              709
+            ],
+            "tiny": false,
+            "editable_area": 137
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000012",
+              "pixels": 133
+            },
+            {
+              "render_id": null,
+              "pixels": 2
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9851851851851852
+        },
+        {
+          "original": {
+            "id": "r000018",
+            "area": 139,
+            "bbox": [
+              715,
+              709,
+              723,
+              735
+            ],
+            "anchor": [
+              720,
+              709
+            ],
+            "tiny": false,
+            "editable_area": 71
+          },
+          "render_id": "r000013",
+          "render_region": {
+            "id": "r000013",
+            "area": 147,
+            "bbox": [
+              715,
+              709,
+              723,
+              734
+            ],
+            "anchor": [
+              720,
+              709
+            ],
+            "tiny": false,
+            "editable_area": 136
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000013",
+              "pixels": 138
+            },
+            {
+              "render_id": null,
+              "pixels": 1
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9928057553956835
+        },
+        {
+          "original": {
+            "id": "r000019",
+            "area": 61330,
+            "bbox": [
+              491,
+              716,
+              743,
+              1098
+            ],
+            "anchor": [
+              531,
+              716
+            ],
+            "tiny": false,
+            "editable_area": 57954
+          },
+          "render_id": "r000014",
+          "render_region": {
+            "id": "r000014",
+            "area": 61759,
+            "bbox": [
+              491,
+              716,
+              744,
+              1098
+            ],
+            "anchor": [
+              530,
+              716
+            ],
+            "tiny": false,
+            "editable_area": 61507
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000014",
+              "pixels": 61193
+            },
+            {
+              "render_id": null,
+              "pixels": 137
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9977661829447253
+        },
+        {
+          "original": {
+            "id": "r000020",
+            "area": 1,
+            "bbox": [
+              489,
+              822,
+              490,
+              823
+            ],
+            "anchor": [
+              489,
+              822
+            ],
+            "tiny": true,
+            "editable_area": 0
+          },
+          "render_id": null,
+          "render_region": null,
+          "overlap_counts": [
+            {
+              "render_id": null,
+              "pixels": 1
+            }
+          ],
+          "retained_in_corresponding_interior": 0
+        },
+        {
+          "original": {
+            "id": "r000021",
+            "area": 4805,
+            "bbox": [
+              471,
+              1092,
+              588,
+              1184
+            ],
+            "anchor": [
+              515,
+              1092
+            ],
+            "tiny": false,
+            "editable_area": 3727
+          },
+          "render_id": "r000015",
+          "render_region": {
+            "id": "r000015",
+            "area": 4902,
+            "bbox": [
+              472,
+              1092,
+              588,
+              1183
+            ],
+            "anchor": [
+              513,
+              1092
+            ],
+            "tiny": false,
+            "editable_area": 4807
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000015",
+              "pixels": 4666
+            },
+            {
+              "render_id": null,
+              "pixels": 139
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9710718002081166
+        },
+        {
+          "original": {
+            "id": "r000022",
+            "area": 4929,
+            "bbox": [
+              645,
+              1092,
+              763,
+              1184
+            ],
+            "anchor": [
+              706,
+              1092
+            ],
+            "tiny": false,
+            "editable_area": 3821
+          },
+          "render_id": "r000016",
+          "render_region": {
+            "id": "r000016",
+            "area": 4924,
+            "bbox": [
+              645,
+              1092,
+              763,
+              1183
+            ],
+            "anchor": [
+              703,
+              1092
+            ],
+            "tiny": false,
+            "editable_area": 4822
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000016",
+              "pixels": 4793
+            },
+            {
+              "render_id": null,
+              "pixels": 136
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9724081963887198
+        },
+        {
+          "original": {
+            "id": "r000023",
+            "area": 4278,
+            "bbox": [
+              435,
+              1148,
+              547,
+              1197
+            ],
+            "anchor": [
+              473,
+              1148
+            ],
+            "tiny": false,
+            "editable_area": 3861
+          },
+          "render_id": "r000017",
+          "render_region": {
+            "id": "r000017",
+            "area": 4279,
+            "bbox": [
+              434,
+              1148,
+              546,
+              1198
+            ],
+            "anchor": [
+              482,
+              1148
+            ],
+            "tiny": false,
+            "editable_area": 4243
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000017",
+              "pixels": 4210
+            },
+            {
+              "render_id": null,
+              "pixels": 68
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9841047218326321
+        },
+        {
+          "original": {
+            "id": "r000024",
+            "area": 4273,
+            "bbox": [
+              687,
+              1148,
+              799,
+              1197
+            ],
+            "anchor": [
+              739,
+              1148
+            ],
+            "tiny": false,
+            "editable_area": 3862
+          },
+          "render_id": "r000018",
+          "render_region": {
+            "id": "r000018",
+            "area": 4282,
+            "bbox": [
+              688,
+              1148,
+              799,
+              1198
+            ],
+            "anchor": [
+              744,
+              1148
+            ],
+            "tiny": false,
+            "editable_area": 4242
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000018",
+              "pixels": 4206
+            },
+            {
+              "render_id": null,
+              "pixels": 67
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9843201497776738
+        },
+        {
+          "original": {
+            "id": "r000025",
+            "area": 3581,
+            "bbox": [
+              431,
+              1173,
+              592,
+              1228
+            ],
+            "anchor": [
+              589,
+              1173
+            ],
+            "tiny": false,
+            "editable_area": 2904
+          },
+          "render_id": "r000019",
+          "render_region": {
+            "id": "r000019",
+            "area": 3665,
+            "bbox": [
+              431,
+              1173,
+              592,
+              1228
+            ],
+            "anchor": [
+              588,
+              1173
+            ],
+            "tiny": false,
+            "editable_area": 3616
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000019",
+              "pixels": 3574
+            },
+            {
+              "render_id": null,
+              "pixels": 7
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9980452387601229
+        },
+        {
+          "original": {
+            "id": "r000026",
+            "area": 3577,
+            "bbox": [
+              642,
+              1173,
+              803,
+              1228
+            ],
+            "anchor": [
+              643,
+              1173
+            ],
+            "tiny": false,
+            "editable_area": 2921
+          },
+          "render_id": "r000020",
+          "render_region": {
+            "id": "r000020",
+            "area": 3639,
+            "bbox": [
+              642,
+              1173,
+              803,
+              1228
+            ],
+            "anchor": [
+              643,
+              1173
+            ],
+            "tiny": false,
+            "editable_area": 3591
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000020",
+              "pixels": 3565
+            },
+            {
+              "render_id": null,
+              "pixels": 12
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9966452334358401
+        }
+      ]
+    },
+    {
+      "id": "V21-06",
+      "source_sha256": "de721aecc8423fb09d7157a3ed52f3f69d9e797decdb4ed77a1a8fcdf1d6d047",
+      "original_map_sha256": "4cac764ca53d33824ab092a91d3d01a437c04fcb98678ecd7259172367f9f57f",
+      "render_map_sha256": "7b9b8da7bf5b46e2c1daa9dac24dc8509f36f70dd516cc121d76041673bde17e",
+      "region_count_original": 14,
+      "region_count_render": 13,
+      "tiny_count_original": 1,
+      "tiny_count_render": 0,
+      "disappeared_regions": [
+        {
+          "id": "r000008",
+          "area": 1,
+          "bbox": [
+            579,
+            1155,
+            580,
+            1156
+          ],
+          "anchor": [
+            579,
+            1155
+          ],
+          "tiny": true,
+          "editable_area": 0
+        }
+      ],
+      "nonzero_destinations_unique": true,
+      "original_region_splits_over_distinct_nonzero_render_labels": 0,
+      "original_protected_pixels_editable_under_rebuilt_map": 29636,
+      "original_engine_mask_pixels_editable_under_rebuilt_map": 3113,
+      "original_editable_pixels_protected_under_rebuilt_map": 1220,
+      "samples": [],
+      "correspondence": [
+        {
+          "original": {
+            "id": "r000001",
+            "area": 6373,
+            "bbox": [
+              648,
+              34,
+              748,
+              133
+            ],
+            "anchor": [
+              688,
+              34
+            ],
+            "tiny": false,
+            "editable_area": 5590
+          },
+          "render_id": "r000001",
+          "render_region": {
+            "id": "r000001",
+            "area": 6446,
+            "bbox": [
+              648,
+              34,
+              749,
+              134
+            ],
+            "anchor": [
+              688,
+              34
+            ],
+            "tiny": false,
+            "editable_area": 6373
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000001",
+              "pixels": 6316
+            },
+            {
+              "render_id": null,
+              "pixels": 57
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9910560175741409
+        },
+        {
+          "original": {
+            "id": "r000002",
+            "area": 208535,
+            "bbox": [
+              315,
+              118,
+              969,
+              620
+            ],
+            "anchor": [
+              614,
+              118
+            ],
+            "tiny": false,
+            "editable_area": 200016
+          },
+          "render_id": "r000002",
+          "render_region": {
+            "id": "r000002",
+            "area": 209619,
+            "bbox": [
+              314,
+              117,
+              969,
+              620
+            ],
+            "anchor": [
+              632,
+              117
+            ],
+            "tiny": false,
+            "editable_area": 208837
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000002",
+              "pixels": 207865
+            },
+            {
+              "render_id": null,
+              "pixels": 670
+            }
+          ],
+          "retained_in_corresponding_interior": 0.996787110077445
+        },
+        {
+          "original": {
+            "id": "r000003",
+            "area": 124443,
+            "bbox": [
+              157,
+              507,
+              689,
+              1051
+            ],
+            "anchor": [
+              362,
+              507
+            ],
+            "tiny": false,
+            "editable_area": 118830
+          },
+          "render_id": "r000003",
+          "render_region": {
+            "id": "r000003",
+            "area": 124734,
+            "bbox": [
+              156,
+              509,
+              688,
+              1051
+            ],
+            "anchor": [
+              361,
+              509
+            ],
+            "tiny": false,
+            "editable_area": 124229
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000003",
+              "pixels": 123915
+            },
+            {
+              "render_id": null,
+              "pixels": 528
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9957570936091222
+        },
+        {
+          "original": {
+            "id": "r000004",
+            "area": 148370,
+            "bbox": [
+              515,
+              578,
+              1045,
+              1190
+            ],
+            "anchor": [
+              888,
+              578
+            ],
+            "tiny": false,
+            "editable_area": 143013
+          },
+          "render_id": "r000004",
+          "render_region": {
+            "id": "r000004",
+            "area": 148690,
+            "bbox": [
+              516,
+              578,
+              1045,
+              1191
+            ],
+            "anchor": [
+              888,
+              578
+            ],
+            "tiny": false,
+            "editable_area": 148180
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000004",
+              "pixels": 147939
+            },
+            {
+              "render_id": null,
+              "pixels": 431
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9970951000876188
+        },
+        {
+          "original": {
+            "id": "r000005",
+            "area": 80245,
+            "bbox": [
+              751,
+              846,
+              1095,
+              1204
+            ],
+            "anchor": [
+              1003,
+              846
+            ],
+            "tiny": false,
+            "editable_area": 77394
+          },
+          "render_id": "r000005",
+          "render_region": {
+            "id": "r000005",
+            "area": 80374,
+            "bbox": [
+              751,
+              845,
+              1095,
+              1203
+            ],
+            "anchor": [
+              1009,
+              845
+            ],
+            "tiny": false,
+            "editable_area": 80104
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000005",
+              "pixels": 80103
+            },
+            {
+              "render_id": null,
+              "pixels": 142
+            }
+          ],
+          "retained_in_corresponding_interior": 0.998230419340769
+        },
+        {
+          "original": {
+            "id": "r000006",
+            "area": 91559,
+            "bbox": [
+              201,
+              851,
+              579,
+              1216
+            ],
+            "anchor": [
+              373,
+              851
+            ],
+            "tiny": false,
+            "editable_area": 88877
+          },
+          "render_id": "r000006",
+          "render_region": {
+            "id": "r000006",
+            "area": 91846,
+            "bbox": [
+              197,
+              849,
+              578,
+              1215
+            ],
+            "anchor": [
+              372,
+              849
+            ],
+            "tiny": false,
+            "editable_area": 91589
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000006",
+              "pixels": 91392
+            },
+            {
+              "render_id": null,
+              "pixels": 167
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9981760394936599
+        },
+        {
+          "original": {
+            "id": "r000007",
+            "area": 4776,
+            "bbox": [
+              86,
+              982,
+              183,
+              1086
+            ],
+            "anchor": [
+              89,
+              982
+            ],
+            "tiny": false,
+            "editable_area": 4214
+          },
+          "render_id": "r000007",
+          "render_region": {
+            "id": "r000007",
+            "area": 4895,
+            "bbox": [
+              86,
+              983,
+              186,
+              1086
+            ],
+            "anchor": [
+              88,
+              983
+            ],
+            "tiny": false,
+            "editable_area": 4844
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000007",
+              "pixels": 4759
+            },
+            {
+              "render_id": null,
+              "pixels": 17
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9964405360134003
+        },
+        {
+          "original": {
+            "id": "r000008",
+            "area": 1,
+            "bbox": [
+              579,
+              1155,
+              580,
+              1156
+            ],
+            "anchor": [
+              579,
+              1155
+            ],
+            "tiny": true,
+            "editable_area": 0
+          },
+          "render_id": null,
+          "render_region": null,
+          "overlap_counts": [
+            {
+              "render_id": null,
+              "pixels": 1
+            }
+          ],
+          "retained_in_corresponding_interior": 0
+        },
+        {
+          "original": {
+            "id": "r000009",
+            "area": 2084,
+            "bbox": [
+              529,
+              1160,
+              579,
+              1216
+            ],
+            "anchor": [
+              549,
+              1160
+            ],
+            "tiny": false,
+            "editable_area": 1787
+          },
+          "render_id": "r000008",
+          "render_region": {
+            "id": "r000008",
+            "area": 2180,
+            "bbox": [
+              529,
+              1159,
+              580,
+              1216
+            ],
+            "anchor": [
+              552,
+              1159
+            ],
+            "tiny": false,
+            "editable_area": 2145
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000008",
+              "pixels": 2080
+            },
+            {
+              "render_id": null,
+              "pixels": 4
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9980806142034548
+        },
+        {
+          "original": {
+            "id": "r000010",
+            "area": 3075,
+            "bbox": [
+              779,
+              1160,
+              846,
+              1219
+            ],
+            "anchor": [
+              812,
+              1160
+            ],
+            "tiny": false,
+            "editable_area": 2696
+          },
+          "render_id": "r000009",
+          "render_region": {
+            "id": "r000009",
+            "area": 3099,
+            "bbox": [
+              780,
+              1159,
+              847,
+              1219
+            ],
+            "anchor": [
+              818,
+              1159
+            ],
+            "tiny": false,
+            "editable_area": 3072
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000009",
+              "pixels": 3062
+            },
+            {
+              "render_id": null,
+              "pixels": 13
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9957723577235772
+        },
+        {
+          "original": {
+            "id": "r000011",
+            "area": 3377,
+            "bbox": [
+              859,
+              1161,
+              927,
+              1221
+            ],
+            "anchor": [
+              892,
+              1161
+            ],
+            "tiny": false,
+            "editable_area": 3016
+          },
+          "render_id": "r000010",
+          "render_region": {
+            "id": "r000010",
+            "area": 3427,
+            "bbox": [
+              859,
+              1161,
+              927,
+              1221
+            ],
+            "anchor": [
+              890,
+              1161
+            ],
+            "tiny": false,
+            "editable_area": 3397
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000010",
+              "pixels": 3370
+            },
+            {
+              "render_id": null,
+              "pixels": 7
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9979271542789458
+        },
+        {
+          "original": {
+            "id": "r000012",
+            "area": 3298,
+            "bbox": [
+              453,
+              1163,
+              518,
+              1225
+            ],
+            "anchor": [
+              483,
+              1163
+            ],
+            "tiny": false,
+            "editable_area": 2929
+          },
+          "render_id": "r000011",
+          "render_region": {
+            "id": "r000011",
+            "area": 3354,
+            "bbox": [
+              453,
+              1163,
+              518,
+              1225
+            ],
+            "anchor": [
+              482,
+              1163
+            ],
+            "tiny": false,
+            "editable_area": 3330
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000011",
+              "pixels": 3296
+            },
+            {
+              "render_id": null,
+              "pixels": 2
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9993935718617344
+        },
+        {
+          "original": {
+            "id": "r000013",
+            "area": 2076,
+            "bbox": [
+              940,
+              1166,
+              993,
+              1216
+            ],
+            "anchor": [
+              963,
+              1166
+            ],
+            "tiny": false,
+            "editable_area": 1792
+          },
+          "render_id": "r000012",
+          "render_region": {
+            "id": "r000012",
+            "area": 2122,
+            "bbox": [
+              940,
+              1166,
+              993,
+              1217
+            ],
+            "anchor": [
+              962,
+              1166
+            ],
+            "tiny": false,
+            "editable_area": 2098
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000012",
+              "pixels": 2064
+            },
+            {
+              "render_id": null,
+              "pixels": 12
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9942196531791907
+        },
+        {
+          "original": {
+            "id": "r000014",
+            "area": 2818,
+            "bbox": [
+              376,
+              1169,
+              440,
+              1225
+            ],
+            "anchor": [
+              409,
+              1169
+            ],
+            "tiny": false,
+            "editable_area": 2439
+          },
+          "render_id": "r000013",
+          "render_region": {
+            "id": "r000013",
+            "area": 2830,
+            "bbox": [
+              376,
+              1169,
+              439,
+              1224
+            ],
+            "anchor": [
+              406,
+              1169
+            ],
+            "tiny": false,
+            "editable_area": 2811
+          },
+          "overlap_counts": [
+            {
+              "render_id": "r000013",
+              "pixels": 2792
+            },
+            {
+              "render_id": null,
+              "pixels": 26
+            }
+          ],
+          "retained_in_corresponding_interior": 0.9907735982966643
+        }
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "case": "V21-01",
+      "feature": "pupil_image_left_contact",
+      "center_xy": [
+        408,
+        375
+      ],
+      "original_contact": true,
+      "center_protected_original": true,
+      "center_protected_render": true,
+      "center_label_original": 0,
+      "center_label_render": 0,
+      "adjacent_samples": []
+    },
+    {
+      "case": "V21-01",
+      "feature": "pupil_image_right_contact",
+      "center_xy": [
+        499,
+        354
+      ],
+      "original_contact": true,
+      "center_protected_original": true,
+      "center_protected_render": true,
+      "center_label_original": 0,
+      "center_label_render": 0,
+      "adjacent_samples": []
+    },
+    {
+      "case": "V21-02",
+      "feature": "dot_eye_left",
+      "center_xy": [
+        498,
+        188
+      ],
+      "original_contact": false,
+      "center_protected_original": true,
+      "center_protected_render": true,
+      "center_label_original": 0,
+      "center_label_render": 0,
+      "adjacent_samples": [
+        {
+          "xy": [
+            478,
+            188
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            519,
+            188
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            498,
+            166
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            498,
+            209
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        }
+      ]
+    },
+    {
+      "case": "V21-02",
+      "feature": "dot_eye_right",
+      "center_xy": [
+        572,
+        162
+      ],
+      "original_contact": false,
+      "center_protected_original": true,
+      "center_protected_render": true,
+      "center_label_original": 0,
+      "center_label_render": 0,
+      "adjacent_samples": [
+        {
+          "xy": [
+            552,
+            162
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            592,
+            162
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            572,
+            141
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            572,
+            182
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        }
+      ]
+    },
+    {
+      "case": "V21-02",
+      "feature": "nostril_left",
+      "center_xy": [
+        643,
+        211
+      ],
+      "original_contact": false,
+      "center_protected_original": true,
+      "center_protected_render": true,
+      "center_label_original": 0,
+      "center_label_render": 0,
+      "adjacent_samples": [
+        {
+          "xy": [
+            625,
+            211
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            661,
+            211
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            643,
+            193
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            643,
+            230
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        }
+      ]
+    },
+    {
+      "case": "V21-02",
+      "feature": "nostril_right",
+      "center_xy": [
+        746,
+        167
+      ],
+      "original_contact": false,
+      "center_protected_original": true,
+      "center_protected_render": true,
+      "center_label_original": 0,
+      "center_label_render": 0,
+      "adjacent_samples": [
+        {
+          "xy": [
+            729,
+            167
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            764,
+            167
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            746,
+            149
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            746,
+            185
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        }
+      ]
+    },
+    {
+      "case": "V21-04",
+      "feature": "dot_eye_left",
+      "center_xy": [
+        475,
+        193
+      ],
+      "original_contact": false,
+      "center_protected_original": true,
+      "center_protected_render": true,
+      "center_label_original": 0,
+      "center_label_render": 0,
+      "adjacent_samples": [
+        {
+          "xy": [
+            454,
+            193
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            495,
+            193
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            475,
+            172
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            475,
+            213
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        }
+      ]
+    },
+    {
+      "case": "V21-04",
+      "feature": "dot_eye_right",
+      "center_xy": [
+        556,
+        166
+      ],
+      "original_contact": false,
+      "center_protected_original": true,
+      "center_protected_render": true,
+      "center_label_original": 0,
+      "center_label_render": 0,
+      "adjacent_samples": [
+        {
+          "xy": [
+            538,
+            166
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            575,
+            166
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            556,
+            148
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            556,
+            184
+          ],
+          "original_label": 0,
+          "render_label": 2,
+          "original_editable": false,
+          "render_editable": true
+        }
+      ]
+    },
+    {
+      "case": "V21-04",
+      "feature": "nostril_left",
+      "center_xy": [
+        606,
+        211
+      ],
+      "original_contact": false,
+      "center_protected_original": true,
+      "center_protected_render": true,
+      "center_label_original": 0,
+      "center_label_render": 0,
+      "adjacent_samples": [
+        {
+          "xy": [
+            590,
+            211
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            623,
+            211
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            606,
+            195
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            606,
+            228
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        }
+      ]
+    },
+    {
+      "case": "V21-04",
+      "feature": "nostril_right",
+      "center_xy": [
+        685,
+        187
+      ],
+      "original_contact": false,
+      "center_protected_original": true,
+      "center_protected_render": true,
+      "center_label_original": 0,
+      "center_label_render": 0,
+      "adjacent_samples": [
+        {
+          "xy": [
+            670,
+            187
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            701,
+            187
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            685,
+            172
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            685,
+            203
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        }
+      ]
+    },
+    {
+      "case": "V21-05",
+      "feature": "pupil_left",
+      "center_xy": [
+        567,
+        249
+      ],
+      "original_contact": false,
+      "center_protected_original": true,
+      "center_protected_render": true,
+      "center_label_original": 0,
+      "center_label_render": 0,
+      "adjacent_samples": [
+        {
+          "xy": [
+            550,
+            249
+          ],
+          "original_label": 8,
+          "render_label": 3,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            585,
+            249
+          ],
+          "original_label": 8,
+          "render_label": 3,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            567,
+            231
+          ],
+          "original_label": 0,
+          "render_label": 0,
+          "original_editable": false,
+          "render_editable": false
+        },
+        {
+          "xy": [
+            567,
+            267
+          ],
+          "original_label": 8,
+          "render_label": 3,
+          "original_editable": true,
+          "render_editable": true
+        }
+      ]
+    },
+    {
+      "case": "V21-05",
+      "feature": "pupil_right",
+      "center_xy": [
+        668,
+        249
+      ],
+      "original_contact": false,
+      "center_protected_original": true,
+      "center_protected_render": true,
+      "center_label_original": 0,
+      "center_label_render": 0,
+      "adjacent_samples": [
+        {
+          "xy": [
+            652,
+            249
+          ],
+          "original_label": 9,
+          "render_label": 4,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            686,
+            249
+          ],
+          "original_label": 9,
+          "render_label": 4,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            668,
+            232
+          ],
+          "original_label": 0,
+          "render_label": 0,
+          "original_editable": false,
+          "render_editable": false
+        },
+        {
+          "xy": [
+            668,
+            267
+          ],
+          "original_label": 9,
+          "render_label": 4,
+          "original_editable": true,
+          "render_editable": true
+        }
+      ]
+    },
+    {
+      "case": "V21-05",
+      "feature": "nostril_left",
+      "center_xy": [
+        606,
+        286
+      ],
+      "original_contact": false,
+      "center_protected_original": true,
+      "center_protected_render": true,
+      "center_label_original": 0,
+      "center_label_render": 0,
+      "adjacent_samples": [
+        {
+          "xy": [
+            594,
+            286
+          ],
+          "original_label": 5,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            620,
+            286
+          ],
+          "original_label": 5,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            606,
+            274
+          ],
+          "original_label": 5,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            606,
+            297
+          ],
+          "original_label": 5,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        }
+      ]
+    },
+    {
+      "case": "V21-05",
+      "feature": "nostril_right",
+      "center_xy": [
+        629,
+        286
+      ],
+      "original_contact": false,
+      "center_protected_original": true,
+      "center_protected_render": true,
+      "center_label_original": 0,
+      "center_label_render": 0,
+      "adjacent_samples": [
+        {
+          "xy": [
+            618,
+            286
+          ],
+          "original_label": 5,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            643,
+            286
+          ],
+          "original_label": 5,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            629,
+            274
+          ],
+          "original_label": 5,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            629,
+            298
+          ],
+          "original_label": 5,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        }
+      ]
+    },
+    {
+      "case": "V21-06",
+      "feature": "dot_eye_left",
+      "center_xy": [
+        562,
+        271
+      ],
+      "original_contact": false,
+      "center_protected_original": true,
+      "center_protected_render": true,
+      "center_label_original": 0,
+      "center_label_render": 0,
+      "adjacent_samples": [
+        {
+          "xy": [
+            536,
+            271
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            586,
+            271
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            562,
+            249
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            562,
+            298
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        }
+      ]
+    },
+    {
+      "case": "V21-06",
+      "feature": "dot_eye_right",
+      "center_xy": [
+        695,
+        212
+      ],
+      "original_contact": false,
+      "center_protected_original": true,
+      "center_protected_render": true,
+      "center_label_original": 0,
+      "center_label_render": 0,
+      "adjacent_samples": [
+        {
+          "xy": [
+            671,
+            212
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            720,
+            212
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            695,
+            188
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            695,
+            237
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        }
+      ]
+    },
+    {
+      "case": "V21-06",
+      "feature": "nostril_left",
+      "center_xy": [
+        670,
+        382
+      ],
+      "original_contact": false,
+      "center_protected_original": true,
+      "center_protected_render": true,
+      "center_label_original": 0,
+      "center_label_render": 0,
+      "adjacent_samples": [
+        {
+          "xy": [
+            647,
+            382
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            693,
+            382
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            670,
+            360
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            670,
+            405
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        }
+      ]
+    },
+    {
+      "case": "V21-06",
+      "feature": "nostril_right",
+      "center_xy": [
+        849,
+        311
+      ],
+      "original_contact": false,
+      "center_protected_original": true,
+      "center_protected_render": true,
+      "center_label_original": 0,
+      "center_label_render": 0,
+      "adjacent_samples": [
+        {
+          "xy": [
+            826,
+            311
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            871,
+            311
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            849,
+            289
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        },
+        {
+          "xy": [
+            849,
+            334
+          ],
+          "original_label": 2,
+          "render_label": 2,
+          "original_editable": true,
+          "render_editable": true
+        }
+      ]
+    }
+  ]
+}

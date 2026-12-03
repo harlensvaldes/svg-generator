@@ -1,0 +1,888 @@
+{
+  "id": "hipopotamo-doodle-mark-20261203-155641",
+  "status": "DOCUMENTARY_READY",
+  "recorded_at_utc": "2026-12-03T16:00:49.635090+00:00",
+  "source": {
+    "path": "brief.json",
+    "sha256": "4de9f98604f1fa76c1bd39a7dd9b5552be857ffb82f8a082bbbfea3ada8f8241"
+  },
+  "execution_authorized": true,
+  "authorization_scope": {
+    "execution_authorized": true,
+    "operation": "one original illustration",
+    "MARK_authorization_exact": "Dibuja un hipopótamo Doodle humorístico y excéntrico en variante básica. Autorizo para este encargo el contrato experimental MARK V2.1, limitado a ojos puntuales o pupilas compactas y fosas nasales. Decide autónomamente su personalidad, intención cómica, pose y expresión.",
+    "chosen_features": [
+      "two simplified dot eyes",
+      "two compact nostrils"
+    ],
+    "other_MARK_features_authorized": false,
+    "budget": "one initial generation; only observed blocking defects may trigger at most two ordinary corrections",
+    "campaign": false,
+    "preservation": "Keep all original bytes, prompts and payloads; no palette normalization or silent raster retouching; no package, engine, organizer or parent edits"
+  },
+  "user_requirements": [
+    {
+      "id": "user",
+      "text": "Dibuja un hipopótamo Doodle humorístico y excéntrico en variante básica. Autorizo para este encargo el contrato experimental MARK V2.1, limitado a ojos puntuales o pupilas compactas y fosas nasales. Decide autónomamente su personalidad, intención cómica, pose y expresión.",
+      "source_locator": "current Owner request relayed by /root",
+      "condition": true
+    }
+  ],
+  "artistic_decisions": {
+    "personality": "An eccentric self-appointed master spy, absolutely convinced his enormous bulk can become invisible if he is sufficiently discreet.",
+    "intention": "Sneak past unnoticed while solemnly asking the viewer to keep his secret.",
+    "comic_premise": "A huge barrel-bodied hippo performs absurdly delicate exaggerated tiptoeing, making an enormous production of being inconspicuous.",
+    "acting": "A low forward hunch, head thrust forward, bent knees and lifted rear foot oppose his heavy barrel belly; one stubby foretoe requests silence while the other forepaw extends backward for balance.",
+    "pose": "Full-body three-quarter view facing viewer left, torso crouched and pitched forward. Exactly two forelimbs and two hind limbs: near forepaw raised beside lips with one short blunt digit held upright, far forepaw stretched backward with visible tip, near hind foot supporting on toe tips, far hind foot lifted behind with knee bent.",
+    "expression": "Comically intense conspiratorial concentration; one arched eyebrow and the other flatter, two tiny dot eyes on the upper face, small tight closed lips.",
+    "style": "Doodle V2.1 expressive simplicity and selective exaggeration",
+    "variant": "basic",
+    "composition": "One complete centered hippo on an empty square 1:1 canvas, generous white margins; protect ears, muzzle, raised digit, all feet and short tail. 5% outer margins are experimental targets.",
+    "feature_representation": {
+      "hippo": "Huge barrel body, thick short neck, broad elongated blunt rounded-rectangular muzzle continuous with cheeks, two small round ears high on the head, thick short limbs, broad feet and a short tapered tail.",
+      "eyes": "Exactly two simplified solid magenta dot eyes; no anatomical outer-eye, sclera, iris or pupil rings represented. Dot positions and eyebrow acting support a watchful expression.",
+      "nostrils": "Exactly two small solid magenta oval nostril marks on the upper muzzle, clearly separated from eye dots and all contours.",
+      "mouth": "Closed intentional line, no open cavity, tongue or visible teeth.",
+      "feet": "Outlined feet and blunt digits with white interiors; no solid toe or nail marks.",
+      "palette": "Magenta #FF00FF structural strokes and the four enumerated compact marks; every other interior and background white #FFFFFF."
+    },
+    "mark_scope": "Only two dot eyes and two nostrils. No freckles, belly dots, solid mouth, solid nails, tail tuft, patches or other marks authorized.",
+    "decision_origin": "Autonomous pre-generation decisions under this current Owner request; no previous campaign permissions reused"
+  },
+  "resolution": {
+    "styles": {
+      "mode": "boceto",
+      "variant": "basic",
+      "illustration": {
+        "id": "doodle",
+        "guidance": "Use accepted Doodle V2.1 artistic direction: personality and intention before geometry; selective exaggeration, expressive simplicity and readable acting. Invent a specific comic premise only when humor is requested; preserve explicit constraints. No technical MARK permission follows from this style.",
+        "variant_guidance": "Use a compact silhouette and only the lines needed to read the subject."
+      },
+      "coloring": {
+        "id": "sin-color",
+        "guidance": "Leave all interiors and the background white. Apply no fills, textures or shadows."
+      }
+    },
+    "format_request": "1:1",
+    "humor_requested": true,
+    "artistic_direction": "docs/doodle-v2.1.md",
+    "technical_contract": "boceto-mark-v21",
+    "eye_representation": "dot-eyes",
+    "marks_enabled": true,
+    "marks": [
+      "two simplified dot eyes",
+      "two compact nostrils"
+    ],
+    "mark_authorization": "Owner para este hipopótamo Doodle: Autorizo para este encargo el contrato experimental MARK V2.1, limitado a ojos puntuales o pupilas compactas y fosas nasales. El agente selecciona ojos puntuales y narinas; ninguna otra marca sólida.",
+    "operation": "original",
+    "required_obligations": [
+      "user",
+      "artistic-decisions",
+      "style",
+      "variant",
+      "format",
+      "ink",
+      "surfaces",
+      "eyes",
+      "line-integrity",
+      "background",
+      "restrictions",
+      "mark-authorization",
+      "mark-features"
+    ],
+    "generation_authorized": false,
+    "note": "Resolution is not permission to generate. The agent must preserve actual user authorization separately."
+  },
+  "format_resolution": {
+    "contract_version": "2.0",
+    "resolver_version": "0.3.0",
+    "catalog_version": "2026.12.01-rc.2",
+    "request": {
+      "text": "1:1",
+      "explicit": {
+        "ratio": "1:1"
+      }
+    },
+    "resolution": {
+      "status": "resolved_custom",
+      "method": "explicit_ratio",
+      "preset_id": "custom",
+      "candidates": [],
+      "notes": [
+        "custom aspect ratio"
+      ],
+      "conflicts": []
+    },
+    "destination": {
+      "preset": "custom",
+      "name": "Custom format",
+      "platform": "generic",
+      "placement": "custom",
+      "content_type": "any",
+      "context": "any",
+      "verification_status": "internal",
+      "sources": []
+    },
+    "composition": {
+      "aspect_ratio": "1:1",
+      "ratio_terms": [
+        1,
+        1
+      ],
+      "orientation": "square",
+      "destination_aspect_ratio": "1:1",
+      "canvas_policy": {
+        "preserve_original": true,
+        "allow_canvas_padding": true,
+        "allow_crop": false,
+        "allow_distortion": false,
+        "allow_master_scaling": false
+      },
+      "layers": {
+        "canvas_bounds": {
+          "rect": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "binding": true,
+          "rule": "Physical limit of the canvas. The master raster is never cropped, scaled or deformed."
+        },
+        "compositional_margins": {
+          "outer_fraction": 0.05,
+          "separation_fraction": 0.03,
+          "binding": false,
+          "basis": "experimental objectives of formatos-y-composicion, not approval thresholds"
+        },
+        "official_safe_zones": {
+          "organic": [],
+          "organic_rect": null,
+          "binding": false,
+          "ads_reference_only": [],
+          "rule": "Published by the platform for organic posts; keep what must stay readable inside. Ad zones are reference only and are never applied to organic posts."
+        },
+        "internal_recommendations": {
+          "zones": [],
+          "rect": null,
+          "binding": false,
+          "rule": "TrazoStudio conservative reference, not a platform rule. Exceeding it is a warning."
+        },
+        "essential_regions": {
+          "regions": [],
+          "decided_by": "agent",
+          "rule": "The agent declares which elements need protection for this commission (e.g. face, text, key action). Anatomy, accessories or the whole ink envelope are not required to fit a zone."
+        },
+        "ink_envelope": null
+      }
+    },
+    "generator": {
+      "requested_dimensions": null,
+      "native_capabilities": "unknown",
+      "note": "Fill after confirming the generator; a prompt does not prove native support."
+    },
+    "generated": {
+      "dimensions": null,
+      "measured": false
+    },
+    "adapted_canvas": {
+      "status": "not_executed",
+      "tool": "scripts/canvas_adapter.py"
+    },
+    "export": {
+      "format": null,
+      "target": null,
+      "achievable_now": null,
+      "fps": {},
+      "duration_s": {}
+    },
+    "constraints": [],
+    "environment": {
+      "exporter_revision": "086453633ee22e446eb502bc59dcc395d0536303",
+      "exporter_capabilities_verified_on": "2026-12-01"
+    },
+    "compliance": {
+      "obligations": {
+        "status": "meets",
+        "checks": [],
+        "scope": "platform requirements and accepted limits, and technical file-format requirements"
+      },
+      "environment": {
+        "status": "unverified",
+        "checks": [
+          {
+            "id": "export_format",
+            "status": "unverified",
+            "detail": "no delivery format was requested or implied; state one (--format)"
+          }
+        ],
+        "scope": "what the current TrazoStudio revision can execute",
+        "exporter_revision": "086453633ee22e446eb502bc59dcc395d0536303"
+      },
+      "data_verification": {
+        "status": "internal",
+        "checks": [
+          {
+            "id": "catalog_verification",
+            "status": "internal",
+            "detail": "see the class of each field"
+          }
+        ],
+        "scope": "how the catalog data behind this contract was verified"
+      },
+      "composition_warnings": [],
+      "preferences": []
+    }
+  },
+  "clauses": [
+    {
+      "id": "subject",
+      "text": "Create one original clean outline-only basic Doodle illustration of an eccentric hippopotamus. Use spontaneous expressive simplicity, selective exaggeration and a compact readable silhouette: enormous barrel belly, thick short neck, broad elongated blunt rounded-rectangular muzzle continuous with the cheeks, two small round ears high on the head, thick short limbs with broad feet, and a short tapered tail.",
+      "source_ids": [
+        "user",
+        "artistic-decisions",
+        "style",
+        "variant",
+        "subject-count"
+      ]
+    },
+    {
+      "id": "acting",
+      "text": "He considers himself a master spy: this enormous hippo is absurdly convinced he can sneak past unnoticed. In full-body three-quarter view facing left, crouch and pitch his body forward, thrust his head forward and bend his knees in exaggerated delicate tiptoeing. Keep exactly two forelimbs and two hind limbs. Raise the near forepaw beside his tight closed lips with one short blunt digit held upright in a shushing gesture; extend the other forepaw backward for balance with its tip visible. Support his weight on the toe tips of one hind foot while lifting the other hind foot behind with a bent knee. One eyebrow is arched and the other flatter; his concentration is comically conspiratorial. Convey the joke through this overcareful acting.",
+      "source_ids": [
+        "user",
+        "artistic-decisions",
+        "style",
+        "subject-count",
+        "humor",
+        "pose",
+        "expression",
+        "mouth"
+      ]
+    },
+    {
+      "id": "marks",
+      "text": "Use exactly FOUR small intentional solid magenta features, each detached from every contour: TWO simplified dot eyes on the upper face and TWO compact oval nostrils on the upper muzzle. The eyes are dot eyes without outer eye outlines, sclera regions or iris rings. Keep both eye dots distinct and both nostril dots distinct, with visible white space between all four marks and surrounding lines. These are the only solid features in the drawing.",
+      "source_ids": [
+        "user",
+        "artistic-decisions",
+        "expression",
+        "ink",
+        "surfaces",
+        "eyes",
+        "nostrils",
+        "mark-authorization",
+        "mark-features",
+        "mark-separation",
+        "no-other-marks"
+      ]
+    },
+    {
+      "id": "technique",
+      "text": "Use only essential contours and internal detail with one uniform clearly readable structural stroke width. Draw smooth continuous opaque lines, coherent joints and readable overlaps. Close the boundaries of enclosed regions; the eyebrows, closed-mouth line, toe divisions and tail detail may remain intentional open strokes. Keep feet and digits outlined with white interiors. Avoid accidental gaps, duplicate contours, scribbles, tiny illegible regions and merged ink patches.",
+      "source_ids": [
+        "user",
+        "artistic-decisions",
+        "variant",
+        "uniform-width",
+        "surfaces",
+        "mark-separation",
+        "mouth",
+        "feet",
+        "line-integrity",
+        "closures"
+      ]
+    },
+    {
+      "id": "composition",
+      "text": "Square 1:1 canvas, one centered complete hippo with generous white margins on every side, aiming for at least roughly 5 percent outer space. Keep both ears, broad muzzle, raised digit, all four limb extremities and short tail wholly inside the canvas without cropping.",
+      "source_ids": [
+        "artistic-decisions",
+        "subject-count",
+        "format",
+        "framing",
+        "margins"
+      ]
+    },
+    {
+      "id": "ink",
+      "text": "Use pure solid magenta #FF00FF (RGB 255,0,255) for all structural drawing lines and for the four specified compact facial marks. Use pure white #FFFFFF for the background and every other enclosed interior. Mouth, body, ears, limbs and feet must never become solid filled surfaces. No black, gray or other drawing ink, shadows, shading, hatching, gradients, texture, translucency or additional solid dots or patches.",
+      "source_ids": [
+        "artistic-decisions",
+        "ink",
+        "surfaces",
+        "mark-authorization",
+        "mark-features",
+        "no-other-marks",
+        "mouth",
+        "feet",
+        "no-shading",
+        "background"
+      ]
+    },
+    {
+      "id": "background",
+      "text": "Leave the background empty white. No clothing, props, extra characters, scenery, ground line, decorative symbols, motion marks, text, labels or watermarks. Return only the illustration.",
+      "source_ids": [
+        "artistic-decisions",
+        "background",
+        "restrictions"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "id": "user",
+      "text": "Dibuja un hipopótamo Doodle humorístico y excéntrico en variante básica. Autorizo para este encargo el contrato experimental MARK V2.1, limitado a ojos puntuales o pupilas compactas y fosas nasales. Decide autónomamente su personalidad, intención cómica, pose y expresión.",
+      "source_locator": "brief.json#/user_requirements",
+      "condition": true,
+      "clause_ids": [
+        "subject",
+        "acting",
+        "marks",
+        "technique"
+      ],
+      "disposition": "represented",
+      "reason": "Visible obligation retained in the listed clauses"
+    },
+    {
+      "id": "artistic-decisions",
+      "text": {
+        "personality": "An eccentric self-appointed master spy, absolutely convinced his enormous bulk can become invisible if he is sufficiently discreet.",
+        "intention": "Sneak past unnoticed while solemnly asking the viewer to keep his secret.",
+        "comic_premise": "A huge barrel-bodied hippo performs absurdly delicate exaggerated tiptoeing, making an enormous production of being inconspicuous.",
+        "acting": "A low forward hunch, head thrust forward, bent knees and lifted rear foot oppose his heavy barrel belly; one stubby foretoe requests silence while the other forepaw extends backward for balance.",
+        "pose": "Full-body three-quarter view facing viewer left, torso crouched and pitched forward. Exactly two forelimbs and two hind limbs: near forepaw raised beside lips with one short blunt digit held upright, far forepaw stretched backward with visible tip, near hind foot supporting on toe tips, far hind foot lifted behind with knee bent.",
+        "expression": "Comically intense conspiratorial concentration; one arched eyebrow and the other flatter, two tiny dot eyes on the upper face, small tight closed lips.",
+        "style": "Doodle V2.1 expressive simplicity and selective exaggeration",
+        "variant": "basic",
+        "composition": "One complete centered hippo on an empty square 1:1 canvas, generous white margins; protect ears, muzzle, raised digit, all feet and short tail. 5% outer margins are experimental targets.",
+        "feature_representation": {
+          "hippo": "Huge barrel body, thick short neck, broad elongated blunt rounded-rectangular muzzle continuous with cheeks, two small round ears high on the head, thick short limbs, broad feet and a short tapered tail.",
+          "eyes": "Exactly two simplified solid magenta dot eyes; no anatomical outer-eye, sclera, iris or pupil rings represented. Dot positions and eyebrow acting support a watchful expression.",
+          "nostrils": "Exactly two small solid magenta oval nostril marks on the upper muzzle, clearly separated from eye dots and all contours.",
+          "mouth": "Closed intentional line, no open cavity, tongue or visible teeth.",
+          "feet": "Outlined feet and blunt digits with white interiors; no solid toe or nail marks.",
+          "palette": "Magenta #FF00FF structural strokes and the four enumerated compact marks; every other interior and background white #FFFFFF."
+        },
+        "mark_scope": "Only two dot eyes and two nostrils. No freckles, belly dots, solid mouth, solid nails, tail tuft, patches or other marks authorized.",
+        "decision_origin": "Autonomous pre-generation decisions under this current Owner request; no previous campaign permissions reused"
+      },
+      "source_locator": "brief.json#/artistic_decisions",
+      "condition": true,
+      "clause_ids": [
+        "subject",
+        "acting",
+        "marks",
+        "technique",
+        "composition",
+        "ink",
+        "background"
+      ],
+      "disposition": "represented",
+      "reason": "Visible obligation retained in the listed clauses"
+    },
+    {
+      "id": "style",
+      "text": "Doodle V2.1; personality, selective exaggeration, expressive simplicity",
+      "source_locator": "docs/doodle-v2.1.md",
+      "condition": true,
+      "clause_ids": [
+        "subject",
+        "acting"
+      ],
+      "disposition": "represented",
+      "reason": "Visible obligation retained in the listed clauses"
+    },
+    {
+      "id": "variant",
+      "text": "Basic: recognizable simple shapes and essential internal detail",
+      "source_locator": "basic-variant.md",
+      "condition": true,
+      "clause_ids": [
+        "subject",
+        "technique"
+      ],
+      "disposition": "represented",
+      "reason": "Visible obligation retained in the listed clauses"
+    },
+    {
+      "id": "uniform-width",
+      "text": "Uniform structural width, mark diameter does not redefine structural width",
+      "source_locator": "docs/modes.md; marks-v2.1-experimental.md",
+      "condition": true,
+      "clause_ids": [
+        "technique"
+      ],
+      "disposition": "represented",
+      "reason": "Visible obligation retained in the listed clauses"
+    },
+    {
+      "id": "subject-count",
+      "text": "One hippo with exactly four limbs",
+      "source_locator": "brief.json#/artistic_decisions/pose",
+      "condition": true,
+      "clause_ids": [
+        "subject",
+        "acting",
+        "composition"
+      ],
+      "disposition": "represented",
+      "reason": "Visible obligation retained in the listed clauses"
+    },
+    {
+      "id": "humor",
+      "text": "Specific stealth-spy comic premise and eccentric concentration",
+      "source_locator": "brief.json#/artistic_decisions/comic_premise",
+      "condition": true,
+      "clause_ids": [
+        "acting"
+      ],
+      "disposition": "represented",
+      "reason": "Visible obligation retained in the listed clauses"
+    },
+    {
+      "id": "pose",
+      "text": "Crouched exaggerated tiptoe, one shush paw, one rearward forepaw, one supporting and one lifted hind foot",
+      "source_locator": "brief.json#/artistic_decisions/pose",
+      "condition": true,
+      "clause_ids": [
+        "acting"
+      ],
+      "disposition": "represented",
+      "reason": "Visible obligation retained in the listed clauses"
+    },
+    {
+      "id": "expression",
+      "text": "Conspiratorial dot-eye face, asymmetric eyebrows, tight closed lips",
+      "source_locator": "brief.json#/artistic_decisions/expression",
+      "condition": true,
+      "clause_ids": [
+        "acting",
+        "marks"
+      ],
+      "disposition": "represented",
+      "reason": "Visible obligation retained in the listed clauses"
+    },
+    {
+      "id": "format",
+      "text": "1:1 default, no promised native pixel dimensions",
+      "source_locator": "resolution.json#/format_resolution/composition",
+      "condition": true,
+      "clause_ids": [
+        "composition"
+      ],
+      "disposition": "represented",
+      "reason": "Visible obligation retained in the listed clauses"
+    },
+    {
+      "id": "framing",
+      "text": "Complete centered subject, protected ears muzzle digit feet and tail",
+      "source_locator": "brief.json#/artistic_decisions/composition",
+      "condition": true,
+      "clause_ids": [
+        "composition"
+      ],
+      "disposition": "represented",
+      "reason": "Visible obligation retained in the listed clauses"
+    },
+    {
+      "id": "margins",
+      "text": "Generous white margins, 5% experimental objective rather than acceptance threshold",
+      "source_locator": "formatos-y-composicion.md#margenes-experimentales",
+      "condition": true,
+      "clause_ids": [
+        "composition"
+      ],
+      "disposition": "represented",
+      "reason": "Visible obligation retained in the listed clauses"
+    },
+    {
+      "id": "ink",
+      "text": "Request #FF00FF structural ink and enumerated marks only",
+      "source_locator": "docs/modes.md#boceto-mark-v21",
+      "condition": true,
+      "clause_ids": [
+        "ink",
+        "marks"
+      ],
+      "disposition": "represented",
+      "reason": "Visible obligation retained in the listed clauses"
+    },
+    {
+      "id": "surfaces",
+      "text": "White #FFFFFF background and interiors except four declared compact marks",
+      "source_locator": "docs/modes.md#boceto-mark-v21",
+      "condition": true,
+      "clause_ids": [
+        "ink",
+        "marks",
+        "technique"
+      ],
+      "disposition": "represented",
+      "reason": "Visible obligation retained in the listed clauses"
+    },
+    {
+      "id": "eyes",
+      "text": "Two simplified dot eyes; no anatomical eye regions represented or required in selected branch",
+      "source_locator": "docs/marks-v2.1-experimental.md#eye-anatomy",
+      "condition": true,
+      "clause_ids": [
+        "marks"
+      ],
+      "disposition": "represented",
+      "reason": "Visible obligation retained in the listed clauses"
+    },
+    {
+      "id": "nostrils",
+      "text": "Exactly two compact solid nostrils",
+      "source_locator": "brief.json#/artistic_decisions/feature_representation/nostrils",
+      "condition": true,
+      "clause_ids": [
+        "marks"
+      ],
+      "disposition": "represented",
+      "reason": "Visible obligation retained in the listed clauses"
+    },
+    {
+      "id": "mark-authorization",
+      "text": "Current commission-specific Owner permission, restricted to chosen dot eyes and nostrils",
+      "source_locator": "brief.json#/authorization_scope",
+      "condition": true,
+      "clause_ids": [
+        "marks",
+        "ink"
+      ],
+      "disposition": "represented",
+      "reason": "Visible obligation retained in the listed clauses"
+    },
+    {
+      "id": "mark-features",
+      "text": [
+        "two simplified dot eyes",
+        "two compact nostrils"
+      ],
+      "source_locator": "resolution.json#/resolution/marks",
+      "condition": true,
+      "clause_ids": [
+        "marks",
+        "ink"
+      ],
+      "disposition": "represented",
+      "reason": "Visible obligation retained in the listed clauses"
+    },
+    {
+      "id": "mark-separation",
+      "text": "Intentional compact marks remain detached from neighboring outlines and each other",
+      "source_locator": "docs/marks-v2.1-experimental.md#operational-interpretation",
+      "condition": true,
+      "clause_ids": [
+        "marks",
+        "technique"
+      ],
+      "disposition": "represented",
+      "reason": "Visible obligation retained in the listed clauses"
+    },
+    {
+      "id": "no-other-marks",
+      "text": "No additional solid details, patches or extended surfaces",
+      "source_locator": "brief.json#/artistic_decisions/mark_scope; docs/marks-v2.1-experimental.md",
+      "condition": true,
+      "clause_ids": [
+        "marks",
+        "ink"
+      ],
+      "disposition": "represented",
+      "reason": "Visible obligation retained in the listed clauses"
+    },
+    {
+      "id": "mouth",
+      "text": "Closed mouth line; no cavity, tongue or teeth depicted; no solid mouth",
+      "source_locator": "brief.json#/artistic_decisions/feature_representation/mouth",
+      "condition": true,
+      "clause_ids": [
+        "acting",
+        "technique",
+        "ink"
+      ],
+      "disposition": "represented",
+      "reason": "Visible obligation retained in the listed clauses"
+    },
+    {
+      "id": "feet",
+      "text": "Outlined feet and digits with white interiors, no solid toe marks",
+      "source_locator": "brief.json#/artistic_decisions/feature_representation/feet",
+      "condition": true,
+      "clause_ids": [
+        "technique",
+        "ink"
+      ],
+      "disposition": "represented",
+      "reason": "Visible obligation retained in the listed clauses"
+    },
+    {
+      "id": "line-integrity",
+      "text": "Smooth continuous opaque lines, no accidental gaps, duplicates, scribbles or merged patches",
+      "source_locator": "docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "technique"
+      ],
+      "disposition": "represented",
+      "reason": "Visible obligation retained in the listed clauses"
+    },
+    {
+      "id": "closures",
+      "text": "Close enclosed shapes, keep intentional stroke features open",
+      "source_locator": "common-prompt.md; graphic-planning.md",
+      "condition": true,
+      "clause_ids": [
+        "technique"
+      ],
+      "disposition": "represented",
+      "reason": "Visible obligation retained in the listed clauses"
+    },
+    {
+      "id": "no-shading",
+      "text": "No shadows, shading, textures, gradients, hatching or translucent marks",
+      "source_locator": "docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "ink"
+      ],
+      "disposition": "represented",
+      "reason": "Visible obligation retained in the listed clauses"
+    },
+    {
+      "id": "background",
+      "text": "Empty white background",
+      "source_locator": "docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "ink",
+        "background"
+      ],
+      "disposition": "represented",
+      "reason": "Visible obligation retained in the listed clauses"
+    },
+    {
+      "id": "restrictions",
+      "text": "No extra props, outfit, symbols, text, scenery or watermarks",
+      "source_locator": "docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "background"
+      ],
+      "disposition": "represented",
+      "reason": "Visible obligation retained in the listed clauses"
+    },
+    {
+      "id": "anatomical-eye-branch",
+      "text": "Hollow sclera/iris/pupil anatomy",
+      "source_locator": "docs/modes.md and current brief",
+      "condition": false,
+      "clause_ids": [],
+      "disposition": "inapplicable",
+      "reason": "Intentionally simplified dot-eye branch selected; no independently colorable eye regions requested."
+    },
+    {
+      "id": "other-MARK-features",
+      "text": "Freckles or similar compact features mentioned generically in experimental document",
+      "source_locator": "docs/modes.md and current brief",
+      "condition": false,
+      "clause_ids": [],
+      "disposition": "inapplicable",
+      "reason": "Current Owner authority enumerates only eyes/pupils and nostrils; no authority for other marks."
+    },
+    {
+      "id": "color-branch",
+      "text": "Color fills and nonmagenta pupils",
+      "source_locator": "docs/modes.md and current brief",
+      "condition": false,
+      "clause_ids": [],
+      "disposition": "inapplicable",
+      "reason": "Monochrome sin-color selected."
+    },
+    {
+      "id": "advanced-branch",
+      "text": "Advanced hierarchy and detail",
+      "source_locator": "docs/modes.md and current brief",
+      "condition": false,
+      "clause_ids": [],
+      "disposition": "inapplicable",
+      "reason": "Basic explicitly requested."
+    },
+    {
+      "id": "open-mouth-branch",
+      "text": "Visible tongue and teeth boundaries",
+      "source_locator": "docs/modes.md and current brief",
+      "condition": false,
+      "clause_ids": [],
+      "disposition": "inapplicable",
+      "reason": "Closed mouth chosen; no visible tongue or teeth required."
+    },
+    {
+      "id": "execute",
+      "text": "Use native image_gen only, exact saved prompt and transparent_background=false; no references.",
+      "source_locator": "native candidate CORE and current task",
+      "condition": true,
+      "clause_ids": [],
+      "disposition": "agent_only",
+      "reason": "Execution/audit duty kept outside the visual prompt."
+    },
+    {
+      "id": "preserve",
+      "text": "Preserve original bytes and all attempts, no palette normalization, retouching or overwrite.",
+      "source_locator": "native candidate CORE and current task",
+      "condition": true,
+      "clause_ids": [],
+      "disposition": "agent_only",
+      "reason": "Execution/audit duty kept outside the visual prompt."
+    },
+    {
+      "id": "validate",
+      "text": "Inspect global and relevant crops; measure ratio, RGB, margins and mark separation; separate conformity, static function and delivery.",
+      "source_locator": "native candidate CORE and current task",
+      "condition": true,
+      "clause_ids": [],
+      "disposition": "agent_only",
+      "reason": "Execution/audit duty kept outside the visual prompt."
+    },
+    {
+      "id": "functional-limit",
+      "text": "Real mask, rendered SVG and extraction remain unverified without native engine access; no color/animation certification.",
+      "source_locator": "native candidate CORE and current task",
+      "condition": true,
+      "clause_ids": [],
+      "disposition": "agent_only",
+      "reason": "Execution/audit duty kept outside the visual prompt."
+    },
+    {
+      "id": "scope-boundary",
+      "text": "No component, motor, organizer, stable configuration or parent checkout modifications.",
+      "source_locator": "native candidate CORE and current task",
+      "condition": true,
+      "clause_ids": [],
+      "disposition": "agent_only",
+      "reason": "Execution/audit duty kept outside the visual prompt."
+    }
+  ],
+  "prompt": "Create one original clean outline-only basic Doodle illustration of an eccentric hippopotamus. Use spontaneous expressive simplicity, selective exaggeration and a compact readable silhouette: enormous barrel belly, thick short neck, broad elongated blunt rounded-rectangular muzzle continuous with the cheeks, two small round ears high on the head, thick short limbs with broad feet, and a short tapered tail.\n\nHe considers himself a master spy: this enormous hippo is absurdly convinced he can sneak past unnoticed. In full-body three-quarter view facing left, crouch and pitch his body forward, thrust his head forward and bend his knees in exaggerated delicate tiptoeing. Keep exactly two forelimbs and two hind limbs. Raise the near forepaw beside his tight closed lips with one short blunt digit held upright in a shushing gesture; extend the other forepaw backward for balance with its tip visible. Support his weight on the toe tips of one hind foot while lifting the other hind foot behind with a bent knee. One eyebrow is arched and the other flatter; his concentration is comically conspiratorial. Convey the joke through this overcareful acting.\n\nUse exactly FOUR small intentional solid magenta features, each detached from every contour: TWO simplified dot eyes on the upper face and TWO compact oval nostrils on the upper muzzle. The eyes are dot eyes without outer eye outlines, sclera regions or iris rings. Keep both eye dots distinct and both nostril dots distinct, with visible white space between all four marks and surrounding lines. These are the only solid features in the drawing.\n\nUse only essential contours and internal detail with one uniform clearly readable structural stroke width. Draw smooth continuous opaque lines, coherent joints and readable overlaps. Close the boundaries of enclosed regions; the eyebrows, closed-mouth line, toe divisions and tail detail may remain intentional open strokes. Keep feet and digits outlined with white interiors. Avoid accidental gaps, duplicate contours, scribbles, tiny illegible regions and merged ink patches.\n\nSquare 1:1 canvas, one centered complete hippo with generous white margins on every side, aiming for at least roughly 5 percent outer space. Keep both ears, broad muzzle, raised digit, all four limb extremities and short tail wholly inside the canvas without cropping.\n\nUse pure solid magenta #FF00FF (RGB 255,0,255) for all structural drawing lines and for the four specified compact facial marks. Use pure white #FFFFFF for the background and every other enclosed interior. Mouth, body, ears, limbs and feet must never become solid filled surfaces. No black, gray or other drawing ink, shadows, shading, hatching, gradients, texture, translucency or additional solid dots or patches.\n\nLeave the background empty white. No clothing, props, extra characters, scenery, ground line, decorative symbols, motion marks, text, labels or watermarks. Return only the illustration.",
+  "payload": {
+    "prompt": "Create one original clean outline-only basic Doodle illustration of an eccentric hippopotamus. Use spontaneous expressive simplicity, selective exaggeration and a compact readable silhouette: enormous barrel belly, thick short neck, broad elongated blunt rounded-rectangular muzzle continuous with the cheeks, two small round ears high on the head, thick short limbs with broad feet, and a short tapered tail.\n\nHe considers himself a master spy: this enormous hippo is absurdly convinced he can sneak past unnoticed. In full-body three-quarter view facing left, crouch and pitch his body forward, thrust his head forward and bend his knees in exaggerated delicate tiptoeing. Keep exactly two forelimbs and two hind limbs. Raise the near forepaw beside his tight closed lips with one short blunt digit held upright in a shushing gesture; extend the other forepaw backward for balance with its tip visible. Support his weight on the toe tips of one hind foot while lifting the other hind foot behind with a bent knee. One eyebrow is arched and the other flatter; his concentration is comically conspiratorial. Convey the joke through this overcareful acting.\n\nUse exactly FOUR small intentional solid magenta features, each detached from every contour: TWO simplified dot eyes on the upper face and TWO compact oval nostrils on the upper muzzle. The eyes are dot eyes without outer eye outlines, sclera regions or iris rings. Keep both eye dots distinct and both nostril dots distinct, with visible white space between all four marks and surrounding lines. These are the only solid features in the drawing.\n\nUse only essential contours and internal detail with one uniform clearly readable structural stroke width. Draw smooth continuous opaque lines, coherent joints and readable overlaps. Close the boundaries of enclosed regions; the eyebrows, closed-mouth line, toe divisions and tail detail may remain intentional open strokes. Keep feet and digits outlined with white interiors. Avoid accidental gaps, duplicate contours, scribbles, tiny illegible regions and merged ink patches.\n\nSquare 1:1 canvas, one centered complete hippo with generous white margins on every side, aiming for at least roughly 5 percent outer space. Keep both ears, broad muzzle, raised digit, all four limb extremities and short tail wholly inside the canvas without cropping.\n\nUse pure solid magenta #FF00FF (RGB 255,0,255) for all structural drawing lines and for the four specified compact facial marks. Use pure white #FFFFFF for the background and every other enclosed interior. Mouth, body, ears, limbs and feet must never become solid filled surfaces. No black, gray or other drawing ink, shadows, shading, hatching, gradients, texture, translucency or additional solid dots or patches.\n\nLeave the background empty white. No clothing, props, extra characters, scenery, ground line, decorative symbols, motion marks, text, labels or watermarks. Return only the illustration.",
+    "transparent_background": false
+  },
+  "omitted_restrictions": [
+    {
+      "id": "anatomical-eye-branch",
+      "text": "Hollow sclera/iris/pupil anatomy",
+      "source_locator": "docs/modes.md and current brief",
+      "condition": false,
+      "clause_ids": [],
+      "disposition": "inapplicable",
+      "reason": "Intentionally simplified dot-eye branch selected; no independently colorable eye regions requested."
+    },
+    {
+      "id": "other-MARK-features",
+      "text": "Freckles or similar compact features mentioned generically in experimental document",
+      "source_locator": "docs/modes.md and current brief",
+      "condition": false,
+      "clause_ids": [],
+      "disposition": "inapplicable",
+      "reason": "Current Owner authority enumerates only eyes/pupils and nostrils; no authority for other marks."
+    },
+    {
+      "id": "color-branch",
+      "text": "Color fills and nonmagenta pupils",
+      "source_locator": "docs/modes.md and current brief",
+      "condition": false,
+      "clause_ids": [],
+      "disposition": "inapplicable",
+      "reason": "Monochrome sin-color selected."
+    },
+    {
+      "id": "advanced-branch",
+      "text": "Advanced hierarchy and detail",
+      "source_locator": "docs/modes.md and current brief",
+      "condition": false,
+      "clause_ids": [],
+      "disposition": "inapplicable",
+      "reason": "Basic explicitly requested."
+    },
+    {
+      "id": "open-mouth-branch",
+      "text": "Visible tongue and teeth boundaries",
+      "source_locator": "docs/modes.md and current brief",
+      "condition": false,
+      "clause_ids": [],
+      "disposition": "inapplicable",
+      "reason": "Closed mouth chosen; no visible tongue or teeth required."
+    },
+    {
+      "id": "execute",
+      "text": "Use native image_gen only, exact saved prompt and transparent_background=false; no references.",
+      "source_locator": "native candidate CORE and current task",
+      "condition": true,
+      "clause_ids": [],
+      "disposition": "agent_only",
+      "reason": "Execution/audit duty kept outside the visual prompt."
+    },
+    {
+      "id": "preserve",
+      "text": "Preserve original bytes and all attempts, no palette normalization, retouching or overwrite.",
+      "source_locator": "native candidate CORE and current task",
+      "condition": true,
+      "clause_ids": [],
+      "disposition": "agent_only",
+      "reason": "Execution/audit duty kept outside the visual prompt."
+    },
+    {
+      "id": "validate",
+      "text": "Inspect global and relevant crops; measure ratio, RGB, margins and mark separation; separate conformity, static function and delivery.",
+      "source_locator": "native candidate CORE and current task",
+      "condition": true,
+      "clause_ids": [],
+      "disposition": "agent_only",
+      "reason": "Execution/audit duty kept outside the visual prompt."
+    },
+    {
+      "id": "functional-limit",
+      "text": "Real mask, rendered SVG and extraction remain unverified without native engine access; no color/animation certification.",
+      "source_locator": "native candidate CORE and current task",
+      "condition": true,
+      "clause_ids": [],
+      "disposition": "agent_only",
+      "reason": "Execution/audit duty kept outside the visual prompt."
+    },
+    {
+      "id": "scope-boundary",
+      "text": "No component, motor, organizer, stable configuration or parent checkout modifications.",
+      "source_locator": "native candidate CORE and current task",
+      "condition": true,
+      "clause_ids": [],
+      "disposition": "agent_only",
+      "reason": "Execution/audit duty kept outside the visual prompt."
+    }
+  ],
+  "unverified_capabilities": [
+    "underlying model",
+    "native dimensions",
+    "exact RGB",
+    "generative equivalence",
+    "real mask and SVG extraction",
+    "coloring and animation"
+  ],
+  "conflicts": [],
+  "semantic_review": {
+    "status": "reviewed",
+    "notes": "Four compact features only: two eyes and two nostrils. Dot-eye branch chosen instead of simultaneous compact-pupil/anatomical-eye branches. No generalized permission imported from freckles/similar examples. All other surfaces white; closed mouth and outlined toes retained. Exactly four limbs, shush/tiptoe acting, full subject and empty square canvas preserved. Resolution authorization flag remains untouched; current execution permission is recorded separately."
+  },
+  "MARK_scope_verification": {
+    "wrapper_accepts": true,
+    "technical_contract": "boceto-mark-v21",
+    "eye_representation": "dot-eyes",
+    "exact_feature_list_matches": true,
+    "authorization_matches": true,
+    "semantic_scope_review": "Chosen list is a strict subset of the current Owner permission; no other features authorized. The wrapper verifies presence of a nonempty authorization and feature list, while the agent verifies their semantic scope."
+  }
+}

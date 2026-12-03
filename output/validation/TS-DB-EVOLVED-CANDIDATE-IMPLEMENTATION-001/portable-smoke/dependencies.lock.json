@@ -1,0 +1,176 @@
+{
+  "candidate": "dibujante-bocetos 1.1.0-rc.1",
+  "dependencies": [
+    {
+      "name": "estilos-ilustracion",
+      "version": "0.1.0",
+      "source": ".agents/skills/estilos-ilustracion",
+      "target": ".agents/skills/estilos-ilustracion",
+      "source_files_sha256": {
+        "catalogo.json": "4a7ea436224e612eece24c2073f278827d29572efe9c8e759f79779cfe7d6dc2",
+        "SKILL.md": "4f1dad2fd8b43e8d68e15af45d0d3ea4834917a2fd2e2833368ec8326fa784a7"
+      },
+      "compatibility": "See docs/modes.md and CORE.md; immutable dependency except declared candidate catalog overlay"
+    },
+    {
+      "name": "estilos-coloreado",
+      "version": "0.1.0",
+      "source": ".agents/skills/estilos-coloreado",
+      "target": ".agents/skills/estilos-coloreado",
+      "source_files_sha256": {
+        "catalogo.json": "8beada30729c6c8e8ef317cc5596d569969f8b106ade080ded2ce600c1020f61",
+        "SKILL.md": "c2209b48b1627894936ab0eb850b4cc477638dc147b31f45c84437ae6b7ac707"
+      },
+      "compatibility": "See docs/modes.md and CORE.md; immutable dependency except declared candidate catalog overlay"
+    },
+    {
+      "name": "formatos-boceto",
+      "version": "0.3.0",
+      "source": ".agents/skills/formatos-boceto",
+      "target": ".agents/skills/formatos-boceto",
+      "source_files_sha256": {
+        "INSTALLATION.md": "19ab1d1f9aa1d28f6db67238fd08bdd95387a0b7d931c459a2f4b1e730538411",
+        "INVENTORY.txt": "d910b446e7fc64c37259acf459527b0ccf8495ccbb624fbc4993bd91b2bbab28",
+        "MANIFEST.json": "eb6311190ef3c29052f24997ebf67932cb2f891d4981d6794fa5db441b75fb3d",
+        "README.md": "a01f3c744d1154710fcef748d5a9f648ea828ee439db9af7d129a9c0600d2b23",
+        "SHA256SUMS.txt": "927476651e0d6df57f308db861f96ad46b913f0d5dad0b1a0d0c00d508e0375a",
+        "SKILL.md": "971cbd9d2a8df10b00cbab920b534c6e3fe70ac8f2a6556aea84a7290b15e1e0",
+        "assets/exporter-capabilities.json": "916aa68026409241125f75a76bcef084753aebf0b11d69e641799816160bfc7c",
+        "assets/platform-sources.json": "5e76aff848eb390753068c29d795677d2e2e943771d94011287c9cee76ae4822",
+        "assets/publication-presets.json": "3a1ac5e3570b3bdb9efede2e33eb23f85b37bf8516190e5fb02766b70b475586",
+        "references/adaptacion-lienzo.md": "bc2dd12970b08718f91a6c0bc0d09fb55fc4eb4450b1c19f52bfc8a9fd6da08d",
+        "references/formatos-y-composicion.md": "fa756a9b540145d881a9fc520489d5f2b3de46d83b3127e243859588d7b076cc",
+        "references/output-contract.md": "fca127c9f76b2738b57d80cace01e87ecec16f62bafa31b088b80ce7dab27a80",
+        "references/publication-formats.md": "17fcd3985b76b3abd3418ed67dde5adb64223c28b1a6b9b6b160a6063ecd48fe",
+        "references/safe-zones.md": "0ae610ef690b1554b78fd8bab3b908bb208ccea2b5ba1719bed272560bd89046",
+        "scripts/canvas_adapter.py": "0363c96d25f9a15fc7c1aa10199e61176f7c49c1ae9cd27b63e8235481242b8b",
+        "scripts/render_safe_zones.py": "e2582742d8793ed87b4de40b9589afac36a18798f43b6be22067c50c0dc0504f",
+        "scripts/resolve_format.py": "1e717060ab4ead73c3bf63e49df13efeb807a532088627a35bd73747ae626849",
+        "tests/test_canvas_adapter.py": "1a465ac51c94564779a30da776be4155d64a32a0751e36322eb20ec33de1b0e0",
+        "tests/test_publication_formats.py": "41ca8b4ed0df01dc0aae63d945c82df8b6d0dbdc33d9e215a7abd0020943be04",
+        "assets/safe-zones/linkedin-vertical-video-9x16.svg": "a540722ab0b55e18cdbadaf1bc006dfcc3281273a037b6c3c5fe69910768e143",
+        "assets/safe-zones/meta-ads-vertical-9x16.svg": "79191a04c97cdfbefbb2803a4c4ae76c9490eb265a3aa067514bece66b1abd72",
+        "assets/safe-zones/pinterest-pin-fullscreen-9x16.svg": "88d739b3b6e3842d5dc1c621af6186eb9d47e55de544e549b04f159c1d0395a5",
+        "assets/safe-zones/snap-ads-9x16.svg": "1c1e2c800aea553d7eb93f4a46eafe6ac298da91d952eec34d2ebcd253ad80a7",
+        "assets/safe-zones/tiktok-ads-infeed-9x16.svg": "80ad7ad4573878cf61301f77c0ca5621d05985e3ab749bc972c7923c8d9e71bb",
+        "assets/safe-zones/trazo-margin-5pct.svg": "88df656fbaa88c997d33e403e7bd847727b9c5b4aeaa912c1d97d27abda7b9c9",
+        "assets/safe-zones/trazo-vertical-9x16-conservative.svg": "35554f2b2917a6daf2e16b1335ca7f7314559a61fbc98d39b308ec31407b2012",
+        "assets/safe-zones/youtube-ads-horizontal-16x9.svg": "fd0b992df92741deeeae189e4df9e6d8a3a8a3646b8247abf7545d0bf2469a7e",
+        "assets/safe-zones/youtube-ads-vertical-9x16.svg": "b2fed160c7c499cf81b80c5bfa6cec676352674240170a62af9e66d9ac69efe0",
+        "assets/safe-zones/youtube-banner-text-safe.svg": "4144c5a12f6da9c0e60a1ca5d57501c66509e8a3a36de416f54b0375afa9226d"
+      },
+      "compatibility": "See docs/modes.md and CORE.md; immutable dependency except declared candidate catalog overlay"
+    },
+    {
+      "name": "trazostudio-magenta",
+      "version": "1.0.0",
+      "source": ".agents/skills/trazostudio-magenta",
+      "target": ".agents/skills/trazostudio-magenta",
+      "source_files_sha256": {
+        "INSTALLATION.md": "8e770b0b7e1045d807733c5ab57a424fa88f538458fdc3fe84bf4985bc77cba0",
+        "INVENTORY.txt": "fe79a82f38b411c57951789ff131115194dc063be03070665030541ab71522dd",
+        "MANIFEST.json": "31042c33833574bf18d0117571d54fefe239d208cebcb9cda41f9097b60aa4c3",
+        "README.md": "fa21217482ae08df9998be0f56c6c741adb19838fca4e939c81fc146edf83703",
+        "SHA256SUMS.txt": "518695942cec5ee5b3ba0c197993eaafa697f0e17c5f55878b271d6196b537f5",
+        "SKILL.md": "19e6a24bf097b89d381a4a5122b3c2583d2b8e4def526cc667eec0facedd232a",
+        "references/advanced-variant.md": "c74f8e8771afe739525be7c56ef789a1ea9fff3c8cdba56f8007f98eadca11f6",
+        "references/basic-variant.md": "a238fc3e598d373a7208dd05da9354c9dc378d22a4a9c479e85a604bd33cfe92",
+        "references/common-prompt.md": "63c8a9e17fe52bb92b2e0351143efe07c99faba3c7e265c8ac777aefb5fed006",
+        "references/graphic-planning.md": "1f4f232c884c37160f5528190d5d18d7727f55ab691016c60d4cbf8767cc4db5",
+        "references/renderizado-opcional.md": "508e04f939e3145163a98ab2d576f5c1869501de9a7f6b5660fcd5f0e8c9a46e",
+        "references/validation.md": "98c1e48bab96f2061d5f8cb12e02ff095bf734f9af91a3b828f291e2a8b4b367"
+      },
+      "compatibility": "See docs/modes.md and CORE.md; immutable dependency except declared candidate catalog overlay"
+    },
+    {
+      "name": "validacion-boceto",
+      "version": "0.1.2",
+      "source": ".agents/skills/validacion-boceto",
+      "target": ".agents/skills/validacion-boceto",
+      "source_files_sha256": {
+        "INSTALLATION.md": "957fca1d0a52a3269a787c51afeeb8a5d29c5f103cbd3278d980eb2d391d4b68",
+        "INVENTORY.txt": "8c2d8ed9c90f16cb01c3d9f140302ac44658533811b17cc4456ef51e10a5df07",
+        "MANIFEST.json": "1064f6c54842ffa6300b837b6f2a9fd884a8c36ba9d5a154343071ee0d7bfce5",
+        "README.md": "ec5ba1294a870ac989d518dad4f0f797526f2364f1f31779a0b1640b0c0bc689",
+        "SHA256SUMS.txt": "fa9490436768940147ff155e542acc76207a94ed53b68f70e643cf953db958d8",
+        "SKILL.md": "32a075e4bc424e6c17a0d53c105437997f7d0d3ec10bd5ecd10aa2ab98e3f493",
+        "references/adaptive-visual-inspection.md": "6855031e03651b36ffb23cc101659592383645f469fc7f08ad87fc81bbb83437",
+        "references/defect-classification.md": "7f557185ad363728603d464943d2887841be7022ea2f99ec8e975dcac11fd022",
+        "references/quality-contract.md": "84d19994f2318d2d80b1a0feccec46d964da99eae47efdf66f563022c405d5fb",
+        "references/renderizado-opcional.md": "508e04f939e3145163a98ab2d576f5c1869501de9a7f6b5660fcd5f0e8c9a46e",
+        "references/technical-validation.md": "8fbcc97307828023328ae96182d53b6cc46f9a4afabff82f155077de59f08ae6"
+      },
+      "compatibility": "See docs/modes.md and CORE.md; immutable dependency except declared candidate catalog overlay"
+    },
+    {
+      "name": "composicion-prompt-imagen",
+      "version": "0.1.0-rc.1",
+      "source": "output/validation/TS-DB-PROMPT-COMPOSITION-IMPLEMENTATION-001/composicion-prompt-imagen",
+      "target": ".agents/skills/composicion-prompt-imagen",
+      "source_files_sha256": {
+        "REPORT.md": "c5e01380269480c5573b5160987402a56ffc4699df095cc29d33a2830dd8dc80",
+        "SHA256SUMS.json": "a0f70af479588919cdb1c1a5733d1619bc0b2dceb6fc98c87f442cff0555e5d2",
+        "SKILL.md": "95e134cf181ef6ed14c19881804691850ed8ba9f07e6fcf7b506deeebca3cf45",
+        "evidence/advanced-variant-candidate.md": "c74f8e8771afe739525be7c56ef789a1ea9fff3c8cdba56f8007f98eadca11f6",
+        "evidence/basic-variant-candidate.md": "81633e5cef07df296fd528b3de8e70181ffe92c9baf1b40f0536a60b1411c55a",
+        "evidence/candidate-consolidated.md": "dfd91eb6139807a8a972485b588adf0a44e1f7c7956ed08b76f0e63a0cdc4f56",
+        "evidence/check-results.json": "3d2983bea86eedd29f00f7afcda5f845278f7239eacccaf5a7ba8473365363d7",
+        "evidence/common-prompt-candidate.md": "ffbb734b1c1d2f727815ddecb2065edb9f0b1b56cf5878f6622bb9787d26875a",
+        "evidence/compact-marks-contract.md": "c288a68bb59f408c1056fc363b01d79a111f82bec5921b1585ef056224fcaab7",
+        "evidence/intentions.json": "f244b9b315a5f8f89203763efcd2db85b2455689c32ebca2fce0f6db712b24d0",
+        "evidence/pre-generation-freeze.json": "1d5f41aa602ec1ad17b30db19dcc73c56ed767cb40d442b2d008ca8e9f4ee6c3",
+        "evidence/prompt-examples-proposal.json": "23440a108d620ac4b19cdea63f9ff3db0144fff4c2ccc7617bc3e51d2abd84f4",
+        "evidence/prompt-sources.json": "89790fd81954887a8f948ace98d991e42b8433b55d0be3f02ac688e935f1aeac",
+        "evidence/prompt-sources.md": "a873dab5b596407d0834de793303bd4be3a4416533d1f4a4c5020259033b62b7",
+        "examples/records.json": "47ee4f97651bd680e4e2fa71f2de80c656d0abf63eef9fdcdb2cc65beae7e3e1",
+        "examples/seahorse.prompt.txt": "54ecb1f033e12683e2c1352401e4d70605af121b191352adee913e9a0bf79a02",
+        "examples/V21-01.prompt.txt": "806d45008f49918495a8d80cf9c8336bdbabaa4add66d2fcebf5a00332b08e29",
+        "examples/V21-02.prompt.txt": "764ec24a8aedb80e794ae40cfb183529bdebfbc3eab32340d2bbf27de8c4ad9d",
+        "examples/V21-03.prompt.txt": "0a2998bd137ec29c512d39d75dd7e5bfcd5c5b4b0bb02f27f88514a37b3ec3bf",
+        "examples/V21-04.prompt.txt": "3d0a39948e184d1082006556f5ac3d37bc18b82eab2381f2019685799a8face5",
+        "examples/V21-05.prompt.txt": "752f32cf54b1b64c5f373aee8c6ec76e1f81639acacb7c852d9fd3516c1b1b4c",
+        "examples/V21-06.prompt.txt": "cdee4a85664e432d455a173397ef5ba3897d7c994a935213aa025b01ab821697",
+        "references/conservation-review.md": "684dc0f2f1d1f35e55583bea5ea903d638c9d16d4ee3336ac52a6713892412c8",
+        "references/contract.md": "544d23bf29a57f62d340fc5ba01145ea34de69ccd4e28b7d96a3a3aa3d862e8c",
+        "references/image-gen.md": "5b569404946eda85b2bc7a381025cfacc17cded52135c1fbac0dc58582861d9a",
+        "references/professional.md": "153ddd26df796876bbe2a970c55e5c6d680f0be1ed362d3938a61547d900fa1a"
+      },
+      "compatibility": "See docs/modes.md and CORE.md; immutable dependency except declared candidate catalog overlay"
+    }
+  ],
+  "overlays": {
+    ".agents/skills/estilos-ilustracion/catalogo.json": {
+      "version": "0.1.0-doodle-v2.1-rc.1",
+      "reason": "Accepted artistic direction only; no MARK activation",
+      "sha256": "86d5abaaa2dff10a498c8282d1f090954a9069e176b12e2d4b3bbc897fdfb675"
+    }
+  },
+  "reused_resolver": {
+    "path": "scripts/resolve_style_catalogs.py",
+    "source": "scripts/resolve_style_catalogs.py",
+    "sha256": "1fa1a54bd991ac5c1a9d95ecedba3eff5c7ca0cc27c4a696aeb840a77970edc8"
+  },
+  "integration_resources": [
+    {
+      "target": "docs/doodle-v2.1.md",
+      "source": "output/experiments/doodle-direction-20261203/v2.1/candidate-consolidated.md",
+      "source_sha256": "dfd91eb6139807a8a972485b588adf0a44e1f7c7956ed08b76f0e63a0cdc4f56",
+      "sha256": "47dfdbba798aa4c699f17695727cd03e55d472111d61c91d4a422eeb0e373921",
+      "compatibility": "Only technical activation paragraph replaced by conditional mode routing; accepted art preserved."
+    },
+    {
+      "target": "docs/marks-v2.1-experimental.md",
+      "source": "output/experiments/doodle-direction-20261203/v2.1/compact-marks-contract.md",
+      "source_sha256": "c288a68bb59f408c1056fc363b01d79a111f82bec5921b1585ef056224fcaab7",
+      "sha256": "c288a68bb59f408c1056fc363b01d79a111f82bec5921b1585ef056224fcaab7",
+      "compatibility": "Exact historical technical amendment; inactive unless commission-scoped authorization."
+    },
+    {
+      "target": "docs/hito-3-catalogos-estilos.md",
+      "source": "docs/hito-3-catalogos-estilos.md",
+      "source_sha256": "140b39d82f575ea2a1ef915ce183def2e9d6e1f7fcec2c9b3220be8c6845bd08",
+      "sha256": "140b39d82f575ea2a1ef915ce183def2e9d6e1f7fcec2c9b3220be8c6845bd08",
+      "compatibility": "Exact antecedent; candidate CORE/modes resolve precedence."
+    }
+  ]
+}

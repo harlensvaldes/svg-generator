@@ -1,0 +1,234 @@
+{
+  "recorded_at_utc": "2026-12-03T16:11:57.762072+00:00",
+  "brief": "brief.json",
+  "composition": "composition-record-attempt-02.json",
+  "payload": "payload-attempt-02.json",
+  "original": {
+    "file": "loro-doodle-basic-original.png",
+    "sha256": "c74abd8ed8831c15c228999d0077f3c130784680d0d8b081d8485d906bd82cf1",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "unmodified": true
+  },
+  "contract": "Ordinary boceto-regions, basic, sin-color. No MARK authority for this parrot.",
+  "tools": {
+    "vision": "Native full image and deterministic face/feet crops",
+    "pixels": "Pillow",
+    "raster_diagnostic": "RGB-selected pixels and one horizontal eye transect, not a real engine mask",
+    "engine_importable": false,
+    "SVG_and_render": "not executed"
+  },
+  "inspection": {
+    "global": "Native 1254x1254 image. Final-use size was not supplied; no claim at arbitrary reduced sizes.",
+    "regions": [
+      {
+        "file": "diagnostic-face-final.png",
+        "source_xyxy": [
+          180,
+          180,
+          595,
+          500
+        ],
+        "output_size": [
+          830,
+          640
+        ],
+        "resampling": "2x nearest-neighbor"
+      },
+      {
+        "file": "diagnostic-feet-final.png",
+        "source_xyxy": [
+          30,
+          760,
+          675,
+          1254
+        ],
+        "output_size": [
+          645,
+          494
+        ],
+        "resampling": "none"
+      }
+    ],
+    "return_to_global": "Crest, beak tip, wings, raised toes, supporting foot and tail tips remain inside canvas; dance silhouette remains readable."
+  },
+  "personality_and_acting": {
+    "result": "CONFORME",
+    "observations": "Proud lifted head, smiling closed hooked beak, asymmetric spread wings, lifted bent leg and flowing tail show a flamboyant eccentric swing dancer."
+  },
+  "checks": [
+    {
+      "requirement": "One eccentric dancing parrot, Doodle, basic",
+      "result": "CUMPLE visual",
+      "evidence": "Global: hooked beak, swept head feathers, wings and long tail; clear asymmetrical dance step"
+    },
+    {
+      "requirement": "Exactly two wings, two legs and one visible profile eye",
+      "result": "CUMPLE",
+      "evidence": "Global native image"
+    },
+    {
+      "requirement": "Basic monoline structural treatment and essential detail",
+      "result": "CUMPLE visually in corrected image; no distinct fine-detail hierarchy observed",
+      "evidence": {
+        "face_crop": "diagnostic-face-final.png",
+        "eye_transect": {
+          "y": 287,
+          "x_range": [
+            365,
+            590
+          ],
+          "ink_runs_x0_x1_width": [
+            [
+              374,
+              389,
+              15
+            ],
+            [
+              418,
+              431,
+              13
+            ],
+            [
+              443,
+              457,
+              14
+            ],
+            [
+              493,
+              507,
+              14
+            ],
+            [
+              523,
+              536,
+              13
+            ],
+            [
+              567,
+              583,
+              16
+            ]
+          ],
+          "note": "One illustrative transect; interpreted with crop, not a universal line-width threshold."
+        },
+        "note": "Eye rings now use a consistent nominal medium weight; the diagnostic 13-16px runs are evidence interpreted with the image, not universal pixel tolerances."
+      }
+    },
+    {
+      "requirement": "Separate white sclera, iris and pupil, all closed and no solid marks",
+      "result": "CUMPLE visual",
+      "evidence": "Three separate nested closed eye boundaries with clearly white centers and visible annuli"
+    },
+    {
+      "requirement": "Hollow nostril; closed upper/lower beak; white feet/toes/claws",
+      "result": "CUMPLE visual",
+      "evidence": "Face and feet crops. Natural beak/outer-eye line junction does not merge sclera with beak or erase a boundary; inner eye rings remain detached."
+    },
+    {
+      "requirement": "No inherited hippo MARK permission or added solid fills",
+      "result": "CUMPLE",
+      "evidence": "Resolver marks=false, marks=[], authorization=null; visual inspection finds no solid dots or filled surfaces"
+    },
+    {
+      "requirement": "Full subject 1:1, protected extremities",
+      "result": "CUMPLE",
+      "evidence": "1254x1254, no content cut by canvas edges"
+    },
+    {
+      "requirement": "Generous margins / 5% experimental objective",
+      "result": "Objective not met; all extremities retained, no observed clipping",
+      "evidence": {
+        "margins_px": {
+          "left": 31,
+          "top": 9,
+          "right": 21,
+          "bottom": 9
+        },
+        "margins_fraction": {
+          "left": 0.024720893141945772,
+          "top": 0.007177033492822967,
+          "right": 0.01674641148325359,
+          "bottom": 0.007177033492822967
+        }
+      }
+    },
+    {
+      "requirement": "Continuous legible strokes and closures where intended, no accidental dense masses",
+      "result": "CUMPLE visual at inspected scale",
+      "evidence": "Global plus face/feet crops; intentional feather/toe/mouth lines retain their open-stroke roles"
+    },
+    {
+      "requirement": "Empty white background, no props, symbols, music notes, shading or text",
+      "result": "CUMPLE visual",
+      "evidence": "Global native image"
+    },
+    {
+      "requirement": "Requested #FF00FF ink and #FFFFFF surfaces",
+      "result": "Exact RGB not obtained; palette preserved. Ink/background remain visibly identifiable; exact RGB was not an explicit Owner requirement",
+      "evidence": {
+        "exact_magenta_pixels": 0,
+        "dominant_ink_rgb": [
+          249,
+          2,
+          216
+        ],
+        "dominant_background_rgb": [
+          254,
+          254,
+          254
+        ]
+      }
+    },
+    {
+      "requirement": "Real engine mask, SVG rendering and extraction fidelity",
+      "result": "NO VERIFICADO",
+      "evidence": "svg_generator not importable in current interpreter; raster diagnostics are not engine evidence"
+    }
+  ],
+  "incidents": [
+    {
+      "id": "P01-WIDTH",
+      "source_attempt": 1,
+      "fact": "Original first attempt used finer pupil than external eye.",
+      "original_verdict": "NO CONFORME; see validation-attempt-01.json",
+      "resolution": "Targeted second-generation prompt restored a consistent monoline treatment; corrected-source evidence in diagnostic-face-final.png and metrics-final.json. Historical first verdict retained."
+    },
+    {
+      "id": "P02-MARGIN",
+      "location": "All canvas margins, especially top/bottom",
+      "fact": "Left31/top9/right21/bottom9 pixels, below the nonbinding 5% experimental objective. All protected extremities are visible.",
+      "certainty": "CONFIRMADO measurement and visual",
+      "origin": "ORIGINAL / generator",
+      "class": "MENOR compositional observation, nonbinding objective",
+      "observed_impact": "No crop or static readability loss observed",
+      "action": "No further generation justified for nonbinding margin deviation"
+    },
+    {
+      "id": "P02-RGB",
+      "location": "ink/background palette",
+      "fact": "Dominant diagnostic ink [249,2,216], background [254,254,254], exact requested magenta not obtained.",
+      "certainty": "CONFIRMADO pixels",
+      "origin": "ORIGINAL / generator",
+      "class": "Measured nonbinding color deviation; functional effect unverified",
+      "observed_impact": "Visual ink/background distinction preserved; native extraction not demonstrated",
+      "action": "Keep original palette, no normalization"
+    }
+  ],
+  "graphic_conformity": "CONFORME under operational visual boceto-regions contract, with measured nonexact RGB and nonbinding margin observations; exact RGB is not certified",
+  "static_functional_original": "APTO CON OBSERVACIONES at inspected raster scale",
+  "static_functional_extraction": "NO VERIFICADO",
+  "full_S": "NO VERIFICADO",
+  "coloring_C": "NO SOLICITADO / NO VERIFICADO",
+  "animation_A": "NO SOLICITADA / NO VERIFICADA",
+  "recommendation": "ACEPTAR CON OBSERVACIONES, limited to generated original raster; no extraction, coloring or animation certification",
+  "attempts": 2,
+  "ordinary_corrections": 1,
+  "campaign": false,
+  "palette_normalized": false,
+  "raster_retouched": false,
+  "package_edits": false,
+  "attribution": "Artistic decisions and ordinary no-MARK contract fixed before generation. First fine pupil and output margin/RGB deviations arose in generator output; original-source record retains the correct constraints."
+}

@@ -1,0 +1,42 @@
+{
+  "recorded_at_utc": "2026-12-03T16:02:14.904941+00:00",
+  "attempt": 1,
+  "native_tool": "image_gen.imagegen",
+  "source": "C:\\Users\\cvaldes\\.codex\\generated_images\\01a23c94-30a9-7632-b27f-edc0cd147908\\exec-a60a7f05-8678-4b93-bc67-c08a0c551a42.png",
+  "workspace_copy": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\candidates\\dibujante-bocetos-1.1.0-rc.1\\outputs\\hipopotamo-doodle-mark-20261203-155641\\hipopotamo-doodle-mark-original.png",
+  "source_sha256": "8bafb3e4788b1ff9ba534f6598fe45305301962aed0414e9dadb50782626bf2c",
+  "workspace_sha256": "8bafb3e4788b1ff9ba534f6598fe45305301962aed0414e9dadb50782626bf2c",
+  "byte_preservation": true,
+  "payload": "payload.json",
+  "composition": "composition-record.json",
+  "diagnostics": [
+    {
+      "file": "diagnostic-face.png",
+      "source_xyxy": [
+        50,
+        240,
+        470,
+        610
+      ],
+      "output_size": [
+        840,
+        740
+      ],
+      "resampling": "2x nearest-neighbor"
+    },
+    {
+      "file": "diagnostic-feet.png",
+      "source_xyxy": [
+        330,
+        790,
+        1160,
+        1190
+      ],
+      "output_size": [
+        830,
+        400
+      ],
+      "resampling": "none"
+    }
+  ]
+}

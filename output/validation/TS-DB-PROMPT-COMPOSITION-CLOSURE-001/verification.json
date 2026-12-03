@@ -1,0 +1,33 @@
+{
+  "historical_manifests": {
+    "IMPLEMENTATION": {
+      "files_checked": 25,
+      "mismatches": []
+    },
+    "PILOT": {
+      "files_checked": 44,
+      "mismatches": []
+    }
+  },
+  "sources_sha256": {
+    ".codex/agents/dibujante-bocetos.toml": "1702afeb211f7b34ca61f63dc81f15648e8b0d9f198a5fb1f201dae939e982f2",
+    ".agents/skills/trazostudio-magenta/SKILL.md": "19e6a24bf097b89d381a4a5122b3c2583d2b8e4def526cc667eec0facedd232a",
+    ".agents/skills/estilos-ilustracion/catalogo.json": "4a7ea436224e612eece24c2073f278827d29572efe9c8e759f79779cfe7d6dc2",
+    ".agents/skills/estilos-coloreado/catalogo.json": "8beada30729c6c8e8ef317cc5596d569969f8b106ade080ded2ce600c1020f61",
+    "docs/hito-3-catalogos-estilos.md": "140b39d82f575ea2a1ef915ce183def2e9d6e1f7fcec2c9b3220be8c6845bd08",
+    "output/experiments/doodle-direction-20261203/v2.1/candidate-consolidated.md": "dfd91eb6139807a8a972485b588adf0a44e1f7c7956ed08b76f0e63a0cdc4f56"
+  },
+  "design_lookup": {
+    "id": "TS-DB-COLORED-EVOLUTION-DESIGN-001",
+    "result": "NOT_LOCATED_IN_LOCAL_CHECKOUT",
+    "scope": "Filename and literal-content searches in local Markdown/JSON/text, including hidden and ignored; excluded dependencies, git internals and browser caches. Memory registry search returned no relevant match. No claim about other machines or conversations."
+  },
+  "images_generated": 0,
+  "historical_verdicts_changed": false,
+  "closure_checks": {
+    "protected_sources_unchanged": true,
+    "report_local_links_checked": 9,
+    "missing_links": [],
+    "report_sha256": "950ab0d92d2ddfdb4aec3c99a5bf95fcd1d9074f8c9e0a45ad90d5ad6b99a171"
+  }
+}

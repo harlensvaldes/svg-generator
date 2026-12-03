@@ -1,0 +1,20 @@
+{
+  "attempt": 1,
+  "original": "original-attempt-01.png",
+  "graphic_conformity": "NO CONFORME",
+  "static_functional_original": "APTO CON OBSERVACIONES at inspected raster scale",
+  "extraction": "NO VERIFICADO",
+  "recommendation": "CORREGIR",
+  "incident": {
+    "id": "P01-WIDTH",
+    "fact": "Nested eye contour weights decrease toward the center: pupil about 7px, iris about 10-11px, external eye about 11-12px on the recorded central horizontal transect; the face crop confirms a visually finer pupil.",
+    "binding_rule": "Basic uniform structural width",
+    "location": "diagnostic-face-attempt-01.png; metrics-attempt-01.json eye transect",
+    "certainty": "CONFIRMADO visual and local measurement",
+    "origin": "ORIGINAL / generator",
+    "class": "NORMATIVO",
+    "static_impact": "Hollow eye regions remain readable and separated; no significant functional extraction damage asserted.",
+    "action": "Strengthen equal-weight monoline instruction for every eye ring and nostril."
+  },
+  "other_findings": "One visible eye with three white regions, hollow nostril, all toes/claws white, two wings/two legs and complete parrot. No MARK inherited. Narrow top/left/bottom margins are nonbinding objective deviations, no clip. RGB nonexact preserved."
+}

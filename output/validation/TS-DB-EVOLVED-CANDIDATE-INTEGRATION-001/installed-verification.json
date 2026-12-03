@@ -1,0 +1,259 @@
+{
+  "ok": true,
+  "integration_tests": 17,
+  "installed_files": 36,
+  "modified": 2,
+  "unchanged_protected_files": 353,
+  "unexpected_changes": [],
+  "candidate_original_unchanged": true,
+  "other_agent_and_config_unchanged": true,
+  "resolved_cases": [
+    {
+      "styles": {
+        "mode": "boceto",
+        "variant": "basic",
+        "illustration": {
+          "id": "doodle",
+          "guidance": "Use accepted Doodle V2.1 artistic direction: personality and intention before geometry; selective exaggeration, expressive simplicity and readable acting. Invent a specific comic premise only when humor is requested; preserve explicit constraints. No technical MARK permission follows from this style.",
+          "variant_guidance": "Use a compact silhouette and only the lines needed to read the subject."
+        },
+        "coloring": {
+          "id": "sin-color",
+          "guidance": "Leave all interiors and the background white. Apply no fills, textures or shadows."
+        }
+      },
+      "format_request": "1:1",
+      "humor_requested": false,
+      "artistic_direction": "docs/dibujante-bocetos/doodle-v2.1.md",
+      "technical_contract": "boceto-regions",
+      "eye_representation": "regions",
+      "marks_enabled": false,
+      "marks": [],
+      "mark_authorization": null,
+      "operation": "original",
+      "required_obligations": [
+        "user",
+        "artistic-decisions",
+        "style",
+        "variant",
+        "format",
+        "ink",
+        "surfaces",
+        "eyes",
+        "line-integrity",
+        "background",
+        "restrictions"
+      ],
+      "generation_authorized": false,
+      "note": "Resolution is not permission to generate. The agent must preserve actual user authorization separately."
+    },
+    {
+      "styles": {
+        "mode": "boceto",
+        "variant": "basic",
+        "illustration": {
+          "id": "toon",
+          "guidance": "Use clean, expressive animated-feature shapes, a readable silhouette and controlled exaggeration.",
+          "variant_guidance": "Prioritize large shapes and a few strong expression marks."
+        },
+        "coloring": {
+          "id": "sin-color",
+          "guidance": "Leave all interiors and the background white. Apply no fills, textures or shadows."
+        }
+      },
+      "format_request": "1:1",
+      "humor_requested": false,
+      "artistic_direction": null,
+      "technical_contract": "boceto-regions",
+      "eye_representation": "regions",
+      "marks_enabled": false,
+      "marks": [],
+      "mark_authorization": null,
+      "operation": "original",
+      "required_obligations": [
+        "user",
+        "artistic-decisions",
+        "style",
+        "variant",
+        "format",
+        "ink",
+        "surfaces",
+        "eyes",
+        "line-integrity",
+        "background",
+        "restrictions"
+      ],
+      "generation_authorized": false,
+      "note": "Resolution is not permission to generate. The agent must preserve actual user authorization separately."
+    },
+    {
+      "styles": {
+        "mode": "boceto",
+        "variant": "basic",
+        "illustration": {
+          "id": "anime",
+          "guidance": "Use intentional angular accents, stylized proportions and expression cues suited to the subject.",
+          "variant_guidance": "Keep faces, hair and clothing readable with broad shapes and few interior lines."
+        },
+        "coloring": {
+          "id": "sin-color",
+          "guidance": "Leave all interiors and the background white. Apply no fills, textures or shadows."
+        }
+      },
+      "format_request": "1:1",
+      "humor_requested": false,
+      "artistic_direction": null,
+      "technical_contract": "boceto-regions",
+      "eye_representation": "regions",
+      "marks_enabled": false,
+      "marks": [],
+      "mark_authorization": null,
+      "operation": "original",
+      "required_obligations": [
+        "user",
+        "artistic-decisions",
+        "style",
+        "variant",
+        "format",
+        "ink",
+        "surfaces",
+        "eyes",
+        "line-integrity",
+        "background",
+        "restrictions"
+      ],
+      "generation_authorized": false,
+      "note": "Resolution is not permission to generate. The agent must preserve actual user authorization separately."
+    },
+    {
+      "styles": {
+        "mode": "boceto",
+        "variant": "basic",
+        "illustration": {
+          "id": "semi-realista",
+          "guidance": "Preserve believable proportions and articulation while simplifying texture into designed shapes.",
+          "variant_guidance": "Reduce anatomy to large readable masses and essential landmarks."
+        },
+        "coloring": {
+          "id": "sin-color",
+          "guidance": "Leave all interiors and the background white. Apply no fills, textures or shadows."
+        }
+      },
+      "format_request": "1:1",
+      "humor_requested": false,
+      "artistic_direction": null,
+      "technical_contract": "boceto-regions",
+      "eye_representation": "regions",
+      "marks_enabled": false,
+      "marks": [],
+      "mark_authorization": null,
+      "operation": "original",
+      "required_obligations": [
+        "user",
+        "artistic-decisions",
+        "style",
+        "variant",
+        "format",
+        "ink",
+        "surfaces",
+        "eyes",
+        "line-integrity",
+        "background",
+        "restrictions"
+      ],
+      "generation_authorized": false,
+      "note": "Resolution is not permission to generate. The agent must preserve actual user authorization separately."
+    },
+    {
+      "styles": {
+        "mode": "ilustracion-color",
+        "variant": "advanced",
+        "illustration": {
+          "id": "doodle",
+          "guidance": "Use accepted Doodle V2.1 artistic direction: personality and intention before geometry; selective exaggeration, expressive simplicity and readable acting. Invent a specific comic premise only when humor is requested; preserve explicit constraints. No technical MARK permission follows from this style.",
+          "variant_guidance": "Use subordinate expressive details and line hierarchy while keeping the spontaneous Doodle vocabulary."
+        },
+        "coloring": {
+          "id": "color-plano",
+          "guidance": "Use one opaque solid fill per intended region. Do not introduce gradients, shadows or texture."
+        }
+      },
+      "format_request": "16:9",
+      "humor_requested": false,
+      "artistic_direction": "docs/dibujante-bocetos/doodle-v2.1.md",
+      "technical_contract": "color-plano",
+      "eye_representation": "color-pupils",
+      "marks_enabled": false,
+      "marks": [],
+      "mark_authorization": null,
+      "operation": "original",
+      "required_obligations": [
+        "user",
+        "artistic-decisions",
+        "style",
+        "variant",
+        "format",
+        "ink",
+        "surfaces",
+        "eyes",
+        "line-integrity",
+        "background",
+        "restrictions",
+        "palette",
+        "chromatic-separation",
+        "coloring-treatment"
+      ],
+      "generation_authorized": false,
+      "note": "Resolution is not permission to generate. The agent must preserve actual user authorization separately."
+    },
+    {
+      "styles": {
+        "mode": "ilustracion-color",
+        "variant": "advanced",
+        "illustration": {
+          "id": "doodle",
+          "guidance": "Use accepted Doodle V2.1 artistic direction: personality and intention before geometry; selective exaggeration, expressive simplicity and readable acting. Invent a specific comic premise only when humor is requested; preserve explicit constraints. No technical MARK permission follows from this style.",
+          "variant_guidance": "Use subordinate expressive details and line hierarchy while keeping the spontaneous Doodle vocabulary."
+        },
+        "coloring": {
+          "id": "cel-shading",
+          "guidance": "Use a base tone, shadow and highlight in main color families where readable, with hard edges and a coherent light direction. Do not outline tonal transitions in magenta; no gradients or textures."
+        }
+      },
+      "format_request": "16:9",
+      "humor_requested": false,
+      "artistic_direction": "docs/dibujante-bocetos/doodle-v2.1.md",
+      "technical_contract": "cel-shading",
+      "eye_representation": "color-pupils",
+      "marks_enabled": false,
+      "marks": [],
+      "mark_authorization": null,
+      "operation": "original",
+      "required_obligations": [
+        "user",
+        "artistic-decisions",
+        "style",
+        "variant",
+        "format",
+        "ink",
+        "surfaces",
+        "eyes",
+        "line-integrity",
+        "background",
+        "restrictions",
+        "palette",
+        "chromatic-separation",
+        "coloring-treatment"
+      ],
+      "generation_authorized": false,
+      "note": "Resolution is not permission to generate. The agent must preserve actual user authorization separately."
+    }
+  ],
+  "rollback_preflight": {
+    "ok": true,
+    "mode": "preflight",
+    "files": 36
+  },
+  "images_generated": 0,
+  "native_invocation": "SEPARATE_REQUIRED_CHECK"
+}

@@ -1,0 +1,1 @@
+Campaign-only edits: framing expressed once; eye gaze retained in acting; redundant generic detail removed for V21-05; costume restriction retained for hippo. V21-03 technical clause forbids every fill and never suggests authorized marks. Source frozen briefs unchanged. Historical package untouched. No universal length target.

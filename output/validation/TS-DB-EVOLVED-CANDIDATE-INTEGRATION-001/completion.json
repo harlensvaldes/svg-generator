@@ -1,0 +1,21 @@
+{
+  "status": "INSTALLED_OPERATIONAL_CANDIDATE",
+  "version": "1.1.0-rc.1",
+  "stable_promotion": false,
+  "default_role": "dibujante-bocetos",
+  "native_root_invocation": "PASS",
+  "override_used": false,
+  "integration_tests": 17,
+  "installed_hashes_verified": 36,
+  "backup_hashes_verified": 68,
+  "unchanged_protected_files": 353,
+  "rollback": "VERIFIED_ON_COPY; production preflight PASS",
+  "images_generated": 0,
+  "other_agents_modified": false,
+  "candidate_original_preserved": true,
+  "remaining_limits": [
+    "per-commission artistic and technical validation",
+    "functional chromatic separation not demonstrated",
+    "no retroactive reload guarantee for existing chats"
+  ]
+}

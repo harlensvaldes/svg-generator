@@ -1,0 +1,33 @@
+{
+  "attempt": 1,
+  "original": "original-attempt-01.png",
+  "graphic_conformity": "NO CONFORME",
+  "static_functional_original": "APTO CON OBSERVACIONES for recognizing a piglet; independent eye surfaces incomplete",
+  "extraction": "NO VERIFICADA",
+  "full_S": "NO VERIFICADO",
+  "recommendation": "CORREGIR",
+  "incidents": [
+    {
+      "id": "A01-EYE",
+      "fact": "Each eye has an outer contour and only one internal hollow ring; the required independent iris and pupil contours are not both present. Some contours touch.",
+      "location": "diagnostic-face-attempt-01.png; original crop xyxy 440,130,920,450",
+      "certainty": "CONFIRMADO",
+      "origin": "ORIGINAL / generator",
+      "class": "NORMATIVO",
+      "binding": true,
+      "impact": "Required separate ocular regions are absent; pig recognition remains readable. No engine damage asserted.",
+      "action": "Explicitly request three separated closed nested contours per eye."
+    },
+    {
+      "id": "A01-ACT",
+      "fact": "The solemn expression and chest gesture are readable, but the body remains nearly upright and the bow is weak.",
+      "certainty": "CONFIRMADO visual judgment",
+      "origin": "ORIGINAL / generator",
+      "class": "MENOR artistic observation",
+      "action": "Emphasize the existing diagonal bow decision without changing the brief."
+    }
+  ],
+  "rgb": "Exact requested magenta not obtained; palette preserved. No binding exact-RGB user requirement and no observed failure of ink identification; engine separation unverified.",
+  "margins": "Top 20px and bottom 22px, below 5% experimental objective; all extremities retained, no crop observed.",
+  "inspection": "Global native image plus nearest-neighbor face crop 2x; final-use scale not supplied."
+}

@@ -1,0 +1,215 @@
+{
+  "recorded_at_utc": "2026-12-03T16:03:15.449144+00:00",
+  "brief": "brief.json",
+  "composition": "composition-record.json",
+  "payload": "payload.json",
+  "original": {
+    "file": "hipopotamo-doodle-mark-original.png",
+    "sha256": "8bafb3e4788b1ff9ba534f6598fe45305301962aed0414e9dadb50782626bf2c",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "unmodified": true
+  },
+  "contract": "boceto-mark-v21; basic; simplified dot-eyes; current commission-specific authorization only",
+  "MARK_authority": {
+    "Owner_scope": "dot eyes OR compact pupils, plus nostrils",
+    "selected": "two simplified dot eyes and two compact nostrils",
+    "other_features_authorized": false,
+    "wrapper_positive_resolution": "resolution.json",
+    "semantic_review": "Matches the chosen subset of Owner authorization. Generic freckles/similar examples in the experimental document were not imported."
+  },
+  "tools": {
+    "vision": "Native full image and deterministic face/feet crops",
+    "pixels": "Pillow",
+    "raster_diagnostic": "RGB-selected four-neighbor connected components, not a real engine mask",
+    "engine": "svg_generator not importable from the current interpreter",
+    "SVG_and_render": "not executed"
+  },
+  "inspection": {
+    "global": "Native 1254x1254 image; final-use scale not specified, no claim at arbitrary reduced sizes",
+    "regions": [
+      {
+        "file": "diagnostic-face.png",
+        "source_xyxy": [
+          50,
+          240,
+          470,
+          610
+        ],
+        "output_size": [
+          840,
+          740
+        ],
+        "resampling": "2x nearest-neighbor"
+      },
+      {
+        "file": "diagnostic-feet.png",
+        "source_xyxy": [
+          330,
+          790,
+          1160,
+          1190
+        ],
+        "output_size": [
+          830,
+          400
+        ],
+        "resampling": "none"
+      }
+    ],
+    "return_to_global": "Four complete limbs, ears, broad muzzle and tail retained; shush and tiptoe silhouette remain readable."
+  },
+  "personality_and_acting": {
+    "result": "CONFORME",
+    "observations": "Conspiratorial asymmetric eyebrows, shushing digit, crouched bulky torso, lifted rear foot and rearward forepaw communicate an eccentric overcareful spy. Humor is carried by acting, without external props or symbols."
+  },
+  "checks": [
+    {
+      "requirement": "One hippo, Doodle, humor, eccentric personality, basic variant",
+      "result": "CUMPLE visual",
+      "evidence": "Global: broad muzzle, round ears, barrel body and short thick legs; strong spy acting"
+    },
+    {
+      "requirement": "Exactly four limbs and complete framing 1:1",
+      "result": "CUMPLE",
+      "evidence": "1254x1254; no clipped ears, muzzle, finger, limbs or tail"
+    },
+    {
+      "requirement": "Basic: uniform readable structural width, essential detail",
+      "result": "CUMPLE visual at inspected scale",
+      "evidence": "Global line art and feet crop; tapered open stroke ends do not introduce a separate hierarchy"
+    },
+    {
+      "requirement": "Exactly two dot eyes and two solid nostrils; no additional compact filled features",
+      "result": "CUMPLE",
+      "evidence": {
+        "face_crop": "diagnostic-face.png",
+        "matched_predeclared_MARK_components": {
+          "eye_left": [
+            291,
+            356,
+            324,
+            389
+          ],
+          "eye_right": [
+            379,
+            356,
+            413,
+            389
+          ],
+          "nostril_left": [
+            108,
+            428,
+            151,
+            469
+          ],
+          "nostril_right": [
+            221,
+            428,
+            264,
+            469
+          ]
+        },
+        "note": "Components support visual verification, not anatomical classification by count. The other isolated facial components are two elongated eyebrow strokes, not new marks."
+      }
+    },
+    {
+      "requirement": "Compact marks detached from one another and surrounding contours",
+      "result": "CUMPLE at raster scale",
+      "evidence": "Face crop and separate diagnostic components; all four have visible white separation"
+    },
+    {
+      "requirement": "Every remaining enclosed interior white; no solid feet, nails, mouth or patches",
+      "result": "CUMPLE visual",
+      "evidence": "Global and diagnostic-feet.png; closed mouth line, white outlined fingers and toes"
+    },
+    {
+      "requirement": "Smooth readable lines, closures where regions are intended; no accidental dense masses",
+      "result": "CUMPLE visual for inspected original",
+      "evidence": "Global and critical crops; no demonstrated original blocking defect"
+    },
+    {
+      "requirement": "Empty white background; no outfit, props, symbols, shading, text or watermark",
+      "result": "CUMPLE visual",
+      "evidence": "Global original"
+    },
+    {
+      "requirement": "Generous margins / 5% experimental target",
+      "result": "Left and right below nonbinding target; no observed clipping or static loss",
+      "evidence": {
+        "margins_px": {
+          "left": 23,
+          "top": 182,
+          "right": 41,
+          "bottom": 85
+        },
+        "margins_fraction": {
+          "left": 0.018341307814992026,
+          "top": 0.14513556618819776,
+          "right": 0.03269537480063796,
+          "bottom": 0.06778309409888357
+        }
+      }
+    },
+    {
+      "requirement": "Requested #FF00FF ink and #FFFFFF surfaces",
+      "result": "Exact RGB not obtained; palette preserved. Ink/background remain visibly identifiable; exact RGB was not an explicit Owner requirement",
+      "evidence": {
+        "requested_magenta_pixels": 0,
+        "dominant_ink_rgb": [
+          251,
+          1,
+          217
+        ],
+        "dominant_background_rgb": [
+          254,
+          254,
+          254
+        ]
+      }
+    },
+    {
+      "requirement": "Real engine mask, SVG rendering and mark survival",
+      "result": "NO VERIFICADO",
+      "evidence": "No importable native engine in the current interpreter; diagnostic components are not extraction evidence"
+    }
+  ],
+  "incidents": [
+    {
+      "id": "H01-MARGIN",
+      "location": "left/right outer margins",
+      "fact": "23px left, 41px right, below 5% experimental margin objective. All content remains in frame.",
+      "certainty": "CONFIRMADO measurement and visual",
+      "origin": "ORIGINAL / generator",
+      "class": "MENOR compositional observation, nonbinding objective",
+      "observed_impact": "No crop or static readability loss observed",
+      "action": "No regeneration justified for this nonbinding deviation"
+    },
+    {
+      "id": "H01-RGB",
+      "location": "ink and background palette",
+      "fact": "Dominant diagnostic ink [251,1,217], background [254,254,254]; requested exact #FF00FF not obtained.",
+      "certainty": "CONFIRMADO pixels",
+      "origin": "ORIGINAL / generator",
+      "class": "Measured nonbinding color deviation; functional effect unverified",
+      "observed_impact": "Visual ink/background identification preserved. No engine separation or MARK survival claim.",
+      "action": "Preserve original; no palette normalization"
+    }
+  ],
+  "graphic_conformity": "CONFORME under operational visual MARK contract, with measured nonexact RGB and nonbinding margin observations; exact RGB is not certified",
+  "static_functional_original": "APTO CON OBSERVACIONES at inspected raster scale",
+  "static_functional_extraction": "NO VERIFICADO",
+  "full_S": "NO VERIFICADO",
+  "coloring_C": "NO SOLICITADO / NO VERIFICADO",
+  "animation_A": "NO SOLICITADA / NO VERIFICADA",
+  "recommendation": "ACEPTAR CON OBSERVACIONES, limited to generated original raster; no extraction, coloring or animation certification",
+  "attempts": 1,
+  "corrections": 0,
+  "campaign": false,
+  "palette_normalized": false,
+  "raster_retouched": false,
+  "package_edits": false,
+  "attribution": "Artistic decisions, authorization and permitted marks were fixed before generation. Nonexact RGB and narrow margins are output deviations; no compositor obligation loss identified."
+}

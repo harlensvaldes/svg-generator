@@ -1,0 +1,277 @@
+{
+  "resolution": {
+    "styles": {
+      "mode": "boceto",
+      "variant": "basic",
+      "illustration": {
+        "id": "doodle",
+        "guidance": "Use accepted Doodle V2.1 artistic direction: personality and intention before geometry; selective exaggeration, expressive simplicity and readable acting. Invent a specific comic premise only when humor is requested; preserve explicit constraints. No technical MARK permission follows from this style.",
+        "variant_guidance": "Use a compact silhouette and only the lines needed to read the subject."
+      },
+      "coloring": {
+        "id": "sin-color",
+        "guidance": "Leave all interiors and the background white. Apply no fills, textures or shadows."
+      }
+    },
+    "format_request": "1:1",
+    "humor_requested": false,
+    "artistic_direction": "docs/doodle-v2.1.md",
+    "technical_contract": "boceto-regions",
+    "eye_representation": "regions",
+    "marks_enabled": false,
+    "marks": [],
+    "mark_authorization": null,
+    "operation": "original",
+    "required_obligations": [
+      "user",
+      "artistic-decisions",
+      "style",
+      "variant",
+      "format",
+      "ink",
+      "surfaces",
+      "eyes",
+      "line-integrity",
+      "background",
+      "restrictions"
+    ],
+    "generation_authorized": false,
+    "note": "Resolution is not permission to generate. The agent must preserve actual user authorization separately."
+  },
+  "user_requirements": [
+    "Documentary original monochrome fixture; no generation"
+  ],
+  "artistic_decisions": {
+    "acting": "One reserved fox standing upright with paws down, serious forward gaze and closed level mouth. Doodle expressive simplicity, quiet stance, no forced joke.",
+    "variant": "Simple shapes and one uniform structural line width.",
+    "eyes": "Outline each represented sclera, iris and pupil as separate white regions. No solid eye dots or filled features.",
+    "surfaces": "Every enclosed interior is white; no fills, shading or texture."
+  },
+  "clauses": [
+    {
+      "id": "acting",
+      "text": "One reserved fox standing upright with paws down, serious forward gaze and closed level mouth. Doodle expressive simplicity, quiet stance, no forced joke.",
+      "source_ids": [
+        "user",
+        "artistic-decisions",
+        "style"
+      ]
+    },
+    {
+      "id": "variant",
+      "text": "Simple shapes and one uniform structural line width.",
+      "source_ids": [
+        "variant"
+      ]
+    },
+    {
+      "id": "eyes",
+      "text": "Outline each represented sclera, iris and pupil as separate white regions. No solid eye dots or filled features.",
+      "source_ids": [
+        "eyes",
+        "eye-surface-separation"
+      ]
+    },
+    {
+      "id": "surfaces",
+      "text": "Every enclosed interior is white; no fills, shading or texture.",
+      "source_ids": [
+        "surfaces"
+      ]
+    },
+    {
+      "id": "frame",
+      "text": "Centered full body, 1:1 canvas with generous margins protecting ears, paws or hands and feet.",
+      "source_ids": [
+        "user",
+        "format",
+        "protected-extremities"
+      ]
+    },
+    {
+      "id": "technical",
+      "text": "Opaque #FF00FF structural strokes on #FFFFFF empty background. Continuous lines, closed regional boundaries and clear separation; no accidental gaps, duplicate contours or merged patches. No scenery, props, floor line, cast shadow, symbols, text or watermark. Return only the illustration.",
+      "source_ids": [
+        "ink",
+        "line-integrity",
+        "background",
+        "restrictions",
+        "region-closures"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "id": "user",
+      "text": "One reserved fox standing upright with paws down, serious forward gaze and closed level mouth. Doodle expressive simplicity, quiet stance, no forced joke. / Centered full body, 1:1 canvas with generous margins protecting ears, paws or hands and feet.",
+      "source_locator": "illustrative integration fixture: resolved brief + docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "acting",
+        "frame"
+      ],
+      "disposition": "represented",
+      "reason": "Documentary integration example; no image requested"
+    },
+    {
+      "id": "artistic-decisions",
+      "text": "One reserved fox standing upright with paws down, serious forward gaze and closed level mouth. Doodle expressive simplicity, quiet stance, no forced joke.",
+      "source_locator": "illustrative integration fixture: resolved brief + docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "acting"
+      ],
+      "disposition": "represented",
+      "reason": "Documentary integration example; no image requested"
+    },
+    {
+      "id": "style",
+      "text": "One reserved fox standing upright with paws down, serious forward gaze and closed level mouth. Doodle expressive simplicity, quiet stance, no forced joke.",
+      "source_locator": "illustrative integration fixture: resolved brief + docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "acting"
+      ],
+      "disposition": "represented",
+      "reason": "Documentary integration example; no image requested"
+    },
+    {
+      "id": "variant",
+      "text": "Simple shapes and one uniform structural line width.",
+      "source_locator": "illustrative integration fixture: resolved brief + docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "variant"
+      ],
+      "disposition": "represented",
+      "reason": "Documentary integration example; no image requested"
+    },
+    {
+      "id": "format",
+      "text": "Centered full body, 1:1 canvas with generous margins protecting ears, paws or hands and feet.",
+      "source_locator": "illustrative integration fixture: resolved brief + docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "frame"
+      ],
+      "disposition": "represented",
+      "reason": "Documentary integration example; no image requested"
+    },
+    {
+      "id": "ink",
+      "text": "Opaque #FF00FF structural strokes on #FFFFFF empty background. Continuous lines, closed regional boundaries and clear separation; no accidental gaps, duplicate contours or merged patches. No scenery, props, floor line, cast shadow, symbols, text or watermark. Return only the illustration.",
+      "source_locator": "illustrative integration fixture: resolved brief + docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "technical"
+      ],
+      "disposition": "represented",
+      "reason": "Documentary integration example; no image requested"
+    },
+    {
+      "id": "surfaces",
+      "text": "Every enclosed interior is white; no fills, shading or texture.",
+      "source_locator": "illustrative integration fixture: resolved brief + docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "surfaces"
+      ],
+      "disposition": "represented",
+      "reason": "Documentary integration example; no image requested"
+    },
+    {
+      "id": "eyes",
+      "text": "Outline each represented sclera, iris and pupil as separate white regions. No solid eye dots or filled features.",
+      "source_locator": "illustrative integration fixture: resolved brief + docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "eyes"
+      ],
+      "disposition": "represented",
+      "reason": "Documentary integration example; no image requested"
+    },
+    {
+      "id": "line-integrity",
+      "text": "Opaque #FF00FF structural strokes on #FFFFFF empty background. Continuous lines, closed regional boundaries and clear separation; no accidental gaps, duplicate contours or merged patches. No scenery, props, floor line, cast shadow, symbols, text or watermark. Return only the illustration.",
+      "source_locator": "illustrative integration fixture: resolved brief + docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "technical"
+      ],
+      "disposition": "represented",
+      "reason": "Documentary integration example; no image requested"
+    },
+    {
+      "id": "background",
+      "text": "Opaque #FF00FF structural strokes on #FFFFFF empty background. Continuous lines, closed regional boundaries and clear separation; no accidental gaps, duplicate contours or merged patches. No scenery, props, floor line, cast shadow, symbols, text or watermark. Return only the illustration.",
+      "source_locator": "illustrative integration fixture: resolved brief + docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "technical"
+      ],
+      "disposition": "represented",
+      "reason": "Documentary integration example; no image requested"
+    },
+    {
+      "id": "restrictions",
+      "text": "Opaque #FF00FF structural strokes on #FFFFFF empty background. Continuous lines, closed regional boundaries and clear separation; no accidental gaps, duplicate contours or merged patches. No scenery, props, floor line, cast shadow, symbols, text or watermark. Return only the illustration.",
+      "source_locator": "illustrative integration fixture: resolved brief + docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "technical"
+      ],
+      "disposition": "represented",
+      "reason": "Documentary integration example; no image requested"
+    },
+    {
+      "id": "eye-surface-separation",
+      "text": "Keep pupil and sclera distinct",
+      "source_locator": "docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "eyes"
+      ],
+      "disposition": "represented",
+      "reason": "Atomic check"
+    },
+    {
+      "id": "region-closures",
+      "text": "Close required colorable region boundaries",
+      "source_locator": "docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "technical"
+      ],
+      "disposition": "represented",
+      "reason": "Atomic check"
+    },
+    {
+      "id": "protected-extremities",
+      "text": "No loss of required extremities",
+      "source_locator": "docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "frame"
+      ],
+      "disposition": "represented",
+      "reason": "Atomic check"
+    }
+  ],
+  "payload": {
+    "prompt": "One reserved fox standing upright with paws down, serious forward gaze and closed level mouth. Doodle expressive simplicity, quiet stance, no forced joke.\n\nSimple shapes and one uniform structural line width.\n\nOutline each represented sclera, iris and pupil as separate white regions. No solid eye dots or filled features.\n\nEvery enclosed interior is white; no fills, shading or texture.\n\nCentered full body, 1:1 canvas with generous margins protecting ears, paws or hands and feet.\n\nOpaque #FF00FF structural strokes on #FFFFFF empty background. Continuous lines, closed regional boundaries and clear separation; no accidental gaps, duplicate contours or merged patches. No scenery, props, floor line, cast shadow, symbols, text or watermark. Return only the illustration.",
+    "transparent_background": false
+  },
+  "semantic_review": {
+    "status": "reviewed",
+    "notes": "Fixture reviewed against resolved mode: no alternate ocular branches, no global MARK, monochrome white surfaces or separated color as selected. Not a behavioral or generative test."
+  },
+  "unverified_capabilities": [
+    "underlying image model",
+    "exact RGB",
+    "native dimensions",
+    "extraction and animation",
+    "generative equivalence"
+  ],
+  "conflicts": [],
+  "authorization_scope": "DOCUMENTARY_ONLY; images prohibited"
+}

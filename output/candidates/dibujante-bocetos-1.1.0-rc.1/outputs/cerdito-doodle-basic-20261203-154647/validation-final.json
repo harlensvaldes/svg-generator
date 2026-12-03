@@ -1,0 +1,140 @@
+{
+  "recorded_at_utc": "2026-12-03T15:55:27.270115+00:00",
+  "brief": "brief.json",
+  "composition": "composition-record-attempt-03.json",
+  "payload": "payload-attempt-03.json",
+  "structural_check": "check-attempt-03.json",
+  "original": {
+    "file": "cerdito-doodle-basic-original.png",
+    "sha256": "2e76e6a74bb33e3474a222b8d9391f28cb0930e60f5bb16cca18dc487860c437",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "unmodified": true
+  },
+  "tools": {
+    "vision": "native full image and deterministic face crop",
+    "pixel_access": "Pillow",
+    "crop": "xyxy [580,170,975,480], resized 2x nearest-neighbor to 790x620",
+    "engine_api": "importlib.util.find_spec(svg_generator)=None in current interpreter",
+    "real_engine_mask": "not available",
+    "SVG": "not executed",
+    "SVG_render": "not executed"
+  },
+  "scale": "Full native image 1254x1254 and face crop 2x. No final-use size was supplied; no claim about arbitrary downsizing.",
+  "personality_and_acting": {
+    "result": "Distinctive solemn and self-important piglet; belly, sideways lean, uneven knees and chest gesture readable. The attempted bow is gentle and its comic premise is less emphatic than planned.",
+    "source": "global native image"
+  },
+  "requirement_checks": [
+    {
+      "requirement": "One recognizable piglet, Doodle, humor and basic variant",
+      "result": "CUMPLE with artistic observation that the comic premise is subtle",
+      "evidence": "global image: round belly, snout, ears, tail, four limbs, asymmetry and solemn expression"
+    },
+    {
+      "requirement": "One uniform readable structural line width, essential detail",
+      "result": "CUMPLE visually at inspected scale; no numerical width certification",
+      "evidence": "global image"
+    },
+    {
+      "requirement": "Square 1:1, full body and protected extremities",
+      "result": "CUMPLE",
+      "evidence": "1254x1254; no clipped ears, snout, hooves or tail"
+    },
+    {
+      "requirement": "Generous margins; 5% experimental objective",
+      "result": "Objective not met vertically; no crop or observed static damage",
+      "evidence": {
+        "selection": "R>200 B>200 G<120; raster diagnostic only, not engine mask",
+        "xyxy": [
+          143,
+          25,
+          1090,
+          1228
+        ],
+        "margins_px": [
+          143,
+          25,
+          164,
+          26
+        ],
+        "margins_fraction": [
+          0.11403508771929824,
+          0.019936204146730464,
+          0.13078149920255183,
+          0.02073365231259968
+        ]
+      }
+    },
+    {
+      "requirement": "White interiors in pupil, iris, sclera and nostrils, no solid feature fills",
+      "result": "CUMPLE visually for hollow interiors; exact RGB differs",
+      "evidence": "global image and diagnostic-face-final.png"
+    },
+    {
+      "requirement": "White separation between eye contours",
+      "result": "INCUMPLE",
+      "evidence": "A03-EYE: upper iris outline touches outer eye boundary in both eyes"
+    },
+    {
+      "requirement": "Magenta-only-looking ink, white-looking empty background; no shading, symbols, props or text",
+      "result": "CUMPLE visually; exact requested RGB not obtained",
+      "evidence": "global image; metrics-final.json"
+    },
+    {
+      "requirement": "Exact RGB",
+      "result": "Requested but not guaranteed or binding Owner requirement; deviation preserved",
+      "evidence": {
+        "exact_magenta_pixels": 0,
+        "dominant_ink_rgb": [
+          252,
+          1,
+          222
+        ],
+        "dominant_background_rgb": [
+          254,
+          254,
+          254
+        ]
+      }
+    },
+    {
+      "requirement": "Real mask and SVG fidelity",
+      "result": "NO VERIFICADO",
+      "evidence": "No importable svg_generator API in this interpreter; no substitute mask was represented as real engine evidence"
+    }
+  ],
+  "incidents": [
+    {
+      "id": "A03-EYE",
+      "location": "Upper edge of both eyes; diagnostic-face-final.png, original xyxy 580,170,975,480",
+      "rule": "Clear white separation between outer eye, iris and pupil outlines",
+      "binding": true,
+      "fact": "Iris/pupil separation is corrected. Upper iris contour still touches or shares ink with the outer eye contour in both eyes. White interiors remain visible.",
+      "certainty": "CONFIRMADO visual",
+      "origin": "ORIGINAL / generator: prompt explicitly prohibited touching; no composer omission identified",
+      "class": "NORMATIVO",
+      "static_impact": "Required contour separation not met. Subject and hollow ocular interiors remain readable at inspected scale; no significant functional extraction damage asserted.",
+      "color_risk": "Future region-boundary handling needs a real engine/region-map check; not tested.",
+      "animation_risk": "Unverified; no animation execution",
+      "action": "No more generation: initial attempt plus two ordinary corrections exhausted. Preserve and disclose the generated original; do not certify technical conformity."
+    }
+  ],
+  "graphic_conformity": "NO CONFORME",
+  "static_functional_original": "APTO CON OBSERVACIONES at the inspected raster scale",
+  "static_functional_extraction": "NO VERIFICADO",
+  "full_S": "NO VERIFICADO",
+  "coloring_C": "NO SOLICITADO / NO VERIFICADO",
+  "animation_A": "NO SOLICITADA / NO VERIFICADA",
+  "recommendation": {
+    "technical_acceptance": "RECHAZAR candidate as fully conforming to boceto-regions because of A03-EYE",
+    "delivery": "Deliver the last generated original with the disclosed observation under the parent instruction to close after the final correction. This is not a waiver, Quality PASS or Owner acceptance.",
+    "further_attempts": 0
+  },
+  "attempts": 3,
+  "campaign": false,
+  "palette_normalized": false,
+  "raster_retouched": false
+}

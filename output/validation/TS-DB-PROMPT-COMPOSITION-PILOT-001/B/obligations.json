@@ -1,0 +1,264 @@
+{
+  "id": "B",
+  "case_name": "penguin-advanced",
+  "status": "DOCUMENTARY_READY",
+  "recorded_at_utc": "2026-12-03T14:56:20.598639+00:00",
+  "generation_status": "NOT_STARTED",
+  "artistic_decisions": {
+    "personality": "An irritable, fastidious penguin who expects his body to obey him.",
+    "intention": "Scratch an unreachable itch between his shoulder blades with a frustratingly short flipper.",
+    "comic_premise": "His furious determination is defeated by his own small flipper and round body.",
+    "pose": "Rear three-quarter view with the head turned back toward the viewer. Both broad webbed feet remain planted apart; knees slightly flexed, rump pushed sideways. One short flipper reaches upward and inward over the shoulder but its tip visibly falls short of the middle of the back; the other presses against his side for leverage. Twist the torso enough to make this failed reach readable without dislocating the flipper.",
+    "expression": "A tight sideways beak grimace, one eye narrowed in concentration and the other wider with exasperation; unequal knitted brows. Gaze directed toward the reaching flipper.",
+    "subject": "One recognizable plump penguin with a short beak, two short flippers, two webbed feet and a small tail.",
+    "feature_representation": "Both represented eyes have distinct closed outer contours enclosing white sclera and separate compact solid pupils; no iris rings. The closed beak has no filled cavity. All feather fields remain outlined white surfaces, including the back.",
+    "style": "Doodle with spontaneous curves, selective exaggeration and comic body acting.",
+    "composition": "Full body rear three-quarter view on square 1:1, centered with generous margins protecting beak, flippers, feet and tail.",
+    "variant": "advanced",
+    "graphic_plan": "Thick outer contours, medium flipper/feather-field boundaries and thin opaque toe divisions and a few shoulder/belly folds supporting the twist. No feather texture or decorative density."
+  },
+  "decision_origin": "dibujante-bocetos autonomous pre-generation decisions; no personality, premise, pose or expression supplied by parent",
+  "authorization_scope": "TS-DB-PROMPT-COMPOSITION-PILOT-001; one generation, no correction; V2.1 marks authorized only for this campaign",
+  "contract_roles": {
+    "MARK": [
+      "two compact pupil dots"
+    ],
+    "REGION": [
+      "sclera",
+      "body surfaces",
+      "feather fields and feet"
+    ],
+    "STROKE": [
+      "silhouette",
+      "regional boundaries",
+      "expression lines"
+    ]
+  },
+  "clauses": [
+    {
+      "id": "subject",
+      "text": "Create one clean vector-like humorous advanced Doodle illustration. One recognizable plump penguin with a short beak, two short flippers, two webbed feet and a small tail. Doodle with spontaneous curves, selective exaggeration and comic body acting.",
+      "source_ids": [
+        "user",
+        "subject",
+        "style"
+      ]
+    },
+    {
+      "id": "intent",
+      "text": "An irritable, fastidious penguin who expects his body to obey him. Scratch an unreachable itch between his shoulder blades with a frustratingly short flipper.",
+      "source_ids": [
+        "personality",
+        "intention",
+        "comic_premise"
+      ]
+    },
+    {
+      "id": "acting",
+      "text": "Rear three-quarter view with the head turned back toward the viewer. Both broad webbed feet remain planted apart; knees slightly flexed, rump pushed sideways. One short flipper reaches upward and inward over the shoulder but its tip visibly falls short of the middle of the back; the other presses against his side for leverage. Twist the torso enough to make this failed reach readable without dislocating the flipper. A tight sideways beak grimace, one eye narrowed in concentration and the other wider with exasperation; unequal knitted brows. Gaze directed toward the reaching flipper.",
+      "source_ids": [
+        "pose",
+        "expression",
+        "comic_premise"
+      ]
+    },
+    {
+      "id": "eyes",
+      "text": "Both represented eyes have distinct closed outer contours enclosing white sclera and separate compact solid pupils; no iris rings. The closed beak has no filled cavity. All feather fields remain outlined white surfaces, including the back.",
+      "source_ids": [
+        "feature_representation"
+      ]
+    },
+    {
+      "id": "variant",
+      "text": "Thick outer contours, medium flipper/feather-field boundaries and thin opaque toe divisions and a few shoulder/belly folds supporting the twist. No feather texture or decorative density.",
+      "source_ids": [
+        "variant",
+        "graphic_plan"
+      ]
+    },
+    {
+      "id": "frame",
+      "text": "Full body rear three-quarter view on square 1:1, centered with generous margins protecting beak, flippers, feet and tail.",
+      "source_ids": [
+        "composition"
+      ]
+    },
+    {
+      "id": "technical",
+      "text": "Use opaque pure magenta #FF00FF for every line and the two pupil dots; pure white #FFFFFF for background and all enclosed surfaces. Close regional boundaries, keeping clean white separation between details. Smooth continuous strokes; intentional expression lines may remain open. No other solid features, extended fills, black, gray, shading, hatching, gradients, textures, accidental gaps, duplicate contours or merged patches. Empty background: no props, scenery, ground lines, shadows, text, watermarks, motion marks or decorative symbols. Return only the illustration.",
+      "source_ids": [
+        "technical"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "id": "user",
+      "source_locator": "user campaign mandate",
+      "text": "Un ping?ino Doodle humor?stico, variante avanzada.",
+      "condition": true,
+      "clause_ids": [
+        "subject"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved before generation; visual clause preserves this decision."
+    },
+    {
+      "id": "personality",
+      "source_locator": "artistic_decisions/personality",
+      "text": "An irritable, fastidious penguin who expects his body to obey him.",
+      "condition": true,
+      "clause_ids": [
+        "intent"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved before generation; visual clause preserves this decision."
+    },
+    {
+      "id": "intention",
+      "source_locator": "artistic_decisions/intention",
+      "text": "Scratch an unreachable itch between his shoulder blades with a frustratingly short flipper.",
+      "condition": true,
+      "clause_ids": [
+        "intent"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved before generation; visual clause preserves this decision."
+    },
+    {
+      "id": "comic_premise",
+      "source_locator": "artistic_decisions/comic_premise",
+      "text": "His furious determination is defeated by his own small flipper and round body.",
+      "condition": true,
+      "clause_ids": [
+        "intent",
+        "acting"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved before generation; visual clause preserves this decision."
+    },
+    {
+      "id": "pose",
+      "source_locator": "artistic_decisions/pose",
+      "text": "Rear three-quarter view with the head turned back toward the viewer. Both broad webbed feet remain planted apart; knees slightly flexed, rump pushed sideways. One short flipper reaches upward and inward over the shoulder but its tip visibly falls short of the middle of the back; the other presses against his side for leverage. Twist the torso enough to make this failed reach readable without dislocating the flipper.",
+      "condition": true,
+      "clause_ids": [
+        "acting"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved before generation; visual clause preserves this decision."
+    },
+    {
+      "id": "expression",
+      "source_locator": "artistic_decisions/expression",
+      "text": "A tight sideways beak grimace, one eye narrowed in concentration and the other wider with exasperation; unequal knitted brows. Gaze directed toward the reaching flipper.",
+      "condition": true,
+      "clause_ids": [
+        "acting"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved before generation; visual clause preserves this decision."
+    },
+    {
+      "id": "subject",
+      "source_locator": "artistic_decisions/subject",
+      "text": "One recognizable plump penguin with a short beak, two short flippers, two webbed feet and a small tail.",
+      "condition": true,
+      "clause_ids": [
+        "subject"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved before generation; visual clause preserves this decision."
+    },
+    {
+      "id": "feature_representation",
+      "source_locator": "artistic_decisions/feature_representation",
+      "text": "Both represented eyes have distinct closed outer contours enclosing white sclera and separate compact solid pupils; no iris rings. The closed beak has no filled cavity. All feather fields remain outlined white surfaces, including the back.",
+      "condition": true,
+      "clause_ids": [
+        "eyes"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved before generation; visual clause preserves this decision."
+    },
+    {
+      "id": "style",
+      "source_locator": "artistic_decisions/style",
+      "text": "Doodle with spontaneous curves, selective exaggeration and comic body acting.",
+      "condition": true,
+      "clause_ids": [
+        "subject"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved before generation; visual clause preserves this decision."
+    },
+    {
+      "id": "composition",
+      "source_locator": "artistic_decisions/composition",
+      "text": "Full body rear three-quarter view on square 1:1, centered with generous margins protecting beak, flippers, feet and tail.",
+      "condition": true,
+      "clause_ids": [
+        "frame"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved before generation; visual clause preserves this decision."
+    },
+    {
+      "id": "variant",
+      "source_locator": "artistic_decisions/variant",
+      "text": "advanced",
+      "condition": true,
+      "clause_ids": [
+        "variant"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved before generation; visual clause preserves this decision."
+    },
+    {
+      "id": "graphic_plan",
+      "source_locator": "artistic_decisions/graphic_plan",
+      "text": "Thick outer contours, medium flipper/feather-field boundaries and thin opaque toe divisions and a few shoulder/belly folds supporting the twist. No feather texture or decorative density.",
+      "condition": true,
+      "clause_ids": [
+        "variant"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved before generation; visual clause preserves this decision."
+    },
+    {
+      "id": "technical",
+      "source_locator": "user campaign mandate",
+      "text": "V2.1 campaign only: magenta, white regions, separate pupil marks, no extended fill, empty background and closures.",
+      "condition": true,
+      "clause_ids": [
+        "technical"
+      ],
+      "disposition": "represented",
+      "reason": "Resolved before generation; visual clause preserves this decision."
+    }
+  ],
+  "prompt": "Create one clean vector-like humorous advanced Doodle illustration. One recognizable plump penguin with a short beak, two short flippers, two webbed feet and a small tail. Doodle with spontaneous curves, selective exaggeration and comic body acting.\n\nAn irritable, fastidious penguin who expects his body to obey him. Scratch an unreachable itch between his shoulder blades with a frustratingly short flipper.\n\nRear three-quarter view with the head turned back toward the viewer. Both broad webbed feet remain planted apart; knees slightly flexed, rump pushed sideways. One short flipper reaches upward and inward over the shoulder but its tip visibly falls short of the middle of the back; the other presses against his side for leverage. Twist the torso enough to make this failed reach readable without dislocating the flipper. A tight sideways beak grimace, one eye narrowed in concentration and the other wider with exasperation; unequal knitted brows. Gaze directed toward the reaching flipper.\n\nBoth represented eyes have distinct closed outer contours enclosing white sclera and separate compact solid pupils; no iris rings. The closed beak has no filled cavity. All feather fields remain outlined white surfaces, including the back.\n\nThick outer contours, medium flipper/feather-field boundaries and thin opaque toe divisions and a few shoulder/belly folds supporting the twist. No feather texture or decorative density.\n\nFull body rear three-quarter view on square 1:1, centered with generous margins protecting beak, flippers, feet and tail.\n\nUse opaque pure magenta #FF00FF for every line and the two pupil dots; pure white #FFFFFF for background and all enclosed surfaces. Close regional boundaries, keeping clean white separation between details. Smooth continuous strokes; intentional expression lines may remain open. No other solid features, extended fills, black, gray, shading, hatching, gradients, textures, accidental gaps, duplicate contours or merged patches. Empty background: no props, scenery, ground lines, shadows, text, watermarks, motion marks or decorative symbols. Return only the illustration.",
+  "payload": {
+    "prompt": "Create one clean vector-like humorous advanced Doodle illustration. One recognizable plump penguin with a short beak, two short flippers, two webbed feet and a small tail. Doodle with spontaneous curves, selective exaggeration and comic body acting.\n\nAn irritable, fastidious penguin who expects his body to obey him. Scratch an unreachable itch between his shoulder blades with a frustratingly short flipper.\n\nRear three-quarter view with the head turned back toward the viewer. Both broad webbed feet remain planted apart; knees slightly flexed, rump pushed sideways. One short flipper reaches upward and inward over the shoulder but its tip visibly falls short of the middle of the back; the other presses against his side for leverage. Twist the torso enough to make this failed reach readable without dislocating the flipper. A tight sideways beak grimace, one eye narrowed in concentration and the other wider with exasperation; unequal knitted brows. Gaze directed toward the reaching flipper.\n\nBoth represented eyes have distinct closed outer contours enclosing white sclera and separate compact solid pupils; no iris rings. The closed beak has no filled cavity. All feather fields remain outlined white surfaces, including the back.\n\nThick outer contours, medium flipper/feather-field boundaries and thin opaque toe divisions and a few shoulder/belly folds supporting the twist. No feather texture or decorative density.\n\nFull body rear three-quarter view on square 1:1, centered with generous margins protecting beak, flippers, feet and tail.\n\nUse opaque pure magenta #FF00FF for every line and the two pupil dots; pure white #FFFFFF for background and all enclosed surfaces. Close regional boundaries, keeping clean white separation between details. Smooth continuous strokes; intentional expression lines may remain open. No other solid features, extended fills, black, gray, shading, hatching, gradients, textures, accidental gaps, duplicate contours or merged patches. Empty background: no props, scenery, ground lines, shadows, text, watermarks, motion marks or decorative symbols. Return only the illustration.",
+    "transparent_background": false
+  },
+  "omitted_restrictions": [
+    {
+      "branch": "dot eyes, regional pupils, other variant",
+      "reason": "Inapplicable: selected anatomical eyes with compact pupils and one variant."
+    },
+    {
+      "branch": "audit/traceability/classification",
+      "reason": "Agent-only obligations retained in this record, never in generator prompt."
+    }
+  ],
+  "unverified_capabilities": [
+    "Underlying model",
+    "exact RGB fidelity",
+    "native aspect-ratio control",
+    "extraction, coloring and animation"
+  ],
+  "conflicts": [],
+  "dedup_review": "Subject states anatomy once; acting describes its use. Ocular clause alone defines eye representation. Technical block permits exactly two pupil dots without repeating eye anatomy. Variant width rules occur once."
+}

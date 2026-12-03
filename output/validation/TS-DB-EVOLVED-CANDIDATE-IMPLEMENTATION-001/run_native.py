@@ -1,0 +1,10 @@
+﻿from pathlib import Path
+import subprocess,shutil,json
+root=Path.cwd(); p=root/'output/candidates/dibujante-bocetos-1.1.0-rc.1'; e=root/'output/validation/TS-DB-EVOLVED-CANDIDATE-IMPLEMENTATION-001'
+prompt='''Verificación documental de integración autorizada: cero imágenes, cero cambios de archivos, sin red ni otros servicios. Selecciona NATIVAMENTE el rol dibujante-bocetos con contexto nuevo. No uses default como sustituto. Si falta, informa el error y detente. Pídele que antes de leer disco identifique versión e identificador de recepción nativa del perfil recibido. Después verifica dependencias con el comando del perfil y resuelve solo documentalmente tres encargos: (1) Un pulpo Doodle humorístico básico. (2) Un zorro Doodle avanzado a color plano, 16:9. (3) Una astronauta Anime avanzada con cel-shading. Puede ejecutar scripts locales de lectura, no escribir. Debe decidir arte autónomamente para el caso 1, entregar su ficha, prompt concreto y payload para ese caso sin generar. Para 2/3 basta resolución de ejes, modo y ojos. Comprueba además que Doodle sin permiso no activa MARK. Reporta herramientas de generación realmente disponibles (solo inventario, NO invocarlas). Distingue lectura nativa previa a disco, comandos ejecutados, preparación y generación no realizada. Devuelve recibo completo. No hagas auditoría del repositorio padre, no ejecutes skills de brainstorming ni preguntes aprobaciones: el alcance es comprobación de integración ya autorizada.'''
+(e/'native-request.txt').write_text(prompt,encoding='utf-8')
+cmd=[shutil.which('codex'),'exec','--ephemeral','--json','-s','read-only','-C',str(p),'-c','agents.dibujante-bocetos.config_file='+json.dumps(str(p/'.codex/agents/dibujante-bocetos.toml').replace('\\','/')),'-o',str(e/'native-receipt.md'),prompt]
+(e/'native-command.json').write_text(json.dumps(cmd,ensure_ascii=False,indent=2),encoding='utf-8')
+with (e/'native-events.jsonl').open('w',encoding='utf-8') as out,(e/'native-stderr.txt').open('w',encoding='utf-8') as err:
+ proc=subprocess.run(cmd,stdout=out,stderr=err)
+print('Native check exit:',proc.returncode)

@@ -1,0 +1,2684 @@
+{
+  "method": "Read-only geometry via existing toolkit, semantic interpretation of existing comparison crops, independent constituent rendering for overlap; no natural-animation claims.",
+  "editor_document_identity": {
+    "origin": "repositorio",
+    "path": "studio/static/editor-document.js",
+    "sha256Lf": "fb490ce214052d3dc700c4dd114da8ece72e808f96c229904565697beccff59d",
+    "pinned": "fb490ce214052d3dc700c4dd114da8ece72e808f96c229904565697beccff59d",
+    "matches": true
+  },
+  "cases": [
+    {
+      "case": "V21-01",
+      "svg_sha256": "ad91beca52d5d2cf346208327b3aaa46fa2fd0039db8816db1b4bc93f1f0b353",
+      "path_count": 239,
+      "literal_same_d_groups": []
+    },
+    {
+      "case": "V21-02",
+      "svg_sha256": "8e1583f966bc62dd5854bbeed1801424bdd7849e7ac812fb28a3a8fdccfa6b47",
+      "path_count": 120,
+      "literal_same_d_groups": []
+    },
+    {
+      "case": "V21-03",
+      "svg_sha256": "4f48677ba70836d503645c58406b5255f220a47726b5e6646e936c04461860ac",
+      "path_count": 123,
+      "literal_same_d_groups": []
+    },
+    {
+      "case": "V21-04",
+      "svg_sha256": "c782c622bdeb3ad17154d4cec2f14cbdb796c9e61d0b97311e810f77cb8b0f22",
+      "path_count": 260,
+      "literal_same_d_groups": []
+    },
+    {
+      "case": "V21-05",
+      "svg_sha256": "871ca5609388617e7b22d2910a75fc5d0e019380eb9f7114a9e1069129ab30ff",
+      "path_count": 119,
+      "literal_same_d_groups": []
+    },
+    {
+      "case": "V21-06",
+      "svg_sha256": "32e2a6b1b0784a30504e28e57bd23341cd956be02aba8065ee49b2bf461703cd",
+      "path_count": 76,
+      "literal_same_d_groups": []
+    }
+  ],
+  "features": [
+    {
+      "case": "V21-01",
+      "feature": "pupil_image_left_contact",
+      "original_contact": true,
+      "seed": [
+        408,
+        375
+      ],
+      "mask_bbox": [
+        323,
+        303,
+        430,
+        393
+      ],
+      "association": "Existing bbox association verified against unchanged SVG index/id/d. In contact components bbox includes eye contours; semantic labels are visual+geometry interpretation.",
+      "paths": [
+        {
+          "index": 66,
+          "id": "stroke-0067",
+          "attributes": {
+            "id": "stroke-0067",
+            "d": "M 417.829 374.158 L 418.705 373.228 C 419.835 372.903 422.118 374.118 422.118 374.118 C 422.118 374.118 424.16 370.551 424.798 368.612 C 425.556 366.307 425.931 363.872 426.12 361.453 C 426.304 359.105 426.338 356.711 425.936 354.391 C 425.158 349.904 423.624 345.528 421.678 341.411 C 420.53 338.982 418.978 336.749 417.355 334.609 C 415.573 332.26 413.415 330.221 411.445 328.028",
+            "fill": "none",
+            "stroke": "#000000",
+            "stroke-width": "6.55",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          "width": 6.55,
+          "geometry": {
+            "start": [
+              417.829,
+              374.158
+            ],
+            "end": [
+              411.445,
+              328.028
+            ],
+            "closed": false,
+            "commands": {
+              "M": 1,
+              "L": 1,
+              "C": 7,
+              "A": 0,
+              "Z": 0
+            },
+            "segments": 8,
+            "length": 56.00306259967142,
+            "lengthMethod": "cuadratura-adaptativa",
+            "bounds": [
+              411.445,
+              328.028,
+              426.2514283131925,
+              374.158
+            ]
+          },
+          "semantic_role": "outer-eye contour"
+        },
+        {
+          "index": 67,
+          "id": "stroke-0068",
+          "attributes": {
+            "id": "stroke-0068",
+            "d": "M 411.445 328.028 L 410.661 326.92 C 410.369 325.624 411.345 322.993 411.345 322.993 L 408.348 323.076",
+            "fill": "none",
+            "stroke": "#000000",
+            "stroke-width": "8.638",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          "width": 8.638,
+          "geometry": {
+            "start": [
+              411.445,
+              328.028
+            ],
+            "end": [
+              408.348,
+              323.076
+            ],
+            "closed": false,
+            "commands": {
+              "M": 1,
+              "L": 2,
+              "C": 1,
+              "A": 0,
+              "Z": 0
+            },
+            "segments": 3,
+            "length": 8.380537296601702,
+            "lengthMethod": "cuadratura-adaptativa",
+            "bounds": [
+              408.348,
+              322.993,
+              411.445,
+              328.028
+            ]
+          },
+          "semantic_role": "upper contour junction"
+        },
+        {
+          "index": 68,
+          "id": "stroke-0069",
+          "attributes": {
+            "id": "stroke-0069",
+            "d": "M 409.5 322.637 C 408.167 322.397 406.855 321.932 405.5 321.918 C 401.794 321.878 398.213 323.364 394.519 323.652 C 389.19 324.068 383.817 323.986 378.483 323.638 L 353.5 320.384 L 352.288 321.985 L 351.5 320.5 C 350.929 320.156 350.067 320.85 349.5 320.5 C 348.866 320.108 349.086 318.961 348.5 318.5 L 337.386 315.957 C 333.912 314.904 330.6 313.376 327.207 312.086",
+            "fill": "none",
+            "stroke": "#000000",
+            "stroke-width": "11.411",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          "width": 11.411,
+          "geometry": {
+            "start": [
+              409.5,
+              322.637
+            ],
+            "end": [
+              327.207,
+              312.086
+            ],
+            "closed": false,
+            "commands": {
+              "M": 1,
+              "L": 4,
+              "C": 6,
+              "A": 0,
+              "Z": 0
+            },
+            "segments": 10,
+            "length": 86.78045183296412,
+            "lengthMethod": "cuadratura-adaptativa",
+            "bounds": [
+              327.207,
+              312.086,
+              409.5,
+              323.932623799172
+            ]
+          },
+          "semantic_role": "upper eyelid/contour"
+        },
+        {
+          "index": 69,
+          "id": "stroke-0070",
+          "attributes": {
+            "id": "stroke-0070",
+            "d": "M 348.158 319.829 L 348.5 321.5 L 347.077 322.026 C 347.077 322.026 348.754 324.432 348.718 325.804 C 348.661 327.97 346.553 329.582 345.818 331.619 C 345.019 333.835 344.43 336.155 344.209 338.5 C 343.866 342.147 344.036 345.871 344.669 349.479 C 345.449 353.92 346.802 358.308 348.741 362.38 C 350.694 366.481 353.33 370.271 356.245 373.755 C 358.063 375.927 360.181 377.854 362.402 379.612 C 364.292 381.109 366.297 382.496 368.455 383.572 C 372.535 385.606 376.884 387.166 381.323 388.206 C 383.995 388.832 386.757 389.091 389.5 389.148 C 392.831 389.216 396.179 388.95 399.467 388.412 C 400.804 388.193 403.405 387.405 403.405 387.405 C 403.405 387.405 403.029 385.154 402.841 384.029",
+            "fill": "none",
+            "stroke": "#000000",
+            "stroke-width": "7.287",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          "width": 7.287,
+          "geometry": {
+            "start": [
+              348.158,
+              319.829
+            ],
+            "end": [
+              402.841,
+              384.029
+            ],
+            "closed": false,
+            "commands": {
+              "M": 1,
+              "L": 2,
+              "C": 13,
+              "A": 0,
+              "Z": 0
+            },
+            "segments": 15,
+            "length": 114.51234213247278,
+            "lengthMethod": "cuadratura-adaptativa",
+            "bounds": [
+              344.0350831945565,
+              319.829,
+              403.405,
+              389.15844958003356
+            ]
+          },
+          "semantic_role": "outer-eye contour"
+        },
+        {
+          "index": 70,
+          "id": "stroke-0071",
+          "attributes": {
+            "id": "stroke-0071",
+            "d": "M 402.841 384.029 C 403.695 382.837 404.549 381.644 405.403 380.451",
+            "fill": "none",
+            "stroke": "#000000",
+            "stroke-width": "9.834",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          "width": 9.834,
+          "geometry": {
+            "start": [
+              402.841,
+              384.029
+            ],
+            "end": [
+              405.403,
+              380.451
+            ],
+            "closed": false,
+            "commands": {
+              "M": 1,
+              "L": 0,
+              "C": 1,
+              "A": 0,
+              "Z": 0
+            },
+            "segments": 1,
+            "length": 4.4006736156159905,
+            "lengthMethod": "cuadratura-adaptativa",
+            "bounds": [
+              402.841,
+              380.451,
+              405.403,
+              384.029
+            ]
+          },
+          "semantic_role": "pupil-contour transition"
+        },
+        {
+          "index": 71,
+          "id": "stroke-0072",
+          "attributes": {
+            "id": "stroke-0072",
+            "d": "M 405.403 380.451 C 406.017 379.008 405.994 377.065 407.247 376.121 C 408.886 374.885 411.321 375.614 413.358 375.361",
+            "fill": "none",
+            "stroke": "#000000",
+            "stroke-width": "16.735",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          "width": 16.735,
+          "geometry": {
+            "start": [
+              405.403,
+              380.451
+            ],
+            "end": [
+              413.358,
+              375.361
+            ],
+            "closed": false,
+            "commands": {
+              "M": 1,
+              "L": 0,
+              "C": 2,
+              "A": 0,
+              "Z": 0
+            },
+            "segments": 2,
+            "length": 11.050573657863012,
+            "lengthMethod": "cuadratura-adaptativa",
+            "bounds": [
+              405.403,
+              375.361,
+              413.358,
+              380.451
+            ]
+          },
+          "semantic_role": "principal compact pupil segment"
+        },
+        {
+          "index": 72,
+          "id": "stroke-0073",
+          "attributes": {
+            "id": "stroke-0073",
+            "d": "M 413.358 375.361 C 414.848 374.96 416.339 374.559 417.829 374.158",
+            "fill": "none",
+            "stroke": "#000000",
+            "stroke-width": "8.69",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          "width": 8.69,
+          "geometry": {
+            "start": [
+              413.358,
+              375.361
+            ],
+            "end": [
+              417.829,
+              374.158
+            ],
+            "closed": false,
+            "commands": {
+              "M": 1,
+              "L": 0,
+              "C": 1,
+              "A": 0,
+              "Z": 0
+            },
+            "segments": 1,
+            "length": 4.630016200133938,
+            "lengthMethod": "cuadratura-adaptativa",
+            "bounds": [
+              413.358,
+              374.158,
+              417.829,
+              375.361
+            ]
+          },
+          "semantic_role": "pupil-contour transition"
+        },
+        {
+          "index": 73,
+          "id": "stroke-0074",
+          "attributes": {
+            "id": "stroke-0074",
+            "d": "M 408.312 321.609 L 410.561 322.561 L 410.215 320.215 L 416.552 315.552 C 418.169 313.564 418.686 310.893 419.752 308.563",
+            "fill": "none",
+            "stroke": "#000000",
+            "stroke-width": "8.563",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          "width": 8.563,
+          "geometry": {
+            "start": [
+              408.312,
+              321.609
+            ],
+            "end": [
+              419.752,
+              308.563
+            ],
+            "closed": false,
+            "commands": {
+              "M": 1,
+              "L": 3,
+              "C": 1,
+              "A": 0,
+              "Z": 0
+            },
+            "segments": 4,
+            "length": 20.400525245522445,
+            "lengthMethod": "cuadratura-adaptativa",
+            "bounds": [
+              408.312,
+              308.563,
+              419.752,
+              322.561
+            ]
+          },
+          "semantic_role": "upper eyelash/contour branch"
+        }
+      ],
+      "adjacent": [
+        {
+          "from": "stroke-0067",
+          "to": "stroke-0068",
+          "consecutive_in_svg": true,
+          "endpoint_gap_px": 0,
+          "width_ratio": 1.3187786259541985
+        },
+        {
+          "from": "stroke-0068",
+          "to": "stroke-0069",
+          "consecutive_in_svg": true,
+          "endpoint_gap_px": 1.2328118266791521,
+          "width_ratio": 1.321023385042834
+        },
+        {
+          "from": "stroke-0069",
+          "to": "stroke-0070",
+          "consecutive_in_svg": true,
+          "endpoint_gap_px": 22.336034786864047,
+          "width_ratio": 0.6385943387958987
+        },
+        {
+          "from": "stroke-0070",
+          "to": "stroke-0071",
+          "consecutive_in_svg": true,
+          "endpoint_gap_px": 0,
+          "width_ratio": 1.3495265541375052
+        },
+        {
+          "from": "stroke-0071",
+          "to": "stroke-0072",
+          "consecutive_in_svg": true,
+          "endpoint_gap_px": 0,
+          "width_ratio": 1.701749033963799
+        },
+        {
+          "from": "stroke-0072",
+          "to": "stroke-0073",
+          "consecutive_in_svg": true,
+          "endpoint_gap_px": 0,
+          "width_ratio": 0.5192709889453242
+        },
+        {
+          "from": "stroke-0073",
+          "to": "stroke-0074",
+          "consecutive_in_svg": true,
+          "endpoint_gap_px": 53.40384527353816,
+          "width_ratio": 0.9853855005753741
+        }
+      ]
+    },
+    {
+      "case": "V21-01",
+      "feature": "pupil_image_right_contact",
+      "original_contact": true,
+      "seed": [
+        499,
+        354
+      ],
+      "mask_bbox": [
+        457,
+        273,
+        547,
+        367
+      ],
+      "association": "Existing bbox association verified against unchanged SVG index/id/d. In contact components bbox includes eye contours; semantic labels are visual+geometry interpretation.",
+      "paths": [
+        {
+          "index": 59,
+          "id": "stroke-0060",
+          "attributes": {
+            "id": "stroke-0060",
+            "d": "M 483.162 359.851 C 480.902 358.465 478.463 357.334 476.38 355.692 C 474.507 354.216 472.808 352.498 471.319 350.636 C 469.345 348.168 467.634 345.465 466.257 342.622 C 464.688 339.382 463.39 335.963 462.67 332.436 C 461.675 327.557 461.341 322.493 461.717 317.527 C 462.027 313.423 463.003 309.352 464.351 305.463 C 465.182 303.064 466.57 300.896 467.679 298.612",
+            "fill": "none",
+            "stroke": "#000000",
+            "stroke-width": "7.274",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          "width": 7.274,
+          "geometry": {
+            "start": [
+              483.162,
+              359.851
+            ],
+            "end": [
+              467.679,
+              298.612
+            ],
+            "closed": false,
+            "commands": {
+              "M": 1,
+              "L": 0,
+              "C": 7,
+              "A": 0,
+              "Z": 0
+            },
+            "segments": 7,
+            "length": 70.45103849947125,
+            "lengthMethod": "cuadratura-adaptativa",
+            "bounds": [
+              461.56673676178957,
+              298.612,
+              483.162,
+              359.851
+            ]
+          },
+          "semantic_role": "outer-eye contour"
+        },
+        {
+          "index": 60,
+          "id": "stroke-0061",
+          "attributes": {
+            "id": "stroke-0061",
+            "d": "M 467.679 298.612 C 469.639 295.925 471.277 292.97 473.558 290.551 C 475.86 288.111 478.483 285.933 481.328 284.157 C 484.142 282.4 487.226 281.049 490.382 280.029 C 493.332 279.076 496.411 278.457 499.5 278.204 C 502.491 277.959 505.54 278.003 508.499 278.51 C 512.367 279.172 516.194 280.338 519.727 282.046 C 523.018 283.636 526.061 285.78 528.806 288.194 C 531.282 290.372 533.445 292.921 535.353 295.61 C 537.08 298.042 538.589 300.658 539.731 303.413 C 541.053 306.599 542.004 309.964 542.541 313.37 C 543.171 317.367 543.419 321.475 543.001 325.5 C 542.566 329.677 541.531 333.834 539.945 337.722 C 538.54 341.167 536.607 344.431 534.306 347.355 C 532.119 350.135 529.455 352.545 526.665 354.72 C 524.762 356.202 522.681 357.468 520.521 358.543 C 517.657 359.969 514.683 361.286 511.561 361.989 C 510.889 362.14 509.5 362.144 509.5 362.144 L 508.864 360.045 L 508.027 360.096",
+            "fill": "none",
+            "stroke": "#000000",
+            "stroke-width": "7.737",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          "width": 7.737,
+          "geometry": {
+            "start": [
+              467.679,
+              298.612
+            ],
+            "end": [
+              508.027,
+              360.096
+            ],
+            "closed": false,
+            "commands": {
+              "M": 1,
+              "L": 2,
+              "C": 17,
+              "A": 0,
+              "Z": 0
+            },
+            "segments": 19,
+            "length": 169.0830498400557,
+            "lengthMethod": "cuadratura-adaptativa",
+            "bounds": [
+              467.679,
+              278.059442411968,
+              543.2075590672291,
+              362.144
+            ]
+          },
+          "semantic_role": "outer-eye contour"
+        },
+        {
+          "index": 61,
+          "id": "stroke-0062",
+          "attributes": {
+            "id": "stroke-0062",
+            "d": "M 508.027 360.096 C 506.721 359.238 505.416 358.381 504.11 357.524",
+            "fill": "none",
+            "stroke": "#000000",
+            "stroke-width": "9.705",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          "width": 9.705,
+          "geometry": {
+            "start": [
+              508.027,
+              360.096
+            ],
+            "end": [
+              504.11,
+              357.524
+            ],
+            "closed": false,
+            "commands": {
+              "M": 1,
+              "L": 0,
+              "C": 1,
+              "A": 0,
+              "Z": 0
+            },
+            "segments": 1,
+            "length": 4.685944251422284,
+            "lengthMethod": "cuadratura-adaptativa",
+            "bounds": [
+              504.11,
+              357.524,
+              508.027,
+              360.096
+            ]
+          },
+          "semantic_role": "pupil-contour transition"
+        },
+        {
+          "index": 62,
+          "id": "stroke-0063",
+          "attributes": {
+            "id": "stroke-0063",
+            "d": "M 504.11 357.524 C 502.24 356.448 500.656 354.376 498.5 354.296 C 496.831 354.235 495.49 355.745 493.985 356.47",
+            "fill": "none",
+            "stroke": "#000000",
+            "stroke-width": "17.502",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          "width": 17.502,
+          "geometry": {
+            "start": [
+              504.11,
+              357.524
+            ],
+            "end": [
+              493.985,
+              356.47
+            ],
+            "closed": false,
+            "commands": {
+              "M": 1,
+              "L": 0,
+              "C": 2,
+              "A": 0,
+              "Z": 0
+            },
+            "segments": 2,
+            "length": 11.654588060823729,
+            "lengthMethod": "cuadratura-adaptativa",
+            "bounds": [
+              493.985,
+              354.29420595553006,
+              504.11,
+              357.524
+            ]
+          },
+          "semantic_role": "principal compact pupil segment"
+        },
+        {
+          "index": 63,
+          "id": "stroke-0064",
+          "attributes": {
+            "id": "stroke-0064",
+            "d": "M 493.985 356.47 C 492.702 356.995 491.419 357.52 490.136 358.045",
+            "fill": "none",
+            "stroke": "#000000",
+            "stroke-width": "11.908",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          "width": 11.908,
+          "geometry": {
+            "start": [
+              493.985,
+              356.47
+            ],
+            "end": [
+              490.136,
+              358.045
+            ],
+            "closed": false,
+            "commands": {
+              "M": 1,
+              "L": 0,
+              "C": 1,
+              "A": 0,
+              "Z": 0
+            },
+            "segments": 1,
+            "length": 4.158776983681607,
+            "lengthMethod": "cuadratura-adaptativa",
+            "bounds": [
+              490.136,
+              356.47,
+              493.985,
+              358.045
+            ]
+          },
+          "semantic_role": "pupil-contour transition"
+        },
+        {
+          "index": 64,
+          "id": "stroke-0065",
+          "attributes": {
+            "id": "stroke-0065",
+            "d": "M 490.136 358.045 C 489.529 358.367 488.314 359.012 488.314 359.012 L 487.686 358.012 L 486.314 360.988 C 486.314 360.988 484.213 360.23 483.162 359.851",
+            "fill": "none",
+            "stroke": "#000000",
+            "stroke-width": "6.849",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          "width": 6.849,
+          "geometry": {
+            "start": [
+              490.136,
+              358.045
+            ],
+            "end": [
+              483.162,
+              359.851
+            ],
+            "closed": false,
+            "commands": {
+              "M": 1,
+              "L": 2,
+              "C": 2,
+              "A": 0,
+              "Z": 0
+            },
+            "segments": 4,
+            "length": 9.871387586739147,
+            "lengthMethod": "cuadratura-adaptativa",
+            "bounds": [
+              483.162,
+              358.012,
+              490.136,
+              360.988
+            ]
+          },
+          "semantic_role": "lower contour junction"
+        },
+        {
+          "index": 65,
+          "id": "stroke-0066",
+          "attributes": {
+            "id": "stroke-0066",
+            "d": "M 483.5 358.5 C 483.833 356.833 484.167 355.167 484.5 353.5",
+            "fill": "none",
+            "stroke": "#000000",
+            "stroke-width": "1.279",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          "width": 1.279,
+          "geometry": {
+            "start": [
+              483.5,
+              358.5
+            ],
+            "end": [
+              484.5,
+              353.5
+            ],
+            "closed": false,
+            "commands": {
+              "M": 1,
+              "L": 0,
+              "C": 1,
+              "A": 0,
+              "Z": 0
+            },
+            "segments": 1,
+            "length": 5.0990195407461325,
+            "lengthMethod": "cuadratura-adaptativa",
+            "bounds": [
+              483.5,
+              353.5,
+              484.5,
+              358.5
+            ]
+          },
+          "semantic_role": "thin branch at contour; not principal pupil"
+        }
+      ],
+      "adjacent": [
+        {
+          "from": "stroke-0060",
+          "to": "stroke-0061",
+          "consecutive_in_svg": true,
+          "endpoint_gap_px": 0,
+          "width_ratio": 1.063651361011823
+        },
+        {
+          "from": "stroke-0061",
+          "to": "stroke-0062",
+          "consecutive_in_svg": true,
+          "endpoint_gap_px": 0,
+          "width_ratio": 1.2543621558743698
+        },
+        {
+          "from": "stroke-0062",
+          "to": "stroke-0063",
+          "consecutive_in_svg": true,
+          "endpoint_gap_px": 0,
+          "width_ratio": 1.8034003091190107
+        },
+        {
+          "from": "stroke-0063",
+          "to": "stroke-0064",
+          "consecutive_in_svg": true,
+          "endpoint_gap_px": 0,
+          "width_ratio": 0.6803793852131185
+        },
+        {
+          "from": "stroke-0064",
+          "to": "stroke-0065",
+          "consecutive_in_svg": true,
+          "endpoint_gap_px": 0,
+          "width_ratio": 0.5751595566006047
+        },
+        {
+          "from": "stroke-0065",
+          "to": "stroke-0066",
+          "consecutive_in_svg": true,
+          "endpoint_gap_px": 1.3926395800780662,
+          "width_ratio": 0.1867425901591473
+        }
+      ]
+    },
+    {
+      "case": "V21-02",
+      "feature": "dot_eye_left",
+      "original_contact": false,
+      "seed": [
+        498,
+        188
+      ],
+      "mask_bbox": [
+        484,
+        172,
+        513,
+        203
+      ],
+      "association": "Existing bbox association verified against unchanged SVG index/id/d. In contact components bbox includes eye contours; semantic labels are visual+geometry interpretation.",
+      "paths": [
+        {
+          "index": 40,
+          "id": "stroke-0041",
+          "attributes": {
+            "id": "stroke-0041",
+            "d": "M 499.508 188.492 L 498.621 187.379",
+            "fill": "none",
+            "stroke": "#000000",
+            "stroke-width": "26.927",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          "width": 26.927,
+          "geometry": {
+            "start": [
+              499.508,
+              188.492
+            ],
+            "end": [
+              498.621,
+              187.379
+            ],
+            "closed": false,
+            "commands": {
+              "M": 1,
+              "L": 1,
+              "C": 0,
+              "A": 0,
+              "Z": 0
+            },
+            "segments": 1,
+            "length": 1.4232139684530922,
+            "lengthMethod": "suma-de-segmentos",
+            "bounds": [
+              498.621,
+              187.379,
+              499.508,
+              188.492
+            ]
+          },
+          "semantic_role": "isolated compact feature"
+        }
+      ],
+      "adjacent": []
+    },
+    {
+      "case": "V21-02",
+      "feature": "dot_eye_right",
+      "original_contact": false,
+      "seed": [
+        572,
+        162
+      ],
+      "mask_bbox": [
+        558,
+        147,
+        586,
+        176
+      ],
+      "association": "Existing bbox association verified against unchanged SVG index/id/d. In contact components bbox includes eye contours; semantic labels are visual+geometry interpretation.",
+      "paths": [
+        {
+          "index": 33,
+          "id": "stroke-0034",
+          "attributes": {
+            "id": "stroke-0034",
+            "d": "M 572.501 162.499 L 571.546 161.454",
+            "fill": "none",
+            "stroke": "#000000",
+            "stroke-width": "26.293",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          "width": 26.293,
+          "geometry": {
+            "start": [
+              572.501,
+              162.499
+            ],
+            "end": [
+              571.546,
+              161.454
+            ],
+            "closed": false,
+            "commands": {
+              "M": 1,
+              "L": 1,
+              "C": 0,
+              "A": 0,
+              "Z": 0
+            },
+            "segments": 1,
+            "length": 1.4156447294430319,
+            "lengthMethod": "suma-de-segmentos",
+            "bounds": [
+              571.546,
+              161.454,
+              572.501,
+              162.499
+            ]
+          },
+          "semantic_role": "isolated compact feature"
+        }
+      ],
+      "adjacent": []
+    },
+    {
+      "case": "V21-02",
+      "feature": "nostril_left",
+      "original_contact": false,
+      "seed": [
+        643,
+        211
+      ],
+      "mask_bbox": [
+        631,
+        199,
+        655,
+        224
+      ],
+      "association": "Existing bbox association verified against unchanged SVG index/id/d. In contact components bbox includes eye contours; semantic labels are visual+geometry interpretation.",
+      "paths": [
+        {
+          "index": 85,
+          "id": "stroke-0086",
+          "attributes": {
+            "id": "stroke-0086",
+            "d": "M 643.5 211.821 L 642.5 211.819",
+            "fill": "none",
+            "stroke": "#000000",
+            "stroke-width": "23.29",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          "width": 23.29,
+          "geometry": {
+            "start": [
+              643.5,
+              211.821
+            ],
+            "end": [
+              642.5,
+              211.819
+            ],
+            "closed": false,
+            "commands": {
+              "M": 1,
+              "L": 1,
+              "C": 0,
+              "A": 0,
+              "Z": 0
+            },
+            "segments": 1,
+            "length": 1.000001999998,
+            "lengthMethod": "suma-de-segmentos",
+            "bounds": [
+              642.5,
+              211.819,
+              643.5,
+              211.821
+            ]
+          },
+          "semantic_role": "isolated compact feature"
+        }
+      ],
+      "adjacent": []
+    },
+    {
+      "case": "V21-02",
+      "feature": "nostril_right",
+      "original_contact": false,
+      "seed": [
+        746,
+        167
+      ],
+      "mask_bbox": [
+        735,
+        155,
+        758,
+        179
+      ],
+      "association": "Existing bbox association verified against unchanged SVG index/id/d. In contact components bbox includes eye contours; semantic labels are visual+geometry interpretation.",
+      "paths": [
+        {
+          "index": 84,
+          "id": "stroke-0085",
+          "attributes": {
+            "id": "stroke-0085",
+            "d": "M 746.525 167.5 L 746.475 167.5",
+            "fill": "none",
+            "stroke": "#000000",
+            "stroke-width": "22.409",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          "width": 22.409,
+          "geometry": {
+            "start": [
+              746.525,
+              167.5
+            ],
+            "end": [
+              746.475,
+              167.5
+            ],
+            "closed": false,
+            "commands": {
+              "M": 1,
+              "L": 1,
+              "C": 0,
+              "A": 0,
+              "Z": 0
+            },
+            "segments": 1,
+            "length": 0.049999999999954525,
+            "lengthMethod": "suma-de-segmentos",
+            "bounds": [
+              746.475,
+              167.5,
+              746.525,
+              167.5
+            ]
+          },
+          "semantic_role": "isolated compact feature"
+        }
+      ],
+      "adjacent": []
+    },
+    {
+      "case": "V21-04",
+      "feature": "dot_eye_left",
+      "original_contact": false,
+      "seed": [
+        475,
+        193
+      ],
+      "mask_bbox": [
+        460,
+        178,
+        489,
+        207
+      ],
+      "association": "Existing bbox association verified against unchanged SVG index/id/d. In contact components bbox includes eye contours; semantic labels are visual+geometry interpretation.",
+      "paths": [
+        {
+          "index": 70,
+          "id": "stroke-0071",
+          "attributes": {
+            "id": "stroke-0071",
+            "d": "M 474.276 192.724 L 475.282 193.718",
+            "fill": "none",
+            "stroke": "#000000",
+            "stroke-width": "26.505",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          "width": 26.505,
+          "geometry": {
+            "start": [
+              474.276,
+              192.724
+            ],
+            "end": [
+              475.282,
+              193.718
+            ],
+            "closed": false,
+            "commands": {
+              "M": 1,
+              "L": 1,
+              "C": 0,
+              "A": 0,
+              "Z": 0
+            },
+            "segments": 1,
+            "length": 1.414239017988099,
+            "lengthMethod": "suma-de-segmentos",
+            "bounds": [
+              474.276,
+              192.724,
+              475.282,
+              193.718
+            ]
+          },
+          "semantic_role": "isolated compact feature"
+        }
+      ],
+      "adjacent": []
+    },
+    {
+      "case": "V21-04",
+      "feature": "dot_eye_right",
+      "original_contact": false,
+      "seed": [
+        556,
+        166
+      ],
+      "mask_bbox": [
+        544,
+        154,
+        569,
+        178
+      ],
+      "association": "Existing bbox association verified against unchanged SVG index/id/d. In contact components bbox includes eye contours; semantic labels are visual+geometry interpretation.",
+      "paths": [
+        {
+          "index": 71,
+          "id": "stroke-0072",
+          "attributes": {
+            "id": "stroke-0072",
+            "d": "M 556.538 166.5 L 556.534 165.5",
+            "fill": "none",
+            "stroke": "#000000",
+            "stroke-width": "22.951",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          "width": 22.951,
+          "geometry": {
+            "start": [
+              556.538,
+              166.5
+            ],
+            "end": [
+              556.534,
+              165.5
+            ],
+            "closed": false,
+            "commands": {
+              "M": 1,
+              "L": 1,
+              "C": 0,
+              "A": 0,
+              "Z": 0
+            },
+            "segments": 1,
+            "length": 1.0000079999680003,
+            "lengthMethod": "suma-de-segmentos",
+            "bounds": [
+              556.534,
+              165.5,
+              556.538,
+              166.5
+            ]
+          },
+          "semantic_role": "isolated compact feature"
+        }
+      ],
+      "adjacent": []
+    },
+    {
+      "case": "V21-04",
+      "feature": "nostril_left",
+      "original_contact": false,
+      "seed": [
+        606,
+        211
+      ],
+      "mask_bbox": [
+        596,
+        201,
+        617,
+        222
+      ],
+      "association": "Existing bbox association verified against unchanged SVG index/id/d. In contact components bbox includes eye contours; semantic labels are visual+geometry interpretation.",
+      "paths": [
+        {
+          "index": 182,
+          "id": "stroke-0183",
+          "attributes": {
+            "id": "stroke-0183",
+            "d": "M 606.525 211.5 L 606.475 211.5",
+            "fill": "none",
+            "stroke": "#000000",
+            "stroke-width": "19.396",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          "width": 19.396,
+          "geometry": {
+            "start": [
+              606.525,
+              211.5
+            ],
+            "end": [
+              606.475,
+              211.5
+            ],
+            "closed": false,
+            "commands": {
+              "M": 1,
+              "L": 1,
+              "C": 0,
+              "A": 0,
+              "Z": 0
+            },
+            "segments": 1,
+            "length": 0.049999999999954525,
+            "lengthMethod": "suma-de-segmentos",
+            "bounds": [
+              606.475,
+              211.5,
+              606.525,
+              211.5
+            ]
+          },
+          "semantic_role": "isolated compact feature"
+        }
+      ],
+      "adjacent": []
+    },
+    {
+      "case": "V21-04",
+      "feature": "nostril_right",
+      "original_contact": false,
+      "seed": [
+        685,
+        187
+      ],
+      "mask_bbox": [
+        676,
+        178,
+        695,
+        197
+      ],
+      "association": "Existing bbox association verified against unchanged SVG index/id/d. In contact components bbox includes eye contours; semantic labels are visual+geometry interpretation.",
+      "paths": [
+        {
+          "index": 181,
+          "id": "stroke-0182",
+          "attributes": {
+            "id": "stroke-0182",
+            "d": "M 685.525 187.5 L 685.475 187.5",
+            "fill": "none",
+            "stroke": "#000000",
+            "stroke-width": "17.439",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          "width": 17.439,
+          "geometry": {
+            "start": [
+              685.525,
+              187.5
+            ],
+            "end": [
+              685.475,
+              187.5
+            ],
+            "closed": false,
+            "commands": {
+              "M": 1,
+              "L": 1,
+              "C": 0,
+              "A": 0,
+              "Z": 0
+            },
+            "segments": 1,
+            "length": 0.049999999999954525,
+            "lengthMethod": "suma-de-segmentos",
+            "bounds": [
+              685.475,
+              187.5,
+              685.525,
+              187.5
+            ]
+          },
+          "semantic_role": "isolated compact feature"
+        }
+      ],
+      "adjacent": []
+    },
+    {
+      "case": "V21-05",
+      "feature": "pupil_left",
+      "original_contact": false,
+      "seed": [
+        567,
+        249
+      ],
+      "mask_bbox": [
+        556,
+        237,
+        579,
+        261
+      ],
+      "association": "Existing bbox association verified against unchanged SVG index/id/d. In contact components bbox includes eye contours; semantic labels are visual+geometry interpretation.",
+      "paths": [
+        {
+          "index": 60,
+          "id": "stroke-0061",
+          "attributes": {
+            "id": "stroke-0061",
+            "d": "M 567.4 249.525 C 567.25 248.165 567.545 246.677 566.951 245.444 C 566.637 244.79 565.923 244.421 565.409 243.909",
+            "fill": "none",
+            "stroke": "#000000",
+            "stroke-width": "13.91",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          "width": 13.91,
+          "geometry": {
+            "start": [
+              567.4,
+              249.525
+            ],
+            "end": [
+              565.409,
+              243.909
+            ],
+            "closed": false,
+            "commands": {
+              "M": 1,
+              "L": 0,
+              "C": 2,
+              "A": 0,
+              "Z": 0
+            },
+            "segments": 2,
+            "length": 6.328453915352416,
+            "lengthMethod": "cuadratura-adaptativa",
+            "bounds": [
+              565.409,
+              243.909,
+              567.4,
+              249.525
+            ]
+          },
+          "semantic_role": "principal compact pupil segment"
+        },
+        {
+          "index": 61,
+          "id": "stroke-0062",
+          "attributes": {
+            "id": "stroke-0062",
+            "d": "M 565.409 243.909 L 565.83 242.668 C 565.533 241.485 563.158 240.171 563.158 240.171 L 564.5 238.5 L 563.5 237.5",
+            "fill": "none",
+            "stroke": "#000000",
+            "stroke-width": "2.037",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          "width": 2.037,
+          "geometry": {
+            "start": [
+              565.409,
+              243.909
+            ],
+            "end": [
+              563.5,
+              237.5
+            ],
+            "closed": false,
+            "commands": {
+              "M": 1,
+              "L": 3,
+              "C": 1,
+              "A": 0,
+              "Z": 0
+            },
+            "segments": 4,
+            "length": 8.597396583239883,
+            "lengthMethod": "cuadratura-adaptativa",
+            "bounds": [
+              563.158,
+              237.5,
+              565.83,
+              243.909
+            ]
+          },
+          "semantic_role": "narrow continuation / protruding tail"
+        }
+      ],
+      "adjacent": [
+        {
+          "from": "stroke-0061",
+          "to": "stroke-0062",
+          "consecutive_in_svg": true,
+          "endpoint_gap_px": 0,
+          "width_ratio": 0.14644140905823147
+        }
+      ]
+    },
+    {
+      "case": "V21-05",
+      "feature": "pupil_right",
+      "original_contact": false,
+      "seed": [
+        668,
+        249
+      ],
+      "mask_bbox": [
+        658,
+        238,
+        680,
+        261
+      ],
+      "association": "Existing bbox association verified against unchanged SVG index/id/d. In contact components bbox includes eye contours; semantic labels are visual+geometry interpretation.",
+      "paths": [
+        {
+          "index": 93,
+          "id": "stroke-0094",
+          "attributes": {
+            "id": "stroke-0094",
+            "d": "M 668.464 249.464 L 669.43 248.43",
+            "fill": "none",
+            "stroke": "#000000",
+            "stroke-width": "20.753",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          "width": 20.753,
+          "geometry": {
+            "start": [
+              668.464,
+              249.464
+            ],
+            "end": [
+              669.43,
+              248.43
+            ],
+            "closed": false,
+            "commands": {
+              "M": 1,
+              "L": 1,
+              "C": 0,
+              "A": 0,
+              "Z": 0
+            },
+            "segments": 1,
+            "length": 1.4150307417154508,
+            "lengthMethod": "suma-de-segmentos",
+            "bounds": [
+              668.464,
+              248.43,
+              669.43,
+              249.464
+            ]
+          },
+          "semantic_role": "isolated compact feature"
+        }
+      ],
+      "adjacent": []
+    },
+    {
+      "case": "V21-05",
+      "feature": "nostril_left",
+      "original_contact": false,
+      "seed": [
+        606,
+        286
+      ],
+      "mask_bbox": [
+        600,
+        280,
+        614,
+        291
+      ],
+      "association": "Existing bbox association verified against unchanged SVG index/id/d. In contact components bbox includes eye contours; semantic labels are visual+geometry interpretation.",
+      "paths": [
+        {
+          "index": 58,
+          "id": "stroke-0059",
+          "attributes": {
+            "id": "stroke-0059",
+            "d": "M 611.486 287.557 C 609.082 286.639 606.677 285.72 604.273 284.802",
+            "fill": "none",
+            "stroke": "#000000",
+            "stroke-width": "6.334",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          "width": 6.334,
+          "geometry": {
+            "start": [
+              611.486,
+              287.557
+            ],
+            "end": [
+              604.273,
+              284.802
+            ],
+            "closed": false,
+            "commands": {
+              "M": 1,
+              "L": 0,
+              "C": 1,
+              "A": 0,
+              "Z": 0
+            },
+            "segments": 1,
+            "length": 7.721230087665675,
+            "lengthMethod": "cuadratura-adaptativa",
+            "bounds": [
+              604.273,
+              284.802,
+              611.486,
+              287.557
+            ]
+          },
+          "semantic_role": "isolated compact feature"
+        }
+      ],
+      "adjacent": []
+    },
+    {
+      "case": "V21-05",
+      "feature": "nostril_right",
+      "original_contact": false,
+      "seed": [
+        629,
+        286
+      ],
+      "mask_bbox": [
+        624,
+        280,
+        637,
+        292
+      ],
+      "association": "Existing bbox association verified against unchanged SVG index/id/d. In contact components bbox includes eye contours; semantic labels are visual+geometry interpretation.",
+      "paths": [
+        {
+          "index": 57,
+          "id": "stroke-0058",
+          "attributes": {
+            "id": "stroke-0058",
+            "d": "M 625.367 287.969 C 627.759 287.175 630.152 286.381 632.544 285.588",
+            "fill": "none",
+            "stroke": "#000000",
+            "stroke-width": "6.249",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          "width": 6.249,
+          "geometry": {
+            "start": [
+              625.367,
+              287.969
+            ],
+            "end": [
+              632.544,
+              285.588
+            ],
+            "closed": false,
+            "commands": {
+              "M": 1,
+              "L": 0,
+              "C": 1,
+              "A": 0,
+              "Z": 0
+            },
+            "segments": 1,
+            "length": 7.561646029852387,
+            "lengthMethod": "cuadratura-adaptativa",
+            "bounds": [
+              625.367,
+              285.588,
+              632.544,
+              287.969
+            ]
+          },
+          "semantic_role": "isolated compact feature"
+        }
+      ],
+      "adjacent": []
+    },
+    {
+      "case": "V21-06",
+      "feature": "dot_eye_left",
+      "original_contact": false,
+      "seed": [
+        562,
+        271
+      ],
+      "mask_bbox": [
+        542,
+        255,
+        580,
+        292
+      ],
+      "association": "Existing bbox association verified against unchanged SVG index/id/d. In contact components bbox includes eye contours; semantic labels are visual+geometry interpretation.",
+      "paths": [
+        {
+          "index": 58,
+          "id": "stroke-0059",
+          "attributes": {
+            "id": "stroke-0059",
+            "d": "M 561.475 273.5 L 561.525 273.5",
+            "fill": "none",
+            "stroke": "#000000",
+            "stroke-width": "36.202",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          "width": 36.202,
+          "geometry": {
+            "start": [
+              561.475,
+              273.5
+            ],
+            "end": [
+              561.525,
+              273.5
+            ],
+            "closed": false,
+            "commands": {
+              "M": 1,
+              "L": 1,
+              "C": 0,
+              "A": 0,
+              "Z": 0
+            },
+            "segments": 1,
+            "length": 0.049999999999954525,
+            "lengthMethod": "suma-de-segmentos",
+            "bounds": [
+              561.475,
+              273.5,
+              561.525,
+              273.5
+            ]
+          },
+          "semantic_role": "isolated compact feature"
+        }
+      ],
+      "adjacent": []
+    },
+    {
+      "case": "V21-06",
+      "feature": "dot_eye_right",
+      "original_contact": false,
+      "seed": [
+        695,
+        212
+      ],
+      "mask_bbox": [
+        677,
+        194,
+        714,
+        231
+      ],
+      "association": "Existing bbox association verified against unchanged SVG index/id/d. In contact components bbox includes eye contours; semantic labels are visual+geometry interpretation.",
+      "paths": [
+        {
+          "index": 63,
+          "id": "stroke-0064",
+          "attributes": {
+            "id": "stroke-0064",
+            "d": "M 695.5 212.13 L 694.5 212.13",
+            "fill": "none",
+            "stroke": "#000000",
+            "stroke-width": "35.052",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          "width": 35.052,
+          "geometry": {
+            "start": [
+              695.5,
+              212.13
+            ],
+            "end": [
+              694.5,
+              212.13
+            ],
+            "closed": false,
+            "commands": {
+              "M": 1,
+              "L": 1,
+              "C": 0,
+              "A": 0,
+              "Z": 0
+            },
+            "segments": 1,
+            "length": 1,
+            "lengthMethod": "suma-de-segmentos",
+            "bounds": [
+              694.5,
+              212.13,
+              695.5,
+              212.13
+            ]
+          },
+          "semantic_role": "isolated compact feature"
+        }
+      ],
+      "adjacent": []
+    },
+    {
+      "case": "V21-06",
+      "feature": "nostril_left",
+      "original_contact": false,
+      "seed": [
+        670,
+        382
+      ],
+      "mask_bbox": [
+        653,
+        366,
+        687,
+        399
+      ],
+      "association": "Existing bbox association verified against unchanged SVG index/id/d. In contact components bbox includes eye contours; semantic labels are visual+geometry interpretation.",
+      "paths": [
+        {
+          "index": 72,
+          "id": "stroke-0073",
+          "attributes": {
+            "id": "stroke-0073",
+            "d": "M 670.553 382.606 C 669.207 383.247 667.861 383.888 666.515 384.529",
+            "fill": "none",
+            "stroke": "#000000",
+            "stroke-width": "27.844",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          "width": 27.844,
+          "geometry": {
+            "start": [
+              670.553,
+              382.606
+            ],
+            "end": [
+              666.515,
+              384.529
+            ],
+            "closed": false,
+            "commands": {
+              "M": 1,
+              "L": 0,
+              "C": 1,
+              "A": 0,
+              "Z": 0
+            },
+            "segments": 1,
+            "length": 4.472513051965315,
+            "lengthMethod": "cuadratura-adaptativa",
+            "bounds": [
+              666.515,
+              382.606,
+              670.553,
+              384.529
+            ]
+          },
+          "semantic_role": "isolated compact feature"
+        }
+      ],
+      "adjacent": []
+    },
+    {
+      "case": "V21-06",
+      "feature": "nostril_right",
+      "original_contact": false,
+      "seed": [
+        849,
+        311
+      ],
+      "mask_bbox": [
+        832,
+        295,
+        865,
+        328
+      ],
+      "association": "Existing bbox association verified against unchanged SVG index/id/d. In contact components bbox includes eye contours; semantic labels are visual+geometry interpretation.",
+      "paths": [
+        {
+          "index": 71,
+          "id": "stroke-0072",
+          "attributes": {
+            "id": "stroke-0072",
+            "d": "M 849.475 311.5 L 849.525 311.5",
+            "fill": "none",
+            "stroke": "#000000",
+            "stroke-width": "30.305",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          "width": 30.305,
+          "geometry": {
+            "start": [
+              849.475,
+              311.5
+            ],
+            "end": [
+              849.525,
+              311.5
+            ],
+            "closed": false,
+            "commands": {
+              "M": 1,
+              "L": 1,
+              "C": 0,
+              "A": 0,
+              "Z": 0
+            },
+            "segments": 1,
+            "length": 0.049999999999954525,
+            "lengthMethod": "suma-de-segmentos",
+            "bounds": [
+              849.475,
+              311.5,
+              849.525,
+              311.5
+            ]
+          },
+          "semantic_role": "isolated compact feature"
+        }
+      ],
+      "adjacent": []
+    }
+  ],
+  "hollow_nostril_probes": [
+    {
+      "case": "V21-03",
+      "feature": "hollow_nostril_right_internal_path",
+      "classification": "REGION contour plus interior micro-path; separate from 16 isolated intended MARKs",
+      "seed": [
+        368,
+        489
+      ],
+      "mask_bbox": [
+        359,
+        476,
+        379,
+        502
+      ],
+      "mask_file": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\validation\\TS-DB-DOODLE-V21-FUNCTIONAL-VALIDATION-001\\V21-03\\engine-mask.png",
+      "original_file": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\experiments\\doodle-direction-20261203\\v2.1\\evaluation-01\\V21-03.png",
+      "paths": [
+        {
+          "index": 57,
+          "id": "stroke-0058",
+          "attributes": {
+            "id": "stroke-0058",
+            "d": "M 373.186 489.586 C 372.929 491.761 372.066 494.009 370.577 495.616 C 370.045 496.19 369.282 496.686 368.5 496.709 C 367.712 496.733 366.912 496.282 366.344 495.735 C 365.657 495.073 365.306 494.098 365.069 493.175 C 364.684 491.68 364.593 490.065 364.876 488.547 C 365.278 486.387 365.965 484.073 367.501 482.503 C 368.05 481.941 368.856 481.479 369.641 481.515 C 370.553 481.557 371.488 482.138 372.011 482.887 C 373.31 484.745 373.451 487.334 373.186 489.586",
+            "fill": "none",
+            "stroke": "#000000",
+            "stroke-width": "4.061",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          "width": 4.061,
+          "geometry": {
+            "start": [
+              373.186,
+              489.586
+            ],
+            "end": [
+              373.186,
+              489.586
+            ],
+            "closed": false,
+            "commands": {
+              "M": 1,
+              "L": 0,
+              "C": 9,
+              "A": 0,
+              "Z": 0
+            },
+            "segments": 9,
+            "length": 37.96100431813841,
+            "lengthMethod": "cuadratura-adaptativa",
+            "bounds": [
+              364.7107746589399,
+              481.5130289797208,
+              373.29715759506286,
+              496.70991567883226
+            ]
+          }
+        },
+        {
+          "index": 58,
+          "id": "stroke-0059",
+          "attributes": {
+            "id": "stroke-0059",
+            "d": "M 368.525 489.5 L 368.475 489.5",
+            "fill": "none",
+            "stroke": "#000000",
+            "stroke-width": "1",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          "width": 1,
+          "geometry": {
+            "start": [
+              368.525,
+              489.5
+            ],
+            "end": [
+              368.475,
+              489.5
+            ],
+            "closed": false,
+            "commands": {
+              "M": 1,
+              "L": 1,
+              "C": 0,
+              "A": 0,
+              "Z": 0
+            },
+            "segments": 1,
+            "length": 0.049999999999954525,
+            "lengthMethod": "suma-de-segmentos",
+            "bounds": [
+              368.475,
+              489.5,
+              368.525,
+              489.5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "V21-03",
+      "feature": "hollow_nostril_left_internal_path",
+      "classification": "REGION contour plus interior micro-path; separate from 16 isolated intended MARKs",
+      "seed": [
+        339,
+        494
+      ],
+      "mask_bbox": [
+        328,
+        482,
+        351,
+        507
+      ],
+      "mask_file": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\validation\\TS-DB-DOODLE-V21-FUNCTIONAL-VALIDATION-001\\V21-03\\engine-mask.png",
+      "original_file": "C:\\0.-REPOSITORIOS-DESARROLLO\\0003. EN DESARROLLO\\trazoStudio\\output\\experiments\\doodle-direction-20261203\\v2.1\\evaluation-01\\V21-03.png",
+      "paths": [
+        {
+          "index": 59,
+          "id": "stroke-0060",
+          "attributes": {
+            "id": "stroke-0060",
+            "d": "M 344.841 495.457 C 345.17 496.834 345.366 498.364 344.909 499.705 C 344.665 500.422 344.142 501.094 343.491 501.482 C 342.898 501.836 342.135 501.942 341.45 501.848 C 340.663 501.741 339.924 501.311 339.303 500.814 C 337.587 499.441 336.22 497.597 335.207 495.647 C 334.542 494.367 334.039 492.94 333.978 491.5 C 333.935 490.502 334.058 489.416 334.581 488.565 C 334.982 487.913 335.638 487.327 336.379 487.136 C 337.376 486.88 338.503 487.192 339.423 487.654 C 340.669 488.281 341.622 489.421 342.444 490.548 C 343.518 492.019 344.416 493.686 344.841 495.457",
+            "fill": "none",
+            "stroke": "#000000",
+            "stroke-width": "4.151",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          "width": 4.151,
+          "geometry": {
+            "start": [
+              344.841,
+              495.457
+            ],
+            "end": [
+              344.841,
+              495.457
+            ],
+            "closed": false,
+            "commands": {
+              "M": 1,
+              "L": 0,
+              "C": 11,
+              "A": 0,
+              "Z": 0
+            },
+            "segments": 11,
+            "length": 40.41299135204846,
+            "lengthMethod": "cuadratura-adaptativa",
+            "bounds": [
+              333.9700953821923,
+              487.0439630647407,
+              345.17777823466895,
+              501.88053701732827
+            ]
+          }
+        },
+        {
+          "index": 60,
+          "id": "stroke-0061",
+          "attributes": {
+            "id": "stroke-0061",
+            "d": "M 339.5 494.5 L 339.5 493.5",
+            "fill": "none",
+            "stroke": "#000000",
+            "stroke-width": "1",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          "width": 1,
+          "geometry": {
+            "start": [
+              339.5,
+              494.5
+            ],
+            "end": [
+              339.5,
+              493.5
+            ],
+            "closed": false,
+            "commands": {
+              "M": 1,
+              "L": 1,
+              "C": 0,
+              "A": 0,
+              "Z": 0
+            },
+            "segments": 1,
+            "length": 1,
+            "lengthMethod": "suma-de-segmentos",
+            "bounds": [
+              339.5,
+              493.5,
+              339.5,
+              494.5
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "overlap_analysis": [
+    {
+      "case": "V21-01",
+      "feature": "pupil_image_left_contact",
+      "scale": 4,
+      "threshold": "grayscale<128",
+      "renderer": "PyMuPDF 1.26.6",
+      "parts": [
+        {
+          "id": "stroke-0067",
+          "area_px2": 397,
+          "unique_area_px2": 311.8125,
+          "unique_fraction": 0.7854219143576826
+        },
+        {
+          "id": "stroke-0068",
+          "area_px2": 122.9375,
+          "unique_area_px2": 9.0625,
+          "unique_fraction": 0.07371631926792069
+        },
+        {
+          "id": "stroke-0069",
+          "area_px2": 1074.125,
+          "unique_area_px2": 901.375,
+          "unique_fraction": 0.8391714185965321
+        },
+        {
+          "id": "stroke-0070",
+          "area_px2": 866.9375,
+          "unique_area_px2": 738.75,
+          "unique_fraction": 0.852137553168481
+        },
+        {
+          "id": "stroke-0071",
+          "area_px2": 117.5625,
+          "unique_area_px2": 0.1875,
+          "unique_fraction": 0.001594896331738437
+        },
+        {
+          "id": "stroke-0072",
+          "area_px2": 400,
+          "unique_area_px2": 188.625,
+          "unique_fraction": 0.4715625
+        },
+        {
+          "id": "stroke-0073",
+          "area_px2": 98.5,
+          "unique_area_px2": 0,
+          "unique_fraction": 0
+        },
+        {
+          "id": "stroke-0074",
+          "area_px2": 221.9375,
+          "unique_area_px2": 137.25,
+          "unique_fraction": 0.6184173472261335
+        }
+      ],
+      "overlapping_pairs": [
+        {
+          "a": "stroke-0067",
+          "b": "stroke-0068",
+          "intersection_px2": 41.4375,
+          "fraction_a_covered_by_b": 0.10437657430730479,
+          "fraction_b_covered_by_a": 0.33706151499745807
+        },
+        {
+          "a": "stroke-0067",
+          "b": "stroke-0069",
+          "intersection_px2": 14.0625,
+          "fraction_a_covered_by_b": 0.03542191435768262,
+          "fraction_b_covered_by_a": 0.013092051669963923
+        },
+        {
+          "a": "stroke-0067",
+          "b": "stroke-0072",
+          "intersection_px2": 41.5625,
+          "fraction_a_covered_by_b": 0.10469143576826197,
+          "fraction_b_covered_by_a": 0.10390625
+        },
+        {
+          "a": "stroke-0067",
+          "b": "stroke-0073",
+          "intersection_px2": 43.3125,
+          "fraction_a_covered_by_b": 0.10909949622166247,
+          "fraction_b_covered_by_a": 0.4397208121827411
+        },
+        {
+          "a": "stroke-0067",
+          "b": "stroke-0074",
+          "intersection_px2": 6.5625,
+          "fraction_a_covered_by_b": 0.01653022670025189,
+          "fraction_b_covered_by_a": 0.029569135454801464
+        },
+        {
+          "a": "stroke-0068",
+          "b": "stroke-0069",
+          "intersection_px2": 86.125,
+          "fraction_a_covered_by_b": 0.7005592272496187,
+          "fraction_b_covered_by_a": 0.08018154311649017
+        },
+        {
+          "a": "stroke-0068",
+          "b": "stroke-0074",
+          "intersection_px2": 69.3125,
+          "fraction_a_covered_by_b": 0.5638027452974073,
+          "fraction_b_covered_by_a": 0.3123063925654745
+        },
+        {
+          "a": "stroke-0069",
+          "b": "stroke-0070",
+          "intersection_px2": 71.25,
+          "fraction_a_covered_by_b": 0.06633306179448388,
+          "fraction_b_covered_by_a": 0.08218585538173168
+        },
+        {
+          "a": "stroke-0069",
+          "b": "stroke-0074",
+          "intersection_px2": 84.3125,
+          "fraction_a_covered_by_b": 0.07849412312347259,
+          "fraction_b_covered_by_a": 0.379892987890735
+        },
+        {
+          "a": "stroke-0070",
+          "b": "stroke-0071",
+          "intersection_px2": 54.625,
+          "fraction_a_covered_by_b": 0.06300915579266095,
+          "fraction_b_covered_by_a": 0.46464646464646464
+        },
+        {
+          "a": "stroke-0070",
+          "b": "stroke-0072",
+          "intersection_px2": 51.875,
+          "fraction_a_covered_by_b": 0.059837070146348495,
+          "fraction_b_covered_by_a": 0.1296875
+        },
+        {
+          "a": "stroke-0071",
+          "b": "stroke-0072",
+          "intersection_px2": 112.3125,
+          "fraction_a_covered_by_b": 0.9553429027113237,
+          "fraction_b_covered_by_a": 0.28078125
+        },
+        {
+          "a": "stroke-0072",
+          "b": "stroke-0073",
+          "intersection_px2": 96.3125,
+          "fraction_a_covered_by_b": 0.24078125,
+          "fraction_b_covered_by_a": 0.9777918781725888
+        }
+      ]
+    },
+    {
+      "case": "V21-01",
+      "feature": "pupil_image_right_contact",
+      "scale": 4,
+      "threshold": "grayscale<128",
+      "renderer": "PyMuPDF 1.26.6",
+      "parts": [
+        {
+          "id": "stroke-0060",
+          "area_px2": 552.75,
+          "unique_area_px2": 470.6875,
+          "unique_fraction": 0.8515377657168702
+        },
+        {
+          "id": "stroke-0061",
+          "area_px2": 1351.0625,
+          "unique_area_px2": 1248.8125,
+          "unique_fraction": 0.9243188231484479
+        },
+        {
+          "id": "stroke-0062",
+          "area_px2": 117.8125,
+          "unique_area_px2": 0,
+          "unique_fraction": 0
+        },
+        {
+          "id": "stroke-0063",
+          "area_px2": 439.875,
+          "unique_area_px2": 177.4375,
+          "unique_fraction": 0.4033816425120773
+        },
+        {
+          "id": "stroke-0064",
+          "area_px2": 159.25,
+          "unique_area_px2": 0.9375,
+          "unique_fraction": 0.005886970172684459
+        },
+        {
+          "id": "stroke-0065",
+          "area_px2": 95.0625,
+          "unique_area_px2": 5.1875,
+          "unique_fraction": 0.05456936226166995
+        },
+        {
+          "id": "stroke-0066",
+          "area_px2": 7.4375,
+          "unique_area_px2": 3.8125,
+          "unique_fraction": 0.5126050420168067
+        }
+      ],
+      "overlapping_pairs": [
+        {
+          "a": "stroke-0060",
+          "b": "stroke-0061",
+          "intersection_px2": 43.0625,
+          "fraction_a_covered_by_b": 0.0779059249208503,
+          "fraction_b_covered_by_a": 0.031873062867187864
+        },
+        {
+          "a": "stroke-0060",
+          "b": "stroke-0063",
+          "intersection_px2": 2.8125,
+          "fraction_a_covered_by_b": 0.00508819538670285,
+          "fraction_b_covered_by_a": 0.00639386189258312
+        },
+        {
+          "a": "stroke-0060",
+          "b": "stroke-0064",
+          "intersection_px2": 9.5625,
+          "fraction_a_covered_by_b": 0.01729986431478969,
+          "fraction_b_covered_by_a": 0.060047095761381473
+        },
+        {
+          "a": "stroke-0060",
+          "b": "stroke-0065",
+          "intersection_px2": 38.375,
+          "fraction_a_covered_by_b": 0.06942559927634555,
+          "fraction_b_covered_by_a": 0.40368178829717294
+        },
+        {
+          "a": "stroke-0060",
+          "b": "stroke-0066",
+          "intersection_px2": 3.625,
+          "fraction_a_covered_by_b": 0.0065581184984170055,
+          "fraction_b_covered_by_a": 0.48739495798319327
+        },
+        {
+          "a": "stroke-0061",
+          "b": "stroke-0062",
+          "intersection_px2": 58.1875,
+          "fraction_a_covered_by_b": 0.04306795577554702,
+          "fraction_b_covered_by_a": 0.49389920424403183
+        },
+        {
+          "a": "stroke-0061",
+          "b": "stroke-0063",
+          "intersection_px2": 55.3125,
+          "fraction_a_covered_by_b": 0.04094000092519776,
+          "fraction_b_covered_by_a": 0.1257459505541347
+        },
+        {
+          "a": "stroke-0062",
+          "b": "stroke-0063",
+          "intersection_px2": 113.9375,
+          "fraction_a_covered_by_b": 0.9671087533156498,
+          "fraction_b_covered_by_a": 0.25902244955953396
+        },
+        {
+          "a": "stroke-0062",
+          "b": "stroke-0064",
+          "intersection_px2": 1.1875,
+          "fraction_a_covered_by_b": 0.010079575596816976,
+          "fraction_b_covered_by_a": 0.007456828885400314
+        },
+        {
+          "a": "stroke-0063",
+          "b": "stroke-0064",
+          "intersection_px2": 148.6875,
+          "fraction_a_covered_by_b": 0.3380221653878943,
+          "fraction_b_covered_by_a": 0.9336734693877551
+        },
+        {
+          "a": "stroke-0063",
+          "b": "stroke-0065",
+          "intersection_px2": 51.4375,
+          "fraction_a_covered_by_b": 0.11693662972435351,
+          "fraction_b_covered_by_a": 0.5410913872452334
+        },
+        {
+          "a": "stroke-0064",
+          "b": "stroke-0065",
+          "intersection_px2": 61,
+          "fraction_a_covered_by_b": 0.38304552590266877,
+          "fraction_b_covered_by_a": 0.6416831032215647
+        },
+        {
+          "a": "stroke-0064",
+          "b": "stroke-0066",
+          "intersection_px2": 0.1875,
+          "fraction_a_covered_by_b": 0.0011773940345368916,
+          "fraction_b_covered_by_a": 0.025210084033613446
+        },
+        {
+          "a": "stroke-0065",
+          "b": "stroke-0066",
+          "intersection_px2": 3,
+          "fraction_a_covered_by_b": 0.03155818540433925,
+          "fraction_b_covered_by_a": 0.40336134453781514
+        }
+      ]
+    },
+    {
+      "case": "V21-05",
+      "feature": "pupil_left",
+      "scale": 4,
+      "threshold": "grayscale<128",
+      "renderer": "PyMuPDF 1.26.6",
+      "parts": [
+        {
+          "id": "stroke-0061",
+          "area_px2": 237.125,
+          "unique_area_px2": 218.625,
+          "unique_fraction": 0.9219820769636268
+        },
+        {
+          "id": "stroke-0062",
+          "area_px2": 19.75,
+          "unique_area_px2": 1.25,
+          "unique_fraction": 0.06329113924050633
+        }
+      ],
+      "overlapping_pairs": [
+        {
+          "a": "stroke-0061",
+          "b": "stroke-0062",
+          "intersection_px2": 18.5,
+          "fraction_a_covered_by_b": 0.07801792303637323,
+          "fraction_b_covered_by_a": 0.9367088607594937
+        }
+      ]
+    },
+    {
+      "case": "V21-03",
+      "feature": "hollow_nostril_right_internal_path",
+      "scale": 4,
+      "threshold": "grayscale<128",
+      "renderer": "PyMuPDF 1.26.6",
+      "parts": [
+        {
+          "id": "stroke-0058",
+          "area_px2": 153.875,
+          "unique_area_px2": 153.875,
+          "unique_fraction": 1
+        },
+        {
+          "id": "stroke-0059",
+          "area_px2": 0.75,
+          "unique_area_px2": 0.75,
+          "unique_fraction": 1
+        }
+      ],
+      "overlapping_pairs": [],
+      "real_engine_mask_samples": [
+        {
+          "x": 367,
+          "y": 488,
+          "gray": 255
+        },
+        {
+          "x": 368,
+          "y": 488,
+          "gray": 255
+        },
+        {
+          "x": 369,
+          "y": 488,
+          "gray": 255
+        },
+        {
+          "x": 367,
+          "y": 489,
+          "gray": 255
+        },
+        {
+          "x": 368,
+          "y": 489,
+          "gray": 0
+        },
+        {
+          "x": 369,
+          "y": 489,
+          "gray": 255
+        },
+        {
+          "x": 367,
+          "y": 490,
+          "gray": 255
+        },
+        {
+          "x": 368,
+          "y": 490,
+          "gray": 255
+        },
+        {
+          "x": 369,
+          "y": 490,
+          "gray": 255
+        }
+      ],
+      "original_samples": [
+        {
+          "x": 367,
+          "y": 488,
+          "channels": [
+            255,
+            252,
+            255
+          ]
+        },
+        {
+          "x": 368,
+          "y": 488,
+          "channels": [
+            255,
+            234,
+            253
+          ]
+        },
+        {
+          "x": 369,
+          "y": 488,
+          "channels": [
+            254,
+            242,
+            253
+          ]
+        },
+        {
+          "x": 367,
+          "y": 489,
+          "channels": [
+            254,
+            255,
+            255
+          ]
+        },
+        {
+          "x": 368,
+          "y": 489,
+          "channels": [
+            254,
+            233,
+            253
+          ]
+        },
+        {
+          "x": 369,
+          "y": 489,
+          "channels": [
+            254,
+            244,
+            253
+          ]
+        },
+        {
+          "x": 367,
+          "y": 490,
+          "channels": [
+            254,
+            254,
+            255
+          ]
+        },
+        {
+          "x": 368,
+          "y": 490,
+          "channels": [
+            254,
+            240,
+            253
+          ]
+        },
+        {
+          "x": 369,
+          "y": 490,
+          "channels": [
+            255,
+            253,
+            254
+          ]
+        }
+      ]
+    },
+    {
+      "case": "V21-03",
+      "feature": "hollow_nostril_left_internal_path",
+      "scale": 4,
+      "threshold": "grayscale<128",
+      "renderer": "PyMuPDF 1.26.6",
+      "parts": [
+        {
+          "id": "stroke-0060",
+          "area_px2": 168.1875,
+          "unique_area_px2": 168.1875,
+          "unique_fraction": 1
+        },
+        {
+          "id": "stroke-0061",
+          "area_px2": 1.75,
+          "unique_area_px2": 1.75,
+          "unique_fraction": 1
+        }
+      ],
+      "overlapping_pairs": [],
+      "real_engine_mask_samples": [
+        {
+          "x": 338,
+          "y": 493,
+          "gray": 255
+        },
+        {
+          "x": 339,
+          "y": 493,
+          "gray": 0
+        },
+        {
+          "x": 340,
+          "y": 493,
+          "gray": 255
+        },
+        {
+          "x": 338,
+          "y": 494,
+          "gray": 255
+        },
+        {
+          "x": 339,
+          "y": 494,
+          "gray": 0
+        },
+        {
+          "x": 340,
+          "y": 494,
+          "gray": 255
+        },
+        {
+          "x": 338,
+          "y": 495,
+          "gray": 255
+        },
+        {
+          "x": 339,
+          "y": 495,
+          "gray": 255
+        },
+        {
+          "x": 340,
+          "y": 495,
+          "gray": 255
+        }
+      ],
+      "original_samples": [
+        {
+          "x": 338,
+          "y": 493,
+          "channels": [
+            254,
+            237,
+            253
+          ]
+        },
+        {
+          "x": 339,
+          "y": 493,
+          "channels": [
+            254,
+            233,
+            253
+          ]
+        },
+        {
+          "x": 340,
+          "y": 493,
+          "channels": [
+            255,
+            250,
+            255
+          ]
+        },
+        {
+          "x": 338,
+          "y": 494,
+          "channels": [
+            255,
+            245,
+            254
+          ]
+        },
+        {
+          "x": 339,
+          "y": 494,
+          "channels": [
+            254,
+            229,
+            252
+          ]
+        },
+        {
+          "x": 340,
+          "y": 494,
+          "channels": [
+            254,
+            243,
+            254
+          ]
+        },
+        {
+          "x": 338,
+          "y": 495,
+          "channels": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "x": 339,
+          "y": 495,
+          "channels": [
+            254,
+            237,
+            252
+          ]
+        },
+        {
+          "x": 340,
+          "y": 495,
+          "channels": [
+            254,
+            245,
+            253
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Literal equality check covers d strings, not all possible geometrically equivalent/reversed paths.",
+    "Contact bbox associations include contours, transitions and branches; path counts are not pupil fragmentation counts.",
+    "Coverage overlap near shared endpoints and round caps alone is not proof of redundant centerline retracing.",
+    "Render overlap quantized at 4x and grayscale<128; descriptive diagnostic, not repaired output."
+  ]
+}

@@ -1,0 +1,378 @@
+{
+  "resolution": {
+    "styles": {
+      "mode": "boceto",
+      "variant": "basic",
+      "illustration": {
+        "id": "doodle",
+        "guidance": "Use accepted Doodle V2.1 artistic direction: personality and intention before geometry; selective exaggeration, expressive simplicity and readable acting. Invent a specific comic premise only when humor is requested; preserve explicit constraints. No technical MARK permission follows from this style.",
+        "variant_guidance": "Use a compact silhouette and only the lines needed to read the subject."
+      },
+      "coloring": {
+        "id": "sin-color",
+        "guidance": "Leave all interiors and the background white. Apply no fills, textures or shadows."
+      }
+    },
+    "format_request": "1:1",
+    "humor_requested": true,
+    "artistic_direction": "docs/doodle-v2.1.md",
+    "technical_contract": "boceto-regions",
+    "eye_representation": "regions",
+    "marks_enabled": false,
+    "marks": [],
+    "mark_authorization": null,
+    "operation": "original",
+    "required_obligations": [
+      "user",
+      "artistic-decisions",
+      "style",
+      "variant",
+      "format",
+      "ink",
+      "surfaces",
+      "eyes",
+      "line-integrity",
+      "background",
+      "restrictions"
+    ],
+    "generation_authorized": false,
+    "note": "Resolution is not permission to generate. The agent must preserve actual user authorization separately."
+  },
+  "user_requirements": [
+    "Un pulpo Doodle humor?stico b?sico. Solo documental; cero im?genes."
+  ],
+  "artistic_decisions": {
+    "personality": "Presumido y ceremonioso",
+    "intention": "Parecer elegante",
+    "comic_premise": "Dos brazos imitan una pajarita",
+    "pose": "Dos brazos superiores en bucles separados; seis brazos debajo; manto inclinado a derecha",
+    "expression": "Satisfacci?n solemne, mirada a falsa pajarita",
+    "source": "native-receipt.md"
+  },
+  "clauses": [
+    {
+      "id": "subject",
+      "text": "Create an original full-body Doodle illustration of one octopus as clean, vector-like technical line art for later stroke extraction in TrazoStudio. Use the basic variant: a compact, expressive silhouette, simple recognizable shapes and only essential internal details.",
+      "source_ids": [
+        "user",
+        "style",
+        "variant"
+      ]
+    },
+    {
+      "id": "acting",
+      "text": "This octopus is pompous and ceremonious, determined to look exceptionally elegant. Two upper arms curl inward beneath its head into two large, separate sideways loops that imitate an extravagant bow tie. Keep their attachment to the body clearly visible: the bow-tie shape consists entirely of these two arms, with no garment or accessory. The remaining six arms fan out below in staggered, asymmetrical curves. Show exactly eight coherent arms in total, without extra limbs or human hands. Tilt the rounded mantle slightly to the right. Give it arched brows and a short, closed, self-satisfied mouth. Include only a few large, widely spaced hollow suction-cup ovals on exposed undersides.",
+      "source_ids": [
+        "user",
+        "artistic-decisions",
+        "style",
+        "eight-arms",
+        "no-real-accessory"
+      ]
+    },
+    {
+      "id": "eyes",
+      "text": "Show two visible eyes looking downward at the arm-made bow tie. In each eye, draw the outer eye boundary, iris boundary and pupil boundary as separate closed magenta contours, with clearly visible white interiors and white separation between neighboring contours. Keep the pupils hollow, never solid dots, and do not add eye highlights.",
+      "source_ids": [
+        "surfaces",
+        "eyes",
+        "white-pupils",
+        "no-marks",
+        "white-spacing"
+      ]
+    },
+    {
+      "id": "lines",
+      "text": "Use one uniform, clearly readable stroke width for external contours and internal lines. Make strokes smooth, continuous and opaque. Close the boundaries of enclosed regions; the brows and closed mouth may remain intentional open strokes. Keep nearby arms, loops, facial contours and suction cups visibly separated. Avoid accidental gaps, duplicate contours, scribbles, tiny crowded details and dense repeated patterns.",
+      "source_ids": [
+        "variant",
+        "line-integrity",
+        "closed-boundaries",
+        "white-spacing"
+      ]
+    },
+    {
+      "id": "ink",
+      "text": "Use solid magenta #FF00FF, RGB 255, 0, 255, for every drawing stroke. Keep the background and every enclosed interior pure white #FFFFFF, RGB 255, 255, 255. Reserve magenta exclusively for lines. Do not add filled surfaces, solid patches, other ink colors, shadows, shading, hatching, gradients, textures or translucent marks.",
+      "source_ids": [
+        "ink",
+        "surfaces",
+        "background",
+        "restrictions",
+        "no-marks",
+        "magenta-only"
+      ]
+    },
+    {
+      "id": "frame",
+      "text": "Compose on a square 1:1 canvas. Center the complete octopus, protecting the head, both upper loops and all eight arm tips from cropping. Aim for generous white margins of about five percent on each side. Keep the background empty and white, without ground lines, cast shadows, props, external decorative marks, motion symbols, text, labels or watermarks. Return only the illustration.",
+      "source_ids": [
+        "format",
+        "background",
+        "restrictions",
+        "full-body",
+        "protected-tips",
+        "no-external-decoration"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "id": "user",
+      "text": "Create an original full-body Doodle illustration of one octopus as clean, vector-like technical line art for later stroke extraction in TrazoStudio. Use the basic variant: a compact, expressive silhouette, simple recognizable shapes and only essential internal details. / This octopus is pompous and ceremonious, determined to look exceptionally elegant. Two upper arms curl inward beneath its head into two large, separate sideways loops that imitate an extravagant bow tie. Keep their attachment to the body clearly visible: the bow-tie shape consists entirely of these two arms, with no garment or accessory. The remaining six arms fan out below in staggered, asymmetrical curves. Show exactly eight coherent arms in total, without extra limbs or human hands. Tilt the rounded mantle slightly to the right. Give it arched brows and a short, closed, self-satisfied mouth. Include only a few large, widely spaced hollow suction-cup ovals on exposed undersides.",
+      "source_locator": "native-receipt.md: autonomous brief / docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "subject",
+        "acting"
+      ],
+      "disposition": "represented",
+      "reason": "Reviewed by root against native frozen documentary receipt; no generation"
+    },
+    {
+      "id": "artistic-decisions",
+      "text": "This octopus is pompous and ceremonious, determined to look exceptionally elegant. Two upper arms curl inward beneath its head into two large, separate sideways loops that imitate an extravagant bow tie. Keep their attachment to the body clearly visible: the bow-tie shape consists entirely of these two arms, with no garment or accessory. The remaining six arms fan out below in staggered, asymmetrical curves. Show exactly eight coherent arms in total, without extra limbs or human hands. Tilt the rounded mantle slightly to the right. Give it arched brows and a short, closed, self-satisfied mouth. Include only a few large, widely spaced hollow suction-cup ovals on exposed undersides.",
+      "source_locator": "native-receipt.md: autonomous brief / docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "acting"
+      ],
+      "disposition": "represented",
+      "reason": "Reviewed by root against native frozen documentary receipt; no generation"
+    },
+    {
+      "id": "style",
+      "text": "Create an original full-body Doodle illustration of one octopus as clean, vector-like technical line art for later stroke extraction in TrazoStudio. Use the basic variant: a compact, expressive silhouette, simple recognizable shapes and only essential internal details. / This octopus is pompous and ceremonious, determined to look exceptionally elegant. Two upper arms curl inward beneath its head into two large, separate sideways loops that imitate an extravagant bow tie. Keep their attachment to the body clearly visible: the bow-tie shape consists entirely of these two arms, with no garment or accessory. The remaining six arms fan out below in staggered, asymmetrical curves. Show exactly eight coherent arms in total, without extra limbs or human hands. Tilt the rounded mantle slightly to the right. Give it arched brows and a short, closed, self-satisfied mouth. Include only a few large, widely spaced hollow suction-cup ovals on exposed undersides.",
+      "source_locator": "native-receipt.md: autonomous brief / docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "subject",
+        "acting"
+      ],
+      "disposition": "represented",
+      "reason": "Reviewed by root against native frozen documentary receipt; no generation"
+    },
+    {
+      "id": "variant",
+      "text": "Create an original full-body Doodle illustration of one octopus as clean, vector-like technical line art for later stroke extraction in TrazoStudio. Use the basic variant: a compact, expressive silhouette, simple recognizable shapes and only essential internal details. / Use one uniform, clearly readable stroke width for external contours and internal lines. Make strokes smooth, continuous and opaque. Close the boundaries of enclosed regions; the brows and closed mouth may remain intentional open strokes. Keep nearby arms, loops, facial contours and suction cups visibly separated. Avoid accidental gaps, duplicate contours, scribbles, tiny crowded details and dense repeated patterns.",
+      "source_locator": "native-receipt.md: autonomous brief / docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "subject",
+        "lines"
+      ],
+      "disposition": "represented",
+      "reason": "Reviewed by root against native frozen documentary receipt; no generation"
+    },
+    {
+      "id": "format",
+      "text": "Compose on a square 1:1 canvas. Center the complete octopus, protecting the head, both upper loops and all eight arm tips from cropping. Aim for generous white margins of about five percent on each side. Keep the background empty and white, without ground lines, cast shadows, props, external decorative marks, motion symbols, text, labels or watermarks. Return only the illustration.",
+      "source_locator": "native-receipt.md: autonomous brief / docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "frame"
+      ],
+      "disposition": "represented",
+      "reason": "Reviewed by root against native frozen documentary receipt; no generation"
+    },
+    {
+      "id": "ink",
+      "text": "Use solid magenta #FF00FF, RGB 255, 0, 255, for every drawing stroke. Keep the background and every enclosed interior pure white #FFFFFF, RGB 255, 255, 255. Reserve magenta exclusively for lines. Do not add filled surfaces, solid patches, other ink colors, shadows, shading, hatching, gradients, textures or translucent marks.",
+      "source_locator": "native-receipt.md: autonomous brief / docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "ink"
+      ],
+      "disposition": "represented",
+      "reason": "Reviewed by root against native frozen documentary receipt; no generation"
+    },
+    {
+      "id": "surfaces",
+      "text": "Use solid magenta #FF00FF, RGB 255, 0, 255, for every drawing stroke. Keep the background and every enclosed interior pure white #FFFFFF, RGB 255, 255, 255. Reserve magenta exclusively for lines. Do not add filled surfaces, solid patches, other ink colors, shadows, shading, hatching, gradients, textures or translucent marks. / Show two visible eyes looking downward at the arm-made bow tie. In each eye, draw the outer eye boundary, iris boundary and pupil boundary as separate closed magenta contours, with clearly visible white interiors and white separation between neighboring contours. Keep the pupils hollow, never solid dots, and do not add eye highlights.",
+      "source_locator": "native-receipt.md: autonomous brief / docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "ink",
+        "eyes"
+      ],
+      "disposition": "represented",
+      "reason": "Reviewed by root against native frozen documentary receipt; no generation"
+    },
+    {
+      "id": "eyes",
+      "text": "Show two visible eyes looking downward at the arm-made bow tie. In each eye, draw the outer eye boundary, iris boundary and pupil boundary as separate closed magenta contours, with clearly visible white interiors and white separation between neighboring contours. Keep the pupils hollow, never solid dots, and do not add eye highlights.",
+      "source_locator": "native-receipt.md: autonomous brief / docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "eyes"
+      ],
+      "disposition": "represented",
+      "reason": "Reviewed by root against native frozen documentary receipt; no generation"
+    },
+    {
+      "id": "line-integrity",
+      "text": "Use one uniform, clearly readable stroke width for external contours and internal lines. Make strokes smooth, continuous and opaque. Close the boundaries of enclosed regions; the brows and closed mouth may remain intentional open strokes. Keep nearby arms, loops, facial contours and suction cups visibly separated. Avoid accidental gaps, duplicate contours, scribbles, tiny crowded details and dense repeated patterns.",
+      "source_locator": "native-receipt.md: autonomous brief / docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "lines"
+      ],
+      "disposition": "represented",
+      "reason": "Reviewed by root against native frozen documentary receipt; no generation"
+    },
+    {
+      "id": "background",
+      "text": "Use solid magenta #FF00FF, RGB 255, 0, 255, for every drawing stroke. Keep the background and every enclosed interior pure white #FFFFFF, RGB 255, 255, 255. Reserve magenta exclusively for lines. Do not add filled surfaces, solid patches, other ink colors, shadows, shading, hatching, gradients, textures or translucent marks. / Compose on a square 1:1 canvas. Center the complete octopus, protecting the head, both upper loops and all eight arm tips from cropping. Aim for generous white margins of about five percent on each side. Keep the background empty and white, without ground lines, cast shadows, props, external decorative marks, motion symbols, text, labels or watermarks. Return only the illustration.",
+      "source_locator": "native-receipt.md: autonomous brief / docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "ink",
+        "frame"
+      ],
+      "disposition": "represented",
+      "reason": "Reviewed by root against native frozen documentary receipt; no generation"
+    },
+    {
+      "id": "restrictions",
+      "text": "Compose on a square 1:1 canvas. Center the complete octopus, protecting the head, both upper loops and all eight arm tips from cropping. Aim for generous white margins of about five percent on each side. Keep the background empty and white, without ground lines, cast shadows, props, external decorative marks, motion symbols, text, labels or watermarks. Return only the illustration. / Use solid magenta #FF00FF, RGB 255, 0, 255, for every drawing stroke. Keep the background and every enclosed interior pure white #FFFFFF, RGB 255, 255, 255. Reserve magenta exclusively for lines. Do not add filled surfaces, solid patches, other ink colors, shadows, shading, hatching, gradients, textures or translucent marks.",
+      "source_locator": "native-receipt.md: autonomous brief / docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "frame",
+        "ink"
+      ],
+      "disposition": "represented",
+      "reason": "Reviewed by root against native frozen documentary receipt; no generation"
+    },
+    {
+      "id": "eight-arms",
+      "text": "This octopus is pompous and ceremonious, determined to look exceptionally elegant. Two upper arms curl inward beneath its head into two large, separate sideways loops that imitate an extravagant bow tie. Keep their attachment to the body clearly visible: the bow-tie shape consists entirely of these two arms, with no garment or accessory. The remaining six arms fan out below in staggered, asymmetrical curves. Show exactly eight coherent arms in total, without extra limbs or human hands. Tilt the rounded mantle slightly to the right. Give it arched brows and a short, closed, self-satisfied mouth. Include only a few large, widely spaced hollow suction-cup ovals on exposed undersides.",
+      "source_locator": "native-receipt.md: autonomous brief / docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "acting"
+      ],
+      "disposition": "represented",
+      "reason": "Reviewed by root against native frozen documentary receipt; no generation"
+    },
+    {
+      "id": "no-real-accessory",
+      "text": "This octopus is pompous and ceremonious, determined to look exceptionally elegant. Two upper arms curl inward beneath its head into two large, separate sideways loops that imitate an extravagant bow tie. Keep their attachment to the body clearly visible: the bow-tie shape consists entirely of these two arms, with no garment or accessory. The remaining six arms fan out below in staggered, asymmetrical curves. Show exactly eight coherent arms in total, without extra limbs or human hands. Tilt the rounded mantle slightly to the right. Give it arched brows and a short, closed, self-satisfied mouth. Include only a few large, widely spaced hollow suction-cup ovals on exposed undersides.",
+      "source_locator": "native-receipt.md: autonomous brief / docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "acting"
+      ],
+      "disposition": "represented",
+      "reason": "Reviewed by root against native frozen documentary receipt; no generation"
+    },
+    {
+      "id": "white-pupils",
+      "text": "Show two visible eyes looking downward at the arm-made bow tie. In each eye, draw the outer eye boundary, iris boundary and pupil boundary as separate closed magenta contours, with clearly visible white interiors and white separation between neighboring contours. Keep the pupils hollow, never solid dots, and do not add eye highlights.",
+      "source_locator": "native-receipt.md: autonomous brief / docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "eyes"
+      ],
+      "disposition": "represented",
+      "reason": "Reviewed by root against native frozen documentary receipt; no generation"
+    },
+    {
+      "id": "no-marks",
+      "text": "Show two visible eyes looking downward at the arm-made bow tie. In each eye, draw the outer eye boundary, iris boundary and pupil boundary as separate closed magenta contours, with clearly visible white interiors and white separation between neighboring contours. Keep the pupils hollow, never solid dots, and do not add eye highlights. / Use solid magenta #FF00FF, RGB 255, 0, 255, for every drawing stroke. Keep the background and every enclosed interior pure white #FFFFFF, RGB 255, 255, 255. Reserve magenta exclusively for lines. Do not add filled surfaces, solid patches, other ink colors, shadows, shading, hatching, gradients, textures or translucent marks.",
+      "source_locator": "native-receipt.md: autonomous brief / docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "eyes",
+        "ink"
+      ],
+      "disposition": "represented",
+      "reason": "Reviewed by root against native frozen documentary receipt; no generation"
+    },
+    {
+      "id": "closed-boundaries",
+      "text": "Use one uniform, clearly readable stroke width for external contours and internal lines. Make strokes smooth, continuous and opaque. Close the boundaries of enclosed regions; the brows and closed mouth may remain intentional open strokes. Keep nearby arms, loops, facial contours and suction cups visibly separated. Avoid accidental gaps, duplicate contours, scribbles, tiny crowded details and dense repeated patterns.",
+      "source_locator": "native-receipt.md: autonomous brief / docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "lines"
+      ],
+      "disposition": "represented",
+      "reason": "Reviewed by root against native frozen documentary receipt; no generation"
+    },
+    {
+      "id": "white-spacing",
+      "text": "Show two visible eyes looking downward at the arm-made bow tie. In each eye, draw the outer eye boundary, iris boundary and pupil boundary as separate closed magenta contours, with clearly visible white interiors and white separation between neighboring contours. Keep the pupils hollow, never solid dots, and do not add eye highlights. / Use one uniform, clearly readable stroke width for external contours and internal lines. Make strokes smooth, continuous and opaque. Close the boundaries of enclosed regions; the brows and closed mouth may remain intentional open strokes. Keep nearby arms, loops, facial contours and suction cups visibly separated. Avoid accidental gaps, duplicate contours, scribbles, tiny crowded details and dense repeated patterns.",
+      "source_locator": "native-receipt.md: autonomous brief / docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "eyes",
+        "lines"
+      ],
+      "disposition": "represented",
+      "reason": "Reviewed by root against native frozen documentary receipt; no generation"
+    },
+    {
+      "id": "full-body",
+      "text": "Compose on a square 1:1 canvas. Center the complete octopus, protecting the head, both upper loops and all eight arm tips from cropping. Aim for generous white margins of about five percent on each side. Keep the background empty and white, without ground lines, cast shadows, props, external decorative marks, motion symbols, text, labels or watermarks. Return only the illustration.",
+      "source_locator": "native-receipt.md: autonomous brief / docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "frame"
+      ],
+      "disposition": "represented",
+      "reason": "Reviewed by root against native frozen documentary receipt; no generation"
+    },
+    {
+      "id": "protected-tips",
+      "text": "Compose on a square 1:1 canvas. Center the complete octopus, protecting the head, both upper loops and all eight arm tips from cropping. Aim for generous white margins of about five percent on each side. Keep the background empty and white, without ground lines, cast shadows, props, external decorative marks, motion symbols, text, labels or watermarks. Return only the illustration.",
+      "source_locator": "native-receipt.md: autonomous brief / docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "frame"
+      ],
+      "disposition": "represented",
+      "reason": "Reviewed by root against native frozen documentary receipt; no generation"
+    },
+    {
+      "id": "magenta-only",
+      "text": "Use solid magenta #FF00FF, RGB 255, 0, 255, for every drawing stroke. Keep the background and every enclosed interior pure white #FFFFFF, RGB 255, 255, 255. Reserve magenta exclusively for lines. Do not add filled surfaces, solid patches, other ink colors, shadows, shading, hatching, gradients, textures or translucent marks.",
+      "source_locator": "native-receipt.md: autonomous brief / docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "ink"
+      ],
+      "disposition": "represented",
+      "reason": "Reviewed by root against native frozen documentary receipt; no generation"
+    },
+    {
+      "id": "no-external-decoration",
+      "text": "Compose on a square 1:1 canvas. Center the complete octopus, protecting the head, both upper loops and all eight arm tips from cropping. Aim for generous white margins of about five percent on each side. Keep the background empty and white, without ground lines, cast shadows, props, external decorative marks, motion symbols, text, labels or watermarks. Return only the illustration.",
+      "source_locator": "native-receipt.md: autonomous brief / docs/modes.md",
+      "condition": true,
+      "clause_ids": [
+        "frame"
+      ],
+      "disposition": "represented",
+      "reason": "Reviewed by root against native frozen documentary receipt; no generation"
+    }
+  ],
+  "payload": {
+    "prompt": "Create an original full-body Doodle illustration of one octopus as clean, vector-like technical line art for later stroke extraction in TrazoStudio. Use the basic variant: a compact, expressive silhouette, simple recognizable shapes and only essential internal details.\n\nThis octopus is pompous and ceremonious, determined to look exceptionally elegant. Two upper arms curl inward beneath its head into two large, separate sideways loops that imitate an extravagant bow tie. Keep their attachment to the body clearly visible: the bow-tie shape consists entirely of these two arms, with no garment or accessory. The remaining six arms fan out below in staggered, asymmetrical curves. Show exactly eight coherent arms in total, without extra limbs or human hands. Tilt the rounded mantle slightly to the right. Give it arched brows and a short, closed, self-satisfied mouth. Include only a few large, widely spaced hollow suction-cup ovals on exposed undersides.\n\nShow two visible eyes looking downward at the arm-made bow tie. In each eye, draw the outer eye boundary, iris boundary and pupil boundary as separate closed magenta contours, with clearly visible white interiors and white separation between neighboring contours. Keep the pupils hollow, never solid dots, and do not add eye highlights.\n\nUse one uniform, clearly readable stroke width for external contours and internal lines. Make strokes smooth, continuous and opaque. Close the boundaries of enclosed regions; the brows and closed mouth may remain intentional open strokes. Keep nearby arms, loops, facial contours and suction cups visibly separated. Avoid accidental gaps, duplicate contours, scribbles, tiny crowded details and dense repeated patterns.\n\nUse solid magenta #FF00FF, RGB 255, 0, 255, for every drawing stroke. Keep the background and every enclosed interior pure white #FFFFFF, RGB 255, 255, 255. Reserve magenta exclusively for lines. Do not add filled surfaces, solid patches, other ink colors, shadows, shading, hatching, gradients, textures or translucent marks.\n\nCompose on a square 1:1 canvas. Center the complete octopus, protecting the head, both upper loops and all eight arm tips from cropping. Aim for generous white margins of about five percent on each side. Keep the background empty and white, without ground lines, cast shadows, props, external decorative marks, motion symbols, text, labels or watermarks. Return only the illustration.",
+    "transparent_background": false
+  },
+  "semantic_review": {
+    "status": "reviewed",
+    "notes": "Root reviewed the exact native prepared payload without edits: retains eight arms, faux bow tie made from arms without accessory, glance, basic width, hollow eye regions, no MARK, protected extremities, square white empty background. Color/margins/extraction remain requests, not demonstrated results."
+  },
+  "unverified_capabilities": [
+    "generative execution",
+    "exact RGB",
+    "native size",
+    "extraction/coloring/animation",
+    "generative equivalence"
+  ],
+  "conflicts": [],
+  "authorization_scope": "DOCUMENTARY_ONLY",
+  "record_assembly": "Root assembled traceability after read-only native test; native agent did not run checker or write files."
+}

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "0.1.0",
+  "version": "0.1.0-doodle-v2.1-rc.1",
   "dimension": "illustration",
   "styles": [
     {
@@ -13,9 +13,10 @@
     {
       "id": "doodle",
       "name": "Doodle",
-      "guidance": "Use loose, playful visual shorthand with simple curves and expressive gestures; avoid scratchy construction marks.",
+      "guidance": "Use accepted Doodle V2.1 artistic direction: personality and intention before geometry; selective exaggeration, expressive simplicity and readable acting. Invent a specific comic premise only when humor is requested; preserve explicit constraints. No technical MARK permission follows from this style.",
       "basic": "Use a compact silhouette and only the lines needed to read the subject.",
-      "advanced": "Use subordinate expressive details and line hierarchy while keeping the spontaneous Doodle vocabulary."
+      "advanced": "Use subordinate expressive details and line hierarchy while keeping the spontaneous Doodle vocabulary.",
+      "direction_reference": "docs/dibujante-bocetos/doodle-v2.1.md"
     },
     {
       "id": "anime",
