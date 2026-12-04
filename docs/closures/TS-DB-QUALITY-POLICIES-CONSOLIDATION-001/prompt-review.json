@@ -1,0 +1,1371 @@
+{
+  "scope": "three focused documentary cases, no generation or campaign",
+  "reviewed_by": "implementer; no independent/native agent evaluation",
+  "cases": [
+    {
+      "case": "basic-authorized-mark",
+      "preflight": {
+        "ok": true,
+        "errors": [],
+        "scope": "structural integration only; not semantic certification or generative equivalence"
+      },
+      "prompt_sha256": "a6f58dac5823602c7dd4d253dc38651f643005c872ed4c60a3a622e0973d4b1c",
+      "record": {
+        "resolution": {
+          "styles": {
+            "mode": "boceto",
+            "variant": "basic",
+            "illustration": {
+              "id": "doodle",
+              "guidance": "Use accepted Doodle V2.1 artistic direction: personality and intention before geometry; selective exaggeration, expressive simplicity and readable acting. Invent a specific comic premise only when humor is requested; preserve explicit constraints. No technical MARK permission follows from this style.",
+              "variant_guidance": "Use a compact silhouette and only the lines needed to read the subject."
+            },
+            "coloring": {
+              "id": "sin-color",
+              "guidance": "Leave all interiors and the background white. Apply no fills, textures or shadows."
+            }
+          },
+          "format_request": "1:1",
+          "humor_requested": false,
+          "artistic_direction": "docs/dibujante-bocetos/doodle-v2.1.md",
+          "technical_contract": "boceto-mark-v21",
+          "eye_representation": "dot-eyes",
+          "marks_enabled": true,
+          "marks": [
+            "two dot eyes"
+          ],
+          "mark_authorization": "Hypothetical documentary fixture only; no generation authorized",
+          "operation": "original",
+          "required_obligations": [
+            "user",
+            "artistic-decisions",
+            "style",
+            "variant",
+            "format",
+            "ink",
+            "surfaces",
+            "eyes",
+            "line-integrity",
+            "background",
+            "restrictions",
+            "artistic-quality",
+            "master-detail",
+            "stroke-visibility",
+            "mark-authorization",
+            "mark-features"
+          ],
+          "generation_authorized": false,
+          "note": "Resolution is not permission to generate. The agent must preserve actual user authorization separately."
+        },
+        "user_requirements": [
+          "Documentary composition fixture requested by the consolidation mandate; no image generation."
+        ],
+        "artistic_decisions": {
+          "subject": "joyful hippo from existing style-contract example",
+          "style": "doodle",
+          "composition": "full body with protected framing",
+          "acting": "expressive stable pose"
+        },
+        "authorization_scope": {
+          "execution_authorized": false,
+          "source": "TS-DB-QUALITY-POLICIES-CONSOLIDATION-001",
+          "purpose": "documentary verification only"
+        },
+        "clauses": [
+          {
+            "id": "art",
+            "text": "A distinctive Doodle hippopotamus with a joyful expression, clear personality and an expressive stable pose. Use a coherent full-body composition with protected extremities and accessories, generous margins and the requested 1:1 aspect ratio.",
+            "source_ids": [
+              "user",
+              "artistic-decisions",
+              "style",
+              "format",
+              "artistic-quality"
+            ]
+          },
+          {
+            "id": "strokes",
+            "text": "Use one uniform, sufficiently robust stroke width for all structural contours, secondary lines and essential details. Strong, bold and clearly defined primary strokes; every secondary line and detail must remain fully visible and readable. No hairline strokes. No faint, washed-out or translucent structural lines. No loss of structural details caused by insufficient stroke thickness. Keep strokes continuous, opaque and clearly contrasted; simplify only nonessential complexity.",
+            "source_ids": [
+              "variant",
+              "line-integrity",
+              "master-detail",
+              "stroke-visibility",
+              "primary-strength",
+              "secondary-visibility",
+              "detail-robustness",
+              "uniform-width",
+              "no-hairlines",
+              "opaque-contrast",
+              "structural-conservation"
+            ]
+          },
+          {
+            "id": "ink",
+            "text": "Use solid magenta for structural lines and exactly the two expressly authorized dot eyes. Keep the background and every other enclosed interior pure white; no other fills, shading, textures or accidental solid patches. Close regional boundaries while leaving intentional open folds open.",
+            "source_ids": [
+              "ink",
+              "surfaces"
+            ]
+          },
+          {
+            "id": "eyes-and-background",
+            "text": "Represent the two eyes as two distinct readable solid magenta dots, intentionally simplifying the entire eyes; do not add separate eye, iris or pupil contours. Keep the white background empty, without unrelated decoration or cast shadows. These two explicit marks do not relax structural visibility or the exclusive reservation of magenta.",
+            "source_ids": [
+              "eyes",
+              "mark-features",
+              "background",
+              "restrictions"
+            ]
+          }
+        ],
+        "obligations": [
+          {
+            "id": "user",
+            "text": "user",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "art"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "artistic-decisions",
+            "text": "artistic decisions",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "art"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "style",
+            "text": "style",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "art"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "format",
+            "text": "format",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "art"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "artistic-quality",
+            "text": "artistic quality",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "art"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "variant",
+            "text": "variant",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "strokes"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "line-integrity",
+            "text": "line integrity",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "strokes"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "master-detail",
+            "text": "master detail",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "strokes"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "stroke-visibility",
+            "text": "stroke visibility",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "strokes"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "primary-strength",
+            "text": "primary strength",
+            "source_locator": ".agents/skills/composicion-prompt-imagen/references/stroke-visibility.md",
+            "condition": true,
+            "clause_ids": [
+              "strokes"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "secondary-visibility",
+            "text": "secondary visibility",
+            "source_locator": ".agents/skills/composicion-prompt-imagen/references/stroke-visibility.md",
+            "condition": true,
+            "clause_ids": [
+              "strokes"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "detail-robustness",
+            "text": "detail robustness",
+            "source_locator": ".agents/skills/composicion-prompt-imagen/references/stroke-visibility.md",
+            "condition": true,
+            "clause_ids": [
+              "strokes"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "uniform-width",
+            "text": "uniform width",
+            "source_locator": ".agents/skills/composicion-prompt-imagen/references/stroke-visibility.md",
+            "condition": true,
+            "clause_ids": [
+              "strokes"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "no-hairlines",
+            "text": "no hairlines",
+            "source_locator": ".agents/skills/composicion-prompt-imagen/references/stroke-visibility.md",
+            "condition": true,
+            "clause_ids": [
+              "strokes"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "opaque-contrast",
+            "text": "opaque contrast",
+            "source_locator": ".agents/skills/composicion-prompt-imagen/references/stroke-visibility.md",
+            "condition": true,
+            "clause_ids": [
+              "strokes"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "structural-conservation",
+            "text": "structural conservation",
+            "source_locator": ".agents/skills/composicion-prompt-imagen/references/stroke-visibility.md",
+            "condition": true,
+            "clause_ids": [
+              "strokes"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "ink",
+            "text": "ink",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "ink"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "surfaces",
+            "text": "surfaces",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "ink"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "eyes",
+            "text": "eyes",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "eyes-and-background"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "mark-features",
+            "text": "mark features",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "eyes-and-background"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "background",
+            "text": "background",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "eyes-and-background"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "restrictions",
+            "text": "restrictions",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "eyes-and-background"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "native-capacity",
+            "text": "Inspect the real generation-tool schema; select the largest supported compatible native resolution and the highest reasonable quality if exposed. If controls are absent, record native maximum unverified; invent no parameters.",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [],
+            "disposition": "agent_only",
+            "reason": "Operational duty outside visual generator instructions; execution prohibited for this documentary fixture."
+          },
+          {
+            "id": "original-preservation",
+            "text": "Preserve original bytes and record measured dimensions separately from adaptations.",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [],
+            "disposition": "agent_only",
+            "reason": "Operational duty outside visual generator instructions; execution prohibited for this documentary fixture."
+          },
+          {
+            "id": "official-mask",
+            "text": "Before definitive production acceptance require a functional official mask; delegate to mask operator if necessary and retain provisional acceptance.",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [],
+            "disposition": "agent_only",
+            "reason": "Operational duty outside visual generator instructions; execution prohibited for this documentary fixture."
+          },
+          {
+            "id": "correction-budget",
+            "text": "Calibrate using existing official controls without fill contamination, then corrective regeneration only within the authorized budget; no generation is authorized in this fixture.",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [],
+            "disposition": "agent_only",
+            "reason": "Operational duty outside visual generator instructions; execution prohibited for this documentary fixture."
+          },
+          {
+            "id": "mark-authorization",
+            "text": "Hypothetical case-specific authorization for exactly two dot eyes; documentary use only, not a real production permission.",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [],
+            "disposition": "agent_only",
+            "reason": "Operational duty outside visual generator instructions; execution prohibited for this documentary fixture."
+          }
+        ],
+        "payload": {
+          "prompt": "A distinctive Doodle hippopotamus with a joyful expression, clear personality and an expressive stable pose. Use a coherent full-body composition with protected extremities and accessories, generous margins and the requested 1:1 aspect ratio.\n\nUse one uniform, sufficiently robust stroke width for all structural contours, secondary lines and essential details. Strong, bold and clearly defined primary strokes; every secondary line and detail must remain fully visible and readable. No hairline strokes. No faint, washed-out or translucent structural lines. No loss of structural details caused by insufficient stroke thickness. Keep strokes continuous, opaque and clearly contrasted; simplify only nonessential complexity.\n\nUse solid magenta for structural lines and exactly the two expressly authorized dot eyes. Keep the background and every other enclosed interior pure white; no other fills, shading, textures or accidental solid patches. Close regional boundaries while leaving intentional open folds open.\n\nRepresent the two eyes as two distinct readable solid magenta dots, intentionally simplifying the entire eyes; do not add separate eye, iris or pupil contours. Keep the white background empty, without unrelated decoration or cast shadows. These two explicit marks do not relax structural visibility or the exclusive reservation of magenta.",
+          "transparent_background": false
+        },
+        "semantic_review": {
+          "status": "reviewed",
+          "notes": "Implementer compared the effective clauses against the three policies. Artistic intent and framing are explicit; advanced has all seven stroke instructions and distinct hierarchy; basic retains one robust width. Color includes base, shadow, light, reflection, background and effects outside the magenta detection band. MARK stays limited to its two declared monochrome eyes and retains visibility. Native controls, original, official mask and budget remain operational duties. No generative or artistic equivalence is inferred."
+        },
+        "unverified_capabilities": [
+          "Underlying image model and native resolution/quality controls not exposed by the session image tool.",
+          "No image generated, measured, extracted or artistically evaluated."
+        ],
+        "conflicts": []
+      }
+    },
+    {
+      "case": "advanced-cel-shading",
+      "preflight": {
+        "ok": true,
+        "errors": [],
+        "scope": "structural integration only; not semantic certification or generative equivalence"
+      },
+      "prompt_sha256": "70fd1b88b3a5946b0a85e66eeeb075473f6550fd042d8833076f705ddec4fbb2",
+      "record": {
+        "resolution": {
+          "styles": {
+            "mode": "ilustracion-color",
+            "variant": "advanced",
+            "illustration": {
+              "id": "doodle",
+              "guidance": "Use accepted Doodle V2.1 artistic direction: personality and intention before geometry; selective exaggeration, expressive simplicity and readable acting. Invent a specific comic premise only when humor is requested; preserve explicit constraints. No technical MARK permission follows from this style.",
+              "variant_guidance": "Use subordinate expressive details and line hierarchy while keeping the spontaneous Doodle vocabulary."
+            },
+            "coloring": {
+              "id": "cel-shading",
+              "guidance": "Use a base tone, shadow and highlight in main color families where readable, with hard edges and a coherent light direction. Do not outline tonal transitions in magenta; no gradients or textures."
+            }
+          },
+          "format_request": "16:9",
+          "humor_requested": false,
+          "artistic_direction": "docs/dibujante-bocetos/doodle-v2.1.md",
+          "technical_contract": "cel-shading",
+          "eye_representation": "color-pupils",
+          "marks_enabled": false,
+          "marks": [],
+          "mark_authorization": null,
+          "operation": "original",
+          "required_obligations": [
+            "user",
+            "artistic-decisions",
+            "style",
+            "variant",
+            "format",
+            "ink",
+            "surfaces",
+            "eyes",
+            "line-integrity",
+            "background",
+            "restrictions",
+            "artistic-quality",
+            "master-detail",
+            "stroke-visibility",
+            "stroke-hierarchy",
+            "palette",
+            "chromatic-separation",
+            "coloring-treatment"
+          ],
+          "generation_authorized": false,
+          "note": "Resolution is not permission to generate. The agent must preserve actual user authorization separately."
+        },
+        "user_requirements": [
+          "Documentary composition fixture requested by the consolidation mandate; no image generation."
+        ],
+        "artistic_decisions": {
+          "subject": "joyful hippo from existing style-contract example",
+          "style": "doodle",
+          "composition": "full body with protected framing",
+          "acting": "expressive stable pose"
+        },
+        "authorization_scope": {
+          "execution_authorized": false,
+          "source": "TS-DB-QUALITY-POLICIES-CONSOLIDATION-001",
+          "purpose": "documentary verification only"
+        },
+        "clauses": [
+          {
+            "id": "art",
+            "text": "A distinctive Doodle hippopotamus with a joyful expression, clear personality and an expressive stable pose. Use a coherent full-body composition with protected extremities and accessories, generous margins and the requested 16:9 aspect ratio.",
+            "source_ids": [
+              "user",
+              "artistic-decisions",
+              "style",
+              "format",
+              "artistic-quality"
+            ]
+          },
+          {
+            "id": "strokes",
+            "text": "Strong, bold and clearly defined primary strokes, thick, expressive and structurally dominant. Clearly visible secondary strokes. Fine but sufficiently robust and readable detail strokes. Strong visual hierarchy between primary and secondary contours. No hairline strokes. No faint, washed-out or translucent structural lines. No loss of structural details caused by insufficient stroke thickness. Keep structural ink continuous, opaque and clearly contrasted. Add only meaningful details; retain artistically valuable tapered endings compatible with successful extraction.",
+            "source_ids": [
+              "variant",
+              "line-integrity",
+              "master-detail",
+              "stroke-visibility",
+              "stroke-hierarchy",
+              "primary-strength",
+              "secondary-visibility",
+              "detail-robustness",
+              "perceptible-hierarchy",
+              "no-hairlines",
+              "opaque-contrast",
+              "structural-conservation"
+            ]
+          },
+          {
+            "id": "color",
+            "text": "Use solid magenta for every exterior and interior structural stroke. Reserve the magenta detection band exclusively for structural ink. Keep all base colors, shadows, lights, reflections, backgrounds and any permitted textures or effects sufficiently separated from that detection band. Use Cel Shading with coherent hard-edged base, shadow and light families; tonal boundaries are not magenta structural lines.",
+            "source_ids": [
+              "ink",
+              "surfaces",
+              "palette",
+              "chromatic-separation",
+              "coloring-treatment",
+              "base-separation",
+              "shadow-separation",
+              "light-separation",
+              "reflection-separation",
+              "background-separation",
+              "effect-separation"
+            ]
+          },
+          {
+            "id": "eyes-and-background",
+            "text": "Keep the eye contours distinct and the pupil centers dark and non-magenta; distinguish sclera, iris and pupil when represented. Use a clean white background without unrelated decoration or cast shadows.",
+            "source_ids": [
+              "eyes",
+              "background",
+              "restrictions"
+            ]
+          }
+        ],
+        "obligations": [
+          {
+            "id": "user",
+            "text": "user",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "art"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "artistic-decisions",
+            "text": "artistic decisions",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "art"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "style",
+            "text": "style",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "art"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "format",
+            "text": "format",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "art"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "artistic-quality",
+            "text": "artistic quality",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "art"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "variant",
+            "text": "variant",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "strokes"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "line-integrity",
+            "text": "line integrity",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "strokes"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "master-detail",
+            "text": "master detail",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "strokes"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "stroke-visibility",
+            "text": "stroke visibility",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "strokes"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "stroke-hierarchy",
+            "text": "stroke hierarchy",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "strokes"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "primary-strength",
+            "text": "primary strength",
+            "source_locator": ".agents/skills/composicion-prompt-imagen/references/stroke-visibility.md",
+            "condition": true,
+            "clause_ids": [
+              "strokes"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "secondary-visibility",
+            "text": "secondary visibility",
+            "source_locator": ".agents/skills/composicion-prompt-imagen/references/stroke-visibility.md",
+            "condition": true,
+            "clause_ids": [
+              "strokes"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "detail-robustness",
+            "text": "detail robustness",
+            "source_locator": ".agents/skills/composicion-prompt-imagen/references/stroke-visibility.md",
+            "condition": true,
+            "clause_ids": [
+              "strokes"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "perceptible-hierarchy",
+            "text": "perceptible hierarchy",
+            "source_locator": ".agents/skills/composicion-prompt-imagen/references/stroke-visibility.md",
+            "condition": true,
+            "clause_ids": [
+              "strokes"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "no-hairlines",
+            "text": "no hairlines",
+            "source_locator": ".agents/skills/composicion-prompt-imagen/references/stroke-visibility.md",
+            "condition": true,
+            "clause_ids": [
+              "strokes"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "opaque-contrast",
+            "text": "opaque contrast",
+            "source_locator": ".agents/skills/composicion-prompt-imagen/references/stroke-visibility.md",
+            "condition": true,
+            "clause_ids": [
+              "strokes"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "structural-conservation",
+            "text": "structural conservation",
+            "source_locator": ".agents/skills/composicion-prompt-imagen/references/stroke-visibility.md",
+            "condition": true,
+            "clause_ids": [
+              "strokes"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "ink",
+            "text": "ink",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "color"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "surfaces",
+            "text": "surfaces",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "color"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "palette",
+            "text": "palette",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "color"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "chromatic-separation",
+            "text": "chromatic separation",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "color"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "coloring-treatment",
+            "text": "coloring treatment",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "color"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "base-separation",
+            "text": "base separation",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "color"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "shadow-separation",
+            "text": "shadow separation",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "color"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "light-separation",
+            "text": "light separation",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "color"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "reflection-separation",
+            "text": "reflection separation",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "color"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "background-separation",
+            "text": "background separation",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "color"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "effect-separation",
+            "text": "effect separation",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "color"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "eyes",
+            "text": "eyes",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "eyes-and-background"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "background",
+            "text": "background",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "eyes-and-background"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "restrictions",
+            "text": "restrictions",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "eyes-and-background"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "native-capacity",
+            "text": "Inspect the real generation-tool schema; select the largest supported compatible native resolution and the highest reasonable quality if exposed. If controls are absent, record native maximum unverified; invent no parameters.",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [],
+            "disposition": "agent_only",
+            "reason": "Operational duty outside visual generator instructions; execution prohibited for this documentary fixture."
+          },
+          {
+            "id": "original-preservation",
+            "text": "Preserve original bytes and record measured dimensions separately from adaptations.",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [],
+            "disposition": "agent_only",
+            "reason": "Operational duty outside visual generator instructions; execution prohibited for this documentary fixture."
+          },
+          {
+            "id": "official-mask",
+            "text": "Before definitive production acceptance require a functional official mask; delegate to mask operator if necessary and retain provisional acceptance.",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [],
+            "disposition": "agent_only",
+            "reason": "Operational duty outside visual generator instructions; execution prohibited for this documentary fixture."
+          },
+          {
+            "id": "correction-budget",
+            "text": "Calibrate using existing official controls without fill contamination, then corrective regeneration only within the authorized budget; no generation is authorized in this fixture.",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [],
+            "disposition": "agent_only",
+            "reason": "Operational duty outside visual generator instructions; execution prohibited for this documentary fixture."
+          }
+        ],
+        "payload": {
+          "prompt": "A distinctive Doodle hippopotamus with a joyful expression, clear personality and an expressive stable pose. Use a coherent full-body composition with protected extremities and accessories, generous margins and the requested 16:9 aspect ratio.\n\nStrong, bold and clearly defined primary strokes, thick, expressive and structurally dominant. Clearly visible secondary strokes. Fine but sufficiently robust and readable detail strokes. Strong visual hierarchy between primary and secondary contours. No hairline strokes. No faint, washed-out or translucent structural lines. No loss of structural details caused by insufficient stroke thickness. Keep structural ink continuous, opaque and clearly contrasted. Add only meaningful details; retain artistically valuable tapered endings compatible with successful extraction.\n\nUse solid magenta for every exterior and interior structural stroke. Reserve the magenta detection band exclusively for structural ink. Keep all base colors, shadows, lights, reflections, backgrounds and any permitted textures or effects sufficiently separated from that detection band. Use Cel Shading with coherent hard-edged base, shadow and light families; tonal boundaries are not magenta structural lines.\n\nKeep the eye contours distinct and the pupil centers dark and non-magenta; distinguish sclera, iris and pupil when represented. Use a clean white background without unrelated decoration or cast shadows.",
+          "transparent_background": false
+        },
+        "semantic_review": {
+          "status": "reviewed",
+          "notes": "Implementer compared the effective clauses against the three policies. Artistic intent and framing are explicit; advanced has all seven stroke instructions and distinct hierarchy; basic retains one robust width. Color includes base, shadow, light, reflection, background and effects outside the magenta detection band. MARK stays limited to its two declared monochrome eyes and retains visibility. Native controls, original, official mask and budget remain operational duties. No generative or artistic equivalence is inferred."
+        },
+        "unverified_capabilities": [
+          "Underlying image model and native resolution/quality controls not exposed by the session image tool.",
+          "No image generated, measured, extracted or artistically evaluated."
+        ],
+        "conflicts": []
+      }
+    },
+    {
+      "case": "basic-flat-color",
+      "preflight": {
+        "ok": true,
+        "errors": [],
+        "scope": "structural integration only; not semantic certification or generative equivalence"
+      },
+      "prompt_sha256": "3f3d1c43bcbb02683e1f9b56e635c8812a5c2ec901eb5b8a5c2c5be3ba333750",
+      "record": {
+        "resolution": {
+          "styles": {
+            "mode": "ilustracion-color",
+            "variant": "basic",
+            "illustration": {
+              "id": "doodle",
+              "guidance": "Use accepted Doodle V2.1 artistic direction: personality and intention before geometry; selective exaggeration, expressive simplicity and readable acting. Invent a specific comic premise only when humor is requested; preserve explicit constraints. No technical MARK permission follows from this style.",
+              "variant_guidance": "Use a compact silhouette and only the lines needed to read the subject."
+            },
+            "coloring": {
+              "id": "color-plano",
+              "guidance": "Use one opaque solid fill per intended region. Do not introduce gradients, shadows or texture."
+            }
+          },
+          "format_request": "1:1",
+          "humor_requested": false,
+          "artistic_direction": "docs/dibujante-bocetos/doodle-v2.1.md",
+          "technical_contract": "color-plano",
+          "eye_representation": "color-pupils",
+          "marks_enabled": false,
+          "marks": [],
+          "mark_authorization": null,
+          "operation": "original",
+          "required_obligations": [
+            "user",
+            "artistic-decisions",
+            "style",
+            "variant",
+            "format",
+            "ink",
+            "surfaces",
+            "eyes",
+            "line-integrity",
+            "background",
+            "restrictions",
+            "artistic-quality",
+            "master-detail",
+            "stroke-visibility",
+            "palette",
+            "chromatic-separation",
+            "coloring-treatment"
+          ],
+          "generation_authorized": false,
+          "note": "Resolution is not permission to generate. The agent must preserve actual user authorization separately."
+        },
+        "user_requirements": [
+          "Documentary composition fixture requested by the consolidation mandate; no image generation."
+        ],
+        "artistic_decisions": {
+          "subject": "joyful hippo from existing style-contract example",
+          "style": "doodle",
+          "composition": "full body with protected framing",
+          "acting": "expressive stable pose"
+        },
+        "authorization_scope": {
+          "execution_authorized": false,
+          "source": "TS-DB-QUALITY-POLICIES-CONSOLIDATION-001",
+          "purpose": "documentary verification only"
+        },
+        "clauses": [
+          {
+            "id": "art",
+            "text": "A distinctive Doodle hippopotamus with a joyful expression, clear personality and an expressive stable pose. Use a coherent full-body composition with protected extremities and accessories, generous margins and the requested 1:1 aspect ratio.",
+            "source_ids": [
+              "user",
+              "artistic-decisions",
+              "style",
+              "format",
+              "artistic-quality"
+            ]
+          },
+          {
+            "id": "strokes",
+            "text": "Use one uniform, sufficiently robust stroke width for all structural contours, secondary lines and essential details. Strong, bold and clearly defined primary strokes; every secondary line and detail must remain fully visible and readable. No hairline strokes. No faint, washed-out or translucent structural lines. No loss of structural details caused by insufficient stroke thickness. Keep strokes continuous, opaque and clearly contrasted; simplify only nonessential complexity.",
+            "source_ids": [
+              "variant",
+              "line-integrity",
+              "master-detail",
+              "stroke-visibility",
+              "primary-strength",
+              "secondary-visibility",
+              "detail-robustness",
+              "uniform-width",
+              "no-hairlines",
+              "opaque-contrast",
+              "structural-conservation"
+            ]
+          },
+          {
+            "id": "color",
+            "text": "Use solid magenta for every exterior and interior structural stroke. Reserve the magenta detection band exclusively for structural ink. Keep all base colors, shadows, lights, reflections, backgrounds and any permitted textures or effects sufficiently separated from that detection band. Use one clean opaque flat fill per region, without gradients, shading or textures.",
+            "source_ids": [
+              "ink",
+              "surfaces",
+              "palette",
+              "chromatic-separation",
+              "coloring-treatment",
+              "base-separation",
+              "shadow-separation",
+              "light-separation",
+              "reflection-separation",
+              "background-separation",
+              "effect-separation"
+            ]
+          },
+          {
+            "id": "eyes-and-background",
+            "text": "Keep the eye contours distinct and the pupil centers dark and non-magenta; distinguish sclera, iris and pupil when represented. Use a clean white background without unrelated decoration or cast shadows.",
+            "source_ids": [
+              "eyes",
+              "background",
+              "restrictions"
+            ]
+          }
+        ],
+        "obligations": [
+          {
+            "id": "user",
+            "text": "user",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "art"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "artistic-decisions",
+            "text": "artistic decisions",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "art"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "style",
+            "text": "style",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "art"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "format",
+            "text": "format",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "art"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "artistic-quality",
+            "text": "artistic quality",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "art"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "variant",
+            "text": "variant",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "strokes"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "line-integrity",
+            "text": "line integrity",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "strokes"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "master-detail",
+            "text": "master detail",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "strokes"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "stroke-visibility",
+            "text": "stroke visibility",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "strokes"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "primary-strength",
+            "text": "primary strength",
+            "source_locator": ".agents/skills/composicion-prompt-imagen/references/stroke-visibility.md",
+            "condition": true,
+            "clause_ids": [
+              "strokes"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "secondary-visibility",
+            "text": "secondary visibility",
+            "source_locator": ".agents/skills/composicion-prompt-imagen/references/stroke-visibility.md",
+            "condition": true,
+            "clause_ids": [
+              "strokes"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "detail-robustness",
+            "text": "detail robustness",
+            "source_locator": ".agents/skills/composicion-prompt-imagen/references/stroke-visibility.md",
+            "condition": true,
+            "clause_ids": [
+              "strokes"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "uniform-width",
+            "text": "uniform width",
+            "source_locator": ".agents/skills/composicion-prompt-imagen/references/stroke-visibility.md",
+            "condition": true,
+            "clause_ids": [
+              "strokes"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "no-hairlines",
+            "text": "no hairlines",
+            "source_locator": ".agents/skills/composicion-prompt-imagen/references/stroke-visibility.md",
+            "condition": true,
+            "clause_ids": [
+              "strokes"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "opaque-contrast",
+            "text": "opaque contrast",
+            "source_locator": ".agents/skills/composicion-prompt-imagen/references/stroke-visibility.md",
+            "condition": true,
+            "clause_ids": [
+              "strokes"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "structural-conservation",
+            "text": "structural conservation",
+            "source_locator": ".agents/skills/composicion-prompt-imagen/references/stroke-visibility.md",
+            "condition": true,
+            "clause_ids": [
+              "strokes"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "ink",
+            "text": "ink",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "color"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "surfaces",
+            "text": "surfaces",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "color"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "palette",
+            "text": "palette",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "color"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "chromatic-separation",
+            "text": "chromatic separation",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "color"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "coloring-treatment",
+            "text": "coloring treatment",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "color"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "base-separation",
+            "text": "base separation",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "color"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "shadow-separation",
+            "text": "shadow separation",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "color"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "light-separation",
+            "text": "light separation",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "color"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "reflection-separation",
+            "text": "reflection separation",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "color"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "background-separation",
+            "text": "background separation",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "color"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "effect-separation",
+            "text": "effect separation",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "color"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "eyes",
+            "text": "eyes",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "eyes-and-background"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "background",
+            "text": "background",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "eyes-and-background"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "restrictions",
+            "text": "restrictions",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [
+              "eyes-and-background"
+            ],
+            "disposition": "represented"
+          },
+          {
+            "id": "native-capacity",
+            "text": "Inspect the real generation-tool schema; select the largest supported compatible native resolution and the highest reasonable quality if exposed. If controls are absent, record native maximum unverified; invent no parameters.",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [],
+            "disposition": "agent_only",
+            "reason": "Operational duty outside visual generator instructions; execution prohibited for this documentary fixture."
+          },
+          {
+            "id": "original-preservation",
+            "text": "Preserve original bytes and record measured dimensions separately from adaptations.",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [],
+            "disposition": "agent_only",
+            "reason": "Operational duty outside visual generator instructions; execution prohibited for this documentary fixture."
+          },
+          {
+            "id": "official-mask",
+            "text": "Before definitive production acceptance require a functional official mask; delegate to mask operator if necessary and retain provisional acceptance.",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [],
+            "disposition": "agent_only",
+            "reason": "Operational duty outside visual generator instructions; execution prohibited for this documentary fixture."
+          },
+          {
+            "id": "correction-budget",
+            "text": "Calibrate using existing official controls without fill contamination, then corrective regeneration only within the authorized budget; no generation is authorized in this fixture.",
+            "source_locator": "docs/dibujante-bocetos/quality-policies.md",
+            "condition": true,
+            "clause_ids": [],
+            "disposition": "agent_only",
+            "reason": "Operational duty outside visual generator instructions; execution prohibited for this documentary fixture."
+          }
+        ],
+        "payload": {
+          "prompt": "A distinctive Doodle hippopotamus with a joyful expression, clear personality and an expressive stable pose. Use a coherent full-body composition with protected extremities and accessories, generous margins and the requested 1:1 aspect ratio.\n\nUse one uniform, sufficiently robust stroke width for all structural contours, secondary lines and essential details. Strong, bold and clearly defined primary strokes; every secondary line and detail must remain fully visible and readable. No hairline strokes. No faint, washed-out or translucent structural lines. No loss of structural details caused by insufficient stroke thickness. Keep strokes continuous, opaque and clearly contrasted; simplify only nonessential complexity.\n\nUse solid magenta for every exterior and interior structural stroke. Reserve the magenta detection band exclusively for structural ink. Keep all base colors, shadows, lights, reflections, backgrounds and any permitted textures or effects sufficiently separated from that detection band. Use one clean opaque flat fill per region, without gradients, shading or textures.\n\nKeep the eye contours distinct and the pupil centers dark and non-magenta; distinguish sclera, iris and pupil when represented. Use a clean white background without unrelated decoration or cast shadows.",
+          "transparent_background": false
+        },
+        "semantic_review": {
+          "status": "reviewed",
+          "notes": "Implementer compared the effective clauses against the three policies. Artistic intent and framing are explicit; advanced has all seven stroke instructions and distinct hierarchy; basic retains one robust width. Color includes base, shadow, light, reflection, background and effects outside the magenta detection band. MARK stays limited to its two declared monochrome eyes and retains visibility. Native controls, original, official mask and budget remain operational duties. No generative or artistic equivalence is inferred."
+        },
+        "unverified_capabilities": [
+          "Underlying image model and native resolution/quality controls not exposed by the session image tool.",
+          "No image generated, measured, extracted or artistically evaluated."
+        ],
+        "conflicts": []
+      }
+    }
+  ]
+}

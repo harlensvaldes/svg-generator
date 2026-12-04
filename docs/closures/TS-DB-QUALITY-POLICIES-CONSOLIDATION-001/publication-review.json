@@ -1,0 +1,34 @@
+{
+  "changed_or_new_paths": 105,
+  "reviewed_text_files_and_members": 353,
+  "reviewed_archives": 14,
+  "new_files_above_45MiB": [],
+  "scope": "selected canonical sources, closures and reviewed release packages; local originals and backups remain excluded",
+  "note": "Pattern scan supplements the manual source/provenance review; it is not proof of absence of sensitive content.",
+  "pre_correction_findings": [
+    {
+      "file": ".agents/skills/composicion-prompt-imagen/evidence/prompt-sources.json",
+      "category": "private-machine-path"
+    },
+    {
+      "file": "output/releases/TS-DB-QUALITY-POLICIES-CONSOLIDATION-001/packages/composicion-prompt-imagen-0.2.0-rc.2.zip::composicion-prompt-imagen/evidence/prompt-sources.json",
+      "category": "private-machine-path"
+    },
+    {
+      "file": "output/releases/TS-DB-QUALITY-POLICIES-CONSOLIDATION-001/packages/dibujante-bocetos-1.2.0-rc.2-integrado.zip::.agents/skills/composicion-prompt-imagen/evidence/prompt-sources.json",
+      "category": "private-machine-path"
+    },
+    {
+      "file": "output/releases/TS-DB-QUALITY-POLICIES-CONSOLIDATION-001/previous-packages/composicion-prompt-imagen-0.2.0-rc.1.zip::composicion-prompt-imagen/evidence/prompt-sources.json",
+      "category": "private-machine-path"
+    },
+    {
+      "file": "output/releases/TS-DB-QUALITY-POLICIES-CONSOLIDATION-001/previous-packages/dibujante-bocetos-1.2.0-rc.1-integrado.zip::.agents/skills/composicion-prompt-imagen/evidence/prompt-sources.json",
+      "category": "private-machine-path"
+    }
+  ],
+  "final_pattern_findings": [],
+  "final_reviewed_text_files_and_members": 264,
+  "final_reviewed_archives": 12,
+  "correction": "Portable candidate copy plus new rc.3 identities; immutable original and initial archives kept local."
+}

@@ -1,0 +1,77 @@
+{
+  "agent": "1.2.0-rc.3",
+  "skills": {
+    "estilos-ilustracion": "0.2.0-rc.2",
+    "estilos-coloreado": "0.2.0-rc.2",
+    "formatos-boceto": "0.4.0-rc.2",
+    "trazostudio-magenta": "1.1.0-rc.2",
+    "validacion-boceto": "0.2.0-rc.2",
+    "composicion-prompt-imagen": "0.2.0-rc.3"
+  },
+  "vs_last_immutable_before_consolidation": {
+    "trazostudio-magenta": {
+      "last_package": "output/validation/TS-DB-MASTER-IMAGE-QUALITY-001/packages/trazostudio-magenta-1.1.0-rc.1.zip",
+      "sha256": "6ca9157fda4ee671fdbdd7478a9219ba2c56e716576f3d90a4f471dbd190228c",
+      "changed": [
+        "SKILL.md",
+        "references/advanced-variant.md",
+        "references/common-prompt.md",
+        "references/graphic-planning.md",
+        "references/validation.md"
+      ]
+    },
+    "formatos-boceto": {
+      "last_package": "output/validation/TS-DB-MASTER-IMAGE-QUALITY-001/packages/formatos-boceto-0.4.0-rc.1.zip",
+      "sha256": "bbbfe9ef6a1e2a93068fc1a228a87e9e7919aaf1b560198ce6b7e3ebc404bc79",
+      "changed": []
+    },
+    "estilos-ilustracion": {
+      "last_package": "output/validation/TS-DB-MASTER-IMAGE-QUALITY-001/packages/estilos-ilustracion-0.2.0-rc.1.zip",
+      "sha256": "515ed2640c8fc9e5c05a5ff9df424c9f7bada35011a9d4a5158d0365ec366e4f",
+      "changed": [
+        "SKILL.md"
+      ]
+    },
+    "estilos-coloreado": {
+      "last_package": "output/validation/TS-DB-MASTER-IMAGE-QUALITY-001/packages/estilos-coloreado-0.2.0-rc.1.zip",
+      "sha256": "7bab9a18e76b4f3f92393592d91585306b43580a2fb56d7d3588240a439bf24c",
+      "changed": []
+    },
+    "composicion-prompt-imagen": {
+      "last_package": "output/validation/TS-DB-MASTER-IMAGE-QUALITY-001/packages/composicion-prompt-imagen-0.2.0-rc.1.zip",
+      "sha256": "2138e29e23859991e5dffe81c7dce2b6f6d915e56dc9fdeccfdf43ca6244a4bd",
+      "changed": [
+        "SKILL.md",
+        "references/contract.md",
+        "references/stroke-visibility.md"
+      ]
+    },
+    "validacion-boceto": {
+      "last_package": "output/validation/TS-DB-MASTER-IMAGE-QUALITY-001/packages/validacion-boceto-0.2.0-rc.1.zip",
+      "sha256": "4b53288af992bb9b276ee8ac220dc9168615693f716de7ac02567d245e940fac",
+      "changed": [
+        "SKILL.md",
+        "references/defect-classification.md",
+        "references/quality-contract.md",
+        "references/stroke-visibility-policy.md",
+        "references/technical-validation.md"
+      ]
+    }
+  },
+  "agent_before_vs_last_immutable": {
+    "package": "output/validation/TS-DB-MASTER-IMAGE-QUALITY-001/packages/dibujante-bocetos-1.2.0-rc.1-integrado.zip",
+    "changed": [
+      "agents/dibujante-bocetos/dependencies.lock.json"
+    ]
+  },
+  "revision_reason": {
+    "dibujante-bocetos": "common policies, current installation status, new reception ID and integration preflight",
+    "trazostudio-magenta": "stroke visibility/extractability policy plus candidate revision",
+    "estilos-ilustracion": "stroke hierarchy/robustness policy plus candidate revision",
+    "estilos-coloreado": "full magenta-band reservation for all color treatments and effective prompt",
+    "formatos-boceto": "largest supported native resolution and explicit unknown state without controls",
+    "composicion-prompt-imagen": "conservation of all three policies during prompt condensation",
+    "validacion-boceto": "official mask gate, calibrated recovery and budgeted corrective regeneration"
+  },
+  "immutable_revision_note": "rc.2 integrated/compositor archives contain inherited machine paths, remain immutable and local; rc.3 uses a portable copy. Five unaffected rc.2 skill ZIPs reused byte for byte."
+}

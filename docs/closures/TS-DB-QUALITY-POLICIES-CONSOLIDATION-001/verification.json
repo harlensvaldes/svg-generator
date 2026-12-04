@@ -1,0 +1,147 @@
+{
+  "packages": [
+    {
+      "file": "dibujante-bocetos-1.2.0-rc.3-integrado.zip",
+      "sha256": "be1e884a6f09fbc032625fa4317e51580228c71b9706bd26829c6037d82d51e0",
+      "ok": true,
+      "component": "dibujante-bocetos",
+      "version": "1.2.0-rc.3",
+      "payload_files": 83,
+      "installed_bytes_verified": true
+    },
+    {
+      "file": "estilos-ilustracion-0.2.0-rc.2.zip",
+      "sha256": "6815dad6000191e6117d3aca9c9acc5090fff399da4299ff9c27860c1f98cfcf",
+      "ok": true,
+      "component": "estilos-ilustracion",
+      "version": "0.2.0-rc.2",
+      "payload_files": 2,
+      "installed_bytes_verified": true
+    },
+    {
+      "file": "estilos-coloreado-0.2.0-rc.2.zip",
+      "sha256": "9cb41f8c6ed8eb38a92563ab7398c265e1ce6ef7b617101df4b8e522077abb91",
+      "ok": true,
+      "component": "estilos-coloreado",
+      "version": "0.2.0-rc.2",
+      "payload_files": 2,
+      "installed_bytes_verified": true
+    },
+    {
+      "file": "formatos-boceto-0.4.0-rc.2.zip",
+      "sha256": "5f154fa6dc19dd2d98871b3a53e5510c680ad2cf5740969eaea846d3006f5655",
+      "ok": true,
+      "component": "formatos-boceto",
+      "version": "0.4.0-rc.2",
+      "payload_files": 24,
+      "installed_bytes_verified": true
+    },
+    {
+      "file": "trazostudio-magenta-1.1.0-rc.2.zip",
+      "sha256": "64254fb078d4b045d0777dff2b68ceadceb06a841b9d090a8ed24f3c066ed724",
+      "ok": true,
+      "component": "trazostudio-magenta",
+      "version": "1.1.0-rc.2",
+      "payload_files": 7,
+      "installed_bytes_verified": true
+    },
+    {
+      "file": "validacion-boceto-0.2.0-rc.2.zip",
+      "sha256": "65bbaab1f9c2fdcbc9ecf05109d90be71640fc4d0f7c85572e9db3ea1a1d0274",
+      "ok": true,
+      "component": "validacion-boceto",
+      "version": "0.2.0-rc.2",
+      "payload_files": 7,
+      "installed_bytes_verified": true
+    },
+    {
+      "file": "composicion-prompt-imagen-0.2.0-rc.3.zip",
+      "sha256": "53cf455e28293c08abf606e41c98113ef247614dcfb91142db7d1a271b0ad684",
+      "ok": true,
+      "component": "composicion-prompt-imagen",
+      "version": "0.2.0-rc.3",
+      "payload_files": 25,
+      "installed_bytes_verified": true
+    }
+  ],
+  "operational_preflight": {
+    "ok": true,
+    "mismatches": [],
+    "candidate": "dibujante-bocetos 1.2.0-rc.3",
+    "versions": {
+      "estilos-ilustracion": "0.2.0-rc.2",
+      "estilos-coloreado": "0.2.0-rc.2",
+      "formatos-boceto": "0.4.0-rc.2",
+      "trazostudio-magenta": "1.1.0-rc.2",
+      "validacion-boceto": "0.2.0-rc.2",
+      "composicion-prompt-imagen": "0.2.0-rc.3"
+    }
+  },
+  "extracted_preflight": {
+    "ok": true,
+    "mismatches": [],
+    "candidate": "dibujante-bocetos 1.2.0-rc.3",
+    "versions": {
+      "estilos-ilustracion": "0.2.0-rc.2",
+      "estilos-coloreado": "0.2.0-rc.2",
+      "formatos-boceto": "0.4.0-rc.2",
+      "trazostudio-magenta": "1.1.0-rc.2",
+      "validacion-boceto": "0.2.0-rc.2",
+      "composicion-prompt-imagen": "0.2.0-rc.3"
+    }
+  },
+  "skill_validator": {
+    "passed": 6,
+    "interpreter": ".venv/Scripts/python.exe",
+    "utf8": true
+  },
+  "focused_tests": {
+    "candidate_integration": 21,
+    "packaging": 3,
+    "all_passed": true
+  },
+  "linked_payload_documents_missing": [],
+  "mask_tools": {
+    "status": "AVAILABLE_PYTHON_INTERFACES",
+    "source": "repository .venv imports and inspect.signature",
+    "creation": "(source: bytes, source_name: str = '', config: svg_generator.magenta_inspection.MagentaConfig | None = None)",
+    "methods": {
+      "configuration": "(self)",
+      "pixel": "(self, x, y)",
+      "inspect": "(self, box=None)",
+      "simulate": "(self, config: svg_generator.magenta_inspection.MagentaConfig | None = None)",
+      "mask_png": "(self, mask)",
+      "overlay_png": "(self, mask)",
+      "compare": "(first, second)"
+    },
+    "conversion": "(image_bytes: bytes, options: svg_generator.models.TraceOptions | None = None, *, _prepared=None, _progress=None, _diagnostic=None, _color_selection=None, _mask_edits=None) -> svg_generator.models.TraceResult",
+    "real_image_processed": false,
+    "functional_quality": "NOT_EVALUATED; next authorized real production",
+    "source_sha256": {
+      "svg_generator/magenta_inspection.py": "20cce720b56cfcb053c1567442a4f6bde42cb4c3ef28c30498f7db7a4a929569",
+      "svg_generator/engine.py": "4960957cf9d0613c62327351689e219e7a6e9c454d4e71312471a8b05ad82c0a",
+      "svg_generator/image.py": "235e444c7182d8889801576f24b76b4f0a39a42bc646170b4355902d995b2bef",
+      "svg_generator/models.py": "5650235b676a9e5b909534508001e16a906e995b163b5521ca8fd223b702a877"
+    }
+  },
+  "recognition": {
+    "disk_registration_valid": true,
+    "toml_core_equal": true,
+    "profile_version": "1.2.0-rc.3",
+    "reception_id_expected": "DB-QUALITY-RC3",
+    "native_loading_status": "NOT_DEMONSTRATED",
+    "session_registry_description": "Dibujante 1.2.0-rc.1, candidato aislado no promovido.",
+    "reason": "This session advertises the prior role descriptor; no native reload or new agent was invoked. Disk equality is not native-loading telemetry.",
+    "artistic_competence": "NOT_DEMONSTRATED_BY_THIS_CONSOLIDATION"
+  },
+  "scope": "documentary consolidation and package integrity; no images or validation campaign",
+  "final_packages": "output/releases/TS-DB-QUALITY-POLICIES-CONSOLIDATION-001/candidate-3/packages",
+  "reused_unchanged_packages": [
+    "estilos-ilustracion-0.2.0-rc.2.zip",
+    "estilos-coloreado-0.2.0-rc.2.zip",
+    "formatos-boceto-0.4.0-rc.2.zip",
+    "trazostudio-magenta-1.1.0-rc.2.zip",
+    "validacion-boceto-0.2.0-rc.2.zip"
+  ],
+  "reuse_note": "24 focused tests and mask import/signature evidence reused because their source files are unchanged after the portable-path revision. Final compositor frontmatter and both package preflights rechecked."
+}

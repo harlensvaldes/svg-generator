@@ -1,0 +1,154 @@
+{
+  "previous_packages": [
+    {
+      "source": "output/validation/TS-DB-MASTER-IMAGE-QUALITY-001/packages/dibujante-bocetos-1.2.0-rc.1-integrado.zip",
+      "preserved": "output/releases/TS-DB-QUALITY-POLICIES-CONSOLIDATION-001/previous-packages/dibujante-bocetos-1.2.0-rc.1-integrado.zip",
+      "sha256": "76cb23c5738317aa176c667ddbb0525a1f18505880fb711bdb896c3bc50a048e",
+      "publication": "local-only"
+    },
+    {
+      "source": "output/validation/TS-DB-MASTER-IMAGE-QUALITY-001/packages/trazostudio-magenta-1.1.0-rc.1.zip",
+      "preserved": "output/releases/TS-DB-QUALITY-POLICIES-CONSOLIDATION-001/previous-packages/trazostudio-magenta-1.1.0-rc.1.zip",
+      "sha256": "6ca9157fda4ee671fdbdd7478a9219ba2c56e716576f3d90a4f471dbd190228c",
+      "publication": "versioned-copy"
+    },
+    {
+      "source": "output/validation/TS-DB-MASTER-IMAGE-QUALITY-001/packages/formatos-boceto-0.4.0-rc.1.zip",
+      "preserved": "output/releases/TS-DB-QUALITY-POLICIES-CONSOLIDATION-001/previous-packages/formatos-boceto-0.4.0-rc.1.zip",
+      "sha256": "bbbfe9ef6a1e2a93068fc1a228a87e9e7919aaf1b560198ce6b7e3ebc404bc79",
+      "publication": "versioned-copy"
+    },
+    {
+      "source": "output/validation/TS-DB-MASTER-IMAGE-QUALITY-001/packages/estilos-ilustracion-0.2.0-rc.1.zip",
+      "preserved": "output/releases/TS-DB-QUALITY-POLICIES-CONSOLIDATION-001/previous-packages/estilos-ilustracion-0.2.0-rc.1.zip",
+      "sha256": "515ed2640c8fc9e5c05a5ff9df424c9f7bada35011a9d4a5158d0365ec366e4f",
+      "publication": "versioned-copy"
+    },
+    {
+      "source": "output/validation/TS-DB-MASTER-IMAGE-QUALITY-001/packages/estilos-coloreado-0.2.0-rc.1.zip",
+      "preserved": "output/releases/TS-DB-QUALITY-POLICIES-CONSOLIDATION-001/previous-packages/estilos-coloreado-0.2.0-rc.1.zip",
+      "sha256": "7bab9a18e76b4f3f92393592d91585306b43580a2fb56d7d3588240a439bf24c",
+      "publication": "versioned-copy"
+    },
+    {
+      "source": "output/validation/TS-DB-MASTER-IMAGE-QUALITY-001/packages/composicion-prompt-imagen-0.2.0-rc.1.zip",
+      "preserved": "output/releases/TS-DB-QUALITY-POLICIES-CONSOLIDATION-001/previous-packages/composicion-prompt-imagen-0.2.0-rc.1.zip",
+      "sha256": "2138e29e23859991e5dffe81c7dce2b6f6d915e56dc9fdeccfdf43ca6244a4bd",
+      "publication": "local-only"
+    },
+    {
+      "source": "output/validation/TS-DB-MASTER-IMAGE-QUALITY-001/packages/validacion-boceto-0.2.0-rc.1.zip",
+      "preserved": "output/releases/TS-DB-QUALITY-POLICIES-CONSOLIDATION-001/previous-packages/validacion-boceto-0.2.0-rc.1.zip",
+      "sha256": "4b53288af992bb9b276ee8ac220dc9168615693f716de7ac02567d245e940fac",
+      "publication": "versioned-copy"
+    }
+  ],
+  "retired_metadata": [
+    {
+      "source": ".agents/skills/composicion-prompt-imagen/REPORT.md",
+      "preserved": "output/releases/TS-DB-QUALITY-POLICIES-CONSOLIDATION-001/retired-source-metadata/.agents/skills/composicion-prompt-imagen/REPORT.md",
+      "sha256": "0a0d06dbca5d85c18df846e884b6b93b3b120656ac3598d43a85359f15c4a58f",
+      "reason": "obsolete installed metadata already absent before this mandate; original retained from HEAD"
+    },
+    {
+      "source": ".agents/skills/composicion-prompt-imagen/SHA256SUMS.json",
+      "preserved": "output/releases/TS-DB-QUALITY-POLICIES-CONSOLIDATION-001/retired-source-metadata/.agents/skills/composicion-prompt-imagen/SHA256SUMS.json",
+      "sha256": "367b69bb0f988f9949feac5ae2bcb2e26428f4c0bdbec3309af365e4396dc590",
+      "reason": "obsolete installed metadata already absent before this mandate; original retained from HEAD"
+    },
+    {
+      "source": ".agents/skills/formatos-boceto/INSTALLATION.md",
+      "preserved": "output/releases/TS-DB-QUALITY-POLICIES-CONSOLIDATION-001/retired-source-metadata/.agents/skills/formatos-boceto/INSTALLATION.md",
+      "sha256": "19ab1d1f9aa1d28f6db67238fd08bdd95387a0b7d931c459a2f4b1e730538411",
+      "reason": "obsolete installed metadata already absent before this mandate; original retained from HEAD"
+    },
+    {
+      "source": ".agents/skills/formatos-boceto/INVENTORY.txt",
+      "preserved": "output/releases/TS-DB-QUALITY-POLICIES-CONSOLIDATION-001/retired-source-metadata/.agents/skills/formatos-boceto/INVENTORY.txt",
+      "sha256": "d910b446e7fc64c37259acf459527b0ccf8495ccbb624fbc4993bd91b2bbab28",
+      "reason": "obsolete installed metadata already absent before this mandate; original retained from HEAD"
+    },
+    {
+      "source": ".agents/skills/formatos-boceto/MANIFEST.json",
+      "preserved": "output/releases/TS-DB-QUALITY-POLICIES-CONSOLIDATION-001/retired-source-metadata/.agents/skills/formatos-boceto/MANIFEST.json",
+      "sha256": "eb6311190ef3c29052f24997ebf67932cb2f891d4981d6794fa5db441b75fb3d",
+      "reason": "obsolete installed metadata already absent before this mandate; original retained from HEAD"
+    },
+    {
+      "source": ".agents/skills/formatos-boceto/README.md",
+      "preserved": "output/releases/TS-DB-QUALITY-POLICIES-CONSOLIDATION-001/retired-source-metadata/.agents/skills/formatos-boceto/README.md",
+      "sha256": "a01f3c744d1154710fcef748d5a9f648ea828ee439db9af7d129a9c0600d2b23",
+      "reason": "obsolete installed metadata already absent before this mandate; original retained from HEAD"
+    },
+    {
+      "source": ".agents/skills/formatos-boceto/SHA256SUMS.txt",
+      "preserved": "output/releases/TS-DB-QUALITY-POLICIES-CONSOLIDATION-001/retired-source-metadata/.agents/skills/formatos-boceto/SHA256SUMS.txt",
+      "sha256": "927476651e0d6df57f308db861f96ad46b913f0d5dad0b1a0d0c00d508e0375a",
+      "reason": "obsolete installed metadata already absent before this mandate; original retained from HEAD"
+    },
+    {
+      "source": ".agents/skills/trazostudio-magenta/INSTALLATION.md",
+      "preserved": "output/releases/TS-DB-QUALITY-POLICIES-CONSOLIDATION-001/retired-source-metadata/.agents/skills/trazostudio-magenta/INSTALLATION.md",
+      "sha256": "8e770b0b7e1045d807733c5ab57a424fa88f538458fdc3fe84bf4985bc77cba0",
+      "reason": "obsolete installed metadata already absent before this mandate; original retained from HEAD"
+    },
+    {
+      "source": ".agents/skills/trazostudio-magenta/INVENTORY.txt",
+      "preserved": "output/releases/TS-DB-QUALITY-POLICIES-CONSOLIDATION-001/retired-source-metadata/.agents/skills/trazostudio-magenta/INVENTORY.txt",
+      "sha256": "fe79a82f38b411c57951789ff131115194dc063be03070665030541ab71522dd",
+      "reason": "obsolete installed metadata already absent before this mandate; original retained from HEAD"
+    },
+    {
+      "source": ".agents/skills/trazostudio-magenta/MANIFEST.json",
+      "preserved": "output/releases/TS-DB-QUALITY-POLICIES-CONSOLIDATION-001/retired-source-metadata/.agents/skills/trazostudio-magenta/MANIFEST.json",
+      "sha256": "31042c33833574bf18d0117571d54fefe239d208cebcb9cda41f9097b60aa4c3",
+      "reason": "obsolete installed metadata already absent before this mandate; original retained from HEAD"
+    },
+    {
+      "source": ".agents/skills/trazostudio-magenta/README.md",
+      "preserved": "output/releases/TS-DB-QUALITY-POLICIES-CONSOLIDATION-001/retired-source-metadata/.agents/skills/trazostudio-magenta/README.md",
+      "sha256": "fa21217482ae08df9998be0f56c6c741adb19838fca4e939c81fc146edf83703",
+      "reason": "obsolete installed metadata already absent before this mandate; original retained from HEAD"
+    },
+    {
+      "source": ".agents/skills/trazostudio-magenta/SHA256SUMS.txt",
+      "preserved": "output/releases/TS-DB-QUALITY-POLICIES-CONSOLIDATION-001/retired-source-metadata/.agents/skills/trazostudio-magenta/SHA256SUMS.txt",
+      "sha256": "518695942cec5ee5b3ba0c197993eaafa697f0e17c5f55878b271d6196b537f5",
+      "reason": "obsolete installed metadata already absent before this mandate; original retained from HEAD"
+    },
+    {
+      "source": ".agents/skills/validacion-boceto/INSTALLATION.md",
+      "preserved": "output/releases/TS-DB-QUALITY-POLICIES-CONSOLIDATION-001/retired-source-metadata/.agents/skills/validacion-boceto/INSTALLATION.md",
+      "sha256": "957fca1d0a52a3269a787c51afeeb8a5d29c5f103cbd3278d980eb2d391d4b68",
+      "reason": "obsolete installed metadata already absent before this mandate; original retained from HEAD"
+    },
+    {
+      "source": ".agents/skills/validacion-boceto/INVENTORY.txt",
+      "preserved": "output/releases/TS-DB-QUALITY-POLICIES-CONSOLIDATION-001/retired-source-metadata/.agents/skills/validacion-boceto/INVENTORY.txt",
+      "sha256": "8c2d8ed9c90f16cb01c3d9f140302ac44658533811b17cc4456ef51e10a5df07",
+      "reason": "obsolete installed metadata already absent before this mandate; original retained from HEAD"
+    },
+    {
+      "source": ".agents/skills/validacion-boceto/MANIFEST.json",
+      "preserved": "output/releases/TS-DB-QUALITY-POLICIES-CONSOLIDATION-001/retired-source-metadata/.agents/skills/validacion-boceto/MANIFEST.json",
+      "sha256": "1064f6c54842ffa6300b837b6f2a9fd884a8c36ba9d5a154343071ee0d7bfce5",
+      "reason": "obsolete installed metadata already absent before this mandate; original retained from HEAD"
+    },
+    {
+      "source": ".agents/skills/validacion-boceto/README.md",
+      "preserved": "output/releases/TS-DB-QUALITY-POLICIES-CONSOLIDATION-001/retired-source-metadata/.agents/skills/validacion-boceto/README.md",
+      "sha256": "ec5ba1294a870ac989d518dad4f0f797526f2364f1f31779a0b1640b0c0bc689",
+      "reason": "obsolete installed metadata already absent before this mandate; original retained from HEAD"
+    },
+    {
+      "source": ".agents/skills/validacion-boceto/SHA256SUMS.txt",
+      "preserved": "output/releases/TS-DB-QUALITY-POLICIES-CONSOLIDATION-001/retired-source-metadata/.agents/skills/validacion-boceto/SHA256SUMS.txt",
+      "sha256": "fa9490436768940147ff155e542acc76207a94ed53b68f70e643cf953db958d8",
+      "reason": "obsolete installed metadata already absent before this mandate; original retained from HEAD"
+    }
+  ],
+  "pre_installation_backup": "artifacts/backups/TS-DB-QUALITY-POLICIES-CONSOLIDATION-001",
+  "full_prestate": "artifacts/evidence/TS-DB-QUALITY-POLICIES-CONSOLIDATION-001/tracked-before.json",
+  "source_archives_unchanged": true,
+  "private_path_publication_note": "All seven original predecessor packages remain intact. Two predecessor copies with inherited machine paths are local-only; the other five copies are published. Initial rc.2 package set is also preserved local-only."
+}
