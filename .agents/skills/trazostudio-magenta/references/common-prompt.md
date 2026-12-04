@@ -22,6 +22,11 @@ Close the boundaries of enclosed shapes. Leave intentional open lines, such as f
 
 LINE QUALITY
 Use smooth, continuous, opaque strokes with clearly separated details.
+Use strong, bold and clearly defined primary strokes.
+Keep secondary strokes clearly visible and all structural details sufficiently robust and readable.
+No hairline strokes. No faint, washed-out or translucent structural lines.
+No loss of structural details caused by insufficient stroke thickness.
+Preserve artistically meaningful tapered endings when they remain visible and compatible with successful stroke extraction.
 Avoid accidental gaps, duplicate contours, overlapping scribbles and dense marks that merge into solid patches.
 Do not add color fills, solid dark areas, solid magenta patches, shadows, shading, hatching, gradients, textures or translucent marks.
 Do not use black, gray or any other ink color for drawing lines.

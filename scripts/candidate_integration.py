@@ -12,7 +12,8 @@ from resolve_style_catalogs import resolve
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ['user', 'artistic-decisions', 'style', 'variant', 'format', 'ink',
-        'surfaces', 'eyes', 'line-integrity', 'background', 'restrictions']
+        'surfaces', 'eyes', 'line-integrity', 'background', 'restrictions',
+        'artistic-quality', 'master-detail', 'stroke-visibility']
 
 
 def verify_dependencies():
@@ -32,7 +33,11 @@ def verify_dependencies():
         path = ROOT / resource['target']
         if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != resource['sha256']:
             errors.append(resource['target'])
-    return {'ok': not errors, 'mismatches': errors,
+    for relative, expected in lock.get('integration_files_sha256', {}).items():
+        path = ROOT / relative
+        if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+            errors.append(relative)
+    return {'ok': not errors, 'mismatches': errors, 'candidate': lock['candidate'],
             'versions': {d['name']: d['version'] for d in lock['dependencies']}}
 
 
@@ -60,6 +65,8 @@ def resolve_request(*, illustration=None, variant='basic', mode='boceto',
         raise ValueError('Unused MARK authorization: resolve the feature roles explicitly.')
     contract = ('boceto-mark-v21' if compact else 'boceto-regions') if mode == 'boceto' else coloring
     required = BASE + (['mark-authorization', 'mark-features'] if compact else [])
+    if variant == 'advanced':
+        required += ['stroke-hierarchy']
     if mode == 'ilustracion-color':
         required += ['palette', 'chromatic-separation', 'coloring-treatment']
     return {'styles': styles, 'format_request': format_request,

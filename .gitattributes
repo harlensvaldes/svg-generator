@@ -33,8 +33,12 @@ output/validation/TS-DB-MAGENTA-FACTORIAL-PILOT-001/MAGENTA-FACTORIAL-PILOT-001.
 # Preserve candidate contracts, dependency hashes and experimental evidence byte for byte.
 .agents/skills/composicion-prompt-imagen/** -text
 .agents/skills/estilos-ilustracion/catalogo.json -text
+.agents/skills/estilos-ilustracion/SKILL.md -text
+.agents/skills/estilos-coloreado/** -text
 agents/dibujante-bocetos/** -text
 docs/dibujante-bocetos/** -text
+docs/detector-magenta-v2.md -text
+LICENSE -text
 output/candidates/** -text
 output/experiments/** -text
 .agents/skills/optimizacion-geometrica/** -text

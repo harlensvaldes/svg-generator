@@ -51,8 +51,8 @@ class IntegrationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 ci.resolve_request(operation=op)
 
-    def record(self):
-        resolved = ci.resolve_request()
+    def record(self, **kwargs):
+        resolved = ci.resolve_request(**kwargs)
         obs = [{'id':k, 'condition':True, 'disposition':'represented', 'source_locator':'test', 'text':k, 'clause_ids':['c1']} for k in resolved['required_obligations']]
         return {'resolution':resolved, 'artistic_decisions':{'pose':'fixed'}, 'user_requirements':['fixed pose'], 'clauses':[{'id':'c1','text':'A specific visual prompt.', 'source_ids':[o['id'] for o in obs]}], 'obligations':obs, 'payload':{'prompt':'A specific visual prompt.','transparent_background':False}, 'semantic_review':{'status':'reviewed','notes':'Documentary test fixture only, no artistic claim'}, 'unverified_capabilities':['generation'], 'conflicts':[]}
 
@@ -105,6 +105,42 @@ class IntegrationTests(unittest.TestCase):
                 o.update(condition=False, disposition='inapplicable', reason='Not applicable', clause_ids=[])
         r['clauses'][0]['source_ids']=['user']
         self.assertFalse(ci.check_record(r)['ok'])
+
+    def omit(self, record, obligation):
+        record['obligations'] = [o for o in record['obligations'] if o['id'] != obligation]
+        for clause in record['clauses']:
+            clause['source_ids'] = [oid for oid in clause['source_ids'] if oid != obligation]
+
+    def test_mark_permission_cannot_remove_visibility(self):
+        r = self.record(eye_representation='dot-eyes', marks=['eyes'], mark_authorization='Owner: dot eyes')
+        self.assertTrue(ci.check_record(r)['ok'])
+        self.omit(r, 'stroke-visibility')
+        result = ci.check_record(r)
+        self.assertFalse(result['ok'])
+        self.assertTrue(any('stroke-visibility' in error for error in result['errors']))
+
+    def test_hierarchy_is_required_only_for_advanced(self):
+        basic = self.record()
+        self.assertNotIn('stroke-hierarchy', basic['resolution']['required_obligations'])
+        advanced = self.record(variant='advanced')
+        self.assertTrue(ci.check_record(advanced)['ok'])
+        self.omit(advanced, 'stroke-hierarchy')
+        self.assertFalse(ci.check_record(advanced)['ok'])
+
+    def test_visibility_cannot_be_execution_only(self):
+        r = self.record()
+        obligation = next(o for o in r['obligations'] if o['id'] == 'stroke-visibility')
+        obligation.update(disposition='agent_only', reason='outside prompt', clause_ids=[])
+        r['clauses'][0]['source_ids'].remove('stroke-visibility')
+        self.assertFalse(ci.check_record(r)['ok'])
+
+    def test_color_separation_cannot_be_lost_during_condensation(self):
+        for coloring in ['color-plano', 'cel-shading']:
+            with self.subTest(coloring=coloring):
+                r = self.record(mode='ilustracion-color', coloring=coloring)
+                self.assertTrue(ci.check_record(r)['ok'])
+                self.omit(r, 'chromatic-separation')
+                self.assertFalse(ci.check_record(r)['ok'])
 
 
 if __name__ == '__main__':

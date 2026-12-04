@@ -18,15 +18,17 @@ Dos agentes pueden discrepar razonablemente sobre la importancia de una consecue
 
 ## Árbol de decisión
 
-1. Si falta evidencia obligatoria, calidad de ese alcance NO VERIFICADA y recomendación pendiente: SOLICITAR DECISIÓN HUMANA cuando falte intención/autoridad o una prueba necesaria no pueda completarse con las herramientas y presupuesto disponibles. Completa mientras tanto las pruebas independientes posibles.
+1. Si falta evidencia obligatoria, calidad de ese alcance NO VERIFICADA y recomendación pendiente. Si falta máscara oficial directa, delegar al operador responsable y mantener aceptación para producción PROVISIONAL; no convertir la espera en ACEPTAR. SOLICITAR DECISIÓN HUMANA cuando falte intención/autoridad o la prueba necesaria tampoco pueda completarse por el operador con herramientas y presupuesto disponibles. Completa mientras tanto las pruebas independientes posibles.
 2. Si hay invariante técnico, requisito explícito o regla contractual obligatoria incumplidos: CORREGIR; RECHAZAR candidato si no hay solución viable autorizada. Que el sujeto siga reconocible no elimina el incumplimiento, incluso si es normativo o visualmente pequeño.
 3. Si hay CRÍTICO/MAYOR confirmado en el alcance obligatorio: bloquear aceptación y recomendar reparación delimitada, o rechazo si no es viable. Varios menores pueden constituir deterioro mayor del conjunto: demostrar su efecto acumulado, sin cuota ni media compensatoria.
-4. Si no quedan bloqueos y solo hay menores o desviaciones no vinculantes: ACEPTAR CON OBSERVACIONES. Si todas las obligaciones están verificadas y satisfechas sin observaciones relevantes: ACEPTAR, limitado al boceto/extracción examinados.
+4. Si no quedan bloqueos y solo hay menores o desviaciones no vinculantes: ACEPTAR CON OBSERVACIONES. Si todas las obligaciones están verificadas y satisfechas sin observaciones relevantes: ACEPTAR, limitado al boceto/extracción examinados. La aceptación definitiva para producción requiere además máscara oficial funcional que conserve estructura relevante y separación cromática según la [política de visibilidad](stroke-visibility-policy.md).
 
 Conformidad gráfica: CONFORME/NO CONFORME/INDETERMINADA frente al contrato identificado. Calidad funcional estática: APTO/APTO CON OBSERVACIONES/NO APTO/NO VERIFICADO. Informar original y extracción separadamente; no emitir aptitud S completa sin SVG renderizado y pruebas requeridas. NO CONFORME puede coexistir con APTO funcional, pero no permite entregar como conforme una obligación incumplida.
 
 ## Corrección y autoridad
 
 Propón la mínima intervención suficiente sobre la etapa responsable, con región, resultado esperado, pruebas afectadas y presupuesto autorizado. Las correcciones ordinarias ya autorizadas no requieren aprobación individual. Este validador no invoca generadores ni modifica fuentes o motor; devuelve la propuesta al agente responsable. No ofrece como remedio obligatorio uniformar interpretaciones válidas entre modelos.
+
+Ante pérdidas relevantes de máscara, recomendar primero calibración oficial documentada sin contaminación significativa de rellenos; si fracasa, regeneración correctiva con trazos más robustos dentro del presupuesto. Agotado este con pérdidas relevantes, conservar NO APTO en el alcance fallido y declarar imagen NO CONFORME o producción PARCIAL; no aceptar como simple observación ni iniciar ciclos ilimitados.
 
 Solicitar decisión humana para cambiar finalidad/contrato, resolver requisitos incompatibles, autorizar excepciones o exceder presupuesto. Si el Owner cambia alcance o acepta riesgo, conserva el dictamen previo y registra la decisión aparte; no transforma NO APTO/NO VERIFICADO en APTO. Una obligación retirada requiere un brief nuevo. No sobrescribas dictámenes C0/C1 o históricos.

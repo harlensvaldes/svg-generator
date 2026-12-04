@@ -9,6 +9,12 @@ El agente, no un parser de lenguaje natural, prepara el registro del compositor.
 5. Compara semánticamente ficha y prompt: negaciones, cantidades, ojos, pose, encuadre, paleta, excepciones. Registra `semantic_review: {status: "reviewed", notes: "hallazgos y resolución concreta"}`. Esta declaración no es prueba automática; el checker solo puede verificar estructura.
 6. Ejecuta `python -B scripts/candidate_integration.py check <registro.json>`. Si falla, corrige el registro/prompt antes de la llamada, sin modificar una ficha ya congelada como justificación retrospectiva. Conserva exactamente los parámetros usados y originales. No equipares preparación documental a autorización, imagen generada o validación funcional.
 
+## Conservación de las tres políticas de calidad
+
+Leer [políticas obligatorias](quality-policies.md). Los mínimos `stroke-visibility` y `stroke-hierarchy` (solo avanzada) son obligaciones visuales: nunca `agent_only` ni apagadas por MARK. Desglosar además las siete exigencias de trazos y, en color, bases, sombras, luces, reflejos, fondos y demás efectos presentes fuera de la banda magenta. El checker comprueba cobertura y reciprocidad, no interpreta semánticamente el inglés: una declaración `reviewed` exige una comparación humana o del agente contra el texto efectivo.
+
+Registrar como obligaciones operativas `agent_only`, con fuente y razón, la selección de máxima calidad y mayor resolución nativas soportadas, conservación del original, máscara oficial y presupuesto de calibración/regeneración. Distinguir capacidades expuestas, opciones seleccionadas y salida medida. Si no hay controles nativos, declararlos NO VERIFICADOS; no inventar parámetros del payload. Conservar aceptación PROVISIONAL si la máscara oficial está pendiente y señalar al operador responsable.
+
 ## Registro de una petición natural de marcas
 
 Cuando el encargo solicita los rasgos descritos en modes.md, el agente pasa su frase literal a `mark_authorization` (`--mark-authorization` en CLI), enumera únicamente esos rasgos en `marks` (`--mark` por rasgo) y selecciona `eye_representation` (`--eye-representation`). Son campos internos preparados por el agente: no una segunda autorización que deba pedir al usuario. Mantener fuente y alcance del encargo en las obligaciones `mark-authorization` y `mark-features`, y distinguir ojo y pupila en las obligaciones visuales.

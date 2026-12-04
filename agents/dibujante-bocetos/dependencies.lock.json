@@ -1,53 +1,45 @@
 {
-  "candidate": "dibujante-bocetos 1.1.0-rc.2",
+  "candidate": "dibujante-bocetos 1.2.0-rc.3",
   "dependencies": [
     {
       "name": "estilos-ilustracion",
-      "version": "0.1.0",
+      "version": "0.2.0-rc.2",
       "source": ".agents/skills/estilos-ilustracion",
       "target": ".agents/skills/estilos-ilustracion",
       "source_files_sha256": {
-        "catalogo.json": "4a7ea436224e612eece24c2073f278827d29572efe9c8e759f79779cfe7d6dc2",
-        "SKILL.md": "4f1dad2fd8b43e8d68e15af45d0d3ea4834917a2fd2e2833368ec8326fa784a7"
+        "catalogo.json": "b8262e09db50d285eea0b72c3e5cd85182bdcdd16296a01f7a0e26d4430ef044",
+        "SKILL.md": "3bd24c022397e42e368611d7d6c8f1f2cd1b2ad4ee84e1328cd6905a28c2b7f2"
       },
-      "compatibility": "Integrated paths: docs/dibujante-bocetos/modes.md and agents/dibujante-bocetos/CORE.md; no behavior change to immutable dependency"
+      "compatibility": "Candidate isolated from predecessor; raw bytes pinned; no stable promotion.",
+      "predecessor_package": {
+        "last_package": "output/validation/TS-DB-MASTER-IMAGE-QUALITY-001/packages/estilos-ilustracion-0.2.0-rc.1.zip",
+        "sha256": "515ed2640c8fc9e5c05a5ff9df424c9f7bada35011a9d4a5158d0365ec366e4f"
+      }
     },
     {
       "name": "estilos-coloreado",
-      "version": "0.1.0",
+      "version": "0.2.0-rc.2",
       "source": ".agents/skills/estilos-coloreado",
       "target": ".agents/skills/estilos-coloreado",
       "source_files_sha256": {
         "catalogo.json": "8beada30729c6c8e8ef317cc5596d569969f8b106ade080ded2ce600c1020f61",
-        "SKILL.md": "c2209b48b1627894936ab0eb850b4cc477638dc147b31f45c84437ae6b7ac707"
+        "SKILL.md": "2e664b0c2f5445ec5211fc83524724fab12705bd940793f3c0440da2d62d6f3e"
       },
-      "compatibility": "Integrated paths: docs/dibujante-bocetos/modes.md and agents/dibujante-bocetos/CORE.md; no behavior change to immutable dependency"
+      "compatibility": "Candidate isolated from predecessor; raw bytes pinned; no stable promotion.",
+      "predecessor_package": {
+        "last_package": "output/validation/TS-DB-MASTER-IMAGE-QUALITY-001/packages/estilos-coloreado-0.2.0-rc.1.zip",
+        "sha256": "7bab9a18e76b4f3f92393592d91585306b43580a2fb56d7d3588240a439bf24c"
+      }
     },
     {
       "name": "formatos-boceto",
-      "version": "0.3.0",
+      "version": "0.4.0-rc.2",
       "source": ".agents/skills/formatos-boceto",
       "target": ".agents/skills/formatos-boceto",
       "source_files_sha256": {
-        "INSTALLATION.md": "19ab1d1f9aa1d28f6db67238fd08bdd95387a0b7d931c459a2f4b1e730538411",
-        "INVENTORY.txt": "d910b446e7fc64c37259acf459527b0ccf8495ccbb624fbc4993bd91b2bbab28",
-        "MANIFEST.json": "eb6311190ef3c29052f24997ebf67932cb2f891d4981d6794fa5db441b75fb3d",
-        "README.md": "a01f3c744d1154710fcef748d5a9f648ea828ee439db9af7d129a9c0600d2b23",
-        "SHA256SUMS.txt": "927476651e0d6df57f308db861f96ad46b913f0d5dad0b1a0d0c00d508e0375a",
-        "SKILL.md": "971cbd9d2a8df10b00cbab920b534c6e3fe70ac8f2a6556aea84a7290b15e1e0",
         "assets/exporter-capabilities.json": "916aa68026409241125f75a76bcef084753aebf0b11d69e641799816160bfc7c",
         "assets/platform-sources.json": "5e76aff848eb390753068c29d795677d2e2e943771d94011287c9cee76ae4822",
         "assets/publication-presets.json": "3a1ac5e3570b3bdb9efede2e33eb23f85b37bf8516190e5fb02766b70b475586",
-        "references/adaptacion-lienzo.md": "bc2dd12970b08718f91a6c0bc0d09fb55fc4eb4450b1c19f52bfc8a9fd6da08d",
-        "references/formatos-y-composicion.md": "fa756a9b540145d881a9fc520489d5f2b3de46d83b3127e243859588d7b076cc",
-        "references/output-contract.md": "fca127c9f76b2738b57d80cace01e87ecec16f62bafa31b088b80ce7dab27a80",
-        "references/publication-formats.md": "17fcd3985b76b3abd3418ed67dde5adb64223c28b1a6b9b6b160a6063ecd48fe",
-        "references/safe-zones.md": "0ae610ef690b1554b78fd8bab3b908bb208ccea2b5ba1719bed272560bd89046",
-        "scripts/canvas_adapter.py": "0363c96d25f9a15fc7c1aa10199e61176f7c49c1ae9cd27b63e8235481242b8b",
-        "scripts/render_safe_zones.py": "e2582742d8793ed87b4de40b9589afac36a18798f43b6be22067c50c0dc0504f",
-        "scripts/resolve_format.py": "1e717060ab4ead73c3bf63e49df13efeb807a532088627a35bd73747ae626849",
-        "tests/test_canvas_adapter.py": "1a465ac51c94564779a30da776be4155d64a32a0751e36322eb20ec33de1b0e0",
-        "tests/test_publication_formats.py": "41ca8b4ed0df01dc0aae63d945c82df8b6d0dbdc33d9e215a7abd0020943be04",
         "assets/safe-zones/linkedin-vertical-video-9x16.svg": "a540722ab0b55e18cdbadaf1bc006dfcc3281273a037b6c3c5fe69910768e143",
         "assets/safe-zones/meta-ads-vertical-9x16.svg": "79191a04c97cdfbefbb2803a4c4ae76c9490eb265a3aa067514bece66b1abd72",
         "assets/safe-zones/pinterest-pin-fullscreen-9x16.svg": "88d739b3b6e3842d5dc1c621af6186eb9d47e55de544e549b04f159c1d0395a5",
@@ -57,60 +49,71 @@
         "assets/safe-zones/trazo-vertical-9x16-conservative.svg": "35554f2b2917a6daf2e16b1335ca7f7314559a61fbc98d39b308ec31407b2012",
         "assets/safe-zones/youtube-ads-horizontal-16x9.svg": "fd0b992df92741deeeae189e4df9e6d8a3a8a3646b8247abf7545d0bf2469a7e",
         "assets/safe-zones/youtube-ads-vertical-9x16.svg": "b2fed160c7c499cf81b80c5bfa6cec676352674240170a62af9e66d9ac69efe0",
-        "assets/safe-zones/youtube-banner-text-safe.svg": "4144c5a12f6da9c0e60a1ca5d57501c66509e8a3a36de416f54b0375afa9226d"
+        "assets/safe-zones/youtube-banner-text-safe.svg": "4144c5a12f6da9c0e60a1ca5d57501c66509e8a3a36de416f54b0375afa9226d",
+        "references/adaptacion-lienzo.md": "bc2dd12970b08718f91a6c0bc0d09fb55fc4eb4450b1c19f52bfc8a9fd6da08d",
+        "references/formatos-y-composicion.md": "fa756a9b540145d881a9fc520489d5f2b3de46d83b3127e243859588d7b076cc",
+        "references/output-contract.md": "fca127c9f76b2738b57d80cace01e87ecec16f62bafa31b088b80ce7dab27a80",
+        "references/publication-formats.md": "17fcd3985b76b3abd3418ed67dde5adb64223c28b1a6b9b6b160a6063ecd48fe",
+        "references/safe-zones.md": "0ae610ef690b1554b78fd8bab3b908bb208ccea2b5ba1719bed272560bd89046",
+        "scripts/canvas_adapter.py": "0363c96d25f9a15fc7c1aa10199e61176f7c49c1ae9cd27b63e8235481242b8b",
+        "scripts/render_safe_zones.py": "e2582742d8793ed87b4de40b9589afac36a18798f43b6be22067c50c0dc0504f",
+        "scripts/resolve_format.py": "1e717060ab4ead73c3bf63e49df13efeb807a532088627a35bd73747ae626849",
+        "SKILL.md": "14afc00fde016f227fa19ed09627b528968250932b6e0c996a78c1967719bd60",
+        "tests/test_canvas_adapter.py": "1a465ac51c94564779a30da776be4155d64a32a0751e36322eb20ec33de1b0e0",
+        "tests/test_publication_formats.py": "41ca8b4ed0df01dc0aae63d945c82df8b6d0dbdc33d9e215a7abd0020943be04"
       },
-      "compatibility": "Integrated paths: docs/dibujante-bocetos/modes.md and agents/dibujante-bocetos/CORE.md; no behavior change to immutable dependency"
+      "compatibility": "Candidate isolated from predecessor; raw bytes pinned; no stable promotion.",
+      "predecessor_package": {
+        "last_package": "output/validation/TS-DB-MASTER-IMAGE-QUALITY-001/packages/formatos-boceto-0.4.0-rc.1.zip",
+        "sha256": "bbbfe9ef6a1e2a93068fc1a228a87e9e7919aaf1b560198ce6b7e3ebc404bc79"
+      }
     },
     {
       "name": "trazostudio-magenta",
-      "version": "1.0.0",
+      "version": "1.1.0-rc.2",
       "source": ".agents/skills/trazostudio-magenta",
       "target": ".agents/skills/trazostudio-magenta",
       "source_files_sha256": {
-        "INSTALLATION.md": "8e770b0b7e1045d807733c5ab57a424fa88f538458fdc3fe84bf4985bc77cba0",
-        "INVENTORY.txt": "fe79a82f38b411c57951789ff131115194dc063be03070665030541ab71522dd",
-        "MANIFEST.json": "31042c33833574bf18d0117571d54fefe239d208cebcb9cda41f9097b60aa4c3",
-        "README.md": "fa21217482ae08df9998be0f56c6c741adb19838fca4e939c81fc146edf83703",
-        "SHA256SUMS.txt": "518695942cec5ee5b3ba0c197993eaafa697f0e17c5f55878b271d6196b537f5",
-        "SKILL.md": "19e6a24bf097b89d381a4a5122b3c2583d2b8e4def526cc667eec0facedd232a",
-        "references/advanced-variant.md": "c74f8e8771afe739525be7c56ef789a1ea9fff3c8cdba56f8007f98eadca11f6",
+        "references/advanced-variant.md": "0d1caa26d21ccf87e5dde712dad35f33ff7323984c3c2c7c7ba4f534fd5e8742",
         "references/basic-variant.md": "a238fc3e598d373a7208dd05da9354c9dc378d22a4a9c479e85a604bd33cfe92",
-        "references/common-prompt.md": "63c8a9e17fe52bb92b2e0351143efe07c99faba3c7e265c8ac777aefb5fed006",
-        "references/graphic-planning.md": "1f4f232c884c37160f5528190d5d18d7727f55ab691016c60d4cbf8767cc4db5",
+        "references/common-prompt.md": "99fbcf484eecd815e8870addf579c4dbed648a74a4b4a9cbd3b60647e4301c7a",
+        "references/graphic-planning.md": "20e8f3288bf5ccecdca5677bae0e105331dbe7ca40b25fab7b4ab64e48266400",
         "references/renderizado-opcional.md": "508e04f939e3145163a98ab2d576f5c1869501de9a7f6b5660fcd5f0e8c9a46e",
-        "references/validation.md": "98c1e48bab96f2061d5f8cb12e02ff095bf734f9af91a3b828f291e2a8b4b367"
+        "references/validation.md": "9b4c5d9153f4990fd26f6bba2f33879f83eca77f0d63fc1f20cedae57e1396cf",
+        "SKILL.md": "d056dffa1c5f76d2a7602201e864c8bbd71cb2725aa3e14b79abd4baf357257c"
       },
-      "compatibility": "Integrated paths: docs/dibujante-bocetos/modes.md and agents/dibujante-bocetos/CORE.md; no behavior change to immutable dependency"
+      "compatibility": "Candidate isolated from predecessor; raw bytes pinned; no stable promotion.",
+      "predecessor_package": {
+        "last_package": "output/validation/TS-DB-MASTER-IMAGE-QUALITY-001/packages/trazostudio-magenta-1.1.0-rc.1.zip",
+        "sha256": "6ca9157fda4ee671fdbdd7478a9219ba2c56e716576f3d90a4f471dbd190228c"
+      }
     },
     {
       "name": "validacion-boceto",
-      "version": "0.1.2",
+      "version": "0.2.0-rc.2",
       "source": ".agents/skills/validacion-boceto",
       "target": ".agents/skills/validacion-boceto",
       "source_files_sha256": {
-        "INSTALLATION.md": "957fca1d0a52a3269a787c51afeeb8a5d29c5f103cbd3278d980eb2d391d4b68",
-        "INVENTORY.txt": "8c2d8ed9c90f16cb01c3d9f140302ac44658533811b17cc4456ef51e10a5df07",
-        "MANIFEST.json": "1064f6c54842ffa6300b837b6f2a9fd884a8c36ba9d5a154343071ee0d7bfce5",
-        "README.md": "ec5ba1294a870ac989d518dad4f0f797526f2364f1f31779a0b1640b0c0bc689",
-        "SHA256SUMS.txt": "fa9490436768940147ff155e542acc76207a94ed53b68f70e643cf953db958d8",
-        "SKILL.md": "32a075e4bc424e6c17a0d53c105437997f7d0d3ec10bd5ecd10aa2ab98e3f493",
         "references/adaptive-visual-inspection.md": "6855031e03651b36ffb23cc101659592383645f469fc7f08ad87fc81bbb83437",
-        "references/defect-classification.md": "7f557185ad363728603d464943d2887841be7022ea2f99ec8e975dcac11fd022",
-        "references/quality-contract.md": "84d19994f2318d2d80b1a0feccec46d964da99eae47efdf66f563022c405d5fb",
+        "references/defect-classification.md": "d4a5bdfb15e34311882b7037616fc50960aca4ba47aff73f7662572b8ff2637d",
+        "references/quality-contract.md": "191cccfdc227dcefef127e39c205c8b4000d4b1a7ae1b3c8ec510ee7213365a8",
         "references/renderizado-opcional.md": "508e04f939e3145163a98ab2d576f5c1869501de9a7f6b5660fcd5f0e8c9a46e",
-        "references/technical-validation.md": "8fbcc97307828023328ae96182d53b6cc46f9a4afabff82f155077de59f08ae6"
+        "references/stroke-visibility-policy.md": "dde830fd6027a7c0721c2b59698cdb1a7b90d95154980c8248319ddf8a9a683d",
+        "references/technical-validation.md": "371a74d5dc4e6bfe2ce7d80e28e2b511e77b377a0749dcf9d77858de9acf0c07",
+        "SKILL.md": "95f9972c7f3a698672758e96dd0017ce254a00699a6677bb5b00306b1c8ec220"
       },
-      "compatibility": "Integrated paths: docs/dibujante-bocetos/modes.md and agents/dibujante-bocetos/CORE.md; no behavior change to immutable dependency"
+      "compatibility": "Candidate isolated from predecessor; raw bytes pinned; no stable promotion.",
+      "predecessor_package": {
+        "last_package": "output/validation/TS-DB-MASTER-IMAGE-QUALITY-001/packages/validacion-boceto-0.2.0-rc.1.zip",
+        "sha256": "4b53288af992bb9b276ee8ac220dc9168615693f716de7ac02567d245e940fac"
+      }
     },
     {
       "name": "composicion-prompt-imagen",
-      "version": "0.1.0-rc.1",
-      "source": "output/validation/TS-DB-PROMPT-COMPOSITION-IMPLEMENTATION-001/composicion-prompt-imagen",
+      "version": "0.2.0-rc.3",
+      "source": ".agents/skills/composicion-prompt-imagen",
       "target": ".agents/skills/composicion-prompt-imagen",
       "source_files_sha256": {
-        "REPORT.md": "c5e01380269480c5573b5160987402a56ffc4699df095cc29d33a2830dd8dc80",
-        "SHA256SUMS.json": "a0f70af479588919cdb1c1a5733d1619bc0b2dceb6fc98c87f442cff0555e5d2",
-        "SKILL.md": "95e134cf181ef6ed14c19881804691850ed8ba9f07e6fcf7b506deeebca3cf45",
         "evidence/advanced-variant-candidate.md": "c74f8e8771afe739525be7c56ef789a1ea9fff3c8cdba56f8007f98eadca11f6",
         "evidence/basic-variant-candidate.md": "81633e5cef07df296fd528b3de8e70181ffe92c9baf1b40f0536a60b1411c55a",
         "evidence/candidate-consolidated.md": "dfd91eb6139807a8a972485b588adf0a44e1f7c7956ed08b76f0e63a0cdc4f56",
@@ -120,32 +123,31 @@
         "evidence/intentions.json": "f244b9b315a5f8f89203763efcd2db85b2455689c32ebca2fce0f6db712b24d0",
         "evidence/pre-generation-freeze.json": "1d5f41aa602ec1ad17b30db19dcc73c56ed767cb40d442b2d008ca8e9f4ee6c3",
         "evidence/prompt-examples-proposal.json": "23440a108d620ac4b19cdea63f9ff3db0144fff4c2ccc7617bc3e51d2abd84f4",
-        "evidence/prompt-sources.json": "89790fd81954887a8f948ace98d991e42b8433b55d0be3f02ac688e935f1aeac",
+        "evidence/prompt-sources.json": "ed5f47c31d895b8ff77fca50705c801739964ddd09d5f0a41f17adf3554f6e50",
         "evidence/prompt-sources.md": "a873dab5b596407d0834de793303bd4be3a4416533d1f4a4c5020259033b62b7",
         "examples/records.json": "47ee4f97651bd680e4e2fa71f2de80c656d0abf63eef9fdcdb2cc65beae7e3e1",
         "examples/seahorse.prompt.txt": "54ecb1f033e12683e2c1352401e4d70605af121b191352adee913e9a0bf79a02",
-        "examples/V21-01.prompt.txt": "806d45008f49918495a8d80cf9c8336bdbabaa4add66d2fcebf5a00332b08e29",
+        "examples/V21-01.prompt.txt": "9a7851ff66e2b342a1fda7a002a12389a1225a97f05e60987ead03a1d4fbf1ca",
         "examples/V21-02.prompt.txt": "764ec24a8aedb80e794ae40cfb183529bdebfbc3eab32340d2bbf27de8c4ad9d",
-        "examples/V21-03.prompt.txt": "0a2998bd137ec29c512d39d75dd7e5bfcd5c5b4b0bb02f27f88514a37b3ec3bf",
+        "examples/V21-03.prompt.txt": "9963e14d49829f8eacd14b303f6f5eba5b4afdc6739ae75243ee69354465d935",
         "examples/V21-04.prompt.txt": "3d0a39948e184d1082006556f5ac3d37bc18b82eab2381f2019685799a8face5",
         "examples/V21-05.prompt.txt": "752f32cf54b1b64c5f373aee8c6ec76e1f81639acacb7c852d9fd3516c1b1b4c",
         "examples/V21-06.prompt.txt": "cdee4a85664e432d455a173397ef5ba3897d7c994a935213aa025b01ab821697",
         "references/conservation-review.md": "684dc0f2f1d1f35e55583bea5ea903d638c9d16d4ee3336ac52a6713892412c8",
-        "references/contract.md": "544d23bf29a57f62d340fc5ba01145ea34de69ccd4e28b7d96a3a3aa3d862e8c",
+        "references/contract.md": "c06f6b23fa70aaad06a6f127b9a30d59f40b1af1b2f9a92369bd2eaabbab2761",
         "references/image-gen.md": "5b569404946eda85b2bc7a381025cfacc17cded52135c1fbac0dc58582861d9a",
-        "references/professional.md": "153ddd26df796876bbe2a970c55e5c6d680f0be1ed362d3938a61547d900fa1a"
+        "references/professional.md": "153ddd26df796876bbe2a970c55e5c6d680f0be1ed362d3938a61547d900fa1a",
+        "references/stroke-visibility.md": "eb130ac18cd657361358025081d4fe9dd43237f3eca949cacd35491cca0c5ce5",
+        "SKILL.md": "0d324112b5a9cddf82d70239a8a658323d48df672981e96131f843dcb640a137"
       },
-      "compatibility": "Integrated paths: docs/dibujante-bocetos/modes.md and agents/dibujante-bocetos/CORE.md; no behavior change to immutable dependency",
-      "immutableArchiveSha256": "c19d30fbf7a6284525e14041c64ef527ddadc3c6cadbd40557adcecf4c3b8e13"
+      "compatibility": "Candidate isolated from predecessor; raw bytes pinned; no stable promotion.",
+      "predecessor_package": {
+        "last_package": "output/validation/TS-DB-MASTER-IMAGE-QUALITY-001/packages/composicion-prompt-imagen-0.2.0-rc.1.zip",
+        "sha256": "2138e29e23859991e5dffe81c7dce2b6f6d915e56dc9fdeccfdf43ca6244a4bd"
+      }
     }
   ],
-  "overlays": {
-    ".agents/skills/estilos-ilustracion/catalogo.json": {
-      "version": "0.1.0-doodle-v2.1-rc.1",
-      "reason": "Accepted artistic direction only; no MARK activation; relative direction path relocated to project docs",
-      "sha256": "b8262e09db50d285eea0b72c3e5cd85182bdcdd16296a01f7a0e26d4430ef044"
-    }
-  },
+  "overlays": {},
   "reused_resolver": {
     "path": "scripts/resolve_style_catalogs.py",
     "source": "scripts/resolve_style_catalogs.py",
@@ -175,8 +177,25 @@
     }
   ],
   "deployment": {
-    "source_distribution": "dibujante-bocetos 1.1.0-rc.2",
-    "scope": "main TrazoStudio project; operational integration, not stable promotion"
+    "source_distribution": "dibujante-bocetos 1.2.0-rc.3",
+    "scope": "operational candidate; not promoted to stable",
+    "task": "TS-DB-QUALITY-POLICIES-CONSOLIDATION-001"
   },
-  "dependencyBytePolicy": "Immutable archive bytes; raw SHA-256, no normalization in preflight. ZIP preserves mixed LF/CRLF per file."
+  "dependencyBytePolicy": "Candidate raw SHA-256; historical source and its immutable archives remain unchanged.",
+  "integration_files_sha256": {
+    ".codex/agents/dibujante-bocetos.toml": "bedd35d59d68649f6f82384af952c4fb9870215188dc64f88755f3729d37d010",
+    "agents/dibujante-bocetos/CORE.md": "d81b446beb7a1e4525e5e690b812c136798abd6999d400a53c47c8cdcc20a593",
+    "scripts/candidate_integration.py": "086b647904aafab964d77f2b5e02692ebf4629138207b3811e919ae46e319d0c",
+    "scripts/package_dibujante_candidate.py": "d7687f7614650a934aa5e5b20a69fe674db8518a8ae3313bfb26e75922790769",
+    "tests/test_dibujante_candidate_integration.py": "c9f37af09448acdfaf44c91659abbccc920bec27bca65cb9b97d1bc16c880955",
+    "tests/test_dibujante_packages.py": "35caab304ebfd410767b75b9a536293205dbb7d37c5c92e404ff0ccf80feacda",
+    "docs/dibujante-bocetos/modes.md": "455617b967609911a2d12aae3c094f10def34ecef60b16b142381e9f5da5b27e",
+    "docs/dibujante-bocetos/record.md": "a52926afe145c8db1f357ce66ab08d8543d447599573bdb5c001e2a113f02206",
+    "docs/dibujante-bocetos/quality-policies.md": "ede949aab5dbe773dea3723cff39935fc3c5d9025f10a6a13077c0c63d7b0a8c",
+    "docs/detector-magenta-v2.md": "e8371980e210bef394312945ca63bf659077de40c6647e40052126c09177db50"
+  },
+  "predecessor_package": {
+    "path": "output/validation/TS-DB-MASTER-IMAGE-QUALITY-001/packages/dibujante-bocetos-1.2.0-rc.1-integrado.zip",
+    "sha256": "76cb23c5738317aa176c667ddbb0525a1f18505880fb711bdb896c3bc50a048e"
+  }
 }

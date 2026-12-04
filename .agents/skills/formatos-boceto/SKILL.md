@@ -2,7 +2,7 @@
 name: formatos-boceto
 description: Use when resolving canvas geometry, aspect ratio, orientation, dimensions, framing or safety margins for raster sketches, or when the request names a publication destination such as YouTube Shorts, Reels, TikTok, LinkedIn, a presentation or an MP4/GIF/SVG/PNG deliverable.
 metadata:
-  version: "0.3.0"
+  version: "0.4.0-rc.2"
 ---
 
 # Formatos de boceto
@@ -67,3 +67,6 @@ resultado comprobado de conservación. No declares una verificación no ejecutad
 
 Producción y diagnóstico tienen la misma exigencia de calidad y comprobaciones; solo cambia el detalle
 documental. La interpretación artística, las variantes, la política de evaluación y el coloreado son externas.
+
+## Resolución de imagen maestra
+Conservar siempre el original nativo, sin reducción innecesaria. Investigar el esquema real del generador en cada entorno: elegir la mayor resolución nativa soportada entre las opciones reales compatibles con formato y presupuesto, y la máxima calidad razonablemente disponible para el encargo. Nunca inventar opciones; sin controles expuestos, registrar capacidad NO VERIFICADA en vez de afirmar una selección máxima. Para 16:9, 1680×945, 1920×1080, 2560×1440 y 3840×2160 son referencias orientativas, no mínimos ni capacidades demostradas; adaptar el criterio a otras proporciones. Registrar opciones realmente expuestas, resolución solicitada cuando proceda y dimensiones medidas del original, distinguiendo adaptación o escalado posterior. Una instrucción textual de tamaño no es un parámetro nativo ni evidencia de resultado. Proteger extremos y texto según el encuadre; cortes artísticos explícitos son válidos. Usar el adaptador oficial cuando proceda, sin deformar y conservando el original.

@@ -1,4 +1,4 @@
-# Contrato 0.1.0-rc.1
+# Contrato candidato 0.2.0-rc.3
 
 Entrada: objeto con id, source (referencia y SHA-256), user_requirements[], artistic_decisions (personality, intention, comic_premise nullable, acting, pose, expression, style, variant, composition, feature_representation), technical_invariants[], conditions[], authorization_scope y generator_capabilities.
 Cada requisito/invariante lleva id único, texto, source_locator y condition (true/false/unresolved). Las decisiones abiertas relevantes producen NEEDS_RESOLUTION. No interpretar ausencia de humor como petición de chiste.
@@ -8,3 +8,5 @@ Salida: status DOCUMENTARY_READY o NEEDS_RESOLUTION; prompt (solo texto visual);
 Comprobación bidireccional: todos los ids de cláusulas existen; todos los requisitos activos visuales tienen cláusula; toda cláusula tiene fuente; condiciones falsas justifican omisión; registrar consolidación de duplicados sin borrar sus fuentes. Comparar además significado, negaciones, cantidades, mirada, pose, excepciones y permisos. La cobertura de IDs es estructural, no certifica semántica. Documentar la revisión semántica por separado.
 
 No borrar obligaciones de validación: agent_only las conserva fuera del texto del generador. No atribuir fidelidad generativa a una reducción de caracteres. No convertir instrucciones textuales de geometría/color en garantías del proveedor.
+
+Para TrazoStudio incorporar las obligaciones de [visibilidad y robustez](stroke-visibility.md) con fuente y condición por variante. Las exigencias visuales activas deben llegar al prompt efectivo; no son agent_only. La inspección artística, máscara oficial, calibración y límites de regeneración sí se conservan como obligaciones del agente fuera del prompt. Una condensación que pierda grosor, jerarquía aplicable, opacidad o legibilidad impide DOCUMENTARY_READY aunque el checker estructural pase. Los ejemplos históricos conservan su alcance documental; no acreditan esta política ni habilitan ejecución actual.

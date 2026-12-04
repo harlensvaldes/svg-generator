@@ -18,7 +18,7 @@ La evidencia sintética muestra que discos, elipses y superficies pueden reconst
 
 Mantener huecos legibles, separación y límites de regiones que deban recibir colores distintos. Pupilas, fosas, boca, lengua, dientes, manchas y accesorios siguen las obligaciones de blanco del contrato, sin excepciones C1. Evitar que una simplificación fusione lengua/cavidad u oculte el interior de una mancha. Esta intención estática facilita un futuro proceso; no certifica que una UI permita pintarlo.
 
-Preservar el original y la procedencia de su protección. No sustituir automáticamente sus mapas por los reconstruidos desde un SVG: pueden proteger geometría distinta. No modificar el boceto para ocultar defectos introducidos después por extracción.
+Preservar el original y la procedencia de su protección. No sustituir automáticamente sus mapas por los reconstruidos desde un SVG: pueden proteger geometría distinta. No ocultar defectos introducidos después por extracción ni atribuirlos al boceto sin evidencia. Si la máscara oficial pierde estructura y la calibración razonable no la recupera, admitir una nueva generación correctiva trazable según la [política de visibilidad](../../validacion-boceto/references/stroke-visibility-policy.md); conservar el original y revalidar la nueva fuente.
 
 ## Assets positivos y adaptación
 
