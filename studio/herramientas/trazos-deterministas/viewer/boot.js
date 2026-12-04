@@ -6,7 +6,7 @@
   const sources = [
     ['../../../static/editor-document.js', '../vendor/editor-document.js'],
     ['../src/canonical.js'], ['../src/project.js'], ['../src/geometry.js'], ['../src/inversions.js'], ['../src/integrity.js'],
-    ['../src/inspector.js'], ['../src/render.js'], ['../src/capture.js'], ['../src/index.js'], ['viewer.js'],
+    ['../src/inspector.js'], ['../src/render.js'], ['../src/capture.js'], ['../src/diagnostics.js'], ['../src/deletion.js'], ['../src/merge.js'], ['../src/index.js'], ['../src/diagnostic-panel.js'], ['viewer.js'],
   ];
   function load(options, done, fail) {
     const [src, ...rest] = options, script = document.createElement('script');

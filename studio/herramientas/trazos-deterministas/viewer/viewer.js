@@ -76,7 +76,9 @@
     };
   }
 
+  const diagnosticPanel=TrazosDiagnosticPanel.attach(document.querySelector('aside[aria-label="Detalle"]'),{kit:()=>kit,inventory:()=>state.inventory,select:ids=>{state.selection=new Set(ids);state.last=ids.at(-1);state.frame='focus';draw();}});
   function draw() {
+    diagnosticPanel.refresh();
     if (!state.inventory) return;
     // Render at the size that fits the window, so that labels keep their
     // real pixel size and the whole view is visible without scrolling. The

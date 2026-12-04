@@ -95,7 +95,8 @@
         const chosen = !focus || focus.has(s.id), dimmed = !chosen && rest === 'dim', tagged = labelColor.get(s.id);
         // On a label page without a selection, strokes labelled elsewhere step back.
         const offPage = !focus && onPage.length > 0 && !tagged;
-        const color = dimmed ? '#9aa0a6' : tagged || (offPage ? '#b4b4b4' : focus && chosen && colorBy === 'stroke' ? '#d0006f' : base(s));
+        const highlight=options.highlightColors?.[s.id];
+        const color = dimmed ? '#9aa0a6' : /^#[0-9a-f]{6}$/i.test(highlight||'') ? highlight : tagged || (offPage ? '#b4b4b4' : focus && chosen && colorBy === 'stroke' ? '#d0006f' : base(s));
         out.push(`<path data-id="${esc(s.id)}" d="${esc(s.d)}" fill="none" stroke="${esc(color)}" stroke-width="${n(options.thin ? 2 * unit : Math.max(s.width, minimum))}" stroke-linecap="round" stroke-linejoin="round"${dimmed ? ' opacity="0.22"' : ''}/>`);
       }
       if (interactive) for (const s of drawn) out.push(`<path class="hit" data-id="${esc(s.id)}" d="${esc(s.d)}" fill="none" stroke="transparent" stroke-width="${n(Math.max(s.width, 10 * unit))}" pointer-events="stroke"><title>${esc(`${s.id} · posición ${s.position} · ${s.zoneName ?? 'sin zona'} · ${PASS_NAMES[s.pass] || s.pass}`)}</title></path>`);

@@ -1,5 +1,25 @@
 # trazos-deterministas 0.1.0-rc.4
 
+TS-ENGINE-STROKE-MERGE-PROXIMITY-001 amplía `kit.merge` con una modalidad
+explícita de una recta entre extremos próximos, conservando el default exacto.
+Comparación, fachada e historial compartidos; sin optimización automática.
+Véase [uso y límites de proximidad](../../../docs/stroke-merge-proximity.md).
+
+TS-ENGINE-STROKE-MERGE-EXACT-001 añade `kit.merge` para candidatos,
+preparación y simulación exactas, usando el comparador documental compartido.
+Studio publica la aplicación explícita y reversible; el independiente sigue de
+solo lectura. Véase [fusión controlada](../../../docs/stroke-merge.md).
+
+Extensión de trabajo TS-ENGINE-GEOMETRIC-DIAGNOSTICS-001: el inspector independiente,
+Studio y la CLI comparten `src/diagnostics.js`. Consulte
+[uso, categorías, cobertura, cancelación y límites](../../../docs/geometric-diagnostics.md).
+Los paquetes históricos rc.4 no se han regenerado ni promovido.
+
+TS-ENGINE-STROKE-DELETION-001 incorpora `kit.deletion` para preparar y simular
+retiradas separadas del original. Studio aplica las decisiones explícitas con
+su fachada e historial existentes; el visor independiente sigue de solo lectura.
+Consulte [eliminación controlada y reversible](../../../docs/stroke-deletion.md).
+
 Candidata de TS-OT-STRUCTURED-OPERATIONS-001: el lock incorpora la función pura
 `EditorDocument.permute`. La gramática, la inversión y el validador mantienen
 contrato 1. La interfaz de organización del Studio se documenta en

@@ -9,6 +9,8 @@ const {toolkit, readFile} = require('../src/node.js');
 const USAGE = `trazos-deterministas · inspección y validación de solo lectura
 
   trazos fingerprint <entrada>
+  trazos diagnose <entrada> [--config config.json] [--out informe.json]
+  trazos compare <entrada> --a ID --b ID [--config config.json] [--out medidas.json]
   trazos inspect <entrada> [--out inventario.json] [--csv inventario.csv]
   trazos render <entrada> --out vista.svg [selección] [presentación]
   trazos validate --d0 <entrada> --df <entrada> [--inversions registro.json]
@@ -134,6 +136,15 @@ function main(argv) {
     if (options.out) write(options.out, `${JSON.stringify(report, null, 2)}\n`);
     print(report);
     return snapshot.status.complete && !snapshot.status.stale ? 0 : 2;
+  }
+
+  if (command === 'diagnose' || command === 'compare') {
+    const snapshot=requireComplete(load(positional[0])), inventory=kit.inspector.inspect(snapshot);
+    const configuration=options.config?JSON.parse(fs.readFileSync(options.config,'utf8')):{};
+    const result=command==='diagnose'?kit.diagnostics.run(inventory,configuration):kit.diagnostics.compare(inventory,options.a,options.b,configuration);
+    if(options.out)writes([positional[0],options.config])(options.out,JSON.stringify(result,null,2)+'\n');
+    print(options.out?{status:result.status||'comparison',stats:result.stats,output:options.out}:result);
+    return result.status==='partial'?2:0;
   }
 
   if (command === 'inspect') {
