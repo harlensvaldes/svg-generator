@@ -1,5 +1,7 @@
 # Contrato de organización · 1
 
+En la candidata 2.1.0-rc.1 la planificación jerárquica se resume en `decisions` o en la nota natural: elementos, estructuras con IDs observados, dependencias, orden local y transiciones. No añade campos ni cambia la forma del contrato 1; `skillVersion` identifica esta candidata. La jerarquía no se serializa en EditorDocument ni en `.trazo`.
+
 Entrada: D0 trazable (huella canónica, fuente activo/offline y archivo preservado), encargo natural, referencia visual, observaciones con IDs y capacidades reales descubiertas de Studio. No se requiere otro skill; las observaciones pueden obtenerse por este operador con el módulo compartido. La huella solo acredita ese documento y no la calidad de las observaciones.
 
 Salida estructurada: [contrato.schema.json](contrato.schema.json). `phase` distingue **plan** de **aplicado**; un plan no demuestra edición. `intent` y `decisions` explican únicamente elecciones relevantes, con IDs y evidencia. `operations` enumera acciones observadas y su evidencia; no es una lista ejecutable ni una API. Los IDs de zonas/grupos y de trazos se distinguen en la evidencia de cada acción. `d0`/`df` son referencias del documento; `orderStale` es el estado final observado, no una calificación artística; `inversionsArtifact` referencia el registro del módulo o es null si no hubo inversiones.

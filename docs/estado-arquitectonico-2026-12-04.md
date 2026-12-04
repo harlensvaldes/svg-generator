@@ -1,5 +1,7 @@
 # Estado arquitectónico — 4 de diciembre de 2026
 
+Actualización posterior: [TS-IA-RUNTIME-RECONCILIATION-001](closures/TS-IA-RUNTIME-RECONCILIATION-001/RESULTS.md) instala las revisiones candidatas rc.2 de ambos agentes y del skill de optimización. Sus preflights contra el runtime consolidado pasan. El FAIL del snapshot rc.1 descrito abajo se conserva como antecedente de consolidación; no describe un bloqueo de las nuevas rc.2 ni se ha reescrito el paquete histórico.
+
 Estado de cierre de TS-ENGINE-CONSOLIDATION-001, posterior a la aceptación del revelado por el Owner. No introduce una arquitectura nueva ni modifica los valores predeterminados aprobados.
 
 ## Fronteras vigentes

@@ -1,0 +1,51 @@
+[
+  {
+    "stage": "reabierto.trazo",
+    "seconds": 1.2189999999973224,
+    "utc": "2026-12-04T15:57:20.292947+00:00",
+    "bytes": 10525132,
+    "emittedName": "ilustracion-16x9.trazo"
+  },
+  {
+    "stage": "real-ui-reopen",
+    "seconds": 6.98399999999674,
+    "utc": "2026-12-04T15:57:20.292947+00:00",
+    "status": "ok",
+    "expected": {
+      "documentId": "6f1b3453-6ea5-4e09-9458-7429075b99c6:1",
+      "revision": 0,
+      "fingerprint": "3d12ae93a349aa82d6eace7ad829305c2bb64bd0fc4c2e4b99834292da46acef"
+    }
+  },
+  {
+    "stage": "trazos.svg",
+    "seconds": 0.062000000005355105,
+    "utc": "2026-12-04T15:57:20.360271+00:00",
+    "bytes": 756977,
+    "emittedName": "ilustracion-16x9-trazos-editados.svg"
+  },
+  {
+    "stage": "capas-editadas.zip",
+    "seconds": 0.23500000000058208,
+    "utc": "2026-12-04T15:57:20.593861+00:00",
+    "bytes": 1101615,
+    "emittedName": "ilustracion-16x9-resultado-editado.zip"
+  },
+  {
+    "stage": "video-completo.mp4",
+    "seconds": 20.389999999999418,
+    "utc": "2026-12-04T15:57:41.350527+00:00",
+    "bytes": 2915558,
+    "emittedName": "ilustracion-16x9-animacion.mp4"
+  },
+  {
+    "stage": "all-ui-exports",
+    "seconds": 28.718000000000757,
+    "utc": "2026-12-04T15:57:41.352031+00:00",
+    "mp4Available": true,
+    "videoFormat": "mp4",
+    "requestedSeconds": 20,
+    "requestedMaxSide": 640,
+    "requestedCaptureFps": 30
+  }
+]

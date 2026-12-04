@@ -1,6 +1,6 @@
 {
   "name": "optimizacion-geometrica",
-  "version": "0.1.0-rc.1",
+  "version": "0.1.0-rc.2",
   "status": "candidate; first operational validation pending",
   "skills": {
     "inspeccion-trazos": "0.1.0",
@@ -40,14 +40,15 @@
   ],
   "runtimeSnapshot": {
     "path": "runtime-sources.json",
-    "sha256": "91f3dc2b399f2441e8f6938c1b30b13f9594239a72bb6949f4ecc7e065cab9cd"
+    "sha256": "0ae6b570913f0d120840e32a5530dc0e77b0f8620590eb779be133b1beefd3a0"
   },
   "extensions": [
     "TS-ENGINE-GEOMETRIC-DIAGNOSTICS-001",
     "TS-ENGINE-STROKE-DELETION-001",
     "TS-ENGINE-STROKE-MERGE-EXACT-001",
     "TS-ENGINE-STROKE-MERGE-PROXIMITY-001",
-    "TS-PROJECT-PERSISTENCE-INTEGRITY-001"
+    "TS-PROJECT-PERSISTENCE-INTEGRITY-001",
+    "TS-ANIMATION-MICROSTROKE-REVEAL-INTEGRATION-001"
   ],
   "compatibility": "Base identity alone is insufficient. Verify pinned current source snapshot and actual page discovery. Historical dependency ZIP hashes do not certify these extensions."
 }

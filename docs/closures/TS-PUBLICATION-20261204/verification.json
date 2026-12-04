@@ -1,0 +1,27 @@
+{
+  "python": {
+    "command": ".venv/Scripts/python.exe -m unittest discover -s tests -p test_*.py",
+    "exitCode": 1,
+    "seconds": 34.782,
+    "tests": 356,
+    "pass": 352,
+    "fail": 4,
+    "errors": 0,
+    "status": "FAIL; preserved historical expectations against later candidate",
+    "transcript": "python-suite.txt; console CR normalized to LF"
+  },
+  "javascript": {
+    "command": "node --test tests/*.test.cjs (37 files expanded by PowerShell)",
+    "tests": 306,
+    "pass": 306,
+    "fail": 0,
+    "exitCode": 0
+  },
+  "hierarchicalCandidate": {
+    "command": "python -m unittest discover -s tests -p test_hierarchical_organization.py",
+    "tests": 9,
+    "pass": 9,
+    "exitCode": 0
+  },
+  "environment": "Installed jsonschema4.26.0 in ignored .venv; product requirements unchanged"
+}

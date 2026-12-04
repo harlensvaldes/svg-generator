@@ -8,10 +8,12 @@ Conservar identidad, geometría y apariencia es obligatorio; una preferencia art
 
 ## Principios
 
+Aplica estos criterios dentro de la [organización jerárquica](organizacion-jerarquica.md): estrategia global, pertenencias, construcción individual y continuidad local antes de evaluar continuidad global. No son un sustituto de examinar las estructuras de cada elemento.
+
 1. **Foco reconocible.** Decide cuándo conviene revelar el protagonista: puede ser una cara, una corola, una fachada, una relación entre figuras o una aparición gradual. No exige reconocimiento en el primer tercio ni impone el mismo inicio a todos los sujetos.
 2. **Soporte y rasgos.** Una forma amplia antes que sus rasgos suele ayudar a leerlos. Por objeto aplica Principal → Interior y detalles → Microdetalle dentro de cada zona. Si la intención requiere otra progresión, elige orden manual y comprueba el resultado; no inventes una pasada para burlar esa política.
 3. **Dependencias legibles.** Examina si los motivos de una parte se entienden cerca de su soporte o conviene reservarlos para otro momento. No todos los detalles necesitan esperar al contorno completo ni todos los remates van al final global.
-4. **Continuidad espacial.** Entre opciones compatibles con la narrativa, elige desplazamientos y direcciones que eviten saltos innecesarios. Un salto mayor puede ser intencional; distancia mínima no es calidad artística. Mover zonas requiere aplicar la política correspondiente para cambiar la secuencia.
+4. **Continuidad espacial.** Resuelve primero recorridos dentro de cada estructura, luego enlaces del elemento y finalmente transiciones globales. Entre opciones compatibles con esas dependencias, elige desplazamientos y direcciones que eviten saltos innecesarios. Un salto mayor puede ser intencional; distancia mínima no es calidad artística. Mover zonas requiere aplicar la política correspondiente para cambiar la secuencia.
 5. **Remate deliberado.** Escoge qué gesto deja clara la conclusión: puede ser estructura, ornamento, textura o relación final. Valora su efecto visible, sin una lista fija de partes obligadas a cerrar.
 
 ## Identificación y renombrado coherente de zonas

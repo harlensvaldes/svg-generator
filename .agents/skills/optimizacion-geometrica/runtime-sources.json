@@ -1,13 +1,14 @@
 {
   "schema": 1,
-  "snapshot": "TS-OT-MICROSTROKE-OPTIMIZATION-SKILL-001",
+  "snapshot": "TS-IA-RUNTIME-RECONCILIATION-001",
   "scope": "current source extensions; historical archive hashes do not certify these additions",
   "extensions": [
     "TS-ENGINE-GEOMETRIC-DIAGNOSTICS-001",
     "TS-ENGINE-STROKE-DELETION-001",
     "TS-ENGINE-STROKE-MERGE-EXACT-001",
     "TS-ENGINE-STROKE-MERGE-PROXIMITY-001",
-    "TS-PROJECT-PERSISTENCE-INTEGRITY-001"
+    "TS-PROJECT-PERSISTENCE-INTEGRITY-001",
+    "TS-ANIMATION-MICROSTROKE-REVEAL-INTEGRATION-001"
   ],
   "dependency": {
     "version": "0.1.0-rc.4",
@@ -37,7 +38,9 @@
     "getRequestStatus",
     "reconcile",
     "undo",
-    "redo"
+    "redo",
+    "getPlaybackSettings",
+    "setPlaybackSettings"
   ],
   "sharedModuleSource": [
     {
@@ -144,19 +147,19 @@
   "organizationSource": [
     {
       "path": "studio/static/animation-export.js",
-      "sha256Lf": "e8f87f4877c2d4045e47167b71e9f2ffd32bf9d7e0be25930eb61fc6107d9436"
+      "sha256Lf": "99e0b603fd4de665a935822a063718b44f100ce64c7b5a4de9237da3081109a3"
     },
     {
       "path": "studio/static/animation-player.js",
-      "sha256Lf": "5f424ac3cfc04190ad12b3b660a4a6ff967f222f5db1b5b3e8d57f62a348bd4a"
+      "sha256Lf": "66d248c54eca652e59455e942c2afef703808efc171dcd737c259cf605434669"
     },
     {
       "path": "studio/static/animation-preview.js",
-      "sha256Lf": "860e3e3bc93ae6ca53e8cbdcbfa12c6820e8cb8881181faa613826ea453a25eb"
+      "sha256Lf": "915f82c693b753ead5cf3486d827198383e36915d362f1d6db73fd1d532ba7d5"
     },
     {
       "path": "studio/static/animation-renderer.js",
-      "sha256Lf": "d7a82707b8fb972a8c6f986eaec45a006669cba73d38cda2f8c73644a3ba460d"
+      "sha256Lf": "7971e1d54528652d8ecbae01df8e409eb07c74fc236429b52490ef42407d00d0"
     },
     {
       "path": "studio/static/animation-timeline.js",
@@ -164,7 +167,7 @@
     },
     {
       "path": "studio/static/app.js",
-      "sha256Lf": "3da0624bc4a9918aa52a6728ffeb8af4fd800c5e29828ba7ddaf96e0fe373944"
+      "sha256Lf": "9b0a06b47cea727267206e44db88917a01f1a5993caca0d3e586aa5a098d511e"
     },
     {
       "path": "studio/static/color-regions.js",
@@ -192,7 +195,7 @@
     },
     {
       "path": "studio/static/index.html",
-      "sha256Lf": "b0dd6b9b516c766ec978f451d9be8b2d0c6d35c5d7e9b80eb75a568838faffec"
+      "sha256Lf": "043a0d9d8ee0ceb270e37fe384089f3be95187f3e4a918aba84963e7892e7fe5"
     },
     {
       "path": "studio/static/mask-raster.js",
@@ -224,15 +227,15 @@
     },
     {
       "path": "studio/static/structured-organization.js",
-      "sha256Lf": "178c4a9c6fff2a46b340bf00a888eb7d60d82c7b45fea3b80256226af768fa75"
+      "sha256Lf": "09972197bd973256e3f90c9f7b03045e6e51d97da3dffdc4ce8440931f9eedf1"
     },
     {
       "path": "studio/static/studio-editor.css",
-      "sha256Lf": "a80c58ec998cc6a68544494df8f4e8f3fa1d20c1c9e04653c53d149c3f3c61ba"
+      "sha256Lf": "e2cf3e39e1976be1d334b929d855a57534c2c0e7520a8d778465481fc2185ec7"
     },
     {
       "path": "studio/static/studio-editor.js",
-      "sha256Lf": "661baa9f9546bae6e5f30635adcaf48a7c1827c675928e4e15bf0fdd5046d9b6"
+      "sha256Lf": "6640542bf310a4250f181d8db229de29b27c6e113e2797e949c1e3fd2df050c2"
     },
     {
       "path": "studio/static/studio-theme.js",
@@ -252,5 +255,6 @@
     }
   ],
   "liveDiscoveryRequired": true,
-  "runtimeBundled": false
+  "runtimeBundled": false,
+  "consolidatedRuntimeCommit": "1c1ff7de96eafc1daa20ee0297bb3bced590319b"
 }

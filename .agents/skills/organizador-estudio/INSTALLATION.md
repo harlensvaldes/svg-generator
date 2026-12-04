@@ -1,5 +1,7 @@
 # Instalación · organizador-estudio 2.0.0
 
+Candidata instalada: **2.1.0-rc.1**, TS-OT-HIERARCHICAL-SEMANTIC-ORGANIZATION-001; no promoción estable. Instalar desde su nuevo ZIP verificado, conservando el paquete 2.0.0 y sus antecedentes. Las dependencias y operaciones de los pasos siguientes no cambian. La integración versionada con la identidad existente organizador-trazos es 1.2.0-rc.1; este skill aislado no registra agentes.
+
 1. Verificar el SHA-256 externo del ZIP, extraer la carpeta `organizador-estudio/` en un destino nuevo y comprobar `SHA256SUMS.txt`, `MANIFEST.json` e `INVENTORY.txt`. Conservar la instalación y distribuciones previas.
 2. Copiar la carpeta completa al directorio de skills del entorno. En este repositorio: `.agents/skills/organizador-estudio/`. No registrar agentes al instalar este skill; no requiere los otros dos skills.
 3. Localizar una sola copia externa compartida de **trazos-deterministas 0.1.0-rc.4**, contrato 1, documento v2. En el checkout: `studio/herramientas/trazos-deterministas/`. Fuera, obtener su ZIP compatible y seguir su INSTALLATION.md; comprobar SHA y pin de [dependencies.json](dependencies.json). No copiar implementaciones dentro de los skills ni cambiar locks.

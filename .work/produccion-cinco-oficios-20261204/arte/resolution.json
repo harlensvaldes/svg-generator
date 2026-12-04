@@ -1,0 +1,229 @@
+{
+  "resolution": {
+    "styles": {
+      "mode": "ilustracion-color",
+      "variant": "advanced",
+      "illustration": {
+        "id": "doodle",
+        "guidance": "Use accepted Doodle V2.1 artistic direction: personality and intention before geometry; selective exaggeration, expressive simplicity and readable acting. Invent a specific comic premise only when humor is requested; preserve explicit constraints. No technical MARK permission follows from this style.",
+        "variant_guidance": "Use subordinate expressive details and line hierarchy while keeping the spontaneous Doodle vocabulary."
+      },
+      "coloring": {
+        "id": "cel-shading",
+        "guidance": "Use a base tone, shadow and highlight in main color families where readable, with hard edges and a coherent light direction. Do not outline tonal transitions in magenta; no gradients or textures."
+      }
+    },
+    "format_request": "16:9 horizontal, cinco personajes de cuerpo completo y r?tulos debajo, MP4",
+    "humor_requested": true,
+    "artistic_direction": "docs/dibujante-bocetos/doodle-v2.1.md",
+    "technical_contract": "cel-shading",
+    "eye_representation": "color-pupils",
+    "marks_enabled": false,
+    "marks": [],
+    "mark_authorization": null,
+    "operation": "original",
+    "required_obligations": [
+      "user",
+      "artistic-decisions",
+      "style",
+      "variant",
+      "format",
+      "ink",
+      "surfaces",
+      "eyes",
+      "line-integrity",
+      "background",
+      "restrictions",
+      "palette",
+      "chromatic-separation",
+      "coloring-treatment"
+    ],
+    "generation_authorized": false,
+    "note": "Resolution is not permission to generate. The agent must preserve actual user authorization separately."
+  },
+  "format_resolution": {
+    "contract_version": "2.0",
+    "resolver_version": "0.3.0",
+    "catalog_version": "2026.12.01-rc.2",
+    "request": {
+      "text": "16:9 horizontal, cinco personajes de cuerpo completo y r?tulos debajo, MP4",
+      "explicit": {
+        "orientation": "landscape",
+        "format": "mp4",
+        "ratio": "16:9"
+      }
+    },
+    "resolution": {
+      "status": "resolved",
+      "method": "alias_match",
+      "preset_id": "generic-horizontal",
+      "candidates": [
+        "generic-horizontal"
+      ],
+      "notes": [],
+      "conflicts": []
+    },
+    "destination": {
+      "preset": "generic-horizontal",
+      "name": "Horizontal (16:9)",
+      "platform": "generic",
+      "placement": "horizontal",
+      "content_type": "any",
+      "context": "any",
+      "verification_status": "internal",
+      "sources": []
+    },
+    "composition": {
+      "aspect_ratio": "16:9",
+      "ratio_terms": [
+        16,
+        9
+      ],
+      "orientation": "landscape",
+      "destination_aspect_ratio": "16:9",
+      "canvas_policy": {
+        "preserve_original": true,
+        "allow_canvas_padding": true,
+        "allow_crop": false,
+        "allow_distortion": false,
+        "allow_master_scaling": false
+      },
+      "layers": {
+        "canvas_bounds": {
+          "rect": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "binding": true,
+          "rule": "Physical limit of the canvas. The master raster is never cropped, scaled or deformed."
+        },
+        "compositional_margins": {
+          "outer_fraction": 0.05,
+          "separation_fraction": 0.03,
+          "binding": false,
+          "basis": "experimental objectives of formatos-y-composicion, not approval thresholds"
+        },
+        "official_safe_zones": {
+          "organic": [],
+          "organic_rect": null,
+          "binding": false,
+          "ads_reference_only": [],
+          "rule": "Published by the platform for organic posts; keep what must stay readable inside. Ad zones are reference only and are never applied to organic posts."
+        },
+        "internal_recommendations": {
+          "zones": [
+            {
+              "id": "trazo-margin-5pct",
+              "context": "organic",
+              "basis": "trazo_recommendation",
+              "source": "trazo-internal",
+              "safe_rect": [
+                0.05,
+                0.05,
+                0.95,
+                0.95
+              ],
+              "note": "TrazoStudio recommendation, NOT an official rule: the experimental 5% outer margin of formatos-y-composicion, used where no zone is published. Non-binding; exceeding it is a warning, never a reason to crop."
+            }
+          ],
+          "rect": [
+            0.05,
+            0.05,
+            0.95,
+            0.95
+          ],
+          "binding": false,
+          "rule": "TrazoStudio conservative reference, not a platform rule. Exceeding it is a warning."
+        },
+        "essential_regions": {
+          "regions": [],
+          "decided_by": "agent",
+          "rule": "The agent declares which elements need protection for this commission (e.g. face, text, key action). Anatomy, accessories or the whole ink envelope are not required to fit a zone."
+        },
+        "ink_envelope": null
+      }
+    },
+    "generator": {
+      "requested_dimensions": null,
+      "native_capabilities": "unknown",
+      "note": "Fill after confirming the generator; a prompt does not prove native support."
+    },
+    "generated": {
+      "dimensions": null,
+      "measured": false
+    },
+    "adapted_canvas": {
+      "status": "not_executed",
+      "tool": "scripts/canvas_adapter.py"
+    },
+    "export": {
+      "format": "mp4",
+      "target": {
+        "width": 1920,
+        "height": 1080,
+        "basis": "trazo_preset"
+      },
+      "achievable_now": {
+        "width": 640,
+        "height": 360,
+        "limit": "max side 640 px"
+      },
+      "fps": {
+        "production_now": {
+          "capture_request": 30,
+          "guaranteed": false,
+          "note": "30 fps is requested from captureStream; the delivered rate was not measured"
+        }
+      },
+      "duration_s": {
+        "production_options": [
+          6,
+          12,
+          20
+        ]
+      },
+      "exporter_status": "implemented"
+    },
+    "constraints": [
+      "Not tied to a platform"
+    ],
+    "environment": {
+      "exporter_revision": "086453633ee22e446eb502bc59dcc395d0536303",
+      "exporter_capabilities_verified_on": "2026-12-01"
+    },
+    "compliance": {
+      "obligations": {
+        "status": "meets",
+        "checks": [],
+        "scope": "platform requirements and accepted limits, and technical file-format requirements"
+      },
+      "environment": {
+        "status": "partial",
+        "checks": [
+          {
+            "id": "export_resolution",
+            "status": "partial",
+            "detail": "target 1920x1080 exceeds the current exporter; achievable 640x360"
+          }
+        ],
+        "scope": "what the current TrazoStudio revision can execute",
+        "exporter_revision": "086453633ee22e446eb502bc59dcc395d0536303"
+      },
+      "data_verification": {
+        "status": "internal",
+        "checks": [
+          {
+            "id": "catalog_verification",
+            "status": "internal",
+            "detail": "see the class of each field"
+          }
+        ],
+        "scope": "how the catalog data behind this contract was verified"
+      },
+      "composition_warnings": [],
+      "preferences": []
+    }
+  }
+}

@@ -1,0 +1,611 @@
+{
+  "files": [
+    {
+      "path": ".agents/skills/inspeccion-trazos/.gitattributes",
+      "bytes": 9,
+      "sha256": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992"
+    },
+    {
+      "path": ".agents/skills/inspeccion-trazos/INSTALLATION.md",
+      "bytes": 2334,
+      "sha256": "561fb1d94ad4309cd2ccd630f3a1b3ede34fd04be72456becc55777d29b8633e"
+    },
+    {
+      "path": ".agents/skills/inspeccion-trazos/INVENTORY.txt",
+      "bytes": 359,
+      "sha256": "abe6189be2e58acd32111759c5f47f0ced9decba906efec7e2f72c85ed710ed2"
+    },
+    {
+      "path": ".agents/skills/inspeccion-trazos/LICENSE",
+      "bytes": 1092,
+      "sha256": "4a81cd1f7a54c212dc00909652ae775d610da95753ff94b4a999ec821ec32ef2"
+    },
+    {
+      "path": ".agents/skills/inspeccion-trazos/LIMITATIONS.md",
+      "bytes": 1970,
+      "sha256": "fc30175816e119053938591e9e31189cbe9767d7fa76de0172c874a3f4c2f394"
+    },
+    {
+      "path": ".agents/skills/inspeccion-trazos/MANIFEST.json",
+      "bytes": 2148,
+      "sha256": "47d3dc6f4d1f29e535e9a4c4c04189dd37721b5f0d7c726bfadad45bd0005c59"
+    },
+    {
+      "path": ".agents/skills/inspeccion-trazos/README.md",
+      "bytes": 691,
+      "sha256": "0d144a9b81ce1ae63d7d3da0bee37e80f1f989af8312156bc0921163ebf2cfd0"
+    },
+    {
+      "path": ".agents/skills/inspeccion-trazos/SHA256SUMS.txt",
+      "bytes": 1179,
+      "sha256": "8597e6e073a0056e4abd90609e324fec43a107e33d478f6bd2696cad692aa9ab"
+    },
+    {
+      "path": ".agents/skills/inspeccion-trazos/SKILL.md",
+      "bytes": 5745,
+      "sha256": "ceba01108e22191c7c9da826b06735f69d47ca0b6a9265ba63e8f39b9c38cfa0"
+    },
+    {
+      "path": ".agents/skills/inspeccion-trazos/dependencies.json",
+      "bytes": 1248,
+      "sha256": "98cd6379af5bc97de4a2850b01d5781e4e6a291db84f07b432cd0764c334dded"
+    },
+    {
+      "path": ".agents/skills/inspeccion-trazos/references/contrato.md",
+      "bytes": 1683,
+      "sha256": "d79dca1f97891d21e5296cc07d36e51f7f6b1dd0071ff025cae86da9889a9a12"
+    },
+    {
+      "path": ".agents/skills/inspeccion-trazos/references/contrato.schema.json",
+      "bytes": 2853,
+      "sha256": "df6638e61a42997460dcb85ff2cd3de2defb3d59c53c9b89e9a7d1bf7b0bbc58"
+    },
+    {
+      "path": ".agents/skills/inspeccion-trazos/references/criterio-visual.md",
+      "bytes": 1896,
+      "sha256": "1be8e64ea414124bdf87297ca3fbb0eda5a8fdb59488aaa0cce75175b327f83d"
+    },
+    {
+      "path": ".agents/skills/inspeccion-trazos/references/example.json",
+      "bytes": 683,
+      "sha256": "87ed903749245e4f6cca88530c8c0c21ca2414eb24c183b28eee6fd84a12bbb6"
+    },
+    {
+      "path": ".agents/skills/inspeccion-trazos/references/herramientas.md",
+      "bytes": 8869,
+      "sha256": "046be4fe635c8c8ca5bbc232781395169aa82a8b23b78256acf8b3085c2e2d9b"
+    },
+    {
+      "path": ".agents/skills/optimizacion-geometrica/.gitattributes",
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "path": ".agents/skills/optimizacion-geometrica/INSTALLATION.md",
+      "bytes": 1166,
+      "sha256": "6cc96af2f670883bc852156c1bf3100e96c2d40796f958cdc673b91f1a4f64b7"
+    },
+    {
+      "path": ".agents/skills/optimizacion-geometrica/INVENTORY.txt",
+      "bytes": 304,
+      "sha256": "8e131fbcfa3a6282941be225c8ca1836c27b804760eab646f6e85faec7db1e63"
+    },
+    {
+      "path": ".agents/skills/optimizacion-geometrica/LICENSE",
+      "bytes": 1092,
+      "sha256": "4a81cd1f7a54c212dc00909652ae775d610da95753ff94b4a999ec821ec32ef2"
+    },
+    {
+      "path": ".agents/skills/optimizacion-geometrica/LIMITATIONS.md",
+      "bytes": 960,
+      "sha256": "994ba2647ca1b5da42e6052fd0690f680ede56da535d5b18aa5cba8ad9b248be"
+    },
+    {
+      "path": ".agents/skills/optimizacion-geometrica/MANIFEST.json",
+      "bytes": 1970,
+      "sha256": "b066f68956221ad3b90a6d4613c8255178be3f3e1f704b825750cd464d27eb23"
+    },
+    {
+      "path": ".agents/skills/optimizacion-geometrica/README.md",
+      "bytes": 484,
+      "sha256": "8ec37de1112e842f49f7450ce72a98dcf4a440c5e8d3a3ef239dcc86bd468160"
+    },
+    {
+      "path": ".agents/skills/optimizacion-geometrica/SHA256SUMS.txt",
+      "bytes": 1069,
+      "sha256": "a3c4c222f0b5d882612e9abec466543acddab851987e675c23cf5ea9215a4daa"
+    },
+    {
+      "path": ".agents/skills/optimizacion-geometrica/SKILL.md",
+      "bytes": 7153,
+      "sha256": "c68b9ebb4945d46458cc206eae60c17579e358ffab8a93a5b9c55ec2e328fd26"
+    },
+    {
+      "path": ".agents/skills/optimizacion-geometrica/agents/openai.yaml",
+      "bytes": 291,
+      "sha256": "073d1a3cc5dcbae0bccfe7b534027e8dcc6c56cb9b4eb2e7ec6550f163d5722b"
+    },
+    {
+      "path": ".agents/skills/optimizacion-geometrica/dependencies.json",
+      "bytes": 1618,
+      "sha256": "0de686dd393562a35d971b3149affbe9fd9b906e3f1453223479a1399b517d33"
+    },
+    {
+      "path": ".agents/skills/optimizacion-geometrica/references/integracion.md",
+      "bytes": 4072,
+      "sha256": "39511703ad74f731af5f8eaa9c699cae4d1356052dc13c470f20c6cfb7752213"
+    },
+    {
+      "path": ".agents/skills/optimizacion-geometrica/references/operaciones.md",
+      "bytes": 4389,
+      "sha256": "4aa0ca86b2886032a806d8f5e7a48a8b6aaf087c10b4fb395d68fceada1679f5"
+    },
+    {
+      "path": ".agents/skills/optimizacion-geometrica/runtime-sources.json",
+      "bytes": 8679,
+      "sha256": "0ae6b570913f0d120840e32a5530dc0e77b0f8620590eb779be133b1beefd3a0"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/.gitattributes",
+      "bytes": 9,
+      "sha256": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/INSTALLATION.md",
+      "bytes": 2731,
+      "sha256": "834d12ef64a6a7dceb74a2d215f0bc80d60a8a6c94976357a8b9db22e166d834"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/INVENTORY.txt",
+      "bytes": 558,
+      "sha256": "27513caf3893bd80c94c91c1f4c56ca2e0bb16bb80b3fc51ce0e1a9c8a8021df"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/LICENSE",
+      "bytes": 1092,
+      "sha256": "4a81cd1f7a54c212dc00909652ae775d610da95753ff94b4a999ec821ec32ef2"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/LIMITATIONS.md",
+      "bytes": 2378,
+      "sha256": "ae002ca4976aed7bad26cb4528e81cc5d4f275a1990ec9ad9aeb03fc9a2a2653"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/MANIFEST.json",
+      "bytes": 2993,
+      "sha256": "f8516c7eff2aefc0df19dbc1f39657d416bba44694366d0657caf1df2f2e9251"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/README.md",
+      "bytes": 1093,
+      "sha256": "d74723b32a9737a293885368597f274fc67b3f9a22453a664246b0f708a34c4e"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/SHA256SUMS.txt",
+      "bytes": 1653,
+      "sha256": "f0017ab12dc254cad2cd144b3519f1ed0cd0ef76661603d91b141734b97ec99b"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/SKILL.md",
+      "bytes": 10904,
+      "sha256": "fae039bd2d8c2d3f7ec63d54027b743b5563e34510b67b0fd723cc888cb72d92"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/agents/openai.yaml",
+      "bytes": 348,
+      "sha256": "6fafa1777b7ed6bb8d2f4055291243d8e02d3edc1be237b6dc59d4480b128ea5"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/dependencies.json",
+      "bytes": 1255,
+      "sha256": "85a3195286b5b26db835ce6ba6b0258a3fe1f01e040910d8183899603d7b4814"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/references/contrato.md",
+      "bytes": 2380,
+      "sha256": "cfbfd89c23038f936689ac6e18d3e4b9a9883b2392b413186056903c8d6acbc3"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/references/contrato.schema.json",
+      "bytes": 3686,
+      "sha256": "919cd0eecbac81538683d3aaf9e96b722f8cd77c2e6a19df7ba5573d25300a16"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/references/example.json",
+      "bytes": 705,
+      "sha256": "39f5efc8a26ffb7bef373f847df7c2594041b4913174089bbc54dc7559eb1ef0"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/references/exportacion.md",
+      "bytes": 2450,
+      "sha256": "c0559e9814d2a69f0f25ca2a443ff769d4f8065113a8e7f179235d5b9228f2b8"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/references/herramientas.md",
+      "bytes": 8869,
+      "sha256": "046be4fe635c8c8ca5bbc232781395169aa82a8b23b78256acf8b3085c2e2d9b"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/references/heuristica-orden.md",
+      "bytes": 5025,
+      "sha256": "1acc3946547222349f707b15b448d2befd3b58c4cf42f0e1d6f7d1c8765301b6"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/references/lote-ejemplo.json",
+      "bytes": 1623,
+      "sha256": "4512190121e5f9e7ec8fd7b19f7b1e4fcafcd4293d90ba965919174b3c983052"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/references/operacion-studio.md",
+      "bytes": 7895,
+      "sha256": "a37faa3336f2518455b320978dd42c8c2207f35fe438d735ab88b521767cb4f0"
+    },
+    {
+      "path": ".agents/skills/organizador-estudio/references/organizacion-jerarquica.md",
+      "bytes": 5439,
+      "sha256": "c5c2f4174c593ac2040e3d2ea41ada6f5d277b93e7371879e9fa85b5166720c8"
+    },
+    {
+      "path": ".agents/skills/validacion-secuencia/.gitattributes",
+      "bytes": 9,
+      "sha256": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992"
+    },
+    {
+      "path": ".agents/skills/validacion-secuencia/INSTALLATION.md",
+      "bytes": 2343,
+      "sha256": "66ad38a92621332bb8e17af427d2055e4d29435381cb22035290b35b6fdab968"
+    },
+    {
+      "path": ".agents/skills/validacion-secuencia/INVENTORY.txt",
+      "bytes": 353,
+      "sha256": "7f65bd0a96e35cd9f3b952d18147b242203259927913a62c51610c192bc7dca1"
+    },
+    {
+      "path": ".agents/skills/validacion-secuencia/LICENSE",
+      "bytes": 1092,
+      "sha256": "4a81cd1f7a54c212dc00909652ae775d610da95753ff94b4a999ec821ec32ef2"
+    },
+    {
+      "path": ".agents/skills/validacion-secuencia/LIMITATIONS.md",
+      "bytes": 1970,
+      "sha256": "fc30175816e119053938591e9e31189cbe9767d7fa76de0172c874a3f4c2f394"
+    },
+    {
+      "path": ".agents/skills/validacion-secuencia/MANIFEST.json",
+      "bytes": 2145,
+      "sha256": "5a6850b3dcb0fcf7fea49122e1db7105bbdce9c3d976613bad0a518d5bf91165"
+    },
+    {
+      "path": ".agents/skills/validacion-secuencia/README.md",
+      "bytes": 694,
+      "sha256": "04dab598b806984cbc077a798f999e23c78716cf649cd048ed3404412832d902"
+    },
+    {
+      "path": ".agents/skills/validacion-secuencia/SHA256SUMS.txt",
+      "bytes": 1173,
+      "sha256": "8e2e7b812671f7856ea6e3e3dc6c5087d33d5359c68b4050f42a9b2a3f1a7045"
+    },
+    {
+      "path": ".agents/skills/validacion-secuencia/SKILL.md",
+      "bytes": 7731,
+      "sha256": "55db19111cf85922bdad9f26c64db781e8f9b6b35b4e7b64d0814d0c3cf7938d"
+    },
+    {
+      "path": ".agents/skills/validacion-secuencia/dependencies.json",
+      "bytes": 1251,
+      "sha256": "3274c2d9205017408bdda265a4ae18d78b80877271bbcaa996198c6d272dde85"
+    },
+    {
+      "path": ".agents/skills/validacion-secuencia/references/contrato.md",
+      "bytes": 1935,
+      "sha256": "2d92542c73cdd63fde7d6515d92e3df60b678cb16ad2ebc96c9d2b3b01233dbe"
+    },
+    {
+      "path": ".agents/skills/validacion-secuencia/references/contrato.schema.json",
+      "bytes": 6284,
+      "sha256": "278d7ce9e7058cd92329ba5bd818e67bfdd98fc78005b57434db44f801d604ae"
+    },
+    {
+      "path": ".agents/skills/validacion-secuencia/references/evidencia.md",
+      "bytes": 5871,
+      "sha256": "15bb5524ee1b0dce445707d23e571409de876a614b0330c575c84c534fe67ba3"
+    },
+    {
+      "path": ".agents/skills/validacion-secuencia/references/example.json",
+      "bytes": 956,
+      "sha256": "8fa137dafd8882aef16ef5f00755ae327b6b5e02d1826b32ac19b23f2bed22d5"
+    },
+    {
+      "path": ".agents/skills/validacion-secuencia/references/herramientas.md",
+      "bytes": 8869,
+      "sha256": "046be4fe635c8c8ca5bbc232781395169aa82a8b23b78256acf8b3085c2e2d9b"
+    },
+    {
+      "path": ".codex/agents/organizador-trazos.toml",
+      "bytes": 9540,
+      "sha256": "edefea4189d46ca9c5bedac871a461b541be687fe33e8bbbaf7c8510793552d1"
+    },
+    {
+      "path": "agents/organizador-trazos/CHANGE-SCOPE.md",
+      "bytes": 1999,
+      "sha256": "3f2473a5861a0867bdaa3c522d521788785de725a85df7c06e4a12378aaac97f"
+    },
+    {
+      "path": "agents/organizador-trazos/CORE.md",
+      "bytes": 9040,
+      "sha256": "f32f6c4274d4b3a0201200b38a9512a7aa635d18715e40f63f7e6b9094878fe5"
+    },
+    {
+      "path": "agents/organizador-trazos/INSTALLATION.md",
+      "bytes": 2311,
+      "sha256": "e320c41030579c1e8fd64a6bf8b78c972bfb87b88f9cc45e1358ad2895d0e9a0"
+    },
+    {
+      "path": "agents/organizador-trazos/LIMITATIONS.md",
+      "bytes": 1332,
+      "sha256": "879cb9a7a3ae4dcdaae576aabff3e8923b4b996a6c59df1b45b92bbb77fb28f0"
+    },
+    {
+      "path": "agents/organizador-trazos/README.md",
+      "bytes": 750,
+      "sha256": "905fefb54749810b00c7577fd034d487a12e68a5a85023a03555f880b47951ff"
+    },
+    {
+      "path": "agents/organizador-trazos/dependencies.json",
+      "bytes": 2611,
+      "sha256": "d5289394e16361b592d611023c6c27ee3d2fff794f847e0618ec057f3a129a67"
+    },
+    {
+      "path": "agents/organizador-trazos/verify_install.py",
+      "bytes": 5031,
+      "sha256": "f09e33b25c3bccb054f25006fa70a5cd7e32d6e0a7751966e838f5eee2c0c0a8"
+    }
+  ],
+  "sharedModuleSource": [
+    {
+      "path": "bin/trazos.js",
+      "sha256Lf": "6b39bb92968aa70f5d46598f4540476972e1c2c9e8ef30ddde2b23a1fa154f5f"
+    },
+    {
+      "path": "editor-document.lock.json",
+      "sha256Lf": "96d7199864e653920d84e5cf533c316bf6a1f04906476bb45d6fee4cc6dc6ce0"
+    },
+    {
+      "path": "package.json",
+      "sha256Lf": "71097c25c7405cf26ddd678fc2e36ada1315b9495742468c7ff98898c072181b"
+    },
+    {
+      "path": "schemas/captura.schema.json",
+      "sha256Lf": "b05a064f5f81abbcaa97526be218c5acfa559e8fa3b153c889433d2b5774acf0"
+    },
+    {
+      "path": "schemas/inventario.schema.json",
+      "sha256Lf": "3fc159f0f902f55ab7f71b37f42906bcccceae2dee0725ac8a6b971cf699aa03"
+    },
+    {
+      "path": "schemas/inversiones.schema.json",
+      "sha256Lf": "b716144ada2b4e94daca0d594e4fd9d8e405d51f998cb37003891012f797bfff"
+    },
+    {
+      "path": "schemas/validacion.schema.json",
+      "sha256Lf": "71fb4eb0e32811e3c9360da2053877d7b6a8aba7bb952ac2650b50c0098a05d1"
+    },
+    {
+      "path": "src/canonical.js",
+      "sha256Lf": "048f528fb31c5a81f2994029ab3234624fc01d3e06c3e42ad6ffb93ac495eb74"
+    },
+    {
+      "path": "src/capture.js",
+      "sha256Lf": "d3d6d3bc6d871593b6669d21d7d508e957b9fea7810414496be89a25784fc772"
+    },
+    {
+      "path": "src/deletion-panel.js",
+      "sha256Lf": "130c264f4ba578ac784d5603e69cea1d4279cefb88f4b6c991419276ce795fbe"
+    },
+    {
+      "path": "src/deletion.js",
+      "sha256Lf": "930c61dc63a211bdc5b6fe9ce21275cd90db7b840005d94376b8a67fd83c6555"
+    },
+    {
+      "path": "src/diagnostic-panel.js",
+      "sha256Lf": "2f0d4c16158bc62ae46f2bbe8d85c60b26dfc4924b255083df0d930a5736af7f"
+    },
+    {
+      "path": "src/diagnostics.js",
+      "sha256Lf": "1369f0bd19783d7f0c7b1789f41173242dbbf246f974618ce34beb913e5cfbe2"
+    },
+    {
+      "path": "src/geometry.js",
+      "sha256Lf": "802b4c90114827c87a8163ee5e7814e04a7b6605bb926aae0e142c22a454ff53"
+    },
+    {
+      "path": "src/index.js",
+      "sha256Lf": "3ae62aeee8333c283f85097b12bfe3673e4fec2436db3870baa8993d9b566175"
+    },
+    {
+      "path": "src/inspector.js",
+      "sha256Lf": "f737754cb2767372559cf136af6b425fd7600ed697c1decac4baa2fefdf32968"
+    },
+    {
+      "path": "src/integrity.js",
+      "sha256Lf": "8cd222145a8cc6837e329dc8a9d274095dab1e25ac8a10b724e5414a959db9f1"
+    },
+    {
+      "path": "src/inversions.js",
+      "sha256Lf": "8819dd464f9317036deb5f8530e5d3c0dbd8ef40eb6a335636ac98938bca14f3"
+    },
+    {
+      "path": "src/merge-panel.js",
+      "sha256Lf": "7eed096b8122b9446cfd9977b75a6adaa0b181b55c0e33767bb4089b9441cd5e"
+    },
+    {
+      "path": "src/merge.js",
+      "sha256Lf": "3f8d8e1c9d4a8b1127cb0b09bb4fc39d3a665ed6deadc4bae177499c56276d44"
+    },
+    {
+      "path": "src/node.js",
+      "sha256Lf": "f862c9dbb65d1493203a83a7250792e426805043d3e1b707e7d974dc1b89dbcc"
+    },
+    {
+      "path": "src/project.js",
+      "sha256Lf": "27d0864fee59f27a4cc04e1d60117136a67ddf783913bd4189657c4635d518cb"
+    },
+    {
+      "path": "src/render.js",
+      "sha256Lf": "385c606d712f3b8d0b67060be4faf9fd47a386841d5580d38be94bbb42b9a68b"
+    },
+    {
+      "path": "viewer/boot.js",
+      "sha256Lf": "9254b7f7ab641910a733d3fc78df9d37ed0411103eff6ab8d00be52150c06634"
+    },
+    {
+      "path": "viewer/viewer.js",
+      "sha256Lf": "4007beab34f7b2df2fbde4a74bd95ba6199ff41f728017ddfe4f07816aff38d2"
+    }
+  ],
+  "organizationSource": [
+    {
+      "path": "studio/static/animation-export.js",
+      "sha256Lf": "99e0b603fd4de665a935822a063718b44f100ce64c7b5a4de9237da3081109a3"
+    },
+    {
+      "path": "studio/static/animation-player.js",
+      "sha256Lf": "66d248c54eca652e59455e942c2afef703808efc171dcd737c259cf605434669"
+    },
+    {
+      "path": "studio/static/animation-preview.js",
+      "sha256Lf": "915f82c693b753ead5cf3486d827198383e36915d362f1d6db73fd1d532ba7d5"
+    },
+    {
+      "path": "studio/static/animation-renderer.js",
+      "sha256Lf": "7971e1d54528652d8ecbae01df8e409eb07c74fc236429b52490ef42407d00d0"
+    },
+    {
+      "path": "studio/static/animation-timeline.js",
+      "sha256Lf": "623817ee75d0435f79a563f194fc616640e52b1b93fc834b49fa907e0b2b946c"
+    },
+    {
+      "path": "studio/static/app.js",
+      "sha256Lf": "9b0a06b47cea727267206e44db88917a01f1a5993caca0d3e586aa5a098d511e"
+    },
+    {
+      "path": "studio/static/color-regions.js",
+      "sha256Lf": "a32cfbdb0dc6e6c88d71de0f2c2e60e06e336c0e135e55588a39b717528020a1"
+    },
+    {
+      "path": "studio/static/editor-document.js",
+      "sha256Lf": "fb490ce214052d3dc700c4dd114da8ece72e808f96c229904565697beccff59d"
+    },
+    {
+      "path": "studio/static/extras.css",
+      "sha256Lf": "7884a85879960e1fb4ec1af3ea60ddb216ee2ef4defabcb8739b4658ed030bc1"
+    },
+    {
+      "path": "studio/static/flat-color-state.js",
+      "sha256Lf": "541e7545ff422637021b9d32f092b2a8e803a0f7a2e4e4a480c668411a385ff8"
+    },
+    {
+      "path": "studio/static/flat-color-workspace.css",
+      "sha256Lf": "85e03b336ab2e5f81d1d36975dd099e453125c3c0a4a590764d1a422d2a9b4e0"
+    },
+    {
+      "path": "studio/static/flat-color-workspace.js",
+      "sha256Lf": "eca6e0c3c3b24b82ddeeabe20dbdac80e6de42d46970018644e04a1d5c6b03d8"
+    },
+    {
+      "path": "studio/static/index.html",
+      "sha256Lf": "043a0d9d8ee0ceb270e37fe384089f3be95187f3e4a918aba84963e7892e7fe5"
+    },
+    {
+      "path": "studio/static/mask-raster.js",
+      "sha256Lf": "a437598d70dc79f4fd5d68489cc6018e238dc0c12d238ff47ae2d842bb825920"
+    },
+    {
+      "path": "studio/static/stroke-inspector.css",
+      "sha256Lf": "12f33ba1e823361376164c0c4e493e1c132d7d39c5bef48118a883c5b800ee8e"
+    },
+    {
+      "path": "studio/static/stroke-inspector.js",
+      "sha256Lf": "eb47983171693fcaa5ba0b773379b279cca3d44286333ad94c5d1942f0d960f5"
+    },
+    {
+      "path": "studio/static/stroke-lasso.js",
+      "sha256Lf": "1ba098e2f0c96870ed74ed664f0f56e0646449b21e9aa3b7fed984f6cbf34d2e"
+    },
+    {
+      "path": "studio/static/stroke-presets.js",
+      "sha256Lf": "b11e078563b559dc1d780827fd4e5bf214c8f88e27067cfe31bafd901d18e48e"
+    },
+    {
+      "path": "studio/static/stroke-selection.js",
+      "sha256Lf": "4ae261c519eb19467e1dd43434160dcfcfc1c71ea7f9d6dfa2cfadb65734bd72"
+    },
+    {
+      "path": "studio/static/stroke-workspace.js",
+      "sha256Lf": "b9fef7abaea436a409c977f6bb6917b81525e73cc07d1f1214ad00bfeb68dd60"
+    },
+    {
+      "path": "studio/static/structured-organization.js",
+      "sha256Lf": "09972197bd973256e3f90c9f7b03045e6e51d97da3dffdc4ce8440931f9eedf1"
+    },
+    {
+      "path": "studio/static/studio-editor.css",
+      "sha256Lf": "e2cf3e39e1976be1d334b929d855a57534c2c0e7520a8d778465481fc2185ec7"
+    },
+    {
+      "path": "studio/static/studio-editor.js",
+      "sha256Lf": "6640542bf310a4250f181d8db229de29b27c6e113e2797e949c1e3fd2df050c2"
+    },
+    {
+      "path": "studio/static/studio-theme.js",
+      "sha256Lf": "f5956547ccd675c1693b68dd011d8748c1c7b42cfc42d2ff8bc9b709948a0409"
+    },
+    {
+      "path": "studio/static/style.css",
+      "sha256Lf": "555b1017c06d7f3eeed4ade1efea8ece77c8888e8da6ac9afd0fa01352379f6e"
+    },
+    {
+      "path": "studio/static/theme.css",
+      "sha256Lf": "190c290e2f804328ea682d68783c3c44078c98c90bf07aa8923e585ba49e1479"
+    },
+    {
+      "path": "studio/static/workspace-layout.js",
+      "sha256Lf": "8b9c7fd9257b6a9f3f3c969f26e0d9eadeac06175b2d76768ce74562cf57d511"
+    }
+  ],
+  "dependency": {
+    "version": "0.1.0-rc.4",
+    "contract": 1,
+    "editorDocumentSha256Lf": "fb490ce214052d3dc700c4dd114da8ece72e808f96c229904565697beccff59d"
+  },
+  "organization": {
+    "version": "0.1.0-rc.2",
+    "contract": 1
+  },
+  "requiredMethods": [
+    "getCapabilities",
+    "getDocument",
+    "inspect",
+    "query",
+    "select",
+    "diagnose",
+    "diagnosticResults",
+    "diagnosticEvidence",
+    "compareGeometry",
+    "simulateDeleteStrokes",
+    "inspectDeletionImpact",
+    "deleteStrokes",
+    "findMergeCandidates",
+    "simulateMergeStrokes",
+    "mergeStrokes",
+    "getRequestStatus",
+    "reconcile",
+    "undo",
+    "redo",
+    "getPlaybackSettings",
+    "setPlaybackSettings"
+  ],
+  "configPolicy": "Do not hash/replace unrelated user config; verifier checks existing organizer registration semantically.",
+  "nativeRecognition": "requires fresh native session; not established by hashes",
+  "liveStudio": "requires actual page discovery; offline descriptor is separate evidence"
+}

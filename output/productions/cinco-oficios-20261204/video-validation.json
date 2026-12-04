@@ -1,0 +1,21 @@
+{
+  "file": "video-completo.mp4",
+  "bytes": 2915558,
+  "width": 640,
+  "height": 360,
+  "durationSeconds": 20.040467,
+  "countedFrames": 577,
+  "effectiveFps": 28.791744224323715,
+  "averageFps": "3462000/120199",
+  "nominalFps": "60/1",
+  "fullDecodeExitCode": 0,
+  "decodeErrors": "",
+  "browserEnded": true,
+  "browserErrors": null,
+  "browserDroppedFrames": 7,
+  "observedFrameCallbacks": 568,
+  "validationSeconds": 21.32800000000134,
+  "artisticContinuousVideoPerception": "NOT AVAILABLE; no PASS inferred from playback or stills",
+  "initialNullMuxTimestampWarnings": "[null @ 000001893014eb00] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 742 >= 742\n[null @ 000001893014eb00] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 892 >= 892\n[null @ 000001893014eb00] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 1108 >= 1108\n",
+  "decodeMethod": "Full file decode to null with passthrough FPS and demux time base; avoids null mux rounding at nominal 60fps"
+}

@@ -2,12 +2,12 @@
 name: organizador-estudio
 description: Use when an already extracted TrazoStudio drawing needs semantic zones, groups, passes, drawing order or stroke direction organized for a visual narrative. Not for sketch generation, mask editing, coloring or final audiovisual export.
 metadata:
-  version: "2.0.0"
+  version: "2.1.0-rc.1"
 ---
 
 # Organización profesional de secuencias
 
-Versión estable; validación obligatoria por encargo. Organiza un dibujo ya extraído mediante las operaciones actuales de Studio, conservando todos sus recorridos y apariencia. La versión mayor reduce el alcance anterior: preparación de imagen/máscara, generación o regeneración de extracción, color y exportación audiovisual final se derivan fuera de este skill.
+Candidata de organización semántica jerárquica; no promovida a estable. Organiza de lo general a lo particular un dibujo ya extraído mediante las operaciones actuales de Studio, conservando sus recorridos y apariencia. Preparación de imagen/máscara, generación o regeneración de extracción, color y exportación audiovisual final se derivan fuera de este skill. La jerarquía es planificación del operador; el documento y su secuencia final siguen planos.
 
 ## Entrar con una intención y un estado identificable
 
@@ -16,6 +16,18 @@ Recibe documento v2, referencia visual, encargo y acceso al Studio compatible. L
 Si faltan trazos o hay cambios de máscara/extracción pendientes, conserva el proyecto y deriva esa preparación; no pulses Generar capas para organizarlo. Preserva D0 mediante un archivo de trabajo inicial real y una huella. D0 es el inicio de esta intervención, que puede estar ya editado; no lo presentes automáticamente como extracción original. El título, color o zoom de un proyecto no acreditan su identidad.
 
 Interpreta el encargo natural: qué debe protagonizar la progresión, qué relaciones conviene revelar y qué restricciones puso el usuario. Pregunta solo por datos ausentes o conflictos materiales que no puedan resolverse con el proyecto y las herramientas. Dentro de la organización autorizada decide nombres, pertenencias, pasadas, precedencias y direcciones sin confirmar cada acción rutinaria. Resume la intención en pocas frases, no repitas el razonamiento en cada lote.
+
+## Resolver de lo general a lo particular
+
+Aplica [organización jerárquica](references/organizacion-jerarquica.md) antes de materializar el orden. La profundidad depende de las estructuras observadas, no de una cuota de zonas. En un dibujo sencillo, elemento y estructura pueden coincidir; en una escena compleja, cobertura global no acredita organización interna.
+
+1. **Comprensión global.** Interpreta personajes, objetos, escenario, textos y relaciones; decide aparición y dependencias narrativas globales.
+2. **Partición semántica.** Vincula cada elemento con IDs reales mediante inspector, lazo, zoom, zonas, grupos o consultas existentes. Comprueba cobertura, omisiones y asignaciones incompatibles; distingue partición de grupos solapados legítimos.
+3. **Organización individual.** Examina cada elemento por separado. Identifica estructuras relevantes y sus dependencias; vincúlalas con IDs antes de decidir su construcción. En personajes considera cabeza, expresión, cuerpo, extremidades, vestimenta y accesorios solo cuando aporten a esa pose/acción. En objetos organiza soporte y función; en texto, lectura y remates. No impongas una anatomía universal.
+4. **Continuidad local.** Resuelve primero el gesto y orden de recorridos dentro de esas estructuras. Después evalúa enlaces entre estructuras y elementos contra la estrategia global. Reduce saltos entre alternativas semánticamente válidas; una distancia menor no justifica alternar personajes sin motivo narrativo.
+5. **Acabado y validación.** Materializa la secuencia plana con los mecanismos existentes y valida documento, construcción y temporalidad por separado. Si se autoriza acabado geométrico, deriva a optimizacion-geometrica sin cambiar la estrategia global/individual; esta fase organizativa sigue sin eliminar ni fusionar.
+
+Conserva una nota compacta de decisiones: elemento → estructuras/IDs observados → dependencias y orden local → transición global y evidencia de revisión. Usa `decisions` del intercambio existente o la nota natural; no añadas un árbol al documento ni campos de jerarquía a las peticiones. Si faltan observaciones, declara qué inspección falta; no inventes IDs o una subdivisión para completar el registro. Reutiliza evidencia vigente y revisa solo dudas o cambios que puedan alterar la secuencia.
 
 ## Construir una secuencia deliberada
 

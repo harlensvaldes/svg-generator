@@ -1,0 +1,136 @@
+{
+  "specialist": "dibujante-bocetos 1.1.0-rc.2 / DB-EVOLVED-RC1; integration candidate, not stable promotion",
+  "dependencies": "dependencies check PASS; estilos-ilustracion 0.1.0, catalog doodle 0.1.0-doodle-v2.1-rc.1; estilos-coloreado 0.1.0; formatos-boceto 0.3.0; trazostudio-magenta 1.0.0; validacion-boceto 0.1.2; composicion-prompt-imagen 0.1.0-rc.1",
+  "artistic_generations": 1,
+  "generation_elapsed_s_including_wait": 38.536,
+  "preparation_timing": "First available measured wall timestamp 2026-12-04T16:47:13+01:00; preparation had begun earlier. Parent owns whole-production timing; do not treat this timestamp as production start.",
+  "human_interventions": 0,
+  "autonomous_decisions": [
+    "Five separated theatrical performances; full-body lineup; respective role text beneath feet",
+    "Tiny elderly fencing artist / gaunt tall suspicious detective / immense rounded strongman builder / pear-shaped stern ballet organizer / lanky alarmed sprinter exporter",
+    "Original illustration-color cel-shading. Optional MARK permission remains inactive because color mode requires non-magenta pupils.",
+    "One satisfactory artistic generation; preserve it rather than pursue marginal gains.",
+    "Official canvas adapter padding to exact 16:9 without changing any source pixels"
+  ],
+  "artistic_review": {
+    "quality": "APTO CON OBSERVACIONES",
+    "evidence": "Global illustration plus deterministic crops character 2 and 4 inspected. Five distinct silhouettes, weight, heights, expressions, absurd gestures; readable occupation props and exact labels. Strong absurd theatrical comedy. Advanced line hierarchy and hard-edge cel shading apparent.",
+    "observations": [
+      "Some expressive motion marks beside builder knee were generated beyond the requested clean background.",
+      "White background is mostly near-white, not exact white; no normalization applied.",
+      "Theater mask eye/mouth interiors include saturated magenta-like fills contrary to color separation intent; functional extraction risk must be tested.",
+      "Some pupils are small dark centers without clearly measurable enclosing magenta border at original scale.",
+      "Some shadows lean purple despite explicit palette exclusion; actual extraction must determine interference."
+    ]
+  },
+  "graphic_conformity": "NO CONFORME with strict full ink/pupil/palette contract due to localized generative deviations; correspondence and artistic quality satisfactory with observations",
+  "functional_static_quality": "NOT VERIFIED by this specialist. Parent coordinates actual mask/extraction/render.",
+  "animation_and_export": "NOT VERIFIED by this specialist; parent responsibility.",
+  "attribution": "Local palette, eye and mask fills deviate from correctly preserved prompt; generative rather than compositor omission. No product/environment defect inferred here.",
+  "files": {
+    "original.png": {
+      "sha256": "14ac54a055b559c91aa678ae094a7c565700afc15d3d09bfc042de2814cec2ae",
+      "bytes": 1873864
+    },
+    "ilustracion-16x9.png": {
+      "sha256": "64676094b5f3cb1bc758a5320ff1cd13469dbabbe29085530adddaa6ee28cb3c",
+      "bytes": 1739763
+    },
+    "prompt.txt": {
+      "sha256": "9baea46a3ac06bd8f5b7282d07db18472eb079de26cc7440976edb987a611538",
+      "bytes": 5463
+    },
+    "payload.json": {
+      "sha256": "216488300a746356321c2e3bb5732e2c7394c47d682060a5ad9beb11e9fc4786",
+      "bytes": 5529
+    },
+    "record.json": {
+      "sha256": "d49fec540b4aa9e55b8dec59d9dd7a3e7f42273a5620f4d26ef672ab263cef40",
+      "bytes": 48169
+    }
+  },
+  "completed_at": "2026-12-04T15:50:20.299286+00:00",
+  "cost": "Model and image-generation monetary cost unavailable in exposed tools",
+  "format": {
+    "requested": "16:9 landscape",
+    "native_capability": "not exposed by image_gen schema",
+    "original": [
+      1672,
+      941
+    ],
+    "delivery": [
+      1680,
+      945
+    ],
+    "original_preservation": "Verified by official adapter; exact pixel copy, white padding, exact ratio and source hash unchanged.",
+    "delivery_image": "ilustracion-16x9.png"
+  },
+  "crop_evidence": {
+    "personaje-2.png": [
+      285,
+      0,
+      355,
+      941
+    ],
+    "personaje-4.png": [
+      940,
+      0,
+      430,
+      941
+    ]
+  },
+  "pixel_diagnostics": {
+    "exact_magenta_pixel_count": 0,
+    "dominant_magenta_like_colors": [
+      [
+        [
+          231,
+          0,
+          174
+        ],
+        47
+      ],
+      [
+        [
+          230,
+          0,
+          172
+        ],
+        47
+      ],
+      [
+        [
+          230,
+          0,
+          173
+        ],
+        47
+      ],
+      [
+        [
+          232,
+          0,
+          173
+        ],
+        45
+      ],
+      [
+        [
+          230,
+          0,
+          171
+        ],
+        43
+      ],
+      [
+        [
+          231,
+          0,
+          172
+        ],
+        43
+      ]
+    ],
+    "classification_note": "Diagnostic samples only, not extraction thresholds or separation certification."
+  }
+}

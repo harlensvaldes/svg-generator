@@ -1,0 +1,262 @@
+{
+ "kind": "trazos-validacion",
+ "schema": 1,
+ "tool": {
+  "name": "trazos-deterministas",
+  "version": "0.1.0-rc.4",
+  "contract": 1
+ },
+ "d0": {
+  "fingerprint": {
+   "algorithm": "sha256",
+   "canonicalization": "trazos-canonical-json/1",
+   "value": "3d12ae93a349aa82d6eace7ad829305c2bb64bd0fc4c2e4b99834292da46acef"
+  },
+  "source": {
+   "type": "offline-documento",
+   "container": "proyecto",
+   "label": "organizado.trazo",
+   "file": {
+    "name": "organizado.trazo",
+    "bytes": 10525132,
+    "sha256": "df509f43e20679edab8232a6df428076887ba00bf6fb2b6de9be8939f7243599"
+   }
+  }
+ },
+ "df": {
+  "fingerprint": {
+   "algorithm": "sha256",
+   "canonicalization": "trazos-canonical-json/1",
+   "value": "3d12ae93a349aa82d6eace7ad829305c2bb64bd0fc4c2e4b99834292da46acef"
+  },
+  "source": {
+   "type": "offline-documento",
+   "container": "proyecto",
+   "label": "reabierto.trazo",
+   "file": {
+    "name": "reabierto.trazo",
+    "bytes": 10525132,
+    "sha256": "df509f43e20679edab8232a6df428076887ba00bf6fb2b6de9be8939f7243599"
+   }
+  }
+ },
+ "verdict": "PASS",
+ "documentVerdict": "PASS",
+ "summary": {
+  "PASS": 19,
+  "FAIL": 0,
+  "INDETERMINADO": 0
+ },
+ "rules": [
+  {
+   "id": "herramienta.editor-document",
+   "scope": "herramienta",
+   "title": "EditorDocument es la versión fijada",
+   "status": "PASS",
+   "detail": "Coincide con la huella fijada (repositorio).",
+   "affected": [],
+   "evidence": {
+    "origin": "repositorio",
+    "path": "studio/static/editor-document.js",
+    "sha256Lf": "fb490ce214052d3dc700c4dd114da8ece72e808f96c229904565697beccff59d",
+    "pinned": "fb490ce214052d3dc700c4dd114da8ece72e808f96c229904565697beccff59d",
+    "matches": true
+   }
+  },
+  {
+   "id": "snapshot.vigencia",
+   "scope": "documento",
+   "title": "Snapshots completos y vigentes",
+   "status": "PASS",
+   "detail": "Ambos snapshots están completos y su huella corresponde a lo capturado.",
+   "affected": [],
+   "cause": null,
+   "evidence": []
+  },
+  {
+   "id": "estructura.documentos",
+   "scope": "documento",
+   "title": "Documentos válidos para EditorDocument",
+   "status": "PASS",
+   "detail": "EditorDocument.validate acepta ambos documentos.",
+   "affected": []
+  },
+  {
+   "id": "identidad.ids-unicos",
+   "scope": "documento",
+   "title": "Identificadores únicos",
+   "status": "PASS",
+   "detail": "2743 identificadores, todos distintos.",
+   "affected": []
+  },
+  {
+   "id": "identidad.conjunto",
+   "scope": "documento",
+   "title": "Mismo conjunto de identificadores",
+   "status": "PASS",
+   "detail": "El documento final contiene exactamente los identificadores de D0.",
+   "affected": [],
+   "evidence": {
+    "lost": [],
+    "foreign": []
+   }
+  },
+  {
+   "id": "identidad.cardinalidad",
+   "scope": "documento",
+   "title": "Misma cardinalidad",
+   "status": "PASS",
+   "detail": "D0: 2743 trazos · Df: 2743 trazos.",
+   "affected": []
+  },
+  {
+   "id": "geometria.por-id",
+   "scope": "documento",
+   "title": "Geometría conservada por identificador",
+   "status": "PASS",
+   "detail": "El texto «d» de 2743 trazos coincide con D0.",
+   "affected": [],
+   "cause": null,
+   "evidence": {
+    "changed": [],
+    "unregistered": [],
+    "logMismatch": []
+   }
+  },
+  {
+   "id": "inversiones.registro",
+   "scope": "documento",
+   "title": "Inversiones explícitas verificadas",
+   "status": "PASS",
+   "detail": "No se declararon inversiones y ninguna geometría difiere de D0.",
+   "affected": [],
+   "cause": null
+  },
+  {
+   "id": "apariencia.atributos",
+   "scope": "documento",
+   "title": "Grosor, color y atributos gráficos conservados",
+   "status": "PASS",
+   "detail": "Grosor, color, «outer» y cualquier otro atributo no organizativo coinciden por identificador.",
+   "affected": [],
+   "evidence": []
+  },
+  {
+   "id": "lienzo.dimensiones",
+   "scope": "documento",
+   "title": "Dimensiones y coordenadas conservadas",
+   "status": "PASS",
+   "detail": "1680 × 945 px, versión de documento 2; el origen y las unidades son los del lienzo.",
+   "affected": []
+  },
+  {
+   "id": "secuencia.permutacion",
+   "scope": "documento",
+   "title": "Secuencia: permutación completa",
+   "status": "PASS",
+   "detail": "strokes[]: permutación completa de D0; manualOrder: permutación completa.",
+   "affected": []
+  },
+  {
+   "id": "referencias.zonas",
+   "scope": "documento",
+   "title": "Referencias de zonas válidas",
+   "status": "PASS",
+   "detail": "34 zonas con identificador único; cada trazo tiene una zona existente o ninguna.",
+   "affected": [],
+   "evidence": {
+    "duplicatedZones": [],
+    "malformedZones": 0
+   }
+  },
+  {
+   "id": "referencias.grupos",
+   "scope": "documento",
+   "title": "Referencias de grupos válidas",
+   "status": "PASS",
+   "detail": "5 grupos con identificador único y miembros existentes, sin repeticiones internas.",
+   "affected": [],
+   "evidence": {
+    "duplicatedGroups": [],
+    "groups": [],
+    "malformedGroups": 0
+   }
+  },
+  {
+   "id": "clasificacion.pasadas-fijaciones",
+   "scope": "documento",
+   "title": "Pasadas y fijaciones válidas",
+   "status": "PASS",
+   "detail": "Cada trazo tiene una pasada reconocida y fijaciones booleanas.",
+   "affected": []
+  },
+  {
+   "id": "orden.estado-final",
+   "scope": "documento",
+   "title": "Estado final del orden",
+   "status": "PASS",
+   "detail": "Política «objects» sin orden pendiente.",
+   "affected": []
+  },
+  {
+   "id": "documento.campos-protegidos",
+   "scope": "documento",
+   "title": "Campos no organizativos del documento conservados",
+   "status": "PASS",
+   "detail": "Sin cambios en flatColorSnapshot, maskEdits.",
+   "affected": [],
+   "evidence": []
+  },
+  {
+   "id": "contexto.evidencia",
+   "scope": "proyecto",
+   "title": "Evidencia de proyecto reconocida, estructurada y suficiente",
+   "status": "PASS",
+   "detail": "Versiones, fuente, capas, máscara aplicada y trazos originales superan las comprobaciones estructurales acotadas. No acredita reapertura en Studio.",
+   "affected": [],
+   "evidence": []
+  },
+  {
+   "id": "contexto.protegido",
+   "scope": "proyecto",
+   "title": "Contexto protegido del proyecto conservado",
+   "status": "PASS",
+   "detail": "Fuente, opciones de extracción, capas originales, color, máscara aplicada y sourceStrokes coinciden.",
+   "affected": [],
+   "cause": null,
+   "evidence": []
+  },
+  {
+   "id": "contexto.trazos-derivados",
+   "scope": "proyecto",
+   "title": "SVG de trazos del proyecto coherente con el documento",
+   "status": "PASS",
+   "detail": "El SVG incrustado contiene los 2743 trazos del documento en el mismo orden, con igual geometría, grosor y color, sobre el mismo lienzo.",
+   "affected": [],
+   "evidence": []
+  }
+ ],
+ "observations": [
+  {
+   "id": "cambios.organizativos",
+   "note": "Resumen de cambios organizativos entre D0 y Df.",
+   "evidence": {
+    "moved": 0,
+    "zoneChanged": 0,
+    "passChanged": 0,
+    "zones": {
+     "before": 34,
+     "after": 34
+    },
+    "groups": {
+     "before": 5,
+     "after": 5
+    },
+    "orderPolicy": {
+     "before": "objects",
+     "after": "objects"
+    }
+   }
+  }
+ ]
+}

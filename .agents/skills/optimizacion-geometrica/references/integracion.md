@@ -1,12 +1,12 @@
-# Contrato de integración · candidata 0.1.0-rc.1
+# Contrato de integración · candidata 0.1.0-rc.2
 
-Agente `organizador-trazos 1.1.0-rc.1`. Flujo: inspección → organización materializada → acabado selectivo opcional/autorizado → validación final → guardado y reapertura de copia independiente. Acabado no activa permiso en una misión de inspección/validación sola. La organización natural sigue teniendo prioridad.
+Agente `organizador-trazos 1.1.0-rc.2`. Flujo: inspección → organización materializada → acabado selectivo opcional/autorizado → validación final → guardado y reapertura de copia independiente. Acabado no activa permiso en una misión de inspección/validación sola. La organización natural sigue teniendo prioridad.
 
 ## Responsabilidades que no cambian
 
 - `inspeccion-trazos 0.1.0`: lectura visual/estructural e IDs. Se reutilizan sus observaciones vigentes, no se repite la interpretación global.
 - `organizador-estudio 2.0.0`: zona/grupo/pasada/orden/dirección autorizados; su prohibición de eliminación/fusión sigue aplicando a esa fase.
-- `optimizacion-geometrica 0.1.0-rc.1`: única excepción del perfil para eliminar/fusionar microtrazos, después de la organización, con autorización, vecinos acotados, máximo candidato 30 s/5 simulaciones.
+- `optimizacion-geometrica 0.1.0-rc.2`: única excepción del perfil para eliminar/fusionar microtrazos, después de la organización, con autorización, vecinos acotados, máximo candidato 30 s/5 simulaciones.
 - `validacion-secuencia 0.1.0`: conserva su schema, reglas, dictámenes literal/documental, evaluación artística y reapertura real. No se convierte en validador de nuevas geometrías por cambio de etiqueta.
 
 ## Traspaso mínimo y evidencias

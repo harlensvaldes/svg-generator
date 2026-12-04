@@ -1,0 +1,41 @@
+{
+  "measurement_start_utc": "2026-12-04T15:46:51Z",
+  "measurement_scope": "First explicit clock reading after initial coordination; initial response/first skill read/delegation preceded this and are not exactly timed. Total reported as lower bound, no invented precision.",
+  "generation_calls": 1,
+  "generation_wait_s": 38.536,
+  "extraction": {
+    "mask_capture_utc": "2026-12-04T15:51:02.112239+00:00",
+    "D0_saved_utc": "2026-12-04T15:53:22.187143+00:00",
+    "notes": "One generation of extraction; includes UI mismatch waits and download recovery. No product modifications.",
+    "engineTimingsMs": {
+      "preparing": 312.903,
+      "tracing": 1772.238,
+      "ordering": 544,
+      "exporting": 569.357,
+      "completed": 9.621,
+      "color": 457.393,
+      "packaging": 38.884,
+      "total": 3724.745
+    }
+  },
+  "frictions": [
+    "Playwright plugin browser already in use",
+    "Node REPL playwright import failed twice: requested module index.js does not provide default export",
+    "venv lacks playwright, global Python has it",
+    "Bundled Chromium lacks MP4 encoding; installed Chrome supports it",
+    "Disabled threshold in magenta mode: operator timeout 30s",
+    "Incorrect mode selector strokes instead of traces: operator timeout30s",
+    "CDP downloaded zero byte file; recovered exact emitted official download blob without constructing project content"
+  ],
+  "cost": "Not exposed by tools",
+  "human_interventions": 0,
+  "finishUtc": "2026-12-04T16:01:07.608105+00:00",
+  "measuredElapsedSeconds": 856.608105,
+  "totalTimingStatus": "LOWER BOUND: initial coordination before first clock was not precisely measured",
+  "organizationSecondsIncludingWaits": 446.8,
+  "exportSecondsIncludingReopen": 28.718,
+  "videoValidationSeconds": 21.328,
+  "reviewWindowSecondsIncludingWaits": 525,
+  "stageOverlap": "specialists ran concurrently; times cannot be added",
+  "finalStatus": "PARTIAL - strict graphic deviations and continuous visual temporal evaluation indeterminate"
+}

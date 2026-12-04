@@ -1,5 +1,5 @@
 {
-  "candidate": "dibujante-bocetos 1.1.0-rc.1",
+  "candidate": "dibujante-bocetos 1.1.0-rc.2",
   "dependencies": [
     {
       "name": "estilos-ilustracion",
@@ -108,34 +108,35 @@
       "source": "output/validation/TS-DB-PROMPT-COMPOSITION-IMPLEMENTATION-001/composicion-prompt-imagen",
       "target": ".agents/skills/composicion-prompt-imagen",
       "source_files_sha256": {
-        "REPORT.md": "0a0d06dbca5d85c18df846e884b6b93b3b120656ac3598d43a85359f15c4a58f",
-        "SHA256SUMS.json": "367b69bb0f988f9949feac5ae2bcb2e26428f4c0bdbec3309af365e4396dc590",
-        "SKILL.md": "25a18d87f826032d350e2bd4630b43b6783a546180bcf1a97cae8cc75bbee9f0",
+        "REPORT.md": "c5e01380269480c5573b5160987402a56ffc4699df095cc29d33a2830dd8dc80",
+        "SHA256SUMS.json": "a0f70af479588919cdb1c1a5733d1619bc0b2dceb6fc98c87f442cff0555e5d2",
+        "SKILL.md": "95e134cf181ef6ed14c19881804691850ed8ba9f07e6fcf7b506deeebca3cf45",
         "evidence/advanced-variant-candidate.md": "c74f8e8771afe739525be7c56ef789a1ea9fff3c8cdba56f8007f98eadca11f6",
-        "evidence/basic-variant-candidate.md": "49d09f17f608702a39724300de5d047bc31971b726f1a47bacbd9778b421c580",
-        "evidence/candidate-consolidated.md": "654fc4f411c9ecdc8ae3dd0cc0d2e5e725e2647ff3eec5eb001d1757c1a43cd2",
-        "evidence/check-results.json": "43fd23a9f75bb7e48948edf99766857cdfedf4f838304364ada1e1fbd2425930",
-        "evidence/common-prompt-candidate.md": "8344f31d65330d96bd5a7a8b086f3e1321ac741f4ae92ce63a918bb650eb3973",
+        "evidence/basic-variant-candidate.md": "81633e5cef07df296fd528b3de8e70181ffe92c9baf1b40f0536a60b1411c55a",
+        "evidence/candidate-consolidated.md": "dfd91eb6139807a8a972485b588adf0a44e1f7c7956ed08b76f0e63a0cdc4f56",
+        "evidence/check-results.json": "3d2983bea86eedd29f00f7afcda5f845278f7239eacccaf5a7ba8473365363d7",
+        "evidence/common-prompt-candidate.md": "ffbb734b1c1d2f727815ddecb2065edb9f0b1b56cf5878f6622bb9787d26875a",
         "evidence/compact-marks-contract.md": "c288a68bb59f408c1056fc363b01d79a111f82bec5921b1585ef056224fcaab7",
-        "evidence/intentions.json": "41788e0860da3ea79c23093b291db469a44308a4ac6cceaacc1f27c4f88e187e",
-        "evidence/pre-generation-freeze.json": "1023fc5de158b567aefe5c721b26c8ee88e00881013bbf35e8e2db2b733363f5",
-        "evidence/prompt-examples-proposal.json": "33ebb571bf5349ce85cd0d76abe1048f1b96bf36a0cb13f5dd5f4d8b8dd6ffe3",
-        "evidence/prompt-sources.json": "c7488bb894802a260ccf0a23bed7ca3d5754b98f44d52466803fb3c94ee71d0b",
-        "evidence/prompt-sources.md": "db9de692c5931925a4b19e4bc1950bc46bc969e48ee85d945fe6574918d5f711",
-        "examples/records.json": "b2b950c190ef7f4f14d8fbe74c2dee2ab9d235478c886c505a0f3567f1796410",
-        "examples/seahorse.prompt.txt": "524061bd805ea16becb77729aa71988d2d857fd1d50bd5dfc3ed9170020d7280",
-        "examples/V21-01.prompt.txt": "f6f2545e8e3fde42a032070be1468475dd714eb437bfc07e3f9d4b7ffb362a3e",
-        "examples/V21-02.prompt.txt": "de6173850a88ac9f0c1564bac03bd5d1b0c5411b35b19280f43726af8e8d3305",
-        "examples/V21-03.prompt.txt": "bcbd770a9b8c7037272af25b79706b9e58dacdeeeb895bee570d1885ecf615d9",
-        "examples/V21-04.prompt.txt": "86b1757c048a69e5654649281a8d37391e1868c1c9e7caab7fa2902f9990235a",
-        "examples/V21-05.prompt.txt": "444055a4195c7385758d8ce598fb23b1fc969f8601cad348785782486e240424",
-        "examples/V21-06.prompt.txt": "d9645815a7f3ed90043d9563f534bb4198a333d05ce3a32d86c9d75e001342d7",
-        "references/conservation-review.md": "b73b9461ac6dfeb3ce02c0f5d3163dd3c5cba7662f3229a7071f00456bdb232c",
-        "references/contract.md": "8ed67ccc72c84669ce025d5ead068299b3579699c0a557bd195af790abab2552",
-        "references/image-gen.md": "fbca80e3c57c3b057a5dc120c400964932cc99b519b81a0300c8f1b809ce2dbd",
-        "references/professional.md": "2e14030bb45212c43620045b576807421641912e39cc85b94ede112c0c2ac64a"
+        "evidence/intentions.json": "f244b9b315a5f8f89203763efcd2db85b2455689c32ebca2fce0f6db712b24d0",
+        "evidence/pre-generation-freeze.json": "1d5f41aa602ec1ad17b30db19dcc73c56ed767cb40d442b2d008ca8e9f4ee6c3",
+        "evidence/prompt-examples-proposal.json": "23440a108d620ac4b19cdea63f9ff3db0144fff4c2ccc7617bc3e51d2abd84f4",
+        "evidence/prompt-sources.json": "89790fd81954887a8f948ace98d991e42b8433b55d0be3f02ac688e935f1aeac",
+        "evidence/prompt-sources.md": "a873dab5b596407d0834de793303bd4be3a4416533d1f4a4c5020259033b62b7",
+        "examples/records.json": "47ee4f97651bd680e4e2fa71f2de80c656d0abf63eef9fdcdb2cc65beae7e3e1",
+        "examples/seahorse.prompt.txt": "54ecb1f033e12683e2c1352401e4d70605af121b191352adee913e9a0bf79a02",
+        "examples/V21-01.prompt.txt": "806d45008f49918495a8d80cf9c8336bdbabaa4add66d2fcebf5a00332b08e29",
+        "examples/V21-02.prompt.txt": "764ec24a8aedb80e794ae40cfb183529bdebfbc3eab32340d2bbf27de8c4ad9d",
+        "examples/V21-03.prompt.txt": "0a2998bd137ec29c512d39d75dd7e5bfcd5c5b4b0bb02f27f88514a37b3ec3bf",
+        "examples/V21-04.prompt.txt": "3d0a39948e184d1082006556f5ac3d37bc18b82eab2381f2019685799a8face5",
+        "examples/V21-05.prompt.txt": "752f32cf54b1b64c5f373aee8c6ec76e1f81639acacb7c852d9fd3516c1b1b4c",
+        "examples/V21-06.prompt.txt": "cdee4a85664e432d455a173397ef5ba3897d7c994a935213aa025b01ab821697",
+        "references/conservation-review.md": "684dc0f2f1d1f35e55583bea5ea903d638c9d16d4ee3336ac52a6713892412c8",
+        "references/contract.md": "544d23bf29a57f62d340fc5ba01145ea34de69ccd4e28b7d96a3a3aa3d862e8c",
+        "references/image-gen.md": "5b569404946eda85b2bc7a381025cfacc17cded52135c1fbac0dc58582861d9a",
+        "references/professional.md": "153ddd26df796876bbe2a970c55e5c6d680f0be1ed362d3938a61547d900fa1a"
       },
-      "compatibility": "Integrated paths: docs/dibujante-bocetos/modes.md and agents/dibujante-bocetos/CORE.md; no behavior change to immutable dependency"
+      "compatibility": "Integrated paths: docs/dibujante-bocetos/modes.md and agents/dibujante-bocetos/CORE.md; no behavior change to immutable dependency",
+      "immutableArchiveSha256": "c19d30fbf7a6284525e14041c64ef527ddadc3c6cadbd40557adcecf4c3b8e13"
     }
   ],
   "overlays": {
@@ -174,7 +175,8 @@
     }
   ],
   "deployment": {
-    "source_distribution": "dibujante-bocetos 1.1.0-rc.1",
+    "source_distribution": "dibujante-bocetos 1.1.0-rc.2",
     "scope": "main TrazoStudio project; operational integration, not stable promotion"
-  }
+  },
+  "dependencyBytePolicy": "Immutable archive bytes; raw SHA-256, no normalization in preflight. ZIP preserves mixed LF/CRLF per file."
 }

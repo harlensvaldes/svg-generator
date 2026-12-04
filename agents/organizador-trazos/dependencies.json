@@ -1,6 +1,6 @@
 {
   "name": "organizador-trazos",
-  "version": "1.1.0-rc.1",
+  "version": "1.2.0-rc.3",
   "skills": [
     {
       "name": "inspeccion-trazos",
@@ -11,10 +11,10 @@
     },
     {
       "name": "organizador-estudio",
-      "version": "2.0.0",
-      "payloadFiles": 19,
+      "version": "2.1.0-rc.1",
+      "payloadFiles": 20,
       "installedPayloadMatches": "checked by verify_install.py",
-      "individualArchiveSha256": "adad829cff7edc5c4e351a93090c05f26da8271de662f4efb8f7073036750734"
+      "individualArchiveSha256": "05da1bea21177af99fc1836cd2d0b07ec0b43052c313d8d94c55a6413aeb19ee"
     },
     {
       "name": "validacion-secuencia",
@@ -25,9 +25,9 @@
     },
     {
       "name": "optimizacion-geometrica",
-      "version": "0.1.0-rc.1",
+      "version": "0.1.0-rc.2",
       "installedPayloadMatches": "checked by verify_install.py",
-      "individualArchiveSha256": "952ca84057ef73c370167c2b95ae253e86a5637e9db0c900a52174af030872b9",
+      "individualArchiveSha256": "3b8007f0560316b7ad90107b08012c8cad29a45a5f3eefb89724ba26d26e00ce",
       "payloadFiles": 14
     }
   ],
@@ -40,7 +40,7 @@
     "installation": "One external shared distribution; see INSTALLATION.md"
   },
   "modelSelection": "Inherited from native session; no fixed provider/model in portable core or adapter",
-  "compatibility": "Current source pins plus live discovery required; prior skills unchanged; candidate, not stable promotion",
+  "compatibility": "Same runtime pins and document v2; hierarchical planning only; other three skill payloads unchanged; not stable promotion",
   "organization": {
     "name": "studio-organization",
     "version": "0.1.0-rc.2",
@@ -48,12 +48,13 @@
     "bundled": false,
     "installation": "One existing compatible TrazoStudio; not a standalone server"
   },
-  "status": "candidate; first microstroke operational validation pending",
+  "status": "candidate; hierarchical methodology; artistic/temporal production validation pending",
   "historicalDependencyArchives": {
     "sharedModule": "2d297c0ce0aac1a5ff0b332e30506e2742b56e70c56bbd210062c009b49092a2",
     "organization": "1e5bf3cb8a46ef24e85a8664aa85be3888d1baa7c7b9705fc1da8f79acc5882d",
     "note": "Historical baselines only; not certification of current geometric extensions"
   },
   "runtimeSnapshot": ".agents/skills/optimizacion-geometrica/runtime-sources.json",
-  "integration": ".agents/skills/optimizacion-geometrica/references/integracion.md"
+  "integration": ".agents/skills/organizador-estudio/references/organizacion-jerarquica.md",
+  "geometryIntegration": ".agents/skills/optimizacion-geometrica/references/integracion.md"
 }

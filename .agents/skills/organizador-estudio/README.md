@@ -1,4 +1,8 @@
-# organizador-estudio · 2.0.0
+# organizador-estudio · 2.1.0-rc.1
+
+Candidata TS-OT-HIERARCHICAL-SEMANTIC-ORGANIZATION-001: organización de lo general a lo particular mediante planificación interna y secuencia plana. No promovida a estable. La guía exige revisión interna proporcional a cada elemento, continuidad local antes de continuidad global y evidencia separada. No modifica herramientas ni documentos del producto.
+
+## Baseline histórica preservada
 
 Release estable autorizada en TS-OT-RELEASE-1.0.0-001. [Limitaciones](LIMITATIONS.md). [Instrucciones](SKILL.md) · [Instalación](INSTALLATION.md) · [Dependencias](dependencies.json) · [Contrato](references/contrato.md).
 

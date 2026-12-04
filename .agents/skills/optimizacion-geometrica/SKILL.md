@@ -2,7 +2,7 @@
 name: optimizacion-geometrica
 description: Use when finishing an already organized TrazoStudio illustration with selective microstroke cleanup. Covers justified deletion or exact/proximity merging involving a microstroke; excludes structural path optimization and global reordering.
 metadata:
-  version: "0.1.0-rc.1"
+  version: "0.1.0-rc.2"
 ---
 
 # Acabado selectivo de microtrazos

@@ -1,0 +1,508 @@
+{
+  "id": "CINCO-OFICIOS-20261204",
+  "status": "DOCUMENTARY_READY",
+  "resolution": {
+    "styles": {
+      "mode": "ilustracion-color",
+      "variant": "advanced",
+      "illustration": {
+        "id": "doodle",
+        "guidance": "Use accepted Doodle V2.1 artistic direction: personality and intention before geometry; selective exaggeration, expressive simplicity and readable acting. Invent a specific comic premise only when humor is requested; preserve explicit constraints. No technical MARK permission follows from this style.",
+        "variant_guidance": "Use subordinate expressive details and line hierarchy while keeping the spontaneous Doodle vocabulary."
+      },
+      "coloring": {
+        "id": "cel-shading",
+        "guidance": "Use a base tone, shadow and highlight in main color families where readable, with hard edges and a coherent light direction. Do not outline tonal transitions in magenta; no gradients or textures."
+      }
+    },
+    "format_request": "16:9 horizontal, cinco personajes de cuerpo completo y r?tulos debajo, MP4",
+    "humor_requested": true,
+    "artistic_direction": "docs/dibujante-bocetos/doodle-v2.1.md",
+    "technical_contract": "cel-shading",
+    "eye_representation": "color-pupils",
+    "marks_enabled": false,
+    "marks": [],
+    "mark_authorization": null,
+    "operation": "original",
+    "required_obligations": [
+      "user",
+      "artistic-decisions",
+      "style",
+      "variant",
+      "format",
+      "ink",
+      "surfaces",
+      "eyes",
+      "line-integrity",
+      "background",
+      "restrictions",
+      "palette",
+      "chromatic-separation",
+      "coloring-treatment"
+    ],
+    "generation_authorized": false,
+    "note": "Resolution is not permission to generate. The agent must preserve actual user authorization separately."
+  },
+  "format_resolution": {
+    "contract_version": "2.0",
+    "resolver_version": "0.3.0",
+    "catalog_version": "2026.12.01-rc.2",
+    "request": {
+      "text": "16:9 horizontal, cinco personajes de cuerpo completo y r?tulos debajo, MP4",
+      "explicit": {
+        "orientation": "landscape",
+        "format": "mp4",
+        "ratio": "16:9"
+      }
+    },
+    "resolution": {
+      "status": "resolved",
+      "method": "alias_match",
+      "preset_id": "generic-horizontal",
+      "candidates": [
+        "generic-horizontal"
+      ],
+      "notes": [],
+      "conflicts": []
+    },
+    "destination": {
+      "preset": "generic-horizontal",
+      "name": "Horizontal (16:9)",
+      "platform": "generic",
+      "placement": "horizontal",
+      "content_type": "any",
+      "context": "any",
+      "verification_status": "internal",
+      "sources": []
+    },
+    "composition": {
+      "aspect_ratio": "16:9",
+      "ratio_terms": [
+        16,
+        9
+      ],
+      "orientation": "landscape",
+      "destination_aspect_ratio": "16:9",
+      "canvas_policy": {
+        "preserve_original": true,
+        "allow_canvas_padding": true,
+        "allow_crop": false,
+        "allow_distortion": false,
+        "allow_master_scaling": false
+      },
+      "layers": {
+        "canvas_bounds": {
+          "rect": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "binding": true,
+          "rule": "Physical limit of the canvas. The master raster is never cropped, scaled or deformed."
+        },
+        "compositional_margins": {
+          "outer_fraction": 0.05,
+          "separation_fraction": 0.03,
+          "binding": false,
+          "basis": "experimental objectives of formatos-y-composicion, not approval thresholds"
+        },
+        "official_safe_zones": {
+          "organic": [],
+          "organic_rect": null,
+          "binding": false,
+          "ads_reference_only": [],
+          "rule": "Published by the platform for organic posts; keep what must stay readable inside. Ad zones are reference only and are never applied to organic posts."
+        },
+        "internal_recommendations": {
+          "zones": [
+            {
+              "id": "trazo-margin-5pct",
+              "context": "organic",
+              "basis": "trazo_recommendation",
+              "source": "trazo-internal",
+              "safe_rect": [
+                0.05,
+                0.05,
+                0.95,
+                0.95
+              ],
+              "note": "TrazoStudio recommendation, NOT an official rule: the experimental 5% outer margin of formatos-y-composicion, used where no zone is published. Non-binding; exceeding it is a warning, never a reason to crop."
+            }
+          ],
+          "rect": [
+            0.05,
+            0.05,
+            0.95,
+            0.95
+          ],
+          "binding": false,
+          "rule": "TrazoStudio conservative reference, not a platform rule. Exceeding it is a warning."
+        },
+        "essential_regions": {
+          "regions": [],
+          "decided_by": "agent",
+          "rule": "The agent declares which elements need protection for this commission (e.g. face, text, key action). Anatomy, accessories or the whole ink envelope are not required to fit a zone."
+        },
+        "ink_envelope": null
+      }
+    },
+    "generator": {
+      "requested_dimensions": null,
+      "native_capabilities": "unknown",
+      "note": "Fill after confirming the generator; a prompt does not prove native support."
+    },
+    "generated": {
+      "dimensions": null,
+      "measured": false
+    },
+    "adapted_canvas": {
+      "status": "not_executed",
+      "tool": "scripts/canvas_adapter.py"
+    },
+    "export": {
+      "format": "mp4",
+      "target": {
+        "width": 1920,
+        "height": 1080,
+        "basis": "trazo_preset"
+      },
+      "achievable_now": {
+        "width": 640,
+        "height": 360,
+        "limit": "max side 640 px"
+      },
+      "fps": {
+        "production_now": {
+          "capture_request": 30,
+          "guaranteed": false,
+          "note": "30 fps is requested from captureStream; the delivered rate was not measured"
+        }
+      },
+      "duration_s": {
+        "production_options": [
+          6,
+          12,
+          20
+        ]
+      },
+      "exporter_status": "implemented"
+    },
+    "constraints": [
+      "Not tied to a platform"
+    ],
+    "environment": {
+      "exporter_revision": "086453633ee22e446eb502bc59dcc395d0536303",
+      "exporter_capabilities_verified_on": "2026-12-01"
+    },
+    "compliance": {
+      "obligations": {
+        "status": "meets",
+        "checks": [],
+        "scope": "platform requirements and accepted limits, and technical file-format requirements"
+      },
+      "environment": {
+        "status": "partial",
+        "checks": [
+          {
+            "id": "export_resolution",
+            "status": "partial",
+            "detail": "target 1920x1080 exceeds the current exporter; achievable 640x360"
+          }
+        ],
+        "scope": "what the current TrazoStudio revision can execute",
+        "exporter_revision": "086453633ee22e446eb502bc59dcc395d0536303"
+      },
+      "data_verification": {
+        "status": "internal",
+        "checks": [
+          {
+            "id": "catalog_verification",
+            "status": "internal",
+            "detail": "see the class of each field"
+          }
+        ],
+        "scope": "how the catalog data behind this contract was verified"
+      },
+      "composition_warnings": [],
+      "preferences": []
+    }
+  },
+  "authorization_scope": "Owner explicitly requests image and production; maximum two artistic generations; this is generation 1, original color illustration. No product modifications.",
+  "execution_authorized": true,
+  "user_requirements": [
+    "Five specified comedy absurd occupations",
+    "Doodle advanced 16:9",
+    "Cel-shading",
+    "Spanish occupation captions under each",
+    "MARK V2.1 if necessary, not enabled in color"
+  ],
+  "artistic_decisions": {
+    "personality": "Five self-important guild workers",
+    "intention": "Perform mundane drawing duties as absurd epic theater",
+    "comic_premise": "Every profession regards a tiny ordinary task as a heroic trial",
+    "acting": "From LEFT to RIGHT: (1) A tiny wiry elderly SKETCH ARTIST with a spectacular swept-back quiff and enormous ears, mustard smock and rolled sleeves. He performs an operatic fencing lunge with a giant sharpened pencil held like a rapier, his other hand theatrically pinching a tiny sketchbook; chin absurdly elevated, lips pursed in artistic superiority, one oversized shoe raised behind him. (2) A very tall, gaunt, sharp-nosed MASK-MAKING DETECTIVE, teal trenchcoat and tiny detective hat. In a dramatically deep side lean, he investigates the absurd comedy mask that he himself has just cut: he holds a magnifying glass in front of one eye and a clearly hollow-eyed theatrical face mask in the other hand, looking gravely suspicious of his own creation. A few visible scissors tips in his coat pocket establish the maker. (3) A huge, round-bellied, short-legged DRAWING-STROKE BUILDER, orange work overalls and a ridiculously undersized hard hat, attempts a monumental strongman clean-and-jerk with one gigantic curved pencil stroke shaped like a solid bent structural beam, held above his head in both hands; proud puffed cheeks and one trembling bent knee, exposing the comic imbalance of huge effort over a simple doodle stroke. (4) A compact pear-shaped DRAWING-STROKE ORGANIZER with a silver bun, mint waistcoat, tiny round glasses and extremely stern schoolteacher face. She stands in a grand ballet arabesque, one short foot grounded, the other leg and one arm stretched back, while using a thin conductor baton to command three loose short curved drawing-stroke strips held in her other hand into a tidy fan. Her self-serious precision is ridiculous. (5) A broad-shouldered but lanky ANIMATED-DOODLE EXPORTER wearing a cobalt-blue courier jumpsuit, long narrow face and windswept hair. He makes a melodramatic sprinter launch while embracing an oversized movie clapperboard like a sacred trophy; a short curl of film strip unwinds from his belt as if his own equipment were trying to trip him. His expression mixes heroic determination with alarm, eyes glancing back at the film. Keep exactly two arms and two legs per person, coherent grips, expressive clear hands, and all five individual silhouettes distinct. Props remain attached to their own performance and must not overlap adjacent faces.",
+    "pose": "Five radically different theatrical poses",
+    "expression": "superior, suspicious, straining, stern, alarmed",
+    "style": "doodle",
+    "variant": "advanced",
+    "composition": "Five separated left-to-right performances with labels below",
+    "feature_representation": "color-pupils",
+    "palette": "Mustard, teal, orange, mint, cobalt; magenta ink only"
+  },
+  "clauses": [
+    {
+      "id": "scene",
+      "text": "Create one finished ADVANCED DOODLE ensemble illustration, wide horizontal 16:9, on a perfectly clean white background. Exactly FIVE full-body human comic characters in one left-to-right theatrical curtain-call lineup. The premise is a ridiculously self-important epic guild of drawing workers: each performs an absurdly heroic professional ritual. Prioritize visual comedy, striking acting and memorable silhouettes over ordinary superhero coolness. Give each a different body mass, height, face, costume, line of action and emotion. Keep them separated with readable white gaps, all heads, hands, feet and occupational props entirely in frame, with outer white margins. Reserve a legible lower strip for five individual Spanish occupation labels, one beneath its own character. No stage scenery.",
+      "source_ids": [
+        "user",
+        "style",
+        "variant",
+        "format",
+        "background"
+      ]
+    },
+    {
+      "id": "acting",
+      "text": "From LEFT to RIGHT: (1) A tiny wiry elderly SKETCH ARTIST with a spectacular swept-back quiff and enormous ears, mustard smock and rolled sleeves. He performs an operatic fencing lunge with a giant sharpened pencil held like a rapier, his other hand theatrically pinching a tiny sketchbook; chin absurdly elevated, lips pursed in artistic superiority, one oversized shoe raised behind him. (2) A very tall, gaunt, sharp-nosed MASK-MAKING DETECTIVE, teal trenchcoat and tiny detective hat. In a dramatically deep side lean, he investigates the absurd comedy mask that he himself has just cut: he holds a magnifying glass in front of one eye and a clearly hollow-eyed theatrical face mask in the other hand, looking gravely suspicious of his own creation. A few visible scissors tips in his coat pocket establish the maker. (3) A huge, round-bellied, short-legged DRAWING-STROKE BUILDER, orange work overalls and a ridiculously undersized hard hat, attempts a monumental strongman clean-and-jerk with one gigantic curved pencil stroke shaped like a solid bent structural beam, held above his head in both hands; proud puffed cheeks and one trembling bent knee, exposing the comic imbalance of huge effort over a simple doodle stroke. (4) A compact pear-shaped DRAWING-STROKE ORGANIZER with a silver bun, mint waistcoat, tiny round glasses and extremely stern schoolteacher face. She stands in a grand ballet arabesque, one short foot grounded, the other leg and one arm stretched back, while using a thin conductor baton to command three loose short curved drawing-stroke strips held in her other hand into a tidy fan. Her self-serious precision is ridiculous. (5) A broad-shouldered but lanky ANIMATED-DOODLE EXPORTER wearing a cobalt-blue courier jumpsuit, long narrow face and windswept hair. He makes a melodramatic sprinter launch while embracing an oversized movie clapperboard like a sacred trophy; a short curl of film strip unwinds from his belt as if his own equipment were trying to trip him. His expression mixes heroic determination with alarm, eyes glancing back at the film. Keep exactly two arms and two legs per person, coherent grips, expressive clear hands, and all five individual silhouettes distinct. Props remain attached to their own performance and must not overlap adjacent faces.",
+      "source_ids": [
+        "artistic-decisions",
+        "five-jobs"
+      ]
+    },
+    {
+      "id": "labels",
+      "text": "Place ONLY these five Spanish labels in clean, highly legible hand-lettered MAGENTA single-stroke uppercase lettering, centered directly beneath the respective character, with consistent lettering size and white space. Break into balanced lines when needed: 1. \"DIBUJANTE DE BOCETOS\"; 2. \"DETECTIVE CREADOR DE M?SCARAS\"; 3. \"CONSTRUCTOR DE TRAZOS DE DIBUJO\"; 4. \"ORGANIZADOR DE LOS TRAZOS DE DIBUJO\"; 5. \"EXPORTADOR DE DOODLE ANIMADO\". Preserve wording and accents. These are captions below the feet, never text on costumes. No title, numbers or other text.",
+      "source_ids": [
+        "labels"
+      ]
+    },
+    {
+      "id": "ink",
+      "text": "Use pure vivid magenta #FF00FF as the ONLY structural drawing ink throughout: outer contours, internal facial and clothing construction, occupational props, and caption strokes. Advanced line hierarchy: bold outer silhouettes, medium structural divisions, finer but opaque and clearly readable expressive details. Smooth continuous lines, clean intentional regional closures, no duplicate contours, no scribbling or hatching, no accidental fused masses. Keep nearby lines visibly separated. Magenta is reserved for strokes, never for broad fills. Do not use black or gray outlines. The characters should look like sophisticated playful spontaneous doodles rather than generic stock cartoons; add selective clothing folds and anatomical details that strengthen acting, without decorative clutter.",
+      "source_ids": [
+        "ink",
+        "line-integrity",
+        "surfaces",
+        "restrictions"
+      ]
+    },
+    {
+      "id": "color",
+      "text": "Apply vibrant CEL-SHADING: opaque base colors plus clearly shaped hard-edge shadow and selective highlight tones, coherent light from upper left. Use mustard yellow, burnt orange, teal, mint, cobalt blue, warm skin families and deep navy dark interiors; exclude magenta, purple and near-magenta from every fill. White background remains empty, with no cast shadows or ground line. Tonal transitions inside a colored surface have NO magenta border: only real structural boundaries receive magenta ink. No gradients, texture, halftone or photorealism.",
+      "source_ids": [
+        "palette",
+        "chromatic-separation",
+        "coloring-treatment"
+      ]
+    },
+    {
+      "id": "eyes",
+      "text": "Represent expressive anatomical eyes with a closed magenta outer contour and distinguishable white sclera. Each visible pupil has its own CLOSED magenta contour and a small dark navy NON-MAGENTA center, separate from the outer eye; no added eye sparkles. If an iris is shown it remains distinct from the pupil. Keep gaze directions supporting the specified acting. Do not fill the entire eye as a pupil and do not use solid magenta dot eyes.",
+      "source_ids": [
+        "eyes"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "id": "user",
+      "text": "Create one finished ADVANCED DOODLE ensemble illustration, wide horizontal 16:9, on a perfectly clean white background. Exactly FIVE full-body human comic characters in one left-to-right theatrical curtain-call lineup. The premise is a ridiculously self-important epic guild of drawing workers: each performs an absurdly heroic professional ritual. Prioritize visual comedy, striking acting and memorable silhouettes over ordinary superhero coolness. Give each a different body mass, height, face, costume, line of action and emotion. Keep them separated with readable white gaps, all heads, hands, feet and occupational props entirely in frame, with outer white margins. Reserve a legible lower strip for five individual Spanish occupation labels, one beneath its own character. No stage scenery.",
+      "source_locator": "Owner brief / autonomous direction / modes.md / Doodle V2.1",
+      "condition": true,
+      "clause_ids": [
+        "scene"
+      ],
+      "disposition": "represented",
+      "reason": ""
+    },
+    {
+      "id": "style",
+      "text": "Create one finished ADVANCED DOODLE ensemble illustration, wide horizontal 16:9, on a perfectly clean white background. Exactly FIVE full-body human comic characters in one left-to-right theatrical curtain-call lineup. The premise is a ridiculously self-important epic guild of drawing workers: each performs an absurdly heroic professional ritual. Prioritize visual comedy, striking acting and memorable silhouettes over ordinary superhero coolness. Give each a different body mass, height, face, costume, line of action and emotion. Keep them separated with readable white gaps, all heads, hands, feet and occupational props entirely in frame, with outer white margins. Reserve a legible lower strip for five individual Spanish occupation labels, one beneath its own character. No stage scenery.",
+      "source_locator": "Owner brief / autonomous direction / modes.md / Doodle V2.1",
+      "condition": true,
+      "clause_ids": [
+        "scene"
+      ],
+      "disposition": "represented",
+      "reason": ""
+    },
+    {
+      "id": "variant",
+      "text": "Create one finished ADVANCED DOODLE ensemble illustration, wide horizontal 16:9, on a perfectly clean white background. Exactly FIVE full-body human comic characters in one left-to-right theatrical curtain-call lineup. The premise is a ridiculously self-important epic guild of drawing workers: each performs an absurdly heroic professional ritual. Prioritize visual comedy, striking acting and memorable silhouettes over ordinary superhero coolness. Give each a different body mass, height, face, costume, line of action and emotion. Keep them separated with readable white gaps, all heads, hands, feet and occupational props entirely in frame, with outer white margins. Reserve a legible lower strip for five individual Spanish occupation labels, one beneath its own character. No stage scenery.",
+      "source_locator": "Owner brief / autonomous direction / modes.md / Doodle V2.1",
+      "condition": true,
+      "clause_ids": [
+        "scene"
+      ],
+      "disposition": "represented",
+      "reason": ""
+    },
+    {
+      "id": "format",
+      "text": "Create one finished ADVANCED DOODLE ensemble illustration, wide horizontal 16:9, on a perfectly clean white background. Exactly FIVE full-body human comic characters in one left-to-right theatrical curtain-call lineup. The premise is a ridiculously self-important epic guild of drawing workers: each performs an absurdly heroic professional ritual. Prioritize visual comedy, striking acting and memorable silhouettes over ordinary superhero coolness. Give each a different body mass, height, face, costume, line of action and emotion. Keep them separated with readable white gaps, all heads, hands, feet and occupational props entirely in frame, with outer white margins. Reserve a legible lower strip for five individual Spanish occupation labels, one beneath its own character. No stage scenery.",
+      "source_locator": "Owner brief / autonomous direction / modes.md / Doodle V2.1",
+      "condition": true,
+      "clause_ids": [
+        "scene"
+      ],
+      "disposition": "represented",
+      "reason": ""
+    },
+    {
+      "id": "background",
+      "text": "Create one finished ADVANCED DOODLE ensemble illustration, wide horizontal 16:9, on a perfectly clean white background. Exactly FIVE full-body human comic characters in one left-to-right theatrical curtain-call lineup. The premise is a ridiculously self-important epic guild of drawing workers: each performs an absurdly heroic professional ritual. Prioritize visual comedy, striking acting and memorable silhouettes over ordinary superhero coolness. Give each a different body mass, height, face, costume, line of action and emotion. Keep them separated with readable white gaps, all heads, hands, feet and occupational props entirely in frame, with outer white margins. Reserve a legible lower strip for five individual Spanish occupation labels, one beneath its own character. No stage scenery.",
+      "source_locator": "Owner brief / autonomous direction / modes.md / Doodle V2.1",
+      "condition": true,
+      "clause_ids": [
+        "scene"
+      ],
+      "disposition": "represented",
+      "reason": ""
+    },
+    {
+      "id": "artistic-decisions",
+      "text": "From LEFT to RIGHT: (1) A tiny wiry elderly SKETCH ARTIST with a spectacular swept-back quiff and enormous ears, mustard smock and rolled sleeves. He performs an operatic fencing lunge with a giant sharpened pencil held like a rapier, his other hand theatrically pinching a tiny sketchbook; chin absurdly elevated, lips pursed in artistic superiority, one oversized shoe raised behind him. (2) A very tall, gaunt, sharp-nosed MASK-MAKING DETECTIVE, teal trenchcoat and tiny detective hat. In a dramatically deep side lean, he investigates the absurd comedy mask that he himself has just cut: he holds a magnifying glass in front of one eye and a clearly hollow-eyed theatrical face mask in the other hand, looking gravely suspicious of his own creation. A few visible scissors tips in his coat pocket establish the maker. (3) A huge, round-bellied, short-legged DRAWING-STROKE BUILDER, orange work overalls and a ridiculously undersized hard hat, attempts a monumental strongman clean-and-jerk with one gigantic curved pencil stroke shaped like a solid bent structural beam, held above his head in both hands; proud puffed cheeks and one trembling bent knee, exposing the comic imbalance of huge effort over a simple doodle stroke. (4) A compact pear-shaped DRAWING-STROKE ORGANIZER with a silver bun, mint waistcoat, tiny round glasses and extremely stern schoolteacher face. She stands in a grand ballet arabesque, one short foot grounded, the other leg and one arm stretched back, while using a thin conductor baton to command three loose short curved drawing-stroke strips held in her other hand into a tidy fan. Her self-serious precision is ridiculous. (5) A broad-shouldered but lanky ANIMATED-DOODLE EXPORTER wearing a cobalt-blue courier jumpsuit, long narrow face and windswept hair. He makes a melodramatic sprinter launch while embracing an oversized movie clapperboard like a sacred trophy; a short curl of film strip unwinds from his belt as if his own equipment were trying to trip him. His expression mixes heroic determination with alarm, eyes glancing back at the film. Keep exactly two arms and two legs per person, coherent grips, expressive clear hands, and all five individual silhouettes distinct. Props remain attached to their own performance and must not overlap adjacent faces.",
+      "source_locator": "Owner brief / autonomous direction / modes.md / Doodle V2.1",
+      "condition": true,
+      "clause_ids": [
+        "acting"
+      ],
+      "disposition": "represented",
+      "reason": ""
+    },
+    {
+      "id": "five-jobs",
+      "text": "From LEFT to RIGHT: (1) A tiny wiry elderly SKETCH ARTIST with a spectacular swept-back quiff and enormous ears, mustard smock and rolled sleeves. He performs an operatic fencing lunge with a giant sharpened pencil held like a rapier, his other hand theatrically pinching a tiny sketchbook; chin absurdly elevated, lips pursed in artistic superiority, one oversized shoe raised behind him. (2) A very tall, gaunt, sharp-nosed MASK-MAKING DETECTIVE, teal trenchcoat and tiny detective hat. In a dramatically deep side lean, he investigates the absurd comedy mask that he himself has just cut: he holds a magnifying glass in front of one eye and a clearly hollow-eyed theatrical face mask in the other hand, looking gravely suspicious of his own creation. A few visible scissors tips in his coat pocket establish the maker. (3) A huge, round-bellied, short-legged DRAWING-STROKE BUILDER, orange work overalls and a ridiculously undersized hard hat, attempts a monumental strongman clean-and-jerk with one gigantic curved pencil stroke shaped like a solid bent structural beam, held above his head in both hands; proud puffed cheeks and one trembling bent knee, exposing the comic imbalance of huge effort over a simple doodle stroke. (4) A compact pear-shaped DRAWING-STROKE ORGANIZER with a silver bun, mint waistcoat, tiny round glasses and extremely stern schoolteacher face. She stands in a grand ballet arabesque, one short foot grounded, the other leg and one arm stretched back, while using a thin conductor baton to command three loose short curved drawing-stroke strips held in her other hand into a tidy fan. Her self-serious precision is ridiculous. (5) A broad-shouldered but lanky ANIMATED-DOODLE EXPORTER wearing a cobalt-blue courier jumpsuit, long narrow face and windswept hair. He makes a melodramatic sprinter launch while embracing an oversized movie clapperboard like a sacred trophy; a short curl of film strip unwinds from his belt as if his own equipment were trying to trip him. His expression mixes heroic determination with alarm, eyes glancing back at the film. Keep exactly two arms and two legs per person, coherent grips, expressive clear hands, and all five individual silhouettes distinct. Props remain attached to their own performance and must not overlap adjacent faces.",
+      "source_locator": "Owner brief / autonomous direction / modes.md / Doodle V2.1",
+      "condition": true,
+      "clause_ids": [
+        "acting"
+      ],
+      "disposition": "represented",
+      "reason": ""
+    },
+    {
+      "id": "labels",
+      "text": "Place ONLY these five Spanish labels in clean, highly legible hand-lettered MAGENTA single-stroke uppercase lettering, centered directly beneath the respective character, with consistent lettering size and white space. Break into balanced lines when needed: 1. \"DIBUJANTE DE BOCETOS\"; 2. \"DETECTIVE CREADOR DE M?SCARAS\"; 3. \"CONSTRUCTOR DE TRAZOS DE DIBUJO\"; 4. \"ORGANIZADOR DE LOS TRAZOS DE DIBUJO\"; 5. \"EXPORTADOR DE DOODLE ANIMADO\". Preserve wording and accents. These are captions below the feet, never text on costumes. No title, numbers or other text.",
+      "source_locator": "Owner brief / autonomous direction / modes.md / Doodle V2.1",
+      "condition": true,
+      "clause_ids": [
+        "labels"
+      ],
+      "disposition": "represented",
+      "reason": ""
+    },
+    {
+      "id": "ink",
+      "text": "Use pure vivid magenta #FF00FF as the ONLY structural drawing ink throughout: outer contours, internal facial and clothing construction, occupational props, and caption strokes. Advanced line hierarchy: bold outer silhouettes, medium structural divisions, finer but opaque and clearly readable expressive details. Smooth continuous lines, clean intentional regional closures, no duplicate contours, no scribbling or hatching, no accidental fused masses. Keep nearby lines visibly separated. Magenta is reserved for strokes, never for broad fills. Do not use black or gray outlines. The characters should look like sophisticated playful spontaneous doodles rather than generic stock cartoons; add selective clothing folds and anatomical details that strengthen acting, without decorative clutter.",
+      "source_locator": "Owner brief / autonomous direction / modes.md / Doodle V2.1",
+      "condition": true,
+      "clause_ids": [
+        "ink"
+      ],
+      "disposition": "represented",
+      "reason": ""
+    },
+    {
+      "id": "line-integrity",
+      "text": "Use pure vivid magenta #FF00FF as the ONLY structural drawing ink throughout: outer contours, internal facial and clothing construction, occupational props, and caption strokes. Advanced line hierarchy: bold outer silhouettes, medium structural divisions, finer but opaque and clearly readable expressive details. Smooth continuous lines, clean intentional regional closures, no duplicate contours, no scribbling or hatching, no accidental fused masses. Keep nearby lines visibly separated. Magenta is reserved for strokes, never for broad fills. Do not use black or gray outlines. The characters should look like sophisticated playful spontaneous doodles rather than generic stock cartoons; add selective clothing folds and anatomical details that strengthen acting, without decorative clutter.",
+      "source_locator": "Owner brief / autonomous direction / modes.md / Doodle V2.1",
+      "condition": true,
+      "clause_ids": [
+        "ink"
+      ],
+      "disposition": "represented",
+      "reason": ""
+    },
+    {
+      "id": "surfaces",
+      "text": "Use pure vivid magenta #FF00FF as the ONLY structural drawing ink throughout: outer contours, internal facial and clothing construction, occupational props, and caption strokes. Advanced line hierarchy: bold outer silhouettes, medium structural divisions, finer but opaque and clearly readable expressive details. Smooth continuous lines, clean intentional regional closures, no duplicate contours, no scribbling or hatching, no accidental fused masses. Keep nearby lines visibly separated. Magenta is reserved for strokes, never for broad fills. Do not use black or gray outlines. The characters should look like sophisticated playful spontaneous doodles rather than generic stock cartoons; add selective clothing folds and anatomical details that strengthen acting, without decorative clutter.",
+      "source_locator": "Owner brief / autonomous direction / modes.md / Doodle V2.1",
+      "condition": true,
+      "clause_ids": [
+        "ink"
+      ],
+      "disposition": "represented",
+      "reason": ""
+    },
+    {
+      "id": "restrictions",
+      "text": "Use pure vivid magenta #FF00FF as the ONLY structural drawing ink throughout: outer contours, internal facial and clothing construction, occupational props, and caption strokes. Advanced line hierarchy: bold outer silhouettes, medium structural divisions, finer but opaque and clearly readable expressive details. Smooth continuous lines, clean intentional regional closures, no duplicate contours, no scribbling or hatching, no accidental fused masses. Keep nearby lines visibly separated. Magenta is reserved for strokes, never for broad fills. Do not use black or gray outlines. The characters should look like sophisticated playful spontaneous doodles rather than generic stock cartoons; add selective clothing folds and anatomical details that strengthen acting, without decorative clutter.",
+      "source_locator": "Owner brief / autonomous direction / modes.md / Doodle V2.1",
+      "condition": true,
+      "clause_ids": [
+        "ink"
+      ],
+      "disposition": "represented",
+      "reason": ""
+    },
+    {
+      "id": "palette",
+      "text": "Apply vibrant CEL-SHADING: opaque base colors plus clearly shaped hard-edge shadow and selective highlight tones, coherent light from upper left. Use mustard yellow, burnt orange, teal, mint, cobalt blue, warm skin families and deep navy dark interiors; exclude magenta, purple and near-magenta from every fill. White background remains empty, with no cast shadows or ground line. Tonal transitions inside a colored surface have NO magenta border: only real structural boundaries receive magenta ink. No gradients, texture, halftone or photorealism.",
+      "source_locator": "Owner brief / autonomous direction / modes.md / Doodle V2.1",
+      "condition": true,
+      "clause_ids": [
+        "color"
+      ],
+      "disposition": "represented",
+      "reason": ""
+    },
+    {
+      "id": "chromatic-separation",
+      "text": "Apply vibrant CEL-SHADING: opaque base colors plus clearly shaped hard-edge shadow and selective highlight tones, coherent light from upper left. Use mustard yellow, burnt orange, teal, mint, cobalt blue, warm skin families and deep navy dark interiors; exclude magenta, purple and near-magenta from every fill. White background remains empty, with no cast shadows or ground line. Tonal transitions inside a colored surface have NO magenta border: only real structural boundaries receive magenta ink. No gradients, texture, halftone or photorealism.",
+      "source_locator": "Owner brief / autonomous direction / modes.md / Doodle V2.1",
+      "condition": true,
+      "clause_ids": [
+        "color"
+      ],
+      "disposition": "represented",
+      "reason": ""
+    },
+    {
+      "id": "coloring-treatment",
+      "text": "Apply vibrant CEL-SHADING: opaque base colors plus clearly shaped hard-edge shadow and selective highlight tones, coherent light from upper left. Use mustard yellow, burnt orange, teal, mint, cobalt blue, warm skin families and deep navy dark interiors; exclude magenta, purple and near-magenta from every fill. White background remains empty, with no cast shadows or ground line. Tonal transitions inside a colored surface have NO magenta border: only real structural boundaries receive magenta ink. No gradients, texture, halftone or photorealism.",
+      "source_locator": "Owner brief / autonomous direction / modes.md / Doodle V2.1",
+      "condition": true,
+      "clause_ids": [
+        "color"
+      ],
+      "disposition": "represented",
+      "reason": ""
+    },
+    {
+      "id": "eyes",
+      "text": "Represent expressive anatomical eyes with a closed magenta outer contour and distinguishable white sclera. Each visible pupil has its own CLOSED magenta contour and a small dark navy NON-MAGENTA center, separate from the outer eye; no added eye sparkles. If an iris is shown it remains distinct from the pupil. Keep gaze directions supporting the specified acting. Do not fill the entire eye as a pupil and do not use solid magenta dot eyes.",
+      "source_locator": "Owner brief / autonomous direction / modes.md / Doodle V2.1",
+      "condition": true,
+      "clause_ids": [
+        "eyes"
+      ],
+      "disposition": "represented",
+      "reason": ""
+    }
+  ],
+  "prompt": "Create one finished ADVANCED DOODLE ensemble illustration, wide horizontal 16:9, on a perfectly clean white background. Exactly FIVE full-body human comic characters in one left-to-right theatrical curtain-call lineup. The premise is a ridiculously self-important epic guild of drawing workers: each performs an absurdly heroic professional ritual. Prioritize visual comedy, striking acting and memorable silhouettes over ordinary superhero coolness. Give each a different body mass, height, face, costume, line of action and emotion. Keep them separated with readable white gaps, all heads, hands, feet and occupational props entirely in frame, with outer white margins. Reserve a legible lower strip for five individual Spanish occupation labels, one beneath its own character. No stage scenery.\n\nFrom LEFT to RIGHT: (1) A tiny wiry elderly SKETCH ARTIST with a spectacular swept-back quiff and enormous ears, mustard smock and rolled sleeves. He performs an operatic fencing lunge with a giant sharpened pencil held like a rapier, his other hand theatrically pinching a tiny sketchbook; chin absurdly elevated, lips pursed in artistic superiority, one oversized shoe raised behind him. (2) A very tall, gaunt, sharp-nosed MASK-MAKING DETECTIVE, teal trenchcoat and tiny detective hat. In a dramatically deep side lean, he investigates the absurd comedy mask that he himself has just cut: he holds a magnifying glass in front of one eye and a clearly hollow-eyed theatrical face mask in the other hand, looking gravely suspicious of his own creation. A few visible scissors tips in his coat pocket establish the maker. (3) A huge, round-bellied, short-legged DRAWING-STROKE BUILDER, orange work overalls and a ridiculously undersized hard hat, attempts a monumental strongman clean-and-jerk with one gigantic curved pencil stroke shaped like a solid bent structural beam, held above his head in both hands; proud puffed cheeks and one trembling bent knee, exposing the comic imbalance of huge effort over a simple doodle stroke. (4) A compact pear-shaped DRAWING-STROKE ORGANIZER with a silver bun, mint waistcoat, tiny round glasses and extremely stern schoolteacher face. She stands in a grand ballet arabesque, one short foot grounded, the other leg and one arm stretched back, while using a thin conductor baton to command three loose short curved drawing-stroke strips held in her other hand into a tidy fan. Her self-serious precision is ridiculous. (5) A broad-shouldered but lanky ANIMATED-DOODLE EXPORTER wearing a cobalt-blue courier jumpsuit, long narrow face and windswept hair. He makes a melodramatic sprinter launch while embracing an oversized movie clapperboard like a sacred trophy; a short curl of film strip unwinds from his belt as if his own equipment were trying to trip him. His expression mixes heroic determination with alarm, eyes glancing back at the film. Keep exactly two arms and two legs per person, coherent grips, expressive clear hands, and all five individual silhouettes distinct. Props remain attached to their own performance and must not overlap adjacent faces.\n\nPlace ONLY these five Spanish labels in clean, highly legible hand-lettered MAGENTA single-stroke uppercase lettering, centered directly beneath the respective character, with consistent lettering size and white space. Break into balanced lines when needed: 1. \"DIBUJANTE DE BOCETOS\"; 2. \"DETECTIVE CREADOR DE M?SCARAS\"; 3. \"CONSTRUCTOR DE TRAZOS DE DIBUJO\"; 4. \"ORGANIZADOR DE LOS TRAZOS DE DIBUJO\"; 5. \"EXPORTADOR DE DOODLE ANIMADO\". Preserve wording and accents. These are captions below the feet, never text on costumes. No title, numbers or other text.\n\nUse pure vivid magenta #FF00FF as the ONLY structural drawing ink throughout: outer contours, internal facial and clothing construction, occupational props, and caption strokes. Advanced line hierarchy: bold outer silhouettes, medium structural divisions, finer but opaque and clearly readable expressive details. Smooth continuous lines, clean intentional regional closures, no duplicate contours, no scribbling or hatching, no accidental fused masses. Keep nearby lines visibly separated. Magenta is reserved for strokes, never for broad fills. Do not use black or gray outlines. The characters should look like sophisticated playful spontaneous doodles rather than generic stock cartoons; add selective clothing folds and anatomical details that strengthen acting, without decorative clutter.\n\nApply vibrant CEL-SHADING: opaque base colors plus clearly shaped hard-edge shadow and selective highlight tones, coherent light from upper left. Use mustard yellow, burnt orange, teal, mint, cobalt blue, warm skin families and deep navy dark interiors; exclude magenta, purple and near-magenta from every fill. White background remains empty, with no cast shadows or ground line. Tonal transitions inside a colored surface have NO magenta border: only real structural boundaries receive magenta ink. No gradients, texture, halftone or photorealism.\n\nRepresent expressive anatomical eyes with a closed magenta outer contour and distinguishable white sclera. Each visible pupil has its own CLOSED magenta contour and a small dark navy NON-MAGENTA center, separate from the outer eye; no added eye sparkles. If an iris is shown it remains distinct from the pupil. Keep gaze directions supporting the specified acting. Do not fill the entire eye as a pupil and do not use solid magenta dot eyes.",
+  "payload": {
+    "prompt": "Create one finished ADVANCED DOODLE ensemble illustration, wide horizontal 16:9, on a perfectly clean white background. Exactly FIVE full-body human comic characters in one left-to-right theatrical curtain-call lineup. The premise is a ridiculously self-important epic guild of drawing workers: each performs an absurdly heroic professional ritual. Prioritize visual comedy, striking acting and memorable silhouettes over ordinary superhero coolness. Give each a different body mass, height, face, costume, line of action and emotion. Keep them separated with readable white gaps, all heads, hands, feet and occupational props entirely in frame, with outer white margins. Reserve a legible lower strip for five individual Spanish occupation labels, one beneath its own character. No stage scenery.\n\nFrom LEFT to RIGHT: (1) A tiny wiry elderly SKETCH ARTIST with a spectacular swept-back quiff and enormous ears, mustard smock and rolled sleeves. He performs an operatic fencing lunge with a giant sharpened pencil held like a rapier, his other hand theatrically pinching a tiny sketchbook; chin absurdly elevated, lips pursed in artistic superiority, one oversized shoe raised behind him. (2) A very tall, gaunt, sharp-nosed MASK-MAKING DETECTIVE, teal trenchcoat and tiny detective hat. In a dramatically deep side lean, he investigates the absurd comedy mask that he himself has just cut: he holds a magnifying glass in front of one eye and a clearly hollow-eyed theatrical face mask in the other hand, looking gravely suspicious of his own creation. A few visible scissors tips in his coat pocket establish the maker. (3) A huge, round-bellied, short-legged DRAWING-STROKE BUILDER, orange work overalls and a ridiculously undersized hard hat, attempts a monumental strongman clean-and-jerk with one gigantic curved pencil stroke shaped like a solid bent structural beam, held above his head in both hands; proud puffed cheeks and one trembling bent knee, exposing the comic imbalance of huge effort over a simple doodle stroke. (4) A compact pear-shaped DRAWING-STROKE ORGANIZER with a silver bun, mint waistcoat, tiny round glasses and extremely stern schoolteacher face. She stands in a grand ballet arabesque, one short foot grounded, the other leg and one arm stretched back, while using a thin conductor baton to command three loose short curved drawing-stroke strips held in her other hand into a tidy fan. Her self-serious precision is ridiculous. (5) A broad-shouldered but lanky ANIMATED-DOODLE EXPORTER wearing a cobalt-blue courier jumpsuit, long narrow face and windswept hair. He makes a melodramatic sprinter launch while embracing an oversized movie clapperboard like a sacred trophy; a short curl of film strip unwinds from his belt as if his own equipment were trying to trip him. His expression mixes heroic determination with alarm, eyes glancing back at the film. Keep exactly two arms and two legs per person, coherent grips, expressive clear hands, and all five individual silhouettes distinct. Props remain attached to their own performance and must not overlap adjacent faces.\n\nPlace ONLY these five Spanish labels in clean, highly legible hand-lettered MAGENTA single-stroke uppercase lettering, centered directly beneath the respective character, with consistent lettering size and white space. Break into balanced lines when needed: 1. \"DIBUJANTE DE BOCETOS\"; 2. \"DETECTIVE CREADOR DE M?SCARAS\"; 3. \"CONSTRUCTOR DE TRAZOS DE DIBUJO\"; 4. \"ORGANIZADOR DE LOS TRAZOS DE DIBUJO\"; 5. \"EXPORTADOR DE DOODLE ANIMADO\". Preserve wording and accents. These are captions below the feet, never text on costumes. No title, numbers or other text.\n\nUse pure vivid magenta #FF00FF as the ONLY structural drawing ink throughout: outer contours, internal facial and clothing construction, occupational props, and caption strokes. Advanced line hierarchy: bold outer silhouettes, medium structural divisions, finer but opaque and clearly readable expressive details. Smooth continuous lines, clean intentional regional closures, no duplicate contours, no scribbling or hatching, no accidental fused masses. Keep nearby lines visibly separated. Magenta is reserved for strokes, never for broad fills. Do not use black or gray outlines. The characters should look like sophisticated playful spontaneous doodles rather than generic stock cartoons; add selective clothing folds and anatomical details that strengthen acting, without decorative clutter.\n\nApply vibrant CEL-SHADING: opaque base colors plus clearly shaped hard-edge shadow and selective highlight tones, coherent light from upper left. Use mustard yellow, burnt orange, teal, mint, cobalt blue, warm skin families and deep navy dark interiors; exclude magenta, purple and near-magenta from every fill. White background remains empty, with no cast shadows or ground line. Tonal transitions inside a colored surface have NO magenta border: only real structural boundaries receive magenta ink. No gradients, texture, halftone or photorealism.\n\nRepresent expressive anatomical eyes with a closed magenta outer contour and distinguishable white sclera. Each visible pupil has its own CLOSED magenta contour and a small dark navy NON-MAGENTA center, separate from the outer eye; no added eye sparkles. If an iris is shown it remains distinct from the pupil. Keep gaze directions supporting the specified acting. Do not fill the entire eye as a pupil and do not use solid magenta dot eyes.",
+    "transparent_background": false
+  },
+  "conflicts": [],
+  "omitted_restrictions": [
+    {
+      "id": "MARK",
+      "reason": "Optional Owner permission not activated: incompatible with active color contract"
+    }
+  ],
+  "unverified_capabilities": [
+    "Underlying image model not exposed",
+    "Native exact ratio and RGB not guaranteed",
+    "Extraction and animation delegated to parent",
+    "Generative equivalence unproven until inspection"
+  ],
+  "semantic_review": {
+    "status": "reviewed",
+    "notes": "Exactly five occupations, captions below correct subjects, distinct mass height acting and faces. Color pupil contract only; MARK not mixed. All props support explicit jobs. Text exception resolved; all extremities protected."
+  },
+  "prepared_at": "2026-12-04T15:48:20.100688+00:00"
+}

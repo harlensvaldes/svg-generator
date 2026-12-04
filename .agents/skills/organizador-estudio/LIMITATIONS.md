@@ -1,4 +1,8 @@
-# Limitaciones de la primera release estable
+# Limitaciones de la candidata 2.1.0-rc.1
+
+La ampliación metodológica no acredita aún mejora artística o temporal sobre producciones reales. Las comprobaciones de esta candidata son de planificación y distribución; la producción OFICIOS se conserva sin reorganizar. No hay jerarquía documental nueva. La profundidad depende de lo observado; cada encargo debe demostrar su resultado y sus límites.
+
+## Antecedentes de la primera release estable
 
 Promoción autorizada por el Owner en TS-OT-RELEASE-1.0.0-001 tras aceptación arquitectónica de la cabra paracaidista SOL/high, maniquí y conejo. Se conserva el FAIL artístico anterior y el FAIL de contexto original→D0 del maniquí. La aceptación no certifica competencia universal.
 
