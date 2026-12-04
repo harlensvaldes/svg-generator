@@ -1,9 +1,10 @@
 # Reproducción del dibujo
 
 El botón **Reproducir** abre una ventana independiente. El dibujo del editor,
-su orden, grupos, zonas y estado de guardado no cambian al reproducir o ajustar
-los controles. Los ajustes del reproductor se mantienen mientras la página
-está abierta; no se guardan en el proyecto ni modifican la exportación.
+su orden, grupos y zonas no cambian al reproducir. Duración, velocidad, fundido
+y mano del modal siguen siendo ajustes temporales mientras la página está
+abierta. La modalidad de microtrazos sí se guarda en el proyecto y se comparte
+con la vista previa y la exportación.
 
 ## Tiempos independientes
 
@@ -71,3 +72,46 @@ Las pruebas `animation_timeline.test.cjs` y `animation_player.test.cjs` cubren
 fases, velocidades, cambios durante la reproducción, pausa, avance, recursos,
 mano y cierre durante la carga. La comprobación de navegador con el dibujo del
 dragón está en `output/validation/animation-modal-20261203/browser_probe.py`.
+
+## Animación de microtrazos
+
+En la configuración existente del reproductor, **Animación de microtrazos** ofrece
+**Dibujar con la mano** (`draw`) y **Revelar sin
+desplazamiento de la mano** (`reveal`). La segunda modalidad usa exclusivamente
+la clasificación existente `pass === 'micro'`: conserva todos los recorridos,
+sus colores, grosor y orden. Los detalles aparecen completos al llegar a su
+posición semántica y no crean un destino para la mano. El tiempo de trazado se
+reparte entre los recorridos que se dibujan, proporcionalmente a su longitud.
+Cambiar de modalidad conserva el progreso normalizado y no regenera la extracción.
+
+Los proyectos históricos sin propiedad se reproducen con `draw` y conservan la
+ausencia al guardarse sin elegir una modalidad. Los proyectos nuevos empiezan
+con `reveal`. El selector **Animación en proyectos nuevos**, en la configuración
+existente, permite cambiar esa preferencia general del navegador. Se guarda
+localmente y solo se aplica a la siguiente creación: nunca cambia un proyecto
+actual o abierto, ni su estado de guardado. Las elecciones explícitas del
+proyecto siempre tienen prioridad y persisten en su archivo.
+
+Los microtrazos iniciales aparecen al empezar; los finales, al terminar. Varios
+microtrazos consecutivos se revelan en el mismo instante. Sin microtrazos, ambas
+modalidades coinciden. En un documento compuesto solo por microtrazos no hay
+mano: los instantes de revelado usan las posiciones acumuladas iniciales de la
+secuencia convencional durante la duración de trazado, para evitar revelarlos
+todos de golpe. Es una política explícita para ese caso sin recorrido dibujable.
+
+`AnimationRenderer.prepare(items, {microstrokes, passesById}).sample(progress)`
+calcula una única secuencia determinista de fracciones y posición activa. Los
+adaptadores SVG y Canvas consumen esa misma secuencia, incluso al retroceder.
+`createCanvas({svg,width,height,includeHand,hand,size,colorImage,microstrokes,passesById})`
+expone `{canvas,draw(progress,colorOpacity)}`. La clasificación se consulta por ID,
+sin añadir atributos al SVG ni modificar el documento.
+Para poder retroceder sin conservar tinta obsoleta, Canvas redibuja las
+trayectorias visibles en cada fotograma: coste O(n) por fotograma. Esta
+integración no demuestra una mejora del coste de renderizado.
+
+GIF y MP4 usan la modalidad seleccionada con sus controles existentes de duración
+y resolución. GIF conserva su cadencia histórica (inicio avanzado, 0,8 s de
+fundido y 0,5 s de imagen final); MP4 conserva su avance convencional sin color y,
+si existe una capa de color, reserva los últimos 0,5 s de la duración elegida
+para el fundido. La tinta final es idéntica entre modalidades; los tiempos de
+exportación siguen siendo independientes de los ajustes temporales del modal.

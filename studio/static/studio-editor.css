@@ -230,7 +230,7 @@
 .editor-animation-player .player-seek{appearance:none;flex:1;min-width:40px;height:5px;border:0;border-radius:3px;background:linear-gradient(to right,var(--ui-accent) var(--player-progress,0%),var(--ui-border) var(--player-progress,0%))}
 .editor-animation-player .player-seek::-webkit-slider-thumb{appearance:none;width:13px;height:13px;border:2px solid var(--ui-panel);border-radius:50%;background:var(--ui-accent);box-shadow:0 0 0 1px var(--ui-accent)}
 .editor-animation-player .player-seek::-moz-range-thumb{width:10px;height:10px;border:2px solid var(--ui-panel);border-radius:50%;background:var(--ui-accent);box-shadow:0 0 0 1px var(--ui-accent)}
-.editor-animation-player .player-settings{display:flex;align-items:center;gap:24px;margin-top:18px;padding-top:16px;border-top:1px solid var(--ui-border);font-size:12px}
+.editor-animation-player .player-settings{display:flex;flex-wrap:wrap;align-items:center;gap:24px;margin-top:18px;padding-top:16px;border-top:1px solid var(--ui-border);font-size:12px}
 .editor-animation-player .player-speed-control,.editor-animation-player .player-duration-control,.editor-animation-player .player-color-control{display:flex;flex-direction:column;align-items:flex-start;gap:7px;color:var(--ui-muted)}
 .editor-animation-player .player-speeds{display:flex;gap:2px;padding:3px;border:1px solid var(--ui-border);border-radius:8px;background:var(--ui-surface)}
 .editor-animation-player .player-speeds button{min-width:37px;min-height:30px;padding:0 8px;border-color:transparent;border-radius:5px;background:transparent;font-size:12px}
@@ -259,3 +259,9 @@
 .editor-animation-preview .preview-actions{display:flex;gap:5px;align-items:center;flex-wrap:wrap;padding:7px}
 .editor-animation-preview .preview-smaller{margin-left:auto}
 @media(max-width:600px){.editor-animation-preview{width:min(240px,calc(100% - 24px))}.editor-animation-preview .preview-canvas{max-height:min(150px,22vh)}}
+
+.editor-animation-player .player-microstroke-control{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0;max-width:100%;color:var(--ui-muted)}
+.editor-animation-player .player-microstroke-control select{max-width:100%;min-height:38px;border:1px solid var(--ui-control-border);border-radius:7px;background:var(--ui-panel);color:var(--ui-text);padding:7px 10px;font:inherit}
+
+.playback-default-preference{display:flex;flex-direction:column;gap:7px;margin:0 0 16px;font-size:11px;color:var(--ui-muted)}
+.playback-default-preference select{width:100%;min-width:0;font:inherit}

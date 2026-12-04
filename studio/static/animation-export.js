@@ -22,55 +22,8 @@
     const svg = $('#view-animation'), box = svg.viewBox.baseVal;
     if (!(box.width > 0 && box.height > 0)) throw new Error('No hay trazos para exportar.');
     const [width, height] = dimensions(box.width, box.height, limit);
-    const canvas = document.createElement('canvas'), completed = document.createElement('canvas');
-    canvas.width = completed.width = width; canvas.height = completed.height = height;
-    const ctx = canvas.getContext('2d'), base = completed.getContext('2d');
-    const scale = Math.min(width / box.width, height / box.height);
-    const x = (width - box.width * scale) / 2, y = (height - box.height * scale) / 2;
-    base.setTransform(scale, 0, 0, scale, x - box.x * scale, y - box.y * scale);
-    const paths = [...svg.querySelectorAll('path')].map(path => {
-      const length = path.getTotalLength();
-      return {element:path, shape:new Path2D(path.getAttribute('d')), length, span:Math.max(length, .001),
-        color:path.getAttribute('stroke') || '#000', width:Number(path.getAttribute('stroke-width')) || 1,
-        cap:path.getAttribute('stroke-linecap') || 'butt', join:path.getAttribute('stroke-linejoin') || 'miter'};
-    });
-    const total = paths.reduce((sum, path) => sum + path.span, 0);
-    if (!total) throw new Error('No hay trazos para exportar.');
-    const hand = $('#drawing-hand');
-    if (includeHand && (!hand.complete || !hand.naturalWidth)) throw new Error('No se pudo cargar la imagen de la mano.');
-    const handHeight = height * 1.1 * Number($('#hand-size').value) / 100;
-    const handWidth = includeHand ? handHeight * hand.naturalWidth / hand.naturalHeight : 0;
-    let index = 0, done = 0;
-    function stroke(context, item, drawn) {
-      context.strokeStyle = item.color; context.lineWidth = item.width;
-      context.lineCap = item.cap; context.lineJoin = item.join;
-      context.setLineDash(drawn < item.span && item.length ? [item.length, item.length] : []);
-      context.lineDashOffset = item.length * (1 - drawn / item.span);
-      context.stroke(item.shape); context.setLineDash([]); context.lineDashOffset = 0;
-    }
-    return {canvas, draw(fraction, colorOpacity = 0) {
-      const distance = Math.min(1, Math.max(0, fraction)) * total;
-      while (index < paths.length && distance >= done + paths[index].span) {
-        const item = paths[index++]; stroke(base, item, item.span); done += item.span;
-      }
-      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, width, height);
-      if (colorImage && colorOpacity > 0) {
-        ctx.save(); ctx.globalAlpha = Math.max(0, Math.min(1, colorOpacity));
-        ctx.drawImage(colorImage, x, y, box.width * scale, box.height * scale); ctx.restore();
-      }
-      ctx.drawImage(completed, 0, 0);
-      const item = paths[index], drawn = item ? Math.max(0, distance - done) : 0;
-      if (item && drawn > 0) {
-        ctx.save(); ctx.setTransform(scale, 0, 0, scale, x - box.x * scale, y - box.y * scale);
-        stroke(ctx, item, drawn); ctx.restore();
-        if (includeHand) {
-          const point = item.element.getPointAtLength(item.length * drawn / item.span);
-          ctx.drawImage(hand, x + (point.x - box.x) * scale - handWidth * .0906,
-            y + (point.y - box.y) * scale - handHeight * .0466, handWidth, handHeight);
-        }
-      }
-    }};
+    return AnimationRenderer.createCanvas({svg,width,height,includeHand,hand:$('#drawing-hand'),size:Number($('#hand-size').value),colorImage,
+      ...getPlaybackSettings(),passesById:StudioEditor.playbackPasses()});
   }
 
   const nextFrame = () => new Promise(resolve => requestAnimationFrame(resolve));
@@ -107,7 +60,7 @@
       const cleanup = () => signal.removeEventListener('abort', cancel);
       const cancel = () => {cleanup(); image.src = ''; reject(new DOMException('Cancelado', 'AbortError'));};
       image.onload = () => {cleanup(); resolve();};
-      image.onerror = () => {cleanup(); reject(new Error('No se pudo cargar la capa de color para el GIF.'));};
+      image.onerror = () => {cleanup(); reject(new Error('No se pudo cargar la capa de color para la animación.'));};
       signal.addEventListener('abort', cancel, {once:true});
       image.src = url;
     });
@@ -147,7 +100,7 @@
     return response.blob();
   }
 
-  async function exportMp4(render, seconds, signal) {
+  async function exportMp4(render, seconds, signal, hasColor = false) {
     if (mp4Option.disabled) throw new Error('Este navegador no permite exportar MP4.');
     const stream = render.canvas.captureStream(30), chunks = [];
     let recorder;
@@ -164,7 +117,7 @@
       while (true) {
         check(signal);
         const fraction = Math.min(1, (performance.now() - started) / (seconds * 1000));
-        render.draw(fraction); update(Math.round(fraction * 100), `Grabando MP4: ${Math.round(fraction * 100)} %`);
+        render.draw(hasColor ? Math.min(1,fraction*seconds/(seconds-.5)) : fraction,hasColor ? Math.max(0,(fraction*seconds-(seconds-.5))/.5) : 0); update(Math.round(fraction * 100), `Grabando MP4: ${Math.round(fraction * 100)} %`);
         if (fraction >= 1) break;
         await nextFrame();
       }
@@ -195,13 +148,13 @@
     let colorSnapshot = null;
     try {
       const snapshot = {sequence:state.sequence, revision:state.revision, strokesRevision:outerRevision};
-      if (type === 'gif') colorSnapshot = snapshotAnimationColor();
+      colorSnapshot = snapshotAnimationColor();
       const colorImage = colorSnapshot ? await loadColorImage(colorSnapshot.url, signal) : null;
-      if (type === 'gif') checkGifSnapshot(snapshot);
+      checkGifSnapshot(snapshot);
       const render = renderer(Number($('#animation-resolution').value), $('#animation-export-hand').checked, colorImage);
       const seconds = Number($('#animation-duration').value);
-      const blob = type === 'gif' ? await exportGif(render, seconds, signal, Boolean(colorImage)) : await exportMp4(render, seconds, signal);
-      check(signal); if (type === 'gif') checkGifSnapshot(snapshot);
+      const blob = type === 'gif' ? await exportGif(render, seconds, signal, Boolean(colorImage)) : await exportMp4(render, seconds, signal, Boolean(colorImage));
+      check(signal); checkGifSnapshot(snapshot);
       const url = URL.createObjectURL(blob);
       download(url, `${state.packageName}-animacion.${type}`);
       setTimeout(() => URL.revokeObjectURL(url), 60000);

@@ -10,7 +10,7 @@
       <div class="player-viewport"><div class="player-stage"><img class="player-color" alt="" aria-hidden="true"><svg role="img" aria-label="Dibujo animado"></svg><img class="player-hand drawing-hand" src="/static/drawing-hand.png" alt="" aria-hidden="true" hidden></div></div>
       <footer class="player-console">
         <div class="player-transport"><button type="button" class="player-play" data-playing="true">Pausar</button><button type="button" class="player-restart" aria-label="Reiniciar reproducción" title="Reiniciar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button><input class="player-seek" aria-label="Avance de la reproducción" type="range" min="0" max="1000" value="0"><output class="player-clock" aria-label="Tiempo transcurrido y total">0 / 21 s</output></div>
-        <div class="player-settings"><div class="player-speed-control"><span id="player-speed-label">Velocidad</span><div class="player-speeds" role="group" aria-labelledby="player-speed-label">${[1,2,3,5].map(value=>`<button type="button" data-player-speed="${value}" aria-pressed="${value===1}">${value}×</button>`).join('')}</div></div><label class="player-duration-control"><span>Trazado a 1×</span><span class="player-number"><input class="player-duration" aria-label="Duración del trazado a 1×, en segundos" type="number" min="1" max="3600" step="1" value="20"><span>s</span></span></label><label class="player-color-control"><span>Fundido del color</span><span class="player-number"><input class="player-color-duration" aria-label="Duración del fundido de color, en segundos" type="number" min="0" max="60" step="0.1" value="0.5"><span>s</span></span></label><div class="player-hand-controls"><label class="player-hand-toggle"><input class="player-show-hand" type="checkbox"><span>Mostrar mano</span></label><label class="player-hand-scale">Tamaño <input class="player-hand-size" type="range" min="60" max="140" step="5" value="100" aria-label="Tamaño de la mano"><output class="player-hand-value">100%</output></label></div><div class="player-duration-summary"><output class="player-total" aria-live="polite"></output><span>El color tiene su propio tiempo</span></div></div>
+        <div class="player-settings"><label class="player-microstroke-control"><span>Animación de microtrazos</span><select id="animation-microstrokes"><option value="draw">Dibujar con la mano</option><option value="reveal">Revelar sin desplazamiento de la mano</option></select></label><div class="player-speed-control"><span id="player-speed-label">Velocidad</span><div class="player-speeds" role="group" aria-labelledby="player-speed-label">${[1,2,3,5].map(value=>`<button type="button" data-player-speed="${value}" aria-pressed="${value===1}">${value}×</button>`).join('')}</div></div><label class="player-duration-control"><span>Trazado a 1×</span><span class="player-number"><input class="player-duration" aria-label="Duración del trazado a 1×, en segundos" type="number" min="1" max="3600" step="1" value="20"><span>s</span></span></label><label class="player-color-control"><span>Fundido del color</span><span class="player-number"><input class="player-color-duration" aria-label="Duración del fundido de color, en segundos" type="number" min="0" max="60" step="0.1" value="0.5"><span>s</span></span></label><div class="player-hand-controls"><label class="player-hand-toggle"><input class="player-show-hand" type="checkbox"><span>Mostrar mano</span></label><label class="player-hand-scale">Tamaño <input class="player-hand-size" type="range" min="60" max="140" step="5" value="100" aria-label="Tamaño de la mano"><output class="player-hand-value">100%</output></label></div><div class="player-duration-summary"><output class="player-total" aria-live="polite"></output><span>El color tiene su propio tiempo</span></div></div>
       </footer>`;
     document.body.append(dialog);
     // Playback controls are temporary; do not mark the editor document as changed.
@@ -19,6 +19,9 @@
     const speeds=[1,2,3,5].map(value=>$(`[data-player-speed="${value}"]`)),seconds=$('.player-duration'),totalLabel=$('.player-total'),hand=$('.player-hand'),stage=$('.player-stage');
     const clock=$('.player-clock'),colorSeconds=$('.player-color-duration');
     const showHand=$('.player-show-hand'),handSize=$('.player-hand-size'),handValue=$('.player-hand-value');
+    const microstrokes=$('#animation-microstrokes');
+    function refreshSettings(){microstrokes.value=options.playback?.().microstrokes||'draw';renderer.configure(options.playback?.());if(ready)paint(timeline.state());}
+    microstrokes.addEventListener('change',()=>{options.setPlaybackSettings?.({microstrokes:microstrokes.value});refreshSettings();});
     let handEdited=false;
     let playbackRate=1;
     let ticket=0,snapshot=null,ready=false,baseDuration=20000,fadeDuration=500,durationEdited=false;
@@ -49,7 +52,7 @@
       play.disabled=restart.disabled=seek.disabled=seconds.disabled=colorSeconds.disabled=true;for(const button of speeds)button.disabled=true;
       status.textContent='Preparando reproducción…';dialog.showModal();
       try{
-        renderer.load(options.source());
+        renderer.load(options.source(),options.playback?.());microstrokes.value=options.playback?.().microstrokes||'draw';
         if(!durationEdited)baseDuration=Math.max(1,Math.min(3600,Math.round((Number(options.duration())||20000)/1000)))*1000;
         if(!handEdited){const settings=options.hand?.();showHand.checked=Boolean(settings?.enabled);handSize.value=String(settings?.size||100);}
         handSize.disabled=!showHand.checked;handValue.textContent=`${handSize.value}%`;
@@ -84,7 +87,7 @@
     $('.player-close').addEventListener('click',close);
     dialog.addEventListener('cancel',event=>{event.preventDefault();close();});
     dialog.addEventListener('close',()=>{if(!dialog.open)cleanup();});
-    return {show,close,isOpen:()=>dialog.open};
+    return {show,close,refreshSettings,isOpen:()=>dialog.open};
   }
   root.AnimationPlayer={attach};
 })(globalThis);

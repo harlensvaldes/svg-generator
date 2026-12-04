@@ -9,17 +9,17 @@ function animation(color = true) {
   let callback,frameId=0;
   const classes = new Set();
   const artboard = {classList:{add:v=>classes.add(v), remove:v=>classes.delete(v), contains:v=>classes.has(v)}};
-  const hand = {classList:{add(){}, remove(){}}, style:{}};
+  const hand = {classList:{add(){}, remove(){},toggle(){}}, style:{}};
   const button = {textContent:''};
-  const path = {style:{}, getTotalLength:()=>100, getPointAtLength:()=>({x:0,y:0})};
-  const svg = {querySelectorAll:()=>[path], viewBox:{baseVal:{width:100,height:100}}};
+  const path = {setAttribute(){},hasAttribute:k=>k==='d',getAttribute:k=>k==='d'?'M 0 0 L 100 0':null,style:{}, getTotalLength:()=>100, getPointAtLength:()=>({x:0,y:0})};
+  const svg = {setAttribute(){},append(){},replaceChildren(){},querySelectorAll:()=>[path], viewBox:{baseVal:{width:100,height:100}}};
   const colorElement = {removeAttribute(){}};
   const els = {'#artboard':artboard,'#drawing-hand':hand,'#play-animation':button,'#view-animation':svg,'#show-hand':{checked:false},'#animation-color':colorElement};
   const context = vm.createContext({$:(s)=>els[s], state:{urls:{color:color?'blob:color':null}},
-    animationFrame:0,animationPaths:[],animationStarted:0,animationDuration:1000,animationColorSnapshot:null,
+    getPlaybackSettings:()=>({microstrokes:'draw'}),StudioEditor:{playbackPasses:()=>({})},XMLSerializer:class{serializeToString(){return '<svg/>';}},DOMParser:class{parseFromString(){return {documentElement:{getAttribute:()=> '0 0 100 100'},querySelectorAll:()=>[path]};}},document:{createElementNS:()=>path},animationFrame:0,animationPaths:[],animationStarted:0,animationDuration:1000,animationColorSnapshot:null,
     animationColorIsReady:()=>true,animationColorUnavailableMessage:()=> 'Espera la actualización del margen.',syncAnimationColor(){context.animationColorSnapshot={url:context.state.urls.color,release(){}};},
     cancelAnimationFrame(id){if(id===frameId)callback=null;},requestAnimationFrame(f){callback=f;return ++frameId;},performance:{now:()=>0},toast(){}});
-  vm.runInContext(code,context);
+  vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'../studio/static/animation-renderer.js'),'utf8')+'\n'+code,context);
   return {context, classes, frame:t=>{const next=callback;callback=null;if(next)next(t);}, button};
 }
 

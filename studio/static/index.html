@@ -7,8 +7,8 @@
   <link rel="icon" type="image/svg+xml" href="/static/brand/logo-symbol.svg">
   <link rel="stylesheet" href="/static/theme.css?v=1">
   <link rel="stylesheet" href="/static/style.css?v=20261130-identity"><link rel="stylesheet" href="/static/extras.css?v=20261130-identity">
-  <link rel="stylesheet" href="/static/studio-editor.css?v=20261203-modal-player">
-  <link rel="stylesheet" href="/static/stroke-inspector.css?v=rc3">
+  <link rel="stylesheet" href="/static/studio-editor.css?v=micro-reveal1">
+  <link rel="stylesheet" href="/static/stroke-inspector.css?v=tools-card1">
   <link rel="stylesheet" href="/static/flat-color-workspace.css?v=1">
 </head>
 <body>
@@ -94,6 +94,7 @@
   <button type="button" id="right-panel-toggle" class="panel-toggle" aria-expanded="true" aria-controls="right-panel-content" aria-label="Contraer panel derecho (])" title="Contraer panel derecho (])"><svg><use href="#i-chevron"/></svg></button>
   <div id="right-panel-content" class="settings-panel-content">
   <div class="panel-heading settings-title"><div><span class="eyebrow">HAZLO TUYO</span><h2>Configuración</h2><p>Ajusta tu resultado antes de exportar.</p></div><svg class="muted-icon"><use href="#i-sliders"/></svg></div>
+  <label class="playback-default-preference" for="animation-microstrokes-default">Animación en proyectos nuevos<select id="animation-microstrokes-default"><option value="reveal">Revelar microtrazos sin desplazar la mano</option><option value="draw">Dibujar microtrazos con la mano</option></select></label>
   <div class="settings-tabs" role="tablist" aria-label="Secciones de configuración">
    <button type="button" class="settings-tab" role="tab" id="settings-tab-strokes" aria-controls="settings-strokes" aria-selected="true" tabindex="0">Trazos</button>
    <button type="button" class="settings-tab" role="tab" id="settings-tab-color" aria-controls="settings-color" aria-selected="false" tabindex="-1">Color</button>
@@ -154,22 +155,28 @@
 <script src="/herramientas/trazos-deterministas/src/inversions.js?v=rc3" defer></script>
 <script src="/herramientas/trazos-deterministas/src/integrity.js?v=rc3" defer></script>
 <script src="/herramientas/trazos-deterministas/src/inspector.js?v=rc3" defer></script>
-<script src="/herramientas/trazos-deterministas/src/render.js?v=rc3" defer></script>
+<script src="/herramientas/trazos-deterministas/src/render.js?v=gd1" defer></script>
 <script src="/herramientas/trazos-deterministas/src/capture.js?v=rc3" defer></script>
-<script src="/herramientas/trazos-deterministas/src/index.js?v=rc3" defer></script>
-<script src="/static/stroke-inspector.js?v=rc3" defer></script>
-<script src="/static/structured-organization.js?v=rc2" defer></script>
+<script src="/herramientas/trazos-deterministas/src/diagnostics.js?v=gd1" defer></script>
+<script src="/herramientas/trazos-deterministas/src/diagnostic-panel.js?v=gd1" defer></script>
+<script src="/herramientas/trazos-deterministas/src/deletion.js?v=sm1" defer></script>
+<script src="/herramientas/trazos-deterministas/src/merge.js?v=pm2" defer></script>
+<script src="/herramientas/trazos-deterministas/src/index.js?v=sm1" defer></script>
+<script src="/herramientas/trazos-deterministas/src/deletion-panel.js?v=pm2" defer></script>
+<script src="/herramientas/trazos-deterministas/src/merge-panel.js?v=pm2" defer></script>
+<script src="/static/stroke-inspector.js?v=tools-card1" defer></script>
+<script src="/static/structured-organization.js?v=micro-reveal1" defer></script>
 <script src="/static/stroke-selection.js?v=1" defer></script>
 <script src="/static/stroke-lasso.js?v=1" defer></script>
 <script src="/static/stroke-workspace.js?v=rc4" defer></script>
 <script src="/static/mask-raster.js?v=2" defer></script>
-<script src="/static/app.js?v=rc3" defer></script>
-<script src="/static/animation-preview.js?v=1" defer></script>
+<script src="/static/app.js?v=micro-reveal1" defer></script>
 <script src="/static/animation-timeline.js?v=1" defer></script>
-<script src="/static/animation-renderer.js?v=1" defer></script>
-<script src="/static/animation-player.js?v=2" defer></script>
+<script src="/static/animation-renderer.js?v=micro-reveal1" defer></script>
+<script src="/static/animation-preview.js?v=micro-reveal1" defer></script>
+<script src="/static/animation-player.js?v=micro-reveal1" defer></script>
 <script src="/static/flat-color-state.js?v=20261201-auto-apply" defer></script>
 <script src="/static/flat-color-workspace.js?v=20261201-auto-apply" defer></script>
-<script src="/static/studio-editor.js?v=20261203-modal-player" defer></script>
-<script src="/static/animation-export.js?v=6" defer></script>
+<script src="/static/studio-editor.js?v=micro-reveal1" defer></script>
+<script src="/static/animation-export.js?v=micro-reveal1" defer></script>
 </body></html>

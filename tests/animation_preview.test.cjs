@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
-const source=fs.readFileSync(require('node:path').join(__dirname,'../studio/static/animation-preview.js'),'utf8');
+const source=['animation-renderer','animation-preview'].map(name=>fs.readFileSync(require('node:path').join(__dirname,`../studio/static/${name}.js`),'utf8')).join('\n');
 test('la vista previa pausa, reinicia y actualiza la geometria sin cambiar el dibujo',()=>{
   const nodes={};let now=0,nextId=0;const frames=new Map();
   function node(){return {hidden:false,style:{},handlers:{},children:[],classList:{add(){},remove(){}},setAttribute(){},addEventListener(name,fn){this.handlers[name]=fn},append(child){this.children.push(child)},replaceChildren(){this.children=[]},getBoundingClientRect(){return {left:0,top:0}},offsetWidth:200,offsetHeight:150,getTotalLength(){return 10}};}

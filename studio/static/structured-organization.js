@@ -14,6 +14,7 @@
   const nullableRef={anyOf:[ref,{type:'null'}]};
   const bool={type:'boolean'},pass={enum:['main','detail','micro']},policy={enum:['manual','objects','passes']};
   const op=(properties,required=Object.keys(properties))=>({type:'object',properties,required,additionalProperties:false});
+  const PLAYBACK=op({microstrokes:{enum:['draw','reveal']}});
   const OPERATIONS={
     permute:op({ids}),
     createZone:op({as:string,name,ids}),renameZone:op({zone:ref,name}),
@@ -54,31 +55,54 @@
       }
     }
   }
+  function diagnosticSchema(){
+    const D=typeof module==='object'&&module.exports?require('../herramientas/trazos-deterministas/src/diagnostics.js'):globalThis.TrazosDeterministas.diagnostics;
+    const caps={maxSamples:1024,inkCells:65536,maxPairs:1000000,maxStrokes:50000,maxSegments:4096,maxWalkerPoints:32768,maxCandidateChecks:10000000};return op(Object.fromEntries(Object.keys(D.DEFAULTS).map(key=>[key,{type:key.startsWith('max')||key==='inkCells'?'integer':'number',minimum:key.startsWith('max')||key==='inkCells'?1:Number.MIN_VALUE,...(caps[key]?{maximum:caps[key]}:{})}])),[]);
+  }
+  function deletionSchema(){
+    const D=typeof module==='object'&&module.exports?require('../herramientas/trazos-deterministas/src/deletion.js'):globalThis.TrazosDeterministas.deletion;
+    return D.CONFIG_SCHEMA;
+  }
+  function deletionRequest(apply=false){return op({...(apply?{requestId:string}:{}),expected:EXPECTED,ids:{...ids,minItems:1},config:deletionSchema()},[...(apply?['requestId']:[]),'expected','ids']);}
+  function mergeSchema(){
+    const M=typeof module==='object'&&module.exports?require('../herramientas/trazos-deterministas/src/merge.js'):globalThis.TrazosDeterministas.merge;
+    return M.CONFIG_SCHEMA;
+  }
+  function mergeRequest(apply=false){return op({...(apply?{requestId:string}:{}),expected:EXPECTED,ids:{...ids,minItems:2,maxItems:2},reverseIds:{...ids,maxItems:2},config:mergeSchema()},[...(apply?['requestId']:[]),'expected','ids']);}
   function capabilities(){
     return JSON.parse(JSON.stringify({name:'studio-organization',version:VERSION,contract:CONTRACT,transport:'local-javascript',
       entryPoint:'StudioEditor.organization',ready:'await StudioEditor.organization.ready',
-      methods:{getCapabilities:{effect:'read',input:op({}),result:'capabilities'},getDocument:{effect:'read',input:op({}),result:'document, expected, order, history, selection'},
-        inspect:{effect:'read',input:op({}),result:'inventory'},query:{effect:'read',input:QUERY,result:'ids in effective sequence order'},
+      methods:{getPlaybackSettings:{effect:'read',input:op({}),result:'settings'},setPlaybackSettings:{effect:'configuration',input:PLAYBACK,result:'settings; no document/history mutation'},getCapabilities:{effect:'read',input:op({}),result:'capabilities'},getDocument:{effect:'read',input:op({}),result:'document, expected, order, history, selection'},
+        diagnose:{effect:'read',input:diagnosticSchema(),options:{signal:'AbortSignal optional',maxMs:'positive execution time bound',onProgress:'callback optional'},result:'Promise of report; complete or partial'},diagnosticResults:{effect:'read',input:op({category:{enum:['A','B','C','D','E','F','G','H']},ids},[]),result:'current diagnostic findings/configuration'},diagnosticEvidence:{effect:'read',input:string,result:'current finding evidence'},compareGeometry:{effect:'read',input:op({a:string,b:string,config:diagnosticSchema()},['a','b']),result:'directional centerline/ink measurements'},inspect:{effect:'read',input:op({}),result:'inventory'},query:{effect:'read',input:QUERY,result:'ids in effective sequence order'},
         select:{effect:'selection',input:op({expected:EXPECTED,ids}),result:'selection; document and history unchanged'},
         simulateOrganization:{effect:'read',input:REQUEST,result:'validated proposal'},applyOrganization:{effect:'document',input:REQUEST,result:'transaction receipt'},
+        simulateDeleteStrokes:{effect:'read',input:deletionRequest(),options:{signal:'AbortSignal optional',onProgress:'callback optional'},result:'Promise of simulated, expected, hypothetical, impact and integrity; no document/history mutation'},
+        inspectDeletionImpact:{effect:'read',input:deletionRequest(),result:'same hypothetical impact as simulateDeleteStrokes'},
+        deleteStrokes:{effect:'document',input:deletionRequest(true),options:{signal:'AbortSignal optional; honored before commit'},result:'Promise of atomic one-history-entry deletion receipt; explicit exact IDs only'},
+        findMergeCandidates:{effect:'read',input:mergeSchema(),result:'current candidate report with exact/proximity, explicit orientation alternatives and compatibility warnings'},
+        simulateMergeStrokes:{effect:'read',input:mergeRequest(),options:{signal:'AbortSignal optional',onProgress:'callback optional'},result:'Promise of simulated, expected, hypothetical, impact, mapping, orientations and integrity; no document/history mutation'},
+        mergeStrokes:{effect:'document',input:mergeRequest(true),options:{signal:'AbortSignal optional; honored before commit'},result:'Promise of atomic one-history-entry exact or proximity merge receipt; explicit IDs, reversals and authorized config only'},
+        undo:{effect:'document',input:op({expected:EXPECTED}),result:'real history undo; no new entry'},redo:{effect:'document',input:op({expected:EXPECTED}),result:'real history redo; no new entry'},
         getRequestStatus:{effect:'read',input:string,result:'cached receipt or unknown'},
         reconcile:{effect:'read',input:op({requestId:string,contentHash:string,afterFingerprint:string}),result:'matches_receipt or indeterminate; does not replay'}},
       operations:OPERATIONS,requestSchema:REQUEST,querySchema:QUERY,
-      operationEffect:'document; execution only through applyOrganization, never through simulation',
+      operationEffect:'document; explicit application through applyOrganization/deleteStrokes/mergeStrokes or guarded undo/redo; simulations are read-only',
       resultFields:{status:'enum statuses',requestId:'string or null',beforeFingerprint:'SHA-256 or null',afterFingerprint:'SHA-256 or null',
         operations:'submitted/planned operations',operationsApplied:'operations committed; empty on simulation, rejection and no_change',affectedIds:'stroke IDs changed or moved',
         created:'{zones: ID[], groups: ID[]}',deleted:'{zones: ID[], groups: ID[]}',inversions:'explicit trazos-inversiones log or null',
         integrity:'unmodified deterministic comparison or null; documentVerdict separated from project verdict',order:'policy, stale, manualOrder, sequence or null',
         warnings:'string[]',errors:'{code,message}[]',historyEntries:'number of confirmed transaction entries, normally 0 or 1',
         expected:'original documentId/revision/fingerprint',current:'observed state after commit/replay, when available',contentHash:'canonical SHA-256 of request',
+        mapping:'merge only: stable resultId, sourceIds, removedIds, reverseIds and identity policy',orientations:'merge only: exact source IDs with explicit reversal decisions used by the shared core',capsJoinAssessment:'merge only: active junction policy, tangent assessment and caps/joins appearance limitations',
+        mode:'merge only: actual exact or proximity geometry; coincident endpoints remain exact',connector:'merge only: null or exact added segment coordinates, length, angles and intersection evidence',config:'merge only: normalized authorized configuration',addedSegments:'merge only: number of added connector segments',addedLength:'merge only: connector length in pixels',intersectionAssessment:'merge only: available connector topology evidence; unresolved checks never authorize application',
         proposal:'original request on successful simulation; revalidated on apply'},
       statuses:['ok','selected','simulated','rejected','no_change','applied','applied_visualization_failed','indeterminate','unknown','matches_receipt'],
-      preconditions:['Verified EditorDocument lock','Active extracted document','Expected documentId, revision and complete SHA-256 fingerprint must match','Final document integrity must PASS, including non-stale order'],
+      preconditions:['Verified EditorDocument lock','Active extracted document','Expected documentId, revision and complete SHA-256 fingerprint must match','Organization integrity must PASS; deletion/merge require their purpose-specific integrity.ok; simulations never commit'],
       selectionSemantics:'AND across criteria; OR within each list. Inclusive numeric ranges. Exact stroke/zone/group IDs only. Bounds dimensions use centerline geometry in image pixels. No artistic thresholds.',
       references:'Existing entity: exact ID; new entity: {ref: alias}, declared by a unique as in an earlier create operation. Aliases shared across entity types and scoped to one batch. Removed entities invalidate their aliases and literal IDs, including pruneEmpty. IDs used in a transaction remain reserved until it ends.',
       requestRegistry:{scope:'one facade instance / browser page lifetime; shared across active document changes; records canonical JSON requests with a valid requestId, including rejections',capacity:MAX_REQUESTS,eviction:false,persistent:false,
         repeated:'Same request ID and canonical content returns original receipt with current-state annotation. Different content is rejected. After reload old expected.documentId is invalid; inspect and reconcile a saved receipt before constructing a new request.'},
-      limitations:['No MCP, REST or CLI adapter','No project-level flatColor persistence certification','No persistent request registry','Undo history follows existing Studio lifetime and 60-entry limit','No stroke deletion, geometry replacement, appearance edits or Drawing Units','Stale non-manual order requires an explicit setOrderPolicy or final permute; no implicit optimization'],
+      limitations:['No MCP, REST or CLI adapter','No project-level flatColor persistence certification','No persistent request registry','Undo history follows existing Studio lifetime and 60-entry limit','No arbitrary geometry replacement, appearance edits or Drawing Units; merge uses the shared exact/proximity service with explicit straight connectors only','Proximity application requires complete comparison evidence and a clear connector intersection assessment; partial simulation remains inspectable','Stroke deletion is explicit through deleteStrokes; diagnostics never authorize it','Stale non-manual order requires an explicit setOrderPolicy or final permute; no implicit optimization'],
     }));
   }
   const order=d=>({policy:d.orderPolicy,stale:d.orderStale,manualOrder:d.manualOrder,sequence:d.strokes.map(s=>s.id)});
@@ -204,6 +228,7 @@
         check(request?.requestId,string);result.expected=request.expected||null;hash=kit.canonical.sha256(kit.canonical.canonicalize(request));result.contentHash=hash;
         if(!simulate&&records.has(request.requestId)){
           const entry=records.get(request.requestId);if(entry.hash!==hash)error('REQUEST_CONFLICT','Esta identidad de petición ya tiene otro contenido.');
+          if(entry.pending)error('REQUEST_IN_PROGRESS','La petición con ese ID sigue en curso; consulta su estado antes de reintentar.');
           const receipt=copy(entry.receipt),current=expected();return {...receipt,replayed:true,current, currentMatchesReceipt:current.documentId===receipt.expected?.documentId&&current.fingerprint===receipt.afterFingerprint,
             warnings:[...receipt.warnings,'Recibo original; no se ha repetido el commit. Comprueba current antes de continuar.']};
         }
@@ -238,7 +263,112 @@
         return result;
       }
     }
-    return {getCapabilities:capabilities,getDocument,inspect,query,select,
+    function strokeMutation(kind){
+      const merge=kind==='mergeStrokes';
+      if(!merge&&kind!=='deleteStrokes')error('UNKNOWN_OPERATION','Operación documental desconocida.');
+      return {schema:merge?mergeRequest:deletionRequest,label:merge?'Fusionar recorridos':'Eliminar recorridos',integrityCode:merge?'MERGE_INTEGRITY_FAILED':'DELETION_INTEGRITY_FAILED',
+        prepare:(document,request)=>merge?kit.merge.prepare(document,request.ids,request.reverseIds||[],request.config||{}):kit.deletion.prepare(document,request.ids),
+        simulate:(document,request,options)=>merge?kit.merge.simulate(document,request.ids,request.reverseIds||[],request.config||{},options):kit.deletion.simulate(document,request.ids,request.config||{},options),
+        operation:(request,evidence={})=>({type:kind,ids:[...request.ids],...(merge?{reverseIds:[...(request.reverseIds||[])],...copy(evidence)}:{})}),
+        evidence:(prepared,simulated)=>{
+          if(!merge)return {};
+          const geometry=prepared.geometry,impact=simulated.impact;
+          return {mapping:copy(impact?.mapping||prepared.mapping),orientations:copy(impact?.orientations||prepared.orientations),capsJoinAssessment:copy(impact?.capsJoinAssessment||prepared.capsJoinAssessment||null),mode:geometry.mode,connector:copy(geometry.connector),addedSegments:geometry.addedSegments,addedLength:geometry.addedLength,config:copy(prepared.config||impact.config),intersectionAssessment:copy(geometry.connector?.intersectionAssessment||prepared.candidate?.intersectionAssessment||null)};
+        },
+        validate:(prepared,simulated,apply=false)=>{
+          if(!merge||prepared.geometry.mode!=='proximity')return;
+          for(const assessment of [prepared.geometry.connector?.intersectionAssessment,simulated.impact?.geometry?.connector?.intersectionAssessment])if(assessment?.status!=='clear')error('MERGE_TOPOLOGY_UNRESOLVED','La conexión no tiene una comprobación de intersecciones completa y libre de conflictos.');
+          if(apply&&(simulated.impact?.status!=='complete'||simulated.impact?.coverage?.status!=='complete'||simulated.impact?.connectorCoverage?.status!=='complete'))error('MERGE_COMPARISON_INCOMPLETE','La comparación por proximidad es parcial; inspecciona la evidencia y vuelve a simular antes de aplicar.');
+        },
+      };
+    }
+    function findMergeCandidates(configuration={}){const shot=getDocument();if(shot.status!=='ok')return shot;try{check(configuration,mergeSchema());const report=kit.merge.candidates(shot.document,configuration);guard(shot.expected);return {...shot,report:copy(report),candidates:copy(report.candidates)};}catch(e){return failed(shot,e);}}
+    async function simulateStrokeMutation(kind,raw,options={}){
+      const spec=strokeMutation(kind);
+      let result=base();
+      try{
+        kit.canonical.canonicalize(raw);const request=copy(raw);check(request,spec.schema(false));guard(request.expected);
+        const stamp=expected(),before=copy(adapter.read()),prepared=spec.prepare(before,request);
+        if(prepared.integrity?.ok!==true)error(spec.integrityCode,'La preparación no garantiza la conservación del documento restante.');
+        const simulated=await spec.simulate(before,request,options);
+        guard(stamp);
+        if(simulated.integrity?.ok!==true||!kit.canonical.equal(prepared.next,simulated.next))error(spec.integrityCode,'El estado simulado no coincide con la modificación validada.');
+        spec.validate(prepared,simulated);
+        return {...result,status:'simulated',expected:copy(stamp),ids:[...request.ids],affectedIds:[...request.ids],beforeFingerprint:stamp.fingerprint,afterFingerprint:fingerprint(simulated.next),hypothetical:copy(simulated.next),impact:copy(simulated.impact),warnings:copy(simulated.impact?.warnings||[]),integrity:copy(simulated.integrity),...spec.evidence(prepared,simulated),historyEntries:0};
+      }catch(e){return failed(result,e);}
+    }
+    async function mutateStrokes(kind,raw,options={}){
+      const spec=strokeMutation(kind);
+      let result=base(),request=null,hash=null,before=null,next=null,stamp=null,committed=false,reserved=false,commitAttempted=false;
+      try{
+        kit.canonical.canonicalize(raw);request=copy(raw);check(request?.requestId,string);result.requestId=request.requestId;result.expected=request.expected||null;
+        // Share the registry with organization requests, with a distinct operation domain.
+        hash=kit.canonical.sha256(kit.canonical.canonicalize({kind,request}));result.contentHash=hash;
+        if(records.has(request.requestId)){
+          const entry=records.get(request.requestId);if(entry.hash!==hash)error('REQUEST_CONFLICT','Esta identidad de petición ya tiene otro contenido.');
+          if(entry.pending)error('REQUEST_IN_PROGRESS','La modificación con ese ID sigue en curso.');
+          const receipt=copy(entry.receipt),current=expected();return {...receipt,replayed:true,current,currentMatchesReceipt:current.documentId===receipt.expected?.documentId&&current.fingerprint===receipt.afterFingerprint,warnings:[...receipt.warnings,'Recibo original; no se ha repetido la modificación.']};
+        }
+        check(request,spec.schema(true));guard(request.expected);stamp=expected();before=copy(adapter.read());
+        result.beforeFingerprint=stamp.fingerprint;result.afterFingerprint=stamp.fingerprint;result.expected=copy(stamp);
+        if(records.size>=MAX_REQUESTS)error('REGISTRY_FULL','Registro de sesión completo; no se expulsan recibos.');
+        records.set(request.requestId,{hash,pending:true,receipt:{...base(request.requestId),errors:[{code:'REQUEST_IN_PROGRESS',message:'Modificación en curso; no se ha confirmado un commit.'}]}});reserved=true;
+        const prepared=spec.prepare(before,request);
+        if(prepared.integrity?.ok!==true)error(spec.integrityCode,'La preparación no garantiza la conservación del documento restante.');
+        const simulated=await spec.simulate(before,request,options);next=simulated.next;
+        if(options.signal?.aborted)error('CANCELLED','Operación cancelada antes de aplicar cambios.');
+        if(simulated.integrity?.ok!==true||!kit.canonical.equal(next,prepared.next))error(spec.integrityCode,'El estado simulado no coincide con la modificación validada.');
+        spec.validate(prepared,simulated,true);
+        guard(stamp); // Async preview must never race a human edit or a reopened document.
+        const evidence=spec.evidence(prepared,simulated);
+        Object.assign(result,{afterFingerprint:fingerprint(next),affectedIds:[...request.ids],ids:[...request.ids],integrity:copy(simulated.integrity),impact:copy(simulated.impact),warnings:Array.isArray(simulated.impact?.warnings)?copy(simulated.impact.warnings):[],order:order(next),operations:[spec.operation(request,evidence)],...evidence});
+        if(result.afterFingerprint===result.beforeFingerprint){result.status='no_change';records.set(request.requestId,{hash,receipt:copy(result)});return copy(result);}
+        commitAttempted=true;const accepted=adapter.commit(copy(next),spec.label);const current=expected();
+        committed=current.documentId===stamp.documentId&&current.fingerprint===result.afterFingerprint;
+        if(!accepted||!committed)error('COMMIT_NOT_CONFIRMED','El resultado observado no confirma la modificación solicitada.');
+        result.status='applied';result.historyEntries=1;result.operationsApplied=copy(result.operations);
+        try{
+          adapter.afterCommit();const remaining=new Set(next.strokes.map(s=>s.id));adapter.select(adapter.selection().filter(id=>remaining.has(id)));
+        }catch(e){result.status='applied_visualization_failed';result.errors.push({code:'POST_COMMIT_FAILED',message:e.message||String(e)});result.warnings.push('La modificación ya está aplicada; no se afirma rollback. Usa historial o reconcilia el recibo.');}
+        result.current=expected();if(result.current.documentId!==stamp.documentId||result.current.fingerprint!==result.afterFingerprint){result.status='indeterminate';result.errors.push({code:'POST_COMMIT_STATE_CHANGED',message:'El estado cambió después del commit; reconciliar antes de repetir.'});}
+        records.set(request.requestId,{hash,receipt:copy(result)});return copy(result);
+      }catch(e){
+        if(before&&next&&commitAttempted){
+          try{const current=expected(),actual=copy(adapter.read());
+            if(current.documentId===stamp.documentId&&current.fingerprint===fingerprint(next)&&current.fingerprint!==fingerprint(before))result={...result,status:'applied_visualization_failed',afterFingerprint:current.fingerprint,current,operationsApplied:copy(result.operations),historyEntries:1,errors:[{code:e.code||'COMMIT_ACK_FAILED',message:e.message||String(e)}],warnings:[...result.warnings,'El documento final está aplicado. No se afirma rollback.']};
+            else if(committed||!kit.canonical.equal(current,stamp)||!kit.canonical.equal(actual,before))result={...result,status:'indeterminate',current,errors:[{code:'COMMIT_INDETERMINATE',message:e.message||String(e)}]};
+            else result=failed({...result,afterFingerprint:result.beforeFingerprint},e);
+          }catch(observationError){result={...result,status:'indeterminate',errors:[{code:'OBSERVATION_FAILED',message:observationError.message}]};}
+        }else result=failed(result,e);
+        if(reserved||(hash&&request?.requestId&&!records.has(request.requestId)&&records.size<MAX_REQUESTS))records.set(request.requestId,{hash,receipt:copy(result)});
+        return copy(result);
+      }
+    }
+    const simulateDeleteStrokes=(request,options)=>simulateStrokeMutation('deleteStrokes',request,options);
+    const deleteStrokes=(request,options)=>mutateStrokes('deleteStrokes',request,options);
+    const simulateMergeStrokes=(request,options)=>simulateStrokeMutation('mergeStrokes',request,options);
+    const mergeStrokes=(request,options)=>mutateStrokes('mergeStrokes',request,options);
+    function historyTransition(kind,request){
+      let result=base(),before=null,stamp=null;
+      try{check(request,op({expected:EXPECTED}));guard(request.expected);stamp=expected();before=copy(adapter.read());
+        if(typeof adapter[kind]!=='function')error('UNSUPPORTED_HISTORY','El adaptador no expone el historial real.');
+        const accepted=adapter[kind]();let current=expected();
+        result={...result,expected:copy(stamp),beforeFingerprint:stamp.fingerprint,afterFingerprint:current.fingerprint,current,operations:[{type:kind}],historyEntries:0};
+        if(!accepted){if(!kit.canonical.equal(before,adapter.read())||current.documentId!==stamp.documentId)error('HISTORY_INDETERMINATE','La transición no confirmó su resultado.');return {...result,status:'no_change'};}
+        result.status='applied';result.operationsApplied=[{type:kind}];
+        try{adapter.afterCommit();const remaining=new Set(adapter.read().strokes.map(s=>s.id));adapter.select(adapter.selection().filter(id=>remaining.has(id)));}catch(e){result.status='applied_visualization_failed';result.errors.push({code:'POST_HISTORY_FAILED',message:e.message||String(e)});result.warnings.push('El historial ya cambió; no se afirma rollback.');}
+        const observed=expected();if(observed.documentId!==stamp.documentId||observed.fingerprint!==current.fingerprint){result.status='indeterminate';result.errors.push({code:'POST_HISTORY_STATE_CHANGED',message:'El estado cambió tras restaurar historial.'});}result.current=observed;return copy(result);
+      }catch(e){if(before){try{if(!kit.canonical.equal(before,adapter.read()))return {...result,status:'indeterminate',current:expected(),errors:[{code:'HISTORY_INDETERMINATE',message:e.message||String(e)}]};}catch{}}return failed(result,e);}
+    }
+    let diagnosticReport=null;
+    function currentDiagnostic(){const now=getDocument();if(now.status!=='ok'||!diagnosticReport||!kit.canonical.equal(now.expected,diagnosticReport.expected))error('STALE_DIAGNOSTIC','Ejecuta un diagnóstico para el documento vigente.');return diagnosticReport;}
+    async function diagnose(configuration={},options={}){const shot=inspect();if(shot.status!=='ok')return shot;try{check(configuration,diagnosticSchema());const report=await kit.diagnostics.runAsync(shot.inventory,configuration,options);const now=getDocument();if(now.status!=='ok'||!kit.canonical.equal(now.expected,shot.expected))error('STALE_DIAGNOSTIC','El documento cambió durante el análisis.');diagnosticReport={report,expected:shot.expected};return {status:'ok',expected:copy(shot.expected),report:copy(report)};}catch(e){return failed(base(),e);}}
+    function diagnosticResults(criteria={}){try{check(criteria,capabilities().methods.diagnosticResults.input);const d=currentDiagnostic();return {status:'ok',expected:copy(d.expected),report:{...copy(d.report),findings:kit.diagnostics.query(d.report,criteria).map(copy)}};}catch(e){return failed(base(),e);}}
+    function diagnosticEvidence(id){try{check(id,string);const d=currentDiagnostic();return {status:'ok',expected:copy(d.expected),evidence:kit.diagnostics.evidence(d.report,id)};}catch(e){return failed(base(),e);}}
+    function compareGeometry(request){const shot=inspect();if(shot.status!=='ok')return shot;try{check(request,op({a:string,b:string,config:{type:'object'}},['a','b']));return {status:'ok',expected:shot.expected,config:kit.diagnostics.config(request.config),comparison:kit.diagnostics.compare(shot.inventory,request.a,request.b,request.config)};}catch(e){return failed(base(),e);}}
+    function getPlaybackSettings(request={}){try{check(request,op({}));const settings=adapter.getPlaybackSettings?.()||{microstrokes:'draw'};check(settings,PLAYBACK);return {status:'ok',settings:copy(settings)};}catch(e){return failed(base(),e);}}
+    function setPlaybackSettings(request){try{check(request,PLAYBACK);if(typeof adapter.setPlaybackSettings!=='function')error('PLAYBACK_UNAVAILABLE','El adaptador no expone la configuración de reproducción.');const settings=adapter.setPlaybackSettings(copy(request));check(settings,PLAYBACK);return {status:'ok',settings:copy(settings)};}catch(e){return failed(base(),e);}}
+    return {getPlaybackSettings,setPlaybackSettings,getCapabilities:capabilities,getDocument,inspect,query,select,diagnose,diagnosticResults,diagnosticEvidence,compareGeometry,simulateDeleteStrokes,inspectDeletionImpact:simulateDeleteStrokes,deleteStrokes,findMergeCandidates,simulateMergeStrokes,mergeStrokes,undo:request=>historyTransition('undo',request),redo:request=>historyTransition('redo',request),
       simulateOrganization:request=>transaction(request,true),applyOrganization:request=>transaction(request,false),
       getRequestStatus(requestId){try{check(requestId,string);return records.has(requestId)?copy(records.get(requestId).receipt):{...base(requestId),status:'unknown',warnings:['No hay registro en esta sesión; inspecciona el estado y reconcilia un recibo antes de repetir.']};}catch(e){return failed(base(),e);}},
       reconcile(receipt){const result=base(receipt?.requestId);try{check(receipt,op({requestId:string,contentHash:string,afterFingerprint:string}));const current=expected();return {...result,status:adapter.available()&&current.fingerprint===receipt.afterFingerprint?'matches_receipt':'indeterminate',current,receipt:copy(receipt),warnings:['Coincidencia de contenido observado; no acredita el historial ni recupera el registro perdido. No ejecuta operaciones.']};}catch(e){return failed(result,e);}},
@@ -255,7 +385,7 @@
       const kit=globalThis.TrazosDeterministas.create(E,{origin:'studio',path:lock.path,sha256Lf,pinned:lock.sha256Lf,matches:true});
       api=create(E,kit,adapter,crypto.randomUUID());return {status:'ready',contract:CONTRACT,version:VERSION};
     }).catch(e=>{problem={code:e.code||'INITIALIZATION_FAILED',message:e.message};return {status:'rejected',errors:[problem]};});
-    for(const method of ['getDocument','inspect','query','select','simulateOrganization','applyOrganization','getRequestStatus','reconcile'])facade[method]=(...args)=>api?api[method](...args):
+    for(const method of ['getPlaybackSettings','setPlaybackSettings','getDocument','inspect','query','select','diagnose','diagnosticResults','diagnosticEvidence','compareGeometry','simulateDeleteStrokes','inspectDeletionImpact','deleteStrokes','findMergeCandidates','simulateMergeStrokes','mergeStrokes','undo','redo','simulateOrganization','applyOrganization','getRequestStatus','reconcile'])facade[method]=(...args)=>api?api[method](...args):
       {status:'rejected',requestId:args[0]?.requestId||null,beforeFingerprint:null,afterFingerprint:null,operations:[],affectedIds:[],created:{zones:[],groups:[]},deleted:{zones:[],groups:[]},inversions:null,integrity:null,order:null,warnings:[],errors:[problem||{code:'NOT_READY',message:'Espera organization.ready.'}],historyEntries:0};
     return Object.freeze(facade);
   }

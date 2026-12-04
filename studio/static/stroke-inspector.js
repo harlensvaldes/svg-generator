@@ -1,5 +1,5 @@
-/* Read-only adapter. Geometry, inventory, filtering and labels belong to the
-   shared deterministic toolkit; this file connects them to the existing UI. */
+/* Inspector adapter. Geometry, inventory, filtering and labels belong to the
+   shared toolkit. Explicit deletion uses only the guarded document facade. */
 (function(root,factory){
   const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.StrokeInspector=api;
 })(globalThis,()=>{
@@ -18,6 +18,40 @@
         }
         throw new Error('No se obtuvo una captura coherente tras dos intentos. Vuelve a intentar.');
       }catch(error){cached=null;throw error;}
+    }};
+  }
+  // Presentation only: one host for the existing diagnostic/edit workflows.
+  function createToolsCard(zone,toolbar){
+    const card=document.createElement('aside');card.id='editor-stroke-tools';card.className='editor-stroke-tools-card';card.hidden=true;
+    card.setAttribute('aria-label','Diagnóstico y edición de trazos');
+    card.innerHTML=`<header class="stroke-tools-header"><button type="button" class="stroke-tools-handle" aria-label="Mover tarjeta de diagnóstico y edición" title="Arrastra para mover; usa las flechas con el teclado"><span aria-hidden="true">⠿</span><strong>Diagnóstico y edición</strong></button><button type="button" class="stroke-tools-close" aria-label="Cerrar tarjeta de trazos" title="Cerrar">×</button></header>
+      <nav class="stroke-tools-tabs" role="tablist" aria-label="Herramientas de trazos"></nav><div class="stroke-tools-body"></div>`;
+    const launcher=document.createElement('button');launcher.type='button';launcher.id='editor-stroke-tools-toggle';launcher.textContent='Diagnóstico y edición';launcher.hidden=true;
+    launcher.setAttribute('aria-controls',card.id);launcher.setAttribute('aria-expanded','false');toolbar.append(launcher);zone.append(card);
+    const handle=card.querySelector('.stroke-tools-handle'),tabs=card.querySelector('.stroke-tools-tabs'),body=card.querySelector('.stroke-tools-body'),sections=new Map();
+    let activeTab='merge',opened=false,available=false,position=null,drag=null;
+    function place(x,y){
+      position={x:Math.max(0,Math.min(x,zone.clientWidth-card.offsetWidth)),y:Math.max(0,Math.min(y,zone.clientHeight-card.offsetHeight))};
+      Object.assign(card.style,{left:position.x+'px',top:position.y+'px',right:'auto'});
+    }
+    function location(){const a=card.getBoundingClientRect(),b=zone.getBoundingClientRect();return {x:a.left-b.left-zone.clientLeft,y:a.top-b.top-zone.clientTop};}
+    function choose(name,focus=false){activeTab=name;for(const [id,item]of sections){const selected=id===name;item.tab.setAttribute('aria-selected',String(selected));item.tab.tabIndex=selected?0:-1;item.content.hidden=!selected;if(selected&&focus)item.tab.focus();}}
+    function sync(enabled){available=enabled;launcher.hidden=!enabled;card.hidden=!opened||!enabled;launcher.setAttribute('aria-expanded',String(!card.hidden));if(!card.hidden){if(position)place(position.x,position.y);else place(Math.max(12,zone.clientWidth-card.offsetWidth-16),16);}}
+    function close(){opened=false;sync(available);launcher.focus();}
+    function show(name=activeTab){choose(name);opened=true;sync(available);if(!card.hidden)sections.get(name).tab.focus();}
+    launcher.onclick=()=>card.hidden?show():close();card.querySelector('.stroke-tools-close').onclick=close;
+    handle.addEventListener('pointerdown',event=>{if(event.button!==0)return;event.preventDefault();const p=location();drag={id:event.pointerId,x:event.clientX,y:event.clientY,p};handle.setPointerCapture(event.pointerId);handle.classList.add('is-dragging');});
+    handle.addEventListener('pointermove',event=>{if(drag?.id===event.pointerId)place(drag.p.x+event.clientX-drag.x,drag.p.y+event.clientY-drag.y);});
+    const stop=event=>{if(drag?.id===event.pointerId){drag=null;handle.classList.remove('is-dragging');}};
+    for(const name of ['pointerup','pointercancel','lostpointercapture'])handle.addEventListener(name,stop);
+    handle.addEventListener('keydown',event=>{const direction={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[event.key];if(!direction)return;event.preventDefault();event.stopPropagation();const p=location(),step=event.shiftKey?30:10;place(p.x+direction[0]*step,p.y+direction[1]*step);});
+    card.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();close();}});
+    card.addEventListener('wheel',event=>event.stopPropagation(),{passive:true});
+    const resize=new ResizeObserver(()=>{if(position&&!card.hidden)place(position.x,position.y);});resize.observe(zone);resize.observe(card);
+    return {sync,reset:()=>{opened=false;sync(available);},mount(name,label){
+      const tab=document.createElement('button'),content=document.createElement('section');tab.type='button';tab.id='stroke-tools-tab-'+name;tab.textContent=label;tab.setAttribute('role','tab');content.id='stroke-tools-content-'+name;content.setAttribute('role','tabpanel');content.setAttribute('aria-labelledby',tab.id);tab.setAttribute('aria-controls',content.id);tabs.append(tab);body.append(content);sections.set(name,{tab,content});
+      tab.onclick=()=>choose(name);tab.addEventListener('keydown',event=>{const keys=[...sections.keys()],i=keys.indexOf(name);let next;if(event.key==='ArrowRight')next=keys[(i+1)%keys.length];else if(event.key==='ArrowLeft')next=keys[(i+keys.length-1)%keys.length];else if(event.key==='Home')next=keys[0];else if(event.key==='End')next=keys.at(-1);else return;event.preventDefault();event.stopPropagation();choose(next,true);});
+      choose(activeTab);return content;
     }};
   }
   function attach(o){
@@ -40,6 +74,11 @@
       for(const item of items)el.add(new Option(`${item.name} (${item.count})`,item.id));
       el.value=items.some(item=>item.id===value)?value:'';
     }
+    const tools=createToolsCard($('#drop-zone'),$('.editor-comparison'));
+    const diagnosticPanel=TrazosDiagnosticPanel.attach(tools.mount('diagnostic','Diagnóstico'),{kit:()=>kit,inventory:()=>inventory,select:ids=>{o.select(ids);framed=true;o.render();}});
+    const deletionPanel=TrazosDeletionPanel.attach(tools.mount('deletion','Eliminación'),{selection:()=>[...selection()]});
+    const mergePanel=TrazosMergePanel.attach(tools.mount('merge','Fusión'),{selection:()=>[...selection()]});
+    for(const host of document.querySelectorAll('#editor-stroke-tools [role=tabpanel]'))host.firstElementChild.open=true;
     function refresh(){
       if(!reader)return;
       try{
@@ -60,6 +99,9 @@
       $('#editor-sequence-count').textContent=`${inventory.counts.strokes} totales · ${drawn.length} visibles · ${chosen.size} seleccionados`;
     }
     function paint(){
+      tools.sync(o.active()&&Boolean(inventory));
+      diagnosticPanel.refresh();
+      deletionPanel.refresh();mergePanel.refresh();
       if(!reader)return;
       const active=o.active(),chosen=selection(),rest=$('#inspect-rest').value,scoped=active&&(filtering()||(rest!=='normal'&&chosen.size>0)||framed);
       o.surface.parentElement.classList.toggle('editor-inspection-scoped',Boolean(scoped));
@@ -113,7 +155,7 @@
       panel.dataset.fingerprint=inventory?.snapshot.fingerprint.value||'';panel.dataset.builds=String(reader.builds);
     }
     function resetFilters(){for(const id of ['inspect-id','inspect-zone','inspect-group','inspect-pass'])$(`#${id}`).value='';page=1;}
-    function reset(){resetFilters();framed=false;page=1;$('#inspect-rest').value='normal';$('#inspect-ids').checked=false;lastFingerprint=null;inventory=null;visible.clear();}
+    function reset(){tools.reset();resetFilters();framed=false;page=1;$('#inspect-rest').value='normal';$('#inspect-ids').checked=false;lastFingerprint=null;inventory=null;visible.clear();deletionPanel.reset();mergePanel.reset();}
     for(const id of ['inspect-id','inspect-zone','inspect-group','inspect-pass','inspect-rest','inspect-ids'])$(`#${id}`).addEventListener(id==='inspect-id'?'input':'change',()=>{page=1;o.render();});
     $('#inspect-reset').addEventListener('click',()=>{resetFilters();o.render();});
     $('#inspect-frame').addEventListener('click',()=>{framed=true;o.render();});

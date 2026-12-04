@@ -16,10 +16,26 @@ function harness(initial=drawing(),hooks={}){
     undo:()=>{if(E.undo(history))revision++;},redo:()=>{if(E.redo(history))revision++;},replace:()=>{history=E.history(history.present);},
     human:()=>{E.commit(history,'Human',E.setPass(history.present,['a'],'main'));revision++;}};
 }
+test('diagnostic queries preserve document/history and reject obsolete evidence',async()=>{
+ const h=harness(),before=JSON.stringify(h.history),r=await h.api.diagnose({maxPairs:5});assert.equal(r.status,'ok');assert.equal(JSON.stringify(h.history),before);assert.equal(h.revision,0);assert.equal(h.dirty,false);
+ const results=h.api.diagnosticResults();assert.equal(results.status,'ok');assert.deepEqual(results.report,r.report);
+ assert.equal((await h.api.diagnose([])).status,'rejected');r.expected.revision=999;assert.equal(h.api.diagnosticResults().status,'ok');
+ r.report.status='forged';r.report.findings.length=0;assert.deepEqual(h.api.diagnosticResults().report,results.report);assert.equal(h.api.diagnosticResults({unknown:true}).status,'rejected');
+ assert.equal(h.api.compareGeometry({a:'a',b:'b'}).status,'ok');
+ h.human();assert.equal(h.api.diagnosticResults().status,'rejected');
+});
 test('discovery advertises actual strict schemas and separates effects',()=>{
   const c=O.capabilities();assert.equal(c.contract,1);assert.equal(c.methods.query.effect,'read');assert.equal(c.methods.select.effect,'selection');assert.equal(c.methods.applyOrganization.effect,'document');
   for(const type of ['renameGroup','renameZone','deleteZone','addGroupMembers','removeGroupMembers','setZoneMembers','pruneEmpty','permute'])assert.ok(c.operations[type]);
   c.operations.permute=null;assert.ok(O.capabilities().operations.permute);assert.equal(c.requestRegistry.persistent,false);
+});
+test('playback settings use strict configuration contract with no document transaction',()=>{
+ let mode='draw',writes=0;const h=harness(drawing(),{getPlaybackSettings:()=>({microstrokes:mode}),setPlaybackSettings:s=>{mode=s.microstrokes;writes++;return {microstrokes:mode};}}),before=JSON.stringify(h.history);
+ assert.equal(O.capabilities().methods.setPlaybackSettings.effect,'configuration');
+ assert.deepEqual(h.api.getPlaybackSettings(),{status:'ok',settings:{microstrokes:'draw'}});
+ assert.deepEqual(h.api.setPlaybackSettings({microstrokes:'reveal'}),{status:'ok',settings:{microstrokes:'reveal'}});
+ for(const input of [null,{},[],{microstrokes:'bad'},{microstrokes:'draw',extra:1}])assert.equal(h.api.setPlaybackSettings(input).status,'rejected');
+ assert.equal(writes,1);assert.equal(JSON.stringify(h.history),before);assert.equal(h.dirty,false);
 });
 test('full permutation exact, one real history entry, undo/redo restore full document',()=>{
   const h=harness(),before=E.clone(h.history.present),r=h.api.applyOrganization(h.request([{type:'permute',ids:['c','a','b']}]));

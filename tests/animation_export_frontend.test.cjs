@@ -41,7 +41,8 @@ test('el color aparece bajo los trazos y no tapa el contorno',()=>{
   const svg={viewBox:{baseVal:{x:0,y:0,width:100,height:80}},querySelectorAll:()=>[pathElement]};
   const elements={'#view-animation':svg,'#drawing-hand':{},'#hand-size':{value:'100'}};
   const color={name:'color'};
-  const context=vm.createContext({$:key=>elements[key],document:{createElement:createCanvas},Path2D:class {}});
+  const context=vm.createContext({$:key=>elements[key],getPlaybackSettings:()=>({microstrokes:'draw'}),StudioEditor:{playbackPasses:()=>({})},document:{createElement:createCanvas},Path2D:class {}});
+  vm.runInContext(fs.readFileSync(path.join(__dirname,'../studio/static/animation-renderer.js'),'utf8'),context);
   vm.runInContext(source.slice(source.indexOf('  function dimensions('),source.indexOf('  const nextFrame')),context);
   const render=context.renderer(100,false,color);render.draw(1,.5);
   assert.equal(operations[0].image,color);assert.equal(operations[0].alpha,.5);

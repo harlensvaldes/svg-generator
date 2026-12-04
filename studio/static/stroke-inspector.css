@@ -18,3 +18,29 @@
 .editor-inspection-scoped .editor-zone-overlay {display:none;}
 .editor-empty-prune {display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0;}
 .editor-empty-prune p {flex-basis:100%;font-size:11px;margin:0;color:var(--ui-text-muted,#666);}
+
+/* A movable workbench inside the viewer, independent of canvas zoom/pan. */
+.editor-stroke-tools-card {position:absolute;z-index:24;top:16px;right:16px;width:min(680px,calc(100% - 24px));max-height:calc(100% - 24px);display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--ui-control-border);border-radius:8px;background:var(--ui-panel);color:var(--ui-text);box-shadow:0 12px 32px var(--ui-shadow);font-size:13px;line-height:1.5;text-align:left;}
+.editor-stroke-tools-card[hidden],.editor-stroke-tools-card [hidden] {display:none!important;}
+.stroke-tools-header {display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--ui-border);padding:8px 10px;flex-shrink:0;}
+.editor-stroke-tools-card .stroke-tools-handle {display:flex;align-items:center;gap:10px;flex:1;min-width:0;padding:5px 2px;border:0;background:transparent;color:inherit;text-align:left;cursor:grab;touch-action:none;user-select:none;}
+.stroke-tools-handle.is-dragging {cursor:grabbing;}
+.stroke-tools-handle span {color:var(--ui-muted);font-size:22px;line-height:1;}
+.editor-stroke-tools-card .stroke-tools-close {border:0;background:transparent;color:inherit;font-size:23px;line-height:1;padding:6px 9px;}
+.stroke-tools-tabs {display:flex;gap:0;flex-shrink:0;padding:0 16px;border-bottom:1px solid var(--ui-border);}
+.editor-stroke-tools-card .stroke-tools-tabs button {flex:1;background:transparent;color:var(--ui-muted);border:0;border-bottom:3px solid transparent;border-radius:0;padding:12px 8px;}
+.editor-stroke-tools-card .stroke-tools-tabs button[aria-selected=true] {border-bottom-color:var(--ui-accent);color:var(--ui-text);font-weight:600;}
+.stroke-tools-body {padding:4px 18px 18px;overflow:auto;overscroll-behavior:contain;min-height:0;scrollbar-gutter:stable;}
+.stroke-tools-body [role=tabpanel] {min-width:0;}
+.stroke-tools-body [role=tabpanel] > details > summary {display:none;}
+.stroke-tools-body button,.stroke-tools-body select,.stroke-tools-body textarea {font:inherit;max-width:100%;}
+.stroke-tools-body button {border:1px solid var(--ui-control-border);border-radius:4px;background:var(--ui-panel);color:var(--ui-text);padding:7px 10px;margin:3px 4px 3px 0;}
+.stroke-tools-body button:hover:not(:disabled) {background:var(--ui-surface-hover);}
+.stroke-tools-body details {margin:10px 0;}
+.stroke-tools-body summary {cursor:pointer;font-weight:600;padding:7px 0;}
+.stroke-tools-body textarea,.stroke-tools-body select {background:var(--ui-surface);color:var(--ui-text);border:1px solid var(--ui-control-border);border-radius:4px;}
+.stroke-tools-body pre {overflow-wrap:anywhere;}
+.stroke-tools-body p {overflow-wrap:anywhere;}
+.stroke-tools-body label {line-height:1.8;}
+.editor-stroke-tools-card :focus-visible {outline:2px solid var(--ui-focus);outline-offset:2px;}
+@media(max-width:600px) {.editor-stroke-tools-card {width:calc(100% - 12px);max-height:calc(100% - 12px);}.stroke-tools-body {padding:4px 12px 12px;}.stroke-tools-tabs {padding:0 8px;}}

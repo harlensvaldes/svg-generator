@@ -1,5 +1,27 @@
 # Organización estructurada local · candidata 0.1.0-rc.2
 
+TS-ENGINE-STROKE-MERGE-PROXIMITY-001 amplía los mismos métodos de fusión con
+`config.mode:'proximity'`, separación máxima, tolerancias y evidencia de la recta
+añadida. Schemas en discovery; véase [fusión por proximidad](stroke-merge-proximity.md).
+Las políticas exactas y el transactor compartido permanecen.
+
+TS-ENGINE-STROKE-MERGE-EXACT-001 añade `findMergeCandidates`,
+`simulateMergeStrokes` y `mergeStrokes` sobre el mismo transactor e historial
+de eliminación. Véase [fusión exacta controlada](stroke-merge.md) para uso,
+políticas, identidad, cobertura y límites. Las exclusiones históricas de fusión
+indicadas más abajo describen la candidata anterior.
+
+Extensión diagnóstica de solo lectura: `diagnose`, `diagnosticResults`,
+`diagnosticEvidence` y `compareGeometry`, anunciadas en discovery.
+Véase [diagnóstico geométrico](geometric-diagnostics.md) para contratos y límites.
+
+TS-ENGINE-STROKE-DELETION-001 añade simulación y eliminación explícita mediante
+`simulateDeleteStrokes`, `inspectDeletionImpact`, `deleteStrokes` y `undo/redo`.
+Sus schemas están en discovery; véase [eliminación controlada](stroke-deletion.md).
+Las limitaciones históricas que indicaban ausencia de eliminación corresponden a
+la candidata anterior; sus operaciones de organización y su validador D0/Df se
+conservan. La nueva retirada tiene prueba específica de conservación restante.
+
 Contrato 1 de `StudioEditor.organization`, implementado en `studio/static/structured-organization.js`. Permite consultar, simular y aplicar decisiones organizativas al documento activo del Studio. Los nombres, las pertenencias y la secuencia los decide el usuario o especialista. El motor ejecuta y comprueba esas decisiones.
 
 ## Descubrimiento y entrada
@@ -119,3 +141,25 @@ EditorDocument mantiene formato 2 y añade únicamente la función pura `permute
 La candidata rc.2 mantiene EditorDocument y trazos-deterministas rc.4 con el mismo lock y sin reconstruir su paquete anterior: el endurecimiento es local al ámbito transaccional. La corrección de persistencia del Studio se identifica como `20261202-persistence-rc1` y se distribuye junto a la integración rc.2. No se añaden operaciones ni se alteran sus parámetros.
 
 La candidata no cambia skills ni instrucciones de agentes. No admite código arbitrario, geometría libre, eliminación/duplicación/fusión/división de recorridos, cambios de apariencia, motor de extracción o exportador. El núcleo recibe un adaptador pequeño del historial activo y puede reutilizarse después desde otros transportes, sin implementarlos ahora. La candidata queda pendiente de evaluación arquitectónica y del Owner.
+
+## Configuración de reproducción
+
+Después de `await StudioEditor.organization.ready`:
+
+```js
+StudioEditor.organization.getPlaybackSettings();
+// {status:'ok', settings:{microstrokes:'draw'}}
+StudioEditor.organization.setPlaybackSettings({microstrokes:'reveal'});
+// {status:'ok', settings:{microstrokes:'reveal'}}
+```
+
+Discovery anuncia ambos métodos y el schema estricto: una única propiedad
+obligatoria `microstrokes`, enum `draw | reveal`, sin propiedades adicionales.
+El getter funciona antes de cargar una imagen. El setter tiene efecto
+`configuration`: utiliza el mismo cambio explícito y persistente que el control
+del reproductor, sin transacción de organización, selección ni historial
+geométrico. Las entradas inválidas devuelven `status:'rejected'` sin cambio.
+La configuración puede consultarse sin abrir controles gráficos.
+
+La integración no modifica ni promueve agentes/skills candidatos ni sus pins
+históricos de compatibilidad.

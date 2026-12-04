@@ -263,7 +263,7 @@ test('abrir proyecto restaura el margen y la paleta sin regenerar geometría',as
   let rendered=0,openedView='';
   class FakeImage {constructor(){this.naturalWidth=100;this.naturalHeight=80;}set src(v){queueMicrotask(()=>this.onload());}}
   class FakeEvent {constructor(type){this.type=type;}}
-  const context=vm.createContext({state,colorGroups:null,projectLimit:128*1024*1024,projectFields:[],
+  const context=vm.createContext({state,colorGroups:null,projectLimit:128*1024*1024,projectFields:[],structuredClone,
     validateProject:()=>({name:'sample.png'}),Image:FakeImage,Event:FakeEvent,queueMicrotask,
     URL:{createObjectURL:()=> 'blob:image',revokeObjectURL(){}},
     document:{getElementById:id=>element('#'+id)},$:s=>element(s),
@@ -273,6 +273,8 @@ test('abrir proyecto restaura el margen y la paleta sin regenerar geometría',as
     renderOuterPreview(){},syncLayers(){},syncResultBackground(){},setZoom(){},setDirty(){},
     toast:message=>{if(message!=='Proyecto abierto.') throw Error(message);}});
   const code=source.slice(source.indexOf('async function openProject('),source.indexOf("$('#save-project').addEventListener"));
+  vm.runInContext(source.slice(source.indexOf('const projectOptionDefaults='),source.indexOf('const projectLimit=')),context);
+  vm.runInContext(source.slice(source.indexOf('function effectiveProjectOptions('),source.indexOf('function trackProjectOption(')),context);
   vm.runInContext(code,context);await context.openProject({size:1,text:async()=>JSON.stringify(project)});
   assert.equal(openedView,'color-groups');assert.equal(rendered,1);
   assert.equal(context.colorGroups.inset,3);
@@ -292,6 +294,8 @@ test('acepta proyectos anteriores y valida la paleta guardada',()=>{
     atob:data=>Buffer.from(data,'base64').toString('latin1'),File:FakeFile,
     StrokePresets:{normalizePresetUi(){}},validateSvg(){validations++;}});
   const code=source.slice(source.indexOf('function validateProject('),source.indexOf('async function saveProject()'));
+  vm.runInContext(source.slice(source.indexOf('const projectOptionDefaults='),source.indexOf('const projectLimit=')),context);
+  vm.runInContext(source.slice(source.indexOf('function effectiveProjectOptions('),source.indexOf('function readProjectControls(')),context);
   vm.runInContext(code,context);assert.equal(context.validateProject(project).name,'sample.png');
   project.ui.view='color-groups';
   project.colorEditor={svg:'c3Zn',inset:2,colors:{'#ff8800':'#22aa55'},showStrokes:true,above:false};

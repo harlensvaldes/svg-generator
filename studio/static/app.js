@@ -105,7 +105,7 @@ function loadFile(file,demo=false,onLoaded=null) {
   probe.onload=()=>{
     if(request!==state.sequence){URL.revokeObjectURL(url);return;}
     if(revision!==state.revision){URL.revokeObjectURL(url);$('#generate').disabled=!state.file;$('#generate span').textContent='Generar capas';toast('La sesión cambió mientras se abría la imagen.');return;}
-    if(state.sourceUrl) URL.revokeObjectURL(state.sourceUrl); state.sourceUrl=url; state.file=file; revokeResults(); $('[data-view="mask"]').disabled=false;
+    if(state.sourceUrl) URL.revokeObjectURL(state.sourceUrl); state.sourceUrl=url; state.file=file; resetProjectPersistence(); revokeResults(); $('[data-view="mask"]').disabled=false;
     $('#source-thumb').src=url; $('#view-original').src=url;
     $('#source-name').textContent=demo?'Julio César':file.name;
     $('#source-meta').textContent=demo?'Imagen de ejemplo':`${(file.size/1024/1024).toFixed(2)} MB · ${file.type==='image/png'?'PNG':'JPEG'}`;
@@ -818,7 +818,7 @@ function prepareAnimation(source) {
   // Copy only geometry and presentation attributes, never event handlers or children.
   for(const path of parsed.querySelectorAll('path')) {
     const safe=document.createElementNS('http://www.w3.org/2000/svg','path');
-    for(const name of ['d','fill','stroke','stroke-width','stroke-linecap','stroke-linejoin'])
+    for(const name of ['id','d','fill','stroke','stroke-width','stroke-linecap','stroke-linejoin'])
       if(path.hasAttribute(name)) safe.setAttribute(name,path.getAttribute(name));
     target.append(safe);
   }
@@ -833,40 +833,15 @@ function playAnimation(onComplete) {
   }
   syncAnimationColor();
   const target=$('#view-animation');
-  animationPaths=[...target.querySelectorAll('path')].map(path=>{
-    path.style.visibility='hidden';
-    const length=path.getTotalLength();
-    return {path,length,span:Math.max(length,0.001)};
-  });
-  const total=animationPaths.reduce((sum,item)=>sum+item.span,0);
-  if(!total) {toast('No hay trazos para animar.');return;}
-  const viewBox=target.viewBox.baseVal, hand=$('#drawing-hand');
-  for(const {path,length} of animationPaths) {
-    path.style.strokeDasharray=length ? `${length} ${length}` : 'none';
-    path.style.strokeDashoffset=length;
-  }
-  $('#play-animation').textContent='Reiniciar dibujo'; animationStarted=performance.now();
-  let activeIndex=0, completedLength=0;
+  const renderer=AnimationRenderer.create({drawing:target,color:{style:{}},hand:$('#drawing-hand'),stage:$('#artboard'),relativeHand:true});
+  renderer.load(new XMLSerializer().serializeToString(target),{...getPlaybackSettings(),passesById:typeof StudioEditor!=='undefined'?StudioEditor.playbackPasses():{}});
+  $('#play-animation').textContent='Reiniciar dibujo';animationStarted=performance.now();
   function frame(now) {
-    const complete=now-animationStarted>=animationDuration;
-    const distance=complete?total:Math.min(1,(now-animationStarted)/animationDuration)*total;
-    while(activeIndex<animationPaths.length && distance>=completedLength+animationPaths[activeIndex].span) {
-      const item=animationPaths[activeIndex++];
-      item.path.style.visibility='visible'; item.path.style.strokeDashoffset=0;
-      completedLength+=item.span;
-    }
-    const item=animationPaths[activeIndex];
-    const drawn=item?Math.max(0,distance-completedLength):0;
-    const active=item?{...item,drawn}:null;
-    if(active) {active.path.style.visibility=drawn>0?'visible':'hidden';active.path.style.strokeDashoffset=active.length*(1-drawn/active.span);}
-    if(active && $('#show-hand').checked && viewBox.width>0 && viewBox.height>0) {
-      const point=active.path.getPointAtLength(active.length * active.drawn / active.span);
-      hand.style.left=`${(point.x-viewBox.x)/viewBox.width*100}%`;
-      hand.style.top=`${(point.y-viewBox.y)/viewBox.height*100}%`;
-      hand.classList.remove('hidden');
-    } else hand.classList.add('hidden');
-    if(now-animationStarted<animationDuration) animationFrame=requestAnimationFrame(frame);
-    else {animationFrame=0;$('#play-animation').textContent='Reproducir dibujo';if(animationColorSnapshot?.url) $('#artboard').classList.add('reveal-animation-color');if(typeof onComplete==='function')onComplete();}
+    const progress=Math.min(1,(now-animationStarted)/animationDuration);
+    renderer.configure({...getPlaybackSettings(),passesById:typeof StudioEditor!=='undefined'?StudioEditor.playbackPasses():{}});
+    renderer.render({drawingProgress:progress},{enabled:$('#show-hand').checked});
+    if(progress<1)animationFrame=requestAnimationFrame(frame);
+    else{animationFrame=0;$('#play-animation').textContent='Reproducir dibujo';if(animationColorSnapshot?.url)$('#artboard').classList.add('reveal-animation-color');if(typeof onComplete==='function')onComplete();}
   }
   animationFrame=requestAnimationFrame(frame);
 }
@@ -917,8 +892,8 @@ function updateEditorLayout() {
   return {docked,editorHeight};
 }
 window.addEventListener('resize',()=>{if(!manualZoom||$('#drop-zone').classList.contains('animation-stage')) fitCanvas();else {updateEditorLayout();updateAnimationHandSize();}});
-document.addEventListener('input',event=>{if(event.target.matches('input, select') && !event.target.closest('.editor-inspection,#animation-export-dialog,.editor-comparison,.editor-seek,.editor-brush-controls,.editor-grouping-controls,.editor-lasso-controls,.editor-zone-properties,#editor-brush-properties,.editor-dialog') && event.target.id!=='file-input' && event.target.id!=='project-input') markDirty();});
-document.addEventListener('change',event=>{if(event.target.matches('input, select') && !event.target.closest('.editor-inspection,#animation-export-dialog,.editor-comparison,.editor-seek,.editor-brush-controls,.editor-grouping-controls,.editor-lasso-controls,.editor-zone-properties,#editor-brush-properties,.editor-dialog') && event.target.id!=='file-input' && event.target.id!=='project-input') markDirty();});
+document.addEventListener('input',event=>{if(event.target.matches('input, select') && !event.target.closest('.editor-inspection,.editor-stroke-tools-card,#animation-export-dialog,.editor-comparison,.editor-seek,.editor-brush-controls,.editor-grouping-controls,.editor-lasso-controls,.editor-zone-properties,#editor-brush-properties,.editor-dialog') && event.target.id!=='file-input' && event.target.id!=='project-input' && event.target.id!=='animation-microstrokes-default') markDirty();});
+document.addEventListener('change',event=>{if(event.target.matches('input, select') && !event.target.closest('.editor-inspection,.editor-stroke-tools-card,#animation-export-dialog,.editor-comparison,.editor-seek,.editor-brush-controls,.editor-grouping-controls,.editor-lasso-controls,.editor-zone-properties,#editor-brush-properties,.editor-dialog') && event.target.id!=='file-input' && event.target.id!=='project-input' && event.target.id!=='animation-microstrokes-default') markDirty();});
 document.addEventListener('click',event=>{
   if(event.target.closest('.tab, .settings-tab, [data-toggle], #background-toggle, #zoom-out, #zoom-in, #zoom-fit')) markDirty();
 });
@@ -927,8 +902,63 @@ $('#suppress-dark-texture').addEventListener('change',updateTextureSuggestion);
 for(const s of ['#threshold','#auto-threshold','#ink-mode','#magenta-sensitivity','#neutral-sensitivity','#preprocessing','#suppress-dark-texture','#stroke-width','#outer-width','#simplify','#min-path-length','#stroke-order','#pupils','#color-format','#color-fill-under-ink','#color-smooth','#shadows','#strength','#spacing']) $(s).addEventListener('change',()=>{if(state.urls.zip) $('#footer-text').textContent='Ajustes modificados · vuelve a generar para aplicarlos';});
 
 // A local, versioned JSON project preserves both pending settings and the last generated result.
-const projectFields=['threshold','auto-threshold','ink-mode','magenta-sensitivity','neutral-sensitivity','magenta-detector','magenta-amplitude','magenta-minimum','magenta-luminance-enabled','magenta-luminance','preprocessing','suppress-dark-texture','stroke-width','outer-width','simplify','min-path-length','stroke-order','pupils','color-format','color-fill-under-ink','color-smooth','shadows','strength','spacing','show-hand','hand-size'];
+const projectFields=['threshold','auto-threshold','ink-mode','magenta-sensitivity','neutral-sensitivity','magenta-detector','magenta-amplitude','magenta-minimum','magenta-luminance-enabled','magenta-luminance','preprocessing','suppress-dark-texture','stroke-width','outer-width','simplify','min-path-length','stroke-order','pupils','color-format','color-fill-under-ink','color-smooth','shadows','strength','spacing','show-hand','hand-size','animation-microstrokes'];
+// Compatibility defaults are execution values, not an implicit format migration.
+const projectOptionDefaults={'animation-microstrokes':'draw','magenta-detector':'classic','magenta-amplitude':'15','magenta-minimum':'20','magenta-luminance-enabled':false,'magenta-luminance':'128','neutral-sensitivity':'50','magenta-sensitivity':'50','min-path-length':'0','stroke-order':'proximity','color-fill-under-ink':false,'color-smooth':false};
 const projectLimit=128*1024*1024;
+function resetProjectPersistence() {
+  state.projectBase=null; state.projectOptionSource=null; state.projectOptionBaseline=null; state.projectOptionTouched=new Set();
+  state.playbackMicrostrokes=getNewPlaybackDefaults().microstrokes;
+}
+function effectiveProjectOptions(options) {
+  return {...projectOptionDefaults,...options};
+}
+function getPlaybackSettings() {return {microstrokes:state.playbackMicrostrokes||'draw'};}
+function validPlaybackSettings(settings) {
+  return Boolean(settings&&!Array.isArray(settings)&&Object.keys(settings).length===1&&Object.hasOwn(settings,'microstrokes')&&['draw','reveal'].includes(settings.microstrokes));
+}
+function getNewPlaybackDefaults() {
+  if(!state.newPlaybackDefaults){
+    let preference=null;
+    try {preference=JSON.parse(window.localStorage?.getItem('trazostudio.playback.v1')||'null');} catch (_) { /* Browser preferences may be unavailable. */ }
+    state.newPlaybackDefaults=validPlaybackSettings(preference)?{...preference}:{microstrokes:'reveal'};
+  }
+  return {...state.newPlaybackDefaults};
+}
+function setNewPlaybackDefaults(settings) {
+  if(!validPlaybackSettings(settings))throw new Error('Los ajustes de reproducción no son válidos.');
+  state.newPlaybackDefaults={...settings};
+  try {window.localStorage?.setItem('trazostudio.playback.v1',JSON.stringify(settings));} catch (_) { /* Keep the explicit preference for this session. */ }
+  const control=document.getElementById('animation-microstrokes-default');if(control)control.value=settings.microstrokes;
+  return getNewPlaybackDefaults();
+}
+function setPlaybackSettings(settings) {
+  if(!validPlaybackSettings(settings)) throw new Error('Los ajustes de reproducción no son válidos.');
+  state.playbackMicrostrokes=settings.microstrokes;
+  if(!state.projectOptionTouched)state.projectOptionTouched=new Set();
+  state.projectOptionTouched.add('animation-microstrokes');
+  markDirty();
+  if(typeof StudioEditor!=='undefined')StudioEditor.refreshPlaybackSettings?.();
+  return getPlaybackSettings();
+}
+function readProjectControls() {
+  return Object.fromEntries(projectFields.map(id=>{if(id==='animation-microstrokes')return [id,getPlaybackSettings().microstrokes];const el=document.getElementById(id);return [id,el.type==='checkbox'?el.checked:el.value];}));
+}
+function restoreProjectOptions(options) {
+  const effective=effectiveProjectOptions(options);
+  for(const id of projectFields) {if(id==='animation-microstrokes'){state.playbackMicrostrokes=effective[id];continue;}const el=document.getElementById(id);if(el.type==='checkbox') el.checked=effective[id];else el.value=effective[id];}
+}
+function rememberProjectOptions(options) {
+  state.projectOptionSource=structuredClone(options); state.projectOptionBaseline=readProjectControls(); state.projectOptionTouched=new Set();
+}
+function rememberProject(project) {
+  state.projectBase=structuredClone(project); rememberProjectOptions(project.options);
+}
+function trackProjectOption(event) {
+  if(!state.restoring&&state.projectOptionSource&&projectFields.includes(event.target.id)) state.projectOptionTouched.add(event.target.id);
+}
+document.addEventListener('input',trackProjectOption);
+document.addEventListener('change',trackProjectOption);
 function readBase64(file) {
   return new Promise((resolve,reject)=>{
     const reader=new FileReader(); reader.onerror=()=>reject(new Error('No se pudo leer la imagen.'));
@@ -936,7 +966,11 @@ function readBase64(file) {
   });
 }
 function projectOptions() {
-  return Object.fromEntries(projectFields.map(id=>{const el=document.getElementById(id);return [id,el.type==='checkbox'?el.checked:el.value];}));
+  const current=readProjectControls();
+  if(!state.projectOptionSource)return current;
+  const options=structuredClone(state.projectOptionSource);
+  for(const id of projectFields) if(state.projectOptionTouched.has(id)||current[id]!==state.projectOptionBaseline[id]) options[id]=current[id];
+  return options;
 }
 function validateSvg(encoded,width,height,color=false) {
   const text=atob(encoded), doc=new DOMParser().parseFromString(text,'image/svg+xml'), root=doc.documentElement;
@@ -957,18 +991,13 @@ function validateSvg(encoded,width,height,color=false) {
 }
 function validateProject(project) {
   if(!project||project.format!=='trazo-studio'||project.version!==1||!project.source||!project.options||!project.ui) throw new Error('El formato de proyecto no es compatible.');
-  for(const [id,value] of Object.entries({'magenta-detector':'classic','magenta-amplitude':'15','magenta-minimum':'20','magenta-luminance-enabled':false,'magenta-luminance':'128'})) if(project.options[id]===undefined) project.options[id]=value;
-  if(project.options['neutral-sensitivity']===undefined) project.options['neutral-sensitivity']='50';
-  if(project.options['magenta-sensitivity']===undefined) project.options['magenta-sensitivity']='50';
-  if(project.options['min-path-length']===undefined) project.options['min-path-length']='0';
-  if(project.options['stroke-order']===undefined) project.options['stroke-order']='proximity';
-  if(project.options['color-fill-under-ink']===undefined) project.options['color-fill-under-ink']=false;
-  if(project.options['color-smooth']===undefined) project.options['color-smooth']=false;
+  const effectiveOptions=effectiveProjectOptions(project.options);
   if(!['image/png','image/jpeg'].includes(project.source.type)||typeof project.source.name!=='string'||project.source.name.length>255||typeof project.source.data!=='string') throw new Error('La imagen del proyecto no es válida.');
   const bytes=Uint8Array.from(atob(project.source.data),c=>c.charCodeAt(0));
   if(!bytes.length||bytes.length>12*1024*1024) throw new Error('La imagen del proyecto supera el límite permitido.');
   for(const id of projectFields) {
-    const el=document.getElementById(id), value=project.options[id];
+    if(id==='animation-microstrokes'){if(!['draw','reveal'].includes(effectiveOptions[id]))throw new Error('Los ajustes del proyecto no son válidos.');continue;}
+    const el=document.getElementById(id), value=effectiveOptions[id];
     if(el.type==='checkbox') {if(typeof value!=='boolean') throw new Error('Los ajustes del proyecto no son válidos.');}
     else if(typeof value!=='string'||(el.tagName==='SELECT'&&![...el.options].some(o=>o.value===value))||
             (el.type==='range'&&(!Number.isFinite(Number(value))||value.trim()===''||Number(value)<Number(el.min)||Number(value)>Number(el.max)))) throw new Error('Los ajustes del proyecto no son válidos.');
@@ -1024,12 +1053,13 @@ async function saveProject() {
   try {
     const source=await readBase64(file);
     if(sequence!==state.sequence||revision!==state.revision||file!==state.file||$('#save-project').disabled||colorGroupsBusy) throw new Error('La sesión cambió; vuelve a guardar el proyecto.');
-    const project={format:'trazo-studio',version:1,source:{name:file.name,type:file.type,data:source},options:projectOptions(),result:state.result,
-      colorEditor:colorGroups?{svg:colorGroups.svg,inset:colorGroups.inset,colors:{...colorGroups.colors},regions:(colorGroups.regions||[]).map(r=>({...r})),showStrokes:$('#color-groups-strokes').checked,above:$('#color-groups-above').checked}:null,
-      ui:{view:$('.tab.active').dataset.view,settingsTab:$('.settings-tab[aria-selected="true"]').id.replace('settings-tab-',''),
-          layers:{...state.enabled},zoom:state.zoom,checker:$('#artboard').classList.contains('checker'),highlight:$('#highlight-outer').checked,
+    const base=state.projectBase;
+    const project={...base,format:'trazo-studio',version:1,source:{...base?.source,name:file.name,type:file.type,data:source},options:projectOptions(),result:state.result,
+      colorEditor:colorGroups?{...base?.colorEditor,svg:colorGroups.svg,inset:colorGroups.inset,colors:{...colorGroups.colors},regions:(colorGroups.regions||[]).map(r=>({...r})),showStrokes:$('#color-groups-strokes').checked,above:$('#color-groups-above').checked}:null,
+      ui:{...base?.ui,view:$('.tab.active').dataset.view,settingsTab:$('.settings-tab[aria-selected="true"]').id.replace('settings-tab-',''),
+          layers:{...base?.ui?.layers,...state.enabled},zoom:state.zoom,checker:$('#artboard').classList.contains('checker'),highlight:$('#highlight-outer').checked,
           strokePreset:$('#stroke-preset').value,advancedOpen:$('#stroke-advanced-toggle').getAttribute('aria-expanded')==='true'}};
-    if(globalThis.StudioEditor){project.editor=StudioEditor.serialize();if(StudioEditor.serializeFlatColor)project.flatColor=await StudioEditor.serializeFlatColor();}
+    if(globalThis.StudioEditor){project.editor={...base?.editor,...StudioEditor.serialize()};if(StudioEditor.serializeFlatColor)project.flatColor=await StudioEditor.serializeFlatColor();}
     if(sequence!==state.sequence||revision!==state.revision||file!==state.file||globalThis.StudioEditor?.flatColorBusy?.())throw new Error('La sesión cambió; vuelve a guardar el proyecto.');
     if(sequence!==state.sequence||revision!==state.revision||file!==state.file)throw new Error('La sesi\u00f3n cambi\u00f3; vuelve a guardar el proyecto.');
     if(sequence!==state.sequence||revision!==state.revision)throw new Error('La sesi\u00f3n cambi\u00f3.');
@@ -1060,7 +1090,7 @@ async function openProject(file) {
       if(image!==state.file||restoreSequence!==state.sequence)return;
       state.restoring=true;
       try {
-      for(const id of projectFields) {const el=document.getElementById(id);if(el.type==='checkbox') el.checked=project.options[id];else el.value=project.options[id];}
+      restoreProjectOptions(project.options);
       for(const id of ['threshold','magenta-sensitivity','neutral-sensitivity','simplify','min-path-length','strength','spacing','hand-size']) document.getElementById(id).dispatchEvent(new Event('input'));
       for(const id of ['auto-threshold','shadows']) document.getElementById(id).dispatchEvent(new Event('change'));
       const presetUi=StrokePresets.normalizePresetUi(project.ui);
@@ -1087,7 +1117,7 @@ async function openProject(file) {
       syncResultBackground();
       setZoom(project.ui.zoom,project.ui.zoom!==1); $('#status-label').textContent='Proyecto abierto';
       $('#footer-text').textContent=project.result?'Proyecto restaurado · revisa los ajustes antes de generar':'Proyecto restaurado · listo para generar';
-      setDirty(false); toast('Proyecto abierto.');
+      rememberProject(project); setDirty(false); toast('Proyecto abierto.');
       } finally {state.restoring=false;}
     });
   } catch(error) {toast(error.message||'No se pudo abrir el proyecto.');}
@@ -1173,3 +1203,7 @@ if(typeof ResizeObserver!=='undefined') new ResizeObserver(()=>{
   clearTimeout(fitTimer); fitTimer=setTimeout(()=>{if(!manualZoom||$('#drop-zone').classList.contains('animation-stage')) fitCanvas();else {updateEditorLayout();updateAnimationHandSize();}},200);
 }).observe($('#drop-zone'));
 renderWorkspace();
+// General browser preference: applies only when creating the next project.
+const newPlaybackDefaultControl=document.getElementById('animation-microstrokes-default');
+newPlaybackDefaultControl.value=getNewPlaybackDefaults().microstrokes;
+newPlaybackDefaultControl.addEventListener('change',()=>setNewPlaybackDefaults({microstrokes:newPlaybackDefaultControl.value}));

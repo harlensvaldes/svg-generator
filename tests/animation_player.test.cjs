@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const vm=require('node:vm');
 const source=['animation-timeline','animation-renderer','animation-player'].map(name=>fs.readFileSync(require('node:path').join(__dirname,`../studio/static/${name}.js`),'utf8')).join('\n');
 
-function fixture({color=true,hand=false,decode=()=>Promise.resolve()}={}){
+function fixture({color=true,hand=false,decode=()=>Promise.resolve(),pathIds=['a'],playback={microstrokes:'draw',passesById:{}}}={}){
   let now=0,id=0,released=0,errors=[];const frames=new Map(),nodes={};
   class Node{
     constructor(){this.style={setProperty(k,v){this[k]=v;}};this.handlers={};this.attrs={};this.children=[];this.open=false;this.value='0';}
@@ -15,15 +15,28 @@ function fixture({color=true,hand=false,decode=()=>Promise.resolve()}={}){
     decode(){return decode();}
     getBoundingClientRect(){return {width:100,height:100};}getPointAtLength(n){return {x:n,y:0};}
   }
-  const dialog=new Node(),path=new Node();path.attrs={d:'M 0 0 L 100 0',stroke:'#000',fill:'none','stroke-width':'2'};
+  const dialog=new Node(),paths=pathIds.map(id=>{const path=new Node();path.attrs={id,d:'M 0 0 L 100 0',stroke:'#000',fill:'none','stroke-width':'2'};return path;});
   const context=vm.createContext({document:{body:new Node(),createElement:()=>dialog,createElementNS:()=>new Node()},
-    DOMParser:class{parseFromString(){return {documentElement:{getAttribute:()=> '0 0 100 100'},querySelectorAll:()=>[path]};}},
+    DOMParser:class{parseFromString(){return {documentElement:{getAttribute:()=> '0 0 100 100'},querySelectorAll:()=>paths};}},
     performance:{now:()=>now},requestAnimationFrame:f=>{frames.set(++id,f);return id;},cancelAnimationFrame:id=>frames.delete(id)});
   vm.runInContext(source,context);
   const player=context.AnimationPlayer.attach({available:()=>true,source:()=>'<svg/>',duration:()=>1000,
+    playback:()=>playback,setPlaybackSettings:s=>{playback.microstrokes=s.microstrokes;player.refreshSettings();},
     color:()=>({url:color?'blob:color':null,release:()=>released++}),hand:()=>({enabled:hand,size:100}),onError:e=>errors.push(e),onProgress:()=>{}});
   return {player,dialog,nodes,frames,errors,released:()=>released,frame(t){now=t;const jobs=[...frames.values()];frames.clear();for(const f of jobs)f(t);}};
 }
+
+test('mode changes and pass-only changes replan at current progress through pause, seek and restart',async()=>{
+ const playback={microstrokes:'draw',passesById:{m:'micro'}},f=fixture({hand:true,pathIds:['m','a'],playback});await f.player.show();f.frame(250);
+ const paths=f.nodes.svg.children;assert.equal(paths[0].style.strokeDashoffset,50);assert.equal(paths[1].style.visibility,'hidden');
+ const select=f.nodes['#animation-microstrokes'];select.value='reveal';select.handlers.change();
+ assert.equal(paths[0].style.strokeDashoffset,0);assert.equal(paths[1].style.strokeDashoffset,75);assert.equal(f.nodes['.player-hand'].hidden,false);
+ f.nodes['.player-play'].handlers.click();f.nodes['.player-seek'].value='500';f.nodes['.player-seek'].handlers.input();assert.equal(paths[1].style.strokeDashoffset,25);
+ playback.passesById={a:'micro'};f.player.refreshSettings();assert.equal(paths[0].style.strokeDashoffset,25);assert.equal(paths[1].style.visibility,'hidden');
+ f.nodes['.player-seek'].value='0';f.nodes['.player-seek'].handlers.input();assert.equal(paths[0].style.visibility,'hidden');assert.equal(f.nodes['.player-hand'].hidden,true);
+ f.nodes['.player-restart'].handlers.click();f.frame(1250);assert.equal(paths[1].style.visibility,'visible');assert.equal(f.nodes['.player-hand'].hidden,true);assert.equal(f.nodes['.player-color'].style.opacity,'0');
+ f.frame(1500);assert.equal(f.nodes['.player-color'].style.opacity,'0.5');
+});
 test('modal draws first, then fades color over exactly 500ms',async()=>{
   const f=fixture();await f.player.show();assert.equal(f.dialog.open,true);
   f.frame(999);assert.equal(Number(f.nodes['.player-color'].style.opacity),0);
