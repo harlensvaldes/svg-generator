@@ -32,6 +32,7 @@ from svg_generator.paint_reveal import paint_outline_svg, paint_reveal_svg, prep
 from studio.animation import encode_gif, MAX_FRAME_BYTES, MAX_FRAMES, MAX_TOTAL_BYTES
 from studio.grouping import router as grouping_router
 from studio.flat_color_api import router as flat_color_router
+from studio.professional_video import router as professional_video_router
 
 ROOT = Path(__file__).resolve().parent.parent
 STATIC = Path(__file__).parent / "static"
@@ -45,6 +46,7 @@ JOB_TTL = 600
 app = FastAPI(title="Trazo Studio", docs_url=None, redoc_url=None)
 app.include_router(grouping_router)
 app.include_router(flat_color_router)
+app.include_router(professional_video_router)
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 app.mount("/herramientas/trazos-deterministas", StaticFiles(directory=ROOT / "studio" / "herramientas" / "trazos-deterministas"), name="trazos-deterministas")
 
@@ -427,7 +429,7 @@ async def preview_mask(file: UploadFile = File(...), threshold: int | None = For
         await file.close()
 
 
-def _color_group_variants(data, fill_under_ink=False, smooth=False, inset=2, simplified_only=False, ink_mode="all", mask_edits=None, ink_source=None, magenta_sensitivity=50, neutral_sensitivity=50, magenta_detector="classic", magenta_amplitude=15.0, magenta_minimum=20.0, magenta_luminance=None):
+def _color_group_variants(data, fill_under_ink=True, smooth=False, inset=0, simplified_only=False, ink_mode="all", mask_edits=None, ink_source=None, magenta_sensitivity=50, neutral_sensitivity=50, magenta_detector="classic", magenta_amplitude=15.0, magenta_minimum=20.0, magenta_luminance=None):
     """Generate an independent comparison without modifying exported layers."""
     if type(inset) is not int or not 0 <= inset <= 3:
         raise ValueError("El margen debe estar entre 0 y 3 px.")
@@ -440,17 +442,15 @@ def _color_group_variants(data, fill_under_ink=False, smooth=False, inset=2, sim
     if not simplified_only:
         modes = (("actual", {}),) + modes
     for name, settings in modes:
-        # The simplified export can be drawn after the strokes. Leave the ink
-        # transparent even when the general color export uses under-ink fill.
-        svg, _ = color_layer(prepared, _selection=selection, fill_under_ink=fill_under_ink if name == "actual" else False,
+        svg, _ = color_layer(prepared, _selection=selection, fill_under_ink=fill_under_ink,
                              smooth=smooth, **settings)
         variants[name] = base64.b64encode(svg.encode("utf-8")).decode("ascii")
     return {"width": prepared.width, "height": prepared.height, **variants}
 
 
 @app.post("/api/color-groups")
-async def color_groups(file: UploadFile = File(...), fill_under_ink: bool = Form(False),
-                       smooth: bool = Form(False), inset: int = Form(2), simplified_only: bool = Form(False),
+async def color_groups(file: UploadFile = File(...), fill_under_ink: bool = Form(True),
+                       smooth: bool = Form(False), inset: int = Form(0), simplified_only: bool = Form(False),
                        ink_mode: Annotated[str, Form()] = "all", mask_edits: Annotated[str, Form()] = "[]", ink_source: Annotated[UploadFile | None, File()] = None, magenta_sensitivity: Annotated[int, Form()] = 50, neutral_sensitivity: Annotated[int, Form()] = 50, magenta_detector: Annotated[str, Form()] = "classic", magenta_amplitude: Annotated[float, Form()] = 15.0, magenta_minimum: Annotated[float, Form()] = 20.0, magenta_luminance: Annotated[float | None, Form()] = None):
     data = await file.read(MAX_UPLOAD_BYTES + 1)
     await file.close()
@@ -510,7 +510,7 @@ async def paint_reveal(file: UploadFile = File(...), mask: UploadFile = File(...
             await upload.close()
 
 
-def _convert(data, threshold, width, pupils, shadows, strength, spacing, simplify=0.65, progress=None, ink_mode="all", outer_width=None, filename=None, color_format="png", suppress_dark_texture=False, preprocessing="none", min_path_length=0.0, color_canvas="full", stroke_order="proximity", color_fill_under_ink=False, color_smooth=False, mask_edits=None, ink_source=None, magenta_sensitivity=50, neutral_sensitivity=50, magenta_detector="classic", magenta_amplitude=15.0, magenta_minimum=20.0, magenta_luminance=None):
+def _convert(data, threshold, width, pupils, shadows, strength, spacing, simplify=0.65, progress=None, ink_mode="all", outer_width=None, filename=None, color_format="png", suppress_dark_texture=False, preprocessing="none", min_path_length=0.0, color_canvas="full", stroke_order="proximity", color_fill_under_ink=True, color_smooth=False, mask_edits=None, ink_source=None, magenta_sensitivity=50, neutral_sensitivity=50, magenta_detector="classic", magenta_amplitude=15.0, magenta_minimum=20.0, magenta_luminance=None):
     if color_format not in {"png", "svg", "both"}:
         raise ValueError("El formato de color debe ser PNG, SVG o ambos.")
     # Accept the former "crop" value from older clients, but always export
@@ -640,7 +640,7 @@ async def create_job(file: UploadFile = File(...), threshold: int | None = Form(
                      min_path_length: Annotated[float, Form()] = 0.0,
                      color_canvas: Annotated[str, Form()] = "full",
                      stroke_order: Annotated[str, Form()] = "proximity",
-                     color_fill_under_ink: Annotated[bool, Form()] = False,
+                     color_fill_under_ink: Annotated[bool, Form()] = True,
                      color_smooth: Annotated[bool, Form()] = False,
                   mask_edits: Annotated[str, Form()] = "[]", ink_source: Annotated[UploadFile | None, File()] = None, magenta_sensitivity: Annotated[int, Form()] = 50, neutral_sensitivity: Annotated[int, Form()] = 50, magenta_detector: Annotated[str, Form()] = "classic", magenta_amplitude: Annotated[float, Form()] = 15.0, magenta_minimum: Annotated[float, Form()] = 20.0, magenta_luminance: Annotated[float | None, Form()] = None):
     data = await file.read(MAX_UPLOAD_BYTES + 1)
@@ -700,7 +700,7 @@ async def convert(file: UploadFile = File(...), threshold: int | None = Form(Non
                   min_path_length: Annotated[float, Form()] = 0.0,
                   color_canvas: Annotated[str, Form()] = "full",
                   stroke_order: Annotated[str, Form()] = "proximity",
-                  color_fill_under_ink: Annotated[bool, Form()] = False,
+                  color_fill_under_ink: Annotated[bool, Form()] = True,
                   color_smooth: Annotated[bool, Form()] = False,
                   mask_edits: Annotated[str, Form()] = "[]", ink_source: Annotated[UploadFile | None, File()] = None, magenta_sensitivity: Annotated[int, Form()] = 50, neutral_sensitivity: Annotated[int, Form()] = 50, magenta_detector: Annotated[str, Form()] = "classic", magenta_amplitude: Annotated[float, Form()] = 15.0, magenta_minimum: Annotated[float, Form()] = 20.0, magenta_luminance: Annotated[float | None, Form()] = None):
     data = await file.read(MAX_UPLOAD_BYTES + 1)

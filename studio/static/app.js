@@ -271,7 +271,7 @@ async function analyzeColorGroups() {
   const request=++colorGroupsRequest, sequence=state.sequence, file=state.file, form=new FormData(), inset=Number($('#color-groups-inset').value);
   const options=state.result.color_group_options||{smooth:$('#color-smooth').checked};
   const processingFile=globalThis.StudioEditor?.processingSourceFile?.()||file;
-  form.append('file',processingFile);if(processingFile!==file)form.append('ink_source',file); form.append('smooth',options.smooth); form.append('inset',inset); form.append('simplified_only','true');
+  form.append('file',processingFile);if(processingFile!==file)form.append('ink_source',file); form.append('smooth',options.smooth); form.append('fill_under_ink',options.fill_under_ink??$('#color-fill-under-ink').checked); form.append('inset',inset); form.append('simplified_only','true');
   form.append('ink_mode',options.ink_mode||'all'); form.append('magenta_sensitivity',options.magenta_sensitivity??50); form.append('neutral_sensitivity',options.neutral_sensitivity??50);
   for(const key of ['magenta_detector','magenta_amplitude','magenta_minimum','magenta_luminance']) if(options[key]!=null) form.append(key,options[key]);
   form.append('mask_edits',JSON.stringify(options.mask_edits||[]));
@@ -573,7 +573,7 @@ $('#cancel-generation').addEventListener('click',()=>{
 $('#processing-dialog').addEventListener('cancel',event=>{event.preventDefault();$('#cancel-generation').click();});
 async function generate() {
   if(!state.file) return toast('Abre una imagen para comenzar.');
-  if(colorGroups&&(Object.keys(colorGroups.colors).length||(colorGroups.regions||[]).length||colorGroups.inset!==2||Number($('#color-groups-inset').value)!==colorGroups.inset)&&
+  if(colorGroups&&(Object.keys(colorGroups.colors).length||(colorGroups.regions||[]).length||colorGroups.inset!==0||Number($('#color-groups-inset').value)!==colorGroups.inset)&&
      !window.confirm('Al generar las capas de nuevo se reemplazarán los colores editados y el margen de protección. ¿Quieres continuar?')) return;
   const sequence=++state.sequence,form=new FormData(),processingFile=globalThis.StudioEditor?.processingSourceFile?.()||state.file;form.append('file',processingFile);if(processingFile!==state.file)form.append('ink_source',state.file);
   if(globalThis.StudioEditor) form.append('mask_edits',JSON.stringify(StudioEditor.maskEdits()));

@@ -52,28 +52,41 @@
     }
     return {load,configure,render,clear};
   }
-  function createCanvas({svg,width,height,includeHand=false,hand,size=100,colorImage=null,microstrokes='draw',passesById={}}){
+  function createCanvas({svg,width,height,includeHand=false,hand,size=100,colorImage=null,shadowImage=null,background='#fff',layers={ink:true,color:true,shadows:true},colorAbove=false,microstrokes='draw',passesById={}}){
     const box=svg.viewBox.baseVal,canvas=document.createElement('canvas'),completed=document.createElement('canvas');
     canvas.width=completed.width=width;canvas.height=completed.height=height;
     const ctx=canvas.getContext('2d'),base=completed.getContext('2d'),scale=Math.min(width/box.width,height/box.height);
+    if(!ctx||!base)throw new Error('El navegador no pudo crear los lienzos de exportación.');
     const x=(width-box.width*scale)/2,y=(height-box.height*scale)/2;
     const paths=[...svg.querySelectorAll('path')].map(element=>({id:element.getAttribute('id'),element,length:element.getTotalLength(),shape:new Path2D(element.getAttribute('d')),
       color:element.getAttribute('stroke')||'#000',width:Number(element.getAttribute('stroke-width'))||1,cap:element.getAttribute('stroke-linecap')||'butt',join:element.getAttribute('stroke-linejoin')||'miter'}));
     if(!paths.length)throw new Error('No hay trazos para exportar.');
     if(includeHand&&(!hand.complete||!hand.naturalWidth))throw new Error('No se pudo cargar la imagen de la mano.');
     const plan=prepare(paths,{microstrokes,passesById}),handHeight=height*1.1*size/100,handWidth=includeHand?handHeight*hand.naturalWidth/hand.naturalHeight:0;
-    return {canvas,draw(progress,colorOpacity=0){
+    function inspect(progress){
+      const state=plan.sample(progress),active=state.active,point=active?paths[active.index].element.getPointAtLength(active.distance):null;
+      return {fractions:state.fractions,completed:paths.filter((p,i)=>state.fractions[i]>=1).map(p=>p.id),
+        revealedMicrostrokes:paths.filter((p,i)=>microstrokes==='reveal'&&passesById[p.id]==='micro'&&state.fractions[i]>=1).map(p=>p.id),
+        active:active?{id:paths[active.index].id,index:active.index,progress:state.fractions[active.index],distance:active.distance}:null,
+        hand:point?{x:point.x,y:point.y,orientation:0,visible:includeHand}:null,
+        transition:{kind:'instant',duration:0}};
+    }
+    return {canvas,inspect,draw(progress,colorOpacity=0){
       const state=plan.sample(progress);
       base.setTransform(1,0,0,1,0,0);base.clearRect(0,0,width,height);base.setTransform(scale,0,0,scale,x-box.x*scale,y-box.y*scale);
       paths.forEach((item,i)=>{const f=state.fractions[i];if(f<=0)return;base.strokeStyle=item.color;base.lineWidth=item.width;base.lineCap=item.cap;base.lineJoin=item.join;
         base.setLineDash(f<1&&item.length?[item.length,item.length]:[]);base.lineDashOffset=item.length*(1-f);base.stroke(item.shape);});
       base.setLineDash([]);base.lineDashOffset=0;
-      ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,width,height);ctx.fillStyle='#fff';ctx.fillRect(0,0,width,height);
-      if(colorImage&&colorOpacity>0){ctx.save();ctx.globalAlpha=clamp(colorOpacity);ctx.drawImage(colorImage,x,y,box.width*scale,box.height*scale);ctx.restore();}
-      ctx.drawImage(completed,0,0);
+      ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,width,height);if(background!==null){ctx.fillStyle=background;ctx.fillRect(0,0,width,height);}
+      ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+      const color=()=>{if(layers.color&&colorImage&&colorOpacity>0){ctx.save();ctx.globalAlpha=clamp(colorOpacity);ctx.drawImage(colorImage,x,y,box.width*scale,box.height*scale);ctx.restore();}};
+      if(!colorAbove)color();
+      if(layers.shadows&&shadowImage)ctx.drawImage(shadowImage,x,y,box.width*scale,box.height*scale);
+      if(layers.ink)ctx.drawImage(completed,0,0);
+      if(colorAbove)color();
       if(includeHand&&state.active){const point=paths[state.active.index].element.getPointAtLength(state.active.distance);ctx.drawImage(hand,x+(point.x-box.x)*scale-handWidth*.0906,y+(point.y-box.y)*scale-handHeight*.0466,handWidth,handHeight);}
       return state;
-    }};
+    },dispose(){canvas.width=canvas.height=completed.width=completed.height=1;}};
   }
   const api={prepare,create,createCanvas};if(typeof module==='object'&&module.exports)module.exports=api;else root.AnimationRenderer=api;
 })(globalThis);

@@ -1,0 +1,20 @@
+#professional-png-dialog{width:min(520px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;border:1px solid var(--ui-border);border-radius:12px;padding:24px;background:var(--ui-panel);color:var(--ui-text);box-shadow:0 18px 60px #0004}
+#professional-png-dialog::backdrop{background:#0007}
+#professional-png-dialog h2{margin:0 0 20px;font-size:19px}
+#professional-png-dialog label{line-height:2}
+#professional-png-dialog input[type=number]{width:90px}
+#professional-png-dialog select,#professional-png-dialog input[type=number]{padding:6px;border:1px solid var(--ui-control-border);border-radius:5px;background:var(--ui-surface);color:var(--ui-text)}
+#professional-png-dialog fieldset{margin:18px 0;border:1px solid var(--ui-border);border-radius:6px}
+#professional-png-dialog fieldset label{margin-right:12px;white-space:nowrap}
+#professional-png-dialog button{padding:8px 14px;border:1px solid var(--ui-control-border);border-radius:6px;background:var(--ui-surface);color:var(--ui-text)}
+#professional-png-dialog #png-start{background:var(--ui-accent);color:var(--ui-on-accent);border-color:var(--ui-accent)}
+#professional-png-dialog #png-placement{color:var(--ui-muted);font-size:12px}
+#professional-video-dialog{width:min(520px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;border:1px solid var(--ui-border);border-radius:12px;padding:24px;background:var(--ui-panel);color:var(--ui-text);box-shadow:0 18px 60px #0004}
+#professional-video-dialog::backdrop{background:#0007}
+#professional-video-dialog h2{margin:0 0 20px;font-size:19px}
+#professional-video-dialog label{line-height:2}
+#professional-video-dialog input[type=number]{width:90px}
+#professional-video-dialog select,#professional-video-dialog input[type=number]{padding:6px;border:1px solid var(--ui-control-border);border-radius:5px;background:var(--ui-surface);color:var(--ui-text)}
+#professional-video-dialog button{padding:8px 14px;border:1px solid var(--ui-control-border);border-radius:6px;background:var(--ui-surface);color:var(--ui-text)}
+#professional-video-dialog #video-start{background:var(--ui-accent);color:var(--ui-on-accent);border-color:var(--ui-accent)}
+#professional-video-dialog #video-summary{color:var(--ui-muted);font-size:12px}

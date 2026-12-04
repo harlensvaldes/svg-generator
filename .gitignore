@@ -6,6 +6,10 @@ __pycache__/
 /.publication-backups/
 /.playwright-mcp/
 /.pytest_cache/
+# Local FFmpeg development tools; binaries are not distributed with Studio.
+/.work/ffmpeg-download/
+/.work/ffmpeg-local/
+/.work/video-metadata-correction/
 /output/**/profile*/
 /output/**/*-profile*/
 

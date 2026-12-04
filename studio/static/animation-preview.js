@@ -8,7 +8,7 @@
     const $=selector=>panel.querySelector(selector),handle=$('.preview-handle'),drawing=$('svg'),play=$('.preview-play');
     let opened=false,source='',frame=0,elapsed=0,started=0,position=null,drag=null;
     const renderer=AnimationRenderer.create({drawing,color:{style:{}},hand:{hidden:true,style:{}},stage:panel});
-    function paint(){renderer.render({drawingProgress:elapsed/options.duration()});}
+    function paint(){renderer.render(AnimationTimeline.evaluate({drawingDuration:options.duration(),hasColor:false},elapsed));}
     function refreshSettings(){renderer.configure(options.playback?.());if(source)paint();}
     function stop(){if(frame)cancelAnimationFrame(frame);frame=0;play.textContent='Reproducir';}
     function reset(){stop();elapsed=0;paint();}
