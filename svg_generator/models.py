@@ -29,7 +29,7 @@ class TraceOptions:
     color_count: int = 32
     color_background: str = "auto"
     color_format: str = "svg"
-    color_fill_under_ink: bool = False
+    color_fill_under_ink: bool | None = None
     color_smooth: bool = False
     shadow_format: str = "svg"
     ink_mode: str = "all"
@@ -46,6 +46,10 @@ class TraceOptions:
     stroke_order: str = "proximity"
 
     def __post_init__(self):
+        # A missing option chooses the new default only for color generation;
+        # explicit False and non-color operations retain their existing meaning.
+        if self.color_fill_under_ink is None:
+            object.__setattr__(self, 'color_fill_under_ink', self.layer == 'colors')
         if self.stroke_order not in ("proximity", "standing", "width"):
             raise ValueError("stroke_order must be 'proximity', 'standing' or 'width'")
         if self.stroke_order != "proximity" and (self.layer != "strokes" or self.shadows_only):

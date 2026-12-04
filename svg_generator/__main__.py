@@ -91,7 +91,7 @@ def main(argv=None):
                         help="Remove a uniform border background and keep main objects, or retain all visible pixels")
     parser.add_argument("--color-format", choices=("svg", "png"),
                         help="Color output format (inferred from output extension if omitted)")
-    parser.add_argument("--color-fill-under-ink", action="store_true", help="Experimentally extend nearby color under interior ink")
+    parser.add_argument("--color-fill-under-ink", action=argparse.BooleanOptionalAction, default=None, help="Extend nearby color under interior ink (default for color layers)")
     parser.add_argument("--color-smooth", action="store_true", help="Experimentally soften small color variations")
     parser.add_argument("--shadows", action="store_true", help="Append experimental geometric shadow hatching")
     parser.add_argument("--shadows-only", action="store_true",

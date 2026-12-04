@@ -94,7 +94,7 @@ class ColorGroupsTests(unittest.TestCase):
     def test_endpoint_matches_exported_svg_without_mutating_the_archive(self):
         data = sample()
         conversion = _convert(data, 90, None, "trace", False, .65, 6,
-                              color_format="both", color_smooth=True)
+                              color_format="both", color_smooth=True, color_fill_under_ink=False)
         before = conversion["zip"]
         upload = UploadFile(filename="sample.png", file=io.BytesIO(data))
         result = asyncio.run(color_groups(upload, False, True, 2, False))
@@ -111,7 +111,7 @@ class ColorGroupsTests(unittest.TestCase):
         image.save(data, format="PNG")
         raw = data.getvalue()
         conversion = _convert(raw, 90, None, "trace", False, .65, 6,
-                              color_format="both", ink_mode="magenta")
+                              color_format="both", ink_mode="magenta", color_fill_under_ink=False)
         self.assertEqual(conversion["color_group_options"]["ink_mode"], "magenta")
         upload = UploadFile(filename="magenta.png", file=io.BytesIO(raw))
         groups = asyncio.run(color_groups(upload, False, False, 2, False, "magenta"))
@@ -122,7 +122,7 @@ class ColorGroupsTests(unittest.TestCase):
 
     def test_simplified_only_endpoint_avoids_the_unused_actual_variant(self):
         data = sample()
-        both = _color_group_variants(data, inset=1)
+        both = _color_group_variants(data, inset=1, fill_under_ink=False)
         upload = UploadFile(filename="sample.png", file=io.BytesIO(data))
         edited = asyncio.run(color_groups(upload, False, False, 1, True))
         self.assertNotIn("actual", edited)
@@ -139,7 +139,7 @@ class ColorGroupsTests(unittest.TestCase):
         image.save(stream, format="PNG")
         without = _color_group_variants(stream.getvalue(), fill_under_ink=False)
         with_ink = _color_group_variants(stream.getvalue(), fill_under_ink=True)
-        self.assertEqual(without["simplified"], with_ink["simplified"])
+        self.assertNotEqual(without["simplified"], with_ink["simplified"])
 
         def contains(encoded, x, y):
             root = ET.fromstring(base64.b64decode(encoded))
@@ -154,9 +154,10 @@ class ColorGroupsTests(unittest.TestCase):
                     return True
             return False
 
+        self.assertFalse(contains(without["simplified"], 45, 35))
+        self.assertTrue(contains(with_ink["simplified"], 45, 35))
         for result in (without, with_ink):
             self.assertFalse(contains(result["simplified"], 13, 35))
-            self.assertFalse(contains(result["simplified"], 45, 35))
             self.assertFalse(contains(result["simplified"], 5, 35))
             self.assertTrue(contains(result["simplified"], 30, 35))
             self.assertTrue(contains(result["simplified"], 60, 35))
@@ -168,9 +169,9 @@ class ColorGroupsTests(unittest.TestCase):
         draw.rectangle((46, 16, 80, 63), fill="#2277cc")
         stream = io.BytesIO()
         image.save(stream, format="PNG")
-        no_inset = _color_group_variants(stream.getvalue(), inset=0)
-        inset = _color_group_variants(stream.getvalue(), inset=2)
-        self.assertEqual(_color_group_variants(stream.getvalue())["simplified"], inset["simplified"])
+        no_inset = _color_group_variants(stream.getvalue(), inset=0, fill_under_ink=False)
+        inset = _color_group_variants(stream.getvalue(), inset=2, fill_under_ink=False)
+        self.assertEqual(_color_group_variants(stream.getvalue(), fill_under_ink=False)["simplified"], no_inset["simplified"])
         self.assertEqual(no_inset["actual"], inset["actual"])
 
         def contains(encoded, x, y):

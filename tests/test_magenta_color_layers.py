@@ -41,7 +41,7 @@ def color_at(svg, x, y):
 
 class MagentaColorLayersTests(unittest.TestCase):
     def test_png_removes_magenta_and_preserves_dark_fills_and_canvas(self):
-        result = convert_image(sample(), TraceOptions(layer="colors", color_format="png", ink_mode="magenta"))
+        result = convert_image(sample(), TraceOptions(layer="colors", color_format="png", ink_mode="magenta", color_fill_under_ink=False))
         with Image.open(io.BytesIO(result.png)) as color:
             self.assertEqual(color.size, (120, 90))
             self.assertEqual(color.getpixel((35, 35)), (0, 0, 0, 255))
@@ -54,7 +54,7 @@ class MagentaColorLayersTests(unittest.TestCase):
 
     def test_simplified_svg_removes_magenta_and_respects_protection_margin(self):
         prepared = prepare_image(sample(), TraceOptions(ink_mode="magenta"))
-        common = dict(merge_distance=20, min_component_pixels=6, merge_island_pixels=48)
+        common = dict(fill_under_ink=False, merge_distance=20, min_component_pixels=6, merge_island_pixels=48)
         original, _ = color_layer(prepared, inset_pixels=0, **common)
         protected, _ = color_layer(prepared, inset_pixels=2, **common)
         self.assertEqual(ET.fromstring(protected).get("viewBox"), "0 0 120 90")

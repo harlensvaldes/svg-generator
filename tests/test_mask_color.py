@@ -50,7 +50,7 @@ class MaskColorTests(unittest.TestCase):
         for before, after in zip(copies, original):
             if isinstance(before, np.ndarray):
                 self.assertTrue(np.array_equal(before, after), 'source selection mutated')
-        png, _ = color_png(prepared, _selection=selection)
+        png, _ = color_png(prepared, _selection=selection, fill_under_ink=False)
         return np.array(Image.open(io.BytesIO(png)).convert('RGBA')), selection
 
     def test_erased_mouth_and_gray_fringe_recover_flat_skin_only(self):
@@ -117,7 +117,7 @@ class MaskColorTests(unittest.TestCase):
 
     def test_added_only_and_no_edits_leave_color_unchanged(self):
         prepared = prepare_image(face_image(), TraceOptions())
-        expected, _ = color_png(prepared)
+        expected, _ = color_png(prepared, fill_under_ink=False)
         for edits in ([], [{'mode': 'add', 'size': 7, 'points': [[40, 35], [60, 35]]}]):
             pixels, _ = self.selection(edits=edits)
             self.assertTrue(np.array_equal(pixels, np.array(Image.open(io.BytesIO(expected)))))
@@ -157,7 +157,7 @@ class MaskColorTests(unittest.TestCase):
         from svg_generator.mask_color import edited_color_selection
         from svg_generator.color_regions import color_layer
         data = face_image()
-        result = _convert(data, 90, None, 'trace', False, .65, 6, color_format='both', mask_edits=ERASE)
+        result = _convert(data, 90, None, 'trace', False, .65, 6, color_format='both', mask_edits=ERASE, color_fill_under_ink=False)
         pixels = png_pixels(result['files']['color.png']['data'])
         self.assertEqual(tuple(pixels[45, 50]), (*SKIN, 255))
         self.assertEqual(result['color_group_options']['mask_edits'], ERASE)
@@ -167,10 +167,10 @@ class MaskColorTests(unittest.TestCase):
             self.assertEqual(zipped.getpixel((50, 45)), (*SKIN, 255))
         prepared = prepare_image(data, TraceOptions())
         selection = edited_color_selection(prepared, ERASE)
-        svg, _ = color_layer(prepared, _selection=selection)
+        svg, _ = color_layer(prepared, _selection=selection, fill_under_ink=False)
         self.assertEqual(base64.b64decode(result['files']['color.svg']['data']).decode(), svg)
         self.assertEqual(color_at(svg, 50, 45), '#ffc080')
-        groups = _color_group_variants(data, inset=0, mask_edits=result['color_group_options']['mask_edits'])
+        groups = _color_group_variants(data, inset=0, mask_edits=result['color_group_options']['mask_edits'], fill_under_ink=False)
         self.assertEqual(base64.b64decode(groups['actual']).decode(), svg)
         self.assertEqual(color_at(base64.b64decode(groups['simplified']).decode(), 50, 45), '#ffc080')
         self.assertTrue(ElementTree.fromstring(base64.b64decode(groups['simplified'])).findall('{*}path'))

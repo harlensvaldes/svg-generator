@@ -225,11 +225,11 @@ def _adjust_selection(prepared, selection, fill_under_ink, smooth):
     """Optionally reconstruct only nearby interior ink and soften small variations."""
     foreground, ink, background, recovered, recovered_rgb = selection
     if not fill_under_ink and not smooth:
-        return selection, {"filled_under_ink_pixels": 0, "smoothed_pixels": 0}
+        return selection, {"filled_under_ink_pixels": 0, "cleaned_ink_transition_pixels": 0, "smoothed_pixels": 0}
     rgb = recovered_rgb.copy() if recovered_rgb is not None else prepared.rgb.copy()
     ink = ink.copy()
     changed = recovered.copy()
-    filled_count = smoothed_count = 0
+    filled_count = smoothed_count = fringe_count = 0
     visible = foreground & ~ink & (prepared.alpha > 0)
     if fill_under_ink and visible.any() and ink.any():
         # Samples directly beside removed ink can still contain dark,
@@ -238,7 +238,11 @@ def _adjust_selection(prepared, selection, fill_under_ink, smooth):
         interior = ndimage.binary_erosion(visible, iterations=2, border_value=0)
         luminance = rgb @ np.array([0.299, 0.587, 0.114])
         substantial_dark = ndimage.binary_opening(visible & (luminance < 100), iterations=3)
-        seeds = interior & ((luminance >= 100) | substantial_dark)
+        # This exclusion is for sampling color, not for extraction or a user
+        # protection margin: blend pixels immediately next to ink are not
+        # reliable color seeds, even when they are chromatic.
+        ink_rim = ndimage.binary_dilation(ink, structure=np.ones((3, 3), bool), iterations=2)
+        seeds = interior & ~ink_rim & ((luminance >= 100) | substantial_dark)
         if seeds.any():
             distance, indices = ndimage.distance_transform_edt(~seeds, return_indices=True)
         else:
@@ -248,7 +252,28 @@ def _adjust_selection(prepared, selection, fill_under_ink, smooth):
         radius = max(2, min(24, round(min(foreground.shape) * 0.012)))
         # The seed is deliberately at least two pixels from the ink; allow
         # that offset in addition to the width of the gap to reconstruct.
-        fill = ink & foreground & (boundary > 2) & (distance <= radius + 2)
+        fill = ink & foreground & (boundary > 2) & (distance <= radius + 4)
+        if indices is not None:
+            # Only repair a local visible pixel when it is consistent with a
+            # mixture of the neighboring clean fill and the structural ink.
+            # This catches colored antialiasing that the binary ink mask does
+            # not classify, without globally filtering any color or darkness.
+            candidates = ink_rim & ~ink & foreground & (boundary > 2) & (distance <= radius + 4) & (prepared.alpha > 0)
+            y, x = np.nonzero(candidates)
+            if len(y):
+                reference = rgb[indices[0, y, x], indices[1, y, x]].astype(np.float32)
+                observed = rgb[y, x].astype(np.float32)
+                ink_color = np.array([255, 0, 255] if getattr(prepared, 'ink_mode', 'all') == 'magenta' else [0, 0, 0], dtype=np.float32)
+                direction = ink_color - reference
+                norm = np.sum(direction * direction, axis=1)
+                amount = np.divide(np.sum((observed - reference) * direction, axis=1), norm, out=np.zeros_like(norm), where=norm > 0)
+                predicted = reference + amount[:, None] * direction
+                error = np.max(np.abs(observed - predicted), axis=1)
+                residual = (norm >= 30 ** 2) & (amount >= .10) & (amount <= .98) & (error <= 14) & (np.max(np.abs(observed-reference), axis=1) >= 8)
+                yy, xx = y[residual], x[residual]
+                rgb[yy, xx] = reference[residual].astype(np.uint8)
+                changed[yy, xx] = True
+                fringe_count = int(residual.sum())
         if fill.any():
             y, x = np.nonzero(fill)
             rgb[y, x] = rgb[indices[0, y, x], indices[1, y, x]]
@@ -265,10 +290,10 @@ def _adjust_selection(prepared, selection, fill_under_ink, smooth):
         rgb[soften] = median[soften]
         changed |= soften
         smoothed_count = int(soften.sum())
-    return (foreground, ink, background, changed, rgb), {"filled_under_ink_pixels": filled_count, "smoothed_pixels": smoothed_count}
+    return (foreground, ink, background, changed, rgb), {"filled_under_ink_pixels": filled_count, "cleaned_ink_transition_pixels": fringe_count, "smoothed_pixels": smoothed_count}
 
 
-def color_png(prepared, background_mode="auto", *, _selection=None, fill_under_ink=False, smooth=False):
+def color_png(prepared, background_mode="auto", *, _selection=None, fill_under_ink=True, smooth=False):
     """Create a transparent color-only PNG at the source dimensions."""
     selection = _selection if _selection is not None else _color_selection(prepared, background_mode)
     (foreground, line_art, background_report, recovered, recovered_rgb), adjustments = _adjust_selection(prepared, selection, fill_under_ink, smooth)
@@ -291,7 +316,7 @@ def color_png(prepared, background_mode="auto", *, _selection=None, fill_under_i
     }
 
 
-def color_layer(prepared, max_colors=32, background_mode="auto", *, _selection=None, fill_under_ink=False, smooth=False, merge_distance=0, min_component_pixels=1, merge_island_pixels=0, inset_pixels=0):
+def color_layer(prepared, max_colors=32, background_mode="auto", *, _selection=None, fill_under_ink=True, smooth=False, merge_distance=0, min_component_pixels=1, merge_island_pixels=0, inset_pixels=0):
     """Return fill-only SVG and summary for an illustration with flat colors.
 
     Dark neutral lines are treated as line art; substantial gray fills are retained.

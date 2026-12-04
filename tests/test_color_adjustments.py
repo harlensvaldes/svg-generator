@@ -22,7 +22,7 @@ class ColorAdjustmentTests(unittest.TestCase):
 
     def test_interior_ink_is_filled_without_coloring_background(self):
         data = self.image()
-        plain = convert_image(data, TraceOptions(layer="colors", color_format="png"))
+        plain = convert_image(data, TraceOptions(layer="colors", color_format="png", color_fill_under_ink=False))
         filled = convert_image(data, TraceOptions(layer="colors", color_format="png", color_fill_under_ink=True))
         a = np.asarray(Image.open(io.BytesIO(plain.png)).convert("RGBA"))
         b = np.asarray(Image.open(io.BytesIO(filled.png)).convert("RGBA"))
@@ -79,6 +79,31 @@ class ColorAdjustmentTests(unittest.TestCase):
         adjusted, _ = _adjust_selection(prepared, selection, True, False)
         self.assertEqual(tuple(adjusted[4][50, 50]), (45, 48, 55))
         self.assertFalse(adjusted[1][50, 50])
+
+    def test_defaults_and_explicit_legacy_value(self):
+        self.assertTrue(TraceOptions(layer="colors").color_fill_under_ink)
+        self.assertFalse(TraceOptions(layer="colors", color_fill_under_ink=False).color_fill_under_ink)
+        self.assertFalse(TraceOptions().color_fill_under_ink)
+        filled = convert_image(self.image(), TraceOptions(layer="colors", color_format="png"))
+        self.assertEqual(Image.open(io.BytesIO(filled.png)).getpixel((60, 50))[3], 255)
+
+    def test_transition_reconstruction_is_local_and_preserves_dark_fill(self):
+        from dataclasses import replace
+        prepared = prepare_image(self.image(), TraceOptions())
+        rgb = np.empty_like(prepared.rgb)
+        rgb[:] = (200, 120, 80)
+        rgb[:, 49:51] = (0, 0, 0)
+        rgb[:, 48] = (100, 60, 40)  # 50% blend of fill and black ink
+        rgb[20:35, 75:90] = (20, 25, 30)  # legitimate dark fill
+        foreground = np.ones(rgb.shape[:2], dtype=bool)
+        ink = np.zeros_like(foreground)
+        ink[:, 49:51] = True
+        selection = (foreground, ink, {"status": "detected"}, np.zeros_like(ink), None)
+        adjusted, metrics = _adjust_selection(replace(prepared, rgb=rgb), selection, True, False)
+        self.assertEqual(tuple(adjusted[4][50, 48]), (200, 120, 80))
+        self.assertEqual(tuple(adjusted[4][25, 80]), (20, 25, 30))
+        self.assertGreater(metrics["cleaned_ink_transition_pixels"], 0)
+        np.testing.assert_array_equal(adjusted[4][:, 60:], rgb[:, 60:])
 
     def test_options_require_color_layer(self):
         with self.assertRaises(ValueError):
