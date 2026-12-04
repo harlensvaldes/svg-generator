@@ -1,6 +1,6 @@
 {
   "name": "organizador-trazos",
-  "version": "1.0.0",
+  "version": "1.1.0-rc.1",
   "skills": [
     {
       "name": "inspeccion-trazos",
@@ -22,25 +22,38 @@
       "payloadFiles": 15,
       "installedPayloadMatches": "checked by verify_install.py",
       "individualArchiveSha256": "0a0a88acfb2d45bb570f9e0a124f5ec7b6b5dce91bf0134974214c507ab85a19"
+    },
+    {
+      "name": "optimizacion-geometrica",
+      "version": "0.1.0-rc.1",
+      "installedPayloadMatches": "checked by verify_install.py",
+      "individualArchiveSha256": "952ca84057ef73c370167c2b95ae253e86a5637e9db0c900a52174af030872b9",
+      "payloadFiles": 14
     }
   ],
   "sharedDependency": {
     "name": "trazos-deterministas",
     "version": "0.1.0-rc.4",
     "contract": 1,
-    "packageSha256": "2d297c0ce0aac1a5ff0b332e30506e2742b56e70c56bbd210062c009b49092a2",
     "editorDocumentSha256Lf": "fb490ce214052d3dc700c4dd114da8ece72e808f96c229904565697beccff59d",
     "bundled": false,
     "installation": "One external shared distribution; see INSTALLATION.md"
   },
   "modelSelection": "Inherited from native session; no fixed provider/model in portable core or adapter",
-  "compatibility": "Accepted professional cases plus fresh native initialization in tested environment; per-assignment validation required; see LIMITATIONS.md",
+  "compatibility": "Current source pins plus live discovery required; prior skills unchanged; candidate, not stable promotion",
   "organization": {
     "name": "studio-organization",
     "version": "0.1.0-rc.2",
     "contract": 1,
-    "packageSha256": "1e5bf3cb8a46ef24e85a8664aa85be3888d1baa7c7b9705fc1da8f79acc5882d",
     "bundled": false,
     "installation": "One existing compatible TrazoStudio; not a standalone server"
-  }
+  },
+  "status": "candidate; first microstroke operational validation pending",
+  "historicalDependencyArchives": {
+    "sharedModule": "2d297c0ce0aac1a5ff0b332e30506e2742b56e70c56bbd210062c009b49092a2",
+    "organization": "1e5bf3cb8a46ef24e85a8664aa85be3888d1baa7c7b9705fc1da8f79acc5882d",
+    "note": "Historical baselines only; not certification of current geometric extensions"
+  },
+  "runtimeSnapshot": ".agents/skills/optimizacion-geometrica/runtime-sources.json",
+  "integration": ".agents/skills/optimizacion-geometrica/references/integracion.md"
 }

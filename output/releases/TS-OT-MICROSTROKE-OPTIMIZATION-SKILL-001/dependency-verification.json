@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "offlineDescriptor": {
+    "tool": {
+      "name": "trazos-deterministas",
+      "version": "0.1.0-rc.4",
+      "contract": 1
+    },
+    "editorDocument": {
+      "origin": "repositorio",
+      "path": "studio/static/editor-document.js",
+      "sha256Lf": "fb490ce214052d3dc700c4dd114da8ece72e808f96c229904565697beccff59d",
+      "pinned": "fb490ce214052d3dc700c4dd114da8ece72e808f96c229904565697beccff59d",
+      "matches": true
+    },
+    "organization": {
+      "name": "studio-organization",
+      "version": "0.1.0-rc.2",
+      "contract": 1,
+      "methods": [
+        "getCapabilities",
+        "getDocument",
+        "diagnose",
+        "diagnosticResults",
+        "diagnosticEvidence",
+        "compareGeometry",
+        "inspect",
+        "query",
+        "select",
+        "simulateOrganization",
+        "applyOrganization",
+        "simulateDeleteStrokes",
+        "inspectDeletionImpact",
+        "deleteStrokes",
+        "findMergeCandidates",
+        "simulateMergeStrokes",
+        "mergeStrokes",
+        "undo",
+        "redo",
+        "getRequestStatus",
+        "reconcile"
+      ]
+    }
+  },
+  "snapshotSha256": "91f3dc2b399f2441e8f6938c1b30b13f9594239a72bb6949f4ecc7e065cab9cd",
+  "liveStudio": "separate discovery required"
+}

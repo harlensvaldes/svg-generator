@@ -1,0 +1,256 @@
+{
+  "schema": 1,
+  "snapshot": "TS-OT-MICROSTROKE-OPTIMIZATION-SKILL-001",
+  "scope": "current source extensions; historical archive hashes do not certify these additions",
+  "extensions": [
+    "TS-ENGINE-GEOMETRIC-DIAGNOSTICS-001",
+    "TS-ENGINE-STROKE-DELETION-001",
+    "TS-ENGINE-STROKE-MERGE-EXACT-001",
+    "TS-ENGINE-STROKE-MERGE-PROXIMITY-001",
+    "TS-PROJECT-PERSISTENCE-INTEGRITY-001"
+  ],
+  "dependency": {
+    "version": "0.1.0-rc.4",
+    "contract": 1,
+    "editorDocumentSha256Lf": "fb490ce214052d3dc700c4dd114da8ece72e808f96c229904565697beccff59d"
+  },
+  "organization": {
+    "version": "0.1.0-rc.2",
+    "contract": 1
+  },
+  "requiredMethods": [
+    "getCapabilities",
+    "getDocument",
+    "inspect",
+    "query",
+    "select",
+    "diagnose",
+    "diagnosticResults",
+    "diagnosticEvidence",
+    "compareGeometry",
+    "simulateDeleteStrokes",
+    "inspectDeletionImpact",
+    "deleteStrokes",
+    "findMergeCandidates",
+    "simulateMergeStrokes",
+    "mergeStrokes",
+    "getRequestStatus",
+    "reconcile",
+    "undo",
+    "redo"
+  ],
+  "sharedModuleSource": [
+    {
+      "path": "bin/trazos.js",
+      "sha256Lf": "6b39bb92968aa70f5d46598f4540476972e1c2c9e8ef30ddde2b23a1fa154f5f"
+    },
+    {
+      "path": "editor-document.lock.json",
+      "sha256Lf": "96d7199864e653920d84e5cf533c316bf6a1f04906476bb45d6fee4cc6dc6ce0"
+    },
+    {
+      "path": "package.json",
+      "sha256Lf": "71097c25c7405cf26ddd678fc2e36ada1315b9495742468c7ff98898c072181b"
+    },
+    {
+      "path": "schemas/captura.schema.json",
+      "sha256Lf": "b05a064f5f81abbcaa97526be218c5acfa559e8fa3b153c889433d2b5774acf0"
+    },
+    {
+      "path": "schemas/inventario.schema.json",
+      "sha256Lf": "3fc159f0f902f55ab7f71b37f42906bcccceae2dee0725ac8a6b971cf699aa03"
+    },
+    {
+      "path": "schemas/inversiones.schema.json",
+      "sha256Lf": "b716144ada2b4e94daca0d594e4fd9d8e405d51f998cb37003891012f797bfff"
+    },
+    {
+      "path": "schemas/validacion.schema.json",
+      "sha256Lf": "71fb4eb0e32811e3c9360da2053877d7b6a8aba7bb952ac2650b50c0098a05d1"
+    },
+    {
+      "path": "src/canonical.js",
+      "sha256Lf": "048f528fb31c5a81f2994029ab3234624fc01d3e06c3e42ad6ffb93ac495eb74"
+    },
+    {
+      "path": "src/capture.js",
+      "sha256Lf": "d3d6d3bc6d871593b6669d21d7d508e957b9fea7810414496be89a25784fc772"
+    },
+    {
+      "path": "src/deletion-panel.js",
+      "sha256Lf": "130c264f4ba578ac784d5603e69cea1d4279cefb88f4b6c991419276ce795fbe"
+    },
+    {
+      "path": "src/deletion.js",
+      "sha256Lf": "930c61dc63a211bdc5b6fe9ce21275cd90db7b840005d94376b8a67fd83c6555"
+    },
+    {
+      "path": "src/diagnostic-panel.js",
+      "sha256Lf": "2f0d4c16158bc62ae46f2bbe8d85c60b26dfc4924b255083df0d930a5736af7f"
+    },
+    {
+      "path": "src/diagnostics.js",
+      "sha256Lf": "1369f0bd19783d7f0c7b1789f41173242dbbf246f974618ce34beb913e5cfbe2"
+    },
+    {
+      "path": "src/geometry.js",
+      "sha256Lf": "802b4c90114827c87a8163ee5e7814e04a7b6605bb926aae0e142c22a454ff53"
+    },
+    {
+      "path": "src/index.js",
+      "sha256Lf": "3ae62aeee8333c283f85097b12bfe3673e4fec2436db3870baa8993d9b566175"
+    },
+    {
+      "path": "src/inspector.js",
+      "sha256Lf": "f737754cb2767372559cf136af6b425fd7600ed697c1decac4baa2fefdf32968"
+    },
+    {
+      "path": "src/integrity.js",
+      "sha256Lf": "8cd222145a8cc6837e329dc8a9d274095dab1e25ac8a10b724e5414a959db9f1"
+    },
+    {
+      "path": "src/inversions.js",
+      "sha256Lf": "8819dd464f9317036deb5f8530e5d3c0dbd8ef40eb6a335636ac98938bca14f3"
+    },
+    {
+      "path": "src/merge-panel.js",
+      "sha256Lf": "7eed096b8122b9446cfd9977b75a6adaa0b181b55c0e33767bb4089b9441cd5e"
+    },
+    {
+      "path": "src/merge.js",
+      "sha256Lf": "3f8d8e1c9d4a8b1127cb0b09bb4fc39d3a665ed6deadc4bae177499c56276d44"
+    },
+    {
+      "path": "src/node.js",
+      "sha256Lf": "f862c9dbb65d1493203a83a7250792e426805043d3e1b707e7d974dc1b89dbcc"
+    },
+    {
+      "path": "src/project.js",
+      "sha256Lf": "27d0864fee59f27a4cc04e1d60117136a67ddf783913bd4189657c4635d518cb"
+    },
+    {
+      "path": "src/render.js",
+      "sha256Lf": "385c606d712f3b8d0b67060be4faf9fd47a386841d5580d38be94bbb42b9a68b"
+    },
+    {
+      "path": "viewer/boot.js",
+      "sha256Lf": "9254b7f7ab641910a733d3fc78df9d37ed0411103eff6ab8d00be52150c06634"
+    },
+    {
+      "path": "viewer/viewer.js",
+      "sha256Lf": "4007beab34f7b2df2fbde4a74bd95ba6199ff41f728017ddfe4f07816aff38d2"
+    }
+  ],
+  "organizationSource": [
+    {
+      "path": "studio/static/animation-export.js",
+      "sha256Lf": "e8f87f4877c2d4045e47167b71e9f2ffd32bf9d7e0be25930eb61fc6107d9436"
+    },
+    {
+      "path": "studio/static/animation-player.js",
+      "sha256Lf": "5f424ac3cfc04190ad12b3b660a4a6ff967f222f5db1b5b3e8d57f62a348bd4a"
+    },
+    {
+      "path": "studio/static/animation-preview.js",
+      "sha256Lf": "860e3e3bc93ae6ca53e8cbdcbfa12c6820e8cb8881181faa613826ea453a25eb"
+    },
+    {
+      "path": "studio/static/animation-renderer.js",
+      "sha256Lf": "d7a82707b8fb972a8c6f986eaec45a006669cba73d38cda2f8c73644a3ba460d"
+    },
+    {
+      "path": "studio/static/animation-timeline.js",
+      "sha256Lf": "623817ee75d0435f79a563f194fc616640e52b1b93fc834b49fa907e0b2b946c"
+    },
+    {
+      "path": "studio/static/app.js",
+      "sha256Lf": "3da0624bc4a9918aa52a6728ffeb8af4fd800c5e29828ba7ddaf96e0fe373944"
+    },
+    {
+      "path": "studio/static/color-regions.js",
+      "sha256Lf": "a32cfbdb0dc6e6c88d71de0f2c2e60e06e336c0e135e55588a39b717528020a1"
+    },
+    {
+      "path": "studio/static/editor-document.js",
+      "sha256Lf": "fb490ce214052d3dc700c4dd114da8ece72e808f96c229904565697beccff59d"
+    },
+    {
+      "path": "studio/static/extras.css",
+      "sha256Lf": "7884a85879960e1fb4ec1af3ea60ddb216ee2ef4defabcb8739b4658ed030bc1"
+    },
+    {
+      "path": "studio/static/flat-color-state.js",
+      "sha256Lf": "541e7545ff422637021b9d32f092b2a8e803a0f7a2e4e4a480c668411a385ff8"
+    },
+    {
+      "path": "studio/static/flat-color-workspace.css",
+      "sha256Lf": "85e03b336ab2e5f81d1d36975dd099e453125c3c0a4a590764d1a422d2a9b4e0"
+    },
+    {
+      "path": "studio/static/flat-color-workspace.js",
+      "sha256Lf": "eca6e0c3c3b24b82ddeeabe20dbdac80e6de42d46970018644e04a1d5c6b03d8"
+    },
+    {
+      "path": "studio/static/index.html",
+      "sha256Lf": "b0dd6b9b516c766ec978f451d9be8b2d0c6d35c5d7e9b80eb75a568838faffec"
+    },
+    {
+      "path": "studio/static/mask-raster.js",
+      "sha256Lf": "a437598d70dc79f4fd5d68489cc6018e238dc0c12d238ff47ae2d842bb825920"
+    },
+    {
+      "path": "studio/static/stroke-inspector.css",
+      "sha256Lf": "12f33ba1e823361376164c0c4e493e1c132d7d39c5bef48118a883c5b800ee8e"
+    },
+    {
+      "path": "studio/static/stroke-inspector.js",
+      "sha256Lf": "eb47983171693fcaa5ba0b773379b279cca3d44286333ad94c5d1942f0d960f5"
+    },
+    {
+      "path": "studio/static/stroke-lasso.js",
+      "sha256Lf": "1ba098e2f0c96870ed74ed664f0f56e0646449b21e9aa3b7fed984f6cbf34d2e"
+    },
+    {
+      "path": "studio/static/stroke-presets.js",
+      "sha256Lf": "b11e078563b559dc1d780827fd4e5bf214c8f88e27067cfe31bafd901d18e48e"
+    },
+    {
+      "path": "studio/static/stroke-selection.js",
+      "sha256Lf": "4ae261c519eb19467e1dd43434160dcfcfc1c71ea7f9d6dfa2cfadb65734bd72"
+    },
+    {
+      "path": "studio/static/stroke-workspace.js",
+      "sha256Lf": "b9fef7abaea436a409c977f6bb6917b81525e73cc07d1f1214ad00bfeb68dd60"
+    },
+    {
+      "path": "studio/static/structured-organization.js",
+      "sha256Lf": "178c4a9c6fff2a46b340bf00a888eb7d60d82c7b45fea3b80256226af768fa75"
+    },
+    {
+      "path": "studio/static/studio-editor.css",
+      "sha256Lf": "a80c58ec998cc6a68544494df8f4e8f3fa1d20c1c9e04653c53d149c3f3c61ba"
+    },
+    {
+      "path": "studio/static/studio-editor.js",
+      "sha256Lf": "661baa9f9546bae6e5f30635adcaf48a7c1827c675928e4e15bf0fdd5046d9b6"
+    },
+    {
+      "path": "studio/static/studio-theme.js",
+      "sha256Lf": "f5956547ccd675c1693b68dd011d8748c1c7b42cfc42d2ff8bc9b709948a0409"
+    },
+    {
+      "path": "studio/static/style.css",
+      "sha256Lf": "555b1017c06d7f3eeed4ade1efea8ece77c8888e8da6ac9afd0fa01352379f6e"
+    },
+    {
+      "path": "studio/static/theme.css",
+      "sha256Lf": "190c290e2f804328ea682d68783c3c44078c98c90bf07aa8923e585ba49e1479"
+    },
+    {
+      "path": "studio/static/workspace-layout.js",
+      "sha256Lf": "8b9c7fd9257b6a9f3f3c969f26e0d9eadeac06175b2d76768ce74562cf57d511"
+    }
+  ],
+  "liveDiscoveryRequired": true,
+  "runtimeBundled": false
+}

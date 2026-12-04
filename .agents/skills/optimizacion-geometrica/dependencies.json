@@ -1,0 +1,53 @@
+{
+  "name": "optimizacion-geometrica",
+  "version": "0.1.0-rc.1",
+  "status": "candidate; first operational validation pending",
+  "skills": {
+    "inspeccion-trazos": "0.1.0",
+    "organizador-estudio": "2.0.0",
+    "validacion-secuencia": "0.1.0"
+  },
+  "sharedDependency": {
+    "name": "trazos-deterministas",
+    "version": "0.1.0-rc.4",
+    "contract": 1,
+    "editorDocumentSha256Lf": "fb490ce214052d3dc700c4dd114da8ece72e808f96c229904565697beccff59d",
+    "bundled": false
+  },
+  "organization": {
+    "name": "studio-organization",
+    "version": "0.1.0-rc.2",
+    "contract": 1,
+    "bundled": false
+  },
+  "requiredMethods": [
+    "getCapabilities",
+    "getDocument",
+    "inspect",
+    "query",
+    "diagnose",
+    "diagnosticResults",
+    "diagnosticEvidence",
+    "compareGeometry",
+    "simulateDeleteStrokes",
+    "inspectDeletionImpact",
+    "deleteStrokes",
+    "findMergeCandidates",
+    "simulateMergeStrokes",
+    "mergeStrokes",
+    "getRequestStatus",
+    "reconcile"
+  ],
+  "runtimeSnapshot": {
+    "path": "runtime-sources.json",
+    "sha256": "91f3dc2b399f2441e8f6938c1b30b13f9594239a72bb6949f4ecc7e065cab9cd"
+  },
+  "extensions": [
+    "TS-ENGINE-GEOMETRIC-DIAGNOSTICS-001",
+    "TS-ENGINE-STROKE-DELETION-001",
+    "TS-ENGINE-STROKE-MERGE-EXACT-001",
+    "TS-ENGINE-STROKE-MERGE-PROXIMITY-001",
+    "TS-PROJECT-PERSISTENCE-INTEGRITY-001"
+  ],
+  "compatibility": "Base identity alone is insufficient. Verify pinned current source snapshot and actual page discovery. Historical dependency ZIP hashes do not certify these extensions."
+}

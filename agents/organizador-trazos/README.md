@@ -1,5 +1,5 @@
-# organizador-trazos · 1.0.0
+# organizador-trazos · 1.1.0-rc.1
 
-Release estable autorizada en TS-OT-RELEASE-1.0.0-001. [Limitaciones](LIMITATIONS.md). [Núcleo portable](CORE.md) · [Instalación](INSTALLATION.md) · [Dependencias](dependencies.json) · [Alcance](CHANGE-SCOPE.md).
+Candidata de TS-OT-MICROSTROKE-OPTIMIZATION-SKILL-001, con la misma identidad nativa existente. Integra los tres skills estables y optimizacion-geometrica 0.1.0-rc.1 como acabado breve posterior a organización. No promueve paquetes ni crea otro agente.
 
-Especialista autónomo que utiliza tres skills independientes y herramientas existentes. El paquete completo incluye sus cargas exactas, perfil nativo y verificador; no duplica implementaciones del producto. Portabilidad documental, instalación efectiva y reconocimiento nativo se acreditan por separado. La inicialización no demuestra competencia artística ni persistencia de otro proyecto. Hereda modelo, permisos y herramientas; no fija proveedor. Detenerse ante capacidades ausentes solo en el alcance afectado.
+Entrada portable: [núcleo](CORE.md); perfil `.codex/agents/organizador-trazos.toml`. Contrato: `.agents/skills/optimizacion-geometrica/references/integracion.md` desde la raíz del proyecto. Instalación estable previa preservada en backup de misión y ZIP 1.0.0.
