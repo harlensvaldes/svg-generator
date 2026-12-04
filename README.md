@@ -134,7 +134,7 @@ Generated references: [basic lion](examples/referencias/leon-variantes/leon-basi
 
 - Zones and automatic ordering are geometric. They may require lasso corrections and do not recognize object names. Silhouette and microdetail classification is approximate and does not remove strokes.
 - Thin lines and pencil textures may fragment.
-- The color layer may leave gaps or dark edges next to outlines. Filling under strokes and smoothing are optional and experimental and may introduce artifacts.
+- The color layer may leave gaps or dark edges next to outlines. Filling under strokes is enabled by default for new color generation; smoothing is optional. Reconstruction is approximate and can alter shading close to ink.
 - Shadows and outer-edge detection are experimental.
 - Animation, GIF and MP4 use the available edited color if groups have been analyzed. The original ZIP does not include palette changes.
 - **VideoScribe compatibility:** the SVG is designed for that tool, but importing and animation must be checked in your version. A correct appearance alone does not prove that it animates correctly.

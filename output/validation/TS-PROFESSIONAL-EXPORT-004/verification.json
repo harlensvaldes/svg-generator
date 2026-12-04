@@ -1,0 +1,110 @@
+{
+  "fullhd": {
+    "probe": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1920,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_transfer": "iec61966-2-1",
+          "color_primaries": "bt709",
+          "r_frame_rate": "30/1",
+          "avg_frame_rate": "30/1",
+          "nb_read_frames": "600"
+        }
+      ],
+      "format": {
+        "duration": "20.000000"
+      }
+    },
+    "frameCount": 600,
+    "maxPtsErrorSeconds": 3.3333333604446125e-07,
+    "fullDecodeReturnCode": 0,
+    "comparisons": {
+      "initial": {
+        "frame": 0,
+        "meanAbsoluteRgb": 0.0,
+        "maxAbsoluteRgb": 0
+      },
+      "middle": {
+        "frame": 300,
+        "meanAbsoluteRgb": 0.2571876607510288,
+        "maxAbsoluteRgb": 56
+      },
+      "fade": {
+        "frame": 592,
+        "meanAbsoluteRgb": 1.217255819187243,
+        "maxAbsoluteRgb": 91
+      },
+      "final": {
+        "frame": 599,
+        "meanAbsoluteRgb": 2.046249196244856,
+        "maxAbsoluteRgb": 173
+      }
+    },
+    "h264ColorCodes": {
+      "colour_primaries": 1,
+      "transfer_characteristics": 13,
+      "matrix_coefficients": 1,
+      "video_full_range_flag": 0
+    }
+  },
+  "4k": {
+    "probe": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 3840,
+          "height": 2160,
+          "pix_fmt": "yuv420p",
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_transfer": "iec61966-2-1",
+          "color_primaries": "bt709",
+          "r_frame_rate": "60/1",
+          "avg_frame_rate": "60/1",
+          "nb_read_frames": "1200"
+        }
+      ],
+      "format": {
+        "duration": "20.000000"
+      }
+    },
+    "frameCount": 1200,
+    "maxPtsErrorSeconds": 3.3333333604446125e-07,
+    "fullDecodeReturnCode": 0,
+    "comparisons": {
+      "initial": {
+        "frame": 0,
+        "meanAbsoluteRgb": 0.0,
+        "maxAbsoluteRgb": 0
+      },
+      "middle": {
+        "frame": 600,
+        "meanAbsoluteRgb": 0.1845383230452675,
+        "maxAbsoluteRgb": 68
+      },
+      "fade": {
+        "frame": 1185,
+        "meanAbsoluteRgb": 0.903461009837963,
+        "maxAbsoluteRgb": 74
+      },
+      "final": {
+        "frame": 1199,
+        "meanAbsoluteRgb": 1.42945513438786,
+        "maxAbsoluteRgb": 144
+      }
+    },
+    "h264ColorCodes": {
+      "colour_primaries": 1,
+      "transfer_characteristics": 13,
+      "matrix_coefficients": 1,
+      "video_full_range_flag": 0
+    }
+  }
+}

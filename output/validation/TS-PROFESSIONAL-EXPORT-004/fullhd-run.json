@@ -1,0 +1,39 @@
+{
+  "metadata": {
+    "status": "completed",
+    "metadata": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1920,
+          "height": 1080,
+          "avg_frame_rate": "30/1",
+          "nb_read_frames": "600"
+        }
+      ],
+      "format": {
+        "duration": "20.000000"
+      }
+    },
+    "bytes": 3481248
+  },
+  "plan": {
+    "fps": 30,
+    "count": 600,
+    "requestedDuration": 20000,
+    "encodedDuration": 20000,
+    "quantizationError": 0
+  },
+  "stats": {
+    "started": 12940.600000000093,
+    "renderMs": 39246.49999999814,
+    "uploadMs": 5580.800000004936,
+    "maxRenderMs": 323,
+    "elapsedMs": 47588.5
+  },
+  "seconds": 47.612200000000186,
+  "heap": 33408425,
+  "bytes": 3481267,
+  "metadataCorrection": "Lossless H.264 metadata remux; no re-encoding"
+}
