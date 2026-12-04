@@ -1,0 +1,150 @@
+{
+  "mandate": "TS-ENGINE-CONSOLIDATION-001",
+  "regression": {
+    "python": {
+      "passed": 339,
+      "failed": 0,
+      "exitCode": 0
+    },
+    "node": {
+      "total": 489,
+      "passed": 488,
+      "failed": 0,
+      "skipped": 1,
+      "exitCode": 0
+    },
+    "totalPassed": 827
+  },
+  "packages": {
+    "status": "PASS",
+    "packages": [
+      {
+        "name": "inspeccion-trazos",
+        "version": "0.1.0",
+        "crc": "PASS",
+        "files": 15,
+        "manifestEntries": 13,
+        "shaEntries": 14,
+        "inventoryEntries": 12,
+        "archiveSha256": "bc5f47c8dc97125e3c191d194c9a70b0ecb4e09c2dc5d65e70a57b24ecf5991e"
+      },
+      {
+        "name": "organizador-estudio",
+        "version": "2.0.0",
+        "crc": "PASS",
+        "files": 19,
+        "manifestEntries": 17,
+        "shaEntries": 18,
+        "inventoryEntries": 16,
+        "archiveSha256": "adad829cff7edc5c4e351a93090c05f26da8271de662f4efb8f7073036750734"
+      },
+      {
+        "name": "validacion-secuencia",
+        "version": "0.1.0",
+        "crc": "PASS",
+        "files": 15,
+        "manifestEntries": 13,
+        "shaEntries": 14,
+        "inventoryEntries": 12,
+        "archiveSha256": "0a0a88acfb2d45bb570f9e0a124f5ec7b6b5dce91bf0134974214c507ab85a19"
+      },
+      {
+        "name": "optimizacion-geometrica",
+        "version": "0.1.0-rc.1",
+        "crc": "PASS",
+        "files": 14,
+        "manifestEntries": 12,
+        "shaEntries": 13,
+        "inventoryEntries": 11,
+        "archiveSha256": "952ca84057ef73c370167c2b95ae253e86a5637e9db0c900a52174af030872b9"
+      },
+      {
+        "name": "organizador-trazos",
+        "version": "1.1.0-rc.1",
+        "crc": "PASS",
+        "files": 83,
+        "manifestEntries": 81,
+        "shaEntries": 82,
+        "inventoryEntries": 80,
+        "archiveSha256": "f10be188c668a8a1b87effac2543edcd1e56eac41f53860f3e33214650512a61"
+      }
+    ],
+    "exactSkillReuse": "PASS; three full independent payloads reused byte-for-byte",
+    "installedPayloadEntries": 71,
+    "privateMachinePaths": "none matched in portable textual payloads; local evidence reviewed separately",
+    "nativeRecognition": "separate proof required"
+  },
+  "frozenCandidateCurrentRuntime": {
+    "installation": "FAIL",
+    "expectedFailClosed": true,
+    "reason": "Studio source differs: studio/static/animation-export.js",
+    "pinsUpdated": false,
+    "archivesRebuilt": false
+  },
+  "preservation": {
+    "status": "PASS",
+    "allInitialPendingFiles": 302,
+    "allInitialBytesUnchanged": true,
+    "localPathsRetained": 201,
+    "localBytes": 25508139,
+    "deleted": [],
+    "moved": [],
+    "candidateSourceAndPackagesUnchanged": true,
+    "scope": "Every initially pending path, including experiments, originals, session harnesses, production and candidates"
+  },
+  "exclusions": {
+    "status": "PASS",
+    "positiveExactPaths": 201,
+    "negativeControls": [
+      "studio/static/animation-renderer.js",
+      "studio/herramientas/trazos-deterministas/src/merge.js",
+      "tests/animation_microstrokes.test.cjs",
+      ".agents/skills/optimizacion-geometrica/SKILL.md",
+      ".codex/agents/organizador-trazos.toml",
+      "agents/organizador-trazos/CORE.md",
+      "docs/estado-arquitectonico-2026-12-04.md",
+      "output/releases/TS-FUTURE-MANDATE-001/packages/future.zip",
+      "experiments/TS-ENGINE-VARIABLE-WIDTH-STROKE-PROTOTYPE-001/new-source-never-inventoried.js",
+      "scripts/future-source.cjs",
+      "tests/browser/future-test.cjs"
+    ],
+    "negativeIgnored": []
+  },
+  "evidence": [
+    {
+      "path": "artifacts/evidence/TS-ENGINE-CONSOLIDATION-001/python-regression.log",
+      "bytes": 3480,
+      "sha256": "972d1abd788cc7492f54d32449e100ec0f7584dd92ad1b1bc266ebf3ad8c855a"
+    },
+    {
+      "path": "artifacts/evidence/TS-ENGINE-CONSOLIDATION-001/node-regression.log",
+      "bytes": 213764,
+      "sha256": "fe5ed262673802b314f0cf93fdf1dfceef984cb6b4a8a876d5617204e04bde6c"
+    },
+    {
+      "path": "artifacts/evidence/TS-ENGINE-CONSOLIDATION-001/package-verification.json",
+      "bytes": 1831,
+      "sha256": "df3befe06e1d67e87f45e01e8200b0ef535cf110849935f9a1773102071f5e18"
+    },
+    {
+      "path": "artifacts/evidence/TS-ENGINE-CONSOLIDATION-001/candidate-runtime-verification.json",
+      "bytes": 1858,
+      "sha256": "6d18ad567a13d14955d498b5a61e6c02e199fddb405dc1942ba66c8156cce2db"
+    },
+    {
+      "path": "artifacts/evidence/TS-ENGINE-CONSOLIDATION-001/preservation.json",
+      "bytes": 358,
+      "sha256": "359313e68c044a965a77f476eb4ca8777ce8355ddc11eed9ec895236025ebfbc"
+    },
+    {
+      "path": "artifacts/evidence/TS-ENGINE-CONSOLIDATION-001/exclusion-checks.json",
+      "bytes": 691,
+      "sha256": "724dbf437d7f0189905524892532a0a18be93f78ce461859c3d0a260fdf9281a"
+    },
+    {
+      "path": "artifacts/evidence/TS-ENGINE-CONSOLIDATION-001/current-contracts.json",
+      "bytes": 144710,
+      "sha256": "2c15ec2d0c6bf42957269a58ce7ecaa4146d1e226966c378638c962d9d95a55b"
+    }
+  ]
+}

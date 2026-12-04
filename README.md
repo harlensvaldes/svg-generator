@@ -72,7 +72,9 @@ python3.12 -m venv .venv
 .venv/bin/python -m uvicorn studio.app:app --host 127.0.0.1 --port 8765
 ```
 
-Open <http://127.0.0.1:8765>, load an image, review **Máscara**, and click **Generar capas**. In **Color**, click **Analizar colores** to edit the palette. You can play and review the tracing at the bottom of the canvas; **Exportar → Vista previa · GIF / MP4** prepares a preview on white: the GIF ends with the edited color if groups have been analyzed, or the original otherwise; the MP4 contains the strokes. Neither includes shadows.
+Open <http://127.0.0.1:8765>, load an image, review **Máscara**, and click **Generar capas**. In **Color**, click **Analizar colores** to edit the palette. You can play and review the tracing at the bottom of the canvas; **Exportar → Vista previa · GIF / MP4** prepares a preview on white with strokes and the available color. An analyzed palette supplies the edited color; otherwise, the original is used. Neither format includes shadows.
+
+**Animación de microtrazos** selects individual hand drawing or full reveal at each microstroke's sequence position. New projects default to reveal; historical projects without an explicit setting retain conventional drawing. **Animación en proyectos nuevos** changes only the browser preference for future projects. See [playback and structured access](docs/animation-playback.md).
 
 See the [Studio guide](docs/guia-studio.md) for controls, formats, shortcuts, and export limitations.
 
@@ -134,7 +136,7 @@ Generated references: [basic lion](examples/referencias/leon-variantes/leon-basi
 - Thin lines and pencil textures may fragment.
 - The color layer may leave gaps or dark edges next to outlines. Filling under strokes and smoothing are optional and experimental and may introduce artifacts.
 - Shadows and outer-edge detection are experimental.
-- The animation and GIF show the edited simplified color if groups have been analyzed; the MP4 contains only strokes. The original ZIP does not include palette changes.
+- Animation, GIF and MP4 use the available edited color if groups have been analyzed. The original ZIP does not include palette changes.
 - **VideoScribe compatibility:** the SVG is designed for that tool, but importing and animation must be checked in your version. A correct appearance alone does not prove that it animates correctly.
 
 ## Project status
@@ -151,6 +153,8 @@ Generated references: [basic lion](examples/referencias/leon-variantes/leon-basi
 
 ## Documentation
 
+- [Current architectural state](docs/estado-arquitectonico-2026-12-04.md) and [roadmap](docs/hoja-ruta-2026-12-04.md).
+- [Geometric diagnostics](docs/geometric-diagnostics.md), [controlled deletion](docs/stroke-deletion.md), and [exact/proximity merging](docs/stroke-merge-proximity.md): explicit guarded operations, without automatic cleanup.
 - [Studio guide](docs/guia-studio.md)
 - [Illustrated strokes tutorial: zones, groups, and sequence](docs/tutorial-trazos.md): practice with the magenta mannequin, real screenshots, and an example project.
 - [Importing layers into VideoScribe](docs/videoscribe.md)
